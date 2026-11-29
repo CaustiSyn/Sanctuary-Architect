@@ -71,6 +71,9 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: android-actions/setup-android@v3
+        with:
+          # The default list includes the retired "tools" package, which now fails sdkmanager.
+          packages: "platform-tools"
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android
@@ -104,7 +107,10 @@ jobs:
     # Runs on version tags (git tag v0.1.0 && git push origin v0.1.0), on a release published
     # in the GitHub UI, or on a manual run with release_tag set (creates the tag on this commit).
     # Publishes stable file names so .../releases/latest/download/<name> always works.
-    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'release' || inputs.release_tag != ''
+    # Publishes even if one platform failed (e.g. Android), as long as the desktop builds worked.
+    if: >-
+      ${{ !cancelled() && needs.desktop.result == 'success' &&
+          (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'release' || inputs.release_tag != '') }}
     needs: [desktop, android]
     runs-on: ubuntu-22.04
     steps:
