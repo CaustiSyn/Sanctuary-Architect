@@ -1,0 +1,16 @@
+{
+  "name": "sanctuary-architect",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Diablo 4 build guide browser. Unofficial fan app.",
+  "scripts": {
+    "bundle": "python3 ../tools/bundle.py",
+    "icons": "tauri icon icon-source.png",
+    "dev": "npm run bundle && tauri dev",
+    "build": "npm run bundle && tauri build",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "current_season": {
+    "_note": "Single source of truth for the live season. Update on each season launch / major patch. Guides whose season_number is lower are flagged as outdated in the app.",
+    "season_number": 16,
+    "season_name": "Season of Tyrael's Gambit",
+    "patch": "3.3.0",
+    "starts": "2026-12-01T17:30:00Z",
+    "previous": {
+      "season_number": 15,
+      "season_name": "Hell's Legacy"
+    },
+    "mechanics": [
+      "Tyrael's Boons (seasonal War Plans tree)",
+      "Horadric Items (Talisman-set Legendaries)",
+      "War Plans Tactics"
+    ],
+    "removed": [
+      "Runewords inactive this season (per d4guides.gg; verify at launch)"
+    ],
+    "verified": "2026-11-29",
+    "sources": [
+      "https://d4guides.gg/en/news/diablo-4-season-of-tyrael-s-gambit-season-16-starts-december-1",
+      "https://www.duskforge.gg/d4/guides/seasons/next-season"
+    ],
+    "cross_check": [
+      "https://maxroll.gg/d4",
+      "https://mobalytics.gg/diablo-4"
+    ]
+  },
+  "count": 1,
+  "guides": [
+    {
+      "id": "warlock/demo-layout-preview-leveling",
+      "path": "guides/warlock/demo-layout-preview-leveling.html",
+      "class": "Warlock",
+      "build_name": "Layout Preview: Leveling",
+      "archetype": "Demo data",
+      "purpose": "Leveling",
+      "types": [
+        "Leveling"
+      ],
+      "tier": "B",
+      "grades": {
+        "speedfarming": "B",
+        "bossing": "B",
+        "pushing": "C",
+        "overall": "B"
+      },
+      "season": "Season 16: Season of Tyrael's Gambit",
+      "season_number": 16,
+      "patch": "3.3.0",
+      "updated": "2026-11-29",
+      "difficulty": "n/a",
+      "budget": "n/a",
+      "tagline": "**Demo guide, not a real build.** It exists to preview the banner, tooltips and leveling hand-off. Real guides are generated with the SanctuaryArchitect skill after research.",
+      "keywords": [
+        "Example Generator",
+        "Example Spender",
+        "Example Unique"
+      ],
+      "transition_to": null,
+      "demo": true
+    }
+  ]
+}
