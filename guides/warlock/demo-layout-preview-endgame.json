@@ -1,0 +1,583 @@
+{
+  "meta": {
+    "class": "Warlock",
+    "build_name": "Layout Preview: Endgame",
+    "slug": "demo-layout-preview-endgame",
+    "demo": true,
+    "archetype": "Demo data",
+    "purpose": "Overall",
+    "season": "Season 16: Season of Tyrael's Gambit",
+    "season_number": 16,
+    "patch": "3.3.0",
+    "updated": "2026-11-29",
+    "difficulty": "n/a",
+    "budget": "n/a",
+    "tagline": "**Demo guide, not a real build.** It previews the zoomable Paragon map and the gear paper doll with placeholder data. Real guides are generated with the SanctuaryArchitect skill after research."
+  },
+  "tiers": {
+    "speedfarming": {
+      "grade": "B",
+      "note": "Demo",
+      "reason": "Placeholder grade."
+    },
+    "bossing": {
+      "grade": "B",
+      "note": "Demo",
+      "reason": "Placeholder grade."
+    },
+    "pushing": {
+      "grade": "C",
+      "note": "Demo",
+      "reason": "Placeholder grade."
+    },
+    "overall": {
+      "grade": "B",
+      "note": "Demo",
+      "reason": "Placeholder grade."
+    }
+  },
+  "overview": {
+    "summary": "Placeholder guide used to preview the Paragon map and gear layout. None of the names or numbers here are real game data."
+  },
+  "paragon": {
+    "summary": "Demo boards: the layout, glyphs and rare nodes are placeholders.",
+    "boards": [
+      {
+        "order": 1,
+        "board": "Starting Board",
+        "glyph": "Demo Glyph A",
+        "glyph_level": "15+",
+        "legendary_node": "—",
+        "rotation": 0,
+        "layout": {
+          "cells": [
+            "..........E..........",
+            "..........D..........",
+            "..........I..........",
+            "..........W..........",
+            "....mmm...I...mmm....",
+            "....mamWSIDSSDmbm....",
+            "....mmm.I.I.I.mmm....",
+            ".......I..W..S.......",
+            "......I...S...I......",
+            ".....I....D....S.....",
+            "EIWSGIWSDILSDIWSIIWSE",
+            ".....S....W....I.....",
+            "......I...S...I......",
+            ".......S..D..I.......",
+            "....mmm.I.I.I.mmm....",
+            "....mcmWSSWISDmdm....",
+            "....mmm...I...mmm....",
+            "..........D..........",
+            "..........I..........",
+            "..........W..........",
+            "..........O.........."
+          ],
+          "legend": {
+            "m": {
+              "t": "magic",
+              "n": "Demo Magic Node",
+              "x": "+Damage (placeholder value)"
+            },
+            "a": {
+              "t": "rare",
+              "n": "Demo Rare: Brute",
+              "x": "+Damage, +Armor; bonus with 300 Strength (placeholder)"
+            },
+            "b": {
+              "t": "rare",
+              "n": "Demo Rare: Flow",
+              "x": "+Damage, +Resource; bonus with 300 Willpower (placeholder)"
+            },
+            "c": {
+              "t": "rare",
+              "n": "Demo Rare: Guard",
+              "x": "+Life, +Resistance (placeholder)"
+            },
+            "d": {
+              "t": "rare",
+              "n": "Demo Rare: Edge",
+              "x": "+Critical Strike Damage (placeholder)"
+            }
+          }
+        },
+        "allocated": [
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "....###...#..........",
+          "....#######..........",
+          "....###...#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "....#######..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#.........."
+        ],
+        "note": "Placeholder layout for previewing the map; real layouts come from researched data."
+      },
+      {
+        "order": 2,
+        "board": "Demo Board: Ember",
+        "glyph": "Demo Glyph B",
+        "glyph_level": "15+",
+        "legendary_node": "Demo Legendary Node",
+        "rotation": 0,
+        "layout": {
+          "cells": [
+            "..........E..........",
+            "..........I..........",
+            "..........W..........",
+            "..........S..........",
+            "....mmm...W...mmm....",
+            "....mamSDWIDDImbm....",
+            "....mmm.W.W.W.mmm....",
+            ".......W..S..D.......",
+            "......W...D...W......",
+            ".....W....I....D.....",
+            "EWSDGWSDIWLDIWSDWWSDE",
+            ".....D....S....W.....",
+            "......W...D...W......",
+            ".......D..I..W.......",
+            "....mmm.W.W.W.mmm....",
+            "....mcmSDDSWDImdm....",
+            "....mmm...W...mmm....",
+            "..........I..........",
+            "..........W..........",
+            "..........S..........",
+            "..........E.........."
+          ],
+          "legend": {
+            "m": {
+              "t": "magic",
+              "n": "Demo Magic Node",
+              "x": "+Damage (placeholder value)"
+            },
+            "a": {
+              "t": "rare",
+              "n": "Demo Rare: Brute",
+              "x": "+Damage, +Armor; bonus with 300 Strength (placeholder)"
+            },
+            "b": {
+              "t": "rare",
+              "n": "Demo Rare: Flow",
+              "x": "+Damage, +Resource; bonus with 300 Willpower (placeholder)"
+            },
+            "c": {
+              "t": "rare",
+              "n": "Demo Rare: Guard",
+              "x": "+Life, +Resistance (placeholder)"
+            },
+            "d": {
+              "t": "rare",
+              "n": "Demo Rare: Edge",
+              "x": "+Critical Strike Damage (placeholder)"
+            }
+          }
+        },
+        "allocated": [
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#...###....",
+          "..........#######....",
+          "..........#...###....",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "....#######..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#.........."
+        ],
+        "note": "Placeholder layout for previewing the map; real layouts come from researched data.",
+        "attach": {
+          "to": 1,
+          "dir": "N"
+        }
+      },
+      {
+        "order": 3,
+        "board": "Demo Board: Pact",
+        "glyph": "Demo Glyph C",
+        "glyph_level": "15+",
+        "legendary_node": "Demo Legendary Node",
+        "rotation": 90,
+        "layout": {
+          "cells": [
+            "..........E..........",
+            "..........W..........",
+            "..........S..........",
+            "..........D..........",
+            "....mmm...S...mmm....",
+            "....mamDISWIIWmbm....",
+            "....mmm.S.S.S.mmm....",
+            ".......S..D..I.......",
+            "......S...I...S......",
+            ".....S....W....I.....",
+            "ESDIGSDIWSLIWSDISSDIE",
+            ".....I....D....S.....",
+            "......S...I...S......",
+            ".......I..W..S.......",
+            "....mmm.S.S.S.mmm....",
+            "....mcmDIIDSIWmdm....",
+            "....mmm...S...mmm....",
+            "..........W..........",
+            "..........S..........",
+            "..........D..........",
+            "..........E.........."
+          ],
+          "legend": {
+            "m": {
+              "t": "magic",
+              "n": "Demo Magic Node",
+              "x": "+Damage (placeholder value)"
+            },
+            "a": {
+              "t": "rare",
+              "n": "Demo Rare: Brute",
+              "x": "+Damage, +Armor; bonus with 300 Strength (placeholder)"
+            },
+            "b": {
+              "t": "rare",
+              "n": "Demo Rare: Flow",
+              "x": "+Damage, +Resource; bonus with 300 Willpower (placeholder)"
+            },
+            "c": {
+              "t": "rare",
+              "n": "Demo Rare: Guard",
+              "x": "+Life, +Resistance (placeholder)"
+            },
+            "d": {
+              "t": "rare",
+              "n": "Demo Rare: Edge",
+              "x": "+Critical Strike Damage (placeholder)"
+            }
+          }
+        },
+        "allocated": [
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          "....#######..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#...###....",
+          "..........#######....",
+          "..........#...###....",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#.........."
+        ],
+        "note": "Placeholder layout for previewing the map; real layouts come from researched data.",
+        "attach": {
+          "to": 2,
+          "dir": "E"
+        }
+      },
+      {
+        "order": 4,
+        "board": "Demo Board: Ruin",
+        "glyph": "Demo Glyph D",
+        "glyph_level": "15+",
+        "legendary_node": "Demo Legendary Node",
+        "rotation": 270,
+        "layout": {
+          "cells": [
+            "..........E..........",
+            "..........S..........",
+            "..........D..........",
+            "..........I..........",
+            "....mmm...D...mmm....",
+            "....mamIWDSWWSmbm....",
+            "....mmm.D.D.D.mmm....",
+            ".......D..I..W.......",
+            "......D...W...D......",
+            ".....D....S....W.....",
+            "EDIWGDIWSDLWSDIWDDIWE",
+            ".....W....I....D.....",
+            "......D...W...D......",
+            ".......W..S..D.......",
+            "....mmm.D.D.D.mmm....",
+            "....mcmIWWIDWSmdm....",
+            "....mmm...D...mmm....",
+            "..........S..........",
+            "..........D..........",
+            "..........I..........",
+            "..........E.........."
+          ],
+          "legend": {
+            "m": {
+              "t": "magic",
+              "n": "Demo Magic Node",
+              "x": "+Damage (placeholder value)"
+            },
+            "a": {
+              "t": "rare",
+              "n": "Demo Rare: Brute",
+              "x": "+Damage, +Armor; bonus with 300 Strength (placeholder)"
+            },
+            "b": {
+              "t": "rare",
+              "n": "Demo Rare: Flow",
+              "x": "+Damage, +Resource; bonus with 300 Willpower (placeholder)"
+            },
+            "c": {
+              "t": "rare",
+              "n": "Demo Rare: Guard",
+              "x": "+Life, +Resistance (placeholder)"
+            },
+            "d": {
+              "t": "rare",
+              "n": "Demo Rare: Edge",
+              "x": "+Critical Strike Damage (placeholder)"
+            }
+          }
+        },
+        "allocated": [
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          "....###..............",
+          "....#######..........",
+          "....###...#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "....#######..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#.........."
+        ],
+        "note": "Placeholder layout for previewing the map; real layouts come from researched data.",
+        "attach": {
+          "to": 2,
+          "dir": "W"
+        }
+      }
+    ],
+    "glyph_priority": [
+      "Demo Glyph A to 15 first (placeholder)"
+    ]
+  },
+  "gear": {
+    "slots": [
+      {
+        "slot": "Helm",
+        "item": "Example Unique Helm",
+        "rarity": "Unique",
+        "power": "Placeholder unique power.",
+        "affixes": [
+          "Cooldown Reduction",
+          "Maximum Life",
+          "Armor"
+        ],
+        "greater_affixes": [
+          "Cooldown Reduction"
+        ],
+        "temper": [
+          "Utility: Cooldown"
+        ],
+        "masterwork": "Crit Cooldown Reduction",
+        "socket": "Example Gem"
+      },
+      {
+        "slot": "Chest Armor",
+        "item": "Example Legendary Chest",
+        "rarity": "Legendary",
+        "power": "Placeholder aspect: damage reduction while channeling.",
+        "affixes": [
+          "Maximum Life",
+          "Armor",
+          "Total Armor"
+        ],
+        "greater_affixes": [
+          "Maximum Life"
+        ],
+        "temper": [
+          "Defensive: Max Life"
+        ],
+        "masterwork": "Crit Maximum Life",
+        "socket": "Example Gem"
+      },
+      {
+        "slot": "Gloves",
+        "item": "Example Rare Gloves",
+        "rarity": "Rare",
+        "power": "",
+        "affixes": [
+          "Attack Speed",
+          "Critical Strike Chance",
+          "Ranks of Core Skill"
+        ],
+        "greater_affixes": [
+          "Critical Strike Chance"
+        ],
+        "temper": [
+          "Offensive: Crit Chance"
+        ],
+        "masterwork": "Crit Attack Speed",
+        "socket": ""
+      },
+      {
+        "slot": "Pants",
+        "item": "Example Mythic Pants",
+        "rarity": "Mythic",
+        "power": "Placeholder mythic power.",
+        "affixes": [
+          "Maximum Life",
+          "Damage Reduction",
+          "Armor"
+        ],
+        "greater_affixes": [],
+        "temper": [
+          "Defensive: Damage Reduction"
+        ],
+        "masterwork": "Crit Maximum Life",
+        "socket": "Example Gem"
+      },
+      {
+        "slot": "Boots",
+        "item": "Example Legendary Boots",
+        "rarity": "Legendary",
+        "power": "Placeholder aspect: movement speed after evading.",
+        "affixes": [
+          "Movement Speed",
+          "Maximum Life",
+          "Evade Charges"
+        ],
+        "greater_affixes": [
+          "Movement Speed"
+        ],
+        "temper": [
+          "Mobility: Movement Speed"
+        ],
+        "masterwork": "Crit Movement Speed",
+        "socket": ""
+      },
+      {
+        "slot": "Amulet",
+        "item": "Example Legendary Amulet",
+        "rarity": "Legendary",
+        "power": "Placeholder aspect.",
+        "affixes": [
+          "Ranks of Core Skill",
+          "Cooldown Reduction",
+          "Maximum Life"
+        ],
+        "greater_affixes": [
+          "Ranks of Core Skill"
+        ],
+        "temper": [
+          "Utility: Cooldown",
+          "Offensive: Damage"
+        ],
+        "masterwork": "Crit Ranks",
+        "socket": ""
+      },
+      {
+        "slot": "Ring 1",
+        "item": "Example Unique Ring",
+        "rarity": "Unique",
+        "power": "Placeholder unique power.",
+        "affixes": [
+          "Critical Strike Chance",
+          "Critical Strike Damage",
+          "Maximum Life"
+        ],
+        "greater_affixes": [
+          "Critical Strike Damage"
+        ],
+        "temper": [
+          "Offensive: Crit Damage"
+        ],
+        "masterwork": "Crit Critical Strike Damage",
+        "socket": "Example Gem"
+      },
+      {
+        "slot": "Ring 2",
+        "item": "Example Legendary Ring",
+        "rarity": "Legendary",
+        "power": "Placeholder aspect.",
+        "affixes": [
+          "Critical Strike Chance",
+          "Resource Generation",
+          "Maximum Life"
+        ],
+        "greater_affixes": [],
+        "temper": [
+          "Resource: Generation"
+        ],
+        "masterwork": "Crit Critical Strike Chance",
+        "socket": "Example Gem"
+      },
+      {
+        "slot": "Weapon",
+        "item": "Example Legendary Focus Weapon",
+        "rarity": "Legendary",
+        "power": "Placeholder aspect: bonus damage to vulnerable enemies.",
+        "affixes": [
+          "Core Skill Damage",
+          "Vulnerable Damage",
+          "Critical Strike Damage"
+        ],
+        "greater_affixes": [
+          "Core Skill Damage"
+        ],
+        "temper": [
+          "Offensive: Core Damage",
+          "Weapon: Vulnerable"
+        ],
+        "masterwork": "Crit Core Skill Damage",
+        "socket": "Example Gem"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "title": "Maxroll D4",
+      "url": "https://maxroll.gg/d4",
+      "accessed": "2026-11-29",
+      "note": "Cross-check source"
+    }
+  ],
+  "confidence_notes": [
+    "Everything on this page is placeholder data for previewing the layout."
+  ],
+  "tooltips": {}
+}

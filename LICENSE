@@ -1,0 +1,49 @@
+Sanctuary Architect
+Copyright (c) 2026 Kevin Webb and Sylvain Duval. All rights reserved.
+
+Creators and copyright owners:
+  Kevin Webb      <kevinpwebb@gmail.com>
+  Sylvain Duval   <syncrosys@gmail.com>
+
+PROPRIETARY LICENSE. NOT OPEN SOURCE.
+
+1. Ownership. This repository and everything original in it is the exclusive property
+   of Kevin Webb and Sylvain Duval (the "Owners"). That includes, without limitation:
+   the source code of the application, website and tools; the build-guide templates,
+   page layouts and visual design; the renderer and skill files; all original written
+   content (build guides, tier ratings, analysis, rotations, tooltips and glossary
+   text); the compiled applications; and the "Sanctuary Architect" name, logo and
+   crest artwork (together, the "Work").
+
+2. No licence granted. Except as stated in section 3, no right or licence is granted to
+   anyone to use, copy, reproduce, modify, merge, publish, distribute, sublicense, sell,
+   scrape, mirror or create derivative works of the Work, in whole or in part, by any
+   means, without the prior written permission of both Owners.
+
+3. Permitted use. You may install and run the official releases of the application and
+   read the published guides for your own personal, non-commercial use. Because this
+   repository is hosted publicly on GitHub, GitHub's Terms of Service allow viewing and
+   forking it on GitHub; that does not grant any further rights in the Work.
+
+4. Trademarks. "Sanctuary Architect" and the Sanctuary Architect crest are trademarks of
+   the Owners and may not be used to identify any other product or service.
+
+5. Enforcement. Any unauthorised use of the Work infringes the Owners' rights. The Owners
+   reserve all rights and remedies, including the right to seek injunctive relief,
+   damages and costs in any court of competent jurisdiction.
+
+6. No warranty. The Work is provided "AS IS", without warranty of any kind, express or
+   implied. In no event shall the Owners be liable for any claim, damages or other
+   liability arising from the use of the Work.
+
+7. Third-party material. Diablo(R), Diablo IV and Blizzard Entertainment(R) are trademarks
+   or registered trademarks of Blizzard Entertainment, Inc. in the U.S. and/or other
+   countries. Sanctuary Architect is an unofficial fan project and is not affiliated
+   with, endorsed, sponsored or approved by Blizzard Entertainment. Game names, item
+   names, skill names and other game content referenced in the guides belong to Blizzard
+   Entertainment and are used for identification and commentary only; the Owners claim
+   no ownership of them. No Blizzard art or game files are included in this repository.
+   Third-party open-source components (for example Tauri and fonts loaded from Google
+   Fonts) remain under their own licences.
+
+For permission requests, contact either Owner at the addresses above.

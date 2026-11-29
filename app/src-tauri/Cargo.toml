@@ -3,6 +3,9 @@ name = "sanctuary-architect"
 version = "0.1.0"
 description = "Diablo 4 build guide browser. Unofficial fan app."
 edition = "2021"
+authors = ["Kevin Webb <kevinpwebb@gmail.com>", "Sylvain Duval <syncrosys@gmail.com>"]
+license-file = "../../LICENSE"
+publish = false
 
 [lib]
 name = "sanctuary_architect_lib"

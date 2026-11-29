@@ -1,0 +1,50 @@
+name: Backup snapshot
+
+# Every change that lands on the default branch (a direct commit or a merged PR) gets:
+#   1. a permanent tag  snapshot/<UTC date-time>-<short sha>  -> restore or diff against it any time
+#   2. a downloadable backup (full git bundle + zip of guides/ and data/) kept for 90 days
+# A weekly run also snapshots in case nothing changed. See README "Backups and undoing a change".
+
+on:
+  push:
+    branches: [Sanctuary-Architect]
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: { group: backup, cancel-in-progress: false }
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Tag this commit
+        id: tag
+        run: |
+          SHORT=$(git rev-parse --short HEAD)
+          if git tag --points-at HEAD | grep -q '^snapshot/'; then
+            echo "Already tagged: $(git tag --points-at HEAD | grep '^snapshot/' | head -1)"
+            echo "name=$(git tag --points-at HEAD | grep '^snapshot/' | head -1)" >> "$GITHUB_OUTPUT"
+          else
+            NAME="snapshot/$(date -u +%Y-%m-%d-%H%M)-${SHORT}"
+            git tag "$NAME" HEAD
+            git push origin "refs/tags/$NAME"
+            echo "name=$NAME" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Build backup files
+        run: |
+          mkdir -p backup
+          SAFE=$(echo "${{ steps.tag.outputs.name }}" | tr '/' '-')
+          git bundle create "backup/${SAFE}.bundle" --all
+          zip -qr "backup/${SAFE}-guides.zip" guides data
+          git log -1 --format='%H%n%an%n%ad%n%s' > "backup/${SAFE}-commit.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: backup-${{ github.run_number }}
+          path: backup/
+          retention-days: 90

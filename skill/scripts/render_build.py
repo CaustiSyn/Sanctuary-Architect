@@ -24,6 +24,8 @@ TEMPLATE = ROOT / "assets" / "template.html"
 CLASSES = ROOT / "assets" / "classes.json"
 GLOSSARY = ROOT / "assets" / "glossary.json"
 CRESTS = ROOT / "assets" / "crests.json"
+PARAGON_DIR = ROOT / "assets" / "paragon"
+EMPTY_CELLS = set(" .-")
 
 REQUIRED_META = ["class", "build_name", "purpose", "season", "updated"]
 PURPOSES = ["Leveling", "Overall", "Speedfarming", "Bossing", "Endgame Push"]
@@ -96,6 +98,9 @@ def validate(d):
         warnings.append("skills.rotation is empty")
     if not (d.get("paragon") or {}).get("boards"):
         warnings.append("paragon.boards is empty")
+    errors_p, warnings_p = validate_paragon(d)
+    errors += errors_p
+    warnings += warnings_p
     if not (d.get("gear") or {}).get("slots"):
         warnings.append("gear.slots is empty")
     if not (d.get("stats") or {}).get("priority"):
@@ -134,6 +139,53 @@ def validate(d):
     return errors, warnings
 
 
+def paragon_library(cls):
+    """Board layouts shared by every guide of a class: assets/paragon/<class>.json."""
+    f = PARAGON_DIR / f"{slugify(cls)}.json"
+    if not f.exists():
+        return {}
+    return (load_json(f).get("boards") or {})
+
+
+def validate_paragon(d):
+    errors, warnings = [], []
+    boards = (d.get("paragon") or {}).get("boards") or []
+    lib = paragon_library((d.get("meta") or {}).get("class", ""))
+    orders = set()
+    for i, b in enumerate(boards):
+        where = f"paragon.boards[{i}] ({b.get('board', '?')})"
+        orders.add(b.get("order", i + 1))
+        layout = b.get("layout") or lib.get(b.get("board"))
+        if not layout:
+            warnings.append(f"{where}: no layout (inline `layout` or assets/paragon/<class>.json); the map shows an empty frame")
+            continue
+        cells = layout.get("cells") or []
+        n = len(cells)
+        if not n or any(len(r) != n for r in cells):
+            errors.append(f"{where}: layout.cells must be a square grid of equal-length strings")
+            continue
+        legend = layout.get("legend") or {}
+        unknown = {ch for r in cells for ch in r if ch not in EMPTY_CELLS and ch not in "SDIWOEGL" and ch not in legend}
+        if unknown:
+            warnings.append(f"{where}: cell codes with no legend entry: {''.join(sorted(unknown))}")
+        alloc = b.get("allocated") or []
+        if not alloc:
+            warnings.append(f"{where}: no `allocated` mask, so no nodes are highlighted")
+        elif len(alloc) != n or any(len(r) != n for r in alloc):
+            errors.append(f"{where}: allocated must be {n} strings of {n} characters (same grid as the layout)")
+        else:
+            stray = sum(1 for r in range(n) for c in range(n)
+                        if alloc[r][c] not in EMPTY_CELLS and cells[r][c] in EMPTY_CELLS)
+            if stray:
+                warnings.append(f"{where}: {stray} allocated mark(s) on empty cells")
+        if b.get("rotation") not in (None, 0, 90, 180, 270):
+            errors.append(f"{where}: rotation must be 0, 90, 180 or 270")
+        at = b.get("attach")
+        if isinstance(at, dict) and i and at.get("to") not in orders:
+            warnings.append(f"{where}: attach.to {at.get('to')} is not an earlier board's order")
+    return errors, warnings
+
+
 def load_json(p):
     return json.loads(Path(p).read_text(encoding="utf-8"))
 
@@ -144,6 +196,9 @@ def render(data):
     payload_obj = dict(data)
     payload_obj["_class"] = cls
     payload_obj["_crests"] = {k: v for k, v in load_json(CRESTS).items() if not k.startswith("_")}
+    lib = paragon_library(data["meta"]["class"])
+    used = {b.get("board") for b in (data.get("paragon") or {}).get("boards") or [] if not b.get("layout")}
+    payload_obj["_paragon_layouts"] = {k: v for k, v in lib.items() if k in used}
     payload_obj["_glossary"] = {k: v for k, v in load_json(GLOSSARY).items() if not k.startswith("_")}
     payload = json.dumps(payload_obj, ensure_ascii=False).replace("</", "<\\/")
     meta = data["meta"]
