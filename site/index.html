@@ -17,7 +17,7 @@ a{color:var(--gold2)}
 header{padding:56px 0 30px;text-align:center}
 .crest{width:84px;height:84px;margin:0 auto 14px;display:block}
 h1{font:900 clamp(30px,6vw,52px)/1.1 var(--head);letter-spacing:.08em;margin:0;color:var(--gold2);text-transform:uppercase}
-h1 span{color:var(--accent)}
+h1 span{color:var(--accent);display:inline-block}
 .tag{color:var(--muted);max-width:620px;margin:12px auto 0}
 .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:28px 0 8px}
 .dl{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:190px;padding:14px 20px;text-decoration:none;color:var(--text);background:var(--panel);border:1px solid var(--bs);outline:1px solid var(--border);outline-offset:-5px}
@@ -35,6 +35,22 @@ h2{font:700 22px var(--head);letter-spacing:.06em;color:var(--gold);margin:0 0 1
 pre,code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px}
 pre{white-space:pre-wrap;word-break:break-all;background:var(--bg2);border:1px solid var(--border);padding:10px 12px;overflow:auto;margin:8px 0}
 ol{padding-left:20px;margin:6px 0}
+.install-main{display:inline-flex;flex-direction:column;align-items:center;gap:2px;margin:26px 0 4px;padding:16px 34px;text-decoration:none;color:#fff;background:linear-gradient(#a3221d,#7a1713);border:1px solid var(--gold);outline:1px solid #e0705a55;outline-offset:-5px;box-shadow:0 0 28px rgba(201,48,42,.35)}
+.install-main:hover{background:linear-gradient(#b8291f,#8c1b16)}
+.install-main b{font:900 20px var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--gold2)}
+.install-main small{color:#f0dcc4;font-size:13px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.tabs button{font:700 13px var(--head);letter-spacing:.06em;text-transform:uppercase;padding:8px 14px;cursor:pointer;background:var(--panel);color:var(--muted);border:1px solid var(--border)}
+.tabs button[aria-selected=true]{color:var(--gold2);border-color:var(--gold);background:var(--panel2)}
+.pane{background:var(--panel);border:1px solid var(--border);padding:16px 20px}
+.pane[hidden]{display:none}
+.pane h3{font:700 15px var(--head);letter-spacing:.06em;color:var(--gold2);margin:16px 0 6px}
+.pane h3:first-child{margin-top:0}
+.pane li{margin:4px 0}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 4px}
+.small-dl{display:inline-block;padding:8px 14px;text-decoration:none;font:700 13px var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--gold2);background:var(--panel2);border:1px solid var(--bs)}
+.small-dl:hover{border-color:var(--gold)}
+.muted{color:var(--muted)}
 footer{border-top:1px solid var(--border);padding:22px 0 40px;color:var(--muted);font-size:13px;text-align:center}
 </style>
 </head>
@@ -44,27 +60,84 @@ footer{border-top:1px solid var(--border);padding:22px 0 40px;color:var(--muted)
   <img class="crest" src="app/icon-192.png" alt="">
   <h1>Sanctuary<span>Architect</span></h1>
   <p class="tag">Diablo 4 seasonal build guides you can search and filter by class, tier and content type: leveling, overall, speedfarming, bossing and Pit push. Updated for the live season.</p>
+  <a class="install-main" id="installMain" href="#install"><b>Install</b><small id="installHint">Choose your platform below</small></a>
   <div class="cta">
     <a class="dl main" href="app/"><b>Open web app</b><small>Works now · installable</small></a>
     <a class="dl" id="dl-win" href="RELEASE/Sanctuary-Architect-windows-setup.exe"><b>Windows</b><small>.exe installer</small></a>
     <a class="dl" id="dl-deb" href="RELEASE/Sanctuary-Architect-linux.deb"><b>Debian / Ubuntu</b><small>.deb package</small></a>
     <a class="dl" id="dl-apk" href="RELEASE/Sanctuary-Architect-android.apk"><b>Android</b><small>.apk (sideload)</small></a>
   </div>
-  <p class="note">Native downloads appear once the first release is published. <a href="RELEASES_PAGE">All releases</a></p>
+  <p class="note">Native downloads appear once the first release is published. <a href="RELEASES_PAGE">All releases</a> · <a href="#install">Step-by-step install instructions</a></p>
 </header>
 
-<section>
+<section id="install">
   <h2>Install</h2>
-  <div class="grid">
-    <div class="card"><h3>Web app (any device)</h3>
-      <p>Open the web app and press <b>Install</b> in the top bar (Chrome, Edge, Android) or use Share → Add to Home Screen on iPhone/iPad. It then opens like a normal app and works offline.</p></div>
-    <div class="card"><h3>Windows</h3>
-      <ol><li>Download the <code>.exe</code> installer.</li><li>Run it. If SmartScreen warns about an unrecognized app, choose <i>More info → Run anyway</i> (the build is not code-signed).</li></ol></div>
-    <div class="card"><h3>Debian / Ubuntu</h3>
-      <p>Download the <code>.deb</code>, then:</p>
-      <pre>sudo apt install ./Sanctuary-Architect-linux.deb</pre><p>Launch "Sanctuary Architect" from your app menu.</p></div>
-    <div class="card"><h3>Android</h3>
-      <ol><li>Download the <code>.apk</code> on the phone.</li><li>Open it and allow "install unknown apps" for your browser when asked.</li><li>Tap Install.</li></ol></div>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-tab="win" aria-selected="true">Windows</button>
+    <button role="tab" data-tab="deb" aria-selected="false">Debian / Ubuntu</button>
+    <button role="tab" data-tab="apk" aria-selected="false">Android</button>
+    <button role="tab" data-tab="web" aria-selected="false">Web app · iPhone · Mac</button>
+  </div>
+
+  <div class="pane" data-pane="win">
+    <h3>1. Download</h3>
+    <div class="btnrow"><a class="small-dl" href="RELEASE/Sanctuary-Architect-windows-setup.exe">Download .exe installer</a><a class="small-dl" href="RELEASE/Sanctuary-Architect-windows.msi">Download .msi (IT / silent installs)</a></div>
+    <p class="muted">Windows 10 or 11, 64-bit. Pick one file; the .exe is the easiest.</p>
+    <h3>2. Run the installer</h3>
+    <ol>
+      <li>Open your Downloads folder and double-click <code>Sanctuary-Architect-windows-setup.exe</code>.</li>
+      <li>If a blue <b>"Windows protected your PC"</b> (SmartScreen) box appears, click <b>More info</b>, then <b>Run anyway</b>. This shows because the app is not code-signed.</li>
+      <li>Click <b>Next</b> through the setup, then <b>Install</b>, then <b>Finish</b>. If Windows asks for Microsoft Edge WebView2, allow it; the installer fetches it automatically.</li>
+    </ol>
+    <h3>3. Launch</h3>
+    <p>Open <b>Start</b> and type <b>Sanctuary Architect</b>. Pin it to Start or the taskbar if you like.</p>
+    <h3>Update or remove</h3>
+    <p>To update, download and run the newest installer over the old one; your settings are kept. To uninstall: <b>Settings → Apps → Installed apps → Sanctuary Architect → Uninstall</b>.</p>
+  </div>
+
+  <div class="pane" data-pane="deb" hidden>
+    <h3>1. Download</h3>
+    <div class="btnrow"><a class="small-dl" href="RELEASE/Sanctuary-Architect-linux.deb">Download .deb package</a></div>
+    <p class="muted">Debian 12+, Ubuntu 22.04+, Linux Mint, Pop!_OS and other Debian-based distros (64-bit x86).</p>
+    <h3>2. Install</h3>
+    <p>Open a terminal in the folder you downloaded to (usually <code>~/Downloads</code>) and run:</p>
+    <pre>cd ~/Downloads
+sudo apt install ./Sanctuary-Architect-linux.deb</pre>
+    <p>The <code>./</code> matters: it tells apt to install the local file and pull in its dependencies (WebKitGTK). You can also double-click the file to open it in Software Center and click <b>Install</b>.</p>
+    <h3>3. Launch</h3>
+    <p>Find <b>Sanctuary Architect</b> in your applications menu.</p>
+    <h3>Update or remove</h3>
+    <p>To update, install the newer <code>.deb</code> the same way. To uninstall:</p>
+    <pre>sudo apt remove sanctuary-architect</pre>
+  </div>
+
+  <div class="pane" data-pane="apk" hidden>
+    <h3>1. Download (on the phone)</h3>
+    <div class="btnrow"><a class="small-dl" href="RELEASE/Sanctuary-Architect-android.apk">Download .apk</a></div>
+    <p class="muted">Android 7 or newer. Open this page on the phone itself so the file lands there.</p>
+    <h3>2. Install</h3>
+    <ol>
+      <li>When the download finishes, tap the notification (or open <b>Files → Downloads</b>) and tap <code>Sanctuary-Architect-android.apk</code>.</li>
+      <li>If Android says <b>"For your security, your phone is not allowed to install unknown apps from this source"</b>, tap <b>Settings</b>, turn on <b>Allow from this source</b>, then go back.</li>
+      <li>Tap <b>Install</b>. If Play Protect shows <b>"Unsafe app blocked"</b> or <b>"App scan recommended"</b>, tap <b>More details → Install anyway</b>. This appears for any app installed outside the Play Store.</li>
+      <li>Tap <b>Open</b>. You can switch "Allow from this source" back off afterwards.</li>
+    </ol>
+    <h3>Update or remove</h3>
+    <p>To update, install a newer <code>.apk</code> over the old one. To uninstall, long-press the icon and choose <b>Uninstall</b>.</p>
+    <p class="muted">Prefer not to sideload? The web app below installs on Android too.</p>
+  </div>
+
+  <div class="pane" data-pane="web" hidden>
+    <p>The web app is the same app, runs in any modern browser and works offline after the first visit. Nothing to download.</p>
+    <div class="btnrow"><a class="small-dl" href="app/">Open the web app</a></div>
+    <h3>Chrome, Edge, Brave (Windows, Mac, Linux, ChromeOS, Android)</h3>
+    <ol><li>Open the web app.</li><li>Click <b>Install</b> in its top bar (or the install icon at the right of the address bar), then <b>Install</b> again to confirm.</li><li>It opens in its own window and gets a Start menu, dock or home-screen icon.</li></ol>
+    <h3>iPhone and iPad (Safari)</h3>
+    <ol><li>Open the web app in <b>Safari</b>.</li><li>Tap <b>Share</b> (the square with an arrow), then <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. Launch it from the new home-screen icon.</li></ol>
+    <h3>Mac (Safari 17+)</h3>
+    <ol><li>Open the web app in Safari.</li><li>Choose <b>File → Add to Dock</b>, then <b>Add</b>.</li></ol>
+    <h3>Firefox</h3>
+    <p>Firefox desktop cannot install web apps; bookmark it, or use Chrome/Edge for an installed window. On Android Firefox, use <b>⋮ → Install</b> (or Add to Home screen).</p>
   </div>
 </section>
 
@@ -85,5 +158,26 @@ footer{border-top:1px solid var(--border);padding:22px 0 40px;color:var(--muted)
 
 <footer>Unofficial fan project, not affiliated with Blizzard Entertainment. Diablo IV and its art are trademarks and copyright of Blizzard Entertainment.</footer>
 </div>
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('[data-tab]')), panes=[].slice.call(document.querySelectorAll('[data-pane]'));
+  function show(id){tabs.forEach(function(t){t.setAttribute('aria-selected',t.dataset.tab===id)});panes.forEach(function(p){p.hidden=p.dataset.pane!==id});}
+  tabs.forEach(function(t){t.onclick=function(){show(t.dataset.tab)}});
+  var ua=navigator.userAgent, id='web', label='Use the web app', file=null;
+  if(/Android/i.test(ua)){id='apk';label='Android · .apk';file='dl-apk'}
+  else if(/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)){id='web';label='iPhone / iPad · Add to Home Screen'}
+  else if(/Windows/i.test(ua)){id='win';label='Windows · .exe installer';file='dl-win'}
+  else if(/Linux|X11/i.test(ua)){id='deb';label='Debian / Ubuntu · .deb package';file='dl-deb'}
+  else if(/Macintosh/.test(ua)){id='web';label='Mac · install the web app'}
+  show(id);
+  var btn=document.getElementById('installMain');
+  document.getElementById('installHint').textContent='Detected: '+label+' · steps below';
+  btn.onclick=function(e){
+    e.preventDefault(); show(id);
+    document.getElementById('install').scrollIntoView({behavior:'smooth'});
+    if(file) location.href=document.getElementById(file).href;
+  };
+})();
+</script>
 </body>
 </html>

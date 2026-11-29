@@ -17,7 +17,7 @@
   <div class="brand">Sanctuary<span>Architect</span></div>
   <span class="pill" id="seasonPill" title="Live season"></span>
   <div class="spacer"></div>
-  <button class="btn" id="installBtn" hidden title="Install Sanctuary Architect on this device">Install</button>
+  <button class="btn primary" id="installBtn" hidden title="Install Sanctuary Architect on this device">Install</button>
   <button class="btn icon" id="refreshBtn" title="Check for new guides" aria-label="Refresh">⟳</button>
   <button class="btn icon" id="settingsBtn" title="Settings" aria-label="Settings">⚙</button>
 </header>
@@ -73,6 +73,16 @@
     </label>
     <p class="muted small">Diablo IV and its art are trademarks and copyright of Blizzard Entertainment. Sanctuary Architect is an unofficial, non-commercial fan app.</p>
     <div class="sbtns"><button class="btn" value="cancel">Cancel</button><button class="btn primary" id="sSave" value="save">Save</button></div>
+  </form>
+</dialog>
+
+<dialog id="installDlg">
+  <form method="dialog" class="sform">
+    <h3>Install Sanctuary Architect</h3>
+    <p id="iHere"></p>
+    <ol class="isteps" id="iSteps"></ol>
+    <p class="small">Prefer a native app? <a id="iNative" href="https://github.com/CaustiSyn/Sanctuary-Architect/releases/latest" target="_blank" rel="noopener">Windows, Debian/Ubuntu and Android downloads</a>, with step-by-step instructions on the <a id="iGuide" href="../#install" target="_blank" rel="noopener">install page</a>.</p>
+    <div class="sbtns"><button class="btn primary" value="ok">Got it</button></div>
   </form>
 </dialog>
 

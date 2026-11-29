@@ -274,14 +274,54 @@
     saveCfg(); applyTheme(); refresh();
   });
 
-  /* Install button (web app / PWA). Hidden inside the Tauri apps and when already installed. */
+  /* Install button (web app / PWA). Shown in any browser; hidden inside the Tauri apps and
+     when already running as an installed app. Uses the browser's install prompt when it has
+     one, otherwise shows step-by-step instructions for this browser. */
   var deferredInstall = null;
-  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferredInstall = e; $("installBtn").hidden = false; });
+  var isTauri = !!(window.__TAURI_INTERNALS__ || window.__TAURI__);
+  var standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+  $("installBtn").hidden = isTauri || standalone;
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferredInstall = e; if (!isTauri) $("installBtn").hidden = false; });
   window.addEventListener("appinstalled", function () { $("installBtn").hidden = true; deferredInstall = null; });
+  function installSteps() {
+    var ua = navigator.userAgent;
+    var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    var android = /Android/i.test(ua), firefox = /Firefox|FxiOS/i.test(ua);
+    var safari = /Safari/i.test(ua) && !/Chrome|Chromium|CriOS|Edg|OPR|Firefox|FxiOS/i.test(ua);
+    if (ios) return ["On iPhone or iPad", safari ? [
+      "Tap the <b>Share</b> button (square with an arrow) in Safari's toolbar.",
+      "Scroll down and tap <b>Add to Home Screen</b>.",
+      "Tap <b>Add</b>, then open Sanctuary Architect from your home screen."] : [
+      "Open this page in <b>Safari</b> (other iOS browsers may not offer Add to Home Screen).",
+      "Tap <b>Share</b>, then <b>Add to Home Screen</b>, then <b>Add</b>."]];
+    if (safari) return ["In Safari on Mac", [
+      "Choose <b>File → Add to Dock</b> (Safari 17 or newer).",
+      "Click <b>Add</b>. Sanctuary Architect now opens from the Dock in its own window."]];
+    if (firefox && android) return ["In Firefox for Android", [
+      "Tap the <b>⋮</b> menu.", "Tap <b>Install</b> (or <b>Add to Home screen</b>), then confirm."]];
+    if (firefox) return ["In Firefox", [
+      "Firefox on desktop cannot install web apps. Bookmark this page, or open it in Chrome or Edge and press Install.",
+      "Or download the native app for your system using the link below."]];
+    if (android) return ["On Android", [
+      "Tap the browser's <b>⋮</b> menu.", "Tap <b>Install app</b> or <b>Add to Home screen</b>, then <b>Install</b>.",
+      "Open Sanctuary Architect from your home screen or app drawer."]];
+    return ["In Chrome, Edge or Brave", [
+      "Click the <b>install icon</b> at the right end of the address bar, or open the browser menu and choose <b>Install Sanctuary Architect</b> (Edge: <b>Apps → Install this site as an app</b>).",
+      "Click <b>Install</b> to confirm. It opens in its own window and gets a Start menu / dock icon.",
+      "If you see no install option, it is already installed: open it from your apps."]];
+  }
   $("installBtn").onclick = function () {
-    if (!deferredInstall) return;
-    deferredInstall.prompt();
-    deferredInstall.userChoice.then(function () { deferredInstall = null; $("installBtn").hidden = true; });
+    if (deferredInstall) {
+      deferredInstall.prompt();
+      deferredInstall.userChoice.then(function (r) { deferredInstall = null; if (r && r.outcome === "accepted") $("installBtn").hidden = true; });
+      return;
+    }
+    var st = installSteps();
+    $("iHere").textContent = st[0] + ":";
+    $("iSteps").innerHTML = st[1].map(function (x) { return "<li>" + x + "</li>"; }).join("");
+    var rel = "https://github.com/" + (cfg.repo || DEFAULTS.repo) + "/releases/latest";
+    $("iNative").href = rel;
+    $("installDlg").showModal();
   };
   try { if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js"); } catch (e) {}
 
