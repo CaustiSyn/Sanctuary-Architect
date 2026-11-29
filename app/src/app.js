@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var DEFAULTS = { repo: "syncrosys/Sanctuary-Architect", ref: "HEAD", token: "", theme: "dark" };
+  var DEFAULTS = { repo: "CaustiSyn/Sanctuary-Architect", ref: "HEAD", token: "", theme: "dark" };
   var TYPES = [
     ["Leveling", "Leveling"], ["Endgame", "All Endgame"], ["Overall", "Overall"],
     ["Speedfarming", "Speedfarm"], ["Bossing", "Bossing"], ["Endgame Push", "Pit Push"]

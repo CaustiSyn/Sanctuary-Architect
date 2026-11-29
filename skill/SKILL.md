@@ -21,7 +21,7 @@ red and gold on near-black, rarity-coloured item names, parchment light mode).
 
 The scripts, template, class art and glossary live in the **Sanctuary Architect** repo's
 `skill/` folder, which is newer than any copy bundled with this skill. If you have repo
-tooling, clone `syncrosys/Sanctuary-Architect` and run everything from there
+tooling, clone `CaustiSyn/Sanctuary-Architect` and run everything from there
 (`python skill/scripts/render_build.py ...`). Work on a `claude/<class>-<slug>` branch and
 open a PR; never push to the repo's default branch directly. Only ever touch that repo.
 Without repo access, use the bundled copies and produce a standalone HTML file.
@@ -106,7 +106,7 @@ Guidance that makes the output feel like a real guide:
 ### Step 4: Render and save to the repo
 
 The app reads guides from the **Sanctuary Architect** GitHub repo
-(`syncrosys/Sanctuary-Architect`): `guides/<class>/<slug>.html`, its `.json` source, and
+(`CaustiSyn/Sanctuary-Architect`): `guides/<class>/<slug>.html`, its `.json` source, and
 `guides/index.json`, which the app searches and filters.
 
 If you have a checkout of the repo (or can clone it), render straight into it:
