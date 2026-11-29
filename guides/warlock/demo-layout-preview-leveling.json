@@ -1,0 +1,138 @@
+{
+  "meta": {
+    "class": "Warlock",
+    "build_name": "Layout Preview: Leveling",
+    "slug": "demo-layout-preview-leveling",
+    "demo": true,
+    "archetype": "Demo data",
+    "purpose": "Leveling",
+    "season": "Season 16: Season of Tyrael's Gambit",
+    "season_number": 16,
+    "patch": "3.3.0",
+    "updated": "2026-11-29",
+    "difficulty": "n/a",
+    "budget": "n/a",
+    "tagline": "**Demo guide, not a real build.** It exists to preview the banner, tooltips and leveling hand-off. Real guides are generated with the SanctuaryArchitect skill after research."
+  },
+  "tiers": {
+    "speedfarming": {
+      "grade": "B",
+      "note": "Demo",
+      "reason": "Placeholder grade."
+    },
+    "bossing": {
+      "grade": "B",
+      "note": "Demo",
+      "reason": "Placeholder grade."
+    },
+    "pushing": {
+      "grade": "C",
+      "note": "Demo",
+      "reason": "Placeholder grade."
+    },
+    "overall": {
+      "grade": "B",
+      "note": "Demo",
+      "reason": "Placeholder grade."
+    }
+  },
+  "overview": {
+    "summary": "This page shows how a generated guide looks in the app. Hover or tap underlined words such as Greater Affix, Lucky Hit, Tempering or The Pit to see tooltips from the shared glossary. Highlighted names like {u:Example Unique} use the guide's own tooltip map.\n\nNothing here is a build recommendation.",
+    "core_mechanic": "Placeholder loop: generator → spender → cooldown.",
+    "strengths": [
+      "Shows the class-coloured banner",
+      "Shows tooltips on items and mechanics"
+    ],
+    "weaknesses": [
+      "Contains no real build data"
+    ]
+  },
+  "skills": {
+    "bar": [
+      {
+        "slot": "LMB",
+        "name": "Example Generator",
+        "note": "Generator"
+      },
+      {
+        "slot": "RMB",
+        "name": "Example Spender",
+        "note": "Spender"
+      }
+    ],
+    "rotation": [
+      {
+        "action": "Use {s:Example Generator} to build resource",
+        "detail": "Placeholder step."
+      }
+    ]
+  },
+  "gear": {
+    "uniques": [
+      {
+        "name": "Example Unique",
+        "slot": "Amulet",
+        "priority": "Leveling",
+        "why": "Shows the tooltip on a unique."
+      }
+    ]
+  },
+  "progression": [
+    {
+      "stage": "Campaign",
+      "level_range": "1-25",
+      "focus": "Placeholder: what to do in this band.",
+      "changes": [
+        "Swap A for B at level 15"
+      ]
+    },
+    {
+      "stage": "Torment I",
+      "level_range": "50-60",
+      "focus": "Placeholder: unlock Torment, start Paragon.",
+      "changes": [
+        "Imprint aspects from the Codex of Power"
+      ]
+    }
+  ],
+  "transition": {
+    "summary": "Every leveling guide ends here: when to stop leveling gear and which endgame build to respec into.",
+    "to": {
+      "build_name": "Recommended endgame build (picked at research time)",
+      "purpose": "Overall"
+    },
+    "when": "Level 60 with Torment I unlocked (placeholder).",
+    "steps": [
+      {
+        "action": "Respec skills to the endgame bar",
+        "detail": "Placeholder step."
+      }
+    ],
+    "alternatives": [
+      {
+        "build_name": "Speedfarm alternative",
+        "purpose": "Speedfarming",
+        "why": "Placeholder row."
+      }
+    ]
+  },
+  "tooltips": {
+    "Example Unique": {
+      "kind": "Unique · Amulet",
+      "text": "Tooltip text for a unique comes from the guide's tooltip map: one or two sentences on what the item does."
+    },
+    "Example Generator": "Skills get tooltips too.",
+    "Example Spender": "Skills get tooltips too."
+  },
+  "sources": [
+    {
+      "title": "Maxroll D4",
+      "url": "https://maxroll.gg/d4",
+      "accessed": "2026-11-29",
+      "note": "Cross-check source"
+    }
+  ],
+  "confidence_notes": [
+    "Demo guide. Delete it once real guides exist."
+  ]
+}

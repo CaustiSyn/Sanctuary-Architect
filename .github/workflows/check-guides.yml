@@ -1,0 +1,19 @@
+name: Check guides
+
+on:
+  push:
+    paths: ["guides/**", "skill/**", "data/**"]
+  pull_request:
+    paths: ["guides/**", "skill/**", "data/**"]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Every guide re-renders cleanly and index.json is current
+        run: |
+          python skill/scripts/render_build.py --all .
+          git diff --exit-code -- guides || (echo "::error::guides/ is out of date. Run: python skill/scripts/render_build.py --all ." && exit 1)

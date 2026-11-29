@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sanctuary Architect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a0807">
+<link rel="icon" href="icon-192.png">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Sanctuary<span>Architect</span></div>
+  <span class="pill" id="seasonPill" title="Live season"></span>
+  <div class="spacer"></div>
+  <button class="btn primary" id="installBtn" hidden title="Install Sanctuary Architect on this device">Install</button>
+  <button class="btn icon" id="refreshBtn" title="Check for new guides" aria-label="Refresh">⟳</button>
+  <button class="btn icon" id="settingsBtn" title="Settings" aria-label="Settings">⚙</button>
+</header>
+
+<section class="controls">
+  <div class="searchrow">
+    <input id="q" type="search" placeholder="Search builds, skills, uniques…" autocomplete="off" aria-label="Search builds">
+    <select id="sort" aria-label="Sort">
+      <option value="tier">Sort: Tier</option>
+      <option value="updated">Sort: Newest</option>
+      <option value="class">Sort: Class</option>
+      <option value="name">Sort: Name</option>
+    </select>
+  </div>
+  <div class="frow"><span class="flabel">Class</span><div class="chips" id="fClass"></div></div>
+  <div class="frow"><span class="flabel">Type</span><div class="chips" id="fType"></div></div>
+  <div class="frow"><span class="flabel">Tier</span><div class="chips" id="fTier"></div>
+    <select id="tierFor" aria-label="Tier applies to">
+      <option value="focus">for the build's focus</option>
+      <option value="speedfarming">for Speedfarming</option>
+      <option value="bossing">for Bossing</option>
+      <option value="pushing">for Endgame Push</option>
+      <option value="overall">for Overall</option>
+    </select>
+  </div>
+  <div class="frow small">
+    <label><input type="checkbox" id="curOnly"> Current season only</label>
+    <span class="muted" id="count"></span>
+    <button class="linkbtn" id="clearBtn">Clear filters</button>
+  </div>
+</section>
+
+<main id="grid" class="grid" aria-live="polite"></main>
+<div id="status" class="status"></div>
+
+<div id="viewer" class="viewer" hidden>
+  <div class="vbar">
+    <button class="btn" id="backBtn">◀ Builds</button>
+    <div class="vtitle" id="vtitle"></div>
+    <a class="btn" id="openWeb" target="_blank" rel="noopener" title="Open on GitHub">↗</a>
+  </div>
+  <iframe id="frame" title="Build guide" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
+</div>
+
+<dialog id="settings">
+  <form method="dialog" class="sform">
+    <h3>Settings</h3>
+    <label>Guide repository (owner/name)<input id="sRepo" placeholder="CaustiSyn/Sanctuary-Architect"></label>
+    <label>Branch<input id="sRef" placeholder="HEAD (default branch)"></label>
+    <label>GitHub token <span class="muted">(only for a private repo; stored on this device)</span><input id="sToken" type="password" autocomplete="off" placeholder="github_pat_…"></label>
+    <label>Theme
+      <select id="sTheme"><option value="dark">Sanctuary (dark)</option><option value="light">Parchment (light)</option></select>
+    </label>
+    <p class="muted small">Diablo IV and its art are trademarks and copyright of Blizzard Entertainment. Sanctuary Architect is an unofficial, non-commercial fan app.</p>
+    <div class="sbtns"><button class="btn" value="cancel">Cancel</button><button class="btn primary" id="sSave" value="save">Save</button></div>
+  </form>
+</dialog>
+
+<dialog id="installDlg">
+  <form method="dialog" class="sform">
+    <h3>Install Sanctuary Architect</h3>
+    <p id="iHere"></p>
+    <ol class="isteps" id="iSteps"></ol>
+    <p class="small">Prefer a native app? <a id="iNative" href="https://github.com/CaustiSyn/Sanctuary-Architect/releases/latest" target="_blank" rel="noopener">Windows, Debian/Ubuntu and Android downloads</a>, with step-by-step instructions on the <a id="iGuide" href="../#install" target="_blank" rel="noopener">install page</a>.</p>
+    <div class="sbtns"><button class="btn primary" value="ok">Got it</button></div>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

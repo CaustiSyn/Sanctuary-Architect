@@ -1,0 +1,20 @@
+[package]
+name = "sanctuary-architect"
+version = "0.1.0"
+description = "Diablo 4 build guide browser. Unofficial fan app."
+edition = "2021"
+
+[lib]
+name = "sanctuary_architect_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+
+[profile.release]
+lto = true
+opt-level = "s"
+strip = true

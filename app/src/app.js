@@ -1,0 +1,333 @@
+/* Sanctuary Architect: guide browser.
+ * Guides live in the GitHub repo (guides/index.json + guides/<class>/<slug>.html).
+ * Load order for everything: live repo -> on-device cache -> copy bundled with the app.
+ */
+(function () {
+  "use strict";
+
+  var DEFAULTS = { repo: "CaustiSyn/Sanctuary-Architect", ref: "HEAD", token: "", theme: "dark" };
+  var TYPES = [
+    ["Leveling", "Leveling"], ["Endgame", "All Endgame"], ["Overall", "Overall"],
+    ["Speedfarming", "Speedfarm"], ["Bossing", "Bossing"], ["Endgame Push", "Pit Push"]
+  ];
+  var TIERS = ["S+", "S", "A+", "A", "B+", "B", "C", "D"];
+  var TIER_CHIPS = [["S", ["S+", "S"]], ["A", ["A+", "A"]], ["B", ["B+", "B"]], ["C/D", ["C", "D"]]];
+  var FOCUS = { "Speedfarming": "speedfarming", "Bossing": "bossing", "Endgame Push": "pushing", "Overall": "overall", "Leveling": "overall" };
+
+  var cfg = loadCfg();
+  var state = { index: null, classes: {}, crests: {}, f: { cls: new Set(), type: new Set(), tier: new Set() }, source: "" };
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------------- storage ---------------- */
+  function loadCfg() {
+    var c = Object.assign({}, DEFAULTS);
+    try { Object.assign(c, JSON.parse(localStorage.getItem("sa-cfg") || "{}")); } catch (e) {}
+    return c;
+  }
+  function saveCfg() { try { localStorage.setItem("sa-cfg", JSON.stringify(cfg)); } catch (e) {} }
+
+  var dbp = null;
+  function db() {
+    if (dbp) return dbp;
+    dbp = new Promise(function (res, rej) {
+      try {
+        var r = indexedDB.open("sanctuary-architect", 1);
+        r.onupgradeneeded = function () { r.result.createObjectStore("kv"); };
+        r.onsuccess = function () { res(r.result); };
+        r.onerror = function () { rej(r.error); };
+      } catch (e) { rej(e); }
+    });
+    return dbp;
+  }
+  function cacheGet(k) {
+    return db().then(function (d) {
+      return new Promise(function (res) {
+        var q = d.transaction("kv").objectStore("kv").get(k);
+        q.onsuccess = function () { res(q.result); }; q.onerror = function () { res(undefined); };
+      });
+    }).catch(function () { return undefined; });
+  }
+  function cachePut(k, v) {
+    return db().then(function (d) {
+      return new Promise(function (res) {
+        var t = d.transaction("kv", "readwrite"); t.objectStore("kv").put(v, k);
+        t.oncomplete = res; t.onerror = res;
+      });
+    }).catch(function () {});
+  }
+
+  /* ---------------- network ---------------- */
+  function remoteUrl(path) {
+    var ref = cfg.ref || "HEAD";
+    if (cfg.token) return "https://api.github.com/repos/" + cfg.repo + "/contents/" + path + "?ref=" + encodeURIComponent(ref);
+    return "https://raw.githubusercontent.com/" + cfg.repo + "/" + ref + "/" + path + "?t=" + Date.now();
+  }
+  function fetchRemote(path) {
+    var opts = { cache: "no-store" };
+    if (cfg.token) opts.headers = { "Authorization": "Bearer " + cfg.token, "Accept": "application/vnd.github.raw" };
+    return fetch(remoteUrl(path), opts).then(function (r) {
+      if (!r.ok) throw new Error(path + ": HTTP " + r.status);
+      return r.text();
+    });
+  }
+  function fetchBundled(path) {
+    return fetch("bundled/" + path).then(function (r) { if (!r.ok) throw new Error("not bundled"); return r.text(); });
+  }
+  /* live -> cache -> bundled; caches live results */
+  function load(path, key) {
+    key = key || path;
+    return fetchRemote(path).then(function (t) { cachePut(key, t); return { text: t, from: "live" }; })
+      .catch(function (err) {
+        return cacheGet(key).then(function (t) {
+          if (t) return { text: t, from: "cache", err: err };
+          return fetchBundled(path).then(function (b) { return { text: b, from: "bundled", err: err }; });
+        });
+      });
+  }
+
+  /* ---------------- data ---------------- */
+  function refresh() {
+    $("refreshBtn").classList.add("spin");
+    status("Loading guides…");
+    return Promise.all([
+      load("guides/index.json"),
+      load("skill/assets/classes.json").catch(function () { return { text: "{}" }; }),
+      load("skill/assets/crests.json").catch(function () { return { text: "{}" }; })
+    ]).then(function (r) {
+      state.index = JSON.parse(r[0].text);
+      state.classes = JSON.parse(r[1].text);
+      state.crests = JSON.parse(r[2].text);
+      state.source = r[0].from;
+      if (r[0].err) console.warn(r[0].err);
+      buildFilters();
+      render();
+    }).catch(function (e) {
+      status("Could not load guides. Check your connection or the repository in Settings. (" + e.message + ")");
+    }).finally(function () { $("refreshBtn").classList.remove("spin"); });
+  }
+
+  function cur() { return (state.index && state.index.current_season) || {}; }
+  function isCurrent(g) {
+    var c = cur(); if (!c.season_number || !g.season_number) return true;
+    if (g.season_number >= c.season_number) return true;
+    /* before the new season launches, last season's guides still count as current */
+    return c.starts && Date.now() < Date.parse(c.starts) && c.previous && g.season_number >= c.previous.season_number;
+  }
+  function clsInfo(name) { return state.classes[name] || state.classes._default || { color: "#c9a15a", color2: "#3b2a21", crest: "diamond" }; }
+  function tierRank(g) { var i = TIERS.indexOf(String(g || "").trim()); return i < 0 ? 99 : i; }
+  function tierLetter(g) { var l = String(g || "").charAt(0).toUpperCase(); return "SABCD".indexOf(l) > -1 ? l : "D"; }
+  function gradeFor(g) { var k = $("tierFor").value; return k === "focus" ? g.tier : (g.grades || {})[k]; }
+
+  /* ---------------- filters ---------------- */
+  function chip(label, pressed, color, onClick) {
+    var b = document.createElement("button");
+    b.className = "chip"; b.type = "button"; b.setAttribute("aria-pressed", pressed ? "true" : "false");
+    if (color) { b.style.setProperty("--c", color); b.innerHTML = '<span class="dot"></span>'; }
+    b.appendChild(document.createTextNode(label));
+    b.onclick = function () { onClick(); b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true"); render(); };
+    return b;
+  }
+  function toggle(set, v) { if (set.has(v)) set.delete(v); else set.add(v); }
+  function buildFilters() {
+    var names = Object.keys(state.classes).filter(function (k) { return k.charAt(0) !== "_"; });
+    (state.index.guides || []).forEach(function (g) { if (names.indexOf(g["class"]) < 0) names.push(g["class"]); });
+    var fc = $("fClass"); fc.innerHTML = "";
+    names.forEach(function (n) { fc.appendChild(chip(n, state.f.cls.has(n), clsInfo(n).color, function () { toggle(state.f.cls, n); })); });
+    var ft = $("fType"); ft.innerHTML = "";
+    TYPES.forEach(function (t) { ft.appendChild(chip(t[1], state.f.type.has(t[0]), null, function () { toggle(state.f.type, t[0]); })); });
+    var fr = $("fTier"); fr.innerHTML = "";
+    TIER_CHIPS.forEach(function (t) {
+      fr.appendChild(chip(t[0], state.f.tier.has(t[0]), getComputedStyle(document.documentElement).getPropertyValue("--tier-" + t[1][1].charAt(0)).trim(), function () { toggle(state.f.tier, t[0]); }));
+    });
+    var c = cur();
+    $("seasonPill").textContent = c.season_number ? "Season " + c.season_number + (c.season_name ? ": " + c.season_name : "") + (c.patch ? " · " + c.patch : "") : "";
+  }
+
+  function matches(g, words) {
+    var f = state.f;
+    if (f.cls.size && !f.cls.has(g["class"])) return false;
+    if (f.type.size) {
+      var types = g.types || [g.purpose];
+      var ok = Array.from(f.type).some(function (t) {
+        return t === "Endgame" ? types.some(function (x) { return x !== "Leveling"; }) : types.indexOf(t) > -1;
+      });
+      if (!ok) return false;
+    }
+    if (f.tier.size) {
+      var gr = gradeFor(g);
+      var okT = TIER_CHIPS.some(function (t) { return f.tier.has(t[0]) && t[1].indexOf(String(gr || "").trim()) > -1; });
+      if (!okT) return false;
+    }
+    if ($("curOnly").checked && !isCurrent(g)) return false;
+    if (words.length) {
+      var hay = [g.build_name, g["class"], g.archetype, g.purpose, g.tagline, (g.types || []).join(" "), (g.keywords || []).join(" "), g.season].join(" ").toLowerCase();
+      if (!words.every(function (w) { return hay.indexOf(w) > -1; })) return false;
+    }
+    return true;
+  }
+
+  /* ---------------- render ---------------- */
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function crestSvg(k) { return '<svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">' + (state.crests[k] || state.crests.diamond || "") + "</svg>"; }
+  function status(t) { $("status").textContent = t || ""; }
+
+  function render() {
+    if (!state.index) return;
+    var words = $("q").value.toLowerCase().split(/\s+/).filter(Boolean);
+    var list = (state.index.guides || []).filter(function (g) { return matches(g, words); });
+    var sort = $("sort").value;
+    list.sort(function (a, b) {
+      if (sort === "updated") return String(b.updated).localeCompare(String(a.updated));
+      if (sort === "class") return a["class"].localeCompare(b["class"]) || tierRank(gradeFor(a)) - tierRank(gradeFor(b));
+      if (sort === "name") return a.build_name.localeCompare(b.build_name);
+      return tierRank(gradeFor(a)) - tierRank(gradeFor(b)) || String(b.updated).localeCompare(String(a.updated));
+    });
+    var total = (state.index.guides || []).length;
+    $("count").textContent = list.length + " of " + total + " build" + (total === 1 ? "" : "s");
+    var grid = $("grid");
+    if (!list.length) {
+      grid.innerHTML = '<div class="empty">' + (total ? "No builds match these filters." : "No guides in the repository yet.") + "</div>";
+    } else {
+      grid.innerHTML = list.map(cardHtml).join("");
+    }
+    var src = { live: "", cache: "Offline: showing guides saved on this device.", bundled: "Offline: showing guides bundled with the app." }[state.source] || "";
+    status(src);
+  }
+
+  function cardHtml(g) {
+    var c = clsInfo(g["class"]), gr = gradeFor(g) || "–";
+    var outdated = !isCurrent(g);
+    var tags = (g.types || [g.purpose]).map(function (t, i) {
+      var lbl = t === "Endgame Push" ? "Pit Push" : t;
+      return '<span class="tag' + (i === 0 ? " focus" : "") + '">' + esc(lbl) + "</span>";
+    }).join("");
+    if (g.demo) tags += '<span class="tag warn">Demo</span>';
+    if (outdated) tags += '<span class="tag warn">Outdated: S' + esc(g.season_number) + "</span>";
+    var grades = [["speedfarming", "Farm"], ["bossing", "Boss"], ["pushing", "Push"], ["overall", "Overall"]].map(function (k) {
+      var v = (g.grades || {})[k[0]] || "–";
+      return "<div>" + k[1] + '<b style="color:var(--tier-' + tierLetter(v) + ')">' + esc(v) + "</b></div>";
+    }).join("");
+    var portrait = '<div class="portrait"><div class="frame">' +
+      (c.portrait_url ? '<img src="' + esc(c.portrait_url) + '" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()">' : "") +
+      "</div>" + (c.portrait_url ? "" : crestSvg(c.crest)) + "</div>";
+    return '<button class="card" type="button" data-id="' + esc(g.id) + '" style="--c:' + esc(c.color) + ";--c2:" + esc(c.color2 || "#222") + '">' +
+      '<div class="banner"><div class="cls">' + esc(g["class"]) + (g.archetype ? " · " + esc(g.archetype) : "") + "</div><h3>" + esc(g.build_name) + "</h3>" + portrait +
+      '<div class="tierbadge" style="--tc:var(--tier-' + tierLetter(gr) + ')"><span>' + esc(gr) + "</span></div></div>" +
+      '<div class="body"><div class="tags">' + tags + "</div>" +
+      (g.tagline ? '<div class="tagline">' + esc(g.tagline.replace(/\*\*/g, "")) + "</div>" : "") +
+      '<div class="meta">' + esc(g.season) + (g.patch ? " · " + esc(g.patch) : "") + " · updated " + esc(g.updated) + "</div>" +
+      '<div class="grades">' + grades + "</div></div></button>";
+  }
+
+  /* ---------------- viewer ---------------- */
+  function openGuide(id, push) {
+    var g = (state.index.guides || []).filter(function (x) { return x.id === id; })[0];
+    if (!g) { status("That guide is not in the index yet."); return; }
+    $("vtitle").textContent = g.build_name + " · " + g["class"];
+    $("openWeb").href = "https://github.com/" + cfg.repo + "/blob/" + (cfg.ref === "HEAD" ? "HEAD" : cfg.ref) + "/" + g.path;
+    $("frame").srcdoc = '<p style="font-family:serif;color:#9b8a74;padding:20px">Loading…</p>';
+    $("viewer").hidden = false;
+    if (push !== false) history.pushState({ guide: id }, "", "#guide=" + encodeURIComponent(id));
+    load(g.path, "guide:" + g.id + "@" + g.updated).then(function (r) {
+      var html = r.text;
+      /* carry the app theme into the guide */
+      var theme = cfg.theme === "light" ? "light" : "dark";
+      html = html.replace('<html lang="en" data-theme="dark">', '<html lang="en" data-theme="' + theme + '">');
+      $("frame").srcdoc = html;
+    }).catch(function (e) {
+      $("frame").srcdoc = '<p style="font-family:serif;color:#c9302a;padding:20px">Could not load this guide (' + esc(e.message) + ").</p>";
+    });
+  }
+  function closeGuide() { $("viewer").hidden = true; $("frame").srcdoc = ""; }
+
+  window.addEventListener("message", function (e) {
+    var d = e.data || {};
+    if (d.type === "sb-open-guide" && d.id) openGuide(d.id);
+  });
+  window.addEventListener("popstate", function (e) {
+    if (e.state && e.state.guide) openGuide(e.state.guide, false); else closeGuide();
+  });
+
+  /* ---------------- wiring ---------------- */
+  function applyTheme() { document.documentElement.setAttribute("data-theme", cfg.theme === "light" ? "light" : "dark"); }
+  $("grid").addEventListener("click", function (e) { var c = e.target.closest(".card"); if (c) openGuide(c.getAttribute("data-id")); });
+  $("backBtn").onclick = function () { if (history.state && history.state.guide) history.back(); else closeGuide(); };
+  $("q").addEventListener("input", render);
+  $("sort").onchange = render;
+  $("tierFor").onchange = render;
+  $("curOnly").onchange = render;
+  $("clearBtn").onclick = function () {
+    state.f.cls.clear(); state.f.type.clear(); state.f.tier.clear(); $("q").value = ""; $("curOnly").checked = false;
+    buildFilters(); render();
+  };
+  $("refreshBtn").onclick = refresh;
+  $("settingsBtn").onclick = function () {
+    $("sRepo").value = cfg.repo; $("sRef").value = cfg.ref === "HEAD" ? "" : cfg.ref; $("sToken").value = cfg.token; $("sTheme").value = cfg.theme;
+    $("settings").showModal();
+  };
+  $("settings").addEventListener("close", function () {
+    if ($("settings").returnValue !== "save") return;
+    cfg.repo = ($("sRepo").value || DEFAULTS.repo).trim().replace(/^https?:\/\/github\.com\//, "").replace(/\/$/, "");
+    cfg.ref = ($("sRef").value || "HEAD").trim();
+    cfg.token = $("sToken").value.trim();
+    cfg.theme = $("sTheme").value;
+    saveCfg(); applyTheme(); refresh();
+  });
+
+  /* Install button (web app / PWA). Shown in any browser; hidden inside the Tauri apps and
+     when already running as an installed app. Uses the browser's install prompt when it has
+     one, otherwise shows step-by-step instructions for this browser. */
+  var deferredInstall = null;
+  var isTauri = !!(window.__TAURI_INTERNALS__ || window.__TAURI__);
+  var standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+  $("installBtn").hidden = isTauri || standalone;
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferredInstall = e; if (!isTauri) $("installBtn").hidden = false; });
+  window.addEventListener("appinstalled", function () { $("installBtn").hidden = true; deferredInstall = null; });
+  function installSteps() {
+    var ua = navigator.userAgent;
+    var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    var android = /Android/i.test(ua), firefox = /Firefox|FxiOS/i.test(ua);
+    var safari = /Safari/i.test(ua) && !/Chrome|Chromium|CriOS|Edg|OPR|Firefox|FxiOS/i.test(ua);
+    if (ios) return ["On iPhone or iPad", safari ? [
+      "Tap the <b>Share</b> button (square with an arrow) in Safari's toolbar.",
+      "Scroll down and tap <b>Add to Home Screen</b>.",
+      "Tap <b>Add</b>, then open Sanctuary Architect from your home screen."] : [
+      "Open this page in <b>Safari</b> (other iOS browsers may not offer Add to Home Screen).",
+      "Tap <b>Share</b>, then <b>Add to Home Screen</b>, then <b>Add</b>."]];
+    if (safari) return ["In Safari on Mac", [
+      "Choose <b>File → Add to Dock</b> (Safari 17 or newer).",
+      "Click <b>Add</b>. Sanctuary Architect now opens from the Dock in its own window."]];
+    if (firefox && android) return ["In Firefox for Android", [
+      "Tap the <b>⋮</b> menu.", "Tap <b>Install</b> (or <b>Add to Home screen</b>), then confirm."]];
+    if (firefox) return ["In Firefox", [
+      "Firefox on desktop cannot install web apps. Bookmark this page, or open it in Chrome or Edge and press Install.",
+      "Or download the native app for your system using the link below."]];
+    if (android) return ["On Android", [
+      "Tap the browser's <b>⋮</b> menu.", "Tap <b>Install app</b> or <b>Add to Home screen</b>, then <b>Install</b>.",
+      "Open Sanctuary Architect from your home screen or app drawer."]];
+    return ["In Chrome, Edge or Brave", [
+      "Click the <b>install icon</b> at the right end of the address bar, or open the browser menu and choose <b>Install Sanctuary Architect</b> (Edge: <b>Apps → Install this site as an app</b>).",
+      "Click <b>Install</b> to confirm. It opens in its own window and gets a Start menu / dock icon.",
+      "If you see no install option, it is already installed: open it from your apps."]];
+  }
+  $("installBtn").onclick = function () {
+    if (deferredInstall) {
+      deferredInstall.prompt();
+      deferredInstall.userChoice.then(function (r) { deferredInstall = null; if (r && r.outcome === "accepted") $("installBtn").hidden = true; });
+      return;
+    }
+    var st = installSteps();
+    $("iHere").textContent = st[0] + ":";
+    $("iSteps").innerHTML = st[1].map(function (x) { return "<li>" + x + "</li>"; }).join("");
+    var rel = "https://github.com/" + (cfg.repo || DEFAULTS.repo) + "/releases/latest";
+    $("iNative").href = rel;
+    $("installDlg").showModal();
+  };
+  try { if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js"); } catch (e) {}
+
+  applyTheme();
+  refresh().then(function () {
+    var m = /#guide=([^&]+)/.exec(location.hash);
+    if (m && state.index) openGuide(decodeURIComponent(m[1]), false);
+  });
+})();

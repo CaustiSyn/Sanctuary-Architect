@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Layout Preview: Leveling · Warlock · Season 16: Season of Tyrael&#x27;s Gambit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ---------- Theme tokens (light = parchment, dark = Sanctuary) ---------- */
+:root{
+  --bg:#ece2cc; --bg2:#e3d6b9; --panel:#f6efdf; --panel2:#efe5cf; --border:#c4ad83; --border-strong:#9c7f4f;
+  --text:#2a1d14; --muted:#6c5842; --accent:#8e1b14; --accent-soft:rgba(142,27,20,.10); --gold:#8a6420; --gold-bright:#a57a26;
+  --ember:rgba(178,60,20,.10); --shadow:0 2px 10px rgba(60,40,20,.15);
+  --r-leg:#b35d0a; --r-uni:#8a6a2a; --r-myth:#6d3fc4; --r-rare:#8a7a00; --r-skill:#2e6a93; --r-rune:#3d7a36; --r-glyph:#a2492a;
+  --tier-S:#8e1b14; --tier-A:#b35d0a; --tier-B:#8a7a00; --tier-C:#4f6a7a; --tier-D:#6c5842;
+  --font-head:"Cinzel","Trajan Pro","Palatino Linotype",Palatino,Georgia,serif;
+  --font-body:"Alegreya Sans","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0a0807; --bg2:#120d0b; --panel:#17110e; --panel2:#1f1612; --border:#3b2a21; --border-strong:#6b4a2c;
+    --text:#ddd0ba; --muted:#9b8a74; --accent:#c9302a; --accent-soft:rgba(201,48,42,.12); --gold:#c9a15a; --gold-bright:#e6c07a;
+    --ember:rgba(201,60,20,.16); --shadow:0 4px 18px rgba(0,0,0,.55);
+    --r-leg:#f08a2b; --r-uni:#d4b574; --r-myth:#b995ff; --r-rare:#e8d84e; --r-skill:#86bde0; --r-rune:#9fd39a; --r-glyph:#e8957a;
+    --tier-S:#d6392f; --tier-A:#f08a2b; --tier-B:#d8c63f; --tier-C:#7fa6ba; --tier-D:#8a7a66;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --h1-shadow:0 2px 0 rgba(0,0,0,.6),0 0 24px rgba(201,48,42,.25);
+  --bg:#0a0807; --bg2:#120d0b; --panel:#17110e; --panel2:#1f1612; --border:#3b2a21; --border-strong:#6b4a2c;
+  --text:#ddd0ba; --muted:#9b8a74; --accent:#c9302a; --accent-soft:rgba(201,48,42,.12); --gold:#c9a15a; --gold-bright:#e6c07a;
+  --ember:rgba(201,60,20,.16); --shadow:0 4px 18px rgba(0,0,0,.55);
+  --r-leg:#f08a2b; --r-uni:#d4b574; --r-myth:#b995ff; --r-rare:#e8d84e; --r-skill:#86bde0; --r-rune:#9fd39a; --r-glyph:#e8957a;
+  --tier-S:#d6392f; --tier-A:#f08a2b; --tier-B:#d8c63f; --tier-C:#7fa6ba; --tier-D:#8a7a66;
+  color-scheme:dark;
+}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:17px;line-height:1.55;
+  background-image:radial-gradient(ellipse at 50% -10%,var(--ember),transparent 60%);background-attachment:fixed}
+a{color:var(--gold-bright)}
+img{max-width:100%}
+h1,h2,h3,h4{font-family:var(--font-head);letter-spacing:.04em;margin:0 0 .5em;line-height:1.2}
+b,strong{color:var(--gold-bright);font-weight:700}
+.muted{color:var(--muted)}
+
+/* ---------- Top bar ---------- */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;display:flex;align-items:center;gap:12px;padding:10px 18px;
+  background:linear-gradient(180deg,var(--bg2),var(--bg));border-bottom:1px solid var(--border-strong);box-shadow:var(--shadow)}
+.brand{font-family:var(--font-head);font-weight:900;letter-spacing:.16em;font-size:15px;color:var(--gold);text-transform:uppercase;white-space:nowrap}
+.brand span{color:var(--accent)}
+.topbar .spacer{flex:1}
+.pill{font-family:var(--font-head);font-size:12px;letter-spacing:.08em;padding:4px 10px;border:1px solid var(--border-strong);border-radius:2px;color:var(--gold);background:var(--panel);white-space:nowrap}
+.btn{font-family:var(--font-head);font-size:12px;letter-spacing:.08em;padding:6px 12px;cursor:pointer;color:var(--text);
+  background:var(--panel2);border:1px solid var(--border-strong);border-radius:2px}
+.btn:hover{border-color:var(--gold);color:var(--gold-bright)}
+#menuBtn{display:none}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;padding:34px 22px 26px;border-bottom:1px solid var(--border);overflow:hidden;
+  background:radial-gradient(ellipse at 20% 0%,var(--ember),transparent 55%),linear-gradient(180deg,var(--bg2),var(--bg))}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),var(--gold),var(--accent),transparent)}
+.hero-inner{max-width:1240px;margin:0 auto}
+.eyebrow{font-family:var(--font-head);color:var(--accent);letter-spacing:.2em;font-size:13px;text-transform:uppercase}
+.hero h1{font-size:clamp(28px,5vw,48px);font-weight:900;color:var(--gold-bright);text-shadow:var(--h1-shadow,none);margin:.15em 0 .25em}
+.hero .sub{color:var(--muted);max-width:820px}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 20px}
+.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:860px}
+.tier{background:var(--panel);border:1px solid var(--border);outline:1px solid var(--border);outline-offset:-5px;padding:12px 12px 10px;text-align:center}
+.tier .lbl{font-family:var(--font-head);font-size:12px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.tier .grade{font-family:var(--font-head);font-weight:900;font-size:36px;line-height:1.1}
+.tier .note{font-size:13px;color:var(--muted)}
+.tier.focus{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.tier.focus .lbl::after{content:" ◆";color:var(--gold)}
+
+/* ---------- Class banner (colour-coded per class) ---------- */
+.hero.banner{background:
+  radial-gradient(ellipse at 85% 30%,color-mix(in srgb,var(--cls) 38%,transparent),transparent 60%),
+  linear-gradient(115deg,color-mix(in srgb,var(--cls2) 85%,var(--bg)) 0%,var(--bg2) 55%,var(--bg) 100%);
+  border-bottom:1px solid var(--cls)}
+.hero.banner::after{background:linear-gradient(90deg,transparent,var(--cls),var(--gold),var(--cls),transparent)}
+.hero.banner .eyebrow{color:var(--cls)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:center}
+.portrait{width:200px;height:200px;position:relative;flex:none}
+.portrait .frame{position:absolute;inset:15%;border:2px solid var(--cls);outline:1px solid var(--gold);outline-offset:-8px;transform:rotate(45deg);
+  background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--cls) 35%,transparent),var(--panel2));box-shadow:0 0 30px color-mix(in srgb,var(--cls) 40%,transparent);overflow:hidden}
+.portrait img{position:absolute;inset:-22%;width:144%;height:144%;object-fit:cover;transform:rotate(-45deg)}
+.portrait svg{position:absolute;left:30%;top:30%;width:40%;height:40%;color:var(--cls);filter:drop-shadow(0 0 8px color-mix(in srgb,var(--cls) 70%,transparent))}
+.class-chip{display:inline-block;width:10px;height:10px;background:var(--cls);transform:rotate(45deg);margin-right:8px;vertical-align:1px}
+@media (max-width:640px){.hero-grid{grid-template-columns:1fr}.portrait{width:130px;height:130px;order:-1;margin:0}}
+
+/* ---------- Tooltips ---------- */
+.tip{cursor:help;text-decoration:underline dotted color-mix(in srgb,currentColor 55%,transparent);text-underline-offset:3px}
+#tipbox{position:fixed;z-index:100;max-width:320px;padding:10px 12px;background:var(--panel);color:var(--text);border:1px solid var(--border-strong);
+  outline:1px solid var(--border);outline-offset:-4px;box-shadow:0 8px 28px rgba(0,0,0,.5);font-size:14px;line-height:1.4;pointer-events:none;opacity:0;transition:opacity .08s}
+#tipbox.on{opacity:1}
+#tipbox .tt{font-family:var(--font-head);font-weight:700;font-size:14px;margin-bottom:4px;display:block}
+#tipbox .tk{font-family:var(--font-head);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px}
+
+/* transition card */
+.handoff{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;margin:6px 0 12px}
+.handoff .end{background:var(--panel2);border:1px solid var(--border-strong);padding:12px 14px}
+.handoff .end .k{font-family:var(--font-head);font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;display:block}
+.handoff .end .v{font-family:var(--font-head);color:var(--gold-bright);font-size:16px}
+.handoff .arrow{font-family:var(--font-head);color:var(--cls,var(--accent));font-size:26px}
+@media (max-width:640px){.handoff{grid-template-columns:1fr}.handoff .arrow{transform:rotate(90deg);justify-self:center}}
+.btn.go{display:inline-block;text-decoration:none;margin-top:6px;border-color:var(--cls,var(--gold))}
+
+/* ---------- Layout ---------- */
+.layout{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:26px;padding:24px 18px 60px}
+.sidebar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 66px);align-self:start;max-height:calc(100vh - 90px);overflow:auto;
+  background:var(--panel);border:1px solid var(--border);padding:14px 0}
+.sidebar h3{font-size:13px;color:var(--gold);letter-spacing:.18em;padding:0 16px;margin-bottom:8px}
+.toc{list-style:none;margin:0;padding:0}
+.toc>li>a{display:flex;gap:10px;align-items:baseline;padding:8px 16px;text-decoration:none;color:var(--text);font-family:var(--font-head);font-size:14px;letter-spacing:.04em;border-left:3px solid transparent}
+.toc>li>a .num{color:var(--accent);font-weight:700;min-width:22px}
+.toc>li>a:hover{background:var(--accent-soft)}
+.toc>li.active>a{border-left-color:var(--accent);background:var(--accent-soft);color:var(--gold-bright)}
+.subtoc{list-style:none;margin:0 0 6px;padding:0 0 0 48px}
+.subtoc a{display:block;padding:3px 10px 3px 0;font-size:14px;color:var(--muted);text-decoration:none}
+.subtoc a:hover{color:var(--gold-bright)}
+
+main{min-width:0}
+.page-title{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--border-strong);padding-bottom:10px;margin-bottom:18px}
+.page-title .num{font-family:var(--font-head);font-weight:900;color:var(--accent);font-size:28px}
+.page-title h2{font-size:clamp(22px,3.2vw,30px);margin:0;color:var(--gold-bright)}
+
+.card{background:var(--panel);border:1px solid var(--border);padding:18px 20px;margin-bottom:18px;box-shadow:var(--shadow);position:relative}
+.card::before{content:"";position:absolute;inset:4px;border:1px solid var(--border);pointer-events:none;opacity:.6}
+.card>h3{font-size:18px;color:var(--gold);display:flex;align-items:center;gap:10px}
+.card>h3::before{content:"";width:9px;height:9px;background:var(--accent);transform:rotate(45deg);flex:none}
+.card p{margin:.4em 0 .8em}
+.callout{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 14px;margin:10px 0}
+.callout.gold{border-left-color:var(--gold)}
+
+/* tags / tokens */
+.t-leg{color:var(--r-leg);font-weight:700}.t-uni{color:var(--r-uni);font-weight:700}.t-myth{color:var(--r-myth);font-weight:700}
+.t-rare{color:var(--r-rare);font-weight:700}.t-skill{color:var(--r-skill);font-weight:700}.t-rune{color:var(--r-rune);font-weight:700}.t-glyph{color:var(--r-glyph);font-weight:700}
+.tag{display:inline-block;font-size:12px;font-family:var(--font-head);letter-spacing:.06em;padding:2px 7px;margin:2px 4px 2px 0;border:1px solid var(--border-strong);background:var(--panel2);color:var(--muted)}
+.tag.ga{border-color:var(--gold);color:var(--gold-bright)}
+
+/* tables */
+.tbl-wrap{overflow-x:auto;margin:6px 0 4px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{font-family:var(--font-head);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);text-align:left;padding:8px 10px;border-bottom:1px solid var(--border-strong);background:var(--panel2)}
+td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+tr:hover td{background:var(--accent-soft)}
+
+/* skill bar */
+.skillbar{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0 4px}
+.slot{width:118px;text-align:center;overflow-wrap:break-word}
+.slot .icon{width:60px;height:60px;margin:14px auto 20px;display:grid;place-items:center;font-family:var(--font-head);font-weight:900;font-size:22px;color:var(--gold-bright);
+  background:radial-gradient(circle at 50% 35%,var(--accent-soft),var(--panel2));border:2px solid var(--border-strong);outline:1px solid var(--gold);outline-offset:-6px;transform:rotate(45deg)}
+.slot .icon span{transform:rotate(-45deg)}
+.slot .key{font-family:var(--font-head);font-size:11px;color:var(--accent);letter-spacing:.1em}
+.slot .nm{font-size:13px;line-height:1.25}
+
+/* rotation */
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:8px 0 8px 46px;border-bottom:1px dashed var(--border)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:7px;width:30px;height:30px;display:grid;place-items:center;font-family:var(--font-head);font-weight:700;
+  color:var(--bg);background:var(--accent);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+
+/* paragon */
+.boards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.board{background:var(--panel2);border:1px solid var(--border-strong);padding:14px;position:relative}
+.board .ord{position:absolute;top:-1px;right:-1px;background:var(--accent);color:#fff;font-family:var(--font-head);font-weight:700;padding:2px 9px;font-size:13px}
+.board h4{font-size:15px;color:var(--gold-bright);margin-bottom:8px;padding-right:30px}
+.board .row{font-size:14px;margin:3px 0}
+.board .row .k{color:var(--muted);font-family:var(--font-head);font-size:11px;letter-spacing:.08em;text-transform:uppercase;display:block}
+
+/* gear */
+.gear{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.gslot{background:var(--panel2);border:1px solid var(--border);border-top:3px solid var(--border-strong);padding:12px 14px}
+.gslot.leg{border-top-color:var(--r-leg)}.gslot.uni{border-top-color:var(--r-uni)}.gslot.myth{border-top-color:var(--r-myth)}.gslot.rare{border-top-color:var(--r-rare)}
+.gslot .sl{font-family:var(--font-head);font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.gslot .it{font-family:var(--font-head);font-weight:700;font-size:16px;margin:2px 0 6px}
+.gslot .pw{font-size:14px;margin-bottom:8px}
+.gslot .sub{font-family:var(--font-head);font-size:11px;letter-spacing:.08em;color:var(--gold);margin-top:6px;text-transform:uppercase}
+.gslot ul{margin:2px 0;padding-left:18px;font-size:14px}
+
+/* priority list */
+.prio{counter-reset:p;list-style:none;padding:0;margin:0}
+.prio li{counter-increment:p;display:grid;grid-template-columns:40px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)}
+.prio li::before{content:counter(p);font-family:var(--font-head);font-weight:900;font-size:22px;color:var(--accent);text-align:center}
+
+/* timeline */
+.timeline{position:relative;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--gold))}
+.tl{position:relative;margin-bottom:16px}
+.tl::before{content:"";position:absolute;left:-23px;top:8px;width:12px;height:12px;background:var(--gold);transform:rotate(45deg);border:2px solid var(--bg)}
+.tl h4{color:var(--gold-bright);font-size:16px;margin-bottom:2px}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pros li::marker{content:"✦  ";color:var(--gold)}
+.cons li::marker{content:"✖  ";color:var(--accent)}
+
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:26px;border-top:1px solid var(--border-strong);padding-top:16px}
+.pager a{flex:1;text-decoration:none;background:var(--panel);border:1px solid var(--border);padding:12px 14px;color:var(--text)}
+.pager a:hover{border-color:var(--gold)}
+.pager a .d{font-family:var(--font-head);font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;display:block}
+.pager a .n{font-family:var(--font-head);color:var(--gold-bright)}
+.pager a.next{text-align:right}
+
+footer{max-width:1240px;margin:0 auto;padding:18px;color:var(--muted);font-size:13px;border-top:1px solid var(--border);text-align:center}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  #menuBtn{display:inline-block}
+  .sidebar{position:fixed;left:0;top:0;bottom:0;width:min(86vw,320px);max-height:none;z-index:50;transform:translateX(-105%);transition:transform .2s;
+    padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 14px)}
+  body.menu-open .sidebar{transform:none}
+  .scrim{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40}
+  body.menu-open .scrim{display:block}
+  .tiers{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .two{grid-template-columns:1fr}
+  .topbar .pill.hide-sm{display:none}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <button class="btn" id="menuBtn" aria-label="Open index">☰ Index</button>
+  <div class="brand">Sanctuary<span>Architect</span></div>
+  <div class="spacer"></div>
+  <span class="pill hide-sm" id="seasonPill"></span>
+  <button class="btn" id="themeBtn" aria-label="Toggle theme">Theme</button>
+</header>
+
+<section class="hero"><div class="hero-inner" id="hero"></div></section>
+
+<div class="scrim" id="scrim"></div>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Guide index"><h3>INDEX</h3><ul class="toc" id="toc"></ul></nav>
+  <main id="page"></main>
+</div>
+<footer id="foot"></footer>
+
+<script id="build-data" type="application/json">{"meta": {"class": "Warlock", "build_name": "Layout Preview: Leveling", "slug": "demo-layout-preview-leveling", "demo": true, "archetype": "Demo data", "purpose": "Leveling", "season": "Season 16: Season of Tyrael's Gambit", "season_number": 16, "patch": "3.3.0", "updated": "2026-11-29", "difficulty": "n/a", "budget": "n/a", "tagline": "**Demo guide, not a real build.** It exists to preview the banner, tooltips and leveling hand-off. Real guides are generated with the SanctuaryArchitect skill after research."}, "tiers": {"speedfarming": {"grade": "B", "note": "Demo", "reason": "Placeholder grade."}, "bossing": {"grade": "B", "note": "Demo", "reason": "Placeholder grade."}, "pushing": {"grade": "C", "note": "Demo", "reason": "Placeholder grade."}, "overall": {"grade": "B", "note": "Demo", "reason": "Placeholder grade."}}, "overview": {"summary": "This page shows how a generated guide looks in the app. Hover or tap underlined words such as Greater Affix, Lucky Hit, Tempering or The Pit to see tooltips from the shared glossary. Highlighted names like {u:Example Unique} use the guide's own tooltip map.\n\nNothing here is a build recommendation.", "core_mechanic": "Placeholder loop: generator → spender → cooldown.", "strengths": ["Shows the class-coloured banner", "Shows tooltips on items and mechanics"], "weaknesses": ["Contains no real build data"]}, "skills": {"bar": [{"slot": "LMB", "name": "Example Generator", "note": "Generator"}, {"slot": "RMB", "name": "Example Spender", "note": "Spender"}], "rotation": [{"action": "Use {s:Example Generator} to build resource", "detail": "Placeholder step."}]}, "gear": {"uniques": [{"name": "Example Unique", "slot": "Amulet", "priority": "Leveling", "why": "Shows the tooltip on a unique."}]}, "progression": [{"stage": "Campaign", "level_range": "1-25", "focus": "Placeholder: what to do in this band.", "changes": ["Swap A for B at level 15"]}, {"stage": "Torment I", "level_range": "50-60", "focus": "Placeholder: unlock Torment, start Paragon.", "changes": ["Imprint aspects from the Codex of Power"]}], "transition": {"summary": "Every leveling guide ends here: when to stop leveling gear and which endgame build to respec into.", "to": {"build_name": "Recommended endgame build (picked at research time)", "purpose": "Overall"}, "when": "Level 60 with Torment I unlocked (placeholder).", "steps": [{"action": "Respec skills to the endgame bar", "detail": "Placeholder step."}], "alternatives": [{"build_name": "Speedfarm alternative", "purpose": "Speedfarming", "why": "Placeholder row."}]}, "tooltips": {"Example Unique": {"kind": "Unique · Amulet", "text": "Tooltip text for a unique comes from the guide's tooltip map: one or two sentences on what the item does."}, "Example Generator": "Skills get tooltips too.", "Example Spender": "Skills get tooltips too."}, "sources": [{"title": "Maxroll D4", "url": "https://maxroll.gg/d4", "accessed": "2026-11-29", "note": "Cross-check source"}], "confidence_notes": ["Demo guide. Delete it once real guides exist."], "_class": {"color": "#c23a7a", "color2": "#40102a", "crest": "horns", "portrait_url": null}, "_crests": {"axe": "<path d=\"M30 6 L34 6 L34 58 L30 58 Z\"/><path d=\"M34 10 C50 12 58 22 58 32 C50 28 42 28 34 30 Z\"/><path d=\"M30 10 C14 12 6 22 6 32 C14 28 22 28 30 30 Z\"/>", "claw": "<path d=\"M14 54 C12 36 16 20 26 8 C24 24 24 38 28 54 Z\"/><path d=\"M28 56 C28 38 32 20 40 6 C38 24 38 40 40 56 Z\"/><path d=\"M42 56 C44 40 48 26 56 16 C52 30 52 44 52 56 Z\"/>", "skull": "<path d=\"M32 6 C18 6 10 16 10 28 C10 36 14 40 18 42 L18 52 L26 52 L26 46 L30 46 L30 52 L34 52 L34 46 L38 46 L38 52 L46 52 L46 42 C50 40 54 36 54 28 C54 16 46 6 32 6 Z M22 24 C26 24 28 27 28 30 C28 33 26 35 22 35 C19 35 17 33 17 30 C17 27 19 24 22 24 Z M42 24 C45 24 47 27 47 30 C47 33 45 35 42 35 C38 35 36 33 36 30 C36 27 38 24 42 24 Z M32 36 L35 42 L29 42 Z\" fill-rule=\"evenodd\"/>", "daggers": "<path d=\"M12 8 L16 6 L40 44 L36 48 Z\"/><path d=\"M52 8 L48 6 L24 44 L28 48 Z\"/><path d=\"M30 46 L40 40 L46 50 L40 54 Z\"/><path d=\"M34 46 L24 40 L18 50 L24 54 Z\"/>", "orb": "<circle cx=\"32\" cy=\"34\" r=\"14\"/><path d=\"M32 4 C36 12 44 14 44 24 C40 18 36 18 32 20 C28 18 24 18 20 24 C20 14 28 12 32 4 Z\"/><path d=\"M14 52 L50 52 L46 58 L18 58 Z\"/>", "feather": "<path d=\"M48 6 C26 10 14 30 14 50 L18 56 C20 46 24 38 30 32 L26 30 C34 24 40 22 46 22 L40 18 C46 16 50 12 48 6 Z\"/>", "shield": "<path d=\"M32 4 L54 12 C54 34 46 50 32 60 C18 50 10 34 10 12 Z M29 16 L29 26 L20 26 L20 32 L29 32 L29 48 L35 48 L35 32 L44 32 L44 26 L35 26 L35 16 Z\" fill-rule=\"evenodd\"/>", "horns": "<path d=\"M10 6 C10 22 18 30 26 32 L24 26 C18 22 14 16 10 6 Z\"/><path d=\"M54 6 C54 22 46 30 38 32 L40 26 C46 22 50 16 54 6 Z\"/><path d=\"M32 22 L44 34 L32 58 L20 34 Z\"/>", "diamond": "<path d=\"M32 4 L58 32 L32 60 L6 32 Z\"/>"}, "_glossary": {"Greater Affix": "An affix rolled at 1.5x the normal value, marked with a star. Ancestral items can roll up to four.", "Ancestral": "Item quality that drops in higher Torment tiers; can roll Greater Affixes.", "Tempering": "Adds an extra affix to an item from a learned Tempering Manual. Each item has a limited number of temper attempts.", "Masterworking": "Upgrades an item's affixes in ranks; every fourth rank critically boosts one affix, which you can reroll toward a target.", "Paragon": "Post-60 progression: boards of stat nodes, rare nodes, glyph sockets and one Legendary Node per board.", "Glyph": "Socketed into a Paragon board; grants a bonus scaled by stats in its radius. Levelled in the Pit.", "Legendary Node": "The large node on each Paragon board with a unique build-defining effect.", "The Pit": "Timed endgame dungeon with numbered tiers; the main 'push' benchmark and where glyphs are levelled.", "Pit": "Timed endgame dungeon with numbered tiers; the main 'push' benchmark and where glyphs are levelled.", "Helltide": "Open-world event zone with boosted enemies, Aberrant Cinders and Tortured Gift chests.", "Nightmare Dungeon": "Dungeon run with a Sigil that adds affixes; rewards glyph XP and Masterworking materials.", "Torment": "Difficulty tiers (Torment I-IV) above Penitent; higher tiers raise loot quality and enemy health.", "Uber Boss": "Top-tier lair bosses that drop Mythic Uniques; summoned with boss materials.", "Mythic Unique": "The rarest item tier; each has a powerful effect and can roll multiple Greater Affixes.", "Unique": "Fixed-name item with a special power not available as an aspect.", "Legendary Aspect": "A legendary power that can be extracted and imprinted onto gear; stored in the Codex of Power.", "Codex of Power": "Your collection of unlocked aspects, usable at the Occultist.", "Occultist": "NPC for imprinting aspects, enchanting (rerolling) an affix and socketing.", "Lucky Hit": "A chance-on-hit roll scaled by a skill's Lucky Hit Chance; many effects trigger from it.", "Overpower": "Periodic bonus damage that scales with your current Life and Fortify.", "Vulnerable": "Debuff that makes enemies take 20% increased damage, plus any Vulnerable bonuses.", "Critical Strike": "A hit that deals bonus damage based on Critical Strike Damage.", "Fortify": "A secondary Life pool that grants Damage Reduction while Fortified.", "Barrier": "Absorbs incoming damage before Life.", "Damage Reduction": "Percentage reduction to incoming damage; stacks multiplicatively.", "Armor": "Reduces physical damage taken, up to the cap for your Torment tier.", "Resistance": "Reduces elemental damage of that type; capped per Torment tier.", "Cooldown Reduction": "Shortens skill cooldowns; often a breakpoint stat for ultimate uptime.", "Resource Generation": "Increases how much of your class resource you gain.", "Crowd Control": "Stun, Freeze, Immobilise, Slow, Knock Down and similar effects.", "Unstoppable": "Immune to crowd control and removes existing CC.", "Talisman": "Lord of Hatred slot that holds Charms; Charm sets grant set bonuses.", "Charm": "Socketed into the Talisman; matching Charms build toward set bonuses.", "Horadric Cube": "Crafting station for transmutation recipes (rerolls, upgrades, set crafting).", "Runeword": "Two Runes (a Ritual rune that sets the condition and an Invocation rune that sets the effect) socketed together. Not active in Season 16.", "Rune": "Socketable used to build Runewords; Ritual runes set the condition, Invocation runes the effect.", "Mercenary": "Hired companion with its own skill tree; a second one can be set as a Reinforcement.", "Reinforcement": "A secondary mercenary that joins only when its trigger condition is met.", "Elixir": "Timed consumable that grants experience and a stat bonus.", "Incense": "Timed consumable that grants a group-wide stat bonus.", "Seasonal Realm": "Fresh characters for the current season; access to seasonal mechanics.", "Eternal Realm": "Non-seasonal characters; seasonal mechanics usually do not apply.", "War Plans": "Lord of Hatred endgame planner that chains activities for rewards.", "Tyrael's Boons": "Season 16 seasonal War Plans tree with four paths that change activity rewards. Seasonal Realm only.", "Horadric Item": "Season 16 Legendary with a Horadric affix tied to one Talisman set; jewelry adds to the set count.", "Infernal Hordes": "Wave-survival endgame activity that rewards Burning Aether chests.", "Undercity": "Timed dungeon with tribute offerings that modify rewards.", "Leveling": "Campaign and early-Torment progression from level 1 to 60, before Paragon is complete."}}</script>
+<script>
+(function(){
+"use strict";
+var D = {};
+try { D = JSON.parse(document.getElementById("build-data").textContent); } catch(e){ document.getElementById("page").textContent = "Build data could not be parsed."; return; }
+
+/* ---------- helpers ---------- */
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+var TOK = {u:"t-uni",l:"t-leg",m:"t-myth",r:"t-rune",s:"t-skill",g:"t-glyph",y:"t-rare"};
+var KIND = {u:"Unique",l:"Legendary",m:"Mythic Unique",r:"Rune",s:"Skill",g:"Glyph",y:"Rare"};
+/* Tooltips: build-specific map first, then the shared glossary injected by the renderer. */
+var TIPS = {}, GLOSS = D._glossary||{};
+Object.keys(D.tooltips||{}).forEach(function(k){ TIPS[k.toLowerCase()] = D.tooltips[k]; });
+Object.keys(GLOSS).forEach(function(k){ if(k.charAt(0)!=="_" && !TIPS[k.toLowerCase()]) TIPS[k.toLowerCase()] = GLOSS[k]; });
+function tipFor(name){ var t = TIPS[String(name).toLowerCase()]; return t==null?null:(typeof t==="string"?{text:t}:t); }
+function tok(k,v){ /* v is already escaped */
+  var raw = v.replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"');
+  var t = tipFor(raw);
+  return '<span class="'+TOK[k]+(t?' tip':'')+'"'+(t?' data-tip="'+esc(raw)+'" data-kind="'+KIND[k]+'" tabindex="0"':'')+'>'+v+'</span>';
+}
+/* Glossary terms in running text get a tooltip automatically (longest terms first). */
+var GTERMS = Object.keys(GLOSS).filter(function(k){return k.charAt(0)!=="_";}).sort(function(a,b){return b.length-a.length;});
+var GRE = GTERMS.length ? new RegExp("\\b("+GTERMS.map(function(t){return t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}).join("|")+")(s|es)?\\b","g") : null;
+function glossify(h){
+  if(!GRE) return h;
+  /* only touch text outside tags */
+  return h.split(/(<[^>]+>)/).map(function(part,i,all){
+    if(part.charAt(0)==="<") return part;
+    var prev = all[i-1]||""; if(/class="[^"]*\btip\b/.test(prev)) return part; /* already a tooltip token */
+    return part.replace(GRE,function(m,term){ return '<span class="tip" data-tip="'+esc(term)+'" data-kind="Mechanic" tabindex="0">'+m+'</span>'; });
+  }).join("");
+}
+function named(k,name){ if(!k) return esc(name); return tok(k,esc(name)); }
+function fmt(s){
+  if(s==null) return "";
+  var h = esc(s);
+  h = h.replace(/\{([ulmrsgy]):([^{}]+)\}/g,function(_,k,v){ return tok(k,v); });
+  h = glossify(h);
+  h = h.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>");
+  h = h.replace(/\n\n+/g,"</p><p>").replace(/\n/g,"<br>");
+  return h;
+}
+function arr(x){ return Array.isArray(x)?x:(x?[x]:[]); }
+function has(x){ if(x==null) return false; if(Array.isArray(x)) return x.length>0; if(typeof x==="object") return Object.keys(x).some(function(k){return has(x[k]);}); return String(x).trim()!==""; }
+function slug(s){ return String(s).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""); }
+function card(title, inner){ var id = slug(title); return '<section class="card" id="'+id+'" data-toc="'+esc(title)+'"><h3>'+esc(title)+'</h3>'+inner+'</section>'; }
+function table(heads, rows){
+  if(!rows.length) return "";
+  return '<div class="tbl-wrap"><table><thead><tr>'+heads.map(function(h){return "<th>"+esc(h)+"</th>";}).join("")+'</tr></thead><tbody>'+
+    rows.map(function(r){ return "<tr>"+r.map(function(c){return "<td>"+c+"</td>";}).join("")+"</tr>"; }).join("")+'</tbody></table></div>';
+}
+function list(items, cls){ items = arr(items); if(!items.length) return ""; return '<ul class="'+(cls||"")+'">'+items.map(function(i){return "<li>"+fmt(i)+"</li>";}).join("")+"</ul>"; }
+function para(t){ return has(t)?"<p>"+fmt(t)+"</p>":""; }
+function rarityCls(r){ r=String(r||"").toLowerCase(); return r.indexOf("myth")===0?"myth":r.indexOf("uni")===0?"uni":r.indexOf("leg")===0?"leg":r.indexOf("rare")===0?"rare":""; }
+function initials(n){ return String(n||"?").split(/\s+/).filter(function(w){return w && !/^(of|the|a|an)$/i.test(w);}).slice(0,2).map(function(w){return w[0];}).join("").toUpperCase(); }
+
+/* Original crest art per class (no Blizzard assets embedded). */
+var CRESTS = D._crests||{};
+function crest(k){ return '<svg viewBox="0 0 64 64" fill="currentColor">'+(CRESTS[k]||CRESTS.diamond||"")+'</svg>'; }
+
+var M = D.meta||{}, T = D.tiers||{};
+
+/* ---------- hero ---------- */
+(function(){
+  var purpose = String(M.purpose||"").toLowerCase();
+  var tierDefs = [["speedfarming","Speedfarming"],["bossing","Bossing"],["pushing","Endgame Push"],["overall","Overall"]];
+  var focusKey = /farm|speed|helltide|nightmare/.test(purpose)?"speedfarming":/boss/.test(purpose)?"bossing":/push|pit/.test(purpose)?"pushing":"overall";
+  var tiers = tierDefs.map(function(t){
+    var v = T[t[0]]||{}; var g = typeof v==="string"?v:(v.grade||"–"); var note = typeof v==="object"?v.note:"";
+    var letter = String(g).charAt(0).toUpperCase();
+    return '<div class="tier'+(t[0]===focusKey?" focus":"")+'"><div class="lbl">'+t[1]+'</div><div class="grade" style="color:var(--tier-'+(("SABCD".indexOf(letter)>-1)?letter:"D")+')">'+esc(g)+'</div>'+(note?'<div class="note">'+fmt(note)+'</div>':"")+'</div>';
+  }).join("");
+  var pills = [M.purpose&&("Focus: "+M.purpose), M.season&&M.season, M.patch&&("Patch "+M.patch), M.difficulty&&("Difficulty: "+M.difficulty), M.budget&&("Budget: "+M.budget), M.updated&&("Updated "+M.updated)]
+    .filter(Boolean).map(function(p){return '<span class="pill">'+esc(p)+'</span>';}).join("");
+  var C = D._class||{}, hero = document.getElementById("hero").parentNode;
+  hero.classList.add("banner");
+  hero.style.setProperty("--cls", C.color||"#c9a15a");
+  hero.style.setProperty("--cls2", C.color2||"#3b2a21");
+  document.documentElement.style.setProperty("--cls", C.color||"#c9a15a");
+  var portrait = '<div class="portrait" aria-hidden="true"><div class="frame">'+
+    (C.portrait_url?'<img src="'+esc(C.portrait_url)+'" alt="" referrerpolicy="no-referrer" onerror="this.remove()">':"")+
+    '</div>'+(C.portrait_url?"":crest(C.crest))+'</div>';
+  document.getElementById("hero").innerHTML = '<div class="hero-grid"><div>'+
+    '<div class="eyebrow"><span class="class-chip"></span>'+esc(M["class"]||"")+(M.archetype?" · "+esc(M.archetype):"")+'</div>'+
+    '<h1>'+esc(M.build_name||"Build Guide")+'</h1>'+
+    (M.tagline?'<div class="sub">'+fmt(M.tagline)+'</div>':"")+
+    '<div class="meta-row">'+pills+'</div><div class="tiers">'+tiers+'</div></div>'+portrait+'</div>';
+  document.getElementById("seasonPill").textContent = M.season||"";
+  document.getElementById("foot").innerHTML = "SanctuaryArchitect guide"+(M.updated?" · researched "+esc(M.updated):"")+" · Diablo IV is a trademark of Blizzard Entertainment. Unofficial fan guide; verify numbers in-game.";
+})();
+
+/* ---------- pages ---------- */
+var P = [];
+function page(id,title,test,render){ P.push({id:id,title:title,test:test,render:render}); }
+
+page("overview","Overview",function(){return true;},function(){
+  var o = D.overview||{}, s = D.skills||{}, out = "";
+  out += card("Build Summary", para(o.summary) + (o.core_mechanic?'<div class="callout gold"><strong>Core loop:</strong> '+fmt(o.core_mechanic)+'</div>':""));
+  if(has(s.bar)) out += card("Skill Bar at a Glance", skillbar(s.bar));
+  if(has(o.key_items)) out += card("Key Items", list(o.key_items));
+  if(has(o.strengths)||has(o.weaknesses)) out += card("Strengths & Weaknesses",'<div class="two"><div><h4>Strengths</h4>'+list(o.strengths,"pros")+'</div><div><h4>Weaknesses</h4>'+list(o.weaknesses,"cons")+'</div></div>');
+  if(has(o.playstyle)) out += card("Playstyle", para(o.playstyle));
+  if(has(T)){
+    var rows = [["speedfarming","Speedfarming"],["bossing","Bossing"],["pushing","Endgame Push"],["overall","Overall"]].filter(function(t){return T[t[0]];}).map(function(t){
+      var v=T[t[0]]; return ['<strong>'+t[1]+'</strong>', esc(typeof v==="string"?v:v.grade), fmt(typeof v==="object"?(v.reason||v.note):"")];});
+    out += card("Content Ratings", table(["Vector","Grade","Why"],rows));
+  }
+  return out;
+});
+
+function skillbar(bar){
+  return '<div class="skillbar">'+arr(bar).map(function(b){
+    return '<div class="slot"><div class="icon"><span>'+esc(initials(b.name))+'</span></div><div class="key">'+esc(b.slot||"")+'</div><div class="nm">'+named('s',b.name)+'</div>'+(b.note?'<div class="nm muted">'+fmt(b.note)+'</div>':"")+'</div>';
+  }).join("")+'</div>';
+}
+
+page("skills","Skills & Rotation",function(){return has(D.skills);},function(){
+  var s = D.skills||{}, out = "";
+  if(has(s.bar)) out += card("Skill Bar", skillbar(s.bar));
+  if(has(s.allocation)) out += card("Skill Allocation", table(["#","Skill","Pts","Modifiers / Variant","Notes"],
+    arr(s.allocation).map(function(a,i){ return [esc(a.order||i+1),''+named('s',a.skill)+'',esc(a.points||""),fmt(a.modifiers||a.upgrades||""),fmt(a.note||"")]; })));
+  if(has(s.class_mechanic)){ var c=s.class_mechanic; out += card(c.name||"Class Mechanic", para(c.summary)+ (has(c.choices)?table(["Choice","Why"],arr(c.choices).map(function(x){return ['<strong>'+esc(x.name)+'</strong>',fmt(x.why||x.note||"")];})):"")); }
+  if(has(s.rotation)) out += card("Rotation", '<ol class="steps">'+arr(s.rotation).map(function(r){return "<li><strong>"+fmt(r.action||r)+"</strong>"+(r.detail?"<br>"+fmt(r.detail):"")+"</li>";}).join("")+"</ol>");
+  if(has(s.rotation_boss)) out += card("Boss Rotation", '<ol class="steps">'+arr(s.rotation_boss).map(function(r){return "<li><strong>"+fmt(r.action||r)+"</strong>"+(r.detail?"<br>"+fmt(r.detail):"")+"</li>";}).join("")+"</ol>");
+  if(has(s.notes)) out += card("Skill Notes", para(s.notes));
+  return out;
+});
+
+page("paragon","Paragon Board",function(){return has(D.paragon);},function(){
+  var p = D.paragon||{}, out = "";
+  if(has(p.summary)) out += card("Paragon Overview", para(p.summary));
+  if(has(p.boards)) out += card("Board Order", '<div class="boards">'+arr(p.boards).map(function(b,i){
+    return '<div class="board"><div class="ord">'+esc(b.order||i+1)+'</div><h4>'+esc(b.board)+'</h4>'+
+      (b.glyph?'<div class="row"><span class="k">Glyph</span>'+named('g',b.glyph)+''+(b.glyph_level?' <span class="muted">(lvl '+esc(b.glyph_level)+')</span>':"")+'</div>':"")+
+      (b.legendary_node?'<div class="row"><span class="k">Legendary Node</span>'+named('l',b.legendary_node)+'</div>':"")+
+      (b.attach?'<div class="row"><span class="k">Attach / Rotation</span>'+fmt(b.attach)+'</div>':"")+
+      (b.note?'<div class="row muted">'+fmt(b.note)+'</div>':"")+'</div>';
+  }).join("")+'</div>');
+  if(has(p.glyph_priority)) out += card("Glyph Leveling Priority", '<ol class="prio">'+arr(p.glyph_priority).map(function(g){return "<li><div>"+fmt(g)+"</div></li>";}).join("")+"</ol>");
+  if(has(p.node_notes)) out += card("Node Pathing Notes", para(p.node_notes));
+  return out;
+});
+
+page("gear","Gear, Aspects & Uniques",function(){return has(D.gear);},function(){
+  var g = D.gear||{}, out = "";
+  if(has(g.slots)) out += card("Gear by Slot", '<div class="gear">'+arr(g.slots).map(function(s){
+    var rc = rarityCls(s.rarity), tc = rc?("t-"+rc):"";
+    var ga = arr(s.greater_affixes);
+    return '<div class="gslot '+rc+'"><div class="sl">'+esc(s.slot)+(s.rarity?" · "+esc(s.rarity):"")+'</div><div class="it">'+named({leg:'l',uni:'u',myth:'m',rare:'y'}[rc]||'',s.item)+'</div>'+
+      (s.power?'<div class="pw">'+fmt(s.power)+'</div>':"")+
+      (has(s.affixes)?'<div class="sub">Affixes</div><ul>'+arr(s.affixes).map(function(a){return "<li>"+fmt(a)+(ga.indexOf(a)>-1?' <span class="tag ga">GA</span>':"")+"</li>";}).join("")+"</ul>":"")+
+      (has(s.temper)?'<div class="sub">Temper</div>'+arr(s.temper).map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join(""):"")+
+      (s.masterwork?'<div class="sub">Masterwork</div><div style="font-size:14px">'+fmt(s.masterwork)+'</div>':"")+
+      (s.socket?'<div class="sub">Socket</div><div style="font-size:14px">'+fmt(s.socket)+'</div>':"")+'</div>';
+  }).join("")+'</div>');
+  if(has(g.aspects)) out += card("Legendary Aspects", table(["Aspect","Slot","Why"],arr(g.aspects).map(function(a){return [''+named('l',a.name)+'',esc(a.slot||""),fmt(a.why||"")];})));
+  if(has(g.uniques)) out += card("Uniques & Mythics", table(["Item","Slot","Priority","Why"],arr(g.uniques).map(function(u){var rc=/myth/i.test(u.priority||u.rarity||"")?"t-myth":"t-uni";return [''+named(rc==="t-myth"?"m":"u",u.name)+'',esc(u.slot||""),esc(u.priority||""),fmt(u.why||"")];})));
+  if(has(g.extra_slots)) out += card("Talisman, Charms & Other Slots", table(["Slot","Item / Effect","Notes"],arr(g.extra_slots).map(function(x){return ['<strong>'+esc(x.slot)+'</strong>',fmt(x.item||""),fmt(x.note||"")];})));
+  return out;
+});
+
+page("stats","Stats, Tempering & Gems",function(){return has(D.stats);},function(){
+  var s = D.stats||{}, out = "";
+  if(has(s.priority)) out += card("Stat Priority", '<ol class="prio">'+arr(s.priority).map(function(p){return "<li><div><strong>"+fmt(p.stat||p)+"</strong>"+(p.why?'<br><span class="muted">'+fmt(p.why)+"</span>":"")+"</div></li>";}).join("")+"</ol>");
+  if(has(s.breakpoints)) out += card("Breakpoints & Targets", table(["Stat","Target","Note"],arr(s.breakpoints).map(function(b){return ["<strong>"+esc(b.stat)+"</strong>",esc(b.target||""),fmt(b.note||"")];})));
+  if(has(s.tempering)) out += card("Tempering", table(["Slot","Manual","Affix"],arr(s.tempering).map(function(t){return [esc(t.slot),esc(t.manual||""),fmt(t.affix||"")];})));
+  if(has(s.masterworking)) out += card("Masterworking", para(s.masterworking));
+  if(has(s.gems)) out += card("Gems & Sockets", table(["Slot","Gem / Socketable","Why"],arr(s.gems).map(function(x){return [esc(x.slot),fmt(x.gem||""),fmt(x.why||"")];})));
+  return out;
+});
+
+page("season","Seasonal Mechanics",function(){return has(D.seasonal);},function(){
+  var s = D.seasonal||{}, out = "";
+  out += card(s.system_name||"Season System", para(s.summary));
+  arr(s.sections).forEach(function(sec){
+    out += card(sec.title, para(sec.intro) + (has(sec.items)?table(["Choice","Effect / Why"],arr(sec.items).map(function(i){return ['<strong>'+fmt(i.name)+'</strong>',fmt(i.detail||"")];})):""));
+  });
+  return out;
+});
+
+page("systems","Runes, Mercenaries & Systems",function(){return has(D.systems);},function(){
+  var s = D.systems||{}, out = "";
+  if(has(s.runes)) out += card("Runes & Runewords", table(["Runeword / Rune","Recipe","Placement / Why"],arr(s.runes).map(function(r){return [''+named('r',r.name)+'',fmt(r.recipe||""),fmt(r.note||"")];})));
+  if(has(s.mercenary)){ var m=s.mercenary; out += card("Mercenaries", (m.hired?'<p><strong>Hired:</strong> '+fmt(m.hired)+'</p>':"")+(m.reinforcement?'<p><strong>Reinforcement:</strong> '+fmt(m.reinforcement)+'</p>':"")+para(m.notes)); }
+  if(has(s.consumables)) out += card("Elixirs & Consumables", list(s.consumables));
+  arr(s.other).forEach(function(o){ out += card(o.title, para(o.detail) + list(o.items)); });
+  return out;
+});
+
+page("progression","Leveling & Progression",function(){return has(D.progression);},function(){
+  return card("Progression Path",'<div class="timeline">'+arr(D.progression).map(function(p){
+    return '<div class="tl"><h4>'+esc(p.stage)+(p.level_range?' <span class="muted">· '+esc(p.level_range)+'</span>':"")+'</h4>'+para(p.focus)+list(p.changes)+'</div>';
+  }).join("")+'</div>');
+});
+
+/* Leveling hand-off into an endgame build. */
+function guideLink(g, label){
+  if(!g) return "";
+  var href = "../"+String(g).replace(/^\/+/,"")+".html";
+  return '<a class="btn go" data-guide="'+esc(g)+'" href="'+esc(href)+'">'+esc(label||"Open guide")+' ▶</a>';
+}
+page("transition","Endgame Transition",function(){return has(D.transition);},function(){
+  var t = D.transition||{}, to = t.to||{}, out = "";
+  out += card("Hand-off", '<div class="handoff"><div class="end"><span class="k">From</span><span class="v">'+esc(t.from||M.build_name||"Leveling build")+'</span></div>'+
+    '<div class="arrow">➜</div><div class="end"><span class="k">Into · '+esc(to.purpose||"Endgame")+'</span><span class="v">'+esc(to.build_name||"Recommended endgame build")+'</span>'+
+    (to.guide?'<div>'+guideLink(to.guide,"Open endgame guide")+'</div>':"")+'</div></div>'+
+    (t.when?'<div class="callout gold"><strong>Swap when:</strong> '+fmt(t.when)+'</div>':"")+para(t.summary));
+  if(has(t.steps)) out += card("Respec Steps", '<ol class="steps">'+arr(t.steps).map(function(r){return "<li><strong>"+fmt(r.action||r)+"</strong>"+(r.detail?"<br>"+fmt(r.detail):"")+"</li>";}).join("")+"</ol>");
+  if(has(t.keep)) out += card("Keep from Leveling", list(t.keep));
+  if(has(t.alternatives)) out += card("Other Endgame Paths", table(["Build","Focus","Why"],arr(t.alternatives).map(function(a){
+    return ['<strong>'+esc(a.build_name)+'</strong>'+(a.guide?'<br>'+guideLink(a.guide,"Open"):""),esc(a.purpose||""),fmt(a.why||"")];})));
+  return out;
+});
+
+page("variants","Variants & Swaps",function(){return has(D.variants);},function(){
+  return arr(D.variants).map(function(v){ return card(v.name, (v.purpose?'<p class="muted"><strong>Use for:</strong> '+fmt(v.purpose)+'</p>':"")+list(v.swaps)); }).join("");
+});
+
+page("sources","Sources & Notes",function(){return has(D.sources)||has(D.confidence_notes);},function(){
+  var out = "";
+  if(has(D.confidence_notes)) out += card("Verification Notes",'<div class="callout">'+list(D.confidence_notes)+'</div>');
+  if(has(D.sources)) out += card("Sources", '<ul>'+arr(D.sources).map(function(s){return '<li>'+(s.url?'<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.title||s.url)+'</a>':esc(s.title))+(s.accessed?' <span class="muted">· '+esc(s.accessed)+'</span>':"")+(s.note?' <span class="muted">· '+fmt(s.note)+'</span>':"")+'</li>';}).join("")+'</ul>');
+  return out;
+});
+
+P = P.filter(function(p){ return p.test(); });
+
+/* ---------- router ---------- */
+var toc = document.getElementById("toc"), main = document.getElementById("page");
+function current(){ var h = (location.hash||"").replace(/^#\/?/,"").split("/")[0]; return P.some(function(p){return p.id===h;})?h:P[0].id; }
+function roman(n){ return ["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"][n]||String(n+1); }
+function renderToc(active){
+  toc.innerHTML = P.map(function(p,i){
+    return '<li class="'+(p.id===active?"active":"")+'"><a href="#/'+p.id+'"><span class="num">'+roman(i)+'</span>'+esc(p.title)+'</a>'+(p.id===active?'<ul class="subtoc" id="subtoc"></ul>':"")+'</li>';
+  }).join("");
+}
+function go(){
+  var id = current(), idx = P.findIndex(function(p){return p.id===id;}), pg = P[idx];
+  renderToc(id);
+  var prev = P[idx-1], next = P[idx+1];
+  main.innerHTML = '<div class="page-title"><span class="num">'+roman(idx)+'</span><h2>'+esc(pg.title)+'</h2></div>' + pg.render() +
+    '<nav class="pager">'+(prev?'<a href="#/'+prev.id+'"><span class="d">◀ Previous</span><span class="n">'+esc(prev.title)+'</span></a>':'<span></span>')+
+    (next?'<a class="next" href="#/'+next.id+'"><span class="d">Next ▶</span><span class="n">'+esc(next.title)+'</span></a>':'<span></span>')+'</nav>';
+  var sub = document.getElementById("subtoc");
+  if(sub){ sub.innerHTML = Array.prototype.map.call(main.querySelectorAll("[data-toc]"),function(el){ return '<li><a href="#/'+id+'/'+el.id+'" data-target="'+el.id+'">'+esc(el.getAttribute("data-toc"))+'</a></li>'; }).join(""); }
+  var anchor = (location.hash||"").split("/")[2];
+  var el = anchor && document.getElementById(anchor);
+  if(el) el.scrollIntoView();
+  else if(idx>0 && go.started) main.scrollIntoView();
+  else window.scrollTo(0,0);
+  go.started = true;
+  document.body.classList.remove("menu-open");
+  document.title = pg.title+" · "+(M.build_name||"Build Guide");
+}
+window.addEventListener("hashchange",go);
+document.getElementById("menuBtn").onclick=function(){document.body.classList.toggle("menu-open");};
+document.getElementById("scrim").onclick=function(){document.body.classList.remove("menu-open");};
+document.getElementById("themeBtn").onclick=function(){
+  var r=document.documentElement, cur=r.getAttribute("data-theme");
+  var nextT = cur==="light" ? "dark" : "light";
+  r.setAttribute("data-theme",nextT); try{localStorage.setItem("sb-theme",nextT);}catch(e){}
+};
+try{ var saved=localStorage.getItem("sb-theme"); if(saved) document.documentElement.setAttribute("data-theme",saved); }catch(e){}
+/* ---------- tooltips (hover on desktop, tap on touch) ---------- */
+var box = document.createElement("div"); box.id="tipbox"; box.setAttribute("role","tooltip"); document.body.appendChild(box);
+var tipEl = null;
+function showTip(el){
+  var name = el.getAttribute("data-tip"), t = tipFor(name); if(!t) return;
+  tipEl = el;
+  var cls = Array.prototype.filter.call(el.classList,function(c){return c.indexOf("t-")===0;})[0]||"";
+  box.innerHTML = '<span class="tk">'+esc(t.kind||el.getAttribute("data-kind")||"")+'</span><span class="tt '+cls+'">'+esc(t.title||name)+'</span>'+fmtPlain(t.text||"");
+  box.classList.add("on");
+  var r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+  var x = Math.min(Math.max(8, r.left + r.width/2 - bw/2), window.innerWidth - bw - 8);
+  var y = r.top - bh - 8; if(y < 8) y = r.bottom + 8;
+  box.style.left = x+"px"; box.style.top = y+"px";
+}
+function hideTip(){ tipEl = null; box.classList.remove("on"); }
+function fmtPlain(s){ return esc(s).replace(/\{([ulmrsgy]):([^{}]+)\}/g,function(_,k,v){return '<span class="'+TOK[k]+'">'+v+'</span>';}).replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>"); }
+document.addEventListener("mouseover",function(e){ var el = e.target.closest && e.target.closest(".tip"); if(el && el!==tipEl) showTip(el); else if(!el && tipEl) hideTip(); });
+document.addEventListener("focusin",function(e){ var el = e.target.closest && e.target.closest(".tip"); if(el) showTip(el); });
+document.addEventListener("focusout",hideTip);
+document.addEventListener("click",function(e){
+  var el = e.target.closest && e.target.closest(".tip");
+  if(el){ if(el===tipEl) hideTip(); else showTip(el); return; }
+  if(tipEl) hideTip();
+  var g = e.target.closest && e.target.closest("[data-guide]");
+  if(g && window.parent && window.parent!==window){ e.preventDefault(); window.parent.postMessage({type:"sb-open-guide", id:g.getAttribute("data-guide")},"*"); }
+});
+window.addEventListener("scroll",hideTip,{passive:true});
+
+go();
+})();
+</script>
+</body>
+</html>

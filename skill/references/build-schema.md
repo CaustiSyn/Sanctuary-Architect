@@ -1,0 +1,166 @@
+# Build JSON Schema
+
+The renderer (`scripts/render_build.py`) turns one JSON object into the multi-page guide.
+Every page except Overview is hidden automatically when its section is empty, so omit
+what does not apply rather than padding it. Fill what does apply fully.
+
+## Text formatting inside any string
+
+- `**bold**` for emphasis
+- Blank line = new paragraph, single newline = line break
+- Highlight tokens (rendered in D4 rarity colours, like Maxroll's inline item links):
+  - `{s:Blazing Scream}` skill
+  - `{l:Sadistic Aspect}` legendary aspect / legendary item
+  - `{u:Temerity}` unique
+  - `{m:Ring of Starless Skies}` mythic unique
+  - `{r:Jah}` rune / runeword
+  - `{g:Control}` paragon glyph
+  - `{y:Rare Amulet}` rare item
+
+Use tokens liberally in summaries, rotation steps and "why" text; it is what makes the
+page read like a real guide.
+
+## Top-level shape
+
+```json
+{
+  "meta": {
+    "class": "Warlock",                      // required
+    "build_name": "Blazing Scream Warlock",  // required
+    "archetype": "Hellfire / Demonology",
+    "purpose": "Endgame Push",               // required: Leveling | Overall | Endgame Push | Speedfarming | Bossing
+    "season": "Season 15: Hell's Legacy",    // required
+    "patch": "3.x.x",
+    "updated": "2026-09-22",                 // required: date the research was done
+    "difficulty": "Medium",
+    "budget": "Mid (no Mythics required)",
+    "tagline": "One or two sentences selling the build.",
+    "season_number": 16,                     // integer; the app flags guides older than the live season
+    "also_good_for": ["Bossing"],            // optional extra content types for the app's type filter
+    "slug": "optional-url-slug"
+  },
+
+  "tiers": {                                 // grade all four vectors, S+ to D
+    "speedfarming": {"grade": "S", "note": "Short card note", "reason": "Longer why for ratings table"},
+    "bossing":      {"grade": "A", "note": "...", "reason": "..."},
+    "pushing":      {"grade": "A", "note": "...", "reason": "..."},
+    "overall":      {"grade": "S", "note": "...", "reason": "..."}
+  },
+
+  "overview": {
+    "summary": "What the build does and why it works. 2-4 short paragraphs.",
+    "core_mechanic": "One-line damage/sustain loop.",
+    "playstyle": "How it feels, positioning, what to watch for.",
+    "key_items": ["{u:Temerity} for ...", "{l:Sadistic Aspect} for ..."],
+    "strengths": ["..."],
+    "weaknesses": ["..."]
+  },
+
+  "skills": {
+    "bar": [ {"slot": "LMB", "name": "Command Fallen", "note": "Generator"} ],   // 6 entries: LMB, RMB, 1-4 (or Q W E R)
+    "allocation": [
+      {"order": 1, "skill": "Blazing Scream", "points": "5", "modifiers": "Modifier A / Modifier B / Variant: Orbital Scream", "note": "..."}
+    ],
+    "class_mechanic": {
+      "name": "Class mechanic name (e.g. Book of the Dead, Spirit Hall, Specialization)",
+      "summary": "...",
+      "choices": [ {"name": "...", "why": "..."} ]
+    },
+    "rotation":      [ {"action": "Cast {s:Dark Prison} on the pack", "detail": "Why / timing"} ],
+    "rotation_boss": [ {"action": "...", "detail": "..."} ],
+    "notes": "Optional extra skill discussion."
+  },
+
+  "paragon": {
+    "summary": "Board philosophy, which stats the nodes chase.",
+    "boards": [
+      {"order": 1, "board": "Starting Board", "glyph": "Control", "glyph_level": "46+",
+       "legendary_node": "—", "attach": "Exit top gate", "note": "..."}
+    ],
+    "glyph_priority": ["{g:Control} to 46 first for the radius bonus", "..."],
+    "node_notes": "Pathing tips, which rares to grab, stat thresholds."
+  },
+
+  "gear": {
+    "slots": [
+      {"slot": "Helm", "item": "Leoric's Crown", "rarity": "Unique",   // Legendary | Unique | Mythic | Rare
+       "power": "Unique power or aspect effect in one line",
+       "affixes": ["Maximum Life", "Cooldown Reduction", "Armor"],
+       "greater_affixes": ["Maximum Life"],                               // subset of affixes to badge as GA
+       "temper": ["Defensive: Max Life %", "Utility: Cooldown"],
+       "masterwork": "Crit Maximum Life",
+       "socket": "Royal Sapphire / Splinter of Hellfire"}
+    ],
+    "aspects":  [ {"name": "Sadistic Aspect", "slot": "Amulet", "why": "..."} ],
+    "uniques":  [ {"name": "Temerity", "slot": "Pants", "priority": "BiS", "why": "..."} ],  // priority: BiS | Alt | Mythic | Leveling
+    "extra_slots": [ {"slot": "Talisman", "item": "...", "note": "..."}, {"slot": "Charm 1", "item": "...", "note": "..."} ]
+  },
+
+  "stats": {
+    "priority":     [ {"stat": "Maximum Life", "why": "..."} ],       // ordered, most important first
+    "breakpoints":  [ {"stat": "Cooldown Reduction", "target": "~50%", "note": "..."} ],
+    "tempering":    [ {"slot": "Weapon", "manual": "Manual name", "affix": "..."} ],
+    "masterworking":"Which affix to crit on each slot and why.",
+    "gems":         [ {"slot": "Weapon", "gem": "Royal Emerald", "why": "..."} ]
+  },
+
+  "seasonal": {
+    "system_name": "Season mechanic name",
+    "summary": "What the system is and how this build uses it.",
+    "sections": [
+      {"title": "Recommended Powers", "intro": "optional", "items": [ {"name": "...", "detail": "..."} ]}
+    ]
+  },
+
+  "systems": {
+    "runes":       [ {"name": "Enigma", "recipe": "Jah + Ith + Ber", "note": "Where it goes and why"} ],
+    "mercenary":   {"hired": "Name + key skill picks", "reinforcement": "Name + trigger", "notes": "..."},
+    "consumables": ["Elixir / incense recommendations"],
+    "other":       [ {"title": "Horadric Cube Recipes", "detail": "...", "items": ["..."]} ]
+  },
+
+  "progression": [
+    {"stage": "Campaign / Early", "level_range": "1-15", "focus": "What to do", "changes": ["Swap X for Y at level 15"]}
+  ],
+
+  "variants": [
+    {"name": "Speedfarm Variant", "purpose": "Helltides, Nightmare Dungeons", "swaps": ["Replace ... with ...", "..."]}
+  ],
+
+  "transition": {                            // REQUIRED for Leveling guides
+    "from": "Build name (defaults to this guide)",
+    "to": {"build_name": "Endgame build", "purpose": "Overall", "guide": "warlock/some-endgame-slug"},   // guide = repo id if it exists
+    "when": "Level 60, Torment I unlocked, ...",
+    "summary": "Why this endgame build and what changes.",
+    "steps": [ {"action": "Respec ...", "detail": "..."} ],
+    "keep": ["Gear/aspects that carry over"],
+    "alternatives": [ {"build_name": "...", "purpose": "Speedfarming", "guide": "optional id", "why": "..."} ]
+  },
+
+  "tooltips": {                              // hover/tap text for highlighted names; glossary covers shared mechanics
+    "Temerity": {"kind": "Unique · Pants", "text": "One or two sentences on what it does in this build."},
+    "Blazing Scream": "A plain string also works."
+  },
+
+  "sources": [ {"title": "Maxroll: Blazing Scream Warlock Guide", "url": "https://...", "accessed": "2026-09-22", "note": "optional"} ],
+  "confidence_notes": ["Paragon order is inferred from two sources that disagree; verify in-game."]
+}
+```
+
+## Page map (what the reader sees)
+
+| # | Page | Driven by |
+|---|------|-----------|
+| I | Overview | `overview`, `tiers`, `skills.bar` |
+| II | Skills & Rotation | `skills` |
+| III | Paragon Board | `paragon` |
+| IV | Gear, Aspects & Uniques | `gear` |
+| V | Stats, Tempering & Gems | `stats` |
+| VI | Seasonal Mechanics | `seasonal` |
+| VII | Runes, Mercenaries & Systems | `systems` |
+| VIII | Leveling & Progression | `progression` |
+| IX | Endgame Transition | `transition` |
+| X | Variants & Swaps | `variants` |
+| XI | Sources & Notes | `sources`, `confidence_notes` |
+
+Each card title becomes a clickable sub-entry in the sidebar index for its page.

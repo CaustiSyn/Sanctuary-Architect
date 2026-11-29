@@ -1,0 +1,6 @@
+app/src/bundled/
+app/node_modules/
+app/src-tauri/target/
+app/src-tauri/gen/
+app/src-tauri/icons/
+app/src-tauri/Cargo.lock.bak
