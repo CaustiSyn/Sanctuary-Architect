@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ball Lightning Sorcerer · Sorcerer · Season 16: Season of Tyrael&#x27;s Gambit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ---------- Theme tokens (light = parchment, dark = Sanctuary) ---------- */
+:root{
+  --bg:#ece2cc; --bg2:#e3d6b9; --panel:#f6efdf; --panel2:#efe5cf; --border:#c4ad83; --border-strong:#9c7f4f;
+  --text:#2a1d14; --muted:#6c5842; --accent:#8e1b14; --accent-soft:rgba(142,27,20,.10); --gold:#8a6420; --gold-bright:#a57a26;
+  --ember:rgba(178,60,20,.10); --shadow:0 2px 10px rgba(60,40,20,.15);
+  --r-leg:#b35d0a; --r-uni:#8a6a2a; --r-myth:#6d3fc4; --r-rare:#8a7a00; --r-skill:#2e6a93; --r-rune:#3d7a36; --r-glyph:#a2492a;
+  --tier-S:#8e1b14; --tier-A:#b35d0a; --tier-B:#8a7a00; --tier-C:#4f6a7a; --tier-D:#6c5842;
+  --font-head:"Cinzel","Trajan Pro","Palatino Linotype",Palatino,Georgia,serif;
+  --font-body:"Alegreya Sans","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0a0807; --bg2:#120d0b; --panel:#17110e; --panel2:#1f1612; --border:#3b2a21; --border-strong:#6b4a2c;
+    --text:#ddd0ba; --muted:#9b8a74; --accent:#c9302a; --accent-soft:rgba(201,48,42,.12); --gold:#c9a15a; --gold-bright:#e6c07a;
+    --ember:rgba(201,60,20,.16); --shadow:0 4px 18px rgba(0,0,0,.55);
+    --r-leg:#f08a2b; --r-uni:#d4b574; --r-myth:#b995ff; --r-rare:#e8d84e; --r-skill:#86bde0; --r-rune:#9fd39a; --r-glyph:#e8957a;
+    --tier-S:#d6392f; --tier-A:#f08a2b; --tier-B:#d8c63f; --tier-C:#7fa6ba; --tier-D:#8a7a66;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --h1-shadow:0 2px 0 rgba(0,0,0,.6),0 0 24px rgba(201,48,42,.25);
+  --bg:#0a0807; --bg2:#120d0b; --panel:#17110e; --panel2:#1f1612; --border:#3b2a21; --border-strong:#6b4a2c;
+  --text:#ddd0ba; --muted:#9b8a74; --accent:#c9302a; --accent-soft:rgba(201,48,42,.12); --gold:#c9a15a; --gold-bright:#e6c07a;
+  --ember:rgba(201,60,20,.16); --shadow:0 4px 18px rgba(0,0,0,.55);
+  --r-leg:#f08a2b; --r-uni:#d4b574; --r-myth:#b995ff; --r-rare:#e8d84e; --r-skill:#86bde0; --r-rune:#9fd39a; --r-glyph:#e8957a;
+  --tier-S:#d6392f; --tier-A:#f08a2b; --tier-B:#d8c63f; --tier-C:#7fa6ba; --tier-D:#8a7a66;
+  color-scheme:dark;
+}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:17px;line-height:1.55;
+  background-image:radial-gradient(ellipse at 50% -10%,var(--ember),transparent 60%);background-attachment:fixed}
+a{color:var(--gold-bright)}
+img{max-width:100%}
+h1,h2,h3,h4{font-family:var(--font-head);letter-spacing:.04em;margin:0 0 .5em;line-height:1.2}
+b,strong{color:var(--gold-bright);font-weight:700}
+.muted{color:var(--muted)}
+
+/* ---------- Top bar ---------- */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;display:flex;align-items:center;gap:12px;padding:10px 18px;
+  background:linear-gradient(180deg,var(--bg2),var(--bg));border-bottom:1px solid var(--border-strong);box-shadow:var(--shadow)}
+.brand{font-family:var(--font-head);font-weight:900;letter-spacing:.16em;font-size:15px;color:var(--gold);text-transform:uppercase;white-space:nowrap}
+.brand span{color:var(--accent)}
+.topbar .spacer{flex:1}
+.pill{font-family:var(--font-head);font-size:12px;letter-spacing:.08em;padding:4px 10px;border:1px solid var(--border-strong);border-radius:2px;color:var(--gold);background:var(--panel);white-space:nowrap}
+.btn{font-family:var(--font-head);font-size:12px;letter-spacing:.08em;padding:6px 12px;cursor:pointer;color:var(--text);
+  background:var(--panel2);border:1px solid var(--border-strong);border-radius:2px}
+.btn:hover{border-color:var(--gold);color:var(--gold-bright)}
+#menuBtn{display:none}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;padding:34px 22px 26px;border-bottom:1px solid var(--border);overflow:hidden;
+  background:radial-gradient(ellipse at 20% 0%,var(--ember),transparent 55%),linear-gradient(180deg,var(--bg2),var(--bg))}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),var(--gold),var(--accent),transparent)}
+.hero-inner{max-width:1240px;margin:0 auto}
+.eyebrow{font-family:var(--font-head);color:var(--accent);letter-spacing:.2em;font-size:13px;text-transform:uppercase}
+.hero h1{font-size:clamp(28px,5vw,48px);font-weight:900;color:var(--gold-bright);text-shadow:var(--h1-shadow,none);margin:.15em 0 .25em}
+.hero .sub{color:var(--muted);max-width:820px}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 20px}
+.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:860px}
+.tier{background:var(--panel);border:1px solid var(--border);outline:1px solid var(--border);outline-offset:-5px;padding:12px 12px 10px;text-align:center}
+.tier .lbl{font-family:var(--font-head);font-size:12px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.tier .grade{font-family:var(--font-head);font-weight:900;font-size:36px;line-height:1.1}
+.tier .note{font-size:13px;color:var(--muted)}
+.tier.focus{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.tier.focus .lbl::after{content:" ◆";color:var(--gold)}
+
+/* ---------- Class banner (colour-coded per class) ---------- */
+.hero.banner{background:
+  radial-gradient(ellipse at 85% 30%,color-mix(in srgb,var(--cls) 38%,transparent),transparent 60%),
+  linear-gradient(115deg,color-mix(in srgb,var(--cls2) 85%,var(--bg)) 0%,var(--bg2) 55%,var(--bg) 100%);
+  border-bottom:1px solid var(--cls)}
+.hero.banner::after{background:linear-gradient(90deg,transparent,var(--cls),var(--gold),var(--cls),transparent)}
+.hero.banner .eyebrow{color:var(--cls)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:center}
+.portrait{width:200px;height:200px;position:relative;flex:none}
+.portrait .frame{position:absolute;inset:15%;border:2px solid var(--cls);outline:1px solid var(--gold);outline-offset:-8px;transform:rotate(45deg);
+  background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--cls) 35%,transparent),var(--panel2));box-shadow:0 0 30px color-mix(in srgb,var(--cls) 40%,transparent);overflow:hidden}
+.portrait img{position:absolute;inset:-22%;width:144%;height:144%;object-fit:cover;transform:rotate(-45deg)}
+.portrait svg{position:absolute;left:30%;top:30%;width:40%;height:40%;color:var(--cls);filter:drop-shadow(0 0 8px color-mix(in srgb,var(--cls) 70%,transparent))}
+.class-chip{display:inline-block;width:10px;height:10px;background:var(--cls);transform:rotate(45deg);margin-right:8px;vertical-align:1px}
+@media (max-width:640px){.hero-grid{grid-template-columns:1fr}.portrait{width:130px;height:130px;order:-1;margin:0}}
+
+/* ---------- Tooltips ---------- */
+.tip{cursor:help;text-decoration:underline dotted color-mix(in srgb,currentColor 55%,transparent);text-underline-offset:3px}
+#tipbox{position:fixed;z-index:100;max-width:320px;padding:10px 12px;background:var(--panel);color:var(--text);border:1px solid var(--border-strong);
+  outline:1px solid var(--border);outline-offset:-4px;box-shadow:0 8px 28px rgba(0,0,0,.5);font-size:14px;line-height:1.4;pointer-events:none;opacity:0;transition:opacity .08s}
+#tipbox.on{opacity:1}
+#tipbox .tt{font-family:var(--font-head);font-weight:700;font-size:14px;margin-bottom:4px;display:block}
+#tipbox .tk{font-family:var(--font-head);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px}
+
+/* transition card */
+.handoff{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;margin:6px 0 12px}
+.handoff .end{background:var(--panel2);border:1px solid var(--border-strong);padding:12px 14px}
+.handoff .end .k{font-family:var(--font-head);font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;display:block}
+.handoff .end .v{font-family:var(--font-head);color:var(--gold-bright);font-size:16px}
+.handoff .arrow{font-family:var(--font-head);color:var(--cls,var(--accent));font-size:26px}
+@media (max-width:640px){.handoff{grid-template-columns:1fr}.handoff .arrow{transform:rotate(90deg);justify-self:center}}
+.btn.go{display:inline-block;text-decoration:none;margin-top:6px;border-color:var(--cls,var(--gold))}
+
+/* ---------- Layout ---------- */
+.layout{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:26px;padding:24px 18px 60px}
+.sidebar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 66px);align-self:start;max-height:calc(100vh - 90px);overflow:auto;
+  background:var(--panel);border:1px solid var(--border);padding:14px 0}
+.sidebar h3{font-size:13px;color:var(--gold);letter-spacing:.18em;padding:0 16px;margin-bottom:8px}
+.toc{list-style:none;margin:0;padding:0}
+.toc>li>a{display:flex;gap:10px;align-items:baseline;padding:8px 16px;text-decoration:none;color:var(--text);font-family:var(--font-head);font-size:14px;letter-spacing:.04em;border-left:3px solid transparent}
+.toc>li>a .num{color:var(--accent);font-weight:700;min-width:22px}
+.toc>li>a:hover{background:var(--accent-soft)}
+.toc>li.active>a{border-left-color:var(--accent);background:var(--accent-soft);color:var(--gold-bright)}
+.subtoc{list-style:none;margin:0 0 6px;padding:0 0 0 48px}
+.subtoc a{display:block;padding:3px 10px 3px 0;font-size:14px;color:var(--muted);text-decoration:none}
+.subtoc a:hover{color:var(--gold-bright)}
+
+main{min-width:0}
+.page-title{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--border-strong);padding-bottom:10px;margin-bottom:18px}
+.page-title .num{font-family:var(--font-head);font-weight:900;color:var(--accent);font-size:28px}
+.page-title h2{font-size:clamp(22px,3.2vw,30px);margin:0;color:var(--gold-bright)}
+
+.card{background:var(--panel);border:1px solid var(--border);padding:18px 20px;margin-bottom:18px;box-shadow:var(--shadow);position:relative}
+.card::before{content:"";position:absolute;inset:4px;border:1px solid var(--border);pointer-events:none;opacity:.6}
+.card>h3{font-size:18px;color:var(--gold);display:flex;align-items:center;gap:10px}
+.card>h3::before{content:"";width:9px;height:9px;background:var(--accent);transform:rotate(45deg);flex:none}
+.card p{margin:.4em 0 .8em}
+.callout{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 14px;margin:10px 0}
+.callout.gold{border-left-color:var(--gold)}
+
+/* tags / tokens */
+.t-leg{color:var(--r-leg);font-weight:700}.t-uni{color:var(--r-uni);font-weight:700}.t-myth{color:var(--r-myth);font-weight:700}
+.t-rare{color:var(--r-rare);font-weight:700}.t-skill{color:var(--r-skill);font-weight:700}.t-rune{color:var(--r-rune);font-weight:700}.t-glyph{color:var(--r-glyph);font-weight:700}
+.tag{display:inline-block;font-size:12px;font-family:var(--font-head);letter-spacing:.06em;padding:2px 7px;margin:2px 4px 2px 0;border:1px solid var(--border-strong);background:var(--panel2);color:var(--muted)}
+.tag.ga{border-color:var(--gold);color:var(--gold-bright)}
+
+/* tables */
+.tbl-wrap{overflow-x:auto;margin:6px 0 4px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{font-family:var(--font-head);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);text-align:left;padding:8px 10px;border-bottom:1px solid var(--border-strong);background:var(--panel2)}
+td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+tr:hover td{background:var(--accent-soft)}
+
+/* skill bar */
+.skillbar{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0 4px}
+.slot{width:118px;text-align:center;overflow-wrap:break-word}
+.slot .icon{width:60px;height:60px;margin:14px auto 20px;display:grid;place-items:center;font-family:var(--font-head);font-weight:900;font-size:22px;color:var(--gold-bright);
+  background:radial-gradient(circle at 50% 35%,var(--accent-soft),var(--panel2));border:2px solid var(--border-strong);outline:1px solid var(--gold);outline-offset:-6px;transform:rotate(45deg)}
+.slot .icon span{transform:rotate(-45deg)}
+.slot .key{font-family:var(--font-head);font-size:11px;color:var(--accent);letter-spacing:.1em}
+.slot .nm{font-size:13px;line-height:1.25}
+
+/* rotation */
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:8px 0 8px 46px;border-bottom:1px dashed var(--border)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:7px;width:30px;height:30px;display:grid;place-items:center;font-family:var(--font-head);font-weight:700;
+  color:var(--bg);background:var(--accent);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+
+/* paragon */
+.boards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.board{background:var(--panel2);border:1px solid var(--border-strong);padding:14px;position:relative}
+.board .ord{position:absolute;top:-1px;right:-1px;background:var(--accent);color:#fff;font-family:var(--font-head);font-weight:700;padding:2px 9px;font-size:13px}
+.board h4{font-size:15px;color:var(--gold-bright);margin-bottom:8px;padding-right:30px}
+.board .row{font-size:14px;margin:3px 0}
+.board .row .k{color:var(--muted);font-family:var(--font-head);font-size:11px;letter-spacing:.08em;text-transform:uppercase;display:block}
+
+/* gear */
+.gear{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.gslot{background:var(--panel2);border:1px solid var(--border);border-top:3px solid var(--border-strong);padding:12px 14px}
+.gslot.leg{border-top-color:var(--r-leg)}.gslot.uni{border-top-color:var(--r-uni)}.gslot.myth{border-top-color:var(--r-myth)}.gslot.rare{border-top-color:var(--r-rare)}
+.gslot .sl{font-family:var(--font-head);font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.gslot .it{font-family:var(--font-head);font-weight:700;font-size:16px;margin:2px 0 6px}
+.gslot .pw{font-size:14px;margin-bottom:8px}
+.gslot .sub{font-family:var(--font-head);font-size:11px;letter-spacing:.08em;color:var(--gold);margin-top:6px;text-transform:uppercase}
+.gslot ul{margin:2px 0;padding-left:18px;font-size:14px}
+
+/* paragon map (zoom / pan) */
+:root{--pn-normal:#7d7468;--pn-magic:#3f7fc8;--pn-rare:#b8961c;--pn-leg:#c8661a;--pn-glyph:#b02a22;--pn-gate:#8a6420;--pn-board:#e3d6b9;--pn-link:#8a6420}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--pn-normal:#a59a8a;--pn-magic:#6aa8f0;--pn-rare:#e8cf52;--pn-leg:#f08a2b;--pn-glyph:#e0483d;--pn-gate:#c9a15a;--pn-board:#120d0b;--pn-link:#e6c07a}}
+:root[data-theme="dark"]{--pn-normal:#a59a8a;--pn-magic:#6aa8f0;--pn-rare:#e8cf52;--pn-leg:#f08a2b;--pn-glyph:#e0483d;--pn-gate:#c9a15a;--pn-board:#120d0b;--pn-link:#e6c07a}
+.pmap{position:relative;border:1px solid var(--border-strong);background:radial-gradient(ellipse at 50% 40%,var(--ember),transparent 70%),var(--bg2);height:min(72vh,660px);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.pmap svg{width:100%;height:100%;display:block;cursor:grab}
+.pmap.dragging svg{cursor:grabbing}
+.pmap.full{position:fixed;inset:0;height:auto;z-index:60;border:0}
+.ptools{position:absolute;top:8px;left:8px;right:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;pointer-events:none;z-index:2}
+.ptools>*{pointer-events:auto}
+.ptools .btn{padding:5px 10px;min-width:34px;background:var(--panel)}
+.ptools .btn.on{border-color:var(--gold);color:var(--gold-bright)}
+.ptools .spacer{flex:1;pointer-events:none}
+.pcount{font-family:var(--font-head);font-size:12px;letter-spacing:.06em;color:var(--muted);background:var(--panel);border:1px solid var(--border);padding:5px 9px}
+.pboards{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.pboards button{font-family:var(--font-head);font-size:12px;letter-spacing:.04em;padding:5px 10px;cursor:pointer;background:var(--panel2);color:var(--text);border:1px solid var(--border)}
+.pboards button:hover,.pboards button.on{border-color:var(--gold);color:var(--gold-bright)}
+.pboards button b{color:var(--accent);margin-right:6px}
+.plegend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-top:8px}
+.plegend i{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.3)}
+.phelp{font-size:13px;color:var(--muted);margin:6px 0 0}
+.pn{stroke:rgba(0,0,0,.45);stroke-width:.6}
+.pn.off{opacity:.3}
+.pn.on{stroke:#fff7dc;stroke-width:1.1}
+.pmap.only .pn.off,.pmap.only .pl.off{display:none}
+.pn:hover{opacity:1;stroke:#fff;stroke-width:1.6}
+.pl{stroke:var(--pn-link);stroke-width:2.2;stroke-linecap:round;opacity:.85}
+.pframe{fill:var(--pn-board);stroke:var(--border-strong);stroke-width:1.5}
+.pframe.focus{stroke:var(--gold);stroke-width:3}
+.plabel{font-family:var(--font-head);font-size:9px;fill:var(--gold-bright);letter-spacing:.06em}
+.plabel.sub{font-size:6.5px;fill:var(--muted)}
+.pnodes{list-style:none;padding:0;margin:6px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:4px 16px;font-size:14px}
+.pnodes li i{display:inline-block;width:9px;height:9px;transform:rotate(45deg);margin-right:8px}
+
+/* gear: paper doll + compact */
+.gtoggle{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-family:var(--font-head);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.switch{position:relative;width:46px;height:24px;border:1px solid var(--border-strong);background:var(--panel2);cursor:pointer;padding:0;border-radius:12px}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--gold);transition:left .15s}
+.switch[aria-checked="true"]::after{left:25px;background:var(--accent)}
+.gtoggle .lab.cur{color:var(--gold-bright)}
+.doll{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,1.1fr) minmax(0,1fr);gap:12px;align-items:start}
+.dcol{display:flex;flex-direction:column;gap:10px}
+.dcenter{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.dfig{aspect-ratio:3/4;max-height:300px;display:grid;place-items:center;border:1px solid var(--border);background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--cls,var(--accent)) 30%,transparent),transparent 65%),var(--bg2);position:relative}
+.dfig svg{width:46%;color:var(--cls,var(--gold));opacity:.85;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--cls,var(--gold)) 60%,transparent))}
+.dfig .dn{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-family:var(--font-head);font-size:12px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.gtile{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;align-items:center;padding:8px 10px;background:linear-gradient(90deg,color-mix(in srgb,var(--rc) 16%,var(--panel2)),var(--panel2) 70%);border:1px solid var(--border);border-left:3px solid var(--rc);cursor:pointer;text-align:left;color:var(--text);font:inherit;width:100%}
+.gtile:hover,.gtile.sel{border-color:var(--rc);box-shadow:0 0 0 1px var(--rc),0 0 14px color-mix(in srgb,var(--rc) 35%,transparent)}
+.gtile .gi{width:44px;height:44px;display:grid;place-items:center;font-family:var(--font-head);font-weight:900;font-size:15px;color:var(--rc);background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--rc) 25%,transparent),var(--bg2));border:1px solid var(--rc)}
+.gtile .gs{font-family:var(--font-head);font-size:10px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;display:block}
+.gtile .gn{font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--rc);display:block;line-height:1.2;overflow-wrap:anywhere}
+.gtile .gq{font-size:12px;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r-leg{--rc:var(--r-leg)}.r-uni{--rc:var(--r-uni)}.r-myth{--rc:var(--r-myth)}.r-rare{--rc:var(--r-rare)}.r-none{--rc:var(--border-strong)}
+.gextra{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:12px}
+.gdetail{background:var(--panel2);border:1px solid var(--rc);border-top:3px solid var(--rc);padding:12px 14px}
+.icard .ik{font-family:var(--font-head);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.icard .in{font-family:var(--font-head);font-weight:700;font-size:16px;color:var(--rc);margin:1px 0 6px}
+.icard .ip{font-size:14px;margin:0 0 8px;padding:6px 8px;border-left:2px solid var(--rc);background:color-mix(in srgb,var(--rc) 9%,transparent)}
+.icard .ih{font-family:var(--font-head);font-size:10.5px;letter-spacing:.1em;color:var(--gold);text-transform:uppercase;margin:8px 0 3px}
+.icard ol{margin:0;padding-left:20px;font-size:14px}
+.icard ol li{margin:2px 0}
+.icard .ga{color:var(--gold-bright);font-weight:700}
+.icard .ga::after{content:" ★";color:var(--gold-bright)}
+.icard .iv{font-size:14px}
+#tipbox.wide{max-width:360px}
+.gtile.tip{text-decoration:none}
+.gdetail.inline{margin:-4px 0 4px}
+@media (max-width:760px){#gdetail{display:none}}
+#tipbox .icard{--rc:var(--gold)}
+.gcompact{width:100%;border-collapse:collapse}
+.gcompact td{padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+.gcompact td.s{font-family:var(--font-head);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap;width:1%}
+.gcompact td.n{font-family:var(--font-head);font-weight:700;color:var(--rc);width:28%}
+.gcompact .chip{display:inline-block;font-size:13px;padding:1px 7px;margin:2px 4px 2px 0;border:1px solid var(--border);background:var(--panel2)}
+.gcompact .chip.ga{border-color:var(--gold);color:var(--gold-bright)}
+.gcompact .chip b{color:var(--accent);margin-right:4px;font-family:var(--font-head)}
+@media (max-width:760px){.doll{grid-template-columns:1fr 1fr}.dcenter{grid-column:1/-1;order:-1}.dfig{display:none}.gcompact td.n{width:auto}}
+@media (max-width:420px){.doll{grid-template-columns:1fr}}
+
+/* priority list */
+.prio{counter-reset:p;list-style:none;padding:0;margin:0}
+.prio li{counter-increment:p;display:grid;grid-template-columns:40px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)}
+.prio li::before{content:counter(p);font-family:var(--font-head);font-weight:900;font-size:22px;color:var(--accent);text-align:center}
+
+/* timeline */
+.timeline{position:relative;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--gold))}
+.tl{position:relative;margin-bottom:16px}
+.tl::before{content:"";position:absolute;left:-23px;top:8px;width:12px;height:12px;background:var(--gold);transform:rotate(45deg);border:2px solid var(--bg)}
+.tl h4{color:var(--gold-bright);font-size:16px;margin-bottom:2px}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pros li::marker{content:"✦  ";color:var(--gold)}
+.cons li::marker{content:"✖  ";color:var(--accent)}
+
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:26px;border-top:1px solid var(--border-strong);padding-top:16px}
+.pager a{flex:1;text-decoration:none;background:var(--panel);border:1px solid var(--border);padding:12px 14px;color:var(--text)}
+.pager a:hover{border-color:var(--gold)}
+.pager a .d{font-family:var(--font-head);font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;display:block}
+.pager a .n{font-family:var(--font-head);color:var(--gold-bright)}
+.pager a.next{text-align:right}
+
+footer{max-width:1240px;margin:0 auto;padding:18px;color:var(--muted);font-size:13px;border-top:1px solid var(--border);text-align:center}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  #menuBtn{display:inline-block}
+  .sidebar{position:fixed;left:0;top:0;bottom:0;width:min(86vw,320px);max-height:none;z-index:50;transform:translateX(-105%);transition:transform .2s;
+    padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 14px)}
+  body.menu-open .sidebar{transform:none}
+  .scrim{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40}
+  body.menu-open .scrim{display:block}
+  .tiers{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .two{grid-template-columns:1fr}
+  .topbar .pill.hide-sm{display:none}
+  .topbar{gap:8px;padding:10px 12px}
+  .brand{font-size:13px;letter-spacing:.08em;min-width:0;overflow:hidden;text-overflow:ellipsis}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <button class="btn" id="menuBtn" aria-label="Open index">☰ Index</button>
+  <div class="brand">Sanctuary<span>Architect</span></div>
+  <div class="spacer"></div>
+  <span class="pill hide-sm" id="seasonPill"></span>
+  <button class="btn" id="themeBtn" aria-label="Toggle theme">Theme</button>
+</header>
+
+<section class="hero"><div class="hero-inner" id="hero"></div></section>
+
+<div class="scrim" id="scrim"></div>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Guide index"><h3>INDEX</h3><ul class="toc" id="toc"></ul></nav>
+  <main id="page"></main>
+</div>
+<footer id="foot"></footer>
+
+<script id="build-data" type="application/json">{"meta": {"class": "Sorcerer", "build_name": "Ball Lightning Sorcerer", "archetype": "Shock / Tal Rasha Mastery", "purpose": "Overall", "season": "Season 16: Season of Tyrael's Gambit", "season_number": 16, "patch": "3.3.0 (pre-launch)", "updated": "2026-11-29", "difficulty": "Easy", "budget": "Mid (full Tal Rasha set + Strike of Stormhorn required)", "also_good_for": ["Speedfarming", "Endgame Push"], "tagline": "Orbital {s:Ball Lightning} circles you inside the pack while the {u:Tal Rasha's Threefold Way} set fires Meteor, Blizzard and Firewall for free. **Pre-launch guide:** Season 16 starts December 1; re-verify after launch."}, "tiers": {"speedfarming": {"grade": "A", "note": "Fast pack clear, Teleport almost always up", "reason": "Orbital balls clear packs while you stand in them; {s:Teleport} with Blaze refunds its cooldown by consuming Overpower, so you dash pack to pack."}, "bossing": {"grade": "B", "note": "Burst window on Unstable Currents", "reason": "Single-target damage comes from a 10-second {s:Unstable Currents} window; outside it the small orbital radius makes bosses slower."}, "pushing": {"grade": "A", "note": "PTR Tower 150 clear reported", "reason": "Ranked #1 Sorcerer endgame build for Season 16 on PTR (mtmmo, Tower 150 clear) and S-tier on d4guides' list; Chrix's PTR tier list rates it A. PTR numbers, not live Pit tiers."}, "overall": {"grade": "A", "note": "Top Sorcerer pick across sources", "reason": "The only Sorcerer build that is top-rated in all three sources checked; Ring of Fire was nerfed ~67% on PTR."}}, "overview": {"summary": "{s:Ball Lightning} is upgraded with **Orbital**, so the balls circle the Sorcerer and hit everything nearby. You walk into the pack and keep casting. Each ball gains damage the longer it lives, {l:Lingering Aspect} adds damage for every second a Mastery skill stays active, and {u:Strike of Stormhorn} adds more Ball Lightning damage plus an explosion when a ball dissipates.\n\nThe five-piece {u:Tal Rasha's Threefold Way} set casts Meteor, Blizzard and Firewall for you as you deal damage, and its 5-piece bonus gives a stacking 100% damage buff per element.\n\nSeason 16 PTR changes favour it: Strike of Stormhorn's Ball Lightning bonus rose from 40-60% to 75-100% and its explosion bonus from 40% to 50%.", "core_mechanic": "Stand in the pack, spam Orbital {s:Ball Lightning}, let {u:Tal Rasha's Threefold Way} fire the other Masteries, {s:Teleport} to the next pack.", "playstyle": "Melee range caster with a small radius. Keep {s:Ice Armor} up for Barrier and brief Unstoppable, drop {s:Familiar} in the middle of the pack, and save {s:Unstable Currents} for bosses and elite packs.", "key_items": ["{u:Strike of Stormhorn} (Focus): mandatory Ball Lightning damage and explosion", "{l:Lingering Aspect} (Amulet): damage per second a Mastery skill is active", "{l:Storm Splitter's Aspect} (Weapon): key damage aspect", "{u:Tal Rasha's Threefold Way} 5-piece charm set: casts the other Mastery skills", "{m:Ring of Starless Skies}: first endgame upgrade over the Elemental Acuity ring"], "strengths": ["Very fast pack clear", "Easy rotation with few buttons", "Teleport almost always ready", "Tanky with Ice Armor Barrier and {u:Raiment of the Infinite}"], "weaknesses": ["Must stand inside packs (small radius)", "High Mana demand; falls apart without enough Mana and defence", "Barely works without {u:Strike of Stormhorn} and the full set", "Bosses depend on the Unstable Currents window"]}, "skills": {"bar": [{"slot": "1", "name": "Hydra", "note": "Enchantment"}, {"slot": "2", "name": "Ball Lightning", "note": "Main damage, Enchantment"}, {"slot": "3", "name": "Familiar"}, {"slot": "4", "name": "Teleport", "note": "Mobility"}, {"slot": "5", "name": "Ice Armor", "note": "Defence"}, {"slot": "6", "name": "Unstable Currents", "note": "Ultimate"}], "allocation": [{"order": 1, "skill": "Ball Lightning", "points": "15", "modifiers": "Orbital", "note": "Maxed first. Orbital makes the balls circle you."}, {"order": 2, "skill": "Ice Armor", "points": "15", "modifiers": "Barrier / Permafrost", "note": "Barrier plus brief Unstoppable."}, {"order": 3, "skill": "Unstable Currents", "points": "15", "modifiers": "", "note": "Each cast during the window triggers a random Shock skill."}, {"order": 4, "skill": "Teleport", "points": "1", "modifiers": "Blaze", "note": "Short forward dash; consumes an Overpower stack and refunds the cooldown."}, {"order": 5, "skill": "Familiar", "points": "1", "modifiers": "Prismatic Familiar", "note": "Stays in place and deals damage over time on each cast."}, {"order": 6, "skill": "Hydra", "points": "1", "modifiers": "Frigid Hydra", "note": "Mostly summoned by the Enchantment."}, {"order": 7, "skill": "Meteor, Blizzard, Firewall", "points": "1 each", "modifiers": "", "note": "Cast by the Tal Rasha set; points unlock their upgrades."}, {"order": 8, "skill": "Chain Lightning, Lightning Spear", "points": "1 each", "modifiers": "", "note": "Triggered by Unstable Currents."}], "class_mechanic": {"name": "Enchantments", "summary": "Both Enchantment slots go to Ball Lightning and Hydra.", "choices": [{"name": "Ball Lightning", "why": "Spawns extra static balls on Critical Strikes."}, {"name": "Hydra", "why": "Summons a five-headed Hydra after every 200 Mana spent, so you rarely cast Hydra by hand."}]}, "rotation": [{"action": "Cast {s:Familiar} into the middle of the pack", "detail": "Prismatic Familiar holds position and deals damage over time each cast."}, {"action": "Keep {s:Ice Armor} up", "detail": "Barrier for damage absorption; Permafrost gives brief Unstoppable."}, {"action": "Spam {s:Ball Lightning} and stay inside the pack", "detail": "Orbital balls only hit what is near you; longer-lived balls hit harder."}, {"action": "{s:Teleport} to the next pack", "detail": "Blaze turns it into a short dash and refunds the cooldown by consuming one Overpower stack."}, {"action": "Let {s:Hydra} come from its Enchantment", "detail": "A Hydra spawns after every 200 Mana spent; manual casts are rarely needed."}], "rotation_boss": [{"action": "Drop {s:Familiar} and a {s:Hydra}", "detail": "Set up passive damage first."}, {"action": "Activate {s:Unstable Currents}", "detail": "10-second window where every cast also triggers a random Shock skill. Long cooldown: save it for bosses and elites."}, {"action": "Spam {s:Ball Lightning} for the whole window", "detail": "Keep {s:Ice Armor} up while you do."}]}, "paragon": {"summary": "Five boards: Starting Board, then Enchantment Master above it, Static Surge to its right (rotated 180°), Searing Heat to its left, and Frigid Fate below Static Surge. Board order and glyphs are from d4guides; node-by-node paths still need to be read from a planner, so the map shows board frames only.", "boards": [{"order": 1, "board": "Starting Board", "glyph": "Tactician", "legendary_node": "—", "note": "Starting board."}, {"order": 2, "board": "Enchantment Master", "glyph": "Reinforced", "legendary_node": "Enchantment Master", "attach": {"to": 1, "dir": "N"}, "note": "Boosts both Enchantments. Reinforced gives Damage Reduction while Ice Armor's Barrier is up."}, {"order": 3, "board": "Static Surge", "glyph": "Exploit", "legendary_node": "Static Surge", "attach": {"to": 2, "dir": "E"}, "rotation": 180, "note": "Rewards many Shock hits per second with Mana regeneration and damage."}, {"order": 4, "board": "Searing Heat", "glyph": "Destruction", "legendary_node": "Searing Heat", "attach": {"to": 2, "dir": "W"}, "note": "Converts Critical Strike Damage into extra direct damage."}, {"order": 5, "board": "Frigid Fate", "glyph": "Adept", "legendary_node": "Frigid Fate", "attach": {"to": 3, "dir": "S"}, "note": "More damage against Vulnerable enemies."}], "glyph_priority": ["{g:Adept} and {g:Destruction} first", "Push glyphs to level 51+ in the Pit: the glyph radius grows at 51"], "node_notes": "Rare-node paths are not yet transcribed. Read them from the build's planner before relying on exact node counts."}, "gear": {"slots": [{"slot": "Helm", "item": "Godslayer Crown", "rarity": "Unique", "power": "Replaceable by a Legendary with the same affixes.", "affixes": ["Cooldown Reduction", "Maximum Life"], "greater_affixes": ["Cooldown Reduction"], "temper": ["Maximum Life"], "masterwork": "Cooldown Reduction", "socket": "Igni + Jah runes"}, {"slot": "Chest Armor", "item": "Raiment of the Infinite", "rarity": "Unique", "power": "Most toughness; best first Mythic craft.", "affixes": ["Maximum Life", "Armor", "Resistance to All Elements"], "greater_affixes": ["Maximum Life"], "temper": ["Maximum Life"], "masterwork": "Maximum Life (temper)", "socket": "Tam + Qua runes"}, {"slot": "Gloves", "item": "Duelist's Aspect", "rarity": "Legendary", "power": "", "affixes": ["Vulnerable Damage Multiplier", "Critical Strike Damage Multiplier", "Lightning Damage Multiplier", "Intelligence"], "greater_affixes": ["Vulnerable Damage Multiplier"], "temper": ["Critical Strike Damage"], "masterwork": "Vulnerable Damage Multiplier", "socket": ""}, {"slot": "Pants", "item": "Tibault's Will", "rarity": "Unique", "power": "Damage bonus while Unstoppable.", "affixes": ["Armor", "Resistance to All Elements"], "greater_affixes": ["Armor"], "temper": ["Maximum Life"], "masterwork": "Maximum Life (temper)", "socket": "2x Grand Topaz"}, {"slot": "Boots", "item": "Esu's Heirloom", "rarity": "Unique", "power": "Critical Strike Chance scales with Movement Speed.", "affixes": ["Movement Speed", "Ranks to Ball Lightning", "Maximum Life"], "greater_affixes": ["Movement Speed"], "temper": ["Movement Speed"], "masterwork": "Movement Speed (temper)", "socket": ""}, {"slot": "Amulet", "item": "Lingering Aspect", "rarity": "Legendary", "power": "Adds damage for every second a Mastery skill stays active.", "affixes": ["Vulnerable Damage Multiplier", "Critical Strike Damage Multiplier", "Ranks to All Skills", "Lightning Damage Multiplier"], "greater_affixes": ["Vulnerable Damage Multiplier"], "temper": ["Cooldown Reduction"], "masterwork": "Vulnerable Damage Multiplier", "socket": "Greater Splinter of Anguish"}, {"slot": "Ring 1", "item": "Galvanic Azurite", "rarity": "Unique", "power": "", "affixes": ["Vulnerable Damage Multiplier", "Critical Strike Damage Multiplier"], "greater_affixes": ["Vulnerable Damage Multiplier"], "temper": ["Cooldown Reduction"], "masterwork": "Vulnerable Damage Multiplier", "socket": "Splinter of the Black Soulstone"}, {"slot": "Ring 2", "item": "Aspect of Elemental Acuity", "rarity": "Legendary", "power": "Mana Regeneration per element cast. Replace with Ring of Starless Skies first.", "affixes": ["Vulnerable Damage Multiplier", "Critical Strike Damage Multiplier", "Critical Strike Chance", "Intelligence"], "greater_affixes": ["Vulnerable Damage Multiplier"], "temper": ["Cooldown Reduction"], "masterwork": "Vulnerable Damage Multiplier", "socket": "Greater Splinter of Pain"}, {"slot": "Weapon", "item": "Storm Splitter's Aspect", "rarity": "Legendary", "power": "Key damage aspect.", "affixes": ["Critical Strike Damage Multiplier", "All Damage Multiplier", "Intelligence", "Maximum Life"], "greater_affixes": ["Critical Strike Damage Multiplier"], "temper": [], "masterwork": "Critical Strike Damage Multiplier", "socket": ""}, {"slot": "Focus", "item": "Strike of Stormhorn", "rarity": "Unique", "power": "More Ball Lightning damage and an explosion when a ball dissipates. Mandatory.", "affixes": ["Critical Strike Damage Multiplier", "Critical Strike Chance"], "greater_affixes": ["Critical Strike Damage Multiplier"], "temper": [], "masterwork": "Critical Strike Damage Multiplier", "socket": ""}], "aspects": [{"name": "Lingering Aspect", "slot": "Amulet", "why": "Core damage: scales with how long Mastery skills stay active."}, {"name": "Storm Splitter's Aspect", "slot": "Weapon", "why": "Core damage aspect."}, {"name": "Duelist's Aspect", "slot": "Gloves", "why": "Damage aspect on gloves."}, {"name": "Aspect of Elemental Acuity", "slot": "Ring", "why": "Mana Regeneration per element cast; first slot to replace with Ring of Starless Skies."}], "uniques": [{"name": "Strike of Stormhorn", "slot": "Focus", "priority": "BiS", "why": "Mandatory. PTR buff: Ball Lightning bonus 75-100%, explosion 50%."}, {"name": "Raiment of the Infinite", "slot": "Chest", "priority": "BiS", "why": "Toughness; best Mythic craft."}, {"name": "Galvanic Azurite", "slot": "Ring", "priority": "BiS", "why": "Strong but replaceable."}, {"name": "Esu's Heirloom", "slot": "Boots", "priority": "BiS", "why": "Crit Chance from Movement Speed."}, {"name": "Tibault's Will", "slot": "Pants", "priority": "Alt", "why": "Damage while Unstoppable (Jah rune Teleport, Ice Armor Permafrost)."}, {"name": "Godslayer Crown", "slot": "Helm", "priority": "Alt", "why": "Strong but replaceable with a Legendary helm with the same affixes."}, {"name": "Ring of Starless Skies", "slot": "Ring", "priority": "Mythic", "why": "First endgame upgrade, replacing the Elemental Acuity ring."}], "extra_slots": [{"slot": "Seal", "item": "Ancestral Horadric Seal", "note": "Six charm slots."}, {"slot": "Charms 1-5", "item": "{u:Tal Rasha's Threefold Way}: Phoba, Fer, Mlor, Berú and Linta of the Threefold", "note": "Ranks to Shock Skills plus one resistance each; spread resistances across all elements."}, {"slot": "Charm 6", "item": "{u:Banished Lord's Talisman}", "note": "Spending Mana grants Overpower; consuming it raises Critical Strike Damage."}]}, "stats": {"priority": [{"stat": "Vulnerable Damage Multiplier", "why": "Greater Affix and masterwork target on gloves, amulet and rings."}, {"stat": "Critical Strike Damage Multiplier", "why": "On every damage slot; Greater Affix on weapon and focus."}, {"stat": "Cooldown Reduction", "why": "Helm Greater Affix and jewelry tempers keep Unstable Currents and Teleport cycling."}, {"stat": "Maximum Life / Armor / Resistance", "why": "Defensive slots; the build stands in melee range."}, {"stat": "Movement Speed", "why": "Feeds Critical Strike Chance through Esu's Heirloom."}], "tempering": [{"slot": "Helm, Chest, Pants", "manual": "Defensive", "affix": "Maximum Life"}, {"slot": "Gloves", "manual": "Offensive", "affix": "Critical Strike Damage"}, {"slot": "Boots", "manual": "Mobility", "affix": "Movement Speed"}, {"slot": "Amulet, Rings", "manual": "Utility", "affix": "Cooldown Reduction"}], "masterworking": "Crit the Greater Affix on each piece: Vulnerable Damage on gloves, amulet and rings; Critical Strike Damage on weapon and focus; Cooldown Reduction on the helm; Maximum Life on chest and pants; Movement Speed on boots.", "gems": [{"slot": "Helm", "gem": "Igni + Jah", "why": "Igni stores Offering; Jah replaces your next Evade with an Unstoppable Teleport."}, {"slot": "Chest", "gem": "Tam + Qua", "why": "Tam gives Offering per Ball Lightning cast; Qua turns Offering into Movement Speed."}, {"slot": "Pants", "gem": "2x Grand Topaz", "why": "Upgrade to Horadric Topaz later."}]}, "seasonal": {"system_name": "Season of Tyrael's Gambit", "summary": "Season 16 adds **Tyrael's Boons** (a seasonal tree), **War Plans Tactics** and **Horadric Items**, which let you run two 5-piece talisman set bonuses at once. Soul splinters on jewelry are removed per PTR notes, so the splinter sockets above may change at launch.", "sections": [{"title": "What to do at launch", "items": [{"name": "Horadric Items", "detail": "Pair {u:Tal Rasha's Threefold Way} with a second 5-piece set once Horadric Items allow it; PTR builds reached Tower 150 with this setup. Exact pairing not yet confirmed."}, {"name": "Tyrael's Boons / War Plans", "detail": "Recommended picks for this build are not published yet. This section will be updated after launch."}]}]}, "systems": {"mercenary": {"hired": "Raheir (Tank)", "reinforcement": "Raheir (Tank)", "notes": "Sources disagree: one summary lists Subo (Wire Trap, Cover Fire) as hired with Raheir (Bastion) as reinforcement. Use Raheir if unsure."}}, "variants": [{"name": "Midgame", "purpose": "Getting started", "swaps": ["Full Tal Rasha set, one crafted Mythic ({u:Raiment of the Infinite}), and a ring with a Mana aspect"]}, {"name": "Endgame", "purpose": "Pit push", "swaps": ["{m:Ring of Starless Skies} replaces the Elemental Acuity ring", "Mythic versions of every Unique", "Greater Affixes on tempers; Abyssal splinters; Horadric Topazes"]}], "tooltips": {"Ball Lightning": {"kind": "Skill · Shock Mastery", "text": "Main damage skill. With Orbital the balls circle you; balls gain damage the longer they live."}, "Teleport": {"kind": "Skill", "text": "With Blaze it becomes a short forward dash that consumes an Overpower stack and refunds its cooldown."}, "Ice Armor": {"kind": "Skill", "text": "Barrier for damage absorption; Permafrost adds brief Unstoppable."}, "Familiar": {"kind": "Skill", "text": "Prismatic Familiar holds position in the pack and deals damage over time each cast."}, "Hydra": {"kind": "Skill · Enchantment", "text": "Its Enchantment summons a five-headed Hydra after every 200 Mana spent."}, "Unstable Currents": {"kind": "Ultimate", "text": "10-second window; every cast also triggers a random Shock skill. Save for bosses and elites."}, "Strike of Stormhorn": {"kind": "Unique · Focus", "text": "More Ball Lightning damage plus an explosion when a ball dissipates. Mandatory."}, "Lingering Aspect": {"kind": "Legendary · Amulet", "text": "Adds damage for every second a Mastery skill stays active."}, "Storm Splitter's Aspect": {"kind": "Legendary · Weapon", "text": "Core damage aspect for this build."}, "Duelist's Aspect": {"kind": "Legendary · Gloves", "text": "Damage aspect on gloves."}, "Aspect of Elemental Acuity": {"kind": "Legendary · Ring", "text": "Mana Regeneration per element cast. Replace with Ring of Starless Skies."}, "Tal Rasha's Threefold Way": {"kind": "Charm set · 5 pieces", "text": "2pc: damage triggers a Mastery skill per cast (6s per element). 3pc: +30% All Resistances per element for 12s. 5pc: each different element deals 100% more damage for 12s, stacking twice."}, "Banished Lord's Talisman": {"kind": "Unique · Charm", "text": "Spending Mana grants Overpower; consuming it raises Critical Strike Damage."}, "Ring of Starless Skies": {"kind": "Mythic · Ring", "text": "First endgame upgrade for this build."}, "Raiment of the Infinite": {"kind": "Unique · Chest", "text": "Toughness piece; the best first Mythic craft."}, "Galvanic Azurite": {"kind": "Unique · Ring", "text": "Strong but replaceable ring."}, "Esu's Heirloom": {"kind": "Unique · Boots", "text": "Critical Strike Chance scales with Movement Speed."}, "Tibault's Will": {"kind": "Unique · Pants", "text": "Damage bonus while Unstoppable."}, "Godslayer Crown": {"kind": "Unique · Helm", "text": "Replaceable by a Legendary helm with the same affixes."}, "Adept": {"kind": "Glyph", "text": "Increases the area of Mastery skills."}, "Destruction": {"kind": "Glyph", "text": "Leveled first alongside Adept."}}, "sources": [{"title": "d4guides: Ball Lightning Sorcerer (Chrix)", "url": "https://d4guides.gg/en/build/sorcerer-ball-lightning", "accessed": "2026-11-29", "note": "Season 15 build page; gear, skills, paragon order, rotation"}, {"title": "d4guides: Sorcerer builds (Season 16 list)", "url": "https://d4guides.gg/en/builds/sorcerer", "accessed": "2026-11-29", "note": "Ball Lightning S-tier Endgame"}, {"title": "d4guides: Season 16 tier list (PTR prediction)", "url": "https://d4guides.gg/en/guides/season/season-16-tier-list-which-class-will-be-strongest", "accessed": "2026-11-29"}, {"title": "mtmmo: Top 5 Season 16 Sorcerer builds", "url": "https://www.mtmmo.com/news/2369--top-5-best-diablo-4-season-16-sorcerer-builds-leveling--endgame", "accessed": "2026-11-29", "note": "PTR, Tower 150"}, {"title": "d4builds: Ball Lightning Sorcerer (planner)", "url": "https://d4builds.gg/builds/ball-lightning-sorcerer-endgame/", "accessed": "2026-11-29", "note": "Planner content loads in the browser only; not readable here"}, {"title": "Maxroll: Sorcerer build guides", "url": "https://maxroll.gg/d4/build-guides", "accessed": "2026-11-29", "note": "Blocks automated reading; not cross-checked"}], "confidence_notes": ["**Pre-launch.** Season 16 starts December 1, 2026. Gear and skills come from the Season 15 version of this build (d4guides, updated Oct 3) plus Season 16 PTR notes. Re-verify after launch.", "Maxroll and Mobalytics could not be read automatically for this build, so it is not cross-checked against them yet.", "Paragon: board order, rotation and glyphs are sourced; node-by-node paths are not transcribed yet, so the map shows empty board frames.", "Legendary node names are assumed to match their board names, as is standard in Diablo 4.", "Skill modifiers listed are only those the source names explicitly; the full point-by-point allocation is in the planner.", "Weapon and Focus temper choices were not readable; masterwork targets come from the source's markers.", "Mercenary choice differs between sources (Raheir vs Subo + Raheir).", "PTR notes say soul splinters on jewelry are removed in Season 16; the amulet and ring sockets may change.", "Tiers are this guide's judgment from: mtmmo #1 Sorcerer (PTR), d4guides S-tier list, Chrix PTR tier list A."], "_class": {"color": "#3e8fe0", "color2": "#122d4d", "crest": "orb", "portrait_url": null}, "_crests": {"axe": "<path d=\"M30 6 L34 6 L34 58 L30 58 Z\"/><path d=\"M34 10 C50 12 58 22 58 32 C50 28 42 28 34 30 Z\"/><path d=\"M30 10 C14 12 6 22 6 32 C14 28 22 28 30 30 Z\"/>", "claw": "<path d=\"M14 54 C12 36 16 20 26 8 C24 24 24 38 28 54 Z\"/><path d=\"M28 56 C28 38 32 20 40 6 C38 24 38 40 40 56 Z\"/><path d=\"M42 56 C44 40 48 26 56 16 C52 30 52 44 52 56 Z\"/>", "skull": "<path d=\"M32 6 C18 6 10 16 10 28 C10 36 14 40 18 42 L18 52 L26 52 L26 46 L30 46 L30 52 L34 52 L34 46 L38 46 L38 52 L46 52 L46 42 C50 40 54 36 54 28 C54 16 46 6 32 6 Z M22 24 C26 24 28 27 28 30 C28 33 26 35 22 35 C19 35 17 33 17 30 C17 27 19 24 22 24 Z M42 24 C45 24 47 27 47 30 C47 33 45 35 42 35 C38 35 36 33 36 30 C36 27 38 24 42 24 Z M32 36 L35 42 L29 42 Z\" fill-rule=\"evenodd\"/>", "daggers": "<path d=\"M12 8 L16 6 L40 44 L36 48 Z\"/><path d=\"M52 8 L48 6 L24 44 L28 48 Z\"/><path d=\"M30 46 L40 40 L46 50 L40 54 Z\"/><path d=\"M34 46 L24 40 L18 50 L24 54 Z\"/>", "orb": "<circle cx=\"32\" cy=\"34\" r=\"14\"/><path d=\"M32 4 C36 12 44 14 44 24 C40 18 36 18 32 20 C28 18 24 18 20 24 C20 14 28 12 32 4 Z\"/><path d=\"M14 52 L50 52 L46 58 L18 58 Z\"/>", "feather": "<path d=\"M48 6 C26 10 14 30 14 50 L18 56 C20 46 24 38 30 32 L26 30 C34 24 40 22 46 22 L40 18 C46 16 50 12 48 6 Z\"/>", "shield": "<path d=\"M32 4 L54 12 C54 34 46 50 32 60 C18 50 10 34 10 12 Z M29 16 L29 26 L20 26 L20 32 L29 32 L29 48 L35 48 L35 32 L44 32 L44 26 L35 26 L35 16 Z\" fill-rule=\"evenodd\"/>", "horns": "<path d=\"M10 6 C10 22 18 30 26 32 L24 26 C18 22 14 16 10 6 Z\"/><path d=\"M54 6 C54 22 46 30 38 32 L40 26 C46 22 50 16 54 6 Z\"/><path d=\"M32 22 L44 34 L32 58 L20 34 Z\"/>", "diamond": "<path d=\"M32 4 L58 32 L32 60 L6 32 Z\"/>"}, "_paragon_layouts": {}, "_glossary": {"Greater Affix": "An affix rolled at 1.5x the normal value, marked with a star. Ancestral items can roll up to four.", "Ancestral": "Item quality that drops in higher Torment tiers; can roll Greater Affixes.", "Tempering": "Adds an extra affix to an item from a learned Tempering Manual. Each item has a limited number of temper attempts.", "Masterworking": "Upgrades an item's affixes in ranks; every fourth rank critically boosts one affix, which you can reroll toward a target.", "Paragon": "Post-60 progression: boards of stat nodes, rare nodes, glyph sockets and one Legendary Node per board.", "Glyph": "Socketed into a Paragon board; grants a bonus scaled by stats in its radius. Levelled in the Pit.", "Legendary Node": "The large node on each Paragon board with a unique build-defining effect.", "The Pit": "Timed endgame dungeon with numbered tiers; the main 'push' benchmark and where glyphs are levelled.", "Pit": "Timed endgame dungeon with numbered tiers; the main 'push' benchmark and where glyphs are levelled.", "Helltide": "Open-world event zone with boosted enemies, Aberrant Cinders and Tortured Gift chests.", "Nightmare Dungeon": "Dungeon run with a Sigil that adds affixes; rewards glyph XP and Masterworking materials.", "Torment": "Difficulty tiers (Torment I-IV) above Penitent; higher tiers raise loot quality and enemy health.", "Uber Boss": "Top-tier lair bosses that drop Mythic Uniques; summoned with boss materials.", "Mythic Unique": "The rarest item tier; each has a powerful effect and can roll multiple Greater Affixes.", "Unique": "Fixed-name item with a special power not available as an aspect.", "Legendary Aspect": "A legendary power that can be extracted and imprinted onto gear; stored in the Codex of Power.", "Codex of Power": "Your collection of unlocked aspects, usable at the Occultist.", "Occultist": "NPC for imprinting aspects, enchanting (rerolling) an affix and socketing.", "Lucky Hit": "A chance-on-hit roll scaled by a skill's Lucky Hit Chance; many effects trigger from it.", "Overpower": "Periodic bonus damage that scales with your current Life and Fortify.", "Vulnerable": "Debuff that makes enemies take 20% increased damage, plus any Vulnerable bonuses.", "Critical Strike": "A hit that deals bonus damage based on Critical Strike Damage.", "Fortify": "A secondary Life pool that grants Damage Reduction while Fortified.", "Barrier": "Absorbs incoming damage before Life.", "Damage Reduction": "Percentage reduction to incoming damage; stacks multiplicatively.", "Armor": "Reduces physical damage taken, up to the cap for your Torment tier.", "Resistance": "Reduces elemental damage of that type; capped per Torment tier.", "Cooldown Reduction": "Shortens skill cooldowns; often a breakpoint stat for ultimate uptime.", "Resource Generation": "Increases how much of your class resource you gain.", "Crowd Control": "Stun, Freeze, Immobilise, Slow, Knock Down and similar effects.", "Unstoppable": "Immune to crowd control and removes existing CC.", "Talisman": "Lord of Hatred slot that holds Charms; Charm sets grant set bonuses.", "Charm": "Socketed into the Talisman; matching Charms build toward set bonuses.", "Horadric Cube": "Crafting station for transmutation recipes (rerolls, upgrades, set crafting).", "Runeword": "Two Runes (a Ritual rune that sets the condition and an Invocation rune that sets the effect) socketed together. Not active in Season 16.", "Rune": "Socketable used to build Runewords; Ritual runes set the condition, Invocation runes the effect.", "Mercenary": "Hired companion with its own skill tree; a second one can be set as a Reinforcement.", "Reinforcement": "A secondary mercenary that joins only when its trigger condition is met.", "Elixir": "Timed consumable that grants experience and a stat bonus.", "Incense": "Timed consumable that grants a group-wide stat bonus.", "Seasonal Realm": "Fresh characters for the current season; access to seasonal mechanics.", "Eternal Realm": "Non-seasonal characters; seasonal mechanics usually do not apply.", "War Plans": "Lord of Hatred endgame planner that chains activities for rewards.", "Tyrael's Boons": "Season 16 seasonal War Plans tree with four paths that change activity rewards. Seasonal Realm only.", "Horadric Item": "Season 16 Legendary with a Horadric affix tied to one Talisman set; jewelry adds to the set count.", "Infernal Hordes": "Wave-survival endgame activity that rewards Burning Aether chests.", "Undercity": "Timed dungeon with tribute offerings that modify rewards.", "Leveling": "Campaign and early-Torment progression from level 1 to 60, before Paragon is complete."}}</script>
+<script>
+(function(){
+"use strict";
+var D = {};
+try { D = JSON.parse(document.getElementById("build-data").textContent); } catch(e){ document.getElementById("page").textContent = "Build data could not be parsed."; return; }
+
+/* ---------- helpers ---------- */
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+var TOK = {u:"t-uni",l:"t-leg",m:"t-myth",r:"t-rune",s:"t-skill",g:"t-glyph",y:"t-rare"};
+var KIND = {u:"Unique",l:"Legendary",m:"Mythic Unique",r:"Rune",s:"Skill",g:"Glyph",y:"Rare"};
+/* Tooltips: build-specific map first, then the shared glossary injected by the renderer. */
+var TIPS = {}, GLOSS = D._glossary||{};
+Object.keys(D.tooltips||{}).forEach(function(k){ TIPS[k.toLowerCase()] = D.tooltips[k]; });
+Object.keys(GLOSS).forEach(function(k){ if(k.charAt(0)!=="_" && !TIPS[k.toLowerCase()]) TIPS[k.toLowerCase()] = GLOSS[k]; });
+function tipFor(name){ var t = TIPS[String(name).toLowerCase()]; return t==null?null:(typeof t==="string"?{text:t}:t); }
+function tok(k,v){ /* v is already escaped */
+  var raw = v.replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"');
+  var t = tipFor(raw);
+  return '<span class="'+TOK[k]+(t?' tip':'')+'"'+(t?' data-tip="'+esc(raw)+'" data-kind="'+KIND[k]+'" tabindex="0"':'')+'>'+v+'</span>';
+}
+/* Glossary terms in running text get a tooltip automatically (longest terms first). */
+var GTERMS = Object.keys(GLOSS).filter(function(k){return k.charAt(0)!=="_";}).sort(function(a,b){return b.length-a.length;});
+var GRE = GTERMS.length ? new RegExp("\\b("+GTERMS.map(function(t){return t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}).join("|")+")(s|es)?\\b","g") : null;
+function glossify(h){
+  if(!GRE) return h;
+  /* only touch text outside tags */
+  return h.split(/(<[^>]+>)/).map(function(part,i,all){
+    if(part.charAt(0)==="<") return part;
+    var prev = all[i-1]||""; if(/class="[^"]*\btip\b/.test(prev)) return part; /* already a tooltip token */
+    return part.replace(GRE,function(m,term){ return '<span class="tip" data-tip="'+esc(term)+'" data-kind="Mechanic" tabindex="0">'+m+'</span>'; });
+  }).join("");
+}
+function named(k,name){ if(!k) return esc(name); return tok(k,esc(name)); }
+function fmt(s){
+  if(s==null) return "";
+  var h = esc(s);
+  h = h.replace(/\{([ulmrsgy]):([^{}]+)\}/g,function(_,k,v){ return tok(k,v); });
+  h = glossify(h);
+  h = h.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>");
+  h = h.replace(/\n\n+/g,"</p><p>").replace(/\n/g,"<br>");
+  return h;
+}
+function arr(x){ return Array.isArray(x)?x:(x?[x]:[]); }
+function has(x){ if(x==null) return false; if(Array.isArray(x)) return x.length>0; if(typeof x==="object") return Object.keys(x).some(function(k){return has(x[k]);}); return String(x).trim()!==""; }
+function slug(s){ return String(s).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""); }
+function card(title, inner){ var id = slug(title); return '<section class="card" id="'+id+'" data-toc="'+esc(title)+'"><h3>'+esc(title)+'</h3>'+inner+'</section>'; }
+function table(heads, rows){
+  if(!rows.length) return "";
+  return '<div class="tbl-wrap"><table><thead><tr>'+heads.map(function(h){return "<th>"+esc(h)+"</th>";}).join("")+'</tr></thead><tbody>'+
+    rows.map(function(r){ return "<tr>"+r.map(function(c){return "<td>"+c+"</td>";}).join("")+"</tr>"; }).join("")+'</tbody></table></div>';
+}
+function list(items, cls){ items = arr(items); if(!items.length) return ""; return '<ul class="'+(cls||"")+'">'+items.map(function(i){return "<li>"+fmt(i)+"</li>";}).join("")+"</ul>"; }
+function para(t){ return has(t)?"<p>"+fmt(t)+"</p>":""; }
+function rarityCls(r){ r=String(r||"").toLowerCase(); return r.indexOf("myth")===0?"myth":r.indexOf("uni")===0?"uni":r.indexOf("leg")===0?"leg":r.indexOf("rare")===0?"rare":""; }
+function initials(n){ return String(n||"?").split(/\s+/).filter(function(w){return w && !/^(of|the|a|an)$/i.test(w);}).slice(0,2).map(function(w){return w[0];}).join("").toUpperCase(); }
+
+/* Original crest art per class (no Blizzard assets embedded). */
+var CRESTS = D._crests||{};
+function crest(k){ return '<svg viewBox="0 0 64 64" fill="currentColor">'+(CRESTS[k]||CRESTS.diamond||"")+'</svg>'; }
+
+var M = D.meta||{}, T = D.tiers||{};
+
+/* ---------- hero ---------- */
+(function(){
+  var purpose = String(M.purpose||"").toLowerCase();
+  var tierDefs = [["speedfarming","Speedfarming"],["bossing","Bossing"],["pushing","Endgame Push"],["overall","Overall"]];
+  var focusKey = /farm|speed|helltide|nightmare/.test(purpose)?"speedfarming":/boss/.test(purpose)?"bossing":/push|pit/.test(purpose)?"pushing":"overall";
+  var tiers = tierDefs.map(function(t){
+    var v = T[t[0]]||{}; var g = typeof v==="string"?v:(v.grade||"–"); var note = typeof v==="object"?v.note:"";
+    var letter = String(g).charAt(0).toUpperCase();
+    return '<div class="tier'+(t[0]===focusKey?" focus":"")+'"><div class="lbl">'+t[1]+'</div><div class="grade" style="color:var(--tier-'+(("SABCD".indexOf(letter)>-1)?letter:"D")+')">'+esc(g)+'</div>'+(note?'<div class="note">'+fmt(note)+'</div>':"")+'</div>';
+  }).join("");
+  var pills = [M.purpose&&("Focus: "+M.purpose), M.season&&M.season, M.patch&&("Patch "+M.patch), M.difficulty&&("Difficulty: "+M.difficulty), M.budget&&("Budget: "+M.budget), M.updated&&("Updated "+M.updated)]
+    .filter(Boolean).map(function(p){return '<span class="pill">'+esc(p)+'</span>';}).join("");
+  var C = D._class||{}, hero = document.getElementById("hero").parentNode;
+  hero.classList.add("banner");
+  hero.style.setProperty("--cls", C.color||"#c9a15a");
+  hero.style.setProperty("--cls2", C.color2||"#3b2a21");
+  document.documentElement.style.setProperty("--cls", C.color||"#c9a15a");
+  var portrait = '<div class="portrait" aria-hidden="true"><div class="frame">'+
+    (C.portrait_url?'<img src="'+esc(C.portrait_url)+'" alt="" referrerpolicy="no-referrer" onerror="this.remove()">':"")+
+    '</div>'+(C.portrait_url?"":crest(C.crest))+'</div>';
+  document.getElementById("hero").innerHTML = '<div class="hero-grid"><div>'+
+    '<div class="eyebrow"><span class="class-chip"></span>'+esc(M["class"]||"")+(M.archetype?" · "+esc(M.archetype):"")+'</div>'+
+    '<h1>'+esc(M.build_name||"Build Guide")+'</h1>'+
+    (M.tagline?'<div class="sub">'+fmt(M.tagline)+'</div>':"")+
+    '<div class="meta-row">'+pills+'</div><div class="tiers">'+tiers+'</div></div>'+portrait+'</div>';
+  document.getElementById("seasonPill").textContent = M.season||"";
+  document.getElementById("foot").innerHTML = "Sanctuary Architect guide"+(M.updated?" · researched "+esc(M.updated):"")+" · © 2026 Kevin Webb and Sylvain Duval. All rights reserved. Guide text, layout and original art may not be copied or republished without permission. Diablo IV is a trademark of Blizzard Entertainment; unofficial fan guide, not affiliated with Blizzard. Verify numbers in-game.";
+})();
+
+/* ---------- pages ---------- */
+var P = [];
+function page(id,title,test,render){ P.push({id:id,title:title,test:test,render:render}); }
+
+page("overview","Overview",function(){return true;},function(){
+  var o = D.overview||{}, s = D.skills||{}, out = "";
+  out += card("Build Summary", para(o.summary) + (o.core_mechanic?'<div class="callout gold"><strong>Core loop:</strong> '+fmt(o.core_mechanic)+'</div>':""));
+  if(has(s.bar)) out += card("Skill Bar at a Glance", skillbar(s.bar));
+  if(has(o.key_items)) out += card("Key Items", list(o.key_items));
+  if(has(o.strengths)||has(o.weaknesses)) out += card("Strengths & Weaknesses",'<div class="two"><div><h4>Strengths</h4>'+list(o.strengths,"pros")+'</div><div><h4>Weaknesses</h4>'+list(o.weaknesses,"cons")+'</div></div>');
+  if(has(o.playstyle)) out += card("Playstyle", para(o.playstyle));
+  if(has(T)){
+    var rows = [["speedfarming","Speedfarming"],["bossing","Bossing"],["pushing","Endgame Push"],["overall","Overall"]].filter(function(t){return T[t[0]];}).map(function(t){
+      var v=T[t[0]]; return ['<strong>'+t[1]+'</strong>', esc(typeof v==="string"?v:v.grade), fmt(typeof v==="object"?(v.reason||v.note):"")];});
+    out += card("Content Ratings", table(["Vector","Grade","Why"],rows));
+  }
+  return out;
+});
+
+function skillbar(bar){
+  return '<div class="skillbar">'+arr(bar).map(function(b){
+    return '<div class="slot"><div class="icon"><span>'+esc(initials(b.name))+'</span></div><div class="key">'+esc(b.slot||"")+'</div><div class="nm">'+named('s',b.name)+'</div>'+(b.note?'<div class="nm muted">'+fmt(b.note)+'</div>':"")+'</div>';
+  }).join("")+'</div>';
+}
+
+page("skills","Skills & Rotation",function(){return has(D.skills);},function(){
+  var s = D.skills||{}, out = "";
+  if(has(s.bar)) out += card("Skill Bar", skillbar(s.bar));
+  if(has(s.allocation)) out += card("Skill Allocation", table(["#","Skill","Pts","Modifiers / Variant","Notes"],
+    arr(s.allocation).map(function(a,i){ return [esc(a.order||i+1),''+named('s',a.skill)+'',esc(a.points||""),fmt(a.modifiers||a.upgrades||""),fmt(a.note||"")]; })));
+  if(has(s.class_mechanic)){ var c=s.class_mechanic; out += card(c.name||"Class Mechanic", para(c.summary)+ (has(c.choices)?table(["Choice","Why"],arr(c.choices).map(function(x){return ['<strong>'+esc(x.name)+'</strong>',fmt(x.why||x.note||"")];})):"")); }
+  if(has(s.rotation)) out += card("Rotation", '<ol class="steps">'+arr(s.rotation).map(function(r){return "<li><strong>"+fmt(r.action||r)+"</strong>"+(r.detail?"<br>"+fmt(r.detail):"")+"</li>";}).join("")+"</ol>");
+  if(has(s.rotation_boss)) out += card("Boss Rotation", '<ol class="steps">'+arr(s.rotation_boss).map(function(r){return "<li><strong>"+fmt(r.action||r)+"</strong>"+(r.detail?"<br>"+fmt(r.detail):"")+"</li>";}).join("")+"</ol>");
+  if(has(s.notes)) out += card("Skill Notes", para(s.notes));
+  return out;
+});
+
+/* ---------- Paragon: zoomable / pannable board map ---------- */
+var PN_BASE = {
+  S:{t:"normal",n:"Strength",x:"+5 Strength"}, D:{t:"normal",n:"Dexterity",x:"+5 Dexterity"},
+  I:{t:"normal",n:"Intelligence",x:"+5 Intelligence"}, W:{t:"normal",n:"Willpower",x:"+5 Willpower"},
+  O:{t:"start",n:"Starting Node"}, E:{t:"gate",n:"Board Gate",x:"Connects to the next board."},
+  G:{t:"glyph",n:"Glyph Socket"}, L:{t:"legendary",n:"Legendary Node"}
+};
+var PN_LABEL = {normal:"Normal Node",magic:"Magic Node",rare:"Rare Node",legendary:"Legendary Node",glyph:"Glyph Socket",gate:"Gate",start:"Start"};
+var PN_ORDER = {legendary:0,glyph:1,rare:2,magic:3,normal:4,gate:5,start:6};
+function parLayout(b){ return b.layout || (D._paragon_layouts||{})[b.board] || null; }
+function parModel(){
+  var boards = arr((D.paragon||{}).boards), placed = {}, out = [], CELL = 10;
+  boards.forEach(function(b,i){
+    var L = parLayout(b), rows = L ? arr(L.cells) : [], n = rows.length || 21;
+    var legend = {}; Object.keys(PN_BASE).forEach(function(k){legend[k]=PN_BASE[k];});
+    if(L && L.legend) Object.keys(L.legend).forEach(function(k){ var v=L.legend[k]; legend[k] = typeof v==="string"?{t:"magic",n:v}:v; });
+    var alloc = arr(b.allocated), rot = ((+b.rotation||0)%360+360)%360;
+    function rc(r,c){ return rot===90?[c,n-1-r]:rot===180?[n-1-r,n-1-c]:rot===270?[n-1-c,r]:[r,c]; }
+    var ord = b.order||i+1, at = b.attach||{}, parent = placed[at.to!=null?at.to:(i?(boards[i-1].order||i):null)];
+    var dir = String(at.dir||at.direction||"N").toUpperCase().charAt(0), ox = 0, oy = 0;
+    if(i && parent){ var step = (n+3)*CELL; ox = parent.x+(dir==="E"?step:dir==="W"?-step:0); oy = parent.y+(dir==="S"?step:dir==="N"?-step:0); }
+    else if(i){ oy = -i*(n+3)*CELL; }
+    var nodes = [], grid = {};
+    rows.forEach(function(row,r){ String(row).split("").forEach(function(ch,c){
+      if(ch==="."||ch===" "||ch==="-") return;
+      var def = legend[ch] || {t:"normal",n:"Node "+ch}, on = !!(alloc[r] && " .-".indexOf(alloc[r].charAt(c))<0 && alloc[r].charAt(c)!=="");
+      var p = rc(r,c), nd = {r:p[0],c:p[1],t:def.t||"normal",n:def.n||"",x:def.x||"",on:on||def.t==="start"&&b.order===1};
+      if(nd.t==="glyph" && b.glyph){ nd.n = "Glyph: "+b.glyph+(b.glyph_level?" (lvl "+b.glyph_level+")":""); nd.on = nd.on || true; nd.x = nd.x || (tipFor(b.glyph)||{}).text || ""; }
+      if(nd.t==="legendary" && b.legendary_node && b.legendary_node!=="—"){ nd.n = b.legendary_node; nd.x = nd.x || (tipFor(b.legendary_node)||{}).text || ""; }
+      nodes.push(nd); grid[p[0]+","+p[1]] = nd;
+    }); });
+    var me = {i:i,ord:ord,b:b,n:n,x:ox,y:oy,nodes:nodes,grid:grid,hasLayout:!!L,points:nodes.filter(function(x){return x.on && x.t!=="start" && x.t!=="glyph";}).length};
+    placed[ord] = me; out.push(me);
+  });
+  return out;
+}
+function parSvg(model){
+  var CELL = 10, g = "", minX=1e9,minY=1e9,maxX=-1e9,maxY=-1e9;
+  model.forEach(function(m){
+    var W = m.n*CELL; minX=Math.min(minX,m.x-6); minY=Math.min(minY,m.y-26); maxX=Math.max(maxX,m.x+W+6); maxY=Math.max(maxY,m.y+W+6);
+    g += '<g class="pboard" data-b="'+m.i+'"><rect class="pframe" data-fb="'+m.i+'" x="'+(m.x-4)+'" y="'+(m.y-4)+'" width="'+(W+8)+'" height="'+(W+8)+'" rx="3"/>'+
+      '<text class="plabel" x="'+m.x+'" y="'+(m.y-15)+'">'+esc(m.ord+" · "+m.b.board)+'</text>'+
+      '<text class="plabel sub" x="'+m.x+'" y="'+(m.y-7)+'">'+esc([m.b.glyph?"Glyph: "+m.b.glyph:"", m.b.rotation?"Rotated "+m.b.rotation+"°":"", m.points+" pts"].filter(Boolean).join(" · "))+'</text>';
+    if(!m.hasLayout) g += '<text class="plabel sub" x="'+(m.x+W/2)+'" y="'+(m.y+W/2)+'" text-anchor="middle">Layout not in data yet</text>';
+    var links = "";
+    m.nodes.forEach(function(nd){ [[0,1],[1,0]].forEach(function(d){ var o = m.grid[(nd.r+d[0])+","+(nd.c+d[1])]; if(o){
+      links += '<line class="pl'+(nd.on&&o.on?"":" off")+'" x1="'+(m.x+nd.c*CELL+5)+'" y1="'+(m.y+nd.r*CELL+5)+'" x2="'+(m.x+o.c*CELL+5)+'" y2="'+(m.y+o.r*CELL+5)+'"'+(nd.on&&o.on?"":' style="stroke:var(--border-strong);stroke-width:.8"')+'/>'; } }); });
+    g += links;
+    m.nodes.forEach(function(nd,j){
+      var cx = m.x+nd.c*CELL+5, cy = m.y+nd.r*CELL+5, cls = 'pn tip '+(nd.on?"on":"off"), col = {normal:"--pn-normal",magic:"--pn-magic",rare:"--pn-rare",legendary:"--pn-leg",glyph:"--pn-glyph",gate:"--pn-gate",start:"--pn-gate"}[nd.t]||"--pn-normal";
+      var attrs = ' class="'+cls+'" style="fill:var('+col+')" tabindex="-1" data-tt="'+esc(nd.n||PN_LABEL[nd.t])+'" data-tk="'+esc(PN_LABEL[nd.t]+" · "+(nd.on?"Allocated":"Not taken")+" · Board "+m.ord)+'" data-tx="'+esc(nd.x)+'"';
+      if(nd.t==="normal") g += '<rect'+attrs+' x="'+(cx-2.6)+'" y="'+(cy-2.6)+'" width="5.2" height="5.2" rx=".6"/>';
+      else if(nd.t==="magic") g += '<rect'+attrs+' x="'+(cx-3.4)+'" y="'+(cy-3.4)+'" width="6.8" height="6.8" rx="1"/>';
+      else if(nd.t==="rare") g += '<polygon'+attrs+' points="'+cx+','+(cy-4.8)+' '+(cx+4.8)+','+cy+' '+cx+','+(cy+4.8)+' '+(cx-4.8)+','+cy+'"/>';
+      else if(nd.t==="legendary") g += '<polygon'+attrs+' points="'+[0,1,2,3,4,5,6,7].map(function(k){var a=Math.PI/4*k+Math.PI/8,r=5.2;return (cx+r*Math.cos(a)).toFixed(2)+","+(cy+r*Math.sin(a)).toFixed(2);}).join(" ")+'"/>';
+      else if(nd.t==="glyph") g += '<circle'+attrs+' cx="'+cx+'" cy="'+cy+'" r="4.8"/>';
+      else if(nd.t==="gate") g += '<polygon'+attrs+' points="'+cx+','+(cy-4.5)+' '+(cx+4.5)+','+(cy+3.5)+' '+(cx-4.5)+','+(cy+3.5)+'"/>';
+      else g += '<circle'+attrs+' cx="'+cx+'" cy="'+cy+'" r="4"/>';
+    });
+    g += '</g>';
+  });
+  if(minX>maxX){minX=0;minY=0;maxX=100;maxY=100;}
+  return {svg:'<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Paragon boards"><g id="pz">'+g+'</g></svg>', box:[minX,minY,maxX-minX,maxY-minY]};
+}
+function paragonMap(){
+  var model = parModel(); if(!model.length) return "";
+  var S = parSvg(model); parSvg.last = {model:model, box:S.box};
+  var total = model.reduce(function(a,m){return a+m.points;},0);
+  var chips = model.map(function(m){return '<button type="button" data-fb="'+m.i+'"><b>'+esc(m.ord)+'</b>'+esc(m.b.board)+'</button>';}).join("");
+  var legend = [["--pn-normal","Normal (stats)"],["--pn-magic","Magic"],["--pn-rare","Rare"],["--pn-leg","Legendary"],["--pn-glyph","Glyph socket"],["--pn-gate","Gate"]]
+    .map(function(l){return '<span><i style="background:var('+l[0]+')"></i>'+l[1]+'</span>';}).join("");
+  var missing = model.filter(function(m){return !m.hasLayout;}).length;
+  return '<div class="pmap" id="pmap">'+
+    '<div class="ptools"><button class="btn" type="button" data-pz="in" aria-label="Zoom in">＋</button><button class="btn" type="button" data-pz="out" aria-label="Zoom out">－</button>'+
+    '<button class="btn" type="button" data-pz="fit">Fit</button><button class="btn" type="button" data-pz="only" aria-pressed="false">Taken only</button>'+
+    '<span class="spacer"></span><span class="pcount">'+total+' points</span><button class="btn" type="button" data-pz="full" aria-label="Full screen">⛶</button></div>'+S.svg+'</div>'+
+    '<div class="pboards">'+chips+'</div><div class="plegend">'+legend+'<span>Bright = allocated · faded = not taken</span></div>'+
+    '<p class="phelp">Scroll or pinch to zoom, drag to pan, hover or tap any node to identify it. Tap a board name to jump to it.</p>'+
+    (missing?'<div class="callout">'+missing+' board layout(s) are not in the data yet, so they show as empty frames. The board order below is still accurate.</div>':"");
+}
+function paragonNodeList(){
+  var m = parSvg.last && parSvg.last.model; if(!m) return "";
+  var items = [];
+  m.forEach(function(b){ b.nodes.filter(function(n){return n.on && /rare|legendary|glyph/.test(n.t);}).sort(function(a,c){return PN_ORDER[a.t]-PN_ORDER[c.t];}).forEach(function(n){
+    var col = {rare:"--pn-rare",legendary:"--pn-leg",glyph:"--pn-glyph"}[n.t];
+    items.push('<li><i style="background:var('+col+')"></i><strong>'+esc(n.n)+'</strong> <span class="muted">· '+esc(PN_LABEL[n.t])+' · Board '+esc(b.ord)+'</span></li>');
+  }); });
+  return items.length?'<ul class="pnodes">'+items.join("")+'</ul>':"";
+}
+function initParagon(){
+  var wrap = document.getElementById("pmap"); if(!wrap || !parSvg.last) return;
+  var svg = wrap.querySelector("svg"), gz = svg.querySelector("#pz"), st = {k:1,x:0,y:0}, box = parSvg.last.box, model = parSvg.last.model;
+  function apply(){ gz.setAttribute("transform","translate("+st.x.toFixed(1)+","+st.y.toFixed(1)+") scale("+st.k.toFixed(4)+")"); }
+  function fitTo(b){ var w = svg.clientWidth||600, h = svg.clientHeight||400, pad = 44;
+    st.k = Math.min((w-16)/b[2], (h-pad-10)/b[3]); st.x = (w-b[2]*st.k)/2 - b[0]*st.k; st.y = pad+(h-pad-b[3]*st.k)/2 - b[1]*st.k; apply(); }
+  function fit(){ fitTo(box); setFocus(-1); }
+  function zoomAt(f,px,py){ var k = Math.max(0.15,Math.min(12,st.k*f)); f = k/st.k; st.x = px-(px-st.x)*f; st.y = py-(py-st.y)*f; st.k = k; apply(); }
+  function setFocus(i){ Array.prototype.forEach.call(wrap.parentNode.querySelectorAll("[data-fb]"),function(el){ el.classList.toggle(el.tagName==="rect"?"focus":"on", +el.getAttribute("data-fb")===i); }); }
+  function focusBoard(i){ var m = model[i]; if(!m) return; var W = m.n*10; fitTo([m.x-8,m.y-26,W+16,W+34]); setFocus(i); }
+  fit();
+  var pts = {}, moved = 0, last = null, pinch = null;
+  svg.addEventListener("wheel",function(e){ e.preventDefault(); var r = svg.getBoundingClientRect(); zoomAt(Math.exp(-e.deltaY*(e.deltaMode?0.05:0.0016)),e.clientX-r.left,e.clientY-r.top); hideTip(); },{passive:false});
+  svg.addEventListener("pointerdown",function(e){ if(e.pointerType==="mouse") e.preventDefault(); pts[e.pointerId] = {x:e.clientX,y:e.clientY}; moved = 0; last = {x:e.clientX,y:e.clientY};
+    if(Object.keys(pts).length===2){ var p = Object.keys(pts).map(function(k){return pts[k];}); pinch = Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y); } });
+  svg.addEventListener("pointermove",function(e){ if(!pts[e.pointerId]) return; pts[e.pointerId] = {x:e.clientX,y:e.clientY};
+    var ids = Object.keys(pts);
+    if(ids.length===2 && pinch){ var p = ids.map(function(k){return pts[k];}), d = Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y), r = svg.getBoundingClientRect();
+      zoomAt(d/pinch,(p[0].x+p[1].x)/2-r.left,(p[0].y+p[1].y)/2-r.top); pinch = d; moved += 10; return; }
+    var dx = e.clientX-last.x, dy = e.clientY-last.y; last = {x:e.clientX,y:e.clientY}; moved += Math.abs(dx)+Math.abs(dy);
+    if(moved>4){ if(!wrap.classList.contains("dragging")){ wrap.classList.add("dragging"); try{svg.setPointerCapture(e.pointerId);}catch(_){} hideTip(); } st.x += dx; st.y += dy; apply(); } });
+  function up(e){ delete pts[e.pointerId]; if(Object.keys(pts).length<2) pinch = null; if(!Object.keys(pts).length) wrap.classList.remove("dragging"); }
+  svg.addEventListener("pointerup",up); svg.addEventListener("pointercancel",up);
+  svg.addEventListener("click",function(e){ if(moved>4){ e.stopPropagation(); e.preventDefault(); } },true);
+  wrap.querySelector(".ptools").addEventListener("click",function(e){ var b = e.target.closest("[data-pz]"); if(!b) return; var a = b.getAttribute("data-pz"), w = svg.clientWidth, h = svg.clientHeight;
+    if(a==="in") zoomAt(1.35,w/2,h/2); else if(a==="out") zoomAt(1/1.35,w/2,h/2); else if(a==="fit") fit();
+    else if(a==="only"){ var on = wrap.classList.toggle("only"); b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); }
+    else if(a==="full"){ var f = wrap.classList.toggle("full"); b.classList.toggle("on",f); document.body.style.overflow = f?"hidden":""; setTimeout(fit,30); } });
+  wrap.parentNode.querySelector(".pboards").addEventListener("click",function(e){ var b = e.target.closest("[data-fb]"); if(b) focusBoard(+b.getAttribute("data-fb")); });
+  document.addEventListener("keydown",function esc_(e){ if(e.key==="Escape" && wrap.classList.contains("full")){ wrap.querySelector('[data-pz="full"]').click(); } });
+  window.addEventListener("resize",function(){ if(document.body.contains(svg)) fit(); });
+}
+
+page("paragon","Paragon Board",function(){return has(D.paragon);},function(){
+  var p = D.paragon||{}, out = "";
+  if(has(p.summary)) out += card("Paragon Overview", para(p.summary));
+  if(has(p.boards)){
+    out += card("Paragon Map", paragonMap());
+    var key = paragonNodeList(); if(key) out += card("Key Nodes Taken", key);
+    out += card("Board Order", '<div class="boards">'+arr(p.boards).map(function(b,i){
+    return '<div class="board"><div class="ord">'+esc(b.order||i+1)+'</div><h4>'+esc(b.board)+'</h4>'+
+      (b.glyph?'<div class="row"><span class="k">Glyph</span>'+named('g',b.glyph)+''+(b.glyph_level?' <span class="muted">(lvl '+esc(b.glyph_level)+')</span>':"")+'</div>':"")+
+      (b.legendary_node?'<div class="row"><span class="k">Legendary Node</span>'+named('l',b.legendary_node)+'</div>':"")+
+      (b.attach && typeof b.attach!=="object"?'<div class="row"><span class="k">Attach / Rotation</span>'+fmt(b.attach)+'</div>':"")+
+      (b.attach && typeof b.attach==="object"?'<div class="row"><span class="k">Attach / Rotation</span>'+esc((b.attach.note?b.attach.note+" · ":"")+"Board "+(b.attach.to)+" "+({N:"top",E:"right",W:"left",S:"bottom"}[String(b.attach.dir||"N").toUpperCase().charAt(0)]||"")+" gate"+(b.rotation?", rotated "+b.rotation+"°":""))+'</div>':"")+
+      (b.note?'<div class="row muted">'+fmt(b.note)+'</div>':"")+'</div>';
+    }).join("")+'</div>');
+  }
+  if(has(p.glyph_priority)) out += card("Glyph Leveling Priority", '<ol class="prio">'+arr(p.glyph_priority).map(function(g){return "<li><div>"+fmt(g)+"</div></li>";}).join("")+"</ol>");
+  if(has(p.node_notes)) out += card("Node Pathing Notes", para(p.node_notes));
+  return out;
+});
+page.after = page.after||{}; page.after.paragon = initParagon;
+
+/* ---------- Gear: paper doll with hover cards + compact list ---------- */
+var GEAR_LEFT = /helm|head|chest|body|armou?r|glove|hand|pant|leg|boot|feet/i;
+function gearRec(s){ return arr(s.affixes); }
+function itemCard(s){
+  var rc = rarityCls(s.rarity), ga = arr(s.greater_affixes);
+  return '<div class="icard r-'+(rc||"none")+'"><div class="ik">'+esc(s.slot)+(s.rarity?" · "+esc(s.rarity):"")+'</div><div class="in">'+esc(s.item||"—")+'</div>'+
+    (s.power?'<div class="ip">'+fmtPlain(s.power)+'</div>':"")+
+    (has(s.affixes)?'<div class="ih">Recommended stats (in priority order)</div><ol>'+arr(s.affixes).map(function(a){return '<li'+(ga.indexOf(a)>-1?' class="ga" title="Greater Affix target"':"")+'>'+fmtPlain(a)+'</li>';}).join("")+'</ol>':"")+
+    (has(s.temper)?'<div class="ih">Temper</div><div class="iv">'+arr(s.temper).map(esc).join("<br>")+'</div>':"")+
+    (s.masterwork?'<div class="ih">Masterwork</div><div class="iv">'+fmtPlain(s.masterwork)+'</div>':"")+
+    (s.socket?'<div class="ih">Socket</div><div class="iv">'+fmtPlain(s.socket)+'</div>':"")+
+    (ga.length?'<div class="ih" style="color:var(--muted)">★ = Greater Affix target</div>':"")+'</div>';
+}
+function gearTile(s,i){
+  var rc = rarityCls(s.rarity);
+  return '<button type="button" class="gtile tip r-'+(rc||"none")+'" data-gear="'+i+'" aria-label="'+esc(s.slot+": "+(s.item||""))+'">'+
+    '<span class="gi">'+esc(initials(s.item||s.slot))+'</span><span><span class="gs">'+esc(s.slot)+'</span><span class="gn">'+esc(s.item||"—")+'</span>'+
+    (has(s.affixes)?'<span class="gq">'+esc(arr(s.affixes).slice(0,3).join(" · "))+'</span>':"")+'</span></button>';
+}
+function gearView(){ try{ return localStorage.getItem("sb-gearview")==="compact"?"compact":"visual"; }catch(e){ return "visual"; } }
+function gearBody(mode){
+  var slots = arr((D.gear||{}).slots);
+  if(mode==="compact"){
+    return '<div class="tbl-wrap"><table class="gcompact"><tbody>'+slots.map(function(s){ var rc = rarityCls(s.rarity), ga = arr(s.greater_affixes);
+      return '<tr class="r-'+(rc||"none")+'"><td class="s">'+esc(s.slot)+'</td><td class="n">'+esc(s.item||"—")+'</td><td>'+
+        arr(s.affixes).map(function(a,j){return '<span class="chip'+(ga.indexOf(a)>-1?" ga":"")+'"><b>'+(j+1)+'</b>'+esc(a)+(ga.indexOf(a)>-1?" ★":"")+'</span>';}).join("")+'</td></tr>'; }).join("")+'</tbody></table></div>'+
+      '<p class="phelp">★ = Greater Affix target. Numbers show stat priority on that item.</p>';
+  }
+  var L = [], R = [];
+  slots.forEach(function(s,i){ (GEAR_LEFT.test(s.slot)?L:R).push(gearTile(s,i)); });
+  var C = D._class||{};
+  return '<div class="doll"><div class="dcol">'+L.join("")+'</div><div class="dcenter"><div class="dfig">'+crest(C.crest)+'<span class="dn">'+esc(M["class"]||"")+'</span></div>'+
+    '<div class="gdetail icard-host" id="gdetail"><p class="muted" style="margin:0">Hover an item for its recommended stats, or tap one to pin it here.</p></div></div><div class="dcol">'+R.join("")+'</div></div>';
+}
+function gearSection(){
+  var mode = gearView();
+  return '<div class="gtoggle"><span class="lab'+(mode==="visual"?" cur":"")+'">Visual</span><button type="button" class="switch" id="gswitch" role="switch" aria-checked="'+(mode==="compact")+'" aria-label="Compact view: item names and recommended stats only"></button><span class="lab'+(mode==="compact"?" cur":"")+'">Name + stats only</span></div><div id="gbody">'+gearBody(mode)+'</div>';
+}
+function initGear(){
+  var sw = document.getElementById("gswitch"); if(!sw) return;
+  sw.onclick = function(){ var c = sw.getAttribute("aria-checked")!=="true"; sw.setAttribute("aria-checked",c);
+    try{localStorage.setItem("sb-gearview",c?"compact":"visual");}catch(e){}
+    var labs = sw.parentNode.querySelectorAll(".lab"); labs[0].classList.toggle("cur",!c); labs[1].classList.toggle("cur",c);
+    document.getElementById("gbody").innerHTML = gearBody(c?"compact":"visual"); hideTip(); };
+  document.getElementById("gbody").addEventListener("click",function(e){ var t = e.target.closest("[data-gear]"); if(!t) return;
+    var s = arr((D.gear||{}).slots)[+t.getAttribute("data-gear")], det = document.getElementById("gdetail"); if(!s||!det) return;
+    var was = t.classList.contains("sel");
+    Array.prototype.forEach.call(document.querySelectorAll(".gtile.sel"),function(x){x.classList.remove("sel");});
+    Array.prototype.forEach.call(document.querySelectorAll(".gdetail.inline"),function(x){x.remove();});
+    if(window.innerWidth<=760){ /* phones: open the card right under the tapped item */
+      hideTip(); if(was) return; t.classList.add("sel");
+      var d = document.createElement("div"); d.className = "gdetail inline r-"+(rarityCls(s.rarity)||"none"); d.innerHTML = itemCard(s); t.insertAdjacentElement("afterend",d); return; }
+    t.classList.add("sel"); det.className = "gdetail r-"+(rarityCls(s.rarity)||"none"); det.innerHTML = itemCard(s); });
+}
+
+page("gear","Gear, Aspects & Uniques",function(){return has(D.gear);},function(){
+  var g = D.gear||{}, out = "";
+  if(has(g.slots)) out += card("Gear by Slot", gearSection());
+  if(has(g.aspects)) out += card("Legendary Aspects", table(["Aspect","Slot","Why"],arr(g.aspects).map(function(a){return [''+named('l',a.name)+'',esc(a.slot||""),fmt(a.why||"")];})));
+  if(has(g.uniques)) out += card("Uniques & Mythics", table(["Item","Slot","Priority","Why"],arr(g.uniques).map(function(u){var rc=/myth/i.test(u.priority||u.rarity||"")?"t-myth":"t-uni";return [''+named(rc==="t-myth"?"m":"u",u.name)+'',esc(u.slot||""),esc(u.priority||""),fmt(u.why||"")];})));
+  if(has(g.extra_slots)) out += card("Talisman, Charms & Other Slots", table(["Slot","Item / Effect","Notes"],arr(g.extra_slots).map(function(x){return ['<strong>'+esc(x.slot)+'</strong>',fmt(x.item||""),fmt(x.note||"")];})));
+  return out;
+});
+page.after.gear = initGear;
+
+page("stats","Stats, Tempering & Gems",function(){return has(D.stats);},function(){
+  var s = D.stats||{}, out = "";
+  if(has(s.priority)) out += card("Stat Priority", '<ol class="prio">'+arr(s.priority).map(function(p){return "<li><div><strong>"+fmt(p.stat||p)+"</strong>"+(p.why?'<br><span class="muted">'+fmt(p.why)+"</span>":"")+"</div></li>";}).join("")+"</ol>");
+  if(has(s.breakpoints)) out += card("Breakpoints & Targets", table(["Stat","Target","Note"],arr(s.breakpoints).map(function(b){return ["<strong>"+esc(b.stat)+"</strong>",esc(b.target||""),fmt(b.note||"")];})));
+  if(has(s.tempering)) out += card("Tempering", table(["Slot","Manual","Affix"],arr(s.tempering).map(function(t){return [esc(t.slot),esc(t.manual||""),fmt(t.affix||"")];})));
+  if(has(s.masterworking)) out += card("Masterworking", para(s.masterworking));
+  if(has(s.gems)) out += card("Gems & Sockets", table(["Slot","Gem / Socketable","Why"],arr(s.gems).map(function(x){return [esc(x.slot),fmt(x.gem||""),fmt(x.why||"")];})));
+  return out;
+});
+
+page("season","Seasonal Mechanics",function(){return has(D.seasonal);},function(){
+  var s = D.seasonal||{}, out = "";
+  out += card(s.system_name||"Season System", para(s.summary));
+  arr(s.sections).forEach(function(sec){
+    out += card(sec.title, para(sec.intro) + (has(sec.items)?table(["Choice","Effect / Why"],arr(sec.items).map(function(i){return ['<strong>'+fmt(i.name)+'</strong>',fmt(i.detail||"")];})):""));
+  });
+  return out;
+});
+
+page("systems","Runes, Mercenaries & Systems",function(){return has(D.systems);},function(){
+  var s = D.systems||{}, out = "";
+  if(has(s.runes)) out += card("Runes & Runewords", table(["Runeword / Rune","Recipe","Placement / Why"],arr(s.runes).map(function(r){return [''+named('r',r.name)+'',fmt(r.recipe||""),fmt(r.note||"")];})));
+  if(has(s.mercenary)){ var m=s.mercenary; out += card("Mercenaries", (m.hired?'<p><strong>Hired:</strong> '+fmt(m.hired)+'</p>':"")+(m.reinforcement?'<p><strong>Reinforcement:</strong> '+fmt(m.reinforcement)+'</p>':"")+para(m.notes)); }
+  if(has(s.consumables)) out += card("Elixirs & Consumables", list(s.consumables));
+  arr(s.other).forEach(function(o){ out += card(o.title, para(o.detail) + list(o.items)); });
+  return out;
+});
+
+page("progression","Leveling & Progression",function(){return has(D.progression);},function(){
+  return card("Progression Path",'<div class="timeline">'+arr(D.progression).map(function(p){
+    return '<div class="tl"><h4>'+esc(p.stage)+(p.level_range?' <span class="muted">· '+esc(p.level_range)+'</span>':"")+'</h4>'+para(p.focus)+list(p.changes)+'</div>';
+  }).join("")+'</div>');
+});
+
+/* Leveling hand-off into an endgame build. */
+function guideLink(g, label){
+  if(!g) return "";
+  var href = "../"+String(g).replace(/^\/+/,"")+".html";
+  return '<a class="btn go" data-guide="'+esc(g)+'" href="'+esc(href)+'">'+esc(label||"Open guide")+' ▶</a>';
+}
+page("transition","Endgame Transition",function(){return has(D.transition);},function(){
+  var t = D.transition||{}, to = t.to||{}, out = "";
+  out += card("Hand-off", '<div class="handoff"><div class="end"><span class="k">From</span><span class="v">'+esc(t.from||M.build_name||"Leveling build")+'</span></div>'+
+    '<div class="arrow">➜</div><div class="end"><span class="k">Into · '+esc(to.purpose||"Endgame")+'</span><span class="v">'+esc(to.build_name||"Recommended endgame build")+'</span>'+
+    (to.guide?'<div>'+guideLink(to.guide,"Open endgame guide")+'</div>':"")+'</div></div>'+
+    (t.when?'<div class="callout gold"><strong>Swap when:</strong> '+fmt(t.when)+'</div>':"")+para(t.summary));
+  if(has(t.steps)) out += card("Respec Steps", '<ol class="steps">'+arr(t.steps).map(function(r){return "<li><strong>"+fmt(r.action||r)+"</strong>"+(r.detail?"<br>"+fmt(r.detail):"")+"</li>";}).join("")+"</ol>");
+  if(has(t.keep)) out += card("Keep from Leveling", list(t.keep));
+  if(has(t.alternatives)) out += card("Other Endgame Paths", table(["Build","Focus","Why"],arr(t.alternatives).map(function(a){
+    return ['<strong>'+esc(a.build_name)+'</strong>'+(a.guide?'<br>'+guideLink(a.guide,"Open"):""),esc(a.purpose||""),fmt(a.why||"")];})));
+  return out;
+});
+
+page("variants","Variants & Swaps",function(){return has(D.variants);},function(){
+  return arr(D.variants).map(function(v){ return card(v.name, (v.purpose?'<p class="muted"><strong>Use for:</strong> '+fmt(v.purpose)+'</p>':"")+list(v.swaps)); }).join("");
+});
+
+page("sources","Sources & Notes",function(){return has(D.sources)||has(D.confidence_notes);},function(){
+  var out = "";
+  if(has(D.confidence_notes)) out += card("Verification Notes",'<div class="callout">'+list(D.confidence_notes)+'</div>');
+  if(has(D.sources)) out += card("Sources", '<ul>'+arr(D.sources).map(function(s){return '<li>'+(s.url?'<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.title||s.url)+'</a>':esc(s.title))+(s.accessed?' <span class="muted">· '+esc(s.accessed)+'</span>':"")+(s.note?' <span class="muted">· '+fmt(s.note)+'</span>':"")+'</li>';}).join("")+'</ul>');
+  return out;
+});
+
+P = P.filter(function(p){ return p.test(); });
+
+/* ---------- router ---------- */
+var toc = document.getElementById("toc"), main = document.getElementById("page");
+function current(){ var h = (location.hash||"").replace(/^#\/?/,"").split("/")[0]; return P.some(function(p){return p.id===h;})?h:P[0].id; }
+function roman(n){ return ["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"][n]||String(n+1); }
+function renderToc(active){
+  toc.innerHTML = P.map(function(p,i){
+    return '<li class="'+(p.id===active?"active":"")+'"><a href="#/'+p.id+'"><span class="num">'+roman(i)+'</span>'+esc(p.title)+'</a>'+(p.id===active?'<ul class="subtoc" id="subtoc"></ul>':"")+'</li>';
+  }).join("");
+}
+function go(){
+  var id = current(), idx = P.findIndex(function(p){return p.id===id;}), pg = P[idx];
+  renderToc(id);
+  var prev = P[idx-1], next = P[idx+1];
+  main.innerHTML = '<div class="page-title"><span class="num">'+roman(idx)+'</span><h2>'+esc(pg.title)+'</h2></div>' + pg.render() +
+    '<nav class="pager">'+(prev?'<a href="#/'+prev.id+'"><span class="d">◀ Previous</span><span class="n">'+esc(prev.title)+'</span></a>':'<span></span>')+
+    (next?'<a class="next" href="#/'+next.id+'"><span class="d">Next ▶</span><span class="n">'+esc(next.title)+'</span></a>':'<span></span>')+'</nav>';
+  if(page.after && page.after[id]) page.after[id]();
+  var sub = document.getElementById("subtoc");
+  if(sub){ sub.innerHTML = Array.prototype.map.call(main.querySelectorAll("[data-toc]"),function(el){ return '<li><a href="#/'+id+'/'+el.id+'" data-target="'+el.id+'">'+esc(el.getAttribute("data-toc"))+'</a></li>'; }).join(""); }
+  var anchor = (location.hash||"").split("/")[2];
+  var el = anchor && document.getElementById(anchor);
+  if(el) el.scrollIntoView();
+  else if(idx>0 && go.started) main.scrollIntoView();
+  else window.scrollTo(0,0);
+  go.started = true;
+  document.body.classList.remove("menu-open");
+  document.title = pg.title+" · "+(M.build_name||"Build Guide");
+}
+window.addEventListener("hashchange",go);
+document.getElementById("menuBtn").onclick=function(){document.body.classList.toggle("menu-open");};
+document.getElementById("scrim").onclick=function(){document.body.classList.remove("menu-open");};
+document.getElementById("themeBtn").onclick=function(){
+  var r=document.documentElement, cur=r.getAttribute("data-theme");
+  var nextT = cur==="light" ? "dark" : "light";
+  r.setAttribute("data-theme",nextT); try{localStorage.setItem("sb-theme",nextT);}catch(e){}
+};
+try{ var saved=localStorage.getItem("sb-theme"); if(saved) document.documentElement.setAttribute("data-theme",saved); }catch(e){}
+/* ---------- tooltips (hover on desktop, tap on touch) ---------- */
+var box = document.createElement("div"); box.id="tipbox"; box.setAttribute("role","tooltip"); document.body.appendChild(box);
+var tipEl = null;
+function showTip(el){
+  var h = "";
+  if(el.hasAttribute("data-gear")){ var gs = arr((D.gear||{}).slots)[+el.getAttribute("data-gear")]; if(gs) h = itemCard(gs); }
+  else if(el.hasAttribute("data-tt")){ h = '<span class="tk">'+esc(el.getAttribute("data-tk")||"")+'</span><span class="tt">'+esc(el.getAttribute("data-tt"))+'</span>'+fmtPlain(el.getAttribute("data-tx")||""); }
+  else {
+    var name = el.getAttribute("data-tip"), t = tipFor(name); if(!t) return;
+    var cls = Array.prototype.filter.call(el.classList,function(c){return c.indexOf("t-")===0;})[0]||"";
+    h = '<span class="tk">'+esc(t.kind||el.getAttribute("data-kind")||"")+'</span><span class="tt '+cls+'">'+esc(t.title||name)+'</span>'+fmtPlain(t.text||"");
+  }
+  if(!h) return;
+  tipEl = el;
+  box.classList.toggle("wide", el.hasAttribute("data-gear"));
+  box.innerHTML = h;
+  box.classList.add("on");
+  var r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+  var x = Math.min(Math.max(8, r.left + r.width/2 - bw/2), window.innerWidth - bw - 8);
+  var y = r.top - bh - 8; if(y < 8) y = r.bottom + 8;
+  if(y + bh > window.innerHeight - 8) y = Math.max(8, window.innerHeight - bh - 8);
+  box.style.left = x+"px"; box.style.top = y+"px";
+}
+function hideTip(){ tipEl = null; box.classList.remove("on"); }
+function fmtPlain(s){ return esc(s).replace(/\{([ulmrsgy]):([^{}]+)\}/g,function(_,k,v){return '<span class="'+TOK[k]+'">'+v+'</span>';}).replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>"); }
+document.addEventListener("mouseover",function(e){ var el = e.target.closest && e.target.closest(".tip"); if(el && el!==tipEl) showTip(el); else if(!el && tipEl) hideTip(); });
+document.addEventListener("focusin",function(e){ var el = e.target.closest && e.target.closest(".tip"); if(el) showTip(el); });
+document.addEventListener("focusout",hideTip);
+document.addEventListener("click",function(e){
+  var el = e.target.closest && e.target.closest(".tip");
+  if(el){ if(el.hasAttribute("data-gear") && window.innerWidth<=760){ hideTip(); return; } if(el===tipEl) hideTip(); else showTip(el); return; }
+  if(tipEl) hideTip();
+  var g = e.target.closest && e.target.closest("[data-guide]");
+  if(g && window.parent && window.parent!==window){ e.preventDefault(); window.parent.postMessage({type:"sb-open-guide", id:g.getAttribute("data-guide")},"*"); }
+});
+window.addEventListener("scroll",hideTip,{passive:true});
+
+go();
+})();
+</script>
+</body>
+</html>

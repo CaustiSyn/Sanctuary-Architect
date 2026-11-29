@@ -27,8 +27,52 @@
       "https://mobalytics.gg/diablo-4"
     ]
   },
-  "count": 2,
+  "count": 3,
   "guides": [
+    {
+      "id": "sorcerer/ball-lightning-sorcerer-overall",
+      "path": "guides/sorcerer/ball-lightning-sorcerer-overall.html",
+      "class": "Sorcerer",
+      "build_name": "Ball Lightning Sorcerer",
+      "archetype": "Shock / Tal Rasha Mastery",
+      "purpose": "Overall",
+      "types": [
+        "Overall",
+        "Speedfarming",
+        "Endgame Push"
+      ],
+      "tier": "A",
+      "grades": {
+        "speedfarming": "A",
+        "bossing": "B",
+        "pushing": "A",
+        "overall": "A"
+      },
+      "season": "Season 16: Season of Tyrael's Gambit",
+      "season_number": 16,
+      "patch": "3.3.0 (pre-launch)",
+      "updated": "2026-11-29",
+      "difficulty": "Easy",
+      "budget": "Mid (full Tal Rasha set + Strike of Stormhorn required)",
+      "tagline": "Orbital Ball Lightning circles you inside the pack while the Tal Rasha's Threefold Way set fires Meteor, Blizzard and Firewall for free. **Pre-launch guide:** Season 16 starts December 1; re-verify after launch.",
+      "keywords": [
+        "Hydra",
+        "Ball Lightning",
+        "Familiar",
+        "Teleport",
+        "Ice Armor",
+        "Unstable Currents",
+        "Strike of Stormhorn",
+        "Raiment of the Infinite",
+        "Galvanic Azurite",
+        "Esu's Heirloom",
+        "Tibault's Will",
+        "Godslayer Crown",
+        "Ring of Starless Skies"
+      ],
+      "transition_to": null,
+      "demo": false
+    },
     {
       "id": "warlock/demo-layout-preview-endgame",
       "path": "guides/warlock/demo-layout-preview-endgame.html",
