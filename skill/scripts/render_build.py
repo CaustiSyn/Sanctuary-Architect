@@ -117,8 +117,8 @@ def validate(d):
             errors.append("purpose is Leveling but transition.to.build_name is missing "
                           "(leveling guides must end with an endgame hand-off)")
     srcs = " ".join(str(s.get("url", "")) for s in d.get("sources") or [])
-    if "maxroll.gg" not in srcs and "mobalytics.gg" not in srcs:
-        warnings.append("sources cite neither maxroll.gg nor mobalytics.gg; cross-check against at least one")
+    if not any(site in srcs for site in ("maxroll.gg", "mobalytics.gg", "d4builds.gg")):
+        warnings.append("sources cite none of maxroll.gg, mobalytics.gg or d4builds.gg; cross-check against at least one")
 
     glossary = {k.lower() for k in load_json(GLOSSARY) if not k.startswith("_")}
     tips = {k.lower() for k in (d.get("tooltips") or {})}

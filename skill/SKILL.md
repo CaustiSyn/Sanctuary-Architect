@@ -102,7 +102,7 @@ Guidance that makes the output feel like a real guide:
   glossary entries there when a season introduces a mechanic. Say what it does in this
   build, not flavour text. The renderer warns about highlighted names with no tooltip.
 - **Paragon map.** For each board give `rotation`, `attach` (`{"to": <order>, "dir": "N|E|S|W"}`)
-  and an `allocated` 21x21 mask read from the build's planner link (Maxroll or Mobalytics).
+  and an `allocated` 21x21 mask read from the build's planner link (d4builds.gg/build-planner, Maxroll or Mobalytics).
   If `skill/assets/paragon/<class>.json` lacks a board, transcribe its layout from the
   planner into that file (see "Paragon map data" in `references/build-schema.md`) and set
   its `season_number`. Never invent a layout; if you cannot read it, leave the board out of
