@@ -17,6 +17,15 @@ red and gold on near-black, rarity-coloured item names, parchment light mode).
 
 ## Workflow
 
+### Step 0: Get the repo (it holds the renderer, template and saved guides)
+
+The scripts, template, class art and glossary live in the **Sanctuary Architect** repo's
+`skill/` folder, which is newer than any copy bundled with this skill. If you have repo
+tooling, clone `syncrosys/Sanctuary-Architect` and run everything from there
+(`python skill/scripts/render_build.py ...`). Work on a `claude/<class>-<slug>` branch and
+open a PR; never push to the repo's default branch directly. Only ever touch that repo.
+Without repo access, use the bundled copies and produce a standalone HTML file.
+
 ### Step 1: Intake (one round of questions, then work)
 
 The user usually types just a class name. Before researching, find out what the build is
