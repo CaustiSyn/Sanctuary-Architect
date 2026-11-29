@@ -1,6 +1,6 @@
 ---
 name: sanctuary-builder
-description: Generate a Maxroll-style, Diablo 4 themed, multi-page HTML build guide, saved to the Sanctuary Architect repo and app, (clickable index, tier grades, skills, paragon, gear, stats, seasonal mechanics, rotation) for any Diablo 4 class, researched against the current season. Use this skill whenever the user names a Diablo 4 / D4 class (Barbarian, Druid, Necromancer, Rogue, Sorcerer, Spiritborn, Paladin, Warlock, or any newer class) or asks for a D4 build, build guide, leveling build, Pit push build, speedfarm build or bossing build, even if they only type the class name.
+description: Generate a Maxroll-style, Diablo 4 themed, multi-page HTML build guide, saved to the Sanctuary Architect repo and app (clickable index, tier grades, skills, paragon, gear, stats, seasonal mechanics, rotation) for any Diablo 4 class, researched against the current season. Use this skill whenever the user names a Diablo 4 / D4 class (Barbarian, Druid, Necromancer, Rogue, Sorcerer, Spiritborn, Paladin, Warlock, or any newer class) or asks for a D4 build, build guide, leveling build, Pit push build, speedfarm build or bossing build, even if they only type the class name.
 ---
 
 # SanctuaryArchitect
