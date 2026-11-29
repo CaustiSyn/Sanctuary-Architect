@@ -5,7 +5,9 @@ Created by **Kevin Webb** ([kevinpwebb@gmail.com](mailto:kevinpwebb@gmail.com)) 
 **Sylvain Duval** ([syncrosys@gmail.com](mailto:syncrosys@gmail.com)).
 
 Unofficial fan project. Diablo IV and its art are trademarks and copyright of Blizzard
-Entertainment; no Blizzard assets are stored in this repository.
+Entertainment. Paragon board layouts in `skill/assets/paragon/` are Diablo IV game data
+© Blizzard Entertainment, read via [DiabloTools/d4data](https://github.com/DiabloTools/d4data)
+and not covered by our licence. No Blizzard art is stored in this repository.
 
 ## Install
 
@@ -181,5 +183,7 @@ republished or reused without written permission from both. Full terms in [LICEN
 
 Diablo® and Diablo IV are trademarks of Blizzard Entertainment, Inc. Sanctuary Architect is
 not affiliated with or endorsed by Blizzard Entertainment; game names referenced in guides
-belong to Blizzard and are used for identification and commentary only.
+belong to Blizzard and are used for identification and commentary only. The Paragon
+board data under `skill/assets/paragon/` is Blizzard's game data (via DiabloTools/d4data)
+and is excluded from the creators' copyright claim.
 
