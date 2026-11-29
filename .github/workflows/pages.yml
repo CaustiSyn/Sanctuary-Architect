@@ -28,6 +28,7 @@ jobs:
           REPO="${GITHUB_REPOSITORY}"
           sed -e "s|RELEASE/|https://github.com/${REPO}/releases/latest/download/|g" \
               -e "s|RELEASES_PAGE|https://github.com/${REPO}/releases|g" site/index.html > _site/index.html
+          cp site/create-a-build.html _site/create-a-build.html
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }
   deploy:
