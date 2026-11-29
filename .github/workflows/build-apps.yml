@@ -92,3 +92,25 @@ jobs:
         with:
           name: sanctuary-architect-android
           path: app/src-tauri/gen/android/app/build/outputs/apk/**/*.apk
+
+  release:
+    # Runs on version tags (git tag v0.1.0 && git push origin v0.1.0). Publishes stable file
+    # names so https://github.com/<repo>/releases/latest/download/<name> always works.
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [desktop, android]
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: dist }
+      - name: Give files stable names
+        run: |
+          mkdir out
+          find dist -name '*.msi' -exec cp {} out/Sanctuary-Architect-windows.msi \;
+          find dist -name '*setup.exe' -exec cp {} out/Sanctuary-Architect-windows-setup.exe \;
+          find dist -name '*.deb' -exec cp {} out/Sanctuary-Architect-linux.deb \;
+          find dist -name '*.apk' | head -1 | xargs -I{} cp {} out/Sanctuary-Architect-android.apk
+          ls -l out
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: out/*
+          generate_release_notes: true

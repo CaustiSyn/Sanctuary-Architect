@@ -274,6 +274,17 @@
     saveCfg(); applyTheme(); refresh();
   });
 
+  /* Install button (web app / PWA). Hidden inside the Tauri apps and when already installed. */
+  var deferredInstall = null;
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferredInstall = e; $("installBtn").hidden = false; });
+  window.addEventListener("appinstalled", function () { $("installBtn").hidden = true; deferredInstall = null; });
+  $("installBtn").onclick = function () {
+    if (!deferredInstall) return;
+    deferredInstall.prompt();
+    deferredInstall.userChoice.then(function () { deferredInstall = null; $("installBtn").hidden = true; });
+  };
+  try { if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js"); } catch (e) {}
+
   applyTheme();
   refresh().then(function () {
     var m = /#guide=([^&]+)/.exec(location.hash);

@@ -1,0 +1,39 @@
+name: Deploy site
+
+on:
+  push:
+    branches: [Sanctuary-Architect]
+    paths: ["site/**", "app/src/**", "guides/**", "skill/assets/**", "tools/bundle.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency: { group: pages, cancel-in-progress: true }
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Assemble site (landing page + installable web app with bundled guides)
+        run: |
+          python tools/bundle.py
+          mkdir -p _site/app
+          cp -r app/src/. _site/app/
+          REPO="${GITHUB_REPOSITORY}"
+          sed -e "s|RELEASE/|https://github.com/${REPO}/releases/latest/download/|g" \
+              -e "s|RELEASES_PAGE|https://github.com/${REPO}/releases|g" site/index.html > _site/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: _site }
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4

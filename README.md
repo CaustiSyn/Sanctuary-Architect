@@ -4,6 +4,18 @@ Searchable Diablo 4 seasonal build guides, for Windows, Android and Debian/Ubunt
 Unofficial fan project. Diablo IV and its art are trademarks and copyright of Blizzard
 Entertainment; no Blizzard assets are stored in this repository.
 
+## Install
+
+Landing page with download buttons: see the repo's GitHub Pages site (deployed by `.github/workflows/pages.yml`).
+Releases are published when you push a version tag: `git tag v0.1.0 && git push origin v0.1.0`.
+
+| Platform | File (from [Releases](../../releases/latest)) | How |
+|---|---|---|
+| Web (any device) | the Pages site | Press **Install** in the top bar, or Add to Home Screen |
+| Windows | `Sanctuary-Architect-windows-setup.exe` / `.msi` | Run it; choose *More info → Run anyway* on the SmartScreen prompt (unsigned) |
+| Debian / Ubuntu | `Sanctuary-Architect-linux.deb` | `sudo apt install ./Sanctuary-Architect-linux.deb` |
+| Android | `Sanctuary-Architect-android.apk` | Allow installs from unknown sources, open the file, Install |
+
 ## How it fits together
 
 | Path | What |
@@ -13,6 +25,7 @@ Entertainment; no Blizzard assets are stored in this repository.
 | `guides/index.json` | Search/filter index the app reads. Rebuilt by the renderer. |
 | `data/season.json` | The live season/patch; guides older than this are flagged in the app. |
 | `app/` | Tauri 2 app (one web UI, three targets). `app/src` is the UI. |
+| `site/` | GitHub Pages landing page with install buttons; `app/src` is published beside it as an installable web app (PWA). |
 | `tools/bundle.py` | Copies guides into the app so it works offline on first launch. |
 | `examples/` | Demo build JSON used to preview the layout. |
 
