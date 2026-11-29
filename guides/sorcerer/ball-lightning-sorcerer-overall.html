@@ -68,10 +68,10 @@ b,strong{color:var(--gold-bright);font-weight:700}
   background:radial-gradient(ellipse at 20% 0%,var(--ember),transparent 55%),linear-gradient(180deg,var(--bg2),var(--bg))}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),var(--gold),var(--accent),transparent)}
 .hero-inner{max-width:1240px;margin:0 auto}
-.eyebrow{font-family:var(--font-head);color:var(--accent);letter-spacing:.2em;font-size:13px;text-transform:uppercase}
+.eyebrow{font-family:var(--font-head);color:var(--accent);letter-spacing:.2em;font-size:13px;text-transform:uppercase;overflow-wrap:anywhere}
 .hero h1{font-size:clamp(28px,5vw,48px);font-weight:900;color:var(--gold-bright);text-shadow:var(--h1-shadow,none);margin:.15em 0 .25em}
 .hero .sub{color:var(--muted);max-width:820px}
-.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 20px}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 20px}.meta-row .pill{white-space:normal;max-width:100%}
 .tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:860px}
 .tier{background:var(--panel);border:1px solid var(--border);outline:1px solid var(--border);outline-offset:-5px;padding:12px 12px 10px;text-align:center}
 .tier .lbl{font-family:var(--font-head);font-size:12px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
@@ -94,7 +94,7 @@ b,strong{color:var(--gold-bright);font-weight:700}
 .portrait img{position:absolute;inset:-22%;width:144%;height:144%;object-fit:cover;transform:rotate(-45deg)}
 .portrait svg{position:absolute;left:30%;top:30%;width:40%;height:40%;color:var(--cls);filter:drop-shadow(0 0 8px color-mix(in srgb,var(--cls) 70%,transparent))}
 .class-chip{display:inline-block;width:10px;height:10px;background:var(--cls);transform:rotate(45deg);margin-right:8px;vertical-align:1px}
-@media (max-width:640px){.hero-grid{grid-template-columns:1fr}.portrait{width:130px;height:130px;order:-1;margin:0}}
+@media (max-width:640px){.hero-grid{grid-template-columns:minmax(0,1fr)}.hero-grid>*{min-width:0}.portrait{width:130px;height:130px;order:-1;margin:0}}
 
 /* ---------- Tooltips ---------- */
 .tip{cursor:help;text-decoration:underline dotted color-mix(in srgb,currentColor 55%,transparent);text-underline-offset:3px}
@@ -115,6 +115,9 @@ b,strong{color:var(--gold-bright);font-weight:700}
 
 /* ---------- Layout ---------- */
 .layout{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:26px;padding:24px 18px 60px}
+html.embedded .topbar{display:none}
+html.embedded{scroll-padding-top:12px}
+html.embedded .sidebar{top:12px}
 .sidebar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 66px);align-self:start;max-height:calc(100vh - 90px);overflow:auto;
   background:var(--panel);border:1px solid var(--border);padding:14px 0}
 .sidebar h3{font-size:13px;color:var(--gold);letter-spacing:.18em;padding:0 16px;margin-bottom:8px}
@@ -758,12 +761,25 @@ function go(){
 window.addEventListener("hashchange",go);
 document.getElementById("menuBtn").onclick=function(){document.body.classList.toggle("menu-open");};
 document.getElementById("scrim").onclick=function(){document.body.classList.remove("menu-open");};
+/* Inside the app viewer the app's navigation bar replaces this top bar: it sends commands here. */
+var EMBEDDED = window.parent && window.parent !== window;
+if(EMBEDDED){
+  document.documentElement.classList.add("embedded");
+  window.addEventListener("message",function(e){
+    var d = e.data || {};
+    if(d.type!=="sb-cmd") return;
+    if(d.cmd==="index") document.body.classList.toggle("menu-open");
+    else if(d.cmd==="theme" && (d.theme==="light"||d.theme==="dark")) document.documentElement.setAttribute("data-theme",d.theme);
+    else if(d.cmd==="home") location.hash = "#/"+P[0].id;
+  });
+  try{ window.parent.postMessage({type:"sb-guide-ready", season:M.season||"", patch:M.patch||""},"*"); }catch(e){}
+}
 document.getElementById("themeBtn").onclick=function(){
   var r=document.documentElement, cur=r.getAttribute("data-theme");
   var nextT = cur==="light" ? "dark" : "light";
   r.setAttribute("data-theme",nextT); try{localStorage.setItem("sb-theme",nextT);}catch(e){}
 };
-try{ var saved=localStorage.getItem("sb-theme"); if(saved) document.documentElement.setAttribute("data-theme",saved); }catch(e){}
+try{ var saved=localStorage.getItem("sb-theme"); if(saved && !EMBEDDED) document.documentElement.setAttribute("data-theme",saved); }catch(e){}
 /* ---------- tooltips (hover on desktop, tap on touch) ---------- */
 var box = document.createElement("div"); box.id="tipbox"; box.setAttribute("role","tooltip"); document.body.appendChild(box);
 var tipEl = null;

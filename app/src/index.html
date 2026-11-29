@@ -55,11 +55,16 @@
 <div id="status" class="status"></div>
 
 <div id="viewer" class="viewer" hidden>
-  <div class="vbar">
-    <button class="btn" id="backBtn">◀ Builds</button>
+  <nav class="vbar" aria-label="Guide navigation">
+    <button class="btn icon" id="homeBtn" title="Home: all builds" aria-label="Home">⌂</button>
+    <button class="btn icon" id="navBack" title="Back" aria-label="Back">◀</button>
+    <button class="btn icon" id="navFwd" title="Forward" aria-label="Forward">▶</button>
+    <button class="btn" id="indexBtn" title="Guide chapters" aria-label="Guide chapters">☰ <span class="hide-xs">Index</span></button>
     <div class="vtitle" id="vtitle"></div>
-    <a class="btn" id="openWeb" target="_blank" rel="noopener" title="Open on GitHub">↗</a>
-  </div>
+    <span class="pill hide-sm" id="vseason"></span>
+    <button class="btn" id="vthemeBtn" title="Light or dark theme">Theme</button>
+    <a class="btn icon" id="openWeb" target="_blank" rel="noopener" title="Open on GitHub" aria-label="Open on GitHub">↗</a>
+  </nav>
   <iframe id="frame" title="Build guide" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
 </div>
 

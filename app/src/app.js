@@ -243,6 +243,7 @@
   window.addEventListener("message", function (e) {
     var d = e.data || {};
     if (d.type === "sb-open-guide" && d.id) openGuide(d.id);
+    if (d.type === "sb-guide-ready") $("vseason").textContent = d.season || "";
   });
   window.addEventListener("popstate", function (e) {
     if (e.state && e.state.guide) openGuide(e.state.guide, false); else closeGuide();
@@ -251,7 +252,21 @@
   /* ---------------- wiring ---------------- */
   function applyTheme() { document.documentElement.setAttribute("data-theme", cfg.theme === "light" ? "light" : "dark"); }
   $("grid").addEventListener("click", function (e) { var c = e.target.closest(".card"); if (c) openGuide(c.getAttribute("data-id")); });
-  $("backBtn").onclick = function () { if (history.state && history.state.guide) history.back(); else closeGuide(); };
+  /* Navigation bar: Home closes the guide, Back/Forward walk the browser history (which
+     includes chapter changes inside the guide), Index and Theme are sent to the guide. */
+  function toGuide(msg) { try { $("frame").contentWindow.postMessage(msg, "*"); } catch (e) {} }
+  $("homeBtn").onclick = function () {
+    closeGuide();
+    if (history.state && history.state.guide) history.pushState({}, "", location.pathname + location.search);
+  };
+  $("navBack").onclick = function () { history.back(); };
+  $("navFwd").onclick = function () { history.forward(); };
+  $("indexBtn").onclick = function () { toGuide({ type: "sb-cmd", cmd: "index" }); };
+  $("vthemeBtn").onclick = function () {
+    cfg.theme = cfg.theme === "light" ? "dark" : "light";
+    saveCfg(); applyTheme();
+    toGuide({ type: "sb-cmd", cmd: "theme", theme: cfg.theme });
+  };
   $("q").addEventListener("input", render);
   $("sort").onchange = render;
   $("tierFor").onchange = render;
