@@ -3,7 +3,14 @@ name: Build apps
 on:
   push:
     tags: ["v*"]
+  release:
+    types: [published]
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Publish a release with this tag (e.g. v0.1.0). Leave empty to only build."
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -94,9 +101,10 @@ jobs:
           path: app/src-tauri/gen/android/app/build/outputs/apk/**/*.apk
 
   release:
-    # Runs on version tags (git tag v0.1.0 && git push origin v0.1.0). Publishes stable file
-    # names so https://github.com/<repo>/releases/latest/download/<name> always works.
-    if: startsWith(github.ref, 'refs/tags/v')
+    # Runs on version tags (git tag v0.1.0 && git push origin v0.1.0), on a release published
+    # in the GitHub UI, or on a manual run with release_tag set (creates the tag on this commit).
+    # Publishes stable file names so .../releases/latest/download/<name> always works.
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'release' || inputs.release_tag != ''
     needs: [desktop, android]
     runs-on: ubuntu-22.04
     steps:
@@ -112,5 +120,7 @@ jobs:
           ls -l out
       - uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ inputs.release_tag || github.event.release.tag_name || github.ref_name }}
+          target_commitish: ${{ github.sha }}
           files: out/*
           generate_release_notes: true
