@@ -57,6 +57,13 @@ For each section of the schema, get specifics:
 - **Skills**: the 6 bar skills, points, chosen modifiers and variant per skill, class
   mechanic choice.
 - **Paragon**: board order, glyph per board, legendary nodes, glyph leveling order.
+  For the Paragon map, open the build's planner link (d4builds.gg/build-planner,
+  Maxroll or Mobalytics) and read, per board: rotation, which gate it attaches to, and
+  every taken node (the `allocated` mask). If the board's layout is not yet in
+  `skill/assets/paragon/<class>.json`, transcribe that one board's node grid (node types,
+  names and stat text) into our format. Record facts only: never copy a site's code,
+  images, icons or data files, and keep fetches to the boards the guide needs. Cite the
+  planner in `sources` and the library file's `sources`.
 - **Gear**: per slot item + aspect/unique power, affix priorities, which affixes want to
   be Greater Affixes, temper manuals, masterwork crit target, sockets.
 - **Seasonal**: which seasonal powers/runes/splinters the build takes and why.

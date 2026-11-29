@@ -261,6 +261,13 @@
     buildFilters(); render();
   };
   $("refreshBtn").onclick = refresh;
+  $("aboutBtn").onclick = function () { $("about").showModal(); };
+  $("about").addEventListener("click", function (e) {
+    var t = e.target.closest("[data-atab]"); if (!t) return;
+    var id = t.getAttribute("data-atab");
+    Array.prototype.forEach.call(this.querySelectorAll("[data-atab]"), function (b) { b.setAttribute("aria-selected", b === t); });
+    Array.prototype.forEach.call(this.querySelectorAll("[data-apane]"), function (p) { p.hidden = p.getAttribute("data-apane") !== id; });
+  });
   $("settingsBtn").onclick = function () {
     $("sRepo").value = cfg.repo; $("sRef").value = cfg.ref === "HEAD" ? "" : cfg.ref; $("sToken").value = cfg.token; $("sTheme").value = cfg.theme;
     $("settings").showModal();

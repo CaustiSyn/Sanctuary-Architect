@@ -75,7 +75,12 @@ page read like a real guide.
     "summary": "Board philosophy, which stats the nodes chase.",
     "boards": [
       {"order": 1, "board": "Starting Board", "glyph": "Control", "glyph_level": "46+",
-       "legendary_node": "—", "attach": "Exit top gate", "note": "..."}
+       "legendary_node": "—",
+       "attach": {"to": 1, "dir": "N", "note": "optional text"},   // board 1 omits attach; dir = side of the parent it sits on (N/E/S/W)
+       "rotation": 0,                                              // 0 | 90 | 180 | 270, clockwise, as shown in the planner
+       "allocated": ["...21 strings of 21 chars..."],              // '#' (any non-space, non '.') = node taken; same grid as the layout
+       "layout": {"cells": ["..."], "legend": {}},                 // optional: only if the board is not in assets/paragon/<class>.json
+       "note": "..."}
     ],
     "glyph_priority": ["{g:Control} to 46 first for the radius bonus", "..."],
     "node_notes": "Pathing tips, which rares to grab, stat thresholds."
@@ -164,3 +169,57 @@ page read like a real guide.
 | XI | Sources & Notes | `sources`, `confidence_notes` |
 
 Each card title becomes a clickable sub-entry in the sidebar index for its page.
+
+
+## Paragon map data
+
+The Paragon page draws every board as a zoomable, pannable map: every node is shown and
+identified on hover/tap, and the nodes in `allocated` are lit. Two pieces of data drive it:
+
+**1. Board layouts** (shared by every guide of a class, entered once per season):
+`skill/assets/paragon/<class>.json`
+
+```json
+{
+  "season_number": 16, "patch": "3.3.0", "verified": "2026-12-02",
+  "sources": ["https://maxroll.gg/d4/planner/..."],
+  "boards": {
+    "Starting Board": {
+      "cells": ["..........E..........", "... 21 rows of 21 chars ..."],
+      "legend": {
+        "a": {"t": "magic", "n": "Damage", "x": "+7.5% Damage"},
+        "b": {"t": "rare",  "n": "Brute",  "x": "+10% Damage, +5% Armor; bonus +10% Damage with 280 Strength"}
+      }
+    }
+  }
+}
+```
+
+Cell codes, in the board's **unrotated** orientation (as the planner shows it at 0°):
+
+| Code | Node |
+|---|---|
+| `.` | no node |
+| `S` `D` `I` `W` | normal node: +5 Strength / Dexterity / Intelligence / Willpower |
+| `G` | glyph socket (name filled from the board's `glyph`) |
+| `L` | legendary node (name filled from the board's `legendary_node`) |
+| `E` | gate · `O` the start node on the Starting Board |
+| any other character | defined in `legend`: `t` = normal / magic / rare / legendary, `n` = name, `x` = exact stat text |
+
+A guide can carry a board inline as `layout` instead (used by the demo guide).
+
+**2. Allocation per guide:** `allocated` is the same 21 x 21 grid; mark taken nodes with
+`#` and everything else with `.`. The renderer checks sizes, unknown codes and marks on
+empty cells. Board placement: board 1 at the origin, each next board on the `dir` side of
+board `attach.to`; `rotation` turns the layout clockwise.
+
+Only enter layouts and allocations read from a current planner (Maxroll's Paragon planner
+or Mobalytics) for the live season; never draw a board from memory. If a layout is missing
+the map shows an empty frame and the renderer warns.
+
+## Gear page
+
+`gear.slots` drives a paper-doll view (armour left, jewellery and weapons right) with
+item cards on hover/tap, plus a "Name + stats only" switch for a compact list. List
+`affixes` **in priority order**: the card numbers them as the recommended stats, and any
+affix also in `greater_affixes` gets a ★.

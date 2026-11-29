@@ -1,6 +1,9 @@
 # Sanctuary Architect
 
 Searchable Diablo 4 seasonal build guides, for Windows, Android and Debian/Ubuntu Linux.
+Created by **Kevin Webb** ([kevinpwebb@gmail.com](mailto:kevinpwebb@gmail.com)) and
+**Sylvain Duval** ([syncrosys@gmail.com](mailto:syncrosys@gmail.com)).
+
 Unofficial fan project. Diablo IV and its art are trademarks and copyright of Blizzard
 Entertainment; no Blizzard assets are stored in this repository.
 
@@ -74,12 +77,38 @@ git tag v0.1.0 && git push origin v0.1.0
 
 The landing page is deployed by `.github/workflows/pages.yml` (enable **Settings → Pages → Source: GitHub Actions** once).
 
+## Backups and undoing a change
+
+Git keeps every version of every file, so nothing committed is ever lost. On top of that,
+`.github/workflows/backup.yml` runs on every commit or merged PR to `Sanctuary-Architect`
+(and weekly):
+
+- It tags the commit `snapshot/<date-time>-<sha>` (see [Tags](../../tags)). Tags are permanent restore points.
+- It uploads a **backup** artifact (a full `git bundle` of the repo plus a zip of `guides/` and `data/`), kept 90 days, under [Actions → Backup snapshot](../../actions/workflows/backup.yml).
+
+**Undo a merged PR:** open the PR on GitHub and press **Revert**. That makes a new PR that
+undoes it; merge that one. History stays intact.
+
+**Roll a file or the whole repo back to a snapshot:**
+
+```bash
+git fetch --tags
+git checkout snapshot/2026-12-01-1830-abc1234 -- guides/   # just the guides
+git commit -m "Restore guides from snapshot" && git push
+```
+
+**Restore from a downloaded bundle** (if the repo itself were lost): `git clone backup.bundle Sanctuary-Architect`.
+
+Recommended once, in **Settings → Branches → Add rule** for `Sanctuary-Architect`: require a
+pull request before merging and block force pushes. Then nothing can overwrite history.
+
 ## How it fits together
 
 | Path | What |
 |---|---|
 | `skill/` | The SanctuaryArchitect Claude skill: intake questions, research protocol, JSON schema, renderer, themed template, class banner colours, crests and tooltip glossary. |
 | `guides/<class>/<slug>.html` | Generated guides (self-contained HTML). `<slug>.json` is the source. |
+| `skill/assets/paragon/<class>.json` | Paragon board layouts per class (entered once per season from a planner); guides mark which nodes are taken. |
 | `guides/index.json` | Search/filter index the app reads. Rebuilt by the renderer. |
 | `data/season.json` | The live season/patch; guides older than this are flagged in the app. |
 | `app/` | Tauri 2 app (one web UI, three targets). `app/src` is the UI. |
@@ -127,3 +156,15 @@ Highlighted names in guides (skills, aspects, uniques, glyphs) and glossary term
 use original colours and crest art. To show an official class portrait, set `portrait_url`
 for a class in `skill/assets/classes.json` to an officially hosted image; it is loaded by
 link at runtime and never copied into the repo.
+
+## Creators, copyright and licence
+
+Copyright © 2026 Kevin Webb and Sylvain Duval. **All rights reserved.** This is not open
+source: the app, source code, guide templates, original guide content, and the Sanctuary
+Architect name and crest are the creators' exclusive property and may not be copied,
+republished or reused without written permission from both. Full terms in [LICENSE](LICENSE).
+
+Diablo® and Diablo IV are trademarks of Blizzard Entertainment, Inc. Sanctuary Architect is
+not affiliated with or endorsed by Blizzard Entertainment; game names referenced in guides
+belong to Blizzard and are used for identification and commentary only.
+

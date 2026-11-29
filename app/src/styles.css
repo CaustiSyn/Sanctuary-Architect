@@ -97,3 +97,13 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 }
 .isteps{margin:6px 0 10px;padding-left:22px}.isteps li{margin:6px 0}
 #installDlg a{color:var(--gold-bright)}
+
+.about{max-width:min(600px,94vw)}
+.about section{max-height:min(56vh,480px);overflow:auto;padding-right:4px}
+.tabs2{display:flex;gap:6px;margin:0 0 12px;border-bottom:1px solid var(--border)}
+.tabs2 button{font-family:var(--font-head);font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);cursor:pointer}
+.tabs2 button[aria-selected=true]{color:var(--gold-bright);border-bottom-color:var(--accent)}
+.creator{display:flex;flex-direction:column;padding:10px 12px;margin:8px 0;background:var(--panel2);border:1px solid var(--border);border-left:3px solid var(--gold)}
+.creator b{font-family:var(--font-head);color:var(--gold-bright);letter-spacing:.04em}
+.creator a,.about a{color:var(--gold-bright)}
+@media (max-width:520px){.topbar{gap:6px;padding-left:10px;padding-right:10px}.topbar .brand{font-size:12px;letter-spacing:.05em;min-width:0;overflow:hidden;text-overflow:ellipsis}#seasonPill{display:none}.topbar .btn{padding:6px 8px;font-size:12px}.topbar .btn.icon{width:32px}}

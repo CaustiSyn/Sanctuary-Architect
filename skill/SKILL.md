@@ -101,6 +101,14 @@ Guidance that makes the output feel like a real guide:
   Lucky Hit, The Pit, ...) are covered by `assets/glossary.json` automatically; add new
   glossary entries there when a season introduces a mechanic. Say what it does in this
   build, not flavour text. The renderer warns about highlighted names with no tooltip.
+- **Paragon map.** For each board give `rotation`, `attach` (`{"to": <order>, "dir": "N|E|S|W"}`)
+  and an `allocated` 21x21 mask read from the build's planner link (d4builds.gg/build-planner, Maxroll or Mobalytics).
+  If `skill/assets/paragon/<class>.json` lacks a board, transcribe its layout from the
+  planner into that file (see "Paragon map data" in `references/build-schema.md`) and set
+  its `season_number`. Never invent a layout; if you cannot read it, leave the board out of
+  the library and say so in `confidence_notes`.
+- **Gear.** List each slot's `affixes` in priority order (they render as "Recommended
+  stats"), and mark Greater Affix targets in `greater_affixes`.
 - Set `meta.slug` only to avoid a collision; the default is `<build-name>-<purpose>`.
 
 ### Step 4: Render and save to the repo

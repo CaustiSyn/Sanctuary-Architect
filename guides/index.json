@@ -27,8 +27,36 @@
       "https://mobalytics.gg/diablo-4"
     ]
   },
-  "count": 1,
+  "count": 2,
   "guides": [
+    {
+      "id": "warlock/demo-layout-preview-endgame",
+      "path": "guides/warlock/demo-layout-preview-endgame.html",
+      "class": "Warlock",
+      "build_name": "Layout Preview: Endgame",
+      "archetype": "Demo data",
+      "purpose": "Overall",
+      "types": [
+        "Overall"
+      ],
+      "tier": "B",
+      "grades": {
+        "speedfarming": "B",
+        "bossing": "B",
+        "pushing": "C",
+        "overall": "B"
+      },
+      "season": "Season 16: Season of Tyrael's Gambit",
+      "season_number": 16,
+      "patch": "3.3.0",
+      "updated": "2026-11-29",
+      "difficulty": "n/a",
+      "budget": "n/a",
+      "tagline": "**Demo guide, not a real build.** It previews the zoomable Paragon map and the gear paper doll with placeholder data. Real guides are generated with the SanctuaryArchitect skill after research.",
+      "keywords": [],
+      "transition_to": null,
+      "demo": true
+    },
     {
       "id": "warlock/demo-layout-preview-leveling",
       "path": "guides/warlock/demo-layout-preview-leveling.html",

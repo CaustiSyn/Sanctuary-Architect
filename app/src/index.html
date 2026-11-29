@@ -19,6 +19,7 @@
   <div class="spacer"></div>
   <button class="btn primary" id="installBtn" hidden title="Install Sanctuary Architect on this device">Install</button>
   <button class="btn icon" id="refreshBtn" title="Check for new guides" aria-label="Refresh">⟳</button>
+  <button class="btn" id="aboutBtn" title="About and creators">About</button>
   <button class="btn icon" id="settingsBtn" title="Settings" aria-label="Settings">⚙</button>
 </header>
 
@@ -71,8 +72,32 @@
     <label>Theme
       <select id="sTheme"><option value="dark">Sanctuary (dark)</option><option value="light">Parchment (light)</option></select>
     </label>
-    <p class="muted small">Diablo IV and its art are trademarks and copyright of Blizzard Entertainment. Sanctuary Architect is an unofficial, non-commercial fan app.</p>
+    <p class="muted small">Copyright © 2026 Kevin Webb and Sylvain Duval. All rights reserved. Diablo IV and its art are trademarks and copyright of Blizzard Entertainment. Sanctuary Architect is an unofficial fan app, not affiliated with Blizzard. See About → Legal.</p>
     <div class="sbtns"><button class="btn" value="cancel">Cancel</button><button class="btn primary" id="sSave" value="save">Save</button></div>
+  </form>
+</dialog>
+
+<dialog id="about" class="about">
+  <form method="dialog" class="sform">
+    <h3>About Sanctuary Architect</h3>
+    <div class="tabs2" role="tablist">
+      <button type="button" role="tab" aria-selected="true" data-atab="creators">Creators</button>
+      <button type="button" role="tab" aria-selected="false" data-atab="legal">Legal</button>
+    </div>
+    <section data-apane="creators">
+      <p class="muted small">Sanctuary Architect was created by:</p>
+      <div class="creator"><b>Kevin Webb</b><a href="mailto:kevinpwebb@gmail.com">kevinpwebb@gmail.com</a></div>
+      <div class="creator"><b>Sylvain Duval</b><a href="mailto:syncrosys@gmail.com">syncrosys@gmail.com</a></div>
+      <p class="small">Concept, design, build guides and app © 2026 Kevin Webb and Sylvain Duval.</p>
+    </section>
+    <section data-apane="legal" hidden>
+      <p class="small"><b>Copyright © 2026 Kevin Webb and Sylvain Duval. All rights reserved.</b></p>
+      <p class="small">The Sanctuary Architect name, logo and crest artwork, this application and its source code, the build-guide templates and layout, and all original written content (build guides, tier ratings, analysis, rotations, tooltips and glossary text) are the original work and exclusive property of Kevin Webb and Sylvain Duval, protected by copyright and trademark law. No part may be copied, reproduced, republished, redistributed, sold, modified or used to create derivative works, in whole or in part, without prior written permission from both creators, except as expressly allowed by law. Unauthorized use may result in civil and criminal liability, and the creators reserve all rights to enforce their rights in any court of competent jurisdiction.</p>
+      <p class="small">"Sanctuary Architect" and the Sanctuary Architect crest are trademarks of Kevin Webb and Sylvain Duval.</p>
+      <p class="small muted">Diablo®, Diablo IV and Blizzard Entertainment® are trademarks or registered trademarks of Blizzard Entertainment, Inc. in the U.S. and/or other countries. Sanctuary Architect is an unofficial fan project, not affiliated with, endorsed, sponsored or approved by Blizzard Entertainment. Game names, item names, skill names and other game content referenced in guides belong to Blizzard Entertainment and are used for identification and commentary only. No Blizzard art or game files are distributed with this app.</p>
+      <p class="small muted">The app is provided "as is", without warranty of any kind.</p>
+    </section>
+    <div class="sbtns"><button class="btn primary" value="ok">Close</button></div>
   </form>
 </dialog>
 
