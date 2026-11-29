@@ -121,15 +121,30 @@ device, and falls back to the copy bundled at build time. Adding a guide is a co
 app release is needed. For a **private** repo, enter a read-only GitHub token under
 Settings in the app (or make the repo public).
 
-## Generating a guide
+## Creating a build (step by step)
 
-Use the skill: name a class, answer the stage / endgame-content questions, and it
-researches the live season (cross-checked on maxroll.gg/d4 and mobalytics.gg/diablo-4),
-then runs:
+Full illustrated guide: [How to create a build](https://caustisyn.github.io/Sanctuary-Architect/create-a-build.html) (also under **About → Create a build** in the app).
 
-```bash
-python skill/scripts/render_build.py build.json --repo .
-```
+**With Claude (recommended)**
+
+1. Open Claude in the *Diablo 4 Seasonal Builder* project (the `sanctuary-builder` skill, with access to this repo).
+2. Type a class, e.g. `Necromancer`, or describe the build.
+3. Answer three questions: **Leveling or Endgame**; **Overall, Pit Push, Speedfarming or Bossing** (for Leveling: which endgame build it hands off to); **meta pick, off-meta, or a skill you have in mind**.
+4. Claude confirms the live season and patch on maxroll.gg/d4 and mobalytics.gg/diablo-4 (updating `data/season.json` if needed).
+5. It researches skills, rotation, Paragon (glyphs, legendary nodes, and the boards read from a d4builds/Maxroll/Mobalytics planner), gear and stat priorities, seasonal powers and systems, cross-checking each claim. Anything unconfirmed goes in the guide's Verification Notes.
+6. It renders the guide into `guides/<class>/<slug>.html` + `.json`, rebuilds `guides/index.json`, and opens a PR on a `claude/<class>-<slug>` branch with a preview.
+7. Review the preview and ask for changes in plain words; Claude updates the same PR.
+8. Merge. **Check guides** confirms everything renders, and the guide shows up in the app on the next ⟳. No app release needed.
+
+**By hand**
+
+1. Copy `examples/demo-endgame.json`, remove `"demo": true`, and fill every section (field reference: `skill/references/build-schema.md`).
+2. Render into the repo and fix every ERROR (treat WARN lines as a checklist):
+   ```bash
+   python skill/scripts/render_build.py my-build.json --repo .
+   ```
+3. Preview with `python3 -m http.server` → `http://localhost:8000/guides/<class>/<slug>.html`.
+4. Commit `guides/`, `data/` and any new `skill/assets/paragon/<class>.json` on a branch, open a PR, and merge once Check guides passes.
 
 Leveling guides must include a `transition` block (hand-off into a recommended endgame
 build). After editing the template or glossary, re-render everything with

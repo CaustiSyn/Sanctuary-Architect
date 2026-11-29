@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create a Build · Sanctuary Architect</title>
+<meta name="description" content="Searchable Diablo 4 seasonal build guides for Windows, Android, Debian and the web.">
+<link rel="icon" href="app/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0807;--bg2:#120d0b;--panel:#17110e;--panel2:#1f1612;--border:#3b2a21;--bs:#6b4a2c;--text:#ddd0ba;--muted:#9b8a74;--accent:#c9302a;--gold:#c9a15a;--gold2:#e6c07a;
+--head:"Cinzel",Georgia,serif;--body:"Alegreya Sans","Segoe UI",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 var(--body);background-image:radial-gradient(ellipse at 50% -10%,rgba(201,60,20,.22),transparent 60%);background-attachment:fixed}
+a{color:var(--gold2)}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+header{padding:56px 0 30px;text-align:center}
+.crest{width:84px;height:84px;margin:0 auto 14px;display:block}
+h1{font:900 clamp(30px,6vw,52px)/1.1 var(--head);letter-spacing:.08em;margin:0;color:var(--gold2);text-transform:uppercase}
+h1 span{color:var(--accent);display:inline-block}
+.tag{color:var(--muted);max-width:620px;margin:12px auto 0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:28px 0 8px}
+.dl{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:190px;padding:14px 20px;text-decoration:none;color:var(--text);background:var(--panel);border:1px solid var(--bs);outline:1px solid var(--border);outline-offset:-5px}
+.dl:hover{border-color:var(--gold);background:var(--panel2)}
+.dl b{font:700 16px var(--head);letter-spacing:.08em;color:var(--gold2);text-transform:uppercase}
+.dl small{color:var(--muted);font-size:13px}
+.dl.main{border-color:var(--accent)}
+.note{text-align:center;color:var(--muted);font-size:14px}
+section{margin:38px 0}
+h2{font:700 22px var(--head);letter-spacing:.06em;color:var(--gold);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--border);padding:16px 18px}
+.card h3{font:700 15px var(--head);letter-spacing:.06em;color:var(--gold2);margin:0 0 6px}
+.card p,.card li{font-size:15px;color:var(--text)}
+pre,code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px}
+pre{white-space:pre-wrap;word-break:break-all;background:var(--bg2);border:1px solid var(--border);padding:10px 12px;overflow:auto;margin:8px 0}
+ol{padding-left:20px;margin:6px 0}
+.install-main{display:inline-flex;flex-direction:column;align-items:center;gap:2px;margin:26px 0 4px;padding:16px 34px;text-decoration:none;color:#fff;background:linear-gradient(#a3221d,#7a1713);border:1px solid var(--gold);outline:1px solid #e0705a55;outline-offset:-5px;box-shadow:0 0 28px rgba(201,48,42,.35)}
+.install-main:hover{background:linear-gradient(#b8291f,#8c1b16)}
+.install-main b{font:900 20px var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--gold2)}
+.install-main small{color:#f0dcc4;font-size:13px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.tabs button{font:700 13px var(--head);letter-spacing:.06em;text-transform:uppercase;padding:8px 14px;cursor:pointer;background:var(--panel);color:var(--muted);border:1px solid var(--border)}
+.tabs button[aria-selected=true]{color:var(--gold2);border-color:var(--gold);background:var(--panel2)}
+.pane{background:var(--panel);border:1px solid var(--border);padding:16px 20px}
+.pane[hidden]{display:none}
+.pane h3{font:700 15px var(--head);letter-spacing:.06em;color:var(--gold2);margin:16px 0 6px}
+.pane h3:first-child{margin-top:0}
+.pane li{margin:4px 0}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 4px}
+.small-dl{display:inline-block;padding:8px 14px;text-decoration:none;font:700 13px var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--gold2);background:var(--panel2);border:1px solid var(--bs)}
+.small-dl:hover{border-color:var(--gold)}
+.muted{color:var(--muted)}
+footer{border-top:1px solid var(--border);padding:22px 0 40px;color:var(--muted);font-size:13px;text-align:center}
+</style>
+<style>
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps>li{counter-increment:s;position:relative;padding:14px 16px 14px 62px;margin:0 0 12px;background:var(--panel);border:1px solid var(--border)}
+.steps>li::before{content:counter(s);position:absolute;left:14px;top:14px;width:32px;height:32px;display:grid;place-items:center;font:700 15px var(--head);color:#fff;background:var(--accent);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.steps h3{font:700 16px var(--head);letter-spacing:.05em;color:var(--gold2);margin:4px 0 6px}
+.steps p,.steps li li{font-size:15.5px}
+.steps ul{padding-left:20px;margin:6px 0}
+.back{display:inline-block;margin:20px 0 0;color:var(--gold2)}
+.toc2{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.toc2 a{padding:8px 14px;border:1px solid var(--bs);background:var(--panel);text-decoration:none;font:700 13px var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--gold2)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border-bottom:1px solid var(--border);padding:7px 8px;text-align:left;vertical-align:top}
+th{font:700 12px var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.tw{overflow-x:auto}
+code{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="./">◀ Sanctuary Architect</a>
+<header style="padding-top:20px">
+  <h1>Create a <span>Build</span></h1>
+  <p class="tag">Step by step: how a new build guide is made, checked and published to the app. Two ways: let Claude research and write it (recommended), or write the guide data by hand.</p>
+  <div class="toc2"><a href="#claude">With Claude</a><a href="#hand">By hand</a><a href="#paragon">Paragon data</a><a href="#publish">Publish &amp; update</a></div>
+</header>
+
+<section id="claude">
+  <h2>Path A · With Claude (recommended)</h2>
+  <ol class="steps">
+    <li><h3>Open Claude with the skill</h3>
+      <p>Use the <b>Diablo 4 Seasonal Builder</b> project on claude.ai (or any chat where the <b>sanctuary-builder</b> skill is enabled). Claude needs access to the <code>CaustiSyn/Sanctuary-Architect</code> repository to save the guide straight into the app.</p></li>
+    <li><h3>Name the class</h3>
+      <p>Just type the class, for example <b>Necromancer</b>, or describe the build you want (<i>"Blood Wave Necro for Pit pushing"</i>).</p></li>
+    <li><h3>Answer three quick questions</h3>
+      <ul>
+        <li><b>Build stage:</b> Leveling or Endgame.</li>
+        <li><b>Endgame content:</b> Overall, Pit Push, Speedfarming (Helltides / Nightmare Dungeons) or Bossing (Uber bosses). For a Leveling guide this is where it hands off to at 60.</li>
+        <li><b>Which build:</b> top meta pick, a strong off-meta alternative, or a skill you have in mind.</li>
+      </ul></li>
+    <li><h3>Claude checks the live season</h3>
+      <p>It confirms the current season and patch on <b>Maxroll</b> and <b>Mobalytics</b> and updates <code>data/season.json</code> if the repo is behind. Older guides then show as outdated in the app.</p></li>
+    <li><h3>Claude researches the build</h3>
+      <p>Skills and rotation, Paragon boards and glyphs, aspects and uniques, stat priorities (affixes, Greater Affixes, tempering, masterworking), seasonal powers, runes and mercenaries. Every build-defining claim is cross-checked on at least one of Maxroll, Mobalytics or d4builds. Anything it could not confirm goes into the guide's <b>Verification Notes</b>.</p></li>
+    <li><h3>Claude reads the Paragon boards</h3>
+      <p>From the build's planner link (d4builds, Maxroll or Mobalytics) it records each board's rotation, which gate it attaches to, and every node taken. Boards not yet in our library are added as plain facts in our own format (see <a href="#paragon">Paragon data</a>).</p></li>
+    <li><h3>Claude renders and opens a pull request</h3>
+      <p>The renderer validates the data, builds the HTML guide and updates the search index. Claude commits it on a <code>claude/&lt;class&gt;-&lt;build&gt;</code> branch and opens a pull request, and shows you a preview.</p></li>
+    <li><h3>Review</h3>
+      <p>Open the preview: check the four grades, the skill bar, the Paragon map and the gear page. Read the Verification Notes. Ask for changes in plain words (<i>"I don't have the mythic"</i>, <i>"make the push version"</i>) and Claude updates the same pull request.</p></li>
+    <li><h3>Merge</h3>
+      <p>Merge the pull request on GitHub. The <b>Check guides</b> workflow confirms everything renders. The guide is live in the app as soon as it is merged: press ⟳ in the app to fetch it. No new app release is needed.</p></li>
+  </ol>
+</section>
+
+<section id="hand">
+  <h2>Path B · By hand</h2>
+  <ol class="steps">
+    <li><h3>Get the repository</h3><pre>git clone https://github.com/CaustiSyn/Sanctuary-Architect.git
+cd Sanctuary-Architect
+git checkout -b my-class-build</pre></li>
+    <li><h3>Start from the example</h3>
+      <p>Copy <code>examples/demo-endgame.json</code> to a new file. Remove <code>"demo": true</code> from <code>meta</code>. The full field list is in <code>skill/references/build-schema.md</code>.</p></li>
+    <li><h3>Fill the sections</h3>
+      <div class="tw"><table>
+        <tr><th>Section</th><th>What goes in it</th></tr>
+        <tr><td><code>meta</code></td><td>Class, build name, purpose (Leveling, Overall, Endgame Push, Speedfarming, Bossing), season, <code>season_number</code>, patch, date researched.</td></tr>
+        <tr><td><code>tiers</code></td><td>Grades S+ to D for speedfarming, bossing, pushing and overall, each with a short reason.</td></tr>
+        <tr><td><code>skills</code></td><td>Six bar skills, point allocation with modifiers, class mechanic, rotation (and boss rotation).</td></tr>
+        <tr><td><code>paragon</code></td><td>Boards in order with glyph, legendary node, <code>attach</code>, <code>rotation</code> and the <code>allocated</code> node grid.</td></tr>
+        <tr><td><code>gear</code></td><td>Every slot: item, rarity, power, <code>affixes</code> in priority order, <code>greater_affixes</code>, temper, masterwork, socket. Plus aspects and uniques tables.</td></tr>
+        <tr><td><code>stats</code></td><td>Stat priority, breakpoints, tempering, masterworking, gems.</td></tr>
+        <tr><td><code>seasonal</code></td><td>The live season mechanic and exactly which powers to take.</td></tr>
+        <tr><td><code>progression</code>, <code>transition</code></td><td>Leveling guides only: level bands, and the hand-off into an endgame build (required).</td></tr>
+        <tr><td><code>tooltips</code></td><td>One or two sentences for every highlighted name (<code>{s:Skill}</code>, <code>{u:Unique}</code>, <code>{l:Aspect}</code>, <code>{g:Glyph}</code>...).</td></tr>
+        <tr><td><code>sources</code></td><td>Links you used (Maxroll, Mobalytics, d4builds) with the date.</td></tr>
+      </table></div></li>
+    <li><h3>Render into the repo</h3><pre>python skill/scripts/render_build.py my-build.json --repo .</pre>
+      <p>Fix every <b>ERROR</b>. Treat <b>WARN</b> lines as a checklist. This writes <code>guides/&lt;class&gt;/&lt;slug&gt;.html</code> and <code>.json</code> and rebuilds <code>guides/index.json</code>.</p></li>
+    <li><h3>Preview</h3><pre>python3 -m http.server</pre><p>Open <code>http://localhost:8000/guides/&lt;class&gt;/&lt;slug&gt;.html</code>.</p></li>
+    <li><h3>Commit and open a pull request</h3><pre>git add guides data skill/assets/paragon
+git commit -m "Add &lt;build name&gt; guide"
+git push -u origin my-class-build</pre><p>Open the pull request on GitHub, then merge it once <b>Check guides</b> passes.</p></li>
+  </ol>
+</section>
+
+<section id="paragon">
+  <h2>Paragon data</h2>
+  <div class="card">
+    <p>Board layouts are stored once per class in <code>skill/assets/paragon/&lt;class&gt;.json</code>: a 21 × 21 grid per board, where <code>S D I W</code> are +5 Strength, Dexterity, Intelligence and Willpower nodes, <code>G</code> a glyph socket, <code>L</code> the legendary node, <code>E</code> a gate, <code>.</code> empty, and any other letter is defined in the board's <code>legend</code> with its type (magic, rare...), name and exact stat text.</p>
+    <p>Each guide only marks which nodes are taken: an <code>allocated</code> grid of the same size with <code>#</code> for taken and <code>.</code> for not taken, written in the board's unrotated orientation. Set <code>rotation</code> (0, 90, 180, 270) and <code>attach</code> (<code>{"to": 1, "dir": "N"}</code>) to place boards like the planner does.</p>
+    <p>Only enter boards read from a current planner. Record facts only: never copy another site's code, icons or data files.</p>
+  </div>
+</section>
+
+<section id="publish">
+  <h2>Publish &amp; update</h2>
+  <div class="grid">
+    <div class="card"><h3>New guide</h3><p>Merged guides appear in the app immediately (press ⟳). No app release needed.</p></div>
+    <div class="card"><h3>Update a guide</h3><p>Edit its <code>.json</code>, re-render with the same command, open a pull request. Ask Claude: <i>"update the Blood Wave guide for patch 3.3.1"</i>.</p></div>
+    <div class="card"><h3>New season</h3><p>Update <code>data/season.json</code>; older guides are flagged as outdated until refreshed.</p></div>
+    <div class="card"><h3>Undo</h3><p>Every merge is backed up. Press <b>Revert</b> on the pull request to undo it.</p></div>
+  </div>
+</section>
+
+<footer>Copyright © 2026 Kevin Webb and Sylvain Duval. All rights reserved. Diablo® and Diablo IV are trademarks of Blizzard Entertainment, Inc. Unofficial fan project, not affiliated with or endorsed by Blizzard Entertainment.</footer>
+</div>
+</body>
+</html>
