@@ -213,9 +213,10 @@ A guide can carry a board inline as `layout` instead (used by the demo guide).
 empty cells. Board placement: board 1 at the origin, each next board on the `dir` side of
 board `attach.to`; `rotation` turns the layout clockwise.
 
-Only enter layouts and allocations read from a current planner (Maxroll's Paragon planner
-or Mobalytics) for the live season; never draw a board from memory. If a layout is missing
-the map shows an empty frame and the renderer warns.
+Layouts for every class come from the game data (`tools/paragon_from_d4data.py`, see
+`skill/assets/paragon/README.md`); never draw a board from memory. Fill `allocated` with
+`tools/paragon_autopath.py` (a computed route) and hand-edit it when the build's exact path
+is known. If a layout is missing the map shows an empty frame and the renderer warns.
 
 ## Gear page
 

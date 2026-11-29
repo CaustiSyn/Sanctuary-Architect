@@ -1,0 +1,1096 @@
+{
+ "class": "Necromancer",
+ "patch": "3.2.4.74043",
+ "season_number": 15,
+ "verified": "2026-11-29",
+ "source": "Diablo IV game data via DiabloTools/d4data (https://github.com/DiabloTools/d4data)",
+ "copyright": "Board layouts, node names and descriptions are game data (c) Blizzard Entertainment, Inc. Not covered by the Sanctuary Architect licence.",
+ "values_note": "'#' marks a value the game computes from a server-side power budget that is not in the game files.",
+ "boards": {
+  "Starting Board": {
+   "cells": [
+    "..........E..........",
+    ".........WWI.........",
+    ".........S.D.........",
+    "........ab.cd........",
+    ".......Dae.fdS.......",
+    "......WIbb.ccDI......",
+    ".....IIIWSGDDIWW.....",
+    "......WIDIISIWW......",
+    ".......IDIDWIS.......",
+    "........IW.II........",
+    "........gI.Dg........",
+    ".......hig.gjb.......",
+    "........h...b........",
+    "........DWIII........",
+    ".........IOW.........",
+    ".....................",
+    ".....................",
+    ".....................",
+    ".....................",
+    ".....................",
+    "....................."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+7 Willpower",
+     "x": "+7 Willpower"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Damage",
+     "x": "+#% Damage"
+    },
+    "c": {
+     "t": "magic",
+     "n": "+#% Damage to Elites",
+     "x": "+#% Damage to Elites"
+    },
+    "d": {
+     "t": "magic",
+     "n": "+7 Dexterity",
+     "x": "+7 Dexterity"
+    },
+    "e": {
+     "t": "rare",
+     "n": "Knowledge",
+     "x": "+10 Intelligence; bonus +#% Damage with 210 Willpower (+75 per board after the first)"
+    },
+    "f": {
+     "t": "rare",
+     "n": "Grasp",
+     "x": "+10 Intelligence; bonus +#% Damage to Elites with 190 Dexterity (+75 per board after the first)"
+    },
+    "g": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "h": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "i": {
+     "t": "rare",
+     "n": "Resilience",
+     "x": "+#% Maximum Life; bonus +#% Resistance to All Elements with 210 Dexterity (+75 per board after the first)"
+    },
+    "j": {
+     "t": "rare",
+     "n": "Prime",
+     "x": "+#% Maximum Life; bonus +#% Damage with 190 Willpower (+75 per board after the first)"
+    }
+   },
+   "d4data_id": "Paragon_Necro_00"
+  },
+  "Cult Leader": {
+   "cells": [
+    "..........E....I.....",
+    "..........WIDDabD....",
+    "..........IDDIbcaI...",
+    "..........I..WWbD.W..",
+    "..........DIISII.IdD.",
+    ".......IIWWIDDIGDbebI",
+    "......fIWSI.DI.WSIbd.",
+    ".WIIfgh.....I.WIDWWI.",
+    ".IIW.hfIDI.ibSIIW.DD.",
+    ".DW...WIDWbji..ID.WI.",
+    "ES......W..i..WWSIIIE",
+    ".W....WIII.SI.WI.....",
+    ".II...DI.SDDI.II.....",
+    ".DW..DW.DW.II.II.....",
+    ".SW..IIDWI.Wkbk......",
+    ".WI.DlWI....bm.......",
+    "..IWWI.......k.......",
+    "..bnD.......ID.......",
+    ".nobSIIDW..WDS.......",
+    "..b..WWIIIWSDW.......",
+    "..........E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+7 Willpower",
+     "x": "+7 Willpower"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Elemental Damage",
+     "x": "+#% Elemental Damage"
+    },
+    "c": {
+     "t": "rare",
+     "n": "Overlord",
+     "x": "+10 Intelligence; bonus +#% Elemental Damage with 230 Willpower (+75 per board after the first)"
+    },
+    "d": {
+     "t": "magic",
+     "n": "+7 Dexterity",
+     "x": "+7 Dexterity"
+    },
+    "e": {
+     "t": "rare",
+     "n": "Custody",
+     "x": "+10 Intelligence; bonus +#% Total Armor with 210 Dexterity (+75 per board after the first)"
+    },
+    "f": {
+     "t": "magic",
+     "n": "+#% Elemental Damage",
+     "x": "+#% Elemental Damage"
+    },
+    "g": {
+     "t": "rare",
+     "n": "Infused Caster",
+     "x": "+#% Resistance to All Elements; bonus +#% Elemental Damage with 700 Intelligence (+455 per board after the first) and 190 Willpower (+70 per board after the first)"
+    },
+    "h": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "i": {
+     "t": "magic",
+     "n": "+#% Summon Attack Speed",
+     "x": "+#% Summon Attack Speed"
+    },
+    "j": {
+     "t": "rare",
+     "n": "Puppeteer",
+     "x": "+#% Elemental Damage; bonus +#% Summon Attack Speed with 890 Intelligence (+455 per board after the first)"
+    },
+    "k": {
+     "t": "magic",
+     "n": "+#% Elemental Damage",
+     "x": "+#% Elemental Damage"
+    },
+    "l": {
+     "t": "legendary",
+     "n": "Cult Leader",
+     "x": "Your Minions deal ×40% increased damage for each 20% of Attack Speed Bonus they have, up to a maximum of 100% Attack Speed Bonus."
+    },
+    "m": {
+     "t": "rare",
+     "n": "Infused Warrior",
+     "x": "+#% Total Armor; bonus +#% Elemental Damage with 700 Intelligence (+455 per board after the first) and 190 Dexterity (+70 per board after the first)"
+    },
+    "n": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "o": {
+     "t": "rare",
+     "n": "Erudite",
+     "x": "+#% Maximum Life; bonus +#% Resistance to All Elements with 210 Willpower (+75 per board after the first)"
+    }
+   },
+   "d4data_id": "Paragon_Necro_01"
+  },
+  "Hulking Monstrosity": {
+   "cells": [
+    "..........E..........",
+    "..........WI.........",
+    "........WSIDD.a......",
+    "........D.ISIbcb.....",
+    "......dDD...Iba......",
+    "....defII...DD.......",
+    "....df.IWSIDDI.......",
+    "....DWW.D...I........",
+    "..IWWIDIDI.gdS.......",
+    "..W...W.Dh.digI......",
+    "ESWI..I...IDdIW.SIIIE",
+    ".WII..W.jbWSIWWIDW.I.",
+    "..IWWIDIbkbDGSIIW.DD.",
+    "...llDW.DjIII.IIDDWI.",
+    "..mnm....IIWDS.W.I...",
+    "...l.......SDWIIDb...",
+    "..........DWII.Wbo...",
+    "..........II.DWbop...",
+    "..........I.DS.......",
+    "..........WSDW.......",
+    "..........E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Elemental Damage",
+     "x": "+#% Elemental Damage"
+    },
+    "c": {
+     "t": "rare",
+     "n": "Infused Golem",
+     "x": "+#% Maximum Life; bonus +#% Elemental Damage with 700 Intelligence (+455 per board after the first) and 190 Willpower (+70 per board after the first)"
+    },
+    "d": {
+     "t": "magic",
+     "n": "+#% Elemental Damage",
+     "x": "+#% Elemental Damage"
+    },
+    "e": {
+     "t": "rare",
+     "n": "Flesh-horror",
+     "x": "+#% Resistance to All Elements; bonus +#% Elemental Damage with 190 Dexterity (+75 per board after the first)"
+    },
+    "f": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "g": {
+     "t": "magic",
+     "n": "+7 Willpower",
+     "x": "+7 Willpower"
+    },
+    "h": {
+     "t": "legendary",
+     "n": "Hulking Monstrosity",
+     "x": "Your Golem has #% increased Maximum Life and deals #% increased damage. Skeletal Mages and Warriors Sacrifice Bonuses grant an additional ×60% Golem damage."
+    },
+    "i": {
+     "t": "rare",
+     "n": "Miscreation",
+     "x": "+10 Intelligence; bonus +#% Elemental Damage with 210 Willpower (+75 per board after the first)"
+    },
+    "j": {
+     "t": "magic",
+     "n": "+7 Dexterity",
+     "x": "+7 Dexterity"
+    },
+    "k": {
+     "t": "rare",
+     "n": "Mutation",
+     "x": "+10 Intelligence; bonus +#% Elemental Damage with 230 Dexterity (+75 per board after the first)"
+    },
+    "l": {
+     "t": "magic",
+     "n": "+#% Damage",
+     "x": "+#% Damage"
+    },
+    "m": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "n": {
+     "t": "rare",
+     "n": "Borrowed Strength",
+     "x": "+#% Total Armor; bonus +#% Damage with 700 Intelligence (+455 per board after the first) and 190 Willpower (+70 per board after the first)"
+    },
+    "o": {
+     "t": "magic",
+     "n": "+#% Lightning Attack Speed",
+     "x": "+#% Lightning Attack Speed"
+    },
+    "p": {
+     "t": "rare",
+     "n": "Frenzied Golem",
+     "x": "+#% Lightning Attack Speed; bonus +#% Elemental Damage with 230 Willpower (+75 per board after the first)"
+    }
+   },
+   "d4data_id": "Paragon_Necro_02"
+  },
+  "Flesh-eater": {
+   "cells": [
+    "..........E..........",
+    "..........WIDDI......",
+    "..........I.DIab.....",
+    "..........I...ac.....",
+    "..........DWISab.....",
+    "..........W..DI......",
+    "....defIWSIDDIW......",
+    "....feWID.ghIWW......",
+    "..IWf.DI.IihI.II.....",
+    ".DWID..I.ghIDDIIWDWI.",
+    "ES....jDW..DGIWWSI.IE",
+    ".WIID..I.klSIWWIDWWI.",
+    "..IWm.DI.SnlI.II.....",
+    "....moWID.klIDI......",
+    "....pomDWIIWDSW......",
+    "..........W..WI......",
+    "..........DDIIqm.....",
+    "..........I...qr.....",
+    "..........I.DSqm.....",
+    "..........WSDWI......",
+    "..........E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "c": {
+     "t": "rare",
+     "n": "Blood Clotting",
+     "x": "+#% Total Armor; bonus +#% Resistance to All Elements with 210 Willpower (+75 per board after the first)"
+    },
+    "d": {
+     "t": "rare",
+     "n": "Stifle",
+     "x": "+#% Elemental Attack Speed; bonus +#% Damage to Injured Enemies with 190 Dexterity (+75 per board after the first)"
+    },
+    "e": {
+     "t": "magic",
+     "n": "+#% Elemental Attack Speed",
+     "x": "+#% Elemental Attack Speed"
+    },
+    "f": {
+     "t": "magic",
+     "n": "+#% Damage to Injured Enemies",
+     "x": "+#% Damage to Injured Enemies"
+    },
+    "g": {
+     "t": "magic",
+     "n": "+7 Dexterity",
+     "x": "+7 Dexterity"
+    },
+    "h": {
+     "t": "magic",
+     "n": "+#% Damage to Elites",
+     "x": "+#% Damage to Elites"
+    },
+    "i": {
+     "t": "rare",
+     "n": "Targeted",
+     "x": "+10 Intelligence; bonus +#% Damage to Elites with 230 Dexterity (+75 per board after the first)"
+    },
+    "j": {
+     "t": "legendary",
+     "n": "Flesh-eater",
+     "x": "Consuming a Corpse grants ×60% increased damage for 8 seconds."
+    },
+    "k": {
+     "t": "magic",
+     "n": "+7 Willpower",
+     "x": "+7 Willpower"
+    },
+    "l": {
+     "t": "magic",
+     "n": "+#% Damage",
+     "x": "+#% Damage"
+    },
+    "m": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "n": {
+     "t": "rare",
+     "n": "Rend",
+     "x": "+10 Intelligence; bonus +#% Damage with 190 Willpower (+75 per board after the first)"
+    },
+    "o": {
+     "t": "magic",
+     "n": "+0.12 Life per 5 Seconds",
+     "x": "+0.12 Life per 5 Seconds"
+    },
+    "p": {
+     "t": "rare",
+     "n": "Recuperate",
+     "x": "+0.25 Life per 5 Seconds; bonus +#% Maximum Life with 230 Willpower (+75 per board after the first)"
+    },
+    "q": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "r": {
+     "t": "rare",
+     "n": "Erudite",
+     "x": "+#% Maximum Life; bonus +#% Resistance to All Elements with 210 Willpower (+75 per board after the first)"
+    }
+   },
+   "d4data_id": "Paragon_Necro_03"
+  },
+  "Scent of Death": {
+   "cells": [
+    "..........E..........",
+    ".........WWI.........",
+    ".........SID.........",
+    ".........IIS.........",
+    ".........I.W.........",
+    "........IWWID........",
+    ".......IWSIDDI.......",
+    "......WaD.I.IbW......",
+    ".....IcdcIGWefeI.....",
+    "....DDac.WWI.ebID....",
+    "ESWISIIDWIIDDIWWSIIIE",
+    "..II.....IWS.....WW..",
+    "..IWgIDIDS.DISIIhID..",
+    "...cgDWIDWIIIDIIhi...",
+    "..cjg..DWIIWDS..hki..",
+    "......l.I.m.D.n......",
+    ".....oplD...Inqr.....",
+    "......ooD...Irr......",
+    ".......DWI.WDS.......",
+    ".......IIIWSDW.......",
+    "..........E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+7 Willpower",
+     "x": "+7 Willpower"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+7 Dexterity",
+     "x": "+7 Dexterity"
+    },
+    "c": {
+     "t": "magic",
+     "n": "+#% Damage to Injured Enemies",
+     "x": "+#% Damage to Injured Enemies"
+    },
+    "d": {
+     "t": "rare",
+     "n": "Deathmarked",
+     "x": "+10 Intelligence; bonus +#% Damage to Injured Enemies with 230 Willpower (+75 per board after the first)"
+    },
+    "e": {
+     "t": "magic",
+     "n": "Damage Bonus To High Health",
+     "x": "Damage Bonus To High Health"
+    },
+    "f": {
+     "t": "rare",
+     "n": "Seethe",
+     "x": "+10 Intelligence; bonus Damage Bonus To High Health with 230 Dexterity (+75 per board after the first)"
+    },
+    "g": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "h": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "i": {
+     "t": "magic",
+     "n": "+#% Healing Received",
+     "x": "+#% Healing Received"
+    },
+    "j": {
+     "t": "rare",
+     "n": "Deathbringer",
+     "x": "+#% Damage to Injured Enemies; bonus +#% Total Armor with 210 Dexterity (+75 per board after the first)"
+    },
+    "k": {
+     "t": "rare",
+     "n": "Restorative",
+     "x": "+#% Healing Received; bonus +#% Maximum Life with 210 Willpower (+75 per board after the first)"
+    },
+    "l": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "m": {
+     "t": "legendary",
+     "n": "Scent of Death",
+     "x": "You gain #% Damage Reduction and deal ×45% increased damage."
+    },
+    "n": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "o": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "p": {
+     "t": "rare",
+     "n": "Suffused Resilience",
+     "x": "+#% Total Armor; bonus +#% Resistance to All Elements with 210 Willpower (+75 per board after the first)"
+    },
+    "q": {
+     "t": "rare",
+     "n": "Shrouded",
+     "x": "+#% Maximum Life; bonus +#% Resistance to All Elements with 190 Willpower (+75 per board after the first)"
+    },
+    "r": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    }
+   },
+   "d4data_id": "Paragon_Necro_04"
+  },
+  "Bone Graft": {
+   "cells": [
+    "..........E..........",
+    ".........WWIDD.......",
+    ".........SI.DIW......",
+    ".........II.IWW.Da...",
+    ".........ID.ISbcWI...",
+    "........IWW..Dcdb....",
+    ".......efSI.DIW.bII..",
+    ".....Wgfg.I.IWW.DWWI.",
+    "....WIDf..DWISI.WIDD.",
+    "....DDWI..hfD......I.",
+    "ESWISII..fihDIWWSIIIE",
+    ".WIID...IIh...WIDWWI.",
+    "...WWIDIDS...jkI.....",
+    "..WIDDWII..Ikkl......",
+    ".mnIS.IDW.IWDj.......",
+    "Dno.DG.II.WSDW.......",
+    ".ImnWIDIDSDDI........",
+    "..WIp.WIDWI..........",
+    "...IqrpD.II..........",
+    "....Dpq..IW..........",
+    ".....I....E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "legendary",
+     "n": "Bone Graft",
+     "x": "Your Bone Skills deal #% increased damage and your Maximum Essence is increased by 10."
+    },
+    "b": {
+     "t": "magic",
+     "n": "+1% Critical Strike Chance",
+     "x": "+1% Critical Strike Chance"
+    },
+    "c": {
+     "t": "magic",
+     "n": "+#% Healing Received",
+     "x": "+#% Healing Received"
+    },
+    "d": {
+     "t": "rare",
+     "n": "Entomb",
+     "x": "+#% Healing Received; bonus +#% Critical Strike Chance with 190 Dexterity (+70 per board after the first) and 185 Willpower (+70 per board after the first)"
+    },
+    "e": {
+     "t": "rare",
+     "n": "Erudite",
+     "x": "+#% Maximum Life; bonus +#% Resistance to All Elements with 210 Willpower (+75 per board after the first)"
+    },
+    "f": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "g": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "h": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "i": {
+     "t": "rare",
+     "n": "Suffused Resilience",
+     "x": "+#% Total Armor; bonus +#% Resistance to All Elements with 210 Willpower (+75 per board after the first)"
+    },
+    "j": {
+     "t": "magic",
+     "n": "+# Elemental On Kill",
+     "x": "+# Elemental On Kill"
+    },
+    "k": {
+     "t": "magic",
+     "n": "+# Maximum Elemental",
+     "x": "+# Maximum Elemental"
+    },
+    "l": {
+     "t": "rare",
+     "n": "Reinvigorate",
+     "x": "+# Elemental On Kill; bonus +# Maximum Elemental with 190 Willpower (+75 per board after the first)"
+    },
+    "m": {
+     "t": "magic",
+     "n": "+7 Dexterity",
+     "x": "+7 Dexterity"
+    },
+    "n": {
+     "t": "magic",
+     "n": "+#% Elemental Damage",
+     "x": "+#% Elemental Damage"
+    },
+    "o": {
+     "t": "rare",
+     "n": "Shaper of Bone",
+     "x": "+10 Intelligence; bonus +#% Elemental Damage with 230 Dexterity (+75 per board after the first)"
+    },
+    "p": {
+     "t": "magic",
+     "n": "+#% Critical Strike Damage",
+     "x": "+#% Critical Strike Damage"
+    },
+    "q": {
+     "t": "magic",
+     "n": "+7 Willpower",
+     "x": "+7 Willpower"
+    },
+    "r": {
+     "t": "rare",
+     "n": "Splinter",
+     "x": "+10 Intelligence; bonus +#% Critical Strike Damage with 190 Willpower (+75 per board after the first)"
+    }
+   },
+   "d4data_id": "Paragon_Necro_05"
+  },
+  "Blood Begets Blood": {
+   "cells": [
+    "..........E..........",
+    "......WIIWWIDDI......",
+    ".....abIWS.DDIcb.....",
+    ".....db.......ce.....",
+    "....WabD.....ScbW....",
+    "...IDDWIIW.IDDIIDD...",
+    "...I...IWSfDDI...I...",
+    "...bcg...IIS...hij...",
+    "..IWcbcID...ISijiID..",
+    ".DWI.DWIDWWIWDII.DWI.",
+    "ESWISI.DWI.DDI.WSIIIE",
+    "...IDWWkiIWSjlWIDW...",
+    "....WIim.SGD.njIW....",
+    "......kiDWIIIjl......",
+    ".......DWI.WDS.......",
+    "........IIWSD........",
+    ".........S.D.........",
+    ".........WII.........",
+    ".........IIW.........",
+    ".........IWS.........",
+    "..........E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+0.12 Life per 5 Seconds",
+     "x": "+0.12 Life per 5 Seconds"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "c": {
+     "t": "magic",
+     "n": "+#% Blood Orb Healing",
+     "x": "+#% Blood Orb Healing"
+    },
+    "d": {
+     "t": "rare",
+     "n": "Recuperate",
+     "x": "+0.25 Life per 5 Seconds; bonus +#% Maximum Life with 230 Willpower (+75 per board after the first)"
+    },
+    "e": {
+     "t": "rare",
+     "n": "Blooddrinker",
+     "x": "+#% Maximum Life; bonus +#% Blood Orb Healing with 210 Willpower (+75 per board after the first)"
+    },
+    "f": {
+     "t": "legendary",
+     "n": "Blood Begets Blood",
+     "x": "Blood Orbs grant ×15% increased damage, up to ×75%, for 10 seconds."
+    },
+    "g": {
+     "t": "rare",
+     "n": "Vampiric",
+     "x": "+#% Maximum Life; bonus +#% Blood Orb Healing with 190 Willpower (+75 per board after the first)"
+    },
+    "h": {
+     "t": "rare",
+     "n": "Invigorated",
+     "x": "bonus +#% Elemental Damage; +#% Damage while Healthy with 700 Intelligence (+455 per board after the first) and 190 Willpower (+70 per board after the first)"
+    },
+    "i": {
+     "t": "magic",
+     "n": "+#% Elemental Damage",
+     "x": "+#% Elemental Damage"
+    },
+    "j": {
+     "t": "magic",
+     "n": "+#% Damage while Healthy",
+     "x": "+#% Damage while Healthy"
+    },
+    "k": {
+     "t": "magic",
+     "n": "+7 Dexterity",
+     "x": "+7 Dexterity"
+    },
+    "l": {
+     "t": "magic",
+     "n": "+7 Willpower",
+     "x": "+7 Willpower"
+    },
+    "m": {
+     "t": "rare",
+     "n": "Blood-Empowered",
+     "x": "+10 Intelligence; bonus +#% Elemental Damage with 230 Dexterity (+75 per board after the first)"
+    },
+    "n": {
+     "t": "rare",
+     "n": "Aggression",
+     "x": "+10 Intelligence; bonus +#% Damage while Healthy with 210 Willpower (+75 per board after the first)"
+    }
+   },
+   "d4data_id": "Paragon_Necro_06"
+  },
+  "Bloodbath": {
+   "cells": [
+    "..........E..........",
+    ".........WWI.........",
+    ".........SID.........",
+    ".........IIS.........",
+    "........DIDWa........",
+    ".......IIW.ab........",
+    "....cdcdWS.ae........",
+    "...IDdf.DIIb.........",
+    "...WW.....D...ghi....",
+    "...ID.....W..hiiDDWI.",
+    "ESWI.I..WIIDDI..SIIIE",
+    ".WIIDWI.IIW..WWIDWWI.",
+    "..IWWID.jSD..SIIW....",
+    "...IDDWI......kI.....",
+    ".la.SI.DWI...ma......",
+    "DanIDGWIIIW..kk......",
+    ".Ila.IDIDS.DIIa......",
+    "..WIcD.IDWIIID.......",
+    "...Iopc.WII..........",
+    "....Dco..IW..........",
+    ".....I....E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+#% Damage while Fortified",
+     "x": "+#% Damage while Fortified"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Fortify Generation",
+     "x": "+#% Fortify Generation"
+    },
+    "c": {
+     "t": "magic",
+     "n": "+#% Damage Per Overpower Stack",
+     "x": "+#% Damage Per Overpower Stack"
+    },
+    "d": {
+     "t": "magic",
+     "n": "+#% Healing Received",
+     "x": "+#% Healing Received"
+    },
+    "e": {
+     "t": "rare",
+     "n": "Guarded Advance",
+     "x": "+#% Fortify Generation; bonus +#% Damage while Fortified with 230 Willpower (+75 per board after the first)"
+    },
+    "f": {
+     "t": "rare",
+     "n": "Powerhouse",
+     "x": "+#% Damage Per Overpower Stack; bonus +#% Healing Received with 230 Willpower (+75 per board after the first)"
+    },
+    "g": {
+     "t": "rare",
+     "n": "Suffused Resilience",
+     "x": "+#% Total Armor; bonus +#% Resistance to All Elements with 210 Willpower (+75 per board after the first)"
+    },
+    "h": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "i": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "j": {
+     "t": "legendary",
+     "n": "Bloodbath",
+     "x": "You deal ×20% increased damage while you have a stack of Overpower. After gaining or losing a stack of Overpower, you deal ×50% increased damage for 5 seconds."
+    },
+    "k": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "l": {
+     "t": "magic",
+     "n": "+7 Dexterity",
+     "x": "+7 Dexterity"
+    },
+    "m": {
+     "t": "rare",
+     "n": "Thick Hide",
+     "x": "+#% Damage while Fortified; bonus +#% Maximum Life with 700 Intelligence (+455 per board after the first) and 190 Willpower (+70 per board after the first)"
+    },
+    "n": {
+     "t": "rare",
+     "n": "Hardened",
+     "x": "+10 Intelligence; bonus +#% Damage while Fortified with 230 Dexterity (+75 per board after the first)"
+    },
+    "o": {
+     "t": "magic",
+     "n": "+7 Willpower",
+     "x": "+7 Willpower"
+    },
+    "p": {
+     "t": "rare",
+     "n": "Remedy",
+     "x": "+10 Intelligence; bonus +#% Damage Per Overpower Stack with 210 Willpower (+75 per board after the first)"
+    }
+   },
+   "d4data_id": "Paragon_Necro_07"
+  },
+  "Wither": {
+   "cells": [
+    ".....I....E..........",
+    "....DIWIIWWI.........",
+    "...WSIa...ID.........",
+    "..I.DWbca.IS.........",
+    ".IIW.IDbb..W.........",
+    "IIWIDGWIIWIID........",
+    ".SdeSI.IWS..f........",
+    ".W.geWW.DI.hi........",
+    ".I.deIDI.I.ffiIIWIDD.",
+    ".D...DWIDWWI..IID.WI.",
+    "ESWI.I...I.DD...j.IIE",
+    ".WIIDW.klIW.I..ml.WI.",
+    ".....Ilnl.DDISljjWDD.",
+    "........n...I..I.....",
+    "........WI..o.WWS....",
+    "........II.pqWI.DW...",
+    "........DSqoq.IWWI...",
+    "........D...I..IDr...",
+    "........WIIWD........",
+    "........IIWSD........",
+    "..........E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+7 Willpower",
+     "x": "+7 Willpower"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Shadow Damage",
+     "x": "+#% Shadow Damage"
+    },
+    "c": {
+     "t": "rare",
+     "n": "Malediction",
+     "x": "+10 Intelligence; bonus +#% Shadow Damage with 230 Willpower (+75 per board after the first)"
+    },
+    "d": {
+     "t": "magic",
+     "n": "+7 Dexterity",
+     "x": "+7 Dexterity"
+    },
+    "e": {
+     "t": "magic",
+     "n": "+#% Damage to Shadow Enemies",
+     "x": "+#% Damage to Shadow Enemies"
+    },
+    "f": {
+     "t": "magic",
+     "n": "+#% Shadow Damage Over Time",
+     "x": "+#% Shadow Damage Over Time"
+    },
+    "g": {
+     "t": "rare",
+     "n": "Gnawing Darkness",
+     "x": "+10 Intelligence; bonus +#% Damage to Shadow Enemies with 210 Dexterity (+75 per board after the first)"
+    },
+    "h": {
+     "t": "rare",
+     "n": "Lingering Shadows",
+     "x": "+#% Resource Cost Reduction; bonus +#% Shadow Damage Over Time with 890 Intelligence (+455 per board after the first)"
+    },
+    "i": {
+     "t": "magic",
+     "n": "+#% Resource Cost Reduction",
+     "x": "+#% Resource Cost Reduction"
+    },
+    "j": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "k": {
+     "t": "rare",
+     "n": "Gloom",
+     "x": "+#% Total Armor; bonus +#% Resistance to All Elements with 210 Dexterity (+75 per board after the first)"
+    },
+    "l": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "m": {
+     "t": "rare",
+     "n": "Dragging Shadows",
+     "x": "+#% Resistance to All Elements; bonus +#% Total Armor with 210 Dexterity (+75 per board after the first)"
+    },
+    "n": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "o": {
+     "t": "magic",
+     "n": "+#% Healing Received",
+     "x": "+#% Healing Received"
+    },
+    "p": {
+     "t": "rare",
+     "n": "Restorative",
+     "x": "+#% Healing Received; bonus +#% Maximum Life with 210 Willpower (+75 per board after the first)"
+    },
+    "q": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "r": {
+     "t": "legendary",
+     "n": "Wither",
+     "x": "Your Shadow and Cold damage has a 20% chance to deal #% increased damage."
+    }
+   },
+   "d4data_id": "Paragon_Necro_08"
+  },
+  "Frailty": {
+   "cells": [
+    "..........E..........",
+    ".......IIWWIDD.......",
+    ".......I..I..I.......",
+    ".......IDI.SIW.......",
+    ".......abIDWcd.......",
+    "......WebWWIcfI......",
+    ".....IabWSGDDcdW.....",
+    "......WIDIISIWW......",
+    ".IIWWIDID...WSIIWIDD.",
+    ".DW.gh.ID.W.ID.ij.WI.",
+    "ESW.kh..WIIDD..il.IIE",
+    ".WI.ghWIIIWSIWWij.WI.",
+    ".IIWWIDID.D.ISIIWIDD.",
+    "........D.m.I........",
+    "......noW.I.Dpg......",
+    "......oqIIWSDrp......",
+    "......noDSDDIpg......",
+    "........D...I........",
+    "........WI.WD........",
+    "........IIWSD........",
+    "..........E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+7 Willpower",
+     "x": "+7 Willpower"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Vulnerable Damage",
+     "x": "+#% Vulnerable Damage"
+    },
+    "c": {
+     "t": "magic",
+     "n": "+#% Damage to Crowd Controlled Enemies",
+     "x": "+#% Damage to Crowd Controlled Enemies"
+    },
+    "d": {
+     "t": "magic",
+     "n": "+7 Dexterity",
+     "x": "+7 Dexterity"
+    },
+    "e": {
+     "t": "rare",
+     "n": "Eradicate",
+     "x": "+10 Intelligence; bonus +#% Vulnerable Damage with 190 Willpower (+75 per board after the first)"
+    },
+    "f": {
+     "t": "rare",
+     "n": "Preservation",
+     "x": "+10 Intelligence; bonus +#% Damage to Crowd Controlled Enemies with 190 Dexterity (+75 per board after the first)"
+    },
+    "g": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "h": {
+     "t": "magic",
+     "n": "+#% Attack Speed",
+     "x": "+#% Attack Speed"
+    },
+    "i": {
+     "t": "magic",
+     "n": "+#% Shadow Damage Over Time",
+     "x": "+#% Shadow Damage Over Time"
+    },
+    "j": {
+     "t": "magic",
+     "n": "+#% Shadow Damage",
+     "x": "+#% Shadow Damage"
+    },
+    "k": {
+     "t": "rare",
+     "n": "Relentless",
+     "x": "+#% Maximum Life; bonus +#% Attack Speed with 190 Dexterity (+75 per board after the first)"
+    },
+    "l": {
+     "t": "rare",
+     "n": "Lingering Shadows",
+     "x": "+#% Resource Cost Reduction; bonus +#% Shadow Damage Over Time with 890 Intelligence (+455 per board after the first)"
+    },
+    "m": {
+     "t": "legendary",
+     "n": "Frailty",
+     "x": "Deal ×60% increased damage to Cursed enemies."
+    },
+    "n": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "o": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "p": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "q": {
+     "t": "rare",
+     "n": "Meticulous",
+     "x": "+#% Total Armor; bonus +#% Resistance to All Elements with 210 Dexterity (+75 per board after the first)"
+    },
+    "r": {
+     "t": "rare",
+     "n": "Shrouded",
+     "x": "+#% Maximum Life; bonus +#% Resistance to All Elements with 190 Willpower (+75 per board after the first)"
+    }
+   },
+   "d4data_id": "Paragon_Necro_10"
+  }
+ }
+}

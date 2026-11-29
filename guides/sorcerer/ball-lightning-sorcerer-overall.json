@@ -204,14 +204,37 @@
     ]
   },
   "paragon": {
-    "summary": "Five boards: Starting Board, then Enchantment Master above it, Static Surge to its right (rotated 180°), Searing Heat to its left, and Frigid Fate below Static Surge. Board order and glyphs are from d4guides; node-by-node paths still need to be read from a planner, so the map shows board frames only.",
+    "summary": "Five boards: Starting Board, then {l:Enchantment Master} above it, {l:Static Surge} to its right (rotated 180°), {l:Searing Heat} to its left, and {l:Frigid Fate} below Static Surge. Board order and glyphs follow d4guides. The map shows every node from the game data; the lit route is computed to reach each legendary node, glyph socket and the rare nodes in glyph range with as few points as possible.",
     "boards": [
       {
         "order": 1,
         "board": "Starting Board",
         "glyph": "Tactician",
         "legendary_node": "—",
-        "note": "Starting board."
+        "note": "Starting board.",
+        "allocated": [
+          "..........#..........",
+          ".........##..........",
+          ".........#...........",
+          ".........#...........",
+          ".........#.#.........",
+          ".........#.#.........",
+          ".........####........",
+          "............#........",
+          "............#........",
+          "............#........",
+          "............#........",
+          "............#........",
+          "............#........",
+          "..........###........",
+          "..........#..........",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          "....................."
+        ]
       },
       {
         "order": 2,
@@ -222,7 +245,30 @@
           "to": 1,
           "dir": "N"
         },
-        "note": "Boosts both Enchantments. Reinforced gives Damage Reduction while Ice Armor's Barrier is up."
+        "note": "Boosts both Enchantments. Reinforced gives Damage Reduction while Ice Armor's Barrier is up.",
+        "allocated": [
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....#####...........",
+          ".#####...#...........",
+          ".#.......#...........",
+          ".#.......#...........",
+          ".#.......###.........",
+          "##.........##.....###",
+          "............#.....#..",
+          "............#######..",
+          "...............#.....",
+          "..............##.....",
+          "............###......",
+          "............#.##.....",
+          "............#..###...",
+          "..........###........",
+          "..........#..........",
+          "..........#.........."
+        ]
       },
       {
         "order": 3,
@@ -234,7 +280,30 @@
           "dir": "E"
         },
         "rotation": 180,
-        "note": "Rewards many Shock hits per second with Mana regeneration and damage."
+        "note": "Rewards many Shock hits per second with Mana regeneration and damage.",
+        "allocated": [
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "........#####........",
+          ".......##...#........",
+          ".......#....#........",
+          ".......#....#........",
+          "......##....######.##",
+          ".................###.",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          "....................."
+        ]
       },
       {
         "order": 4,
@@ -245,7 +314,30 @@
           "to": 2,
           "dir": "W"
         },
-        "note": "Converts Critical Strike Damage into extra direct damage."
+        "note": "Converts Critical Strike Damage into extra direct damage.",
+        "allocated": [
+          ".....................",
+          ".....................",
+          "...............#.....",
+          "...............#.....",
+          "...............#.....",
+          "...............#####.",
+          "...............#...#.",
+          "...............#...#.",
+          "............####...#.",
+          "...........##......#.",
+          "...........#.......##",
+          "...........#.........",
+          ".........###.........",
+          ".........#...........",
+          ".......###...........",
+          ".....###.............",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          "....................."
+        ]
       },
       {
         "order": 5,
@@ -256,14 +348,37 @@
           "to": 3,
           "dir": "S"
         },
-        "note": "More damage against Vulnerable enemies."
+        "note": "More damage against Vulnerable enemies.",
+        "allocated": [
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........###........",
+          "............#........",
+          "............#........",
+          "........#####........",
+          "........#...#........",
+          "........#...#........",
+          "........##..#........",
+          "............#........",
+          "............#........",
+          ".........####........",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          "....................."
+        ]
       }
     ],
     "glyph_priority": [
       "{g:Adept} and {g:Destruction} first",
       "Push glyphs to level 51+ in the Pit: the glyph radius grows at 51"
     ],
-    "node_notes": "Rare-node paths are not yet transcribed. Read them from the build's planner before relying on exact node counts."
+    "node_notes": "Take the legendary node and glyph socket on each board first, then the rare nodes around the socket so the glyph's radius bonus applies. Rare bonuses need the attribute total shown on the node (it rises with each board). The computed route is a starting point: if you are short on Dexterity or Willpower for a rare bonus, detour through nearby normal nodes of that attribute."
   },
   "gear": {
     "slots": [
@@ -772,12 +887,12 @@
   "confidence_notes": [
     "**Pre-launch.** Season 16 starts December 1, 2026. Gear and skills come from the Season 15 version of this build (d4guides, updated Oct 3) plus Season 16 PTR notes. Re-verify after launch.",
     "Maxroll and Mobalytics could not be read automatically for this build, so it is not cross-checked against them yet.",
-    "Paragon: board order, rotation and glyphs are sourced; node-by-node paths are not transcribed yet, so the map shows empty board frames.",
     "Legendary node names are assumed to match their board names, as is standard in Diablo 4.",
     "Skill modifiers listed are only those the source names explicitly; the full point-by-point allocation is in the planner.",
     "Weapon and Focus temper choices were not readable; masterwork targets come from the source's markers.",
     "Mercenary choice differs between sources (Raheir vs Subo + Raheir).",
     "PTR notes say soul splinters on jewelry are removed in Season 16; the amulet and ring sockets may change.",
-    "Tiers are this guide's judgment from: mtmmo #1 Sorcerer (PTR), d4guides S-tier list, Chrix PTR tier list A."
+    "Tiers are this guide's judgment from: mtmmo #1 Sorcerer (PTR), d4guides S-tier list, Chrix PTR tier list A.",
+    "Paragon routes are computed (shortest connection to each legendary node, glyph socket and the rare nodes in glyph range), not copied from a creator's planner. Board layouts are Blizzard game data via d4data."
   ]
 }
