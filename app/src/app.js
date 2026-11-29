@@ -243,7 +243,7 @@
   window.addEventListener("message", function (e) {
     var d = e.data || {};
     if (d.type === "sb-open-guide" && d.id) openGuide(d.id);
-    if (d.type === "sb-guide-ready") $("vseason").textContent = d.season || "";
+    if (d.type === "sb-guide-ready" && $("vseason")) $("vseason").textContent = d.season || "";
   });
   window.addEventListener("popstate", function (e) {
     if (e.state && e.state.guide) openGuide(e.state.guide, false); else closeGuide();
@@ -255,6 +255,9 @@
   /* Navigation bar: Home closes the guide, Back/Forward walk the browser history (which
      includes chapter changes inside the guide), Index and Theme are sent to the guide. */
   function toGuide(msg) { try { $("frame").contentWindow.postMessage(msg, "*"); } catch (e) {} }
+  /* Guarded: a cached older page may lack these buttons, and a missing one must not stop the
+     rest of the wiring (that left the builds list empty). */
+  if ($("homeBtn")) {
   $("homeBtn").onclick = function () {
     closeGuide();
     if (history.state && history.state.guide) history.pushState({}, "", location.pathname + location.search);
@@ -267,6 +270,7 @@
     saveCfg(); applyTheme();
     toGuide({ type: "sb-cmd", cmd: "theme", theme: cfg.theme });
   };
+  }
   $("q").addEventListener("input", render);
   $("sort").onchange = render;
   $("tierFor").onchange = render;
