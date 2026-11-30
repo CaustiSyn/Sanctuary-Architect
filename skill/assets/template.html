@@ -281,6 +281,18 @@ tr:hover td{background:var(--accent-soft)}
 .icard .ga::after{content:" ★";color:var(--gold-bright)}
 .icard .iv{font-size:14px}
 #tipbox.wide{max-width:360px}
+.ico{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.22em;margin-right:.3em;background:var(--ic,currentColor);-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat;flex:none}
+.aico{display:inline-block;width:1.3em;height:1.3em;vertical-align:-.3em;margin-right:.35em;border-radius:50%;box-shadow:0 0 6px rgba(60,90,220,.45)}
+.atype{white-space:nowrap;font-family:var(--font-head);font-size:12px;letter-spacing:.06em}
+.slot .icon .ico{width:34px;height:34px;margin:0;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--ic) 55%,transparent))}
+.gtile .gi .ico{width:30px;height:30px;margin:0;--ic:var(--rc)}
+.icard .itop{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
+.inv{display:grid;grid-template-columns:repeat(3,26px);grid-auto-rows:26px;gap:3px;padding:5px;background:var(--bg2);border:1px solid var(--border);flex:none}
+.inv b{display:grid;place-items:center;border:1px solid var(--border);background:var(--panel2);opacity:.4}
+.inv b.cur{opacity:1;border-color:var(--rc);box-shadow:0 0 0 1px var(--rc),0 0 10px color-mix(in srgb,var(--rc) 55%,transparent)}
+.inv .ico{width:18px;height:18px;margin:0;--ic:var(--muted)}.inv b.cur .ico{--ic:var(--rc)}
+.portrait .clsico{position:absolute;left:25%;top:25%;width:50%;height:50%;background:var(--cls,var(--gold));-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--cls,var(--gold)) 60%,transparent))}
+.dfig .clsico{width:50%;aspect-ratio:1;background:var(--cls,var(--gold));opacity:.9;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
 .gtile.tip{text-decoration:none}
 .gdetail.inline{margin:-4px 0 4px}
 @media (max-width:760px){#gdetail{display:none}}
@@ -374,7 +386,8 @@ function tipFor(name){ var t = TIPS[String(name).toLowerCase()]; return t==null?
 function tok(k,v){ /* v is already escaped */
   var raw = v.replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"');
   var t = tipFor(raw);
-  return '<span class="'+TOK[k]+(t?' tip':'')+'"'+(t?' data-tip="'+esc(raw)+'" data-kind="'+KIND[k]+'" tabindex="0"':'')+'>'+v+'</span>';
+  var pre = k==="s"?skillIco(raw):k==="l"?aspectIco(raw):k==="r"&&(IC.runes||{})[raw]?ico(IC.runes[raw],"var(--r-rune,var(--gold))"):"";
+  return '<span class="'+TOK[k]+(t?' tip':'')+'"'+(t?' data-tip="'+esc(raw)+'" data-kind="'+KIND[k]+'" tabindex="0"':'')+'>'+pre+v+'</span>';
 }
 /* Glossary terms in running text get a tooltip automatically (longest terms first). */
 var GTERMS = Object.keys(GLOSS).filter(function(k){return k.charAt(0)!=="_";}).sort(function(a,b){return b.length-a.length;});
@@ -388,6 +401,11 @@ function glossify(h){
     return part.replace(GRE,function(m,term){ return '<span class="tip" data-tip="'+esc(term)+'" data-kind="Mechanic" tabindex="0">'+m+'</span>'; });
   }).join("");
 }
+var IC = D._icons||{};
+function ico(u,c,cls){ return u?'<i class="ico'+(cls?" "+cls:"")+'" aria-hidden="true" style="--ico:url(\''+u+'\')'+(c?';--ic:'+c:"")+'"></i>':""; }
+function skillIco(n){ var v = (IC.skills||{})[n]; return v?ico(v.u,v.c||"var(--cls,var(--gold))"):""; }
+function aspectIco(n){ var t = (IC.aspects||{})[n], u = t&&(IC.aspect_types||{})[t]; return u?'<img class="aico" src="'+u+'" alt="" title="'+esc(t)+' aspect">':""; }
+function clsIco(cls){ return IC["class"]?'<i class="clsico'+(cls?" "+cls:"")+'" aria-hidden="true" style="--ico:url(\''+IC["class"]+'\')"></i>':null; }
 function named(k,name){ if(!k) return esc(name); return tok(k,esc(name)); }
 function fmt(s){
   if(s==null) return "";
@@ -437,14 +455,14 @@ var M = D.meta||{}, T = D.tiers||{};
   document.documentElement.style.setProperty("--cls", C.color||"#c9a15a");
   var portrait = '<div class="portrait" aria-hidden="true"><div class="frame">'+
     (C.portrait_url?'<img src="'+esc(C.portrait_url)+'" alt="" referrerpolicy="no-referrer" onerror="this.remove()">':"")+
-    '</div>'+(C.portrait_url?"":crest(C.crest))+'</div>';
+    '</div>'+(C.portrait_url?"":(clsIco()||crest(C.crest)))+'</div>';
   document.getElementById("hero").innerHTML = '<div class="hero-grid"><div>'+
     '<div class="eyebrow"><span class="class-chip"></span>'+esc(M["class"]||"")+(M.archetype?" · "+esc(M.archetype):"")+'</div>'+
     '<h1>'+esc(M.build_name||"Build Guide")+'</h1>'+
     (M.tagline?'<div class="sub">'+fmt(M.tagline)+'</div>':"")+
     '<div class="meta-row">'+pills+'</div><div class="tiers">'+tiers+'</div></div>'+portrait+'</div>';
   document.getElementById("seasonPill").textContent = M.season||"";
-  document.getElementById("foot").innerHTML = "Sanctuary Architect guide"+(M.updated?" · researched "+esc(M.updated):"")+" · © 2026 Kevin Webb and Sylvain Duval. All rights reserved. Guide text, layout and original art may not be copied or republished without permission. Diablo IV is a trademark of Blizzard Entertainment; unofficial fan guide, not affiliated with Blizzard. Paragon board data is Diablo IV game data © Blizzard Entertainment, via DiabloTools/d4data. Verify numbers in-game.";
+  document.getElementById("foot").innerHTML = "Sanctuary Architect guide"+(M.updated?" · researched "+esc(M.updated):"")+" · © 2026 Kevin Webb and Sylvain Duval. All rights reserved. Guide text, layout and original art may not be copied or republished without permission. Diablo IV is a trademark of Blizzard Entertainment; unofficial fan guide, not affiliated with Blizzard. Paragon board data is Diablo IV game data © Blizzard Entertainment, via DiabloTools/d4data. Diablo IV logo and UI icons © Blizzard Entertainment; icon art by Fernando Forero. Verify numbers in-game.";
 })();
 
 /* ---------- pages ---------- */
@@ -468,7 +486,7 @@ page("overview","Overview",function(){return true;},function(){
 
 function skillbar(bar){
   return '<div class="skillbar">'+arr(bar).map(function(b){
-    return '<div class="slot"><div class="icon"><span>'+esc(initials(b.name))+'</span></div><div class="key">'+esc(b.slot||"")+'</div><div class="nm">'+named('s',b.name)+'</div>'+(b.note?'<div class="nm muted">'+fmt(b.note)+'</div>':"")+'</div>';
+    return '<div class="slot"><div class="icon"><span>'+(function(v){return v?ico(v.u,v.c||"var(--cls,var(--gold))"):esc(initials(b.name));})((IC.skills||{})[b.name])+'</span></div><div class="key">'+esc(b.slot||"")+'</div><div class="nm">'+named('s',b.name)+'</div>'+(b.note?'<div class="nm muted">'+fmt(b.note)+'</div>':"")+'</div>';
   }).join("")+'</div>';
 }
 
@@ -680,9 +698,27 @@ page.after = page.after||{}; page.after.paragon = initParagon;
 /* ---------- Gear: paper doll with hover cards + compact list ---------- */
 var GEAR_LEFT = /helm|head|chest|body|armou?r|glove|hand|pant|leg|boot|feet/i;
 function gearRec(s){ return arr(s.affixes); }
+function slotKey(n){ n = String(n||"").toLowerCase();
+  return /helm|head/.test(n)?"helm":/chest|body|armou?r|torso/.test(n)?"chest":/glove|gauntlet/.test(n)?"gloves":/pant|leg/.test(n)?"pants":/boot|feet/.test(n)?"boots":
+    /amulet|neck/.test(n)?"amulet":/ring/.test(n)?"ring":/talisman|charm/.test(n)?"talisman":/shield/.test(n)?"shield":/totem/.test(n)?"totem":/quiver/.test(n)?"quiver":
+    /focus|off.?hand/.test(n)?"focus":/dual/.test(n)?"dualwield":/two.?hand|2h/.test(n)?"weapon2h":/gem|socket/.test(n)?"gems":"weapon"; }
+/* Mini inventory: every slot of this build in a fixed character-sheet layout, the given one highlighted. */
+var INVPOS = {talisman:[1,1],helm:[2,1],amulet:[3,1],gloves:[1,2],chest:[2,2],quiver:[3,2],weapon:[1,3],dualwield:[1,3],weapon2h:[1,3],pants:[2,3],focus:[3,3],shield:[3,3],totem:[3,3],ring:[1,4],boots:[2,4],gems:[3,5]};
+function invLayout(){
+  if(invLayout.c) return invLayout.c;
+  var taken = {}, out = [];
+  arr((D.gear||{}).slots).forEach(function(s,i){ var k = slotKey(s.slot), p = (INVPOS[k]||[1,5]).slice();
+    while(taken[p[0]+","+p[1]]){ p = p[1]===4&&p[0]<3?[p[0]+2,4]:p[1]===3&&p[0]===1?[3,3]:p[0]<3?[p[0]+1,p[1]]:[1,p[1]+1]; if(p[1]>7) break; }
+    taken[p[0]+","+p[1]] = 1; out.push({i:i,k:k,c:p[0],r:p[1]}); });
+  return invLayout.c = out;
+}
+function invMini(idx){
+  if(!IC.slots) return "";
+  return '<div class="inv" aria-hidden="true">'+invLayout().map(function(x){ return '<b'+(x.i===idx?' class="cur"':'')+' style="grid-column:'+x.c+';grid-row:'+x.r+'">'+ico(IC.slots[x.k])+'</b>'; }).join("")+'</div>';
+}
 function itemCard(s){
-  var rc = rarityCls(s.rarity), ga = arr(s.greater_affixes);
-  return '<div class="icard r-'+(rc||"none")+'"><div class="ik">'+esc(s.slot)+(s.rarity?" · "+esc(s.rarity):"")+'</div><div class="in">'+esc(s.item||"—")+'</div>'+
+  var rc = rarityCls(s.rarity), ga = arr(s.greater_affixes), idx = arr((D.gear||{}).slots).indexOf(s);
+  return '<div class="icard r-'+(rc||"none")+'"><div class="itop"><div><div class="ik">'+esc(s.slot)+(s.rarity?" · "+esc(s.rarity):"")+'</div><div class="in">'+esc(s.item||"—")+'</div></div>'+invMini(idx)+'</div>'+
     (s.power?'<div class="ip">'+fmtPlain(s.power)+'</div>':"")+
     (has(s.affixes)?'<div class="ih">Recommended stats (in priority order)</div><ol>'+arr(s.affixes).map(function(a){return '<li'+(ga.indexOf(a)>-1?' class="ga" title="Greater Affix target"':"")+'>'+fmtPlain(a)+'</li>';}).join("")+'</ol>':"")+
     (has(s.temper)?'<div class="ih">Temper</div><div class="iv">'+arr(s.temper).map(esc).join("<br>")+'</div>':"")+
@@ -693,7 +729,7 @@ function itemCard(s){
 function gearTile(s,i){
   var rc = rarityCls(s.rarity);
   return '<button type="button" class="gtile tip r-'+(rc||"none")+'" data-gear="'+i+'" aria-label="'+esc(s.slot+": "+(s.item||""))+'">'+
-    '<span class="gi">'+esc(initials(s.item||s.slot))+'</span><span><span class="gs">'+esc(s.slot)+'</span><span class="gn">'+esc(s.item||"—")+'</span>'+
+    '<span class="gi">'+(IC.slots&&IC.slots[slotKey(s.slot)]?ico(IC.slots[slotKey(s.slot)]):esc(initials(s.item||s.slot)))+'</span><span><span class="gs">'+esc(s.slot)+'</span><span class="gn">'+esc(s.item||"—")+'</span>'+
     (has(s.affixes)?'<span class="gq">'+esc(arr(s.affixes).slice(0,3).join(" · "))+'</span>':"")+'</span></button>';
 }
 function gearView(){ try{ return localStorage.getItem("sb-gearview")==="compact"?"compact":"visual"; }catch(e){ return "visual"; } }
@@ -708,7 +744,7 @@ function gearBody(mode){
   var L = [], R = [];
   slots.forEach(function(s,i){ (GEAR_LEFT.test(s.slot)?L:R).push(gearTile(s,i)); });
   var C = D._class||{};
-  return '<div class="doll"><div class="dcol">'+L.join("")+'</div><div class="dcenter"><div class="dfig">'+crest(C.crest)+'<span class="dn">'+esc(M["class"]||"")+'</span></div>'+
+  return '<div class="doll"><div class="dcol">'+L.join("")+'</div><div class="dcenter"><div class="dfig">'+(clsIco()||crest(C.crest))+'<span class="dn">'+esc(M["class"]||"")+'</span></div>'+
     '<div class="gdetail icard-host" id="gdetail"><p class="muted" style="margin:0">Hover an item for its recommended stats, or tap one to pin it here.</p></div></div><div class="dcol">'+R.join("")+'</div></div>';
 }
 function gearSection(){
@@ -735,7 +771,9 @@ function initGear(){
 page("gear","Gear, Aspects & Uniques",function(){return has(D.gear);},function(){
   var g = D.gear||{}, out = "";
   if(has(g.slots)) out += card("Gear by Slot", gearSection());
-  if(has(g.aspects)) out += card("Legendary Aspects", table(["Aspect","Slot","Why"],arr(g.aspects).map(function(a){return [''+named('l',a.name)+'',esc(a.slot||""),fmt(a.why||"")];})));
+  if(has(g.aspects)) out += card("Legendary Aspects", (function(){ var typed = arr(g.aspects).some(function(a){return (IC.aspects||{})[a.name];});
+    return table(["Aspect"].concat(typed?["Type"]:[],["Slot","Why"]),arr(g.aspects).map(function(a){ var t=(IC.aspects||{})[a.name];
+      return [named('l',a.name)].concat(typed?['<span class="atype">'+(t?esc(t):"")+'</span>']:[],[esc(a.slot||""),fmt(a.why||"")]);})); })());
   if(has(g.uniques)) out += card("Uniques & Mythics", table(["Item","Slot","Priority","Why"],arr(g.uniques).map(function(u){var rc=/myth/i.test(u.priority||u.rarity||"")?"t-myth":"t-uni";return [''+named(rc==="t-myth"?"m":"u",u.name)+'',esc(u.slot||""),esc(u.priority||""),fmt(u.why||"")];})));
   if(has(g.extra_slots)) out += card("Talisman, Charms & Other Slots", table(["Slot","Item / Effect","Notes"],arr(g.extra_slots).map(function(x){return ['<strong>'+esc(x.slot)+'</strong>',fmt(x.item||""),fmt(x.note||"")];})));
   return out;

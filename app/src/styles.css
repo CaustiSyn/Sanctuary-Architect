@@ -53,19 +53,21 @@ select{background:var(--panel);border:1px solid var(--border-strong);padding:8px
 .grid{max-width:1280px;margin:0 auto;padding:12px 16px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
 .card{background:var(--panel);border:1px solid var(--border);cursor:pointer;display:flex;flex-direction:column;text-align:left;padding:0;overflow:hidden;position:relative;transition:transform .12s,border-color .12s}
 .card:hover,.card:focus-visible{transform:translateY(-2px);border-color:var(--c);outline:none}
-.banner{position:relative;height:118px;padding:14px 120px 12px 16px;
-  background:radial-gradient(ellipse at 88% 40%,color-mix(in srgb,var(--c) 45%,transparent),transparent 62%),linear-gradient(115deg,var(--c2),var(--bg2) 70%);
+.banner{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:96px;padding:14px;
+  background:radial-gradient(ellipse at 12% 50%,color-mix(in srgb,var(--c) 40%,transparent),transparent 55%),linear-gradient(115deg,var(--c2),var(--bg2) 75%);
   border-bottom:2px solid var(--c)}
-.banner .cls{font-family:var(--font-head);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--c)}
-.banner h3{font-family:var(--font-head);font-size:18px;line-height:1.2;margin:4px 0 0;color:var(--gold-bright)}
-.portrait{position:absolute;right:10px;top:10px;width:98px;height:98px}
-.portrait .frame{position:absolute;inset:15%;transform:rotate(45deg);border:2px solid var(--c);outline:1px solid var(--gold);outline-offset:-6px;overflow:hidden;
-  background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--c) 35%,transparent),var(--panel2));box-shadow:0 0 18px color-mix(in srgb,var(--c) 40%,transparent)}
-.portrait .frame img{position:absolute;inset:-22%;width:144%;height:144%;object-fit:cover;transform:rotate(-45deg)}
-.portrait svg{position:absolute;left:30%;top:30%;width:40%;height:40%;color:var(--c)}
-.tierbadge{position:absolute;left:12px;bottom:-16px;width:40px;height:40px;display:grid;place-items:center;background:var(--panel);border:2px solid var(--tc);transform:rotate(45deg);z-index:2}
-.tierbadge span{transform:rotate(-45deg);font-family:var(--font-head);font-weight:900;color:var(--tc);font-size:16px}
-.body{padding:22px 16px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.emb{width:60px;height:60px;display:grid;place-items:center;border:1px solid var(--c);outline:1px solid color-mix(in srgb,var(--gold) 45%,transparent);outline-offset:-5px;
+  background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--c) 30%,transparent),var(--panel2));box-shadow:0 0 14px color-mix(in srgb,var(--c) 35%,transparent);overflow:hidden}
+.emb i{width:42px;height:42px;background:var(--c);-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat;filter:brightness(1.25) drop-shadow(0 0 6px var(--c))}
+.emb img{width:100%;height:100%;object-fit:cover}
+.emb svg{width:60%;height:60%;color:var(--c)}
+.bt{min-width:0}
+.banner .cls{font-family:var(--font-head);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--c);filter:brightness(1.3);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.banner h3{font-family:var(--font-head);font-size:19px;line-height:1.2;margin:3px 0 0;color:var(--gold-bright);overflow-wrap:anywhere}
+.tierbadge{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:48px;padding:4px 6px 6px;border:2px solid var(--tc);background:color-mix(in srgb,var(--tc) 12%,var(--panel));box-shadow:0 0 12px color-mix(in srgb,var(--tc) 30%,transparent)}
+.tierbadge small{font-family:var(--font-head);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.tierbadge span{font-family:var(--font-head);font-weight:900;color:var(--tc);font-size:22px;line-height:1}
+.body{padding:14px 16px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
 .tags{display:flex;flex-wrap:wrap;gap:5px}
 .tag{font-family:var(--font-head);font-size:11px;letter-spacing:.05em;padding:2px 7px;border:1px solid var(--border-strong);color:var(--muted);background:var(--panel2)}
 .tag.focus{border-color:var(--gold);color:var(--gold-bright)}
