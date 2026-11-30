@@ -27,8 +27,49 @@
       "https://mobalytics.gg/diablo-4"
     ]
   },
-  "count": 3,
+  "count": 4,
   "guides": [
+    {
+      "id": "barbarian/double-swing-barbarian-leveling",
+      "path": "guides/barbarian/double-swing-barbarian-leveling.html",
+      "class": "Barbarian",
+      "build_name": "Double Swing Barbarian Leveling",
+      "archetype": "Dual-Wield Berserker / Shouts",
+      "purpose": "Leveling",
+      "types": [
+        "Leveling",
+        "Bossing"
+      ],
+      "tier": "A",
+      "grades": {
+        "speedfarming": "B+",
+        "bossing": "A",
+        "pushing": "B",
+        "overall": "A"
+      },
+      "season": "Season 16: Season of Tyrael's Gambit",
+      "season_number": 16,
+      "patch": "3.3.0 (pre-launch)",
+      "updated": "2026-11-30",
+      "difficulty": "Easy",
+      "budget": "Starter (no uniques required; aspects from drops and salvage)",
+      "tagline": "The off-meta way to 70: ride the Season 16 Double Swing buff (75% to 150% per swing) from level 3 and arrive at 70 already playing the skill you push the endgame with. **Pre-launch guide:** Season 16 starts December 1; re-verify after launch.",
+      "keywords": [
+        "Lunging Strike",
+        "Double Swing",
+        "Leap",
+        "Rallying Cry",
+        "Challenging Shout",
+        "Wrath of the Berserker",
+        "Twin Strikes",
+        "Tuskhelm of Joritz the Mighty",
+        "Tibault's Will",
+        "Ramaladni's Magnum Opus",
+        "Ring of Red Furor"
+      ],
+      "transition_to": null,
+      "demo": false
+    },
     {
       "id": "sorcerer/ball-lightning-sorcerer-overall",
       "path": "guides/sorcerer/ball-lightning-sorcerer-overall.html",

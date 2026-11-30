@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Double Swing Barbarian Leveling · Barbarian · Season 16: Season of Tyrael&#x27;s Gambit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ---------- Theme tokens (light = parchment, dark = Sanctuary) ---------- */
+:root{
+  --bg:#ece2cc; --bg2:#e3d6b9; --panel:#f6efdf; --panel2:#efe5cf; --border:#c4ad83; --border-strong:#9c7f4f;
+  --text:#2a1d14; --muted:#6c5842; --accent:#8e1b14; --accent-soft:rgba(142,27,20,.10); --gold:#8a6420; --gold-bright:#a57a26;
+  --ember:rgba(178,60,20,.10); --shadow:0 2px 10px rgba(60,40,20,.15);
+  --r-leg:#b35d0a; --r-uni:#8a6a2a; --r-myth:#6d3fc4; --r-rare:#8a7a00; --r-skill:#2e6a93; --r-rune:#3d7a36; --r-glyph:#a2492a;
+  --tier-S:#8e1b14; --tier-A:#b35d0a; --tier-B:#8a7a00; --tier-C:#4f6a7a; --tier-D:#6c5842;
+  --font-head:"Cinzel","Trajan Pro","Palatino Linotype",Palatino,Georgia,serif;
+  --font-body:"Alegreya Sans","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0a0807; --bg2:#120d0b; --panel:#17110e; --panel2:#1f1612; --border:#3b2a21; --border-strong:#6b4a2c;
+    --text:#ddd0ba; --muted:#9b8a74; --accent:#c9302a; --accent-soft:rgba(201,48,42,.12); --gold:#c9a15a; --gold-bright:#e6c07a;
+    --ember:rgba(201,60,20,.16); --shadow:0 4px 18px rgba(0,0,0,.55);
+    --r-leg:#f08a2b; --r-uni:#d4b574; --r-myth:#b995ff; --r-rare:#e8d84e; --r-skill:#86bde0; --r-rune:#9fd39a; --r-glyph:#e8957a;
+    --tier-S:#d6392f; --tier-A:#f08a2b; --tier-B:#d8c63f; --tier-C:#7fa6ba; --tier-D:#8a7a66;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --h1-shadow:0 2px 0 rgba(0,0,0,.6),0 0 24px rgba(201,48,42,.25);
+  --bg:#0a0807; --bg2:#120d0b; --panel:#17110e; --panel2:#1f1612; --border:#3b2a21; --border-strong:#6b4a2c;
+  --text:#ddd0ba; --muted:#9b8a74; --accent:#c9302a; --accent-soft:rgba(201,48,42,.12); --gold:#c9a15a; --gold-bright:#e6c07a;
+  --ember:rgba(201,60,20,.16); --shadow:0 4px 18px rgba(0,0,0,.55);
+  --r-leg:#f08a2b; --r-uni:#d4b574; --r-myth:#b995ff; --r-rare:#e8d84e; --r-skill:#86bde0; --r-rune:#9fd39a; --r-glyph:#e8957a;
+  --tier-S:#d6392f; --tier-A:#f08a2b; --tier-B:#d8c63f; --tier-C:#7fa6ba; --tier-D:#8a7a66;
+  color-scheme:dark;
+}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:17px;line-height:1.55;
+  background-image:radial-gradient(ellipse at 50% -10%,var(--ember),transparent 60%);background-attachment:fixed}
+a{color:var(--gold-bright)}
+img{max-width:100%}
+h1,h2,h3,h4{font-family:var(--font-head);letter-spacing:.04em;margin:0 0 .5em;line-height:1.2}
+b,strong{color:var(--gold-bright);font-weight:700}
+.muted{color:var(--muted)}
+
+/* ---------- Top bar ---------- */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;display:flex;align-items:center;gap:12px;padding:10px 18px;
+  background:linear-gradient(180deg,var(--bg2),var(--bg));border-bottom:1px solid var(--border-strong);box-shadow:var(--shadow)}
+.brand{font-family:var(--font-head);font-weight:900;letter-spacing:.16em;font-size:15px;color:var(--gold);text-transform:uppercase;white-space:nowrap}
+.brand span{color:var(--accent)}
+.topbar .spacer{flex:1}
+.pill{font-family:var(--font-head);font-size:12px;letter-spacing:.08em;padding:4px 10px;border:1px solid var(--border-strong);border-radius:2px;color:var(--gold);background:var(--panel);white-space:nowrap}
+.btn{font-family:var(--font-head);font-size:12px;letter-spacing:.08em;padding:6px 12px;cursor:pointer;color:var(--text);
+  background:var(--panel2);border:1px solid var(--border-strong);border-radius:2px}
+.btn:hover{border-color:var(--gold);color:var(--gold-bright)}
+#menuBtn{display:none}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;padding:34px 22px 26px;border-bottom:1px solid var(--border);overflow:hidden;
+  background:radial-gradient(ellipse at 20% 0%,var(--ember),transparent 55%),linear-gradient(180deg,var(--bg2),var(--bg))}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),var(--gold),var(--accent),transparent)}
+.hero-inner{max-width:1240px;margin:0 auto}
+.eyebrow{font-family:var(--font-head);color:var(--accent);letter-spacing:.2em;font-size:13px;text-transform:uppercase;overflow-wrap:anywhere}
+.hero h1{font-size:clamp(28px,5vw,48px);font-weight:900;color:var(--gold-bright);text-shadow:var(--h1-shadow,none);margin:.15em 0 .25em}
+.hero .sub{color:var(--muted);max-width:820px}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 20px}.meta-row .pill{white-space:normal;max-width:100%}
+.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:860px}
+.tier{background:var(--panel);border:1px solid var(--border);outline:1px solid var(--border);outline-offset:-5px;padding:12px 12px 10px;text-align:center}
+.tier .lbl{font-family:var(--font-head);font-size:12px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.tier .grade{font-family:var(--font-head);font-weight:900;font-size:36px;line-height:1.1}
+.tier .note{font-size:13px;color:var(--muted)}
+.tier.focus{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.tier.focus .lbl::after{content:" ◆";color:var(--gold)}
+
+/* ---------- Class banner (colour-coded per class) ---------- */
+.hero.banner{background:
+  radial-gradient(ellipse at 85% 30%,color-mix(in srgb,var(--cls) 38%,transparent),transparent 60%),
+  linear-gradient(115deg,color-mix(in srgb,var(--cls2) 85%,var(--bg)) 0%,var(--bg2) 55%,var(--bg) 100%);
+  border-bottom:1px solid var(--cls)}
+.hero.banner::after{background:linear-gradient(90deg,transparent,var(--cls),var(--gold),var(--cls),transparent)}
+.hero.banner .eyebrow{color:var(--cls)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:center}
+.portrait{width:200px;height:200px;position:relative;flex:none}
+.portrait .frame{position:absolute;inset:15%;border:2px solid var(--cls);outline:1px solid var(--gold);outline-offset:-8px;transform:rotate(45deg);
+  background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--cls) 35%,transparent),var(--panel2));box-shadow:0 0 30px color-mix(in srgb,var(--cls) 40%,transparent);overflow:hidden}
+.portrait img{position:absolute;inset:-22%;width:144%;height:144%;object-fit:cover;transform:rotate(-45deg)}
+.portrait svg{position:absolute;left:30%;top:30%;width:40%;height:40%;color:var(--cls);filter:drop-shadow(0 0 8px color-mix(in srgb,var(--cls) 70%,transparent))}
+.class-chip{display:inline-block;width:10px;height:10px;background:var(--cls);transform:rotate(45deg);margin-right:8px;vertical-align:1px}
+@media (max-width:640px){.hero-grid{grid-template-columns:minmax(0,1fr)}.hero-grid>*{min-width:0}.portrait{width:130px;height:130px;order:-1;margin:0}}
+
+/* ---------- Tooltips ---------- */
+.tip{cursor:help;text-decoration:underline dotted color-mix(in srgb,currentColor 55%,transparent);text-underline-offset:3px}
+#tipbox{position:fixed;z-index:100;max-width:320px;padding:10px 12px;background:var(--panel);color:var(--text);border:1px solid var(--border-strong);
+  outline:1px solid var(--border);outline-offset:-4px;box-shadow:0 8px 28px rgba(0,0,0,.5);font-size:14px;line-height:1.4;pointer-events:none;opacity:0;transition:opacity .08s}
+#tipbox.on{opacity:1}
+#tipbox .tt{font-family:var(--font-head);font-weight:700;font-size:14px;margin-bottom:4px;display:block}
+#tipbox .tk{font-family:var(--font-head);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px}
+
+/* transition card */
+.handoff{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;margin:6px 0 12px}
+.handoff .end{background:var(--panel2);border:1px solid var(--border-strong);padding:12px 14px}
+.handoff .end .k{font-family:var(--font-head);font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;display:block}
+.handoff .end .v{font-family:var(--font-head);color:var(--gold-bright);font-size:16px}
+.handoff .arrow{font-family:var(--font-head);color:var(--cls,var(--accent));font-size:26px}
+@media (max-width:640px){.handoff{grid-template-columns:1fr}.handoff .arrow{transform:rotate(90deg);justify-self:center}}
+.btn.go{display:inline-block;text-decoration:none;margin-top:6px;border-color:var(--cls,var(--gold))}
+
+/* ---------- Layout ---------- */
+.layout{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:26px;padding:24px 18px 60px}
+html.embedded .topbar{display:none}
+html.embedded{scroll-padding-top:12px}
+html.embedded .sidebar{top:12px}
+.sidebar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 66px);align-self:start;max-height:calc(100vh - 90px);overflow:auto;
+  background:var(--panel);border:1px solid var(--border);padding:14px 0}
+.sidebar h3{font-size:13px;color:var(--gold);letter-spacing:.18em;padding:0 16px;margin-bottom:8px}
+.toc{list-style:none;margin:0;padding:0}
+.toc>li>a{display:flex;gap:10px;align-items:baseline;padding:8px 16px;text-decoration:none;color:var(--text);font-family:var(--font-head);font-size:14px;letter-spacing:.04em;border-left:3px solid transparent}
+.toc>li>a .num{color:var(--accent);font-weight:700;min-width:22px}
+.toc>li>a:hover{background:var(--accent-soft)}
+.toc>li.active>a{border-left-color:var(--accent);background:var(--accent-soft);color:var(--gold-bright)}
+.subtoc{list-style:none;margin:0 0 6px;padding:0 0 0 48px}
+.subtoc a{display:block;padding:3px 10px 3px 0;font-size:14px;color:var(--muted);text-decoration:none}
+.subtoc a:hover{color:var(--gold-bright)}
+
+main{min-width:0}
+.page-title{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--border-strong);padding-bottom:10px;margin-bottom:18px}
+.page-title .num{font-family:var(--font-head);font-weight:900;color:var(--accent);font-size:28px}
+.page-title h2{font-size:clamp(22px,3.2vw,30px);margin:0;color:var(--gold-bright)}
+
+.card{background:var(--panel);border:1px solid var(--border);padding:18px 20px;margin-bottom:18px;box-shadow:var(--shadow);position:relative}
+.card::before{content:"";position:absolute;inset:4px;border:1px solid var(--border);pointer-events:none;opacity:.6}
+.card>h3{font-size:18px;color:var(--gold);display:flex;align-items:center;gap:10px}
+.card>h3::before{content:"";width:9px;height:9px;background:var(--accent);transform:rotate(45deg);flex:none}
+.card p{margin:.4em 0 .8em}
+.callout{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 14px;margin:10px 0}
+.callout.gold{border-left-color:var(--gold)}
+
+/* tags / tokens */
+.t-leg{color:var(--r-leg);font-weight:700}.t-uni{color:var(--r-uni);font-weight:700}.t-myth{color:var(--r-myth);font-weight:700}
+.t-rare{color:var(--r-rare);font-weight:700}.t-skill{color:var(--r-skill);font-weight:700}.t-rune{color:var(--r-rune);font-weight:700}.t-glyph{color:var(--r-glyph);font-weight:700}
+.tag{display:inline-block;font-size:12px;font-family:var(--font-head);letter-spacing:.06em;padding:2px 7px;margin:2px 4px 2px 0;border:1px solid var(--border-strong);background:var(--panel2);color:var(--muted)}
+.tag.ga{border-color:var(--gold);color:var(--gold-bright)}
+
+/* tables */
+.tbl-wrap{overflow-x:auto;margin:6px 0 4px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{font-family:var(--font-head);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);text-align:left;padding:8px 10px;border-bottom:1px solid var(--border-strong);background:var(--panel2)}
+td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+tr:hover td{background:var(--accent-soft)}
+
+/* skill bar */
+.skillbar{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0 4px}
+.slot{width:118px;text-align:center;overflow-wrap:break-word}
+.slot .icon{width:60px;height:60px;margin:14px auto 20px;display:grid;place-items:center;font-family:var(--font-head);font-weight:900;font-size:22px;color:var(--gold-bright);
+  background:radial-gradient(circle at 50% 35%,var(--accent-soft),var(--panel2));border:2px solid var(--border-strong);outline:1px solid var(--gold);outline-offset:-6px;transform:rotate(45deg)}
+.slot .icon span{transform:rotate(-45deg)}
+.slot .key{font-family:var(--font-head);font-size:11px;color:var(--accent);letter-spacing:.1em}
+.slot .nm{font-size:13px;line-height:1.25}
+
+/* rotation */
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:8px 0 8px 46px;border-bottom:1px dashed var(--border)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:7px;width:30px;height:30px;display:grid;place-items:center;font-family:var(--font-head);font-weight:700;
+  color:var(--bg);background:var(--accent);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+
+/* paragon */
+.boards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.board{background:var(--panel2);border:1px solid var(--border-strong);padding:14px;position:relative}
+.board .ord{position:absolute;top:-1px;right:-1px;background:var(--accent);color:#fff;font-family:var(--font-head);font-weight:700;padding:2px 9px;font-size:13px}
+.board h4{font-size:15px;color:var(--gold-bright);margin-bottom:8px;padding-right:30px}
+.board .row{font-size:14px;margin:3px 0}
+.board .row .k{color:var(--muted);font-family:var(--font-head);font-size:11px;letter-spacing:.08em;text-transform:uppercase;display:block}
+
+/* gear */
+.gear{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.gslot{background:var(--panel2);border:1px solid var(--border);border-top:3px solid var(--border-strong);padding:12px 14px}
+.gslot.leg{border-top-color:var(--r-leg)}.gslot.uni{border-top-color:var(--r-uni)}.gslot.myth{border-top-color:var(--r-myth)}.gslot.rare{border-top-color:var(--r-rare)}
+.gslot .sl{font-family:var(--font-head);font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.gslot .it{font-family:var(--font-head);font-weight:700;font-size:16px;margin:2px 0 6px}
+.gslot .pw{font-size:14px;margin-bottom:8px}
+.gslot .sub{font-family:var(--font-head);font-size:11px;letter-spacing:.08em;color:var(--gold);margin-top:6px;text-transform:uppercase}
+.gslot ul{margin:2px 0;padding-left:18px;font-size:14px}
+
+/* paragon map (zoom / pan) */
+:root{--pn-normal:#7d7468;--pn-magic:#3f7fc8;--pn-rare:#b8961c;--pn-leg:#c8661a;--pn-glyph:#b02a22;--pn-gate:#8a6420;--pn-board:#e3d6b9;--pn-link:#8a6420}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--pn-normal:#a59a8a;--pn-magic:#6aa8f0;--pn-rare:#e8cf52;--pn-leg:#f08a2b;--pn-glyph:#e0483d;--pn-gate:#c9a15a;--pn-board:#120d0b;--pn-link:#e6c07a}}
+:root[data-theme="dark"]{--pn-normal:#a59a8a;--pn-magic:#6aa8f0;--pn-rare:#e8cf52;--pn-leg:#f08a2b;--pn-glyph:#e0483d;--pn-gate:#c9a15a;--pn-board:#120d0b;--pn-link:#e6c07a}
+.pmap{position:relative;border:1px solid var(--border-strong);background:radial-gradient(ellipse at 50% 40%,var(--ember),transparent 70%),var(--bg2);height:min(72vh,660px);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.pmap svg{width:100%;height:100%;display:block;cursor:grab}
+.pmap.dragging svg{cursor:grabbing}
+.pmap.full{position:fixed;inset:0;height:auto;z-index:60;border:0}
+.ptools{position:absolute;top:8px;left:8px;right:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;pointer-events:none;z-index:2}
+.ptools>*{pointer-events:auto}
+.ptools .btn{padding:5px 10px;min-width:34px;background:var(--panel)}
+.ptools .btn.on{border-color:var(--gold);color:var(--gold-bright)}
+.ptools .spacer{flex:1;pointer-events:none}
+.pcount{font-family:var(--font-head);font-size:12px;letter-spacing:.06em;color:var(--muted);background:var(--panel);border:1px solid var(--border);padding:5px 9px}
+.pboards{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.pboards button{font-family:var(--font-head);font-size:12px;letter-spacing:.04em;padding:5px 10px;cursor:pointer;background:var(--panel2);color:var(--text);border:1px solid var(--border)}
+.pboards button:hover,.pboards button.on{border-color:var(--gold);color:var(--gold-bright)}
+.pboards button b{color:var(--accent);margin-right:6px}
+.plegend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-top:8px}
+.plegend i{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.3)}
+.phelp{font-size:13px;color:var(--muted);margin:6px 0 0}
+.pn{stroke:rgba(0,0,0,.45);stroke-width:.6}
+.pn.off{opacity:.3}
+.pn.on{stroke:#fff7dc;stroke-width:1.1}
+.pmap.only .pn.off,.pmap.only .pl.off{display:none}
+.pn:hover{opacity:1;stroke:#fff;stroke-width:1.6}
+.pl{stroke:var(--pn-link);stroke-width:2.2;stroke-linecap:round;opacity:.85}
+.pframe{fill:var(--pn-board);stroke:var(--border-strong);stroke-width:1.5}
+.pframe.focus{stroke:var(--gold);stroke-width:3}
+.plabel{font-family:var(--font-head);font-size:9px;fill:var(--gold-bright);letter-spacing:.06em}
+.plabel.sub{font-size:6.5px;fill:var(--muted)}
+.pnodes{list-style:none;padding:0;margin:6px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:4px 16px;font-size:14px}
+.pnodes li i{display:inline-block;width:9px;height:9px;transform:rotate(45deg);margin-right:8px}
+
+/* gear: paper doll + compact */
+.gtoggle{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-family:var(--font-head);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.switch{position:relative;width:46px;height:24px;border:1px solid var(--border-strong);background:var(--panel2);cursor:pointer;padding:0;border-radius:12px}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--gold);transition:left .15s}
+.switch[aria-checked="true"]::after{left:25px;background:var(--accent)}
+.gtoggle .lab.cur{color:var(--gold-bright)}
+.doll{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,1.1fr) minmax(0,1fr);gap:12px;align-items:start}
+.dcol{display:flex;flex-direction:column;gap:10px}
+.dcenter{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.dfig{aspect-ratio:3/4;max-height:300px;display:grid;place-items:center;border:1px solid var(--border);background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--cls,var(--accent)) 30%,transparent),transparent 65%),var(--bg2);position:relative}
+.dfig svg{width:46%;color:var(--cls,var(--gold));opacity:.85;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--cls,var(--gold)) 60%,transparent))}
+.dfig .dn{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-family:var(--font-head);font-size:12px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.gtile{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;align-items:center;padding:8px 10px;background:linear-gradient(90deg,color-mix(in srgb,var(--rc) 16%,var(--panel2)),var(--panel2) 70%);border:1px solid var(--border);border-left:3px solid var(--rc);cursor:pointer;text-align:left;color:var(--text);font:inherit;width:100%}
+.gtile:hover,.gtile.sel{border-color:var(--rc);box-shadow:0 0 0 1px var(--rc),0 0 14px color-mix(in srgb,var(--rc) 35%,transparent)}
+.gtile .gi{width:44px;height:44px;display:grid;place-items:center;font-family:var(--font-head);font-weight:900;font-size:15px;color:var(--rc);background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--rc) 25%,transparent),var(--bg2));border:1px solid var(--rc)}
+.gtile .gs{font-family:var(--font-head);font-size:10px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;display:block}
+.gtile .gn{font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--rc);display:block;line-height:1.2;overflow-wrap:anywhere}
+.gtile .gq{font-size:12px;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r-leg{--rc:var(--r-leg)}.r-uni{--rc:var(--r-uni)}.r-myth{--rc:var(--r-myth)}.r-rare{--rc:var(--r-rare)}.r-none{--rc:var(--border-strong)}
+.gextra{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:12px}
+.gdetail{background:var(--panel2);border:1px solid var(--rc);border-top:3px solid var(--rc);padding:12px 14px}
+.icard .ik{font-family:var(--font-head);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.icard .in{font-family:var(--font-head);font-weight:700;font-size:16px;color:var(--rc);margin:1px 0 6px}
+.icard .ip{font-size:14px;margin:0 0 8px;padding:6px 8px;border-left:2px solid var(--rc);background:color-mix(in srgb,var(--rc) 9%,transparent)}
+.icard .ih{font-family:var(--font-head);font-size:10.5px;letter-spacing:.1em;color:var(--gold);text-transform:uppercase;margin:8px 0 3px}
+.icard ol{margin:0;padding-left:20px;font-size:14px}
+.icard ol li{margin:2px 0}
+.icard .ga{color:var(--gold-bright);font-weight:700}
+.icard .ga::after{content:" ★";color:var(--gold-bright)}
+.icard .iv{font-size:14px}
+#tipbox.wide{max-width:360px}
+.gtile.tip{text-decoration:none}
+.gdetail.inline{margin:-4px 0 4px}
+@media (max-width:760px){#gdetail{display:none}}
+#tipbox .icard{--rc:var(--gold)}
+.gcompact{width:100%;border-collapse:collapse}
+.gcompact td{padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+.gcompact td.s{font-family:var(--font-head);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap;width:1%}
+.gcompact td.n{font-family:var(--font-head);font-weight:700;color:var(--rc);width:28%}
+.gcompact .chip{display:inline-block;font-size:13px;padding:1px 7px;margin:2px 4px 2px 0;border:1px solid var(--border);background:var(--panel2)}
+.gcompact .chip.ga{border-color:var(--gold);color:var(--gold-bright)}
+.gcompact .chip b{color:var(--accent);margin-right:4px;font-family:var(--font-head)}
+@media (max-width:760px){.doll{grid-template-columns:1fr 1fr}.dcenter{grid-column:1/-1;order:-1}.dfig{display:none}.gcompact td.n{width:auto}}
+@media (max-width:420px){.doll{grid-template-columns:1fr}}
+
+/* priority list */
+.prio{counter-reset:p;list-style:none;padding:0;margin:0}
+.prio li{counter-increment:p;display:grid;grid-template-columns:40px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)}
+.prio li::before{content:counter(p);font-family:var(--font-head);font-weight:900;font-size:22px;color:var(--accent);text-align:center}
+
+/* timeline */
+.timeline{position:relative;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--gold))}
+.tl{position:relative;margin-bottom:16px}
+.tl::before{content:"";position:absolute;left:-23px;top:8px;width:12px;height:12px;background:var(--gold);transform:rotate(45deg);border:2px solid var(--bg)}
+.tl h4{color:var(--gold-bright);font-size:16px;margin-bottom:2px}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pros li::marker{content:"✦  ";color:var(--gold)}
+.cons li::marker{content:"✖  ";color:var(--accent)}
+
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:26px;border-top:1px solid var(--border-strong);padding-top:16px}
+.pager a{flex:1;text-decoration:none;background:var(--panel);border:1px solid var(--border);padding:12px 14px;color:var(--text)}
+.pager a:hover{border-color:var(--gold)}
+.pager a .d{font-family:var(--font-head);font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;display:block}
+.pager a .n{font-family:var(--font-head);color:var(--gold-bright)}
+.pager a.next{text-align:right}
+
+footer{max-width:1240px;margin:0 auto;padding:18px;color:var(--muted);font-size:13px;border-top:1px solid var(--border);text-align:center}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  #menuBtn{display:inline-block}
+  .sidebar{position:fixed;left:0;top:0;bottom:0;width:min(86vw,320px);max-height:none;z-index:50;transform:translateX(-105%);transition:transform .2s;
+    padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 14px)}
+  body.menu-open .sidebar{transform:none}
+  .scrim{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40}
+  body.menu-open .scrim{display:block}
+  .tiers{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .two{grid-template-columns:1fr}
+  .topbar .pill.hide-sm{display:none}
+  .topbar{gap:8px;padding:10px 12px}
+  .brand{font-size:13px;letter-spacing:.08em;min-width:0;overflow:hidden;text-overflow:ellipsis}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <button class="btn" id="menuBtn" aria-label="Open index">☰ Index</button>
+  <div class="brand">Sanctuary<span>Architect</span></div>
+  <div class="spacer"></div>
+  <span class="pill hide-sm" id="seasonPill"></span>
+  <button class="btn" id="themeBtn" aria-label="Toggle theme">Theme</button>
+</header>
+
+<section class="hero"><div class="hero-inner" id="hero"></div></section>
+
+<div class="scrim" id="scrim"></div>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Guide index"><h3>INDEX</h3><ul class="toc" id="toc"></ul></nav>
+  <main id="page"></main>
+</div>
+<footer id="foot"></footer>
+
+<script id="build-data" type="application/json">{"meta": {"class": "Barbarian", "build_name": "Double Swing Barbarian Leveling", "slug": "double-swing-barbarian-leveling", "archetype": "Dual-Wield Berserker / Shouts", "purpose": "Leveling", "season": "Season 16: Season of Tyrael's Gambit", "season_number": 16, "patch": "3.3.0 (pre-launch)", "updated": "2026-11-30", "difficulty": "Easy", "budget": "Starter (no uniques required; aspects from drops and salvage)", "tagline": "The off-meta way to 70: ride the Season 16 {s:Double Swing} buff (75% to 150% per swing) from level 3 and arrive at 70 already playing the skill you push the endgame with. **Pre-launch guide:** Season 16 starts December 1; re-verify after launch.", "also_good_for": ["Bossing"]}, "tiers": {"speedfarming": {"grade": "B+", "note": "Clears well once Pull and Slice and Dice are in", "reason": "Before level 17 Double Swing is a small melee cone and packs have to come to you. {s:Leap} with the Pull upgrade and Slice and Dice (level 32) fix that, but {s:Whirlwind} still clears loose packs faster, which is why it stays the meta leveling pick."}, "bossing": {"grade": "A", "note": "Best single target of the leveling options", "reason": "Both swings land on one target, the base damage doubled in patch 3.3.0, and {s:Wrath of the Berserker} plus {s:Rallying Cry} are saved for the boss. Elites and campaign bosses fall faster than with Whirlwind."}, "pushing": {"grade": "B", "note": "Fine for early Torment, not built to push", "reason": "A leveling setup has no Talisman sets, no Horadric jewelry and few uniques. It handles the first Torment tiers; real pushing starts after the hand-off to the endgame Double Swing build."}, "overall": {"grade": "A", "note": "A-tier leveler that needs no respec at 70", "reason": "Rated A-tier for leveling by d4guides and Icy Veins (Whirlwind is the S-tier meta pick). The selling point is continuity: the core skill, Arsenal setup and most aspects carry straight into the Double Swing endgame build, which d4guides and several tier lists put at the front of the Barbarian class this season."}}, "overview": {"summary": "{s:Double Swing} hits with both one-handed weapons, and in Season 16 each swing deals 150% instead of 75% with a larger area. That doubles the damage of the skill you use every second, from level 3 to the end of the game.\n\nThis guide takes you from 1 to 70 with **Double Swing as the only damage skill**. {s:Lunging Strike} builds Fury and Berserking, {s:Leap} groups packs with its Pull upgrade, {s:Rallying Cry} and {s:Challenging Shout} keep Fury and survivability up, and {s:Wrath of the Berserker} is the boss button. The build is complete at level 40; levels 40-70 are about better aspects and a Talisman set.\n\nIt is the **off-meta pick**: {s:Whirlwind} is the S-tier leveling choice almost everywhere this season. Double Swing trades a bit of early clear speed for much better single target and for a hand-off to its own endgame build with no reroll of skills, Arsenal or gear priorities.", "core_mechanic": "{s:Lunging Strike} / {s:Leap} to engage and gain Berserking → {s:Double Swing} in the middle of the pack → shouts refill Fury and Fortify → {s:Wrath of the Berserker} for elites and bosses.", "playstyle": "Melee, stand in the pack. Both swings hit the enemies in the middle, so jump in, do not chip at the edge. Leap in so Pull drags enemies together, shout, then hold Double Swing. Use Lunging Strike only between packs or when Fury runs dry. Fortify from Double Swing only comes from enemies hit by both weapons, which is another reason to group first.", "key_items": ["{l:Aspect of Anger Management} on gloves: more damage above 50 Fury, and with {l:Aspect of Berserk Fury} it keeps Berserking up almost all the time", "{l:Crushing Aspect} on the amulet: extra damage while Fortified, which Double Swing generates itself", "{l:Aspect of Coagulation} on chest: high-priority survivability pick from d4guides", "{l:Aspect of Limitless Rage} on a one-hander: buffed in 3.3.0 to 0.5-0.75%[x] per Fury from Basic Skills, and it carries into the endgame", "Two good one-handed weapons: weapon damage on both is the top stat while leveling"], "strengths": ["Double Swing damage doubled in patch 3.3.0, the biggest single Barbarian buff", "Strong single target and elite damage from level 3", "Same core skill, Arsenal and many aspects as the endgame build, so no awkward transition", "Cheap: no uniques or Codex aspects needed (one Codex aspect is optional)", "Fortify and shouts make it forgiving on Hard/Expert"], "weaknesses": ["Slower clear than Whirlwind before Pull (17) and Slice and Dice (32)", "Melee: you must be in the pack, so ranged elites need a Leap or Lunging Strike to reach", "Needs two decent one-handed weapons; a weak off-hand drags the whole build", "Fury can run dry if you spam swings with no enemies around"]}, "skills": {"bar": [{"slot": "LMB", "name": "Lunging Strike", "note": "Generator, gap closer, Berserking"}, {"slot": "RMB", "name": "Double Swing", "note": "Core spender, main damage, Fortify"}, {"slot": "1", "name": "Leap", "note": "Mobility, Pull groups packs"}, {"slot": "2", "name": "Rallying Cry", "note": "Fury, Booming"}, {"slot": "3", "name": "Challenging Shout", "note": "Taunt, later Raging burn"}, {"slot": "4", "name": "Wrath of the Berserker", "note": "Ultimate, boss and elite burst"}], "allocation": [{"order": 1, "skill": "Lunging Strike", "points": "3 (levels 1-2)", "modifiers": "Fury Generation (5) / Berserking (9)", "note": "The first points go here because Double Swing needs points in the Basic tier. Berserking on crits gives you the damage buff from the first hit."}, {"order": 2, "skill": "Double Swing", "points": "15", "modifiers": "Fortify (6) / Fury Cost Reduction (10) / Variant: Flurry (15), swapped to Slice and Dice at 32", "note": "Unlocked at level 3 and the only damage skill. Max it as points allow. Flurry is the early variant; Slice and Dice replaces it at 32 for a wider swing (area 100% after the 3.3.0 change, no attack speed penalty)."}, {"order": 3, "skill": "Rallying Cry", "points": "10", "modifiers": "Duration Bonus (7) / Fury Gain (11) / Booming (16)", "note": "Taken at level 4. Fury Gain is what keeps Double Swing running before you have Fury affixes."}, {"order": 4, "skill": "Challenging Shout", "points": "15", "modifiers": "Duration Bonus (7) / Damage Bonus (11) / Bawl (16), swapped to Raging (34)", "note": "Taken at level 4. Bawl is the safe early choice; Raging adds a burn but removes Challenging Shout's damage reduction, so take it only once you are comfortable."}, {"order": 5, "skill": "Leap", "points": "7", "modifiers": "Pull (17) / Death From Above (20)", "note": "Taken at level 8. Pull drags enemies to where you land, which turns Double Swing into an AoE skill."}, {"order": 6, "skill": "Wrath of the Berserker", "points": "15", "modifiers": "Fury Generation (22) / Duration Bonus (24) / Deep Impact (25), swapped to Full Throttle (40)", "note": "Taken at level 19. Deep Impact is a stand-in; Full Throttle at 40 completes the build."}, {"order": 7, "skill": "Other single points", "points": "1 each", "modifiers": "Arsenal Bonus (12) / Skewer (14)", "note": "Rank-1 nodes from the d4guides route. See the confidence notes for which skill each belongs to."}], "class_mechanic": {"name": "Arsenal and Weapon Expertise Technique", "summary": "The Barbarian carries a two-handed bludgeoning weapon, a two-handed slashing weapon and two one-handers, and each skill is assigned to one of them. Every switch between weapons counts as a weapon swap. The Technique slot (unlocked through the Masters of Battle quest around level 15, per Icy Veins) lets you take one Weapon Expertise bonus regardless of what you hold.", "choices": [{"name": "Double Swing and Leap on dual-wield one-handers", "why": "Double Swing only works with dual-wield. Keeping Leap on the same pair avoids a pointless swap on the engage."}, {"name": "Lunging Strike on the two-handed slashing weapon", "why": "Each Lunging Strike → Double Swing becomes a weapon swap, which feeds swap-based effects (d4guides setup)."}, {"name": "Technique: One-Handed Axe Expertise", "why": "Critical Strike Chance against Injured enemies and Attack Speed on Critical Strikes, doubled with two axes. Patch 3.3.0 also removed the Injured requirement from the base effect, so it works from the first hit (d4guides pick; Icy Veins uses Two-Handed Mace instead)."}]}, "rotation": [{"action": "{s:Leap} into the pack", "detail": "Pull groups the enemies under you so both swings hit everything; Death From Above adds a stun."}, {"action": "Cast {s:Challenging Shout} and {s:Rallying Cry}", "detail": "Damage reduction (or burn with Raging), Fury and Booming before the first swing."}, {"action": "Hold {s:Double Swing} in the middle of the pack", "detail": "Enemies hit by both weapons give Fortify, which also powers {l:Crushing Aspect}."}, {"action": "{s:Lunging Strike} between packs or when Fury is low", "detail": "Generates Fury and grants Berserking on crits; do not spam Double Swing at empty air."}, {"action": "{s:Wrath of the Berserker} on elites", "detail": "Big Berserking window with Fury Generation; spending Fury during it is where your damage spikes."}], "rotation_boss": [{"action": "Walk in, do not open with shouts", "detail": "Hold {s:Rallying Cry} and {s:Wrath of the Berserker} until the boss is in front of you (d4guides)."}, {"action": "Pop {s:Wrath of the Berserker}, then {s:Rallying Cry}", "detail": "Stacks the burst window with full Fury regeneration."}, {"action": "Stand so both sweeps hit the boss and swing", "detail": "Single target is where Double Swing is strongest; keep Fortify up with adds if any spawn."}, {"action": "{s:Lunging Strike} only when Fury is empty", "detail": "It keeps Berserking alive between swings."}], "notes": "Seasonal characters start with bonus skill points (Icy Veins notes 10 on the seasonal realm), so the first levels go faster than the table suggests. Respecs while leveling are cheap; do the Flurry → Slice and Dice and Bawl → Raging swaps exactly at 32 and 34."}, "paragon": {"summary": "Paragon is light while leveling. Follow d4guides' order: Starting Board, then {l:Warbringer}, {l:Carnage}, {l:Blood Rage} and {l:Flawless Technique}, taking only the shortest route to each legendary node plus the rare nodes next to it. Socket {g:Challenger} on the Starting Board and {g:Ire} on Blood Rage; leave the other sockets empty until the endgame build. Board directions are this guide's layout; the lit route is computed.", "boards": [{"order": 1, "board": "Starting Board", "glyph": "Challenger", "glyph_level": "early", "legendary_node": "—", "note": "Challenger: more damage against Elites.", "allocated": ["..........#..........", ".........##..........", ".........#...........", ".........#...........", ".........#.#.........", ".........#.#.........", ".........####........", "............#........", "............#........", "............#........", "............#........", "............#........", "............#........", "..........###........", "..........#..........", ".....................", ".....................", ".....................", ".....................", ".....................", "....................."]}, {"order": 2, "board": "Warbringer", "glyph": "—", "legendary_node": "Warbringer", "attach": {"to": 1, "dir": "N"}, "rotation": 0, "note": "Bonus damage while Fortified, which Double Swing provides.", "allocated": ["..........#..........", "..........##.........", "...........#.........", "...........#.........", "...........#.........", "...........#.........", "...........#.........", "..........##.........", "..........#..........", "..........#..........", "####......####..#####", "...##.....#..####....", "....#...###...#......", "....#.........#......", "....#........##......", "..########...#.......", ".....#...#.###.......", ".....#...###.........", ".....#....#..........", "..........#..........", "..........#.........."]}, {"order": 3, "board": "Carnage", "glyph": "—", "legendary_node": "Carnage", "attach": {"to": 2, "dir": "W"}, "rotation": 0, "note": "Attack Speed while Berserking plus Physical damage.", "allocated": [".....................", ".....................", ".....................", ".....................", ".....................", ".....................", ".....................", ".....................", ".....................", ".....................", "......##....######.##", ".......#....#....###.", ".......#....#........", ".......##...#........", "........#####........", ".....................", ".....................", ".....................", ".....................", ".....................", "....................."]}, {"order": 4, "board": "Blood Rage", "glyph": "Ire", "glyph_level": "early", "legendary_node": "Blood Rage", "attach": {"to": 2, "dir": "E"}, "rotation": 0, "note": "Large damage bonus while Berserking.", "allocated": [".....................", ".....................", ".....................", ".....................", ".....................", ".....................", ".....................", ".....................", "......###............", "......#.##..#........", "##....#.....#........", ".##...#.....#........", "..###########........", ".....................", ".....................", ".....................", ".....................", ".....................", ".....................", ".....................", "....................."]}, {"order": 5, "board": "Flawless Technique", "glyph": "—", "legendary_node": "Flawless Technique", "attach": {"to": 2, "dir": "N"}, "rotation": 0, "note": "Crit Chance and Damage for repeated attacks with the same weapon.", "allocated": [".....................", ".....................", ".....................", ".....................", ".....................", ".............#####...", "..........####...#...", "...............###...", "............####.....", "...........##........", "...........#.........", "...........#.........", "..........##.........", "...........#.........", "...........#.........", "...........#.........", "...........#.........", "..........##.........", "..........#..........", "..........#..........", "..........#.........."]}], "glyph_priority": ["{g:Ire} and {g:Challenger} only while leveling", "At the hand-off, re-glyph to the endgame set: {g:Challenger}, {g:Wrath}, {g:Ambidextrous}, {g:Crusher}, {g:Ire}; level {g:Ambidextrous} and {g:Wrath} first"], "node_notes": "Defensive nodes (Maximum Life, Armor, Resistances) are worth the detour on Hard/Expert. Rare node bonuses need the attribute total shown on the node; if you are short, path through nearby Strength nodes first. Glyph radius grows at glyph levels 25 and 50 and turns legendary at 51."}, "gear": {"slots": [{"slot": "Helm", "item": "Battle-Mad Aspect", "rarity": "Legendary", "power": "Battle-Mad (d4guides). Alt: Battle Fervor's Aspect, Berserking on the first hit of Brawling skills (Icy Veins).", "affixes": ["Maximum Life", "Cooldown Reduction", "Strength", "Armor"], "temper": ["Resistance to All Elements"], "socket": "Ruby"}, {"slot": "Chest", "item": "Aspect of Coagulation", "rarity": "Legendary", "power": "High-priority defensive aspect in d4guides' leveling list.", "affixes": ["Maximum Life", "Strength", "Armor", "Resistance to All Elements"], "temper": ["Resistance to All Elements"], "socket": "Ruby / Runes: Cir + Xal"}, {"slot": "Gloves", "item": "Aspect of Anger Management", "rarity": "Legendary", "power": "More damage above 50 Fury; with Berserk Fury it keeps Berserking up.", "affixes": ["Attack Speed", "Critical Strike Chance", "Strength", "Ranks to Double Swing"], "temper": ["Critical Strike Damage"]}, {"slot": "Pants", "item": "Aspect of Tempering Blows", "rarity": "Legendary", "power": "The only Codex aspect in the list: Defiled Catacomb, Fractured Peaks. Alt: Aspect of Might for damage reduction from Basic Skills.", "affixes": ["Maximum Life", "Strength", "Armor", "Resistance to All Elements"], "temper": ["Resistance to All Elements"], "socket": "Ruby"}, {"slot": "Boots", "item": "Aspect of Booming Voice", "rarity": "Legendary", "power": "Booming Voice (d4guides). Alt: Wildbolt Aspect, which pulls in distant enemies (Icy Veins).", "affixes": ["Movement Speed", "Fury Regeneration", "Maximum Life", "Strength"], "temper": ["Movement Speed"]}, {"slot": "Amulet", "item": "Crushing Aspect", "rarity": "Legendary", "power": "Bonus damage while Fortified; Double Swing keeps you Fortified.", "affixes": ["Strength", "Critical Strike Chance", "Cooldown Reduction", "Resource Generation"], "temper": ["Cooldown Reduction"], "socket": "Diamond"}, {"slot": "Ring 1", "item": "Aspect of Furious Impulse", "rarity": "Legendary", "power": "Furious Impulse (d4guides).", "affixes": ["Critical Strike Chance", "Attack Speed", "Maximum Life", "Resource Cost Reduction"], "temper": ["Cooldown Reduction"], "socket": "Diamond"}, {"slot": "Ring 2", "item": "Aspect of Berserk Fury", "rarity": "Legendary", "power": "Fury gain while Berserking; pairs with Anger Management.", "affixes": ["Critical Strike Chance", "Attack Speed", "Maximum Life", "Resource Cost Reduction"], "temper": ["Cooldown Reduction"], "socket": "Diamond"}, {"slot": "Dual-Wield 1", "item": "Aspect of Limitless Rage", "rarity": "Legendary", "power": "Damage per Fury generated by Basic Skills; buffed to 0.5-0.75%[x] in 3.3.0 and kept in the endgame build.", "affixes": ["Weapon Damage", "Strength", "Maximum Life", "Critical Strike Damage"], "temper": ["Critical Strike Chance"], "socket": "Skull"}, {"slot": "Dual-Wield 2", "item": "Accelerating Aspect", "rarity": "Legendary", "power": "Attack Speed after Core Skill critical strikes.", "affixes": ["Weapon Damage", "Strength", "Maximum Life", "Critical Strike Damage"], "temper": ["Critical Strike Chance"], "socket": "Skull"}, {"slot": "Two-Handed Slashing", "item": "Aspect of Binding Morass", "rarity": "Legendary", "power": "Low-priority filler on the Lunging Strike weapon (d4guides).", "affixes": ["Weapon Damage", "Strength", "Maximum Life"], "temper": ["Critical Strike Chance"], "socket": "Skull"}, {"slot": "Two-Handed Bludgeoning", "item": "Vehement Brawler's Aspect", "rarity": "Legendary", "power": "Damage boost after Ultimate skills; good with Wrath of the Berserker.", "affixes": ["Weapon Damage", "Strength", "Maximum Life"], "temper": ["Critical Strike Chance"], "socket": "Skull"}], "aspects": [{"name": "Aspect of Anger Management", "slot": "Gloves", "why": "The engine of the Berserking loop: above 50 Fury you hit harder, and Berserk Fury keeps you there."}, {"name": "Crushing Aspect", "slot": "Amulet", "why": "Converts Double Swing's own Fortify into damage. Stays in the endgame amulet."}, {"name": "Aspect of Coagulation", "slot": "Chest", "why": "Survivability while you stand in packs."}, {"name": "Aspect of Berserk Fury", "slot": "Ring", "why": "Fury while Berserking means more swings."}, {"name": "Aspect of Furious Impulse", "slot": "Ring", "why": "d4guides' ring pick; swap for {l:Aspect of Vocalized Empowerment} (Fury from shouts) if you have it."}, {"name": "Aspect of Limitless Rage", "slot": "Dual-Wield", "why": "Low priority while leveling, but buffed in 3.3.0 and a core endgame aspect, so keep it when it drops."}, {"name": "Accelerating Aspect", "slot": "Dual-Wield", "why": "Attack Speed after Core crits means faster swings and faster Fury turnover. Alt: {l:Edgemaster's Aspect}."}, {"name": "Aspect of Tempering Blows", "slot": "Pants", "why": "The one aspect you can unlock from a dungeon (Defiled Catacomb, Fractured Peaks)."}, {"name": "Vehement Brawler's Aspect", "slot": "Two-Handed Bludgeoning", "why": "Damage after casting the Ultimate."}, {"name": "Battle-Mad Aspect", "slot": "Helm", "why": "Medium-priority helm aspect from d4guides."}, {"name": "Aspect of Booming Voice", "slot": "Boots", "why": "Stronger shouts; also listed as an endgame boots alternative."}, {"name": "Aspect of Binding Morass", "slot": "Two-Handed Slashing", "why": "Filler on the Lunging Strike weapon."}], "uniques": [{"name": "Twin Strikes", "slot": "Gloves", "priority": "Alt", "why": "Not needed to level, but the first endgame unique to get: the build's main Vulnerable source. Wear it as soon as it drops."}, {"name": "Tuskhelm of Joritz the Mighty", "slot": "Helm", "priority": "Alt", "why": "Endgame helm. Equip once your Fury pool can feed it."}, {"name": "Tibault's Will", "slot": "Pants", "priority": "Alt", "why": "Endgame pants; needs Iron Skin's Unstoppable, which you only take at the hand-off."}, {"name": "Ramaladni's Magnum Opus", "slot": "Dual-Wield", "priority": "Alt", "why": "Endgame off-hand. Keep it if it drops; it is a one-hander, so it fits this Arsenal setup."}, {"name": "Ring of Red Furor", "slot": "Ring", "priority": "Alt", "why": "Endgame Ring 2. {l:Aspect of Inner Calm} stands in until you find it."}], "extra_slots": [{"slot": "Talisman (Seal)", "item": "Any Seal with 2-3 Charm slots", "note": "The Seal sets how many Charms you can slot."}, {"slot": "Charms 1-3", "item": "Practiced Technique set", "note": "2 pieces: Attack Speed and Movement Speed. 3 pieces: Gold Find and bonus experience from kills."}, {"slot": "Charms (later)", "item": "Berserker's Crucible pieces", "note": "Swap to Crucible as soon as you own the pieces; it is the endgame set."}]}, "stats": {"priority": [{"stat": "Weapon Damage (both one-handers)", "why": "Double Swing scales off each weapon's hit; one weak blade halves the build."}, {"stat": "Maximum Life", "why": "You fight in the middle of the pack."}, {"stat": "Strength", "why": "Barbarian's main attribute; scales all damage."}, {"stat": "Armor and Resistance to All Elements", "why": "Damage reduction for Hard/Expert difficulty."}, {"stat": "Resource Generation / Resource Cost Reduction", "why": "More Fury means more swings and steadier Anger Management uptime."}, {"stat": "Movement Speed", "why": "Leveling speed is mostly travel time."}, {"stat": "Critical Strike Chance and Attack Speed", "why": "Triggers Lunging Strike's Berserking and Accelerating Aspect."}, {"stat": "Critical Strike Damage and Vulnerable Damage", "why": "Pure damage, last because leveling gear rarely rolls them well."}], "breakpoints": [{"stat": "Fury", "target": "Stay above 50", "note": "Below 50 Fury, Anger Management turns off and Berserking can drop. Lunging Strike back up instead of swinging at 0."}], "tempering": [{"slot": "Helm / Chest / Pants", "manual": "Defensive", "affix": "Resistance to All Elements"}, {"slot": "Gloves", "manual": "Offensive", "affix": "Critical Strike Damage"}, {"slot": "Boots", "manual": "Mobility", "affix": "Movement Speed"}, {"slot": "Amulet / Rings", "manual": "Utility", "affix": "Cooldown Reduction"}, {"slot": "All weapons", "manual": "Offensive", "affix": "Critical Strike Chance"}], "masterworking": "Skip it while leveling: gear is replaced too often. Start Masterworking on the endgame pieces you keep after 70 (Critical Strike Damage on weapons, Cooldown Reduction on the helm, Fury Regeneration on boots and pants).", "gems": [{"slot": "Weapons", "gem": "Skull", "why": "Physical damage (Icy Veins S15 leveling pick)."}, {"slot": "Armor", "gem": "Ruby", "why": "Strength / survivability."}, {"slot": "Jewelry", "gem": "Diamond", "why": "Resistance to All Elements."}]}, "seasonal": {"system_name": "Tyrael's Boons, Horadric Items and War Plans", "summary": "Season 16 has no power-granting seasonal mechanic for leveling: its systems change what you loot. **Tyrael's Boons** is a seasonal War Plans tree (132 points, 4 paths of up to 33) that steers rewards toward Gold and XP, Legendaries, crafting materials or endgame upgrades. **Horadric items** are Legendaries with an extra set affix; on jewelry that affix counts as one more Talisman set piece, which is how the endgame build runs two set bonuses. Neither changes your leveling skill choices.", "sections": [{"title": "Tyrael's Boons while leveling", "intro": "Refunding a Boons point costs 5,000,000 Gold, so plan the order.", "items": [{"name": "Scent of Gold first", "detail": "+25% Gold. Push Lessons in Victory (kill experience, up to +100% at rank 25) before anything else; that is the leveling node."}, {"name": "Branch: Material Desires + Diamonds in the Dirt", "detail": "More Horadric Cube materials and Gem Fragments, useful for everyone."}, {"name": "Legendary Luck later", "detail": "+50% Legendary find, once you are replacing leveling gear around 60-70."}, {"name": "Then Curious Addition", "detail": "Better Purveyor of Curiosities odds for Legendaries and Uniques: where you spend Obols at 70 for Twin Strikes and the other endgame uniques."}, {"name": "Endgame: Merchant of Mystery and Trash for Treasure", "detail": "Ancestral Archetype Caches and the Greater Temper recipe matter after the hand-off, not before."}]}, {"title": "Horadric items", "items": [{"name": "Ignore them until 70", "detail": "d4guides: they become relevant around level 70. Salvage everything else while leveling to fill the Codex."}, {"name": "Horadric Transmutation", "detail": "New 3.3.0 Cube recipe: turns a Legendary into a Horadric item, keeping its properties, for 5 Set Charms. It does not work on jewelry, so Horadric rings and amulets must drop."}, {"name": "What you need at the hand-off", "detail": "A Horadric amulet and one Horadric ring with the right set affixes to reach Berserker's Crucible 5 and Sescheron's Fury 3."}]}, {"title": "War Plans", "items": [{"name": "Finish the campaign fast", "detail": "Finishing the campaign unlocks War Plans, which Icy Veins calls the best way to keep leveling. Tactics nodes that raise activity spawn chances went from 25/50/75% to 200/400/600% in 3.3.0."}]}]}, "systems": {"runes": [{"name": "Poc + Lum", "recipe": "Poc (ritual) + Lum (invocation)", "note": "Helm. Spending Fury builds Offering; Lum turns it back into Fury."}, {"name": "Cir + Xal", "recipe": "Cir (ritual) + Xal (invocation)", "note": "Chest. After five skill casts, 20% more Maximum Life for 6 seconds."}], "mercenary": {"hired": "Raheir: Crater pulls enemies together and Vanguard slows them.", "reinforcement": "Varyana: Ancient Harpoons fire when you cast Challenging Shout and drag stunned enemies forward.", "notes": "When Raheir's Valiance triggers, Iron Wolf's Call empowers your next four Core Skills and makes them free: four free Double Swings."}, "consumables": ["Any Elixir that grants bonus experience", "Elixir of Advantage for Attack Speed if you have no XP elixir", "Upgrade Healing Potions at the Alchemist as levels unlock"], "other": [{"title": "Codex of Power", "detail": "Only one aspect in this build is a dungeon unlock. Everything else comes from salvaging Legendaries that carry it, so salvage every Legendary you are not wearing.", "items": ["Aspect of Tempering Blows: Defiled Catacomb, Fractured Peaks"]}, {"title": "Obols", "detail": "Save Obols until level 70, then spend them at the Purveyor of Curiosities on endgame pieces (Icy Veins)."}]}, "progression": [{"stage": "Opening", "level_range": "1-7", "focus": "Get Double Swing online. Play on Hard or Expert (Icy Veins' recommendation for the fastest experience).", "changes": ["Levels 1-2: three points in {s:Lunging Strike} to open the Core tier", "Level 3: {s:Double Swing}", "Level 4: {s:Rallying Cry} and {s:Challenging Shout}", "Level 5: Fury Generation on Lunging Strike", "Level 6: Fortify on Double Swing", "Level 7: Duration Bonus on both shouts"]}, {"stage": "Mobility and Fury", "level_range": "8-18", "focus": "Add Leap and fix Fury. Equip two one-handers and put Lunging Strike on a two-handed slashing weapon.", "changes": ["Level 8: {s:Leap}", "Level 9: Berserking on Lunging Strike", "Level 10: Fury Cost Reduction on Double Swing", "Level 11: Fury Gain on Rallying Cry, Damage Bonus on Challenging Shout", "Level 12: Arsenal Bonus; level 14: Skewer", "Level 15: Flurry variant on Double Swing; slot One-Handed Axe Expertise once the Technique slot unlocks", "Level 16: Booming on Rallying Cry, Bawl on Challenging Shout", "Level 17: Pull on Leap (big clear-speed jump)"]}, {"stage": "Ultimate", "level_range": "19-31", "focus": "Add Wrath of the Berserker and start collecting real aspects.", "changes": ["Level 19: {s:Wrath of the Berserker}", "Level 20: Death From Above on Leap", "Level 22: Fury Generation on Wrath", "Level 24: Duration Bonus on Wrath", "Level 25: Deep Impact on Wrath (stand-in)", "Run the Defiled Catacomb for {l:Aspect of Tempering Blows}", "Equip the Practiced Technique Charms for Attack Speed, Movement Speed and kill XP"]}, {"stage": "Build complete", "level_range": "32-40", "focus": "The three swaps that finish the build.", "changes": ["Level 32: respec Flurry → Slice and Dice", "Level 34: respec Bawl → Raging (drop back to Bawl if you are dying)", "Level 40: respec Deep Impact → Full Throttle"]}, {"stage": "Gearing to 70", "level_range": "40-70", "focus": "No skill changes. Upgrade one-handers first, fill the aspect list, and start the War Plans / Tyrael's Boons loop once the campaign is done.", "changes": ["Keep {l:Aspect of Limitless Rage} and any endgame uniques that drop ({u:Twin Strikes} first)", "Socket Poc + Lum in the helm and Cir + Xal in the chest", "Swap Practiced Technique for Berserker's Crucible Charms as you collect them", "Begin Paragon: Starting Board ({g:Challenger}) → {l:Warbringer} → {l:Carnage} / {l:Blood Rage} ({g:Ire}) → {l:Flawless Technique}", "Hold your Obols for level 70"]}], "variants": [{"name": "Hardcore / safety", "purpose": "Leveling (Hardcore)", "swaps": ["Keep Bawl on {s:Challenging Shout} instead of Raging: Raging removes the shout's damage reduction", "Take Maximum Life and Armor Paragon nodes before damage nodes", "Use {l:Aspect of Might} on pants for damage reduction from Basic Skills"]}, {"name": "Boss-focused", "purpose": "Bossing", "swaps": ["Keep the Flurry variant past level 32 if you mostly kill bosses: it is the single-target variant, Slice and Dice is the pack variant (this guide's judgment)", "Open bosses with {s:Wrath of the Berserker} + {s:Rallying Cry} and never waste them on trash"]}, {"name": "Icy Veins shout version", "purpose": "Overall", "swaps": ["Replace {s:Challenging Shout} with {s:War Cry} for its damage buff", "Two-Handed Mace Expertise instead of One-Handed Axe", "Aspects: {l:Battle Fervor's Aspect} helm, {l:Aspect of Anger Management} chest, {l:Duelist's Aspect} gloves, {l:Wildbolt Aspect} boots, {l:Heavy Hitting Aspect} amulet, {l:Edgemaster's Aspect} off-hand"]}], "transition": {"from": "Double Swing Barbarian Leveling", "to": {"build_name": "Double Swing Barbarian (Endgame)", "purpose": "Overall"}, "when": "Level 70 with your first solid Legendaries, ideally once {u:Twin Strikes} and a Horadric amulet or ring have dropped. You keep Double Swing as the main attack, so there is no damage dip.", "summary": "The endgame build keeps the dual-wield Double Swing core and the shouts, adds {s:Iron Skin} and {s:War Cry}, and gets its power from two Talisman sets at once: **Berserker's Crucible 5** (stronger Berserking, damage reduction, stacking bonuses) and **Sescheron's Fury 3** (Colossal above 100 Fury, +40% Maximum Life). Horadric jewelry supplies the extra set pieces. d4guides rates it A-tier and several Season 16 tier lists put Double Swing at the top of the class.", "steps": [{"action": "Respec the skill bar", "detail": "{s:Iron Skin} (Juggernaut), {s:Double Swing} (Flurry), {s:Wrath of the Berserker} (Maximum Carnage), {s:War Cry} (Mighty Roar), {s:Challenging Shout} (Raging), {s:Rallying Cry} (Booming). Drop {s:Lunging Strike} and {s:Leap}."}, {"action": "Change the Technique to Two-Handed Axe", "detail": "More damage and Crit Chance against Vulnerable enemies, which Twin Strikes and War Cry apply."}, {"action": "Chase the core uniques", "detail": "{u:Twin Strikes} first, then {u:Tuskhelm of Joritz the Mighty}, {u:Tibault's Will}, {u:Ramaladni's Magnum Opus} and {u:Ring of Red Furor}. Spend the saved Obols here."}, {"action": "Build the Talisman", "detail": "Ancestral Horadric Seal with 4 Berserker's Crucible and 2 Sescheron's Fury Charms; the Horadric amulet adds +1 Crucible and a Horadric ring +1 Sescheron."}, {"action": "Re-glyph the Paragon", "detail": "Starting Board {g:Challenger}, Warbringer {g:Wrath}, Blood Rage {g:Ambidextrous}, Carnage {g:Crusher}, Flawless Technique {g:Ire}. Level Ambidextrous (buffed to 15% in 3.3.0) and Wrath first."}, {"action": "Play around 100 Fury", "detail": "Colossal from Sescheron's Fury needs 100+ Fury; dropping under it loses a large share of your damage."}], "keep": ["{l:Crushing Aspect} (amulet in the endgame build)", "{l:Aspect of Limitless Rage} and {l:Vehement Brawler's Aspect} (alternates in endgame setups)", "Dual-wield one-handers, with a mace in the main hand ({l:Aspect of the Warpath} and {l:Aspect of Walloping} need a mace)", "Berserker's Crucible Charms", "Raheir as the hired mercenary"], "alternatives": [{"build_name": "Whirlwind Barbarian", "purpose": "Speedfarming", "why": "S-/A-tier and the safest farming pick; same two Talisman sets, faster clear, weaker single target."}, {"build_name": "Frenzy Throw Barbarian", "purpose": "Endgame Push", "why": "Basic-skill build buffed in 3.3.0 (Iron Shrapnel 50%, Hooves of the Mountain God now works with Throwing); it reportedly did well in the PTR Pit and plays at range."}]}, "tooltips": {"Double Swing": {"kind": "Core Skill", "text": "Two sweeps, one per one-handed weapon. Season 16: 150% per swing (was 75%) with a larger area. Enemies hit by both weapons give Fortify."}, "Lunging Strike": {"kind": "Basic Skill", "text": "Gap-closing generator. With Fury Generation and Berserking it refills Fury and starts the Berserking loop."}, "Leap": {"kind": "Mobility Skill", "text": "Jump to a location. The Pull upgrade drags nearby enemies to you, grouping them for Double Swing."}, "Rallying Cry": {"kind": "Shout", "text": "Fury generation and movement buff; Fury Gain and Booming are the leveling upgrades."}, "Challenging Shout": {"kind": "Shout", "text": "Taunts enemies. Bawl keeps its damage reduction; Raging trades that for a burn."}, "Wrath of the Berserker": {"kind": "Ultimate", "text": "Long Berserking window. Fury Generation and Full Throttle make it your elite and boss burst."}, "Whirlwind": {"kind": "Core Skill", "text": "Channelled spin; the S-tier meta leveling pick this season."}, "War Cry": {"kind": "Shout", "text": "Damage buff and Berserking. In 3.3.0 its rank bonus is capped at 15% with diminishing returns; Mighty Roar rose to 20%."}, "Iron Skin": {"kind": "Defensive Skill", "text": "Barrier. In the endgame build the Juggernaut upgrade makes you Unstoppable, which powers Tibault's Will."}, "Aspect of Anger Management": {"kind": "Legendary Aspect · Gloves", "text": "More damage while above 50 Fury, at the cost of some Fury regeneration. Core of the Berserking loop."}, "Aspect of Berserk Fury": {"kind": "Legendary Aspect · Ring", "text": "Generates Fury while Berserking, so Anger Management stays active."}, "Crushing Aspect": {"kind": "Legendary Aspect · Amulet", "text": "Bonus damage while Fortified. Double Swing provides the Fortify."}, "Aspect of Coagulation": {"kind": "Legendary Aspect · Chest", "text": "High-priority survivability aspect in d4guides' leveling list."}, "Aspect of Limitless Rage": {"kind": "Legendary Aspect · Weapon", "text": "3.3.0: only counts Fury from Basic Skills, but now grants 0.5-0.75%[x] damage per Fury and works with Aspect of Adaptability."}, "Accelerating Aspect": {"kind": "Legendary Aspect · Weapon", "text": "Attack Speed after critical strikes with Core Skills."}, "Aspect of Furious Impulse": {"kind": "Legendary Aspect · Ring", "text": "d4guides' leveling ring aspect; check the exact roll in-game."}, "Aspect of Tempering Blows": {"kind": "Legendary Aspect · Pants", "text": "Codex unlock from the Defiled Catacomb in Fractured Peaks."}, "Vehement Brawler's Aspect": {"kind": "Legendary Aspect · Weapon", "text": "Damage boost after casting an Ultimate skill."}, "Battle-Mad Aspect": {"kind": "Legendary Aspect · Helm", "text": "Medium-priority helm aspect in d4guides' leveling list."}, "Aspect of Booming Voice": {"kind": "Legendary Aspect · Boots", "text": "Strengthens shouts. Low priority while leveling."}, "Aspect of Binding Morass": {"kind": "Legendary Aspect · Weapon", "text": "Filler on the two-handed slashing weapon."}, "Aspect of Vocalized Empowerment": {"kind": "Legendary Aspect · Ring", "text": "Primary resource regeneration from shouts; good ring alternative."}, "Edgemaster's Aspect": {"kind": "Legendary Aspect · Weapon", "text": "Skills deal more damage the more Fury you have."}, "Aspect of Might": {"kind": "Legendary Aspect", "text": "Damage reduction granted by Basic Skills."}, "Battle Fervor's Aspect": {"kind": "Legendary Aspect · Helm", "text": "Berserking on the first hit of Brawling skills. Its damage reduction now stacks inverse-multiplicatively (3.3.0)."}, "Duelist's Aspect": {"kind": "Legendary Aspect", "text": "Stacking weapon damage while using one-handed weapons."}, "Wildbolt Aspect": {"kind": "Legendary Aspect · Boots", "text": "Periodically pulls distant enemies in."}, "Heavy Hitting Aspect": {"kind": "Legendary Aspect · Amulet", "text": "Bonus damage from Dust Devils, Earthquakes and Iron Shrapnel."}, "Aspect of the Warpath": {"kind": "Legendary Aspect · Weapon", "text": "Endgame main-hand aspect; needs a mace."}, "Aspect of Walloping": {"kind": "Legendary Aspect · Weapon", "text": "Endgame two-handed bludgeoning aspect; needs a mace and a Vulnerable source."}, "Aspect of Inner Calm": {"kind": "Legendary Aspect · Ring", "text": "Stand-in for Ring of Red Furor in the endgame build."}, "Twin Strikes": {"kind": "Unique · Gloves", "text": "The endgame build's main Vulnerable source; without it Vulnerable multipliers lose most of their value."}, "Tuskhelm of Joritz the Mighty": {"kind": "Unique · Helm", "text": "Endgame helm for both the Double Swing and Frenzy builds this season."}, "Tibault's Will": {"kind": "Unique · Pants", "text": "Grants Fury when you become Unstoppable; paired with Iron Skin's Juggernaut upgrade."}, "Ramaladni's Magnum Opus": {"kind": "Unique · One-Handed Weapon", "text": "Endgame off-hand for the dual-wield setup."}, "Ring of Red Furor": {"kind": "Unique · Ring", "text": "Endgame Ring 2; a Resource Cost Reduction bug with it was fixed in 3.3.0."}, "Warbringer": {"kind": "Paragon Board", "text": "Bonus damage while Fortified."}, "Carnage": {"kind": "Paragon Board", "text": "Attack Speed while Berserking plus Physical damage."}, "Blood Rage": {"kind": "Paragon Board", "text": "Large damage bonus while Berserking."}, "Flawless Technique": {"kind": "Paragon Board", "text": "Crit Chance and Damage for repeated attacks with the same weapon."}, "Challenger": {"kind": "Glyph", "text": "More damage against Elites."}, "Ire": {"kind": "Glyph", "text": "Damage glyph used on Blood Rage while leveling and on Flawless Technique in the endgame."}, "Wrath": {"kind": "Glyph", "text": "Endgame glyph on Warbringer; level it first with Ambidextrous."}, "Ambidextrous": {"kind": "Glyph", "text": "Dual-wield damage glyph; buffed from 8% to 15% in 3.3.0."}, "Crusher": {"kind": "Glyph", "text": "Endgame glyph on Carnage."}}, "sources": [{"title": "d4guides.gg: Double Swing Barbarian Leveling Build (Season 16)", "url": "https://d4guides.gg/en/build/barbarian-double-swing-leveling", "accessed": "2026-11-30", "note": "Primary source: skill order by level, aspects, runes, Talisman, mercenaries, Paragon order. Updated Nov 25, 2026."}, {"title": "d4guides.gg: Double Swing Barbarian Endgame Build (Season 16)", "url": "https://d4guides.gg/en/build/barbarian-double-swing", "accessed": "2026-11-30", "note": "Hand-off target. Updated Nov 29, 2026."}, {"title": "Icy Veins: Double Swing Barbarian Leveling Build (Season 15)", "url": "https://next.icy-veins.com/d4/guides/double-swing-barbarian-leveling-build", "accessed": "2026-11-30", "note": "Alternative skill bar, aspects, gems, tempers."}, {"title": "Icy Veins: Whirlwind Barbarian Leveling (Season 15)", "url": "https://www.icy-veins.com/d4/guides/whirlwind-barbarian-leveling-build", "accessed": "2026-11-30", "note": "Technique unlock quest, Hard/Expert difficulty, Obols advice."}, {"title": "PureDiablo: Diablo 4 3.3.0 Patch Notes", "url": "https://www.purediablo.com/diablo-4-3-3-0-patch-notes-for-season-16", "accessed": "2026-11-30", "note": "Barbarian numbers, Horadric Transmutation, War Plans changes."}, {"title": "d4guides.gg: Season 16 Class Updates, Winners and Losers", "url": "https://d4guides.gg/en/guides/season/season-16-class-updates-winners-losers-of-all-8-classes", "accessed": "2026-11-30"}, {"title": "d4guides.gg: Season 16 Leveling Builds", "url": "https://d4guides.gg/en/news/diablo-4-season-16-leveling-builds-all-33-builds-for-8-classes", "accessed": "2026-11-30", "note": "Whirlwind S, Double Swing A, Frenzy Throw B, HotA B."}, {"title": "Icy Veins: Tyrael's Boons Overview", "url": "https://www.icy-veins.com/d4/news/tyraels-boons-overview-new-seasonal-war-plans-in-diablo-4-season-16/", "accessed": "2026-11-30"}, {"title": "MMOSO: Tyrael's Boons path order", "url": "https://www.mmoso.com/news/diablo-4-tyraels-boons-guide", "accessed": "2026-11-30", "note": "PTR-based; respec cost."}, {"title": "Maxroll: Diablo 4 build guides index", "url": "https://maxroll.gg/d4/category/build-guides", "accessed": "2026-11-30", "note": "Confirms a Season 16 Double Swing Barbarian Leveling Guide exists (updated Nov 29); its content could not be read."}, {"title": "Mobalytics: Double Swing (Cliptis)", "url": "https://mobalytics.gg/diablo-4/builds/barbarian/double-swing", "accessed": "2026-11-30", "note": "Tagged Season 16, off-meta; changelog still references Season 12."}], "confidence_notes": ["**Pre-launch.** Season 16 starts December 1, 2026. Everything is from final 3.3.0 patch notes and guides written before launch. Re-verify after launch.", "Maxroll has a Season 16 Double Swing leveling guide, but its content could not be read automatically, and Mobalytics' Double Swing page has no skill or Paragon data. The skill route therefore rests on d4guides, cross-checked against Icy Veins' Season 15 version.", "Which skill the rank-1 nodes 'Arsenal Bonus' (level 12) and 'Skewer' (level 14) belong to is not stated in the source; check the in-game tree.", "d4guides lists Full Throttle as both 'level 25' and 'from level 40'; this guide uses 40.", "Weapon Technique differs by source: One-Handed Axe (d4guides) vs Two-Handed Mace (Icy Veins). The Technique unlock quest and level come from Icy Veins' Season 15 Whirlwind guide.", "Gems and tempers come from Icy Veins' Season 15 Double Swing leveling guide; d4guides names none.", "How Tyrael's Boons points are earned was not stated in the sources read. Boons node values are from PTR coverage.", "The 'Boss-focused' variant (keeping Flurry) and all four grades are this guide's judgment, anchored on d4guides' and Icy Veins' A-tier leveling ratings.", "Paragon: the board order is from d4guides; the side each board attaches to and the lit routes are computed, not copied from a planner. The Barbarian board layouts in the repo are tagged Season 15 game data.", "The endgame hand-off follows d4guides' midgame variant (Crucible 5 + Sescheron 3). Its own page has a mercenary inconsistency (Raheir vs Aldkin reinforcement).", "Paragon routes are computed (shortest connection to each legendary node, glyph socket and the rare nodes in glyph range), not copied from a creator's planner. Board layouts are Blizzard game data via d4data."], "_class": {"color": "#c0392b", "color2": "#5a1410", "crest": "axe", "portrait_url": null}, "_crests": {"axe": "<path d=\"M30 6 L34 6 L34 58 L30 58 Z\"/><path d=\"M34 10 C50 12 58 22 58 32 C50 28 42 28 34 30 Z\"/><path d=\"M30 10 C14 12 6 22 6 32 C14 28 22 28 30 30 Z\"/>", "claw": "<path d=\"M14 54 C12 36 16 20 26 8 C24 24 24 38 28 54 Z\"/><path d=\"M28 56 C28 38 32 20 40 6 C38 24 38 40 40 56 Z\"/><path d=\"M42 56 C44 40 48 26 56 16 C52 30 52 44 52 56 Z\"/>", "skull": "<path d=\"M32 6 C18 6 10 16 10 28 C10 36 14 40 18 42 L18 52 L26 52 L26 46 L30 46 L30 52 L34 52 L34 46 L38 46 L38 52 L46 52 L46 42 C50 40 54 36 54 28 C54 16 46 6 32 6 Z M22 24 C26 24 28 27 28 30 C28 33 26 35 22 35 C19 35 17 33 17 30 C17 27 19 24 22 24 Z M42 24 C45 24 47 27 47 30 C47 33 45 35 42 35 C38 35 36 33 36 30 C36 27 38 24 42 24 Z M32 36 L35 42 L29 42 Z\" fill-rule=\"evenodd\"/>", "daggers": "<path d=\"M12 8 L16 6 L40 44 L36 48 Z\"/><path d=\"M52 8 L48 6 L24 44 L28 48 Z\"/><path d=\"M30 46 L40 40 L46 50 L40 54 Z\"/><path d=\"M34 46 L24 40 L18 50 L24 54 Z\"/>", "orb": "<circle cx=\"32\" cy=\"34\" r=\"14\"/><path d=\"M32 4 C36 12 44 14 44 24 C40 18 36 18 32 20 C28 18 24 18 20 24 C20 14 28 12 32 4 Z\"/><path d=\"M14 52 L50 52 L46 58 L18 58 Z\"/>", "feather": "<path d=\"M48 6 C26 10 14 30 14 50 L18 56 C20 46 24 38 30 32 L26 30 C34 24 40 22 46 22 L40 18 C46 16 50 12 48 6 Z\"/>", "shield": "<path d=\"M32 4 L54 12 C54 34 46 50 32 60 C18 50 10 34 10 12 Z M29 16 L29 26 L20 26 L20 32 L29 32 L29 48 L35 48 L35 32 L44 32 L44 26 L35 26 L35 16 Z\" fill-rule=\"evenodd\"/>", "horns": "<path d=\"M10 6 C10 22 18 30 26 32 L24 26 C18 22 14 16 10 6 Z\"/><path d=\"M54 6 C54 22 46 30 38 32 L40 26 C46 22 50 16 54 6 Z\"/><path d=\"M32 22 L44 34 L32 58 L20 34 Z\"/>", "diamond": "<path d=\"M32 4 L58 32 L32 60 L6 32 Z\"/>"}, "_paragon_layouts": {"Starting Board": {"cells": ["..........E..........", ".........WWS.........", ".........I.D.........", "........ab.cd........", ".......Dae.fdI.......", "......WSbb.ccDS......", ".....SSSWIGDDSWW.....", "......WSDSSISWW......", ".......SDSDWSI.......", "........SW.SS........", "........gS.Dg........", ".......hig.gjb.......", "........h...b........", "........DWSSS........", ".........SOW.........", ".....................", ".....................", ".....................", ".....................", ".....................", "....................."], "legend": {"a": {"t": "magic", "n": "+7 Dexterity", "x": "+7 Dexterity"}, "b": {"t": "magic", "n": "+#% Damage", "x": "+#% Damage"}, "c": {"t": "magic", "n": "+#% Damage to Elites", "x": "+#% Damage to Elites"}, "d": {"t": "magic", "n": "+7 Willpower", "x": "+7 Willpower"}, "e": {"t": "rare", "n": "Raw Power", "x": "+10 Strength; bonus +#% Damage with 190 Dexterity (+75 per board after the first)"}, "f": {"t": "rare", "n": "Iron Strength", "x": "+10 Strength; bonus +#% Damage to Elites with 190 Willpower (+75 per board after the first)"}, "g": {"t": "magic", "n": "+#% Maximum Life", "x": "+#% Maximum Life"}, "h": {"t": "magic", "n": "+#% Total Armor", "x": "+#% Total Armor"}, "i": {"t": "rare", "n": "Tenacity", "x": "+#% Total Armor; bonus +#% Maximum Life with 630 Strength (+455 per board after the first)"}, "j": {"t": "rare", "n": "Brawn", "x": "+#% Maximum Life; bonus +#% Damage with 630 Strength (+455 per board after the first)"}}, "d4data_id": "Paragon_Barb_00"}, "Blood Rage": {"cells": ["..........E..........", "..........WS.........", "........WISDD.a......", "........D.SISbcb.....", "......dDD...Sba......", "....deaSS...DD.......", "....da.SWISDDS.......", "....DWW.D...S........", "..SWWSDSDS.fgI.......", "..W...W.Dh.gifS......", "EIWS..S...SjgSW.ISSSE", ".WSS..W.jkWISWWSDW.S.", "..SWWSDSklkDGISSW.DD.", "...mmDW.DjSSS.SSDDWS.", "..non....SSWDI.W.S...", "...m.......IDWSSDk...", "..........DWSS.Wkg...", "..........SS.DWkgp...", "..........S.DI.......", "..........WIDW.......", "..........E.........."], "legend": {"a": {"t": "magic", "n": "+#% Healing Received", "x": "+#% Healing Received"}, "b": {"t": "magic", "n": "+#% Maximum Life", "x": "+#% Maximum Life"}, "c": {"t": "rare", "n": "Restorative", "x": "+#% Healing Received; bonus +#% Maximum Life with 210 Willpower (+75 per board after the first)"}, "d": {"t": "magic", "n": "+#% Total Armor", "x": "+#% Total Armor"}, "e": {"t": "rare", "n": "Grit", "x": "+#% Healing Received; bonus +#% Total Armor with 230 Willpower (+75 per board after the first)"}, "f": {"t": "magic", "n": "+7 Willpower", "x": "+7 Willpower"}, "g": {"t": "magic", "n": "+#% Damage while Elemental is Active", "x": "+#% Damage while Elemental is Active"}, "h": {"t": "legendary", "n": "Blood Rage", "x": "Killing an enemy affected by a Damage Over Time effect has #% chance to grant Berserking for 5 seconds. Your damage is increased by ×45% while Berserking."}, "i": {"t": "rare", "n": "Wrath", "x": "+10 Strength; bonus +#% Damage while Elemental is Active with 210 Willpower (+75 per board after the first)"}, "j": {"t": "magic", "n": "+7 Dexterity", "x": "+7 Dexterity"}, "k": {"t": "magic", "n": "+#% Damage to Physical Enemies", "x": "+#% Damage to Physical Enemies"}, "l": {"t": "rare", "n": "Revel", "x": "+10 Strength; bonus +#% Damage to Physical Enemies with 230 Dexterity (+75 per board after the first)"}, "m": {"t": "magic", "n": "+#% Resistance to All Elements", "x": "+#% Resistance to All Elements"}, "n": {"t": "magic", "n": "+#% Resistance to All Elements", "x": "+#% Resistance to All Elements"}, "o": {"t": "rare", "n": "Bloodless", "x": "+#% Total Armor; bonus +#% Resistance to All Elements with 190 Dexterity (+75 per board after the first)"}, "p": {"t": "rare", "n": "Craving", "x": "+#% Damage while Elemental is Active; bonus +#% Damage to Physical Enemies with 210 Dexterity (+75 per board after the first)"}}, "d4data_id": "Paragon_Barb_02"}, "Carnage": {"cells": ["..........E..........", "..........WSDDS......", "..........S.DSab.....", "..........S...ac.....", "..........DWSIab.....", "..........W..DS......", "....defSWISDDSW......", "....feWSD.ghSWW......", "..SWf.DS.SihS.SS.....", ".DWSD..S.ghSDDSSWDWS.", "EI....jDW..DGSWWIS.SE", ".WSSD..S.klISWWSDWWS.", "..SWm.DS.InlS.SS.....", "....moWSD.klSDS......", "....pomDWSSWDIW......", "..........W..WS......", "..........DDSSlq.....", "..........S...lr.....", "..........S.DIlq.....", "..........WIDWS......", "..........E.........."], "legend": {"a": {"t": "magic", "n": "+#% Resistance to All Elements", "x": "+#% Resistance to All Elements"}, "b": {"t": "magic", "n": "+#% Resistance to All Elements", "x": "+#% Resistance to All Elements"}, "c": {"t": "rare", "n": "Tenacity", "x": "+#% Total Armor; bonus +#% Resistance to All Elements with 190 Willpower (+75 per board after the first)"}, "d": {"t": "rare", "n": "Brash", "x": "+#% Resistance to All Elements; bonus +#% Total Armor with 190 Willpower (+75 per board after the first)"}, "e": {"t": "magic", "n": "+#% Resistance to All Elements", "x": "+#% Resistance to All Elements"}, "f": {"t": "magic", "n": "+#% Total Armor", "x": "+#% Total Armor"}, "g": {"t": "magic", "n": "+7 Dexterity", "x": "+7 Dexterity"}, "h": {"t": "magic", "n": "+#% Critical Strike Damage", "x": "+#% Critical Strike Damage"}, "i": {"t": "rare", "n": "Fierce", "x": "+10 Strength; bonus +#% Critical Strike Damage with 230 Dexterity (+75 per board after the first)"}, "j": {"t": "legendary", "n": "Carnage", "x": "Berserking now additionally grants +15% Attack Speed. You deal ×45% increased Fire and Physical damage."}, "k": {"t": "magic", "n": "+7 Willpower", "x": "+7 Willpower"}, "l": {"t": "magic", "n": "+#% Damage while Elemental is Active", "x": "+#% Damage while Elemental is Active"}, "m": {"t": "magic", "n": "+#% Maximum Life", "x": "+#% Maximum Life"}, "n": {"t": "rare", "n": "Berserker", "x": "+10 Strength; bonus +#% Damage while Elemental is Active with 230 Willpower (+75 per board after the first)"}, "o": {"t": "magic", "n": "+0.12 Life per 5 Seconds", "x": "+0.12 Life per 5 Seconds"}, "p": {"t": "rare", "n": "Recuperate", "x": "+0.25 Life per 5 Seconds; bonus +#% Maximum Life with 230 Willpower (+75 per board after the first)"}, "q": {"t": "magic", "n": "+1% Critical Strike Chance", "x": "+1% Critical Strike Chance"}, "r": {"t": "rare", "n": "Enraged", "x": "+#% Critical Strike Chance; bonus +#% Damage while Elemental is Active with 700 Strength (+455 per board after the first) and 190 Willpower (+70 per board after the first)"}}, "d4data_id": "Paragon_Barb_03"}, "Flawless Technique": {"cells": ["..........E..........", "......WSSWWSDDS......", ".....abSWI.DDScd.....", ".....eb.......cf.....", "....WabD.....IcdW....", "...SDDWSSW.SDDSSDD...", "...S...SWIgDDS...S...", "...hij...SSI...kla...", "..SWihiSD...SIlalSD..", ".DWS.DWSDWWSWDSS.DWS.", "EIWSIS.DWS.DDS.WISSSE", "...SDWWmnSWIhoWSDW...", "....WSnp.IGD.qhSW....", "......mnDWSSSho......", ".......DWS.WDI.......", "........SSWID........", ".........I.D.........", ".........WSS.........", ".........SSW.........", ".........SWI.........", "..........E.........."], "legend": {"a": {"t": "magic", "n": "+#% Maximum Life", "x": "+#% Maximum Life"}, "b": {"t": "magic", "n": "+#% Resistance to All Elements", "x": "+#% Resistance to All Elements"}, "c": {"t": "magic", "n": "+#% Total Armor", "x": "+#% Total Armor"}, "d": {"t": "magic", "n": "+#% Resistance to All Elements", "x": "+#% Resistance to All Elements"}, "e": {"t": "rare", "n": "Defensive Stance", "x": "+#% Maximum Life; bonus +#% Resistance to All Elements with 190 Willpower (+75 per board after the first)"}, "f": {"t": "rare", "n": "Brash", "x": "+#% Resistance to All Elements; bonus +#% Total Armor with 190 Willpower (+75 per board after the first)"}, "g": {"t": "legendary", "n": "Flawless Technique", "x": "Consecutive attacking with the same weapon increases your Critical Strike chance by +5% and Critical Strike Damage by ×45% for 4 seconds."}, "h": {"t": "magic", "n": "+#% Damage", "x": "+#% Damage"}, "i": {"t": "magic", "n": "+#% Attack Speed", "x": "+#% Attack Speed"}, "j": {"t": "rare", "n": "Nimble", "x": "+#% Damage; bonus +#% Attack Speed with 230 Dexterity (+75 per board after the first)"}, "k": {"t": "rare", "n": "Slayer", "x": "+#% Maximum Life; bonus +#% Total Armor with 700 Strength (+455 per board after the first) and 190 Willpower (+70 per board after the first)"}, "l": {"t": "magic", "n": "+#% Total Armor", "x": "+#% Total Armor"}, "m": {"t": "magic", "n": "+7 Dexterity", "x": "+7 Dexterity"}, "n": {"t": "magic", "n": "+#% Critical Strike Damage", "x": "+#% Critical Strike Damage"}, "o": {"t": "magic", "n": "+7 Willpower", "x": "+7 Willpower"}, "p": {"t": "rare", "n": "Heavy Blows", "x": "+10 Strength; bonus +#% Critical Strike Damage with 230 Dexterity (+75 per board after the first)"}, "q": {"t": "rare", "n": "Wild Force", "x": "+10 Strength; bonus +#% Damage with 230 Willpower (+75 per board after the first)"}}, "d4data_id": "Paragon_Barb_06"}, "Warbringer": {"cells": ["..........E..........", ".........WWS.........", ".........ISD.........", ".........SSI.........", "........DSDWa........", ".......SSW.ab........", "....cdcdWI.ae........", "...SDdf.DSSb.........", "...WW.....D...ghi....", "...SD.....W..hiiDDWS.", "EIWS.S..WSSDDS..ISSSE", ".WSSDWS.SSW..WWSDWWS.", "..SWWSD.jID..ISSW....", "...SDDWS......dS.....", ".kl.IS.DWS...mb......", "DlnSDGWSSSW..dd......", ".Skl.SDSDI.DSSb......", "..WSoD.SDWSSSD.......", "...Spqo.WSS..........", "....Dop..SW..........", ".....S....E.........."], "legend": {"a": {"t": "magic", "n": "+#% Resistance to All Elements", "x": "+#% Resistance to All Elements"}, "b": {"t": "magic", "n": "+#% Maximum Life", "x": "+#% Maximum Life"}, "c": {"t": "magic", "n": "+# Fire On Kill", "x": "+# Fire On Kill"}, "d": {"t": "magic", "n": "+# Maximum Fire", "x": "+# Maximum Fire"}, "e": {"t": "rare", "n": "Fire Resilience", "x": "+#% Maximum Life; bonus +#% Resistance to All Elements with 210 Willpower (+75 per board after the first)"}, "f": {"t": "rare", "n": "Hungering Fury", "x": "+# Fire On Kill; bonus +# Maximum Fire with 210 Willpower (+75 per board after the first)"}, "g": {"t": "rare", "n": "Conditioned", "x": "+#% Healing Received; bonus +#% Resistance to All Elements with 210 Willpower (+75 per board after the first)"}, "h": {"t": "magic", "n": "+#% Healing Received", "x": "+#% Healing Received"}, "i": {"t": "magic", "n": "+#% Resistance to All Elements", "x": "+#% Resistance to All Elements"}, "j": {"t": "legendary", "n": "Warbringer", "x": "For every 300 Fury you spend, gain 2% of your Maximum Life (#) as Fortify. Deal ×45% increased damage while Fortified."}, "k": {"t": "magic", "n": "+7 Dexterity", "x": "+7 Dexterity"}, "l": {"t": "magic", "n": "+#% Damage", "x": "+#% Damage"}, "m": {"t": "rare", "n": "Core Reserve", "x": "+#% Maximum Life; bonus +# Maximum Fire with 230 Willpower (+75 per board after the first)"}, "n": {"t": "rare", "n": "Raw Power", "x": "+10 Strength; bonus +#% Damage with 190 Dexterity (+75 per board after the first)"}, "o": {"t": "magic", "n": "+#% Damage while Fortified", "x": "+#% Damage while Fortified"}, "p": {"t": "magic", "n": "+7 Willpower", "x": "+7 Willpower"}, "q": {"t": "rare", "n": "Brute Force", "x": "+10 Strength; bonus +#% Damage while Fortified with 230 Willpower (+75 per board after the first)"}}, "d4data_id": "Paragon_Barb_07"}}, "_glossary": {"Greater Affix": "An affix rolled at 1.5x the normal value, marked with a star. Ancestral items can roll up to four.", "Ancestral": "Item quality that drops in higher Torment tiers; can roll Greater Affixes.", "Tempering": "Adds an extra affix to an item from a learned Tempering Manual. Each item has a limited number of temper attempts.", "Masterworking": "Upgrades an item's affixes in ranks; every fourth rank critically boosts one affix, which you can reroll toward a target.", "Paragon": "Post-60 progression: boards of stat nodes, rare nodes, glyph sockets and one Legendary Node per board.", "Glyph": "Socketed into a Paragon board; grants a bonus scaled by stats in its radius. Levelled in the Pit.", "Legendary Node": "The large node on each Paragon board with a unique build-defining effect.", "The Pit": "Timed endgame dungeon with numbered tiers; the main 'push' benchmark and where glyphs are levelled.", "Pit": "Timed endgame dungeon with numbered tiers; the main 'push' benchmark and where glyphs are levelled.", "Helltide": "Open-world event zone with boosted enemies, Aberrant Cinders and Tortured Gift chests.", "Nightmare Dungeon": "Dungeon run with a Sigil that adds affixes; rewards glyph XP and Masterworking materials.", "Torment": "Difficulty tiers (Torment I-IV) above Penitent; higher tiers raise loot quality and enemy health.", "Uber Boss": "Top-tier lair bosses that drop Mythic Uniques; summoned with boss materials.", "Mythic Unique": "The rarest item tier; each has a powerful effect and can roll multiple Greater Affixes.", "Unique": "Fixed-name item with a special power not available as an aspect.", "Legendary Aspect": "A legendary power that can be extracted and imprinted onto gear; stored in the Codex of Power.", "Codex of Power": "Your collection of unlocked aspects, usable at the Occultist.", "Occultist": "NPC for imprinting aspects, enchanting (rerolling) an affix and socketing.", "Lucky Hit": "A chance-on-hit roll scaled by a skill's Lucky Hit Chance; many effects trigger from it.", "Overpower": "Periodic bonus damage that scales with your current Life and Fortify.", "Vulnerable": "Debuff that makes enemies take 20% increased damage, plus any Vulnerable bonuses.", "Critical Strike": "A hit that deals bonus damage based on Critical Strike Damage.", "Fortify": "A secondary Life pool that grants Damage Reduction while Fortified.", "Barrier": "Absorbs incoming damage before Life.", "Damage Reduction": "Percentage reduction to incoming damage; stacks multiplicatively.", "Armor": "Reduces physical damage taken, up to the cap for your Torment tier.", "Resistance": "Reduces elemental damage of that type; capped per Torment tier.", "Cooldown Reduction": "Shortens skill cooldowns; often a breakpoint stat for ultimate uptime.", "Resource Generation": "Increases how much of your class resource you gain.", "Crowd Control": "Stun, Freeze, Immobilise, Slow, Knock Down and similar effects.", "Unstoppable": "Immune to crowd control and removes existing CC.", "Talisman": "Lord of Hatred slot that holds Charms; Charm sets grant set bonuses.", "Charm": "Socketed into the Talisman; matching Charms build toward set bonuses.", "Horadric Cube": "Crafting station for transmutation recipes (rerolls, upgrades, set crafting).", "Runeword": "Two Runes (a Ritual rune that sets the condition and an Invocation rune that sets the effect) socketed together. Not active in Season 16.", "Rune": "Socketable used to build Runewords; Ritual runes set the condition, Invocation runes the effect.", "Mercenary": "Hired companion with its own skill tree; a second one can be set as a Reinforcement.", "Reinforcement": "A secondary mercenary that joins only when its trigger condition is met.", "Elixir": "Timed consumable that grants experience and a stat bonus.", "Incense": "Timed consumable that grants a group-wide stat bonus.", "Seasonal Realm": "Fresh characters for the current season; access to seasonal mechanics.", "Eternal Realm": "Non-seasonal characters; seasonal mechanics usually do not apply.", "War Plans": "Lord of Hatred endgame planner that chains activities for rewards.", "Tyrael's Boons": "Season 16 seasonal War Plans tree with four paths that change activity rewards. Seasonal Realm only.", "Horadric Item": "Season 16 Legendary with a Horadric affix tied to one Talisman set; jewelry adds to the set count.", "Infernal Hordes": "Wave-survival endgame activity that rewards Burning Aether chests.", "Undercity": "Timed dungeon with tribute offerings that modify rewards.", "Leveling": "Campaign and early-Torment progression from level 1 to 60, before Paragon is complete."}}</script>
+<script>
+(function(){
+"use strict";
+var D = {};
+try { D = JSON.parse(document.getElementById("build-data").textContent); } catch(e){ document.getElementById("page").textContent = "Build data could not be parsed."; return; }
+
+/* ---------- helpers ---------- */
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+var TOK = {u:"t-uni",l:"t-leg",m:"t-myth",r:"t-rune",s:"t-skill",g:"t-glyph",y:"t-rare"};
+var KIND = {u:"Unique",l:"Legendary",m:"Mythic Unique",r:"Rune",s:"Skill",g:"Glyph",y:"Rare"};
+/* Tooltips: build-specific map first, then the shared glossary injected by the renderer. */
+var TIPS = {}, GLOSS = D._glossary||{};
+Object.keys(D.tooltips||{}).forEach(function(k){ TIPS[k.toLowerCase()] = D.tooltips[k]; });
+Object.keys(GLOSS).forEach(function(k){ if(k.charAt(0)!=="_" && !TIPS[k.toLowerCase()]) TIPS[k.toLowerCase()] = GLOSS[k]; });
+function tipFor(name){ var t = TIPS[String(name).toLowerCase()]; return t==null?null:(typeof t==="string"?{text:t}:t); }
+function tok(k,v){ /* v is already escaped */
+  var raw = v.replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"');
+  var t = tipFor(raw);
+  return '<span class="'+TOK[k]+(t?' tip':'')+'"'+(t?' data-tip="'+esc(raw)+'" data-kind="'+KIND[k]+'" tabindex="0"':'')+'>'+v+'</span>';
+}
+/* Glossary terms in running text get a tooltip automatically (longest terms first). */
+var GTERMS = Object.keys(GLOSS).filter(function(k){return k.charAt(0)!=="_";}).sort(function(a,b){return b.length-a.length;});
+var GRE = GTERMS.length ? new RegExp("\\b("+GTERMS.map(function(t){return t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}).join("|")+")(s|es)?\\b","g") : null;
+function glossify(h){
+  if(!GRE) return h;
+  /* only touch text outside tags */
+  return h.split(/(<[^>]+>)/).map(function(part,i,all){
+    if(part.charAt(0)==="<") return part;
+    var prev = all[i-1]||""; if(/class="[^"]*\btip\b/.test(prev)) return part; /* already a tooltip token */
+    return part.replace(GRE,function(m,term){ return '<span class="tip" data-tip="'+esc(term)+'" data-kind="Mechanic" tabindex="0">'+m+'</span>'; });
+  }).join("");
+}
+function named(k,name){ if(!k) return esc(name); return tok(k,esc(name)); }
+function fmt(s){
+  if(s==null) return "";
+  var h = esc(s);
+  h = h.replace(/\{([ulmrsgy]):([^{}]+)\}/g,function(_,k,v){ return tok(k,v); });
+  h = glossify(h);
+  h = h.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>");
+  h = h.replace(/\n\n+/g,"</p><p>").replace(/\n/g,"<br>");
+  return h;
+}
+function arr(x){ return Array.isArray(x)?x:(x?[x]:[]); }
+function has(x){ if(x==null) return false; if(Array.isArray(x)) return x.length>0; if(typeof x==="object") return Object.keys(x).some(function(k){return has(x[k]);}); return String(x).trim()!==""; }
+function slug(s){ return String(s).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""); }
+function card(title, inner){ var id = slug(title); return '<section class="card" id="'+id+'" data-toc="'+esc(title)+'"><h3>'+esc(title)+'</h3>'+inner+'</section>'; }
+function table(heads, rows){
+  if(!rows.length) return "";
+  return '<div class="tbl-wrap"><table><thead><tr>'+heads.map(function(h){return "<th>"+esc(h)+"</th>";}).join("")+'</tr></thead><tbody>'+
+    rows.map(function(r){ return "<tr>"+r.map(function(c){return "<td>"+c+"</td>";}).join("")+"</tr>"; }).join("")+'</tbody></table></div>';
+}
+function list(items, cls){ items = arr(items); if(!items.length) return ""; return '<ul class="'+(cls||"")+'">'+items.map(function(i){return "<li>"+fmt(i)+"</li>";}).join("")+"</ul>"; }
+function para(t){ return has(t)?"<p>"+fmt(t)+"</p>":""; }
+function rarityCls(r){ r=String(r||"").toLowerCase(); return r.indexOf("myth")===0?"myth":r.indexOf("uni")===0?"uni":r.indexOf("leg")===0?"leg":r.indexOf("rare")===0?"rare":""; }
+function initials(n){ return String(n||"?").split(/\s+/).filter(function(w){return w && !/^(of|the|a|an)$/i.test(w);}).slice(0,2).map(function(w){return w[0];}).join("").toUpperCase(); }
+
+/* Original crest art per class (no Blizzard assets embedded). */
+var CRESTS = D._crests||{};
+function crest(k){ return '<svg viewBox="0 0 64 64" fill="currentColor">'+(CRESTS[k]||CRESTS.diamond||"")+'</svg>'; }
+
+var M = D.meta||{}, T = D.tiers||{};
+
+/* ---------- hero ---------- */
+(function(){
+  var purpose = String(M.purpose||"").toLowerCase();
+  var tierDefs = [["speedfarming","Speedfarming"],["bossing","Bossing"],["pushing","Endgame Push"],["overall","Overall"]];
+  var focusKey = /farm|speed|helltide|nightmare/.test(purpose)?"speedfarming":/boss/.test(purpose)?"bossing":/push|pit/.test(purpose)?"pushing":"overall";
+  var tiers = tierDefs.map(function(t){
+    var v = T[t[0]]||{}; var g = typeof v==="string"?v:(v.grade||"–"); var note = typeof v==="object"?v.note:"";
+    var letter = String(g).charAt(0).toUpperCase();
+    return '<div class="tier'+(t[0]===focusKey?" focus":"")+'"><div class="lbl">'+t[1]+'</div><div class="grade" style="color:var(--tier-'+(("SABCD".indexOf(letter)>-1)?letter:"D")+')">'+esc(g)+'</div>'+(note?'<div class="note">'+fmt(note)+'</div>':"")+'</div>';
+  }).join("");
+  var pills = [M.purpose&&("Focus: "+M.purpose), M.season&&M.season, M.patch&&("Patch "+M.patch), M.difficulty&&("Difficulty: "+M.difficulty), M.budget&&("Budget: "+M.budget), M.updated&&("Updated "+M.updated)]
+    .filter(Boolean).map(function(p){return '<span class="pill">'+esc(p)+'</span>';}).join("");
+  var C = D._class||{}, hero = document.getElementById("hero").parentNode;
+  hero.classList.add("banner");
+  hero.style.setProperty("--cls", C.color||"#c9a15a");
+  hero.style.setProperty("--cls2", C.color2||"#3b2a21");
+  document.documentElement.style.setProperty("--cls", C.color||"#c9a15a");
+  var portrait = '<div class="portrait" aria-hidden="true"><div class="frame">'+
+    (C.portrait_url?'<img src="'+esc(C.portrait_url)+'" alt="" referrerpolicy="no-referrer" onerror="this.remove()">':"")+
+    '</div>'+(C.portrait_url?"":crest(C.crest))+'</div>';
+  document.getElementById("hero").innerHTML = '<div class="hero-grid"><div>'+
+    '<div class="eyebrow"><span class="class-chip"></span>'+esc(M["class"]||"")+(M.archetype?" · "+esc(M.archetype):"")+'</div>'+
+    '<h1>'+esc(M.build_name||"Build Guide")+'</h1>'+
+    (M.tagline?'<div class="sub">'+fmt(M.tagline)+'</div>':"")+
+    '<div class="meta-row">'+pills+'</div><div class="tiers">'+tiers+'</div></div>'+portrait+'</div>';
+  document.getElementById("seasonPill").textContent = M.season||"";
+  document.getElementById("foot").innerHTML = "Sanctuary Architect guide"+(M.updated?" · researched "+esc(M.updated):"")+" · © 2026 Kevin Webb and Sylvain Duval. All rights reserved. Guide text, layout and original art may not be copied or republished without permission. Diablo IV is a trademark of Blizzard Entertainment; unofficial fan guide, not affiliated with Blizzard. Paragon board data is Diablo IV game data © Blizzard Entertainment, via DiabloTools/d4data. Verify numbers in-game.";
+})();
+
+/* ---------- pages ---------- */
+var P = [];
+function page(id,title,test,render){ P.push({id:id,title:title,test:test,render:render}); }
+
+page("overview","Overview",function(){return true;},function(){
+  var o = D.overview||{}, s = D.skills||{}, out = "";
+  out += card("Build Summary", para(o.summary) + (o.core_mechanic?'<div class="callout gold"><strong>Core loop:</strong> '+fmt(o.core_mechanic)+'</div>':""));
+  if(has(s.bar)) out += card("Skill Bar at a Glance", skillbar(s.bar));
+  if(has(o.key_items)) out += card("Key Items", list(o.key_items));
+  if(has(o.strengths)||has(o.weaknesses)) out += card("Strengths & Weaknesses",'<div class="two"><div><h4>Strengths</h4>'+list(o.strengths,"pros")+'</div><div><h4>Weaknesses</h4>'+list(o.weaknesses,"cons")+'</div></div>');
+  if(has(o.playstyle)) out += card("Playstyle", para(o.playstyle));
+  if(has(T)){
+    var rows = [["speedfarming","Speedfarming"],["bossing","Bossing"],["pushing","Endgame Push"],["overall","Overall"]].filter(function(t){return T[t[0]];}).map(function(t){
+      var v=T[t[0]]; return ['<strong>'+t[1]+'</strong>', esc(typeof v==="string"?v:v.grade), fmt(typeof v==="object"?(v.reason||v.note):"")];});
+    out += card("Content Ratings", table(["Vector","Grade","Why"],rows));
+  }
+  return out;
+});
+
+function skillbar(bar){
+  return '<div class="skillbar">'+arr(bar).map(function(b){
+    return '<div class="slot"><div class="icon"><span>'+esc(initials(b.name))+'</span></div><div class="key">'+esc(b.slot||"")+'</div><div class="nm">'+named('s',b.name)+'</div>'+(b.note?'<div class="nm muted">'+fmt(b.note)+'</div>':"")+'</div>';
+  }).join("")+'</div>';
+}
+
+page("skills","Skills & Rotation",function(){return has(D.skills);},function(){
+  var s = D.skills||{}, out = "";
+  if(has(s.bar)) out += card("Skill Bar", skillbar(s.bar));
+  if(has(s.allocation)) out += card("Skill Allocation", table(["#","Skill","Pts","Modifiers / Variant","Notes"],
+    arr(s.allocation).map(function(a,i){ return [esc(a.order||i+1),''+named('s',a.skill)+'',esc(a.points||""),fmt(a.modifiers||a.upgrades||""),fmt(a.note||"")]; })));
+  if(has(s.class_mechanic)){ var c=s.class_mechanic; out += card(c.name||"Class Mechanic", para(c.summary)+ (has(c.choices)?table(["Choice","Why"],arr(c.choices).map(function(x){return ['<strong>'+esc(x.name)+'</strong>',fmt(x.why||x.note||"")];})):"")); }
+  if(has(s.rotation)) out += card("Rotation", '<ol class="steps">'+arr(s.rotation).map(function(r){return "<li><strong>"+fmt(r.action||r)+"</strong>"+(r.detail?"<br>"+fmt(r.detail):"")+"</li>";}).join("")+"</ol>");
+  if(has(s.rotation_boss)) out += card("Boss Rotation", '<ol class="steps">'+arr(s.rotation_boss).map(function(r){return "<li><strong>"+fmt(r.action||r)+"</strong>"+(r.detail?"<br>"+fmt(r.detail):"")+"</li>";}).join("")+"</ol>");
+  if(has(s.notes)) out += card("Skill Notes", para(s.notes));
+  return out;
+});
+
+/* ---------- Paragon: zoomable / pannable board map ---------- */
+var PN_BASE = {
+  S:{t:"normal",n:"Strength",x:"+5 Strength"}, D:{t:"normal",n:"Dexterity",x:"+5 Dexterity"},
+  I:{t:"normal",n:"Intelligence",x:"+5 Intelligence"}, W:{t:"normal",n:"Willpower",x:"+5 Willpower"},
+  O:{t:"start",n:"Starting Node"}, E:{t:"gate",n:"Board Gate",x:"Connects to the next board."},
+  G:{t:"glyph",n:"Glyph Socket"}, L:{t:"legendary",n:"Legendary Node"}
+};
+var PN_LABEL = {normal:"Normal Node",magic:"Magic Node",rare:"Rare Node",legendary:"Legendary Node",glyph:"Glyph Socket",gate:"Gate",start:"Start"};
+var PN_ORDER = {legendary:0,glyph:1,rare:2,magic:3,normal:4,gate:5,start:6};
+function parLayout(b){ return b.layout || (D._paragon_layouts||{})[b.board] || null; }
+function parModel(){
+  var boards = arr((D.paragon||{}).boards), placed = {}, out = [], CELL = 10;
+  boards.forEach(function(b,i){
+    var L = parLayout(b), rows = L ? arr(L.cells) : [], n = rows.length || 21;
+    var legend = {}; Object.keys(PN_BASE).forEach(function(k){legend[k]=PN_BASE[k];});
+    if(L && L.legend) Object.keys(L.legend).forEach(function(k){ var v=L.legend[k]; legend[k] = typeof v==="string"?{t:"magic",n:v}:v; });
+    var alloc = arr(b.allocated), rot = ((+b.rotation||0)%360+360)%360;
+    function rc(r,c){ return rot===90?[c,n-1-r]:rot===180?[n-1-r,n-1-c]:rot===270?[n-1-c,r]:[r,c]; }
+    var ord = b.order||i+1, at = b.attach||{}, parent = placed[at.to!=null?at.to:(i?(boards[i-1].order||i):null)];
+    var dir = String(at.dir||at.direction||"N").toUpperCase().charAt(0), ox = 0, oy = 0;
+    if(i && parent){ var step = (n+3)*CELL; ox = parent.x+(dir==="E"?step:dir==="W"?-step:0); oy = parent.y+(dir==="S"?step:dir==="N"?-step:0); }
+    else if(i){ oy = -i*(n+3)*CELL; }
+    var nodes = [], grid = {};
+    rows.forEach(function(row,r){ String(row).split("").forEach(function(ch,c){
+      if(ch==="."||ch===" "||ch==="-") return;
+      var def = legend[ch] || {t:"normal",n:"Node "+ch}, on = !!(alloc[r] && " .-".indexOf(alloc[r].charAt(c))<0 && alloc[r].charAt(c)!=="");
+      var p = rc(r,c), nd = {r:p[0],c:p[1],t:def.t||"normal",n:def.n||"",x:def.x||"",on:on||def.t==="start"&&b.order===1};
+      if(nd.t==="glyph" && b.glyph){ nd.n = "Glyph: "+b.glyph+(b.glyph_level?" (lvl "+b.glyph_level+")":""); nd.on = nd.on || true; nd.x = nd.x || (tipFor(b.glyph)||{}).text || ""; }
+      if(nd.t==="legendary" && b.legendary_node && b.legendary_node!=="—"){ nd.n = b.legendary_node; nd.x = nd.x || (tipFor(b.legendary_node)||{}).text || ""; }
+      nodes.push(nd); grid[p[0]+","+p[1]] = nd;
+    }); });
+    var me = {i:i,ord:ord,b:b,n:n,x:ox,y:oy,nodes:nodes,grid:grid,hasLayout:!!L,points:nodes.filter(function(x){return x.on && x.t!=="start" && x.t!=="glyph";}).length};
+    placed[ord] = me; out.push(me);
+  });
+  return out;
+}
+function parSvg(model){
+  var CELL = 10, g = "", minX=1e9,minY=1e9,maxX=-1e9,maxY=-1e9;
+  model.forEach(function(m){
+    var W = m.n*CELL; minX=Math.min(minX,m.x-6); minY=Math.min(minY,m.y-26); maxX=Math.max(maxX,m.x+W+6); maxY=Math.max(maxY,m.y+W+6);
+    g += '<g class="pboard" data-b="'+m.i+'"><rect class="pframe" data-fb="'+m.i+'" x="'+(m.x-4)+'" y="'+(m.y-4)+'" width="'+(W+8)+'" height="'+(W+8)+'" rx="3"/>'+
+      '<text class="plabel" x="'+m.x+'" y="'+(m.y-15)+'">'+esc(m.ord+" · "+m.b.board)+'</text>'+
+      '<text class="plabel sub" x="'+m.x+'" y="'+(m.y-7)+'">'+esc([m.b.glyph?"Glyph: "+m.b.glyph:"", m.b.rotation?"Rotated "+m.b.rotation+"°":"", m.points+" pts"].filter(Boolean).join(" · "))+'</text>';
+    if(!m.hasLayout) g += '<text class="plabel sub" x="'+(m.x+W/2)+'" y="'+(m.y+W/2)+'" text-anchor="middle">Layout not in data yet</text>';
+    var links = "";
+    m.nodes.forEach(function(nd){ [[0,1],[1,0]].forEach(function(d){ var o = m.grid[(nd.r+d[0])+","+(nd.c+d[1])]; if(o){
+      links += '<line class="pl'+(nd.on&&o.on?"":" off")+'" x1="'+(m.x+nd.c*CELL+5)+'" y1="'+(m.y+nd.r*CELL+5)+'" x2="'+(m.x+o.c*CELL+5)+'" y2="'+(m.y+o.r*CELL+5)+'"'+(nd.on&&o.on?"":' style="stroke:var(--border-strong);stroke-width:.8"')+'/>'; } }); });
+    g += links;
+    m.nodes.forEach(function(nd,j){
+      var cx = m.x+nd.c*CELL+5, cy = m.y+nd.r*CELL+5, cls = 'pn tip '+(nd.on?"on":"off"), col = {normal:"--pn-normal",magic:"--pn-magic",rare:"--pn-rare",legendary:"--pn-leg",glyph:"--pn-glyph",gate:"--pn-gate",start:"--pn-gate"}[nd.t]||"--pn-normal";
+      var attrs = ' class="'+cls+'" style="fill:var('+col+')" tabindex="-1" data-tt="'+esc(nd.n||PN_LABEL[nd.t])+'" data-tk="'+esc(PN_LABEL[nd.t]+" · "+(nd.on?"Allocated":"Not taken")+" · Board "+m.ord)+'" data-tx="'+esc(nd.x)+'"';
+      if(nd.t==="normal") g += '<rect'+attrs+' x="'+(cx-2.6)+'" y="'+(cy-2.6)+'" width="5.2" height="5.2" rx=".6"/>';
+      else if(nd.t==="magic") g += '<rect'+attrs+' x="'+(cx-3.4)+'" y="'+(cy-3.4)+'" width="6.8" height="6.8" rx="1"/>';
+      else if(nd.t==="rare") g += '<polygon'+attrs+' points="'+cx+','+(cy-4.8)+' '+(cx+4.8)+','+cy+' '+cx+','+(cy+4.8)+' '+(cx-4.8)+','+cy+'"/>';
+      else if(nd.t==="legendary") g += '<polygon'+attrs+' points="'+[0,1,2,3,4,5,6,7].map(function(k){var a=Math.PI/4*k+Math.PI/8,r=5.2;return (cx+r*Math.cos(a)).toFixed(2)+","+(cy+r*Math.sin(a)).toFixed(2);}).join(" ")+'"/>';
+      else if(nd.t==="glyph") g += '<circle'+attrs+' cx="'+cx+'" cy="'+cy+'" r="4.8"/>';
+      else if(nd.t==="gate") g += '<polygon'+attrs+' points="'+cx+','+(cy-4.5)+' '+(cx+4.5)+','+(cy+3.5)+' '+(cx-4.5)+','+(cy+3.5)+'"/>';
+      else g += '<circle'+attrs+' cx="'+cx+'" cy="'+cy+'" r="4"/>';
+    });
+    g += '</g>';
+  });
+  if(minX>maxX){minX=0;minY=0;maxX=100;maxY=100;}
+  return {svg:'<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Paragon boards"><g id="pz">'+g+'</g></svg>', box:[minX,minY,maxX-minX,maxY-minY]};
+}
+function paragonMap(){
+  var model = parModel(); if(!model.length) return "";
+  var S = parSvg(model); parSvg.last = {model:model, box:S.box};
+  var total = model.reduce(function(a,m){return a+m.points;},0);
+  var chips = model.map(function(m){return '<button type="button" data-fb="'+m.i+'"><b>'+esc(m.ord)+'</b>'+esc(m.b.board)+'</button>';}).join("");
+  var legend = [["--pn-normal","Normal (stats)"],["--pn-magic","Magic"],["--pn-rare","Rare"],["--pn-leg","Legendary"],["--pn-glyph","Glyph socket"],["--pn-gate","Gate"]]
+    .map(function(l){return '<span><i style="background:var('+l[0]+')"></i>'+l[1]+'</span>';}).join("");
+  var missing = model.filter(function(m){return !m.hasLayout;}).length;
+  return '<div class="pmap" id="pmap">'+
+    '<div class="ptools"><button class="btn" type="button" data-pz="in" aria-label="Zoom in">＋</button><button class="btn" type="button" data-pz="out" aria-label="Zoom out">－</button>'+
+    '<button class="btn" type="button" data-pz="fit">Fit</button><button class="btn" type="button" data-pz="only" aria-pressed="false">Taken only</button>'+
+    '<span class="spacer"></span><span class="pcount">'+total+' points</span><button class="btn" type="button" data-pz="full" aria-label="Full screen">⛶</button></div>'+S.svg+'</div>'+
+    '<div class="pboards">'+chips+'</div><div class="plegend">'+legend+'<span>Bright = allocated · faded = not taken</span></div>'+
+    '<p class="phelp">Scroll or pinch to zoom, drag to pan, hover or tap any node to identify it. Tap a board name to jump to it.</p>'+
+    (missing?'<div class="callout">'+missing+' board layout(s) are not in the data yet, so they show as empty frames. The board order below is still accurate.</div>':"");
+}
+function paragonNodeList(){
+  var m = parSvg.last && parSvg.last.model; if(!m) return "";
+  var items = [];
+  m.forEach(function(b){ b.nodes.filter(function(n){return n.on && /rare|legendary|glyph/.test(n.t);}).sort(function(a,c){return PN_ORDER[a.t]-PN_ORDER[c.t];}).forEach(function(n){
+    var col = {rare:"--pn-rare",legendary:"--pn-leg",glyph:"--pn-glyph"}[n.t];
+    items.push('<li><i style="background:var('+col+')"></i><strong>'+esc(n.n)+'</strong> <span class="muted">· '+esc(PN_LABEL[n.t])+' · Board '+esc(b.ord)+'</span></li>');
+  }); });
+  return items.length?'<ul class="pnodes">'+items.join("")+'</ul>':"";
+}
+function initParagon(){
+  var wrap = document.getElementById("pmap"); if(!wrap || !parSvg.last) return;
+  var svg = wrap.querySelector("svg"), gz = svg.querySelector("#pz"), st = {k:1,x:0,y:0}, box = parSvg.last.box, model = parSvg.last.model;
+  function apply(){ gz.setAttribute("transform","translate("+st.x.toFixed(1)+","+st.y.toFixed(1)+") scale("+st.k.toFixed(4)+")"); }
+  function fitTo(b){ var w = svg.clientWidth||600, h = svg.clientHeight||400, pad = 44;
+    st.k = Math.min((w-16)/b[2], (h-pad-10)/b[3]); st.x = (w-b[2]*st.k)/2 - b[0]*st.k; st.y = pad+(h-pad-b[3]*st.k)/2 - b[1]*st.k; apply(); }
+  function fit(){ fitTo(box); setFocus(-1); }
+  function zoomAt(f,px,py){ var k = Math.max(0.15,Math.min(12,st.k*f)); f = k/st.k; st.x = px-(px-st.x)*f; st.y = py-(py-st.y)*f; st.k = k; apply(); }
+  function setFocus(i){ Array.prototype.forEach.call(wrap.parentNode.querySelectorAll("[data-fb]"),function(el){ el.classList.toggle(el.tagName==="rect"?"focus":"on", +el.getAttribute("data-fb")===i); }); }
+  function focusBoard(i){ var m = model[i]; if(!m) return; var W = m.n*10; fitTo([m.x-8,m.y-26,W+16,W+34]); setFocus(i); }
+  fit();
+  var pts = {}, moved = 0, last = null, pinch = null;
+  svg.addEventListener("wheel",function(e){ e.preventDefault(); var r = svg.getBoundingClientRect(); zoomAt(Math.exp(-e.deltaY*(e.deltaMode?0.05:0.0016)),e.clientX-r.left,e.clientY-r.top); hideTip(); },{passive:false});
+  svg.addEventListener("pointerdown",function(e){ if(e.pointerType==="mouse") e.preventDefault(); pts[e.pointerId] = {x:e.clientX,y:e.clientY}; moved = 0; last = {x:e.clientX,y:e.clientY};
+    if(Object.keys(pts).length===2){ var p = Object.keys(pts).map(function(k){return pts[k];}); pinch = Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y); } });
+  svg.addEventListener("pointermove",function(e){ if(!pts[e.pointerId]) return; pts[e.pointerId] = {x:e.clientX,y:e.clientY};
+    var ids = Object.keys(pts);
+    if(ids.length===2 && pinch){ var p = ids.map(function(k){return pts[k];}), d = Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y), r = svg.getBoundingClientRect();
+      zoomAt(d/pinch,(p[0].x+p[1].x)/2-r.left,(p[0].y+p[1].y)/2-r.top); pinch = d; moved += 10; return; }
+    var dx = e.clientX-last.x, dy = e.clientY-last.y; last = {x:e.clientX,y:e.clientY}; moved += Math.abs(dx)+Math.abs(dy);
+    if(moved>4){ if(!wrap.classList.contains("dragging")){ wrap.classList.add("dragging"); try{svg.setPointerCapture(e.pointerId);}catch(_){} hideTip(); } st.x += dx; st.y += dy; apply(); } });
+  function up(e){ delete pts[e.pointerId]; if(Object.keys(pts).length<2) pinch = null; if(!Object.keys(pts).length) wrap.classList.remove("dragging"); }
+  svg.addEventListener("pointerup",up); svg.addEventListener("pointercancel",up);
+  svg.addEventListener("click",function(e){ if(moved>4){ e.stopPropagation(); e.preventDefault(); } },true);
+  wrap.querySelector(".ptools").addEventListener("click",function(e){ var b = e.target.closest("[data-pz]"); if(!b) return; var a = b.getAttribute("data-pz"), w = svg.clientWidth, h = svg.clientHeight;
+    if(a==="in") zoomAt(1.35,w/2,h/2); else if(a==="out") zoomAt(1/1.35,w/2,h/2); else if(a==="fit") fit();
+    else if(a==="only"){ var on = wrap.classList.toggle("only"); b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); }
+    else if(a==="full"){ var f = wrap.classList.toggle("full"); b.classList.toggle("on",f); document.body.style.overflow = f?"hidden":""; setTimeout(fit,30); } });
+  wrap.parentNode.querySelector(".pboards").addEventListener("click",function(e){ var b = e.target.closest("[data-fb]"); if(b) focusBoard(+b.getAttribute("data-fb")); });
+  document.addEventListener("keydown",function esc_(e){ if(e.key==="Escape" && wrap.classList.contains("full")){ wrap.querySelector('[data-pz="full"]').click(); } });
+  window.addEventListener("resize",function(){ if(document.body.contains(svg)) fit(); });
+}
+
+page("paragon","Paragon Board",function(){return has(D.paragon);},function(){
+  var p = D.paragon||{}, out = "";
+  if(has(p.summary)) out += card("Paragon Overview", para(p.summary));
+  if(has(p.boards)){
+    out += card("Paragon Map", paragonMap());
+    var key = paragonNodeList(); if(key) out += card("Key Nodes Taken", key);
+    out += card("Board Order", '<div class="boards">'+arr(p.boards).map(function(b,i){
+    return '<div class="board"><div class="ord">'+esc(b.order||i+1)+'</div><h4>'+esc(b.board)+'</h4>'+
+      (b.glyph?'<div class="row"><span class="k">Glyph</span>'+named('g',b.glyph)+''+(b.glyph_level?' <span class="muted">(lvl '+esc(b.glyph_level)+')</span>':"")+'</div>':"")+
+      (b.legendary_node?'<div class="row"><span class="k">Legendary Node</span>'+named('l',b.legendary_node)+'</div>':"")+
+      (b.attach && typeof b.attach!=="object"?'<div class="row"><span class="k">Attach / Rotation</span>'+fmt(b.attach)+'</div>':"")+
+      (b.attach && typeof b.attach==="object"?'<div class="row"><span class="k">Attach / Rotation</span>'+esc((b.attach.note?b.attach.note+" · ":"")+"Board "+(b.attach.to)+" "+({N:"top",E:"right",W:"left",S:"bottom"}[String(b.attach.dir||"N").toUpperCase().charAt(0)]||"")+" gate"+(b.rotation?", rotated "+b.rotation+"°":""))+'</div>':"")+
+      (b.note?'<div class="row muted">'+fmt(b.note)+'</div>':"")+'</div>';
+    }).join("")+'</div>');
+  }
+  if(has(p.glyph_priority)) out += card("Glyph Leveling Priority", '<ol class="prio">'+arr(p.glyph_priority).map(function(g){return "<li><div>"+fmt(g)+"</div></li>";}).join("")+"</ol>");
+  if(has(p.node_notes)) out += card("Node Pathing Notes", para(p.node_notes));
+  return out;
+});
+page.after = page.after||{}; page.after.paragon = initParagon;
+
+/* ---------- Gear: paper doll with hover cards + compact list ---------- */
+var GEAR_LEFT = /helm|head|chest|body|armou?r|glove|hand|pant|leg|boot|feet/i;
+function gearRec(s){ return arr(s.affixes); }
+function itemCard(s){
+  var rc = rarityCls(s.rarity), ga = arr(s.greater_affixes);
+  return '<div class="icard r-'+(rc||"none")+'"><div class="ik">'+esc(s.slot)+(s.rarity?" · "+esc(s.rarity):"")+'</div><div class="in">'+esc(s.item||"—")+'</div>'+
+    (s.power?'<div class="ip">'+fmtPlain(s.power)+'</div>':"")+
+    (has(s.affixes)?'<div class="ih">Recommended stats (in priority order)</div><ol>'+arr(s.affixes).map(function(a){return '<li'+(ga.indexOf(a)>-1?' class="ga" title="Greater Affix target"':"")+'>'+fmtPlain(a)+'</li>';}).join("")+'</ol>':"")+
+    (has(s.temper)?'<div class="ih">Temper</div><div class="iv">'+arr(s.temper).map(esc).join("<br>")+'</div>':"")+
+    (s.masterwork?'<div class="ih">Masterwork</div><div class="iv">'+fmtPlain(s.masterwork)+'</div>':"")+
+    (s.socket?'<div class="ih">Socket</div><div class="iv">'+fmtPlain(s.socket)+'</div>':"")+
+    (ga.length?'<div class="ih" style="color:var(--muted)">★ = Greater Affix target</div>':"")+'</div>';
+}
+function gearTile(s,i){
+  var rc = rarityCls(s.rarity);
+  return '<button type="button" class="gtile tip r-'+(rc||"none")+'" data-gear="'+i+'" aria-label="'+esc(s.slot+": "+(s.item||""))+'">'+
+    '<span class="gi">'+esc(initials(s.item||s.slot))+'</span><span><span class="gs">'+esc(s.slot)+'</span><span class="gn">'+esc(s.item||"—")+'</span>'+
+    (has(s.affixes)?'<span class="gq">'+esc(arr(s.affixes).slice(0,3).join(" · "))+'</span>':"")+'</span></button>';
+}
+function gearView(){ try{ return localStorage.getItem("sb-gearview")==="compact"?"compact":"visual"; }catch(e){ return "visual"; } }
+function gearBody(mode){
+  var slots = arr((D.gear||{}).slots);
+  if(mode==="compact"){
+    return '<div class="tbl-wrap"><table class="gcompact"><tbody>'+slots.map(function(s){ var rc = rarityCls(s.rarity), ga = arr(s.greater_affixes);
+      return '<tr class="r-'+(rc||"none")+'"><td class="s">'+esc(s.slot)+'</td><td class="n">'+esc(s.item||"—")+'</td><td>'+
+        arr(s.affixes).map(function(a,j){return '<span class="chip'+(ga.indexOf(a)>-1?" ga":"")+'"><b>'+(j+1)+'</b>'+esc(a)+(ga.indexOf(a)>-1?" ★":"")+'</span>';}).join("")+'</td></tr>'; }).join("")+'</tbody></table></div>'+
+      '<p class="phelp">★ = Greater Affix target. Numbers show stat priority on that item.</p>';
+  }
+  var L = [], R = [];
+  slots.forEach(function(s,i){ (GEAR_LEFT.test(s.slot)?L:R).push(gearTile(s,i)); });
+  var C = D._class||{};
+  return '<div class="doll"><div class="dcol">'+L.join("")+'</div><div class="dcenter"><div class="dfig">'+crest(C.crest)+'<span class="dn">'+esc(M["class"]||"")+'</span></div>'+
+    '<div class="gdetail icard-host" id="gdetail"><p class="muted" style="margin:0">Hover an item for its recommended stats, or tap one to pin it here.</p></div></div><div class="dcol">'+R.join("")+'</div></div>';
+}
+function gearSection(){
+  var mode = gearView();
+  return '<div class="gtoggle"><span class="lab'+(mode==="visual"?" cur":"")+'">Visual</span><button type="button" class="switch" id="gswitch" role="switch" aria-checked="'+(mode==="compact")+'" aria-label="Compact view: item names and recommended stats only"></button><span class="lab'+(mode==="compact"?" cur":"")+'">Name + stats only</span></div><div id="gbody">'+gearBody(mode)+'</div>';
+}
+function initGear(){
+  var sw = document.getElementById("gswitch"); if(!sw) return;
+  sw.onclick = function(){ var c = sw.getAttribute("aria-checked")!=="true"; sw.setAttribute("aria-checked",c);
+    try{localStorage.setItem("sb-gearview",c?"compact":"visual");}catch(e){}
+    var labs = sw.parentNode.querySelectorAll(".lab"); labs[0].classList.toggle("cur",!c); labs[1].classList.toggle("cur",c);
+    document.getElementById("gbody").innerHTML = gearBody(c?"compact":"visual"); hideTip(); };
+  document.getElementById("gbody").addEventListener("click",function(e){ var t = e.target.closest("[data-gear]"); if(!t) return;
+    var s = arr((D.gear||{}).slots)[+t.getAttribute("data-gear")], det = document.getElementById("gdetail"); if(!s||!det) return;
+    var was = t.classList.contains("sel");
+    Array.prototype.forEach.call(document.querySelectorAll(".gtile.sel"),function(x){x.classList.remove("sel");});
+    Array.prototype.forEach.call(document.querySelectorAll(".gdetail.inline"),function(x){x.remove();});
+    if(window.innerWidth<=760){ /* phones: open the card right under the tapped item */
+      hideTip(); if(was) return; t.classList.add("sel");
+      var d = document.createElement("div"); d.className = "gdetail inline r-"+(rarityCls(s.rarity)||"none"); d.innerHTML = itemCard(s); t.insertAdjacentElement("afterend",d); return; }
+    t.classList.add("sel"); det.className = "gdetail r-"+(rarityCls(s.rarity)||"none"); det.innerHTML = itemCard(s); });
+}
+
+page("gear","Gear, Aspects & Uniques",function(){return has(D.gear);},function(){
+  var g = D.gear||{}, out = "";
+  if(has(g.slots)) out += card("Gear by Slot", gearSection());
+  if(has(g.aspects)) out += card("Legendary Aspects", table(["Aspect","Slot","Why"],arr(g.aspects).map(function(a){return [''+named('l',a.name)+'',esc(a.slot||""),fmt(a.why||"")];})));
+  if(has(g.uniques)) out += card("Uniques & Mythics", table(["Item","Slot","Priority","Why"],arr(g.uniques).map(function(u){var rc=/myth/i.test(u.priority||u.rarity||"")?"t-myth":"t-uni";return [''+named(rc==="t-myth"?"m":"u",u.name)+'',esc(u.slot||""),esc(u.priority||""),fmt(u.why||"")];})));
+  if(has(g.extra_slots)) out += card("Talisman, Charms & Other Slots", table(["Slot","Item / Effect","Notes"],arr(g.extra_slots).map(function(x){return ['<strong>'+esc(x.slot)+'</strong>',fmt(x.item||""),fmt(x.note||"")];})));
+  return out;
+});
+page.after.gear = initGear;
+
+page("stats","Stats, Tempering & Gems",function(){return has(D.stats);},function(){
+  var s = D.stats||{}, out = "";
+  if(has(s.priority)) out += card("Stat Priority", '<ol class="prio">'+arr(s.priority).map(function(p){return "<li><div><strong>"+fmt(p.stat||p)+"</strong>"+(p.why?'<br><span class="muted">'+fmt(p.why)+"</span>":"")+"</div></li>";}).join("")+"</ol>");
+  if(has(s.breakpoints)) out += card("Breakpoints & Targets", table(["Stat","Target","Note"],arr(s.breakpoints).map(function(b){return ["<strong>"+esc(b.stat)+"</strong>",esc(b.target||""),fmt(b.note||"")];})));
+  if(has(s.tempering)) out += card("Tempering", table(["Slot","Manual","Affix"],arr(s.tempering).map(function(t){return [esc(t.slot),esc(t.manual||""),fmt(t.affix||"")];})));
+  if(has(s.masterworking)) out += card("Masterworking", para(s.masterworking));
+  if(has(s.gems)) out += card("Gems & Sockets", table(["Slot","Gem / Socketable","Why"],arr(s.gems).map(function(x){return [esc(x.slot),fmt(x.gem||""),fmt(x.why||"")];})));
+  return out;
+});
+
+page("season","Seasonal Mechanics",function(){return has(D.seasonal);},function(){
+  var s = D.seasonal||{}, out = "";
+  out += card(s.system_name||"Season System", para(s.summary));
+  arr(s.sections).forEach(function(sec){
+    out += card(sec.title, para(sec.intro) + (has(sec.items)?table(["Choice","Effect / Why"],arr(sec.items).map(function(i){return ['<strong>'+fmt(i.name)+'</strong>',fmt(i.detail||"")];})):""));
+  });
+  return out;
+});
+
+page("systems","Runes, Mercenaries & Systems",function(){return has(D.systems);},function(){
+  var s = D.systems||{}, out = "";
+  if(has(s.runes)) out += card("Runes & Runewords", table(["Runeword / Rune","Recipe","Placement / Why"],arr(s.runes).map(function(r){return [''+named('r',r.name)+'',fmt(r.recipe||""),fmt(r.note||"")];})));
+  if(has(s.mercenary)){ var m=s.mercenary; out += card("Mercenaries", (m.hired?'<p><strong>Hired:</strong> '+fmt(m.hired)+'</p>':"")+(m.reinforcement?'<p><strong>Reinforcement:</strong> '+fmt(m.reinforcement)+'</p>':"")+para(m.notes)); }
+  if(has(s.consumables)) out += card("Elixirs & Consumables", list(s.consumables));
+  arr(s.other).forEach(function(o){ out += card(o.title, para(o.detail) + list(o.items)); });
+  return out;
+});
+
+page("progression","Leveling & Progression",function(){return has(D.progression);},function(){
+  return card("Progression Path",'<div class="timeline">'+arr(D.progression).map(function(p){
+    return '<div class="tl"><h4>'+esc(p.stage)+(p.level_range?' <span class="muted">· '+esc(p.level_range)+'</span>':"")+'</h4>'+para(p.focus)+list(p.changes)+'</div>';
+  }).join("")+'</div>');
+});
+
+/* Leveling hand-off into an endgame build. */
+function guideLink(g, label){
+  if(!g) return "";
+  var href = "../"+String(g).replace(/^\/+/,"")+".html";
+  return '<a class="btn go" data-guide="'+esc(g)+'" href="'+esc(href)+'">'+esc(label||"Open guide")+' ▶</a>';
+}
+page("transition","Endgame Transition",function(){return has(D.transition);},function(){
+  var t = D.transition||{}, to = t.to||{}, out = "";
+  out += card("Hand-off", '<div class="handoff"><div class="end"><span class="k">From</span><span class="v">'+esc(t.from||M.build_name||"Leveling build")+'</span></div>'+
+    '<div class="arrow">➜</div><div class="end"><span class="k">Into · '+esc(to.purpose||"Endgame")+'</span><span class="v">'+esc(to.build_name||"Recommended endgame build")+'</span>'+
+    (to.guide?'<div>'+guideLink(to.guide,"Open endgame guide")+'</div>':"")+'</div></div>'+
+    (t.when?'<div class="callout gold"><strong>Swap when:</strong> '+fmt(t.when)+'</div>':"")+para(t.summary));
+  if(has(t.steps)) out += card("Respec Steps", '<ol class="steps">'+arr(t.steps).map(function(r){return "<li><strong>"+fmt(r.action||r)+"</strong>"+(r.detail?"<br>"+fmt(r.detail):"")+"</li>";}).join("")+"</ol>");
+  if(has(t.keep)) out += card("Keep from Leveling", list(t.keep));
+  if(has(t.alternatives)) out += card("Other Endgame Paths", table(["Build","Focus","Why"],arr(t.alternatives).map(function(a){
+    return ['<strong>'+esc(a.build_name)+'</strong>'+(a.guide?'<br>'+guideLink(a.guide,"Open"):""),esc(a.purpose||""),fmt(a.why||"")];})));
+  return out;
+});
+
+page("variants","Variants & Swaps",function(){return has(D.variants);},function(){
+  return arr(D.variants).map(function(v){ return card(v.name, (v.purpose?'<p class="muted"><strong>Use for:</strong> '+fmt(v.purpose)+'</p>':"")+list(v.swaps)); }).join("");
+});
+
+page("sources","Sources & Notes",function(){return has(D.sources)||has(D.confidence_notes);},function(){
+  var out = "";
+  if(has(D.confidence_notes)) out += card("Verification Notes",'<div class="callout">'+list(D.confidence_notes)+'</div>');
+  if(has(D.sources)) out += card("Sources", '<ul>'+arr(D.sources).map(function(s){return '<li>'+(s.url?'<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.title||s.url)+'</a>':esc(s.title))+(s.accessed?' <span class="muted">· '+esc(s.accessed)+'</span>':"")+(s.note?' <span class="muted">· '+fmt(s.note)+'</span>':"")+'</li>';}).join("")+'</ul>');
+  return out;
+});
+
+P = P.filter(function(p){ return p.test(); });
+
+/* ---------- router ---------- */
+var toc = document.getElementById("toc"), main = document.getElementById("page");
+function current(){ var h = (location.hash||"").replace(/^#\/?/,"").split("/")[0]; return P.some(function(p){return p.id===h;})?h:P[0].id; }
+function roman(n){ return ["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"][n]||String(n+1); }
+function renderToc(active){
+  toc.innerHTML = P.map(function(p,i){
+    return '<li class="'+(p.id===active?"active":"")+'"><a href="#/'+p.id+'"><span class="num">'+roman(i)+'</span>'+esc(p.title)+'</a>'+(p.id===active?'<ul class="subtoc" id="subtoc"></ul>':"")+'</li>';
+  }).join("");
+}
+function go(){
+  var id = current(), idx = P.findIndex(function(p){return p.id===id;}), pg = P[idx];
+  renderToc(id);
+  var prev = P[idx-1], next = P[idx+1];
+  main.innerHTML = '<div class="page-title"><span class="num">'+roman(idx)+'</span><h2>'+esc(pg.title)+'</h2></div>' + pg.render() +
+    '<nav class="pager">'+(prev?'<a href="#/'+prev.id+'"><span class="d">◀ Previous</span><span class="n">'+esc(prev.title)+'</span></a>':'<span></span>')+
+    (next?'<a class="next" href="#/'+next.id+'"><span class="d">Next ▶</span><span class="n">'+esc(next.title)+'</span></a>':'<span></span>')+'</nav>';
+  if(page.after && page.after[id]) page.after[id]();
+  var sub = document.getElementById("subtoc");
+  if(sub){ sub.innerHTML = Array.prototype.map.call(main.querySelectorAll("[data-toc]"),function(el){ return '<li><a href="#/'+id+'/'+el.id+'" data-target="'+el.id+'">'+esc(el.getAttribute("data-toc"))+'</a></li>'; }).join(""); }
+  var anchor = (location.hash||"").split("/")[2];
+  var el = anchor && document.getElementById(anchor);
+  if(el) el.scrollIntoView();
+  else if(idx>0 && go.started) main.scrollIntoView();
+  else window.scrollTo(0,0);
+  go.started = true;
+  document.body.classList.remove("menu-open");
+  document.title = pg.title+" · "+(M.build_name||"Build Guide");
+}
+window.addEventListener("hashchange",go);
+document.getElementById("menuBtn").onclick=function(){document.body.classList.toggle("menu-open");};
+document.getElementById("scrim").onclick=function(){document.body.classList.remove("menu-open");};
+/* Inside the app viewer the app's navigation bar replaces this top bar: it sends commands here. */
+var EMBEDDED = window.parent && window.parent !== window;
+if(EMBEDDED){
+  document.documentElement.classList.add("embedded");
+  window.addEventListener("message",function(e){
+    var d = e.data || {};
+    if(d.type!=="sb-cmd") return;
+    if(d.cmd==="index") document.body.classList.toggle("menu-open");
+    else if(d.cmd==="theme" && (d.theme==="light"||d.theme==="dark")) document.documentElement.setAttribute("data-theme",d.theme);
+    else if(d.cmd==="home") location.hash = "#/"+P[0].id;
+  });
+  try{ window.parent.postMessage({type:"sb-guide-ready", season:M.season||"", patch:M.patch||""},"*"); }catch(e){}
+}
+document.getElementById("themeBtn").onclick=function(){
+  var r=document.documentElement, cur=r.getAttribute("data-theme");
+  var nextT = cur==="light" ? "dark" : "light";
+  r.setAttribute("data-theme",nextT); try{localStorage.setItem("sb-theme",nextT);}catch(e){}
+};
+try{ var saved=localStorage.getItem("sb-theme"); if(saved && !EMBEDDED) document.documentElement.setAttribute("data-theme",saved); }catch(e){}
+/* ---------- tooltips (hover on desktop, tap on touch) ---------- */
+var box = document.createElement("div"); box.id="tipbox"; box.setAttribute("role","tooltip"); document.body.appendChild(box);
+var tipEl = null;
+function showTip(el){
+  var h = "";
+  if(el.hasAttribute("data-gear")){ var gs = arr((D.gear||{}).slots)[+el.getAttribute("data-gear")]; if(gs) h = itemCard(gs); }
+  else if(el.hasAttribute("data-tt")){ h = '<span class="tk">'+esc(el.getAttribute("data-tk")||"")+'</span><span class="tt">'+esc(el.getAttribute("data-tt"))+'</span>'+fmtPlain(el.getAttribute("data-tx")||""); }
+  else {
+    var name = el.getAttribute("data-tip"), t = tipFor(name); if(!t) return;
+    var cls = Array.prototype.filter.call(el.classList,function(c){return c.indexOf("t-")===0;})[0]||"";
+    h = '<span class="tk">'+esc(t.kind||el.getAttribute("data-kind")||"")+'</span><span class="tt '+cls+'">'+esc(t.title||name)+'</span>'+fmtPlain(t.text||"");
+  }
+  if(!h) return;
+  tipEl = el;
+  box.classList.toggle("wide", el.hasAttribute("data-gear"));
+  box.innerHTML = h;
+  box.classList.add("on");
+  var r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+  var x = Math.min(Math.max(8, r.left + r.width/2 - bw/2), window.innerWidth - bw - 8);
+  var y = r.top - bh - 8; if(y < 8) y = r.bottom + 8;
+  if(y + bh > window.innerHeight - 8) y = Math.max(8, window.innerHeight - bh - 8);
+  box.style.left = x+"px"; box.style.top = y+"px";
+}
+function hideTip(){ tipEl = null; box.classList.remove("on"); }
+function fmtPlain(s){ return esc(s).replace(/\{([ulmrsgy]):([^{}]+)\}/g,function(_,k,v){return '<span class="'+TOK[k]+'">'+v+'</span>';}).replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>"); }
+document.addEventListener("mouseover",function(e){ var el = e.target.closest && e.target.closest(".tip"); if(el && el!==tipEl) showTip(el); else if(!el && tipEl) hideTip(); });
+document.addEventListener("focusin",function(e){ var el = e.target.closest && e.target.closest(".tip"); if(el) showTip(el); });
+document.addEventListener("focusout",hideTip);
+document.addEventListener("click",function(e){
+  var el = e.target.closest && e.target.closest(".tip");
+  if(el){ if(el.hasAttribute("data-gear") && window.innerWidth<=760){ hideTip(); return; } if(el===tipEl) hideTip(); else showTip(el); return; }
+  if(tipEl) hideTip();
+  /* In-page links: handled here so they also work when the app shows the guide in a srcdoc
+     frame, where a bare "#/..." href resolves against the app's URL and blanks the frame. */
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if(a && !a.hasAttribute("data-guide")){ e.preventDefault(); var h = a.getAttribute("href"); if(location.hash === h) go(); else location.hash = h; return; }
+  var g = e.target.closest && e.target.closest("[data-guide]");
+  if(g && window.parent && window.parent!==window){ e.preventDefault(); window.parent.postMessage({type:"sb-open-guide", id:g.getAttribute("data-guide")},"*"); }
+});
+window.addEventListener("scroll",hideTip,{passive:true});
+
+go();
+})();
+</script>
+</body>
+</html>
