@@ -65,6 +65,136 @@
         "action": "Use {s:Example Generator} to build resource",
         "detail": "Placeholder step."
       }
+    ],
+    "tree": [
+      {
+        "category": "Basic",
+        "skills": [
+          {
+            "name": "Example Generator",
+            "max": 5
+          },
+          {
+            "name": "Example Strike",
+            "max": 5
+          }
+        ]
+      },
+      {
+        "category": "Core",
+        "skills": [
+          {
+            "name": "Example Spender",
+            "max": 5
+          },
+          {
+            "name": "Example Barrage",
+            "max": 5
+          }
+        ]
+      },
+      {
+        "category": "Defensive",
+        "skills": [
+          {
+            "name": "Example Ward",
+            "max": 5
+          }
+        ]
+      },
+      {
+        "category": "Ultimate",
+        "skills": [
+          {
+            "name": "Example Ultimate",
+            "max": 5
+          }
+        ]
+      }
+    ],
+    "level_plan": [
+      {
+        "level": 2,
+        "skill": "Example Generator"
+      },
+      {
+        "level": 3,
+        "skill": "Example Spender"
+      },
+      {
+        "level": 4,
+        "skill": "Example Spender"
+      },
+      {
+        "level": 5,
+        "skill": "Example Generator",
+        "pick": "Modifier: Enhanced (placeholder)"
+      },
+      {
+        "level": 6,
+        "skill": "Example Spender"
+      },
+      {
+        "level": 7,
+        "skill": "Example Ward"
+      },
+      {
+        "level": 8,
+        "skill": "Example Spender",
+        "pick": "Modifier: Empowered (placeholder)"
+      },
+      {
+        "level": 9,
+        "skill": "Example Spender"
+      },
+      {
+        "level": 10,
+        "skill": "Example Ward",
+        "pick": "Modifier: Hardened (placeholder)"
+      },
+      {
+        "level": 11,
+        "skill": "Example Generator"
+      },
+      {
+        "level": 12,
+        "skill": "Example Ward"
+      },
+      {
+        "level": 13,
+        "skill": "Example Spender",
+        "pick": "Variant: Example Variant (placeholder)"
+      },
+      {
+        "level": 14,
+        "skill": "Example Generator"
+      },
+      {
+        "level": 15,
+        "skill": "Example Ultimate"
+      },
+      {
+        "level": 16,
+        "skill": "Example Ultimate",
+        "pick": "Modifier: Prime (placeholder)"
+      },
+      {
+        "level": 17,
+        "skill": "Example Generator"
+      },
+      {
+        "level": 18,
+        "skill": "Example Ward"
+      },
+      {
+        "level": 19,
+        "skill": "Example Ultimate"
+      },
+      {
+        "level": 20,
+        "skill": "Example Ultimate",
+        "pick": "Variant: Supreme (placeholder)"
+      }
     ]
   },
   "gear": {

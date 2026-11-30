@@ -14,6 +14,7 @@ missing sections, injects class banner data and the shared tooltip glossary, and
 self-contained HTML file built from assets/template.html.
 """
 import html
+import base64
 import json
 import re
 import sys
@@ -22,6 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = ROOT / "assets" / "template.html"
 CLASSES = ROOT / "assets" / "classes.json"
+LOGO = ROOT / "assets" / "d4-logo.png"  # Diablo IV logo (Blizzard trademark), shown top-left
 GLOSSARY = ROOT / "assets" / "glossary.json"
 CRESTS = ROOT / "assets" / "crests.json"
 PARAGON_DIR = ROOT / "assets" / "paragon"
@@ -204,7 +206,9 @@ def render(data):
     meta = data["meta"]
     title = f"{meta['build_name']} · {meta['class']} · {meta['season']}"
     tpl = TEMPLATE.read_text(encoding="utf-8")
-    return tpl.replace("__TITLE__", html.escape(title)).replace("__BUILD_DATA__", payload)
+    logo = "data:image/png;base64," + base64.b64encode(LOGO.read_bytes()).decode() if LOGO.exists() else ""
+    return (tpl.replace("__TITLE__", html.escape(title)).replace("__D4_LOGO__", logo)
+               .replace("__BUILD_DATA__", payload))
 
 
 def guide_id(data):
