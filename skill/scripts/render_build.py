@@ -121,7 +121,16 @@ def validate(d):
             errors.append("purpose is Leveling but transition.to.build_name is missing "
                           "(leveling guides must end with an endgame hand-off)")
     srcs = " ".join(str(s.get("url", "")) for s in d.get("sources") or [])
-    if not any(site in srcs for site in ("maxroll.gg", "mobalytics.gg", "d4builds.gg")):
+    if meta.get("ai_crafted"):
+        # AI-crafted guides come from game data and the theorycraft engine, not meta guides:
+        # they must say how they were made and what the model could not check.
+        if not d.get("confidence_notes"):
+            errors.append("meta.ai_crafted guides need confidence_notes (the engine's assumptions and blind spots)")
+        if not meta.get("theorycraft"):
+            warnings.append("meta.theorycraft missing: record the engine version, assumptions and scores")
+        if "d4data" not in srcs:
+            warnings.append("ai_crafted guide does not cite the game data source (DiabloTools/d4data)")
+    elif not any(site in srcs for site in ("maxroll.gg", "mobalytics.gg", "d4builds.gg")):
         warnings.append("sources cite none of maxroll.gg, mobalytics.gg or d4builds.gg; cross-check against at least one")
 
     glossary = {k.lower() for k in load_json(GLOSSARY) if not k.startswith("_")}
@@ -288,6 +297,7 @@ def index_entry(data, gid):
         "keywords": skills + uniques,
         "transition_to": (t.get("to") or {}).get("guide"),
         "demo": bool(meta.get("demo")),
+        "ai_crafted": bool(meta.get("ai_crafted")),
     }
 
 

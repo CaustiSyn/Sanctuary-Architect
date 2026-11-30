@@ -1,0 +1,7139 @@
+{
+ "patch": "3.2.4.74043",
+ "season_number": 16,
+ "generated": "2026-11-30",
+ "source": "Diablo IV game data via DiabloTools/d4data (https://github.com/DiabloTools/d4data)",
+ "copyright": "Skill, item and glyph names, numbers and descriptions are game data (c) Blizzard Entertainment, Inc. Not covered by the Sanctuary Architect licence.",
+ "values_note": "Values are at max legendary rank / top unique roll, base character (no gear bonuses). '#' marks a value the export does not carry (server-side or a payload).",
+ "class": "Warlock",
+ "tag_vocabulary": [
+  "Warlock SigilOfSubversion",
+  "Warlock MastermindDemon",
+  "Warlock ProfaneSentinel",
+  "Warlock TorturedWretch",
+  "Warlock FiendOfAbaddon",
+  "Warlock InfernalBreath",
+  "Warlock SigilOfSummons",
+  "Warlock BlazingScream",
+  "Warlock VanguardDemon",
+  "Warlock Metamorphosis",
+  "Warlock HellFracture",
+  "Warlock SigilOfChaos",
+  "Warlock UmbralChains",
+  "Warlock TyrantsGrasp",
+  "Warlock HellionSting",
+  "Warlock WallOfAgony",
+  "Warlock TerrorSwarm",
+  "Warlock Bombardment",
+  "Warlock LegionDemon",
+  "Warlock DarkPrison",
+  "Warlock NetherStep",
+  "Warlock Apocalypse",
+  "Warlock DreadClaws",
+  "Warlock CmdFallen",
+  "Damage Over Time",
+  "Crackling Energy",
+  "Corpse & Macabre",
+  "Warlock LavaBomb",
+  "Warlock Rampage",
+  "Weapon Mastery",
+  "Shapeshifting",
+  "Greater Demon",
+  "Warlock Doom",
+  "ShardCommand",
+  "Enchantments",
+  "Shadow Clone",
+  "Lesser Demon",
+  "Non-Physical",
+  "Enchantment",
+  "Dust Devils",
+  "Conjuration",
+  "Earthquakes",
+  "Spirit Hall",
+  "Earthquake",
+  "Companions",
+  "Ice Spikes",
+  "Dust Devil",
+  "Juggernaut",
+  "Subterfuge",
+  "Demonology",
+  "Lucky Hit",
+  "Archfiend",
+  "Summoning",
+  "Defensive",
+  "Ice Spike",
+  "Elemental",
+  "Poisoning",
+  "Pyromancy",
+  "Lightning",
+  "Companion",
+  "Imbuement",
+  "Brawling",
+  "Bleeding",
+  "Mobility",
+  "Werewolf",
+  "Hellfire",
+  "Skeleton",
+  "Familiar",
+  "Skeletal",
+  "Grenades",
+  "Ultimate",
+  "Werebear",
+  "Physical",
+  "Minions",
+  "Lunatic",
+  "Mastery",
+  "Justice",
+  "Potency",
+  "Burning",
+  "Macabre",
+  "Arbiter",
+  "Grenade",
+  "Agility",
+  "Poison",
+  "Recast",
+  "Seeker",
+  "Minion",
+  "Zealot",
+  "Shadow",
+  "Occult",
+  "Thorns",
+  "Fallen",
+  "Auras",
+  "Traps",
+  "Abyss",
+  "Basic",
+  "Shout",
+  "Focus",
+  "Golem",
+  "Wrath",
+  "Shock",
+  "Hydra",
+  "Curse",
+  "Frost",
+  "Valor",
+  "Holy",
+  "Cold",
+  "Trap",
+  "Core",
+  "Fire",
+  "Aura"
+ ],
+ "skills": [
+  {
+   "id": "Warlock_Summon_Lunatic",
+   "name": "Command Fallen",
+   "level_req": 0,
+   "category": "Basic",
+   "tags": [
+    "Demonology",
+    "Lesser Demon",
+    "Warlock CmdFallen",
+    "Summoning"
+   ],
+   "damage_type": "Physical",
+   "coeff": 0.8,
+   "cooldown": 0,
+   "cost": 0,
+   "charges": 0,
+   "channelled": false,
+   "basic": true,
+   "text": "Summon a Fallen Lunatic that charges your target and explodes, dealing # damage.",
+   "mods": [
+    {
+     "id": 0,
+     "name": "Mega Lunatic",
+     "text": "Command Fallen summons a Mega Lunatic which deals # damage and bursts into 3 Mini Lunatics which each deal # damage.",
+     "effects": [],
+     "slot": "A",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 1,
+     "name": "Meat Shields",
+     "text": "Command Fallen becomes a Hellfire Skill and passively summons a Lunatic every # |4second:seconds; that follows you around and detonates when enemies get close, up to 5 Lunatics. Summon rate is based on your Attack Speed.",
+     "effects": [],
+     "slot": "B",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 3,
+     "name": "Fallen Rush",
+     "text": "Command Fallen is also an Abyss Skill and now summons up to 3 Fallen Grunts for 30 seconds which deal # damage and generate 10 Wrath per hit. Recasting while all are active will direct them to move or target on your command.",
+     "effects": [],
+     "slot": "C",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 5,
+     "name": "Damage Per Demon",
+     "text": "Command Fallen deals ×1% increased damage for every Demon you have active, up to ×20%.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.01,
+       "chance": null,
+       "mult": true,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Command Fallen"
+       ],
+       "tags": [
+        "Fallen"
+       ],
+       "text": "Command Fallen deals ×1% increased damage for every Demon you have active, up to ×20%."
+      }
+     ],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 7,
+     "name": "Wrath",
+     "text": "Command Fallen generates 1 additional Wrath for every Demon or Enemy you have killed in the last 2 seconds, up to 5 additional Wrath.",
+     "effects": [],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 9,
+     "name": "Lifetime Damage",
+     "text": "Your Demons summoned by Command Fallen deal ×8% increased damage for every second they are alive, up to ×30%.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.08,
+       "chance": null,
+       "mult": true,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Command Fallen"
+       ],
+       "tags": [
+        "Fallen"
+       ],
+       "text": "Your Demons summoned by Command Fallen deal ×8% increased damage for every second they are alive, up to ×30%."
+      }
+     ],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 0
+    },
+    {
+     "id": 11,
+     "name": "Dominance",
+     "text": "Every 15 times you hit enemies with Command Fallen you gain 1 Dominance.",
+     "effects": [],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 0
+    }
+   ],
+   "unlock_level": 0,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Warlock_BrimstoneOrb",
+   "name": "Molten Bomb",
+   "level_req": 0,
+   "category": "Basic",
+   "tags": [
+    "Occult",
+    "Hellfire",
+    "Warlock LavaBomb"
+   ],
+   "damage_type": "Fire",
+   "coeff": 0.75,
+   "cooldown": 0,
+   "cost": 0,
+   "charges": 0,
+   "channelled": false,
+   "basic": true,
+   "text": "Lob molten lava at an enemy, dealing # damage in a small area.",
+   "mods": [
+    {
+     "id": 5,
+     "name": "Brimstone Mortar",
+     "text": "Molten Bomb creates a Brimstone at the impact location which deals # damage when it explodes.",
+     "effects": [],
+     "slot": "A",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 7,
+     "name": "Demon Turret",
+     "text": "Molten Bomb becomes a Demonology Summon Skill and creates a turret demon on impact for 5 seconds that spits lava at surrounding enemies, each dealing # damage. You can have up to 6 turrets active at a once.",
+     "effects": [],
+     "slot": "B",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 9,
+     "name": "Cluster Bomb",
+     "text": "Molten Bomb becomes an Abyss Skill and now lobs a cluster of 6 smaller shadow orbs which each deal # damage. Casting another Molten Bomb splits the previous cluster midflight into a wider impact. If the cluster is not split it instead creates a shadow zone for 7 seconds that grants 4 stacks of Shadowform every second.",
+     "effects": [],
+     "slot": "C",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 13,
+     "name": "Ranged Damage",
+     "text": "Molten Bomb deals up to ×39.6% increased damage based on how far it travels.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": true,
+       "value": 0.396,
+       "chance": null,
+       "mult": true,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Molten Bomb"
+       ],
+       "tags": [],
+       "text": "Molten Bomb deals up to ×39.6% increased damage based on how far it travels."
+      }
+     ],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 14,
+     "name": "Wrath",
+     "text": "Molten Bomb generates 1 additional Wrath on each impact.",
+     "effects": [],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 15,
+     "name": "Knock Down",
+     "text": "Molten Bomb has a 15% chance to Knock Down enemies for 2 seconds. When Molten Bomb is empowered by Volatility this chance is increased to 100%. Can occur once every 4 seconds per enemy.",
+     "effects": [],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 0
+    },
+    {
+     "id": 16,
+     "name": "Area Bonus",
+     "text": "Molten Bomb's impact area is increased by 30% and does ×30% increased damage to enemies at its center.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.3,
+       "chance": null,
+       "mult": true,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Molten Bomb"
+       ],
+       "tags": [],
+       "text": "Molten Bomb's impact area is increased by 30% and does ×30% increased damage to enemies at its center."
+      }
+     ],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 0
+    }
+   ],
+   "unlock_level": 0,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Warlock_HexCast",
+   "name": "Doom",
+   "level_req": 0,
+   "category": "Basic",
+   "tags": [
+    "Occult",
+    "Abyss",
+    "Warlock Doom"
+   ],
+   "damage_type": "Shadow",
+   "coeff": 0.5,
+   "cooldown": 0,
+   "cost": 0,
+   "charges": 0,
+   "channelled": false,
+   "basic": true,
+   "text": "Burst a sigil on your enemies, Hexing them and dealing # damage.",
+   "mods": [
+    {
+     "id": 8,
+     "name": "Contagion",
+     "text": "Whenever you kill a Hexed enemy, Doom spreads the Hex to another enemy and deals # damage to them.",
+     "effects": [],
+     "slot": "A",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 9,
+     "name": "Jailer",
+     "text": "Doom is cast at range on the ground, leaving behind a mark that Tethers your Primary Target and Hexes enemies within for 6 seconds.",
+     "effects": [],
+     "slot": "B",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 10,
+     "name": "Doomfire Ritual",
+     "text": "Doom becomes a Hellfire Skill and your Hex is applied with Maximum Stacks for 15 seconds but you can only have one Hexed target at a time. When Hex expires or is removed, Doom deals # damage split amongst all enemies in the area as a Sigil Skill.",
+     "effects": [],
+     "slot": "C",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 14,
+     "name": "Damage",
+     "text": "Doom deals ×2% increased damage to enemies for each second they have been Hexed, up to ×200%.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.02,
+       "chance": null,
+       "mult": true,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Doom"
+       ],
+       "tags": [],
+       "text": "Doom deals ×2% increased damage to enemies for each second they have been Hexed, up to ×200%."
+      }
+     ],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 15,
+     "name": "Wrath",
+     "text": "Doom generates 1 Wrath every 2 seconds for each Hexed enemy.",
+     "effects": [],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 16,
+     "name": "Assimilation",
+     "text": "Casting Doom against a Vulnerable, Weakened, or Slowed enemy assimilates the effects, causing Doom to also apply those effects for 3 seconds.",
+     "effects": [],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 0
+    },
+    {
+     "id": 17,
+     "name": "Echo",
+     "text": "Casting Doom echoes 10% of its damage to all Nearby Hexed enemies.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.1,
+       "chance": null,
+       "mult": false,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Doom"
+       ],
+       "tags": [],
+       "text": "Casting Doom echoes 10% of its damage to all Nearby Hexed enemies."
+      }
+     ],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 0
+    }
+   ],
+   "unlock_level": 0,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Warlock_TailWhip",
+   "name": "Hellion Sting",
+   "level_req": 0,
+   "category": "Basic",
+   "tags": [
+    "Demonology",
+    "Warlock HellionSting",
+    "Lesser Demon"
+   ],
+   "damage_type": "Physical",
+   "coeff": 0.6,
+   "cooldown": 0,
+   "cost": 0,
+   "charges": 0,
+   "channelled": false,
+   "basic": true,
+   "text": "Whip a demon tail forward, dealing # damage with a 5% chance to Eviscerate enemies for # damage.",
+   "mods": [
+    {
+     "id": 6,
+     "name": "Multi-Strike",
+     "text": "Casting Hellion Sting within 1.5 seconds of the last will increase the number of strikes, up to 2 total hits per cast.",
+     "effects": [],
+     "slot": "A",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 7,
+     "name": "Tail Spikes",
+     "text": "Hellion Sting launches a wave of spikes forward a long distance dealing # damage per hit.",
+     "effects": [],
+     "slot": "B",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 8,
+     "name": "Demonic Swipe",
+     "text": "Hellion Sting becomes a Greater Demon Hellfire Archfiend Skill and its 4th attack transforms you into Demonform, cleaving a wide area for # damage.",
+     "effects": [],
+     "slot": "C",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 9,
+     "name": "Damage",
+     "text": "Hellion Sting deals ×50% increased damage to enemies for 3 seconds after you first strike them with it.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.5,
+       "chance": null,
+       "mult": true,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Hellion Sting"
+       ],
+       "tags": [],
+       "text": "Hellion Sting deals ×50% increased damage to enemies for 3 seconds after you first strike them with it."
+      }
+     ],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 10,
+     "name": "Wrath",
+     "text": "Casting Hellion Sting increases your Wrath Regeneration by 10% for 3 seconds, up to 30%.",
+     "effects": [],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 11,
+     "name": "Eviscerate",
+     "text": "Hellion Sting has ×40% increased Eviscerate chance against your primary target.",
+     "effects": [],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 0
+    },
+    {
+     "id": 12,
+     "name": "Fortify",
+     "text": "When you strike an Eviscerated enemy with Hellion Sting you are Fortified for 1% Maximum Life (#).",
+     "effects": [
+      {
+       "kind": "max_life",
+       "up_to": false,
+       "value": 0.01,
+       "chance": null,
+       "mult": false,
+       "conditional": true,
+       "conditions": [
+        "fortified"
+       ],
+       "skills": [
+        "Hellion Sting"
+       ],
+       "tags": [],
+       "text": "When you strike an Eviscerated enemy with Hellion Sting you are Fortified for 1% Maximum Life (#)."
+      }
+     ],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 0
+    }
+   ],
+   "unlock_level": 0,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Warlock_DemonicBombard",
+   "name": "Bombardment",
+   "level_req": 0,
+   "category": "Core",
+   "tags": [
+    "Demonology",
+    "Lesser Demon",
+    "Warlock Bombardment",
+    "Summoning"
+   ],
+   "damage_type": "Physical",
+   "coeff": 0.55,
+   "cooldown": 0,
+   "cost": 30.0,
+   "charges": 0,
+   "channelled": false,
+   "basic": false,
+   "text": "Smash down 4 demons into the ground, each dealing # damage.",
+   "mods": [
+    {
+     "id": 5,
+     "name": "Brutality",
+     "text": "Each cast of Bombardment within 3 seconds of the last calls down more demons, up to 4 additional.",
+     "effects": [],
+     "slot": "A",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 6,
+     "name": "Demon Mangler",
+     "text": "Each Bombardment impact now has a 40% chance to leave behind mutilated demons for 8 seconds that attack surrounding enemies, dealing # damage.",
+     "effects": [],
+     "slot": "B",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 7,
+     "name": "Endless Barrage",
+     "text": "Bombardment becomes a Hellfire Skill and now only slams down demons randomly around yourself but demons continue to rain down around you for 10 seconds afterward. This effect can stack up to 5 times.",
+     "effects": [],
+     "slot": "C",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 11,
+     "name": "Damage",
+     "text": "Each cast of Bombardment deals 5% increased damage to each enemy per hit.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.05,
+       "chance": null,
+       "mult": false,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Bombardment"
+       ],
+       "tags": [],
+       "text": "Each cast of Bombardment deals 5% increased damage to each enemy per hit."
+      }
+     ],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 12,
+     "name": "Additional Demon",
+     "text": "Bombardment throws 1 additional demon.",
+     "effects": [],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 13,
+     "name": "Telekinesis ",
+     "text": "Each time Bombardment throws a demon it has a 100% chance to also throw a surrounding Lesser Demon at your target location.",
+     "effects": [],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 0
+    },
+    {
+     "id": 14,
+     "name": "Focused Target",
+     "text": "Bombardment's chaotic spread is reduced by 300% and it deals 30% increased damage when only hitting a single enemy.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.3,
+       "chance": null,
+       "mult": false,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Bombardment"
+       ],
+       "tags": [],
+       "text": "Bombardment's chaotic spread is reduced by 300% and it deals 30% increased damage when only hitting a single enemy."
+      }
+     ],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 0
+    }
+   ],
+   "unlock_level": 0,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Warlock_Fissure",
+   "name": "Hell Fracture",
+   "level_req": 0,
+   "category": "Core",
+   "tags": [
+    "Occult",
+    "Hellfire",
+    "Warlock HellFracture"
+   ],
+   "damage_type": "Fire",
+   "coeff": 0.8,
+   "cooldown": 0,
+   "cost": 35.0,
+   "charges": 0,
+   "channelled": false,
+   "basic": false,
+   "text": "Summon the fires of hell to fracture the ground, dealing # damage to enemies in the area. \n\nThe fractures remain for 15 seconds and explode up to 2 more times when you cast Hell Fracture again.",
+   "mods": [
+    {
+     "id": 0,
+     "name": "Lava Fissures",
+     "text": "Hell Fracture creates lava fissures between each fracture which burst for # damage.",
+     "effects": [],
+     "slot": "A",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 2,
+     "name": "Eruption",
+     "text": "Hell Fracture no longer explodes with each cast and instead creates 3 smaller fractures in front of you that erupt into 5 Brimstones when you enter. Each Brimstone deals # damage when it explodes.",
+     "effects": [],
+     "slot": "B",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 3,
+     "name": "Ruptured Abyss",
+     "text": "Hell Fracture becomes an Abyss Skill and now reaches to the abyss, dealing # damage and Pulling Hexed enemies inwards.",
+     "effects": [],
+     "slot": "C",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 4,
+     "name": "Volatility",
+     "text": "Standing within a Hell Fracture explosion grants you Volatility for 3 seconds.",
+     "effects": [],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 5,
+     "name": "Cost Reduction",
+     "text": "Casting Hell Fracture reduces its cost by 25% until you Cast a different Skill.",
+     "effects": [
+      {
+       "kind": "resource_cost",
+       "up_to": false,
+       "value": 0.25,
+       "chance": null,
+       "mult": false,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Hell Fracture"
+       ],
+       "tags": [],
+       "text": "Casting Hell Fracture reduces its cost by 25% until you Cast a different Skill."
+      }
+     ],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 6,
+     "name": "Ramp Up",
+     "text": "Casting a Basic Skill increases the damage of your next Hell Fracture by ×40% but also increases the Cost by 25%, up to 4 times.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.4,
+       "chance": null,
+       "mult": true,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Hell Fracture"
+       ],
+       "tags": [
+        "Basic"
+       ],
+       "text": "Casting a Basic Skill increases the damage of your next Hell Fracture by ×40% but also increases the Cost by 25%, up to 4 times."
+      },
+      {
+       "kind": "resource_cost",
+       "up_to": false,
+       "value": -0.25,
+       "chance": null,
+       "mult": false,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Hell Fracture"
+       ],
+       "tags": [
+        "Basic"
+       ],
+       "text": "Casting a Basic Skill increases the damage of your next Hell Fracture by ×40% but also increases the Cost by 25%, up to 4 times."
+      }
+     ],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 0
+    },
+    {
+     "id": 7,
+     "name": "Additional Fracture",
+     "text": "Hell Fracture explodes 1 additional time.",
+     "effects": [],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 0
+    }
+   ],
+   "unlock_level": 0,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Warlock_ChainLash",
+   "name": "Umbral Chains",
+   "level_req": 0,
+   "category": "Core",
+   "tags": [
+    "Occult",
+    "Abyss",
+    "Warlock UmbralChains"
+   ],
+   "damage_type": "Shadow",
+   "coeff": 0.8,
+   "cooldown": 0,
+   "cost": 35.0,
+   "charges": 0,
+   "channelled": false,
+   "basic": false,
+   "text": "Send forth a shadowy chain, dealing # damage along the way and linking up to 2 enemies for 5 seconds. Enemies caught in the chain are Slowed by 30% and take # damage per second.",
+   "mods": [
+    {
+     "id": 5,
+     "name": "Chain Burst",
+     "text": "Umbral Chains explodes for # damage when stretched to its maximum or when it expires. If this happens early then any damage the chain would have done is added.",
+     "effects": [],
+     "slot": "A",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 7,
+     "name": "Epicenter",
+     "text": "Umbral Chains now always creates a chain link back to you. Additionally, a chain is created between you and each Greater Demon Summon for up to 30 seconds.",
+     "effects": [],
+     "slot": "B",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 9,
+     "name": "Chain Whips",
+     "text": "Umbral Chains becomes a Hellfire Skill and whips around your target, dealing # damage per second to surrounding enemies and striking a 25% larger area when empowered by Volatility.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.25,
+       "chance": null,
+       "mult": false,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Umbral Chains"
+       ],
+       "tags": [
+        "Hellfire"
+       ],
+       "text": "Umbral Chains becomes a Hellfire Skill and whips around your target, dealing # damage per second to surrounding enemies and striking a 25% larger area when empowered by Volatility."
+      }
+     ],
+     "slot": "C",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 14,
+     "name": "Capture Damage",
+     "text": "Umbral Chains deals ×20% increased damage when an unchained enemy is first caught by the chain. Hexed enemies always take increased damage.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.2,
+       "chance": null,
+       "mult": true,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Umbral Chains"
+       ],
+       "tags": [],
+       "text": "Umbral Chains deals ×20% increased damage when an unchained enemy is first caught by the chain"
+      }
+     ],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 15,
+     "name": "Wrath Refund",
+     "text": "When Umbral Chains ends it refunds 1 Wrath for every enemy hit over its duration.",
+     "effects": [],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 13,
+     "name": "Long Range Slow",
+     "text": "Umbral Chains flies 50% farther and its Slow is increased to 60%.",
+     "effects": [],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 0
+    },
+    {
+     "id": 16,
+     "name": "Heavy Harpoon",
+     "text": "Umbral Chains Knocks Back your primary target and deals ×50% increased damage to them.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.5,
+       "chance": null,
+       "mult": true,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Umbral Chains"
+       ],
+       "tags": [],
+       "text": "Umbral Chains Knocks Back your primary target and deals ×50% increased damage to them."
+      }
+     ],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 0
+    }
+   ],
+   "unlock_level": 0,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Warlock_BurningSkull",
+   "name": "Blazing Scream",
+   "level_req": 0,
+   "category": "Core",
+   "tags": [
+    "Hellfire",
+    "Demonology",
+    "Greater Demon",
+    "Warlock BlazingScream"
+   ],
+   "damage_type": "Fire",
+   "coeff": 1.3,
+   "cooldown": 0,
+   "cost": 35.0,
+   "charges": 0,
+   "channelled": false,
+   "basic": false,
+   "text": "Send forth a Demon Skull dealing # damage as it travels.",
+   "mods": [
+    {
+     "id": 12,
+     "name": "Skull Splitter",
+     "text": "Blazing Scream shoots out smaller Lesser Demon Skulls that seek enemies and deal # damage.",
+     "effects": [],
+     "slot": "A",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 9,
+     "name": "Orbital Scream",
+     "text": "Blazing Scream is now also a Summon Skill and orbits you for 10 seconds. The skull deals # damage and extends Demonform when it hits enemies. Channeling increases the orbit speed by 150% and refreshes the duration.",
+     "effects": [],
+     "slot": "B",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 8,
+     "name": "Abyssal Oppression",
+     "text": "Blazing Scream becomes an Abyss Recast Summon Skill, seeking your target location for 5 seconds and Knocking Down enemies the first time it hits them. Enemies near the skull take # damage and become Vulnerable. Channeling redirects the skull and refreshes the duration.",
+     "effects": [],
+     "slot": "C",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 13,
+     "name": "Impact Velocity",
+     "text": "Blazing Scream gains up to ×30% increased damage and speed based on your Movement Speed Bonus.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": true,
+       "value": 0.3,
+       "chance": null,
+       "mult": true,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Blazing Scream"
+       ],
+       "tags": [],
+       "text": "Blazing Scream gains up to ×30% increased damage and speed based on your Movement Speed Bonus."
+      }
+     ],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 14,
+     "name": "Cost Reduction",
+     "text": "Hitting any enemy with Blazing Scream reduces its cost by 25% for 2 seconds.",
+     "effects": [
+      {
+       "kind": "resource_cost",
+       "up_to": false,
+       "value": 0.25,
+       "chance": null,
+       "mult": false,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Blazing Scream"
+       ],
+       "tags": [],
+       "text": "Hitting any enemy with Blazing Scream reduces its cost by 25% for 2 seconds."
+      }
+     ],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 15,
+     "name": "Damage",
+     "text": "Blazing Scream deals ×3% increased damage based on how many different enemies it has hit, up to ×30%.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.03,
+       "chance": null,
+       "mult": true,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Blazing Scream"
+       ],
+       "tags": [],
+       "text": "Blazing Scream deals ×3% increased damage based on how many different enemies it has hit, up to ×30%."
+      }
+     ],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 0
+    },
+    {
+     "id": 16,
+     "name": "Brimstone Hunger",
+     "text": "Blazing Scream's primary skulls instantly detonate Brimstone as they travel, increasing that skull's damage by 5% per Brimstone, up to 50%.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.05,
+       "chance": null,
+       "mult": false,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Blazing Scream"
+       ],
+       "tags": [],
+       "text": "Blazing Scream's primary skulls instantly detonate Brimstone as they travel, increasing that skull's damage by 5% per Brimstone, up to 50%."
+      }
+     ],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 0
+    }
+   ],
+   "unlock_level": 0,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Warlock_ShadowShred",
+   "name": "Dread Claws",
+   "level_req": 0,
+   "category": "Core",
+   "tags": [
+    "Abyss",
+    "Demonology",
+    "Warlock DreadClaws",
+    "Greater Demon"
+   ],
+   "damage_type": "Shadow",
+   "coeff": 0.7,
+   "cooldown": 0,
+   "cost": 30.0,
+   "charges": 0,
+   "channelled": false,
+   "basic": false,
+   "text": "Burst forth 4 shadowy claws, each dealing # damage.",
+   "mods": [
+    {
+     "id": 6,
+     "name": "Cascading Dread",
+     "text": "Dread Claws sends out 4 additional claws and each set deals ×30% increased damage than the last.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.3,
+       "chance": null,
+       "mult": true,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Dread Claws"
+       ],
+       "tags": [],
+       "text": "Dread Claws sends out 4 additional claws and each set deals ×30% increased damage than the last."
+      }
+     ],
+     "slot": "A",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 7,
+     "name": "Enveloping Terror",
+     "text": "Dread Claws are cast around you, each dealing # damage. You consume 1 stack of Shadowform to also conjure claws around your most recent Greater Demon Summon.",
+     "effects": [],
+     "slot": "B",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 8,
+     "name": "Ravenous Jaws",
+     "text": "Dread Claws becomes a Lesser Demon Skill and is cast in a frontal cone, dealing # damage and killing up to 5 Lesser Demons it strikes. Each Lesser Demon killed grants Dread Claws a +2% chance for 10 seconds to Eviscerate enemies for # damage, up to +10%.",
+     "effects": [],
+     "slot": "C",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 12,
+     "name": "Damage",
+     "text": "Every second, gain ×20% increased damage for your next Dread Claws, up to ×100%.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.2,
+       "chance": null,
+       "mult": true,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Dread Claws"
+       ],
+       "tags": [],
+       "text": "Every second, gain ×20% increased damage for your next Dread Claws, up to ×100%."
+      }
+     ],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 13,
+     "name": "Cost Reduction",
+     "text": "Killing enemies or demons with Dread Claws reduces the cost of your next Dread Claws by 10%, up to 50%.",
+     "effects": [
+      {
+       "kind": "resource_cost",
+       "up_to": false,
+       "value": 0.1,
+       "chance": null,
+       "mult": false,
+       "conditional": true,
+       "conditions": [
+        "kill"
+       ],
+       "skills": [
+        "Dread Claws"
+       ],
+       "tags": [],
+       "text": "Killing enemies or demons with Dread Claws reduces the cost of your next Dread Claws by 10%, up to 50%."
+      }
+     ],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 14,
+     "name": "Ambush",
+     "text": "Dread Claws deals ×50% increased damage with its first claw strike against each enemy. When attacking from Stealth all claws gain this bonus.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.5,
+       "chance": null,
+       "mult": true,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Dread Claws"
+       ],
+       "tags": [],
+       "text": "Dread Claws deals ×50% increased damage with its first claw strike against each enemy"
+      }
+     ],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 0
+    },
+    {
+     "id": 15,
+     "name": "Vulnerable",
+     "text": "Dread Claws makes enemies Vulnerable for 5 seconds if it strikes them at least 2 times.",
+     "effects": [],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 0
+    }
+   ],
+   "unlock_level": 0,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Warlock_Demon_Wall",
+   "name": "Wall of Agony",
+   "level_req": 0,
+   "category": "Defensive",
+   "tags": [
+    "Demonology",
+    "Summoning",
+    "Lesser Demon",
+    "Warlock WallOfAgony"
+   ],
+   "damage_type": "Physical",
+   "coeff": 0.3,
+   "cooldown": 0,
+   "cost": 16.0,
+   "charges": 0,
+   "channelled": false,
+   "basic": false,
+   "text": "Summon and fuse 5 frenzied demons into a line for 8 seconds. The demons block enemies and flail wildly, dealing # damage per hit to those in front of them.",
+   "mods": [
+    {
+     "id": 0,
+     "name": "Fallen Army",
+     "text": "When Wall of Agony expires, demon brutes remain for 8 seconds and attack Nearby enemies. If Wall of Agony is killed early then the demon brutes gain its remaining duration.",
+     "effects": [],
+     "slot": "A",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 4,
+     "name": "Waller",
+     "text": "Wall of Agony summons 10 demons in a cage formation that Pulls enemies inward.",
+     "effects": [],
+     "slot": "B",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 1,
+     "name": "Encircle",
+     "text": "Wall of Agony is summoned in an encircling formation that Knocks enemies Back. Each active Wall of Agony demon grants you 6% Damage Reduction, up to 30%. Wall of Agony now has a 20 second Cooldown but costs no Dominance.",
+     "effects": [
+      {
+       "kind": "damage_reduction",
+       "up_to": false,
+       "value": 0.06,
+       "chance": null,
+       "mult": false,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Wall of Agony"
+       ],
+       "tags": [],
+       "text": "Each active Wall of Agony demon grants you 6% Damage Reduction, up to 30%"
+      }
+     ],
+     "slot": "C",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 5,
+     "name": "Knock Down",
+     "text": "Each hit from Wall of Agony has a 20% chance to Knock Down enemies for 2 seconds.",
+     "effects": [],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 6,
+     "name": "Cost Reduction",
+     "text": "Wall of Agony's cost is reduced by 50% but increased by 10% for every Demon you have active.",
+     "effects": [
+      {
+       "kind": "resource_cost",
+       "up_to": false,
+       "value": 0.5,
+       "chance": null,
+       "mult": false,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Wall of Agony"
+       ],
+       "tags": [],
+       "text": "Wall of Agony's cost is reduced by 50% but increased by 10% for every Demon you have active."
+      }
+     ],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 7,
+     "name": "Damage",
+     "text": "Wall of Agony deals ×2% increased damage for every point of Maximum Dominance you have.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.02,
+       "chance": null,
+       "mult": true,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Wall of Agony"
+       ],
+       "tags": [],
+       "text": "Wall of Agony deals ×2% increased damage for every point of Maximum Dominance you have."
+      }
+     ],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 0
+    },
+    {
+     "id": 8,
+     "name": "Small Walls",
+     "text": "Wall of Agony now only spawns 3 demons but its cost is reduced by 50%.",
+     "effects": [
+      {
+       "kind": "resource_cost",
+       "up_to": false,
+       "value": 0.5,
+       "chance": null,
+       "mult": false,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Wall of Agony"
+       ],
+       "tags": [],
+       "text": "Wall of Agony now only spawns 3 demons but its cost is reduced by 50%."
+      }
+     ],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 0
+    }
+   ],
+   "unlock_level": 0,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Warlock_DemonDefender",
+   "name": "Tortured Wretch",
+   "level_req": 0,
+   "category": "Defensive",
+   "tags": [
+    "Demonology",
+    "Summoning",
+    "Greater Demon",
+    "Warlock TorturedWretch"
+   ],
+   "damage_type": "Physical",
+   "coeff": 0.6,
+   "cooldown": 0,
+   "cost": 15.0,
+   "charges": 0,
+   "channelled": false,
+   "basic": false,
+   "text": "Summon a tortured demon on your enemies, dealing # damage and Taunting them to attack it for 5 seconds.",
+   "mods": [
+    {
+     "id": 4,
+     "name": "Death Saws",
+     "text": "Saws grind up enemies around the Tortured Wretch, periodically dealing # damage with a 5% chance to Eviscerate enemies for # damage.",
+     "effects": [],
+     "slot": "A",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 5,
+     "name": "Punching Bag",
+     "text": "Tortured Wretch no longer Taunts but now lasts for 12 seconds and you redirect all damage to it so long as you stay in the area. It can absorb up to 30% of your Maximum Life before it is killed. When the demon dies it explodes, dealing up to # damage and Fortifying you for up to 25% based on the damage it absorbed.",
+     "effects": [
+      {
+       "kind": "max_life",
+       "up_to": true,
+       "value": 0.3,
+       "chance": null,
+       "mult": false,
+       "conditional": true,
+       "conditions": [
+        "kill"
+       ],
+       "skills": [],
+       "tags": [],
+       "text": "It can absorb up to 30% of your Maximum Life before it is killed"
+      },
+      {
+       "kind": "damage",
+       "up_to": true,
+       "value": 0.25,
+       "chance": null,
+       "mult": false,
+       "conditional": true,
+       "conditions": [],
+       "skills": [],
+       "tags": [],
+       "text": "When the demon dies it explodes, dealing up to # damage and Fortifying you for up to 25% based on the damage it absorbed."
+      }
+     ],
+     "slot": "B",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 6,
+     "name": "Domination",
+     "text": "Tortured Wretch becomes an Abyss Occult Recast Skill and now directly dominates a target's mind for up to # seconds, forcing it to Taunt your enemies and take # damage when hit by them. Recast to command the target around the battlefield.",
+     "effects": [],
+     "slot": "C",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 7,
+     "name": "Unstoppable",
+     "text": "Casting Tortured Wretch makes you Unstoppable for 3 seconds.",
+     "effects": [],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 8,
+     "name": "Cost Reduction",
+     "text": "Tortured Wretch cost is reduced by 30%.",
+     "effects": [
+      {
+       "kind": "resource_cost",
+       "up_to": false,
+       "value": 0.3,
+       "chance": null,
+       "mult": false,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Tortured Wretch"
+       ],
+       "tags": [],
+       "text": "Tortured Wretch cost is reduced by 30%."
+      }
+     ],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 9,
+     "name": "Enrage",
+     "text": "When enemies attack the Tortured Wretch they are enraged for 2 seconds, gaining +100% increased Attack Speed but taking # damage when they hit targets.",
+     "effects": [
+      {
+       "kind": "attack_speed",
+       "up_to": false,
+       "value": 1.0,
+       "chance": null,
+       "mult": false,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Tortured Wretch"
+       ],
+       "tags": [],
+       "text": "When enemies attack the Tortured Wretch they are enraged for 2 seconds, gaining +100% increased Attack Speed but taking # damage when they hit targets."
+      }
+     ],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 0
+    },
+    {
+     "id": 10,
+     "name": "Duration",
+     "text": "Enemies and Demons killed Close to the Tortured Wretch extend its duration by 0.5 seconds, up to 5 seconds.",
+     "effects": [],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 0
+    }
+   ],
+   "unlock_level": 0,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Warlock_ChainTotem",
+   "name": "Dark Prison",
+   "level_req": 0,
+   "category": "Defensive",
+   "tags": [
+    "Occult",
+    "Abyss",
+    "Warlock DarkPrison"
+   ],
+   "damage_type": null,
+   "coeff": 2.0,
+   "cooldown": 20.0,
+   "cost": 0,
+   "charges": 0,
+   "channelled": false,
+   "basic": false,
+   "text": "Create a shadowy totem for 8 seconds that chains enemies, Tethering them to the area and preventing them from escaping.",
+   "mods": [
+    {
+     "id": 4,
+     "name": "Tripwire",
+     "text": "Casting Dark Prison refreshes and creates a link to your last prison, enemies that cross the line will be Pulled into the new prison. Dark Prison gains an additional charge.",
+     "effects": [],
+     "slot": "A",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 5,
+     "name": "Calamity Cage",
+     "text": "Dark Prison is now additionally a Recast Sigil Skill and lasts 50% longer but you can only have one at a time. When the prison ends all enemies within take # damage, increased by ×100% per additional enemy within. Non-Elite enemies within the prison cannot die while it is active. Recast to collapse the prison early.",
+     "effects": [
+      {
+       "kind": "duration",
+       "up_to": false,
+       "value": 0.5,
+       "chance": null,
+       "mult": false,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Dark Prison"
+       ],
+       "tags": [
+        "Recast"
+       ],
+       "text": "Dark Prison is now additionally a Recast Sigil Skill and lasts 50% longer but you can only have one at a time"
+      }
+     ],
+     "slot": "B",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 6,
+     "name": "Chain Aura",
+     "text": "Dark Prison becomes a Hellfire Skill and now creates an aura of fire chains around you, reducing damage coming from outside by 45% and Slowing enemies within by 80%.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": -0.45,
+       "chance": null,
+       "mult": false,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Dark Prison"
+       ],
+       "tags": [
+        "Hellfire"
+       ],
+       "text": "Dark Prison becomes a Hellfire Skill and now creates an aura of fire chains around you, reducing damage coming from outside by 45% and Slowing enemies within by 80%."
+      }
+     ],
+     "slot": "C",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 7,
+     "name": "Weaken",
+     "text": "Enemies within Dark Prison are Weakened.",
+     "effects": [],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 8,
+     "name": "Cooldown Reduction",
+     "text": "Enemies killed within Dark Prison reduce its cooldown by 0.5 seconds.",
+     "effects": [],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 9,
+     "name": "Missile Slow",
+     "text": "Small Missiles that enter Dark Prison are Slowed by 99%.",
+     "effects": [],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 0
+    },
+    {
+     "id": 10,
+     "name": "Fortify",
+     "text": "Hitting enemies within Dark Prison Fortifies you for 1% Maximum Life (#).",
+     "effects": [
+      {
+       "kind": "max_life",
+       "up_to": false,
+       "value": 0.01,
+       "chance": null,
+       "mult": false,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Dark Prison"
+       ],
+       "tags": [],
+       "text": "Hitting enemies within Dark Prison Fortifies you for 1% Maximum Life (#)."
+      }
+     ],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 0
+    }
+   ],
+   "unlock_level": 0,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Warlock_WraithStep",
+   "name": "Nether Step",
+   "level_req": 0,
+   "category": "Defensive",
+   "tags": [
+    "Occult",
+    "Abyss",
+    "Mobility",
+    "Warlock NetherStep"
+   ],
+   "damage_type": null,
+   "coeff": 5.0,
+   "cooldown": 12.0,
+   "cost": 0,
+   "charges": 0,
+   "channelled": false,
+   "basic": false,
+   "text": "Step through the shadows of Hell to emerge at the target location, gaining 4 stacks of Shadowform as well as ×50% increased Movement Speed which decays over 4 seconds.",
+   "mods": [
+    {
+     "id": 7,
+     "name": "Portals",
+     "text": "Nether Step's portals remain for 10 seconds and can be re-entered to move back and forth.",
+     "effects": [],
+     "slot": "A",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 8,
+     "name": "Gloomwalker",
+     "text": "Nether Step now lets you run through the abyss while Immune for up to 3 seconds. Cast again to exit early.",
+     "effects": [],
+     "slot": "B",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 9,
+     "name": "Shadow Recall",
+     "text": "Nether Step brings all your Abyss Summons with you through the shadows and extends their durations by 3 seconds.",
+     "effects": [],
+     "slot": "C",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 13,
+     "name": "Damage Reduction",
+     "text": "Nether Step grants 60% Damage Reduction that decays alongside its Movement Speed Bonus.",
+     "effects": [
+      {
+       "kind": "damage_reduction",
+       "up_to": true,
+       "value": 0.6,
+       "chance": null,
+       "mult": false,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Nether Step"
+       ],
+       "tags": [],
+       "text": "Nether Step grants 60% Damage Reduction that decays alongside its Movement Speed Bonus."
+      }
+     ],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 14,
+     "name": "Extra Charge",
+     "text": "Nether Step gains an additional Charge.",
+     "effects": [],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 15,
+     "name": "Vacuum Swap",
+     "text": "Nether Step sucks enemies into its exit portal and swaps places with them.",
+     "effects": [],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 0
+    },
+    {
+     "id": 16,
+     "name": "Movement Speed",
+     "text": "Nether Step's Movement Speed Bonus lasts 50% longer.",
+     "effects": [
+      {
+       "kind": "duration",
+       "up_to": false,
+       "value": 0.5,
+       "chance": null,
+       "mult": false,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Nether Step"
+       ],
+       "tags": [],
+       "text": "Nether Step's Movement Speed Bonus lasts 50% longer."
+      }
+     ],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 0
+    }
+   ],
+   "unlock_level": 0,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Warlock_DemonicSlash",
+   "name": "Rampage",
+   "level_req": 0,
+   "category": "Demonology",
+   "tags": [
+    "Demonology",
+    "Summoning",
+    "Greater Demon",
+    "Warlock Rampage"
+   ],
+   "damage_type": "Physical",
+   "coeff": 0.64,
+   "cooldown": 0,
+   "cost": 0,
+   "charges": 0,
+   "channelled": false,
+   "basic": false,
+   "text": "Summon a rampaging brute for 10 seconds that smashes wildly, dealing # damage with a 5% chance per hit to Eviscerate enemies for # damage.",
+   "mods": [
+    {
+     "id": 2,
+     "name": "Shockwave",
+     "text": "Each strike from Rampage sends a second smash forward.",
+     "effects": [],
+     "slot": "A",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 1,
+     "name": "Abyssal Titan",
+     "text": "Rampage becomes an Abyss Recast Skill and summons a larger demon that deals ×50% increased damage. Recast to command the demon to leap around the battlefield, dealing # damage with a 15% chance per hit to Knock enemies Down for 3 seconds.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.5,
+       "chance": null,
+       "mult": true,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Rampage"
+       ],
+       "tags": [
+        "Recast",
+        "Abyss"
+       ],
+       "text": "Rampage becomes an Abyss Recast Skill and summons a larger demon that deals ×50% increased damage"
+      }
+     ],
+     "slot": "B",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 6,
+     "name": "Killstreak Damage",
+     "text": "Killing an enemy or Demon with Rampage increases its damage by ×20% for 3 seconds, up to 20 seconds.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.2,
+       "chance": null,
+       "mult": true,
+       "conditional": true,
+       "conditions": [
+        "kill"
+       ],
+       "skills": [
+        "Rampage"
+       ],
+       "tags": [],
+       "text": "Killing an enemy or Demon with Rampage increases its damage by ×20% for 3 seconds, up to 20 seconds."
+      }
+     ],
+     "slot": "C",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 7,
+     "name": "Lesser Demon Wrath",
+     "text": "Casting Rampage compels your Lesser Demon Skills to generate 1 Wrath per hit for # seconds.",
+     "effects": [],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 8,
+     "name": "Elite Hit Chance",
+     "text": "Rampage has a 100% chance to trigger its Eviscerate, Volatility, or Knockdown hit effect when striking unaffected Elite enemies.",
+     "effects": [],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 9,
+     "name": "Demon Masher",
+     "text": "Rampage now smashes your Lesser Demons to Fortify you for 2% Maximum Life (#).",
+     "effects": [
+      {
+       "kind": "max_life",
+       "up_to": false,
+       "value": 0.02,
+       "chance": null,
+       "mult": false,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Rampage"
+       ],
+       "tags": [
+        "Lesser Demon"
+       ],
+       "text": "Rampage now smashes your Lesser Demons to Fortify you for 2% Maximum Life (#)."
+      }
+     ],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 0
+    },
+    {
+     "id": 0,
+     "name": "Demonic Smash",
+     "text": "Rampage becomes a Hellfire Mobility leap attack that transforms you into Demonform, dealing # damage with a 5% chance per hit to grant you Volatility for 10 seconds.",
+     "effects": [],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 0
+    }
+   ],
+   "unlock_level": 0,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Warlock_Demonic_Breath",
+   "name": "Infernal Breath",
+   "level_req": 0,
+   "category": "Demonology",
+   "tags": [
+    "Demonology",
+    "Summoning",
+    "Hellfire",
+    "Greater Demon",
+    "Warlock InfernalBreath"
+   ],
+   "damage_type": "Fire",
+   "coeff": 0.3,
+   "cooldown": 0,
+   "cost": 0,
+   "charges": 0,
+   "channelled": true,
+   "basic": false,
+   "text": "Summon a demonic head for 7 seconds that breathes fire on enemies dealing # damage per hit.",
+   "mods": [
+    {
+     "id": 2,
+     "name": "Explosive Death",
+     "text": "At the end of Infernal Breath the demon explodes, dealing # damage. The explosion damage is increased by ×20% for each time the demon's breath hit enemies.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.2,
+       "chance": null,
+       "mult": true,
+       "conditional": true,
+       "conditions": [],
+       "skills": [],
+       "tags": [],
+       "text": "The explosion damage is increased by ×20% for each time the demon's breath hit enemies."
+      }
+     ],
+     "slot": "A",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 1,
+     "name": "Abyssal Torrent",
+     "text": "Infernal Breath becomes an Abyss Recast Skill and summons a larger demon for 15 seconds that Executes Hexed enemies. Recast to aim and blast enemies 3 times for # damage.",
+     "effects": [],
+     "slot": "B",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 6,
+     "name": "Ramping Damage",
+     "text": "Enemies permanently take ×1% increased damage from Infernal Breath each time it hits them, up to ×25%.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.01,
+       "chance": null,
+       "mult": true,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Infernal Breath"
+       ],
+       "tags": [],
+       "text": "Enemies permanently take ×1% increased damage from Infernal Breath each time it hits them, up to ×25%."
+      }
+     ],
+     "slot": "C",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 7,
+     "name": "Lesser Demon Volatility",
+     "text": "Casting Infernal Breath infuses your Lesser Demon Skills to grant 1 seconds of Volatility per hit for # seconds.",
+     "effects": [],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 8,
+     "name": "Expensive Damage",
+     "text": "Infernal Breath deals ×140% increased damage but costs 100% more Dominance.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 1.4,
+       "chance": null,
+       "mult": true,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Infernal Breath"
+       ],
+       "tags": [],
+       "text": "Infernal Breath deals ×140% increased damage but costs 100% more Dominance."
+      },
+      {
+       "kind": "resource_cost",
+       "up_to": false,
+       "value": -1.0,
+       "chance": null,
+       "mult": false,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Infernal Breath"
+       ],
+       "tags": [],
+       "text": "Infernal Breath deals ×140% increased damage but costs 100% more Dominance."
+      }
+     ],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 9,
+     "name": "Heavy Impact Damage",
+     "text": "Infernal Breath no longer pierces but deals ×2000% increased damage the first time it hits an enemy every 10 seconds.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 20.0,
+       "chance": null,
+       "mult": true,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Infernal Breath"
+       ],
+       "tags": [],
+       "text": "Infernal Breath no longer pierces but deals ×2000% increased damage the first time it hits an enemy every 10 seconds."
+      }
+     ],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 0
+    },
+    {
+     "id": 0,
+     "name": "Demonic Breath",
+     "text": "Infernal Breath becomes a Channeled fire breath attack that transforms you into Demonform, dealing # damage per hit. Infernal Breath's cost is reduced by 50% while you have Volatility.",
+     "effects": [
+      {
+       "kind": "resource_cost",
+       "up_to": false,
+       "value": 0.5,
+       "chance": null,
+       "mult": false,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Infernal Breath"
+       ],
+       "tags": [],
+       "text": "Infernal Breath's cost is reduced by 50% while you have Volatility."
+      }
+     ],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 0
+    }
+   ],
+   "unlock_level": 0,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Warlock_DemonicGrasp",
+   "name": "Tyrant's Grasp",
+   "level_req": 0,
+   "category": "Demonology",
+   "tags": [
+    "Demonology",
+    "Hellfire",
+    "Greater Demon",
+    "Warlock TyrantsGrasp"
+   ],
+   "damage_type": "Fire",
+   "coeff": 1.0,
+   "cooldown": 0,
+   "cost": 0,
+   "charges": 0,
+   "channelled": false,
+   "basic": false,
+   "text": "Summon a demon hand that Pulls enemies away from you, dealing # damage.",
+   "mods": [
+    {
+     "id": 1,
+     "name": "Abyssal Pit",
+     "text": "Tyrant's Grasp becomes an Abyss Recast Summon Skill and summons an Abyssal Pit for 10 seconds that consumes Non-Elite enemies, dealing # damage, Knocking them down, and hiding them in Stealth. Recast to Pull additional targets into the Pit. Tyrant's Grasp now costs 20 Dominance.",
+     "effects": [],
+     "slot": "A",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 2,
+     "name": "Inescapable Grapple",
+     "text": "Tyrant's Grasp repeatedly reaches for you and Pulls away enemies for 5 seconds.",
+     "effects": [],
+     "slot": "B",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 7,
+     "name": "Unstoppable Damage",
+     "text": "Tyrant's Grasp deals ×100% increased damage against Unstoppable enemies.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 1.0,
+       "chance": null,
+       "mult": true,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Tyrant's Grasp"
+       ],
+       "tags": [],
+       "text": "Tyrant's Grasp deals ×100% increased damage against Unstoppable enemies."
+      }
+     ],
+     "slot": "C",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 8,
+     "name": "Lesser Demon Slow",
+     "text": "Casting Tyrant's Grasp commands your Lesser Demon Skills to Slow enemies by 60% for # seconds.",
+     "effects": [],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 9,
+     "name": "Knock Down",
+     "text": "Tyrant's Grasp Knocks Down enemies for 3 seconds.",
+     "effects": [],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 10,
+     "name": "Grasp Area",
+     "text": "Tyrant's Grasp's area is increased by 100% and Pulls in Brimstone.",
+     "effects": [],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 0
+    },
+    {
+     "id": 0,
+     "name": "Demonic Grasp",
+     "text": "Tyrant's Grasp becomes a direct grasp attack that transforms you into Demonform and Pulls enemies inward.",
+     "effects": [],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 0
+    }
+   ],
+   "unlock_level": 0,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Warlock_Demonic_Drain",
+   "name": "Profane Sentinel",
+   "level_req": 0,
+   "category": "Demonology",
+   "tags": [
+    "Demonology",
+    "Summoning",
+    "Abyss",
+    "Greater Demon",
+    "Recast",
+    "Warlock ProfaneSentinel"
+   ],
+   "damage_type": "Shadow",
+   "coeff": 1.8,
+   "cooldown": 0,
+   "cost": 0,
+   "charges": 0,
+   "channelled": false,
+   "basic": false,
+   "text": "Summon a demonic eye for 15 seconds that focuses upon enemies with a beam that makes them Vulnerable and periodically blasts them, dealing # damage. Recast to direct the eye's targeting.",
+   "mods": [
+    {
+     "id": 7,
+     "name": "Focused Glare",
+     "text": "The longer Profane Sentinel is locked onto the same enemy the stronger it becomes, dealing 25% more damage every second.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.25,
+       "chance": null,
+       "mult": false,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Profane Sentinel"
+       ],
+       "tags": [],
+       "text": "The longer Profane Sentinel is locked onto the same enemy the stronger it becomes, dealing 25% more damage every second."
+      }
+     ],
+     "slot": "A",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 5,
+     "name": "Sentry",
+     "text": "You can now summon multiple Profane Sentinels but can no longer redirect their gaze. Profane Sentinels deal # damage and fire extra blasts at any Nearby Stealthed enemies.",
+     "effects": [],
+     "slot": "B",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 11,
+     "name": "Single Target Damage",
+     "text": "Profane Sentinel deals ×30% increased damage when it only hits a single target.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.3,
+       "chance": null,
+       "mult": true,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Profane Sentinel"
+       ],
+       "tags": [],
+       "text": "Profane Sentinel deals ×30% increased damage when it only hits a single target."
+      }
+     ],
+     "slot": "C",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 12,
+     "name": "Lesser Demon Vulnerable",
+     "text": "Casting Profane Sentinel induces your Lesser Demon Skills to make enemies Vulnerable for # seconds.",
+     "effects": [],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 13,
+     "name": "Narrow Blast",
+     "text": "Profane Sentinel deals ×25% increased damage but its blast area is reduced by 50%.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.25,
+       "chance": null,
+       "mult": true,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Profane Sentinel"
+       ],
+       "tags": [],
+       "text": "Profane Sentinel deals ×25% increased damage but its blast area is reduced by 50%."
+      },
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": -0.5,
+       "chance": null,
+       "mult": false,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Profane Sentinel"
+       ],
+       "tags": [],
+       "text": "Profane Sentinel deals ×25% increased damage but its blast area is reduced by 50%."
+      }
+     ],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 14,
+     "name": "Wide Beam",
+     "text": "Profane Sentinel's beam area is 200% larger.",
+     "effects": [],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 0
+    },
+    {
+     "id": 4,
+     "name": "Demonic Sight",
+     "text": "Profane Sentinel becomes a Hellfire eye blast attack that transforms you into Demonform, dealing # damage and Weakening enemies.",
+     "effects": [],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 0
+    }
+   ],
+   "unlock_level": 0,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Warlock_SigilOfSummons",
+   "name": "Sigil of Summons",
+   "level_req": 0,
+   "category": "Demonology",
+   "tags": [
+    "Demonology",
+    "Summoning",
+    "Lesser Demon",
+    "Warlock SigilOfSummons"
+   ],
+   "damage_type": "Physical",
+   "coeff": 0.8,
+   "cooldown": 10.0,
+   "cost": 0,
+   "charges": 0,
+   "channelled": false,
+   "basic": false,
+   "text": "Create a binding ritual for 10 seconds that extends the duration of your Summons.\n\nKilling 8 enemies or Demons within fuels the ritual to summon a demon for 20 seconds which attacks nearby enemies, dealing # damage per hit.\n\nYou can have up to 3 demons active at once.",
+   "mods": [
+    {
+     "id": 5,
+     "name": "Feeding Frenzy",
+     "text": "Sigil of Summons now summons up to 2 additional demons. When Sigil of Summons' demons kill enemies they all gain 3% increased Cast Speed, up to 30%",
+     "effects": [],
+     "slot": "A",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 7,
+     "name": "Summon Succubus",
+     "text": "Sigil of Summons becomes an Abyss Skill and now requires 12 kills to summon up to 2 dark Succubi which fire Abyssal Bloodstars that Weaken enemies, dealing # damage and causing enemies to take an additional # damage when they try to attack.",
+     "effects": [],
+     "slot": "B",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 8,
+     "name": "Summon Hellwyrm",
+     "text": "Sigil of Summons now requires 16 kills to summon a Hellwyrm Greater Demon that mimics your Lesser Demon Summon Skill casts by regurgitating related Demons which deal 50% of their normal damage.",
+     "effects": [
+      {
+       "kind": "damage_scale",
+       "up_to": false,
+       "value": 0.5,
+       "chance": null,
+       "mult": false,
+       "conditional": true,
+       "conditions": [
+        "kill"
+       ],
+       "skills": [
+        "Sigil of Summons"
+       ],
+       "tags": [
+        "Greater Demon",
+        "Lesser Demon"
+       ],
+       "text": "Sigil of Summons now requires 16 kills to summon a Hellwyrm Greater Demon that mimics your Lesser Demon Summon Skill casts by regurgitating related Demons which deal 50% of their normal damage."
+      }
+     ],
+     "slot": "C",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 9,
+     "name": "Damage",
+     "text": "Enemies within Sigil of Summons take ×25% increased damage from your Lesser Demon Skills.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.25,
+       "chance": null,
+       "mult": true,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Sigil of Summons"
+       ],
+       "tags": [
+        "Lesser Demon"
+       ],
+       "text": "Enemies within Sigil of Summons take ×25% increased damage from your Lesser Demon Skills."
+      }
+     ],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 10,
+     "name": "Blood Ritual",
+     "text": "Sacrifice 2% of your Maximum Life to instantly pay each of Sigil of Summons' kill costs, up to 48% total.",
+     "effects": [
+      {
+       "kind": "resource_cost",
+       "up_to": false,
+       "value": 0.02,
+       "chance": null,
+       "mult": false,
+       "conditional": true,
+       "conditions": [
+        "kill"
+       ],
+       "skills": [
+        "Sigil of Summons"
+       ],
+       "tags": [],
+       "text": "Sacrifice 2% of your Maximum Life to instantly pay each of Sigil of Summons' kill costs, up to 48% total."
+      }
+     ],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 11,
+     "name": "Stronger Summons",
+     "text": "Sigil of Summons deals ×25% increased damage but requires 25% more kills per summon.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.25,
+       "chance": null,
+       "mult": true,
+       "conditional": true,
+       "conditions": [
+        "kill"
+       ],
+       "skills": [
+        "Sigil of Summons"
+       ],
+       "tags": [],
+       "text": "Sigil of Summons deals ×25% increased damage but requires 25% more kills per summon."
+      },
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.25,
+       "chance": null,
+       "mult": false,
+       "conditional": true,
+       "conditions": [
+        "kill"
+       ],
+       "skills": [
+        "Sigil of Summons"
+       ],
+       "tags": [],
+       "text": "Sigil of Summons deals ×25% increased damage but requires 25% more kills per summon."
+      }
+     ],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 0
+    },
+    {
+     "id": 12,
+     "name": "Cooldown",
+     "text": "Sigil of Summons' active Cooldown is reduced by 3 seconds when your Greater Demons die.",
+     "effects": [],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 0
+    }
+   ],
+   "unlock_level": 0,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Warlock_SigilOfFlames",
+   "name": "Sigil of Chaos",
+   "level_req": 0,
+   "category": "Occult",
+   "tags": [
+    "Occult",
+    "Hellfire",
+    "Warlock SigilOfChaos"
+   ],
+   "damage_type": "Fire",
+   "coeff": 0.5,
+   "cooldown": 10.0,
+   "cost": 0,
+   "charges": 0,
+   "channelled": false,
+   "basic": false,
+   "text": "Create a destructive ritual for 10 seconds that grants you Volatility while within.\n\nKilling enemies or Demons within fuels the ritual's chaotic hellfire, increasing the chance for each enemy to explode for # damage on death.",
+   "mods": [
+    {
+     "id": 5,
+     "name": "Diabolic Rebuke",
+     "text": "While you are within Sigil of Chaos, you and your Summons deal # damage to enemies when attacked.",
+     "effects": [],
+     "slot": "A",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 6,
+     "name": "Hellfire Aura",
+     "text": "Sigil of Chaos is now cast around yourself for 15 seconds and instantly explodes your Lesser Demons within for # damage. Cooldown increased to 25 seconds.",
+     "effects": [],
+     "slot": "B",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 7,
+     "name": "Sigil of Smoke",
+     "text": "Sigil of Chaos becomes an Abyss Skill and kills within now send out 2 tendrils of abyssal smoke that deal # damage and make enemies Vulnerable. The smoke tendrils pierce through Hexed enemies.",
+     "effects": [],
+     "slot": "C",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 8,
+     "name": "Volatility Duration",
+     "text": "Volatility from Sigil of Chaos now lasts for 10 seconds after you leave the area.",
+     "effects": [],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 9,
+     "name": "Blood Ritual",
+     "text": "Sacrifice 4% of your Maximum Life to instantly trigger each of Sigil of Chaos' kill costs, up to 48% total.",
+     "effects": [
+      {
+       "kind": "resource_cost",
+       "up_to": false,
+       "value": 0.04,
+       "chance": null,
+       "mult": false,
+       "conditional": true,
+       "conditions": [
+        "kill"
+       ],
+       "skills": [
+        "Sigil of Chaos"
+       ],
+       "tags": [],
+       "text": "Sacrifice 4% of your Maximum Life to instantly trigger each of Sigil of Chaos' kill costs, up to 48% total."
+      }
+     ],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 10,
+     "name": "Volatility Casts",
+     "text": "Volatility empowered casts within Sigil of Chaos count as triggering 3 kills.",
+     "effects": [],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 0
+    },
+    {
+     "id": 11,
+     "name": "Chain Reaction",
+     "text": "Hitting an enemy with Sigil of Chaos has a 20% chance to trigger the effect on them again.",
+     "effects": [],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 0
+    }
+   ],
+   "unlock_level": 0,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Warlock_SigilOfShadows",
+   "name": "Sigil of Subversion",
+   "level_req": 0,
+   "category": "Occult",
+   "tags": [
+    "Occult",
+    "Abyss",
+    "Warlock SigilOfSubversion"
+   ],
+   "damage_type": null,
+   "coeff": 0.35,
+   "cooldown": 10.0,
+   "cost": 0,
+   "charges": 0,
+   "channelled": false,
+   "basic": false,
+   "text": "Create a subversive ritual for 10 seconds that Hexes enemies.\n\nKilling 8 enemies or Demons within fuels the ritual to send forth shadow trails for 8 seconds that periodically grant you 1 stack of Shadowform while in them. \n\nYou can have up to 3 trails active at once.",
+   "mods": [
+    {
+     "id": 4,
+     "name": "Infiltration Trails",
+     "text": "Sigil of Subversion trails now last 50% longer and extend away when you near their ends. While within a trail your Shadowform loses no stacks while moving.",
+     "effects": [
+      {
+       "kind": "duration",
+       "up_to": false,
+       "value": 0.5,
+       "chance": null,
+       "mult": false,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Sigil of Subversion"
+       ],
+       "tags": [],
+       "text": "Sigil of Subversion trails now last 50% longer and extend away when you near their ends"
+      }
+     ],
+     "slot": "A",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 5,
+     "name": "Seekers",
+     "text": "Sigil of Subversion trails teleport Non-Boss enemies back to the ritual area the first time they come in contact.",
+     "effects": [],
+     "slot": "B",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 6,
+     "name": "Sigil of Lava",
+     "text": "Sigil of Subversion becomes a Hellfire Skill and now creates lava trails that periodically deal # damage. Enemies that die within the trails have a 35% chance to be charred into Brimstones which deal # damage when they explode.",
+     "effects": [],
+     "slot": "C",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 7,
+     "name": "Movement Speed",
+     "text": "Sigil of Subversion trails grant you ×20% increased Movement Speed while on them.",
+     "effects": [
+      {
+       "kind": "movement_speed",
+       "up_to": false,
+       "value": 0.2,
+       "chance": null,
+       "mult": true,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Sigil of Subversion"
+       ],
+       "tags": [],
+       "text": "Sigil of Subversion trails grant you ×20% increased Movement Speed while on them."
+      }
+     ],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 8,
+     "name": "Blood Ritual",
+     "text": "Sacrifice 2% of your Maximum Life to instantly trigger each of Sigil of Subversion's kill costs, up to 48% total.",
+     "effects": [
+      {
+       "kind": "max_life",
+       "up_to": false,
+       "value": 0.02,
+       "chance": null,
+       "mult": false,
+       "conditional": true,
+       "conditions": [
+        "kill"
+       ],
+       "skills": [
+        "Sigil of Subversion"
+       ],
+       "tags": [],
+       "text": "Sacrifice 2% of your Maximum Life to instantly trigger each of Sigil of Subversion's kill costs, up to 48% total."
+      }
+     ],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 9,
+     "name": "Slow",
+     "text": "Sigil of Subversion trails Slow enemies by 75%.",
+     "effects": [],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 0
+    },
+    {
+     "id": 10,
+     "name": "Cast Range",
+     "text": "Sigil of Subversion can now be placed at long range.",
+     "effects": [],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 0
+    }
+   ],
+   "unlock_level": 0,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Warlock_UltimateDemon",
+   "name": "Fiend of Abaddon",
+   "level_req": 0,
+   "category": "Ultimate",
+   "tags": [
+    "Demonology",
+    "Summoning",
+    "Greater Demon",
+    "Warlock FiendOfAbaddon"
+   ],
+   "damage_type": "Physical",
+   "coeff": 3.5,
+   "cooldown": 60.0,
+   "cost": 0,
+   "charges": 0,
+   "channelled": false,
+   "basic": false,
+   "text": "Summon a massive fiend for 15 seconds that attacks enemies, dealing # damage per swipe.",
+   "mods": [
+    {
+     "id": 8,
+     "name": "Spiteful Enrage",
+     "text": "If an enemy survives more than 5 hits from Fiend of Abaddon then each subsequent hit increases its damage versus that target by ×5% and extends its lifetime by 2 seconds, up to 60 seconds.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.05,
+       "chance": null,
+       "mult": true,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Fiend of Abaddon"
+       ],
+       "tags": [],
+       "text": "If an enemy survives more than 5 hits from Fiend of Abaddon then each subsequent hit increases its damage versus that target by ×5% and extends its lifetime by 2 seconds, up to 60 seconds."
+      }
+     ],
+     "slot": "A",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 4,
+     "name": "Vanguard of Flames",
+     "text": "Fiend of Abaddon becomes a Hellfire Skill and now summons a demon for 20 seconds that moves with you and attacks for # damage per swipe.",
+     "effects": [],
+     "slot": "B",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 5,
+     "name": "Abyssal Colossus ",
+     "text": "Fiend of Abaddon becomes an Abyss Recast Skill and now summons a demon for 30 seconds that attacks for # damage per swipe. Recast to command the demon to do a massive smash that Pulls in enemies and explodes for # damage.",
+     "effects": [],
+     "slot": "C",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 9,
+     "name": "Crowd Damage",
+     "text": "Fiend of Abaddon deals ×2% increased damage for each Nearby enemy present when it is summoned, up to ×60%.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.02,
+       "chance": null,
+       "mult": true,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Fiend of Abaddon"
+       ],
+       "tags": [],
+       "text": "Fiend of Abaddon deals ×2% increased damage for each Nearby enemy present when it is summoned, up to ×60%."
+      }
+     ],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 10,
+     "name": "Lesser Demon Bonus",
+     "text": "Each active Fiend of Abaddon increases your Lesser Demon Skill damage by ×30%.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.3,
+       "chance": null,
+       "mult": true,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Fiend of Abaddon"
+       ],
+       "tags": [
+        "Lesser Demon"
+       ],
+       "text": "Each active Fiend of Abaddon increases your Lesser Demon Skill damage by ×30%."
+      }
+     ],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 11,
+     "name": "Elite Damage",
+     "text": "Fiend of Abaddon deals ×25% increased damage against Elite enemies and Bosses.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.25,
+       "chance": null,
+       "mult": true,
+       "conditional": true,
+       "conditions": [
+        "elite_or_boss"
+       ],
+       "skills": [
+        "Fiend of Abaddon"
+       ],
+       "tags": [],
+       "text": "Fiend of Abaddon deals ×25% increased damage against Elite enemies and Bosses."
+      }
+     ],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 0
+    },
+    {
+     "id": 12,
+     "name": "Dominance",
+     "text": "Fiend of Abaddon now costs 30 Dominance and has no Cooldown.",
+     "effects": [],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 0
+    }
+   ],
+   "unlock_level": 0,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Warlock_Doombringer",
+   "name": "Apocalypse",
+   "level_req": 0,
+   "category": "Ultimate",
+   "tags": [
+    "Occult",
+    "Hellfire",
+    "Warlock Apocalypse"
+   ],
+   "damage_type": "Fire",
+   "coeff": 0.1,
+   "cooldown": 66.6,
+   "cost": 0,
+   "charges": 0,
+   "channelled": false,
+   "basic": false,
+   "text": "Create a massive sigil that detonates after 2 seconds dealing # damage to all enemies within. \n\nThis ritual does not benefit from Cooldown Reduction.",
+   "mods": [
+    {
+     "id": 6,
+     "name": "Armageddon Ritual",
+     "text": "You can now Channel Apocalypse for up to 6.66 seconds to build up the final explosion and rain down Brimstones which deal # damage. Each second increases the final damage, up to 666% bonus damage.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": true,
+       "value": 6.66,
+       "chance": null,
+       "mult": false,
+       "conditional": true,
+       "conditions": [],
+       "skills": [],
+       "tags": [],
+       "text": "Each second increases the final damage, up to 666% bonus damage."
+      }
+     ],
+     "slot": "A",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 7,
+     "name": "Annihilation",
+     "text": "Apocalypse launches a hellfire blast with at least 20 Stacks that deals # damage. Hellfire Skill hits generate up to 100 Stacks, each Stack increases the blast's explosion size and damage by ×40%.",
+     "effects": [
+      {
+       "kind": "size",
+       "up_to": false,
+       "value": 0.4,
+       "chance": null,
+       "mult": true,
+       "conditional": false,
+       "conditions": [],
+       "skills": [],
+       "tags": [
+        "Hellfire"
+       ],
+       "text": "Hellfire Skill hits generate up to 100 Stacks, each Stack increases the blast's explosion size and damage by ×40%."
+      }
+     ],
+     "slot": "B",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 8,
+     "name": "Minefield",
+     "text": "Apocalypse becomes an Abyss Skill, creating a field of Abyssal Mines which arm after 0.75 seconds and each deal # damage when an enemy triggers them.",
+     "effects": [],
+     "slot": "C",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 9,
+     "name": "Shared Damage",
+     "text": "Apocalypse's final hit deals an additional 50% of its damage split amongst all enemies in the area.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.5,
+       "chance": null,
+       "mult": false,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Apocalypse"
+       ],
+       "tags": [],
+       "text": "Apocalypse's final hit deals an additional 50% of its damage split amongst all enemies in the area."
+      }
+     ],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 10,
+     "name": "Survivor Damage",
+     "text": "Enemies that survive Apocalypse take ×25% increased damage from you for 3 seconds. This bonus lasts 200% longer against Hexed enemies.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.25,
+       "chance": null,
+       "mult": true,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Apocalypse"
+       ],
+       "tags": [],
+       "text": "Enemies that survive Apocalypse take ×25% increased damage from you for 3 seconds"
+      },
+      {
+       "kind": "duration",
+       "up_to": false,
+       "value": 2.0,
+       "chance": null,
+       "mult": false,
+       "conditional": true,
+       "conditions": [],
+       "skills": [],
+       "tags": [],
+       "text": "This bonus lasts 200% longer against Hexed enemies."
+      }
+     ],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 11,
+     "name": "Double Blast",
+     "text": "Apocalypse's final hit has a 20% chance to hit twice. When Apocalypse is empowered by Volatility this chance is increased to 100%.",
+     "effects": [],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 0
+    },
+    {
+     "id": 12,
+     "name": "Epicenter Damage",
+     "text": "Apocalypse deals up to ×25% increased damage the closer enemies are to its center.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": true,
+       "value": 0.25,
+       "chance": null,
+       "mult": true,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Apocalypse"
+       ],
+       "tags": [],
+       "text": "Apocalypse deals up to ×25% increased damage the closer enemies are to its center."
+      }
+     ],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 0
+    }
+   ],
+   "unlock_level": 0,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Warlock_HellStorm",
+   "name": "Terror Swarm",
+   "level_req": 0,
+   "category": "Ultimate",
+   "tags": [
+    "Abyss",
+    "Demonology",
+    "Greater Demon",
+    "Warlock TerrorSwarm",
+    "Summoning"
+   ],
+   "damage_type": "Shadow",
+   "coeff": 1.3,
+   "cooldown": 30.0,
+   "cost": 0,
+   "charges": 0,
+   "channelled": false,
+   "basic": false,
+   "text": "Summon a terror from the depths that deals # damage and spews a voracious swarm that deals # damage per bite for 15 seconds.",
+   "mods": [
+    {
+     "id": 5,
+     "name": "Nightmare",
+     "text": "Terror Swarm is now additionally a Recast Skill and stays in place, dealing # damage per hit. Recast while active to command the swarm to move to your target.",
+     "effects": [],
+     "slot": "A",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 7,
+     "name": "Devouring Swarm",
+     "text": "Terror Swarm starts smaller and weaker but grows up to 3 times as it feeds on enemies. Upon reaching maximum size, swarms split off another smaller swarm. Can have up to 3 active swarms.",
+     "effects": [],
+     "slot": "B",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 8,
+     "name": "Searing Infestation",
+     "text": "Terror Swarm becomes a Hellfire Skill and stays around you, dealing # damage per hit.",
+     "effects": [],
+     "slot": "C",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 9,
+     "name": "Extra Bites",
+     "text": "Terror Swarm now bites up to 2 additional times per second.",
+     "effects": [],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 10,
+     "name": "Vulnerable",
+     "text": "Terror Swarm makes enemies Vulnerable and causes them to take 40% increased damage from your Archfiend Skills.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.4,
+       "chance": null,
+       "mult": false,
+       "conditional": true,
+       "conditions": [
+        "vulnerable"
+       ],
+       "skills": [
+        "Terror Swarm"
+       ],
+       "tags": [
+        "Archfiend"
+       ],
+       "text": "Terror Swarm makes enemies Vulnerable and causes them to take 40% increased damage from your Archfiend Skills."
+      }
+     ],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 11,
+     "name": "Pull",
+     "text": "Terror Swarm periodically Pulls enemies into the center of the swarm.",
+     "effects": [],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 0
+    },
+    {
+     "id": 12,
+     "name": "Lesser Demons",
+     "text": "Terror Swarm spawns and instantly kills 3 Lesser Demons every second.",
+     "effects": [],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 0
+    }
+   ],
+   "unlock_level": 0,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Warlock_ArchDemon",
+   "name": "Metamorphosis",
+   "level_req": 0,
+   "category": "Ultimate",
+   "tags": [
+    "Demonology",
+    "Archfiend",
+    "Hellfire",
+    "Warlock Metamorphosis"
+   ],
+   "damage_type": "Fire",
+   "coeff": 0.65,
+   "cooldown": 15.0,
+   "cost": 0,
+   "charges": 0,
+   "channelled": false,
+   "basic": false,
+   "text": "Transform into a demon and gain:\n Demonform\n All Archfiend Demonform Skill Variants\n An Ultimate Archfiend Basic attack that deals # damage and generates 5 Dominance\n\nCast again while active to cancel.",
+   "mods": [
+    {
+     "id": 6,
+     "name": "Sin Demon",
+     "text": "During Metamorphosis your Maximum Wrath and Dominance are increased by +50% and you deal ×5% increased damage for each Demon Summon you have active. When you leave Metamorphosis, casting Summon Skills reduces its Cooldown by 2 |4second:seconds;.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.05,
+       "chance": null,
+       "mult": true,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Metamorphosis"
+       ],
+       "tags": [
+        "Wrath"
+       ],
+       "text": "During Metamorphosis your Maximum Wrath and Dominance are increased by +50% and you deal ×5% increased damage for each Demon Summon you have active"
+      }
+     ],
+     "slot": "A",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 7,
+     "name": "Destruction Demon",
+     "text": "Metamorphosis does not replace any Skills and grants Volatility while active. Each Skill cast increases your Hellfire damage by ×6% but Burns you for 8% Maximum Life (#) over 3 seconds. Each Cast deals 5% increased Burning to you and Metamorphosis ends if you become Injured or cancel early.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.06,
+       "chance": null,
+       "mult": true,
+       "conditional": false,
+       "conditions": [],
+       "skills": [],
+       "tags": [
+        "Hellfire"
+       ],
+       "text": "Each Skill cast increases your Hellfire damage by ×6% but Burns you for 8% Maximum Life (#) over 3 seconds"
+      },
+      {
+       "kind": "max_life",
+       "up_to": false,
+       "value": 0.08,
+       "chance": null,
+       "mult": false,
+       "conditional": false,
+       "conditions": [],
+       "skills": [],
+       "tags": [
+        "Hellfire"
+       ],
+       "text": "Each Skill cast increases your Hellfire damage by ×6% but Burns you for 8% Maximum Life (#) over 3 seconds"
+      }
+     ],
+     "slot": "B",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 8,
+     "name": "Terror Demon",
+     "text": "Metamorphosis becomes an Abyss Skill that does not replace any Skills and lasts for 15 seconds. Metamorphosis grants 4 Shadowform stacks every second and Abyss Skills do not break its Stealth while active.",
+     "effects": [],
+     "slot": "C",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 9,
+     "name": "Damage Scaling",
+     "text": "Metamorphosis increases your Demonology Skill damage by ×1% for each # bonus Maximum Life you have.",
+     "effects": [
+      {
+       "kind": "max_life",
+       "up_to": false,
+       "value": 0.01,
+       "chance": null,
+       "mult": true,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Metamorphosis"
+       ],
+       "tags": [
+        "Demonology"
+       ],
+       "text": "Metamorphosis increases your Demonology Skill damage by ×1% for each # bonus Maximum Life you have."
+      }
+     ],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 10,
+     "name": "Maximum Life",
+     "text": "Metamorphosis grants 20% increased Maximum Life.",
+     "effects": [
+      {
+       "kind": "max_life",
+       "up_to": false,
+       "value": 0.2,
+       "chance": null,
+       "mult": false,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Metamorphosis"
+       ],
+       "tags": [],
+       "text": "Metamorphosis grants 20% increased Maximum Life."
+      }
+     ],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 11,
+     "name": "Dominance",
+     "text": "Metamorphosis reduces your Dominance Costs by 20%.",
+     "effects": [
+      {
+       "kind": "resource_cost",
+       "up_to": false,
+       "value": 0.2,
+       "chance": null,
+       "mult": false,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Metamorphosis"
+       ],
+       "tags": [],
+       "text": "Metamorphosis reduces your Dominance Costs by 20%."
+      }
+     ],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 0
+    },
+    {
+     "id": 12,
+     "name": "Stagger Bar",
+     "text": "Metamorphosis makes you Unstoppable but each time you would be Incapacitated you take 10 Stagger. You recover from 1 Stagger per second but if you reach 100 Stagger you are Stunned for 5 seconds.",
+     "effects": [],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 0
+    }
+   ],
+   "unlock_level": 0,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Warlock_Command_Legion_Demon",
+   "name": "Command Ae'grom",
+   "level_req": 0,
+   "category": "Demonology",
+   "tags": [
+    "Demonology",
+    "Summoning",
+    "Greater Demon",
+    "Warlock LegionDemon",
+    "ShardCommand"
+   ],
+   "damage_type": "Physical",
+   "coeff": 0.75,
+   "cooldown": 0,
+   "cost": 0,
+   "charges": 0,
+   "channelled": false,
+   "basic": false,
+   "text": "Cooldown: # seconds\nPassive: Ae'grom cleaves with its arms, dealing # damage\n\nActive: Command Ae'grom to spew 5 Vile Child Lesser Demons, dealing # damage when they land. Vile Children claw enemies, dealing #, and last for 10 seconds.",
+   "mods": [],
+   "unlock_level": 0,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Warlock_Command_Vanguard_Demon",
+   "name": "Command Abodian",
+   "level_req": 0,
+   "category": "Hellfire",
+   "tags": [
+    "Hellfire",
+    "Greater Demon",
+    "Demonology",
+    "Summoning",
+    "Warlock VanguardDemon",
+    "ShardCommand",
+    "Mobility"
+   ],
+   "damage_type": "Fire",
+   "coeff": 2.5,
+   "cooldown": 12.0,
+   "cost": 0,
+   "charges": 0,
+   "channelled": false,
+   "basic": false,
+   "text": "Cast again while active to cancel.",
+   "mods": [],
+   "unlock_level": 0,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Warlock_Command_Mastermind_Demon",
+   "name": "Command Laalish",
+   "level_req": 0,
+   "category": "Demonology",
+   "tags": [
+    "Demonology",
+    "Summoning",
+    "Abyss",
+    "Greater Demon",
+    "Warlock MastermindDemon",
+    "ShardCommand"
+   ],
+   "damage_type": "Shadow",
+   "coeff": 1.0,
+   "cooldown": 15.0,
+   "cost": 0,
+   "charges": 0,
+   "channelled": false,
+   "basic": false,
+   "text": "While you are within Terror Realm, gain 1 stacks of Shadowform every 0.25 seconds.",
+   "mods": [],
+   "unlock_level": 0,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Warlock_Command_Ritualist_Demon",
+   "name": "Command Valloch",
+   "level_req": 0,
+   "category": "Occult",
+   "tags": [
+    "Occult",
+    "Demonology",
+    "Summoning",
+    "Greater Demon",
+    "ShardCommand"
+   ],
+   "damage_type": "Physical",
+   "coeff": null,
+   "cooldown": 0,
+   "cost": 25.0,
+   "charges": 0,
+   "channelled": false,
+   "basic": false,
+   "text": "Dominance Cost: {c_warlockDominance}#\nPassive: Valloch increases your Maximum Overpower by 2 and Maximum Wrath by 40.\n\nActive: Command Valloch to siphon its power to overfill your Overpower by 1 and increase Wrath Regeneration by +100% for # seconds.",
+   "mods": [],
+   "unlock_level": 0,
+   "exclusive_group": -1
+  }
+ ],
+ "aspects": [
+  {
+   "id": "legendary_warlock_001_x2",
+   "name": "Brutal Aspect",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": true,
+   "tags": [
+    "Search_Damage",
+    "Search_AttackSpeed"
+   ],
+   "text": "You gain 185% of your Attack Speed as increased damage but no longer attack faster.\n\nCurrent Bonus: 0%",
+   "effects": [
+    {
+     "kind": "attack_speed",
+     "up_to": false,
+     "value": 1.85,
+     "chance": null,
+     "mult": false,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "You gain 185% of your Attack Speed as increased damage but no longer attack faster."
+    }
+   ]
+  },
+  {
+   "id": "legendary_warlock_002_x2",
+   "name": "Malicious Aspect",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": true,
+   "tags": [
+    "Keyword_Demonform",
+    "Skill_Greater_Demon",
+    "Skill_Lesser_Demon",
+    "Search_Damage",
+    "Archetype_Warlock_Vanguard_Signature"
+   ],
+   "text": "While in Demonform, you deal ×4.5% increased damage for every Demon or enemy Close to you, up to ×90%.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.045,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [
+      "close"
+     ],
+     "skills": [],
+     "tags": [],
+     "text": "While in Demonform, you deal ×4.5% increased damage for every Demon or enemy Close to you, up to ×90%."
+    }
+   ]
+  },
+  {
+   "id": "legendary_warlock_003_x2",
+   "name": "Insidious Aspect",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": true,
+   "tags": [
+    "Skill_Abyss",
+    "Search_Damage",
+    "Archetype_Warlock_Mastermind_Signature"
+   ],
+   "text": "Your Abyss Skills deal ×80% increased damage to enemies who have not hit you in the last 2 seconds.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.8,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Abyss"
+     ],
+     "text": "Your Abyss Skills deal ×80% increased damage to enemies who have not hit you in the last 2 seconds."
+    }
+   ]
+  },
+  {
+   "id": "legendary_warlock_004_x2",
+   "name": "Aspect of Calamity",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "Keyword_Hex",
+    "Search_Critical",
+    "Archetype_Warlock_Ritualist_Signature"
+   ],
+   "text": "Hex increases your Critical Strike Chance against an enemy by +20% per stack.",
+   "effects": [
+    {
+     "kind": "crit_chance",
+     "up_to": false,
+     "value": 0.2,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "Hex increases your Critical Strike Chance against an enemy by +20% per stack."
+    }
+   ]
+  },
+  {
+   "id": "legendary_warlock_005_x2",
+   "name": "Remorseless Aspect",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": true,
+   "tags": [
+    "Skill_Greater_Demon",
+    "Skill_Lesser_Demon",
+    "Search_Damage",
+    "Archetype_Warlock_Legion_Signature"
+   ],
+   "text": "Killing at least 30 enemies or Demons within 10 seconds increases your damage by ×60% for 10 seconds.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.6,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [
+      "kill"
+     ],
+     "skills": [],
+     "tags": [],
+     "text": "Killing at least 30 enemies or Demons within 10 seconds increases your damage by ×60% for 10 seconds."
+    }
+   ]
+  },
+  {
+   "id": "legendary_warlock_006_x2",
+   "name": "Aggressive Aspect",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": true,
+   "tags": [
+    "Search_Damage",
+    "Archetype_Warlock_Vanguard_Signature"
+   ],
+   "text": "While moving, gain ×12% increased damage for 2 seconds, up to ×60%. Hitting Close enemies refreshes the duration.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.12,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "While moving, gain ×12% increased damage for 2 seconds, up to ×60%"
+    }
+   ]
+  },
+  {
+   "id": "legendary_warlock_007_x2",
+   "name": "Ominous Aspect",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": true,
+   "tags": [
+    "Search_Damage",
+    "Archetype_Warlock_Mastermind_Signature"
+   ],
+   "text": "While standing still, gain ×19% increased Greater Demon Skill damage for 2 seconds, up to ×95%.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.19,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Greater Demon"
+     ],
+     "text": "While standing still, gain ×19% increased Greater Demon Skill damage for 2 seconds, up to ×95%."
+    }
+   ]
+  },
+  {
+   "id": "legendary_warlock_008_x2",
+   "name": "Overwhelming Aspect",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": true,
+   "tags": [
+    "Keyword_Overpower",
+    "Keyword_Hex",
+    "Search_Damage",
+    "Archetype_Warlock_Ritualist_Signature"
+   ],
+   "text": "Occult Skills deal ×7% increased damage against Elite enemies per stack of Overpower you have. This bonus is doubled if the enemy is Hexed.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.07,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [
+      "elite_or_boss",
+      "overpower"
+     ],
+     "skills": [],
+     "tags": [
+      "Occult"
+     ],
+     "text": "Occult Skills deal ×7% increased damage against Elite enemies per stack of Overpower you have"
+    }
+   ]
+  },
+  {
+   "id": "legendary_warlock_009_x2",
+   "name": "Demonic Aspect",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": true,
+   "tags": [
+    "Skill_Demonology",
+    "Search_Damage",
+    "Archetype_Warlock_Legion_Signature"
+   ],
+   "text": "Each hit with Demonology Skills increases the damage you deal with Demonology Skills by ×3.25% for 10 seconds, up to ×65%.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.0325,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Demonology"
+     ],
+     "text": "Each hit with Demonology Skills increases the damage you deal with Demonology Skills by ×3.25% for 10 seconds, up to ×65%."
+    }
+   ]
+  },
+  {
+   "id": "legendary_warlock_010_x2",
+   "name": "Aspect of Scorching Heat",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "Search_Damage",
+    "Search_Resistance",
+    "Skill_Hellfire",
+    "Archetype_Warlock_Vanguard_Signature"
+   ],
+   "text": "Your Hellfire Skills deal increased damage equal to 85% of your Fire Resistance Damage Reduction.",
+   "effects": [
+    {
+     "kind": "damage_reduction",
+     "up_to": false,
+     "value": 0.85,
+     "chance": null,
+     "mult": false,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Hellfire",
+      "Fire"
+     ],
+     "text": "Your Hellfire Skills deal increased damage equal to 85% of your Fire Resistance Damage Reduction."
+    }
+   ]
+  },
+  {
+   "id": "legendary_warlock_011_x2",
+   "name": "Aspect of Fathomless Dark",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "Skill_Abyss",
+    "Search_Resistance",
+    "Search_Damage",
+    "Archetype_Warlock_Mastermind_Signature"
+   ],
+   "text": "Your Abyss Skills deal increased damage equal to 85% of your Shadow Resistance Damage Reduction.",
+   "effects": [
+    {
+     "kind": "damage_reduction",
+     "up_to": false,
+     "value": 0.85,
+     "chance": null,
+     "mult": false,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Shadow",
+      "Abyss"
+     ],
+     "text": "Your Abyss Skills deal increased damage equal to 85% of your Shadow Resistance Damage Reduction."
+    }
+   ]
+  },
+  {
+   "id": "legendary_warlock_012_x2",
+   "name": "Aspect of Heresy",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "Skill_Occult",
+    "Search_Damage",
+    "Archetype_Warlock_Ritualist_Signature"
+   ],
+   "text": "Each different Occult Skill you cast increases all your damage by ×14% for 20 seconds.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.14,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Occult"
+     ],
+     "text": "Each different Occult Skill you cast increases all your damage by ×14% for 20 seconds."
+    }
+   ]
+  },
+  {
+   "id": "legendary_warlock_013_x2",
+   "name": "Aspect of Mutilation",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "Keyword_Eviscerated",
+    "Search_Bleed",
+    "Search_Damage",
+    "Archetype_Warlock_Legion_Signature"
+   ],
+   "text": "If you fail to Eviscerate an enemy you still apply 30% of its Bleeding damage for 3 seconds.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.3,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Bleeding"
+     ],
+     "text": "If you fail to Eviscerate an enemy you still apply 30% of its Bleeding damage for 3 seconds."
+    }
+   ]
+  },
+  {
+   "id": "legendary_warlock_014_x2",
+   "name": "Aspect of Ignition",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "Keyword_Volatility",
+    "Search_Damage",
+    "Archetype_Warlock_Vanguard_Signature"
+   ],
+   "text": "Skills empowered by Volatility deal an additional ×60% increased damage and you have a 70% chance for Volatility to persist on casting an empowered Skill.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.6,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "Skills empowered by Volatility deal an additional ×60% increased damage and you have a 70% chance for Volatility to persist on casting an empowered Skill."
+    }
+   ]
+  },
+  {
+   "id": "legendary_warlock_015_x2",
+   "name": "Aspect of Peril",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "Keyword_Vulnerable",
+    "Search_Damage"
+   ],
+   "text": "Making an enemy Vulnerable increases the damage you do to them by ×3.4%, up to ×68%.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.034,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [
+      "vulnerable"
+     ],
+     "skills": [],
+     "tags": [],
+     "text": "Making an enemy Vulnerable increases the damage you do to them by ×3.4%, up to ×68%."
+    }
+   ]
+  },
+  {
+   "id": "legendary_warlock_016_x2",
+   "name": "Aspect of Lava",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "Keyword_Brimstone",
+    "Keyword_Volatility",
+    "Search_Damage",
+    "Archetype_Warlock_Vanguard_Signature"
+   ],
+   "text": "Brimstones explode into lava pools, dealing 340% of their damage over 5 seconds. Standing in lava pools grants you Volatility.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 3.4,
+     "chance": null,
+     "mult": false,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "Brimstones explode into lava pools, dealing 340% of their damage over 5 seconds"
+    }
+   ]
+  },
+  {
+   "id": "legendary_warlock_017_x2",
+   "name": "Aspect of Scorn",
+   "type": "Defensive",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "Search_Life",
+    "Skill_Lesser_Demon",
+    "Archetype_Warlock_Legion_Support"
+   ],
+   "text": "Gain 15% Damage Reduction and when you would lose at least 10% of your Maximum Life, you instead kill Lesser Demons that each absorb up to 10% of your Maximum Life in damage.",
+   "effects": [
+    {
+     "kind": "damage_reduction",
+     "up_to": false,
+     "value": 0.15,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [
+      "kill"
+     ],
+     "skills": [],
+     "tags": [
+      "Lesser Demon"
+     ],
+     "text": "Gain 15% Damage Reduction and when you would lose at least 10% of your Maximum Life, you instead kill Lesser Demons that each absorb up to 10% of your Maximum Life in damage."
+    },
+    {
+     "kind": "max_life",
+     "up_to": false,
+     "value": -0.1,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [
+      "kill"
+     ],
+     "skills": [],
+     "tags": [
+      "Lesser Demon"
+     ],
+     "text": "Gain 15% Damage Reduction and when you would lose at least 10% of your Maximum Life, you instead kill Lesser Demons that each absorb up to 10% of your Maximum Life in damage."
+    },
+    {
+     "kind": "max_life",
+     "up_to": true,
+     "value": 0.1,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [
+      "kill"
+     ],
+     "skills": [],
+     "tags": [
+      "Lesser Demon"
+     ],
+     "text": "Gain 15% Damage Reduction and when you would lose at least 10% of your Maximum Life, you instead kill Lesser Demons that each absorb up to 10% of your Maximum Life in damage."
+    }
+   ]
+  },
+  {
+   "id": "legendary_warlock_018_x2",
+   "name": "Aspect of Diabolical Armor",
+   "type": "Defensive",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "Keyword_Demonform",
+    "Search_DamageReduction",
+    "Search_Fire",
+    "Archetype_Warlock_Vanguard_Support"
+   ],
+   "text": "Demonform grants 20% Damage Reduction plus an additional 1.5% for 5 seconds any time you take Fire damage, up to 15%.",
+   "effects": [
+    {
+     "kind": "damage_reduction",
+     "up_to": false,
+     "value": 0.2,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Fire"
+     ],
+     "text": "Demonform grants 20% Damage Reduction plus an additional 1.5% for 5 seconds any time you take Fire damage, up to 15%."
+    },
+    {
+     "kind": "damage_reduction",
+     "up_to": false,
+     "value": 0.015,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Fire"
+     ],
+     "text": "Demonform grants 20% Damage Reduction plus an additional 1.5% for 5 seconds any time you take Fire damage, up to 15%."
+    }
+   ]
+  },
+  {
+   "id": "legendary_warlock_019_x2",
+   "name": "Aspect of Deeper Shadows",
+   "type": "Utility",
+   "max_rank": 5,
+   "in_codex": false,
+   "tags": [
+    "HoradricCube_Legendary_Utility_Mobility",
+    "Keyword_Shadowform",
+    "Archetype_Warlock_Mastermind_Support"
+   ],
+   "text": "Maximum Shadowform stacks increased by 6. Your Shadow Resistance is increased by +50%.",
+   "effects": [
+    {
+     "kind": "resistance",
+     "up_to": false,
+     "value": 0.5,
+     "chance": null,
+     "mult": false,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Shadow"
+     ],
+     "text": "Your Shadow Resistance is increased by +50%."
+    }
+   ]
+  },
+  {
+   "id": "legendary_warlock_020_x2",
+   "name": "Misanthropic Aspect",
+   "type": "Defensive",
+   "max_rank": 21,
+   "in_codex": true,
+   "tags": [
+    "Search_Life",
+    "Skill_Greater_Demon",
+    "Skill_Lesser_Demon",
+    "Archetype_Warlock_Ritualist_Support"
+   ],
+   "text": "If no more than 1 of your Demons has been alive for longer than 2 seconds then you gain 45% Damage Reduction and every 1% Base Life you lose from Direct Damage generates 0.1 Dominance.",
+   "effects": [
+    {
+     "kind": "damage_reduction",
+     "up_to": false,
+     "value": 0.45,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Demon"
+     ],
+     "text": "If no more than 1 of your Demons has been alive for longer than 2 seconds then you gain 45% Damage Reduction and every 1% Base Life you lose from Direct Damage generates 0.1 Dominance."
+    },
+    {
+     "kind": "resource_gen",
+     "up_to": false,
+     "value": -0.01,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Demon"
+     ],
+     "text": "If no more than 1 of your Demons has been alive for longer than 2 seconds then you gain 45% Damage Reduction and every 1% Base Life you lose from Direct Damage generates 0.1 Dominance."
+    }
+   ]
+  },
+  {
+   "id": "legendary_warlock_021_x2",
+   "name": "Gorefeast Aspect",
+   "type": "Utility",
+   "max_rank": 21,
+   "in_codex": true,
+   "tags": [
+    "HoradricCube_Legendary_Utility_Mobility",
+    "Keyword_Fortify",
+    "Keyword_Eviscerated",
+    "Search_Life",
+    "Archetype_Warlock_Vanguard_Support"
+   ],
+   "text": "If you have Eviscerated an enemy in the last 10 seconds, you gain +50% increased Fortify and it refills your Life +200% faster. While Fortified you deal ×50% increased Bleeding damage.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.5,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [
+      "fortified"
+     ],
+     "skills": [],
+     "tags": [
+      "Bleeding"
+     ],
+     "text": "While Fortified you deal ×50% increased Bleeding damage."
+    }
+   ]
+  },
+  {
+   "id": "legendary_warlock_022_x2",
+   "name": "Aspect of Cauterization",
+   "type": "Utility",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "HoradricCube_Legendary_Utility_Mobility",
+    "Keyword_Volatility",
+    "Keyword_Fortify",
+    "Search_Fire",
+    "Search_Life",
+    "Archetype_Warlock_Vanguard_Support"
+   ],
+   "text": "While you have Volatility, all incoming Direct Damage is converted into Fire Damage and has a 40% chance to Fortify you for 6% of your Maximum Life.",
+   "effects": [
+    {
+     "kind": "max_life",
+     "up_to": false,
+     "value": 0.024,
+     "chance": 0.4,
+     "mult": false,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Fire"
+     ],
+     "text": "While you have Volatility, all incoming Direct Damage is converted into Fire Damage and has a 40% chance to Fortify you for 6% of your Maximum Life."
+    }
+   ]
+  },
+  {
+   "id": "legendary_warlock_023_x2",
+   "name": "Enfeebling Aspect",
+   "type": "Utility",
+   "max_rank": 21,
+   "in_codex": true,
+   "tags": [
+    "HoradricCube_Legendary_Utility_Mobility",
+    "Keyword_Vulnerable",
+    "Keyword_Weaken"
+   ],
+   "text": "Making an enemy Vulnerable also Weakens them for 3 seconds. Weakened enemies deal 20% reduced damage to you.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": -0.2,
+     "chance": null,
+     "mult": false,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "Weakened enemies deal 20% reduced damage to you."
+    }
+   ]
+  },
+  {
+   "id": "legendary_warlock_025_x2",
+   "name": "Aspect of Malevolence",
+   "type": "Utility",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "HoradricCube_Legendary_Utility_Mobility",
+    "Keyword_Overpower",
+    "Search_ResourceWrath"
+   ],
+   "text": "You gain Overpower for each 10 Wrath you gain while at Maximum Wrath.",
+   "effects": []
+  },
+  {
+   "id": "legendary_warlock_026_x2",
+   "name": "Aspect of Fiendish Oppression",
+   "type": "Utility",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "HoradricCube_Legendary_Utility_Mobility",
+    "Search_CrowdControl",
+    "Search_Damage",
+    "Skill_Greater_Demon",
+    "Skill_Lesser_Demon",
+    "Archetype_Warlock_Legion_Support"
+   ],
+   "text": "Summoning a Greater Demon Knocks Down enemies around it for 5 seconds. Your Lesser Demon Skills deal ×20% increased damage to Crowd Controlled enemies.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.2,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [
+      "crowd_controlled"
+     ],
+     "skills": [],
+     "tags": [
+      "Lesser Demon"
+     ],
+     "text": "Your Lesser Demon Skills deal ×20% increased damage to Crowd Controlled enemies."
+    }
+   ]
+  },
+  {
+   "id": "legendary_warlock_027_x2",
+   "name": "Aspect of Immolation",
+   "type": "Utility",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "HoradricCube_Legendary_Utility_Mobility",
+    "Keyword_Volatility",
+    "Keyword_Demonform",
+    "Archetype_Warlock_Vanguard_Support"
+   ],
+   "text": "The duration of any Volatility or Demonform you gain is increased by +200% if you have the other. Your Fire Resistance is increased by +50%.",
+   "effects": [
+    {
+     "kind": "resistance",
+     "up_to": false,
+     "value": 0.5,
+     "chance": null,
+     "mult": false,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Fire"
+     ],
+     "text": "Your Fire Resistance is increased by +50%."
+    }
+   ]
+  },
+  {
+   "id": "legendary_warlock_028_x2",
+   "name": "Bane-Link Aspect",
+   "type": "Utility",
+   "max_rank": 21,
+   "in_codex": true,
+   "tags": [
+    "HoradricCube_Legendary_Utility_Mobility",
+    "Keyword_Hex",
+    "Keyword_Vulnerable",
+    "Search_CrowdControl",
+    "Archetype_Warlock_Ritualist_Support"
+   ],
+   "text": "Hexed enemies are Slowed by 70% for 3 seconds when you make them Vulnerable or become Vulnerable for 3 seconds when you Slow them. You deal ×15% increased damage to Vulnerable enemies.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.15,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [
+      "vulnerable"
+     ],
+     "skills": [],
+     "tags": [],
+     "text": "You deal ×15% increased damage to Vulnerable enemies."
+    }
+   ]
+  },
+  {
+   "id": "legendary_warlock_029_x2",
+   "name": "Sadistic Aspect",
+   "type": "Utility",
+   "max_rank": 21,
+   "in_codex": true,
+   "tags": [
+    "HoradricCube_Legendary_Utility_Mobility",
+    "Skill_Greater_Demon",
+    "Skill_Lesser_Demon",
+    "Archetype_Warlock_Ritualist_Support"
+   ],
+   "text": "When killing your Demons, you have a 50% chance for each to count as two kills. Your Life on Kill is increased by +1% of your Maximum Life.",
+   "effects": [
+    {
+     "kind": "max_life",
+     "up_to": false,
+     "value": 0.01,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [
+      "kill"
+     ],
+     "skills": [],
+     "tags": [],
+     "text": "Your Life on Kill is increased by +1% of your Maximum Life."
+    }
+   ]
+  },
+  {
+   "id": "legendary_warlock_030_x2",
+   "name": "Pyroclastic Aspect",
+   "type": "Utility",
+   "max_rank": 21,
+   "in_codex": true,
+   "tags": [
+    "HoradricCube_Legendary_Utility_Mobility",
+    "Keyword_Brimstone",
+    "Keyword_Demonform",
+    "Search_Damage",
+    "Archetype_Warlock_Vanguard_Support"
+   ],
+   "text": "Brimstone explosions are 50% larger and deal ×15% increased damage. Brimstones instantly detonate when you run over them in Demonform.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.15,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "Brimstone explosions are 50% larger and deal ×15% increased damage"
+    }
+   ]
+  },
+  {
+   "id": "legendary_warlock_031_x2",
+   "name": "Nefarious Aspect",
+   "type": "Utility",
+   "max_rank": 21,
+   "in_codex": true,
+   "tags": [
+    "HoradricCube_Legendary_Utility_Mobility",
+    "Keyword_Shadowform",
+    "Search_CrowdControl",
+    "Archetype_Warlock_Mastermind_Support"
+   ],
+   "text": "While you have Shadowform, all incoming Direct Damage is converted into Shadow Damage and has a 40% chance to steal Unstoppable from your attacker. While you have Stealth, Small Missiles pass through you harmlessly.",
+   "effects": []
+  },
+  {
+   "id": "legendary_warlock_032_x2",
+   "name": "Aspect of Misfortune",
+   "type": "Utility",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "HoradricCube_Legendary_Utility_Mobility",
+    "Keyword_Hex",
+    "Search_CrowdControl",
+    "Archetype_Warlock_Ritualist_Support"
+   ],
+   "text": "Hexed enemies deal # less damage to you and have a 30% chance to be Knocked Down for 3 seconds when they try to attack.",
+   "effects": [
+    {
+     "kind": "damage_reduction",
+     "up_to": false,
+     "value": null,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [
+      "crowd_controlled"
+     ],
+     "skills": [],
+     "tags": [],
+     "text": "Hexed enemies deal # less damage to you and have a 30% chance to be Knocked Down for 3 seconds when they try to attack."
+    }
+   ]
+  },
+  {
+   "id": "legendary_warlock_033_x2",
+   "name": "Methodical Aspect",
+   "type": "Mobility",
+   "max_rank": 21,
+   "in_codex": true,
+   "tags": [
+    "HoradricCube_Legendary_Utility_Mobility",
+    "Search_Cooldown",
+    "Skill_Mobility",
+    "Archetype_Warlock_Mastermind_Support"
+   ],
+   "text": "Standing still reduces the Cooldown of Mobility Skills by 14% per second. After 5 seconds, they become free to Cast.",
+   "effects": [
+    {
+     "kind": "cooldown",
+     "up_to": false,
+     "value": 0.14,
+     "chance": null,
+     "mult": false,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Mobility"
+     ],
+     "text": "Standing still reduces the Cooldown of Mobility Skills by 14% per second"
+    }
+   ]
+  },
+  {
+   "id": "legendary_warlock_034_x2",
+   "name": "Aspect of Impetus",
+   "type": "Mobility",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "HoradricCube_Legendary_Utility_Mobility",
+    "Skill_Greater_Demon",
+    "Skill_Lesser_Demon",
+    "Search_MovementSpeed",
+    "Archetype_Warlock_Legion_Support"
+   ],
+   "text": "You gain +50% increased Movement Speed while Close to your Demons.",
+   "effects": [
+    {
+     "kind": "movement_speed",
+     "up_to": false,
+     "value": 0.5,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [
+      "close"
+     ],
+     "skills": [],
+     "tags": [],
+     "text": "You gain +50% increased Movement Speed while Close to your Demons."
+    }
+   ]
+  },
+  {
+   "id": "legendary_warlock_035_x2",
+   "name": "Aspect of Authority",
+   "type": "Resource",
+   "max_rank": 11,
+   "in_codex": false,
+   "tags": [
+    "Search_ResourceDominance",
+    "Archetype_Warlock_Legion_Support"
+   ],
+   "text": "Gain # Maximum Dominance. Your Greater Demon Skill damage is increased by ×15%.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.15,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Greater Demon"
+     ],
+     "text": "Your Greater Demon Skill damage is increased by ×15%."
+    }
+   ]
+  },
+  {
+   "id": "legendary_warlock_036_x2",
+   "name": "Aspect of Ritual Synthesis",
+   "type": "Resource",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "Search_Resource",
+    "Search_Cooldown",
+    "Skill_Hellfire",
+    "Skill_Abyss",
+    "Skill_Occult"
+   ],
+   "text": "Casting Hellfire Skills grants Occult Skills 50% Cooldown Reduction for 3 seconds. Casting Abyss Skills grants Occult Skills 50% Resource Cost Reduction for 3 seconds.",
+   "effects": [
+    {
+     "kind": "cooldown",
+     "up_to": false,
+     "value": 0.5,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Hellfire",
+      "Occult"
+     ],
+     "text": "Casting Hellfire Skills grants Occult Skills 50% Cooldown Reduction for 3 seconds"
+    },
+    {
+     "kind": "resource_cost",
+     "up_to": false,
+     "value": 0.5,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Occult",
+      "Abyss"
+     ],
+     "text": "Casting Abyss Skills grants Occult Skills 50% Resource Cost Reduction for 3 seconds."
+    }
+   ]
+  }
+ ],
+ "uniques": [
+  {
+   "id": "1HDagger_Unique_Warlock_001",
+   "name": "Litany of Sable",
+   "slot": "Weapon",
+   "item_type": "Dagger",
+   "mythic": false,
+   "charm": false,
+   "tags": [
+    "Keyword_Shadowform"
+   ],
+   "text": "Dread Claws deals ×120% increased damage and additional claws fire out when you gain a stack of Shadowform.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 1.2,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [
+      "Dread Claws"
+     ],
+     "tags": [],
+     "text": "Dread Claws deals ×120% increased damage and additional claws fire out when you gain a stack of Shadowform."
+    }
+   ]
+  },
+  {
+   "id": "1HFlail_Unique_Warlock_001",
+   "name": "Scourge of Duriel",
+   "slot": "Weapon",
+   "item_type": "Flail",
+   "mythic": false,
+   "charm": false,
+   "tags": [],
+   "text": "Umbral Chains gains the Epicenter Variant for free and deals # increased damage.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": null,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [
+      "Umbral Chains"
+     ],
+     "tags": [],
+     "text": "Umbral Chains gains the Epicenter Variant for free and deals # increased damage."
+    }
+   ]
+  },
+  {
+   "id": "1HFocus_Unique_Warlock_001",
+   "name": "Infernal Homunculus",
+   "slot": "Offhand",
+   "item_type": "Focus",
+   "mythic": false,
+   "charm": true,
+   "tags": [],
+   "text": "Your Archfiend Skills deal # increased damage and casting any Archfiend Skill activates all their Lesser Demon Upgrades for free with 200% longer durations.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": null,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Lesser Demon",
+      "Archfiend"
+     ],
+     "text": "Your Archfiend Skills deal # increased damage and casting any Archfiend Skill activates all their Lesser Demon Upgrades for free with 200% longer durations."
+    },
+    {
+     "kind": "duration",
+     "up_to": false,
+     "value": 2.0,
+     "chance": null,
+     "mult": false,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Lesser Demon",
+      "Archfiend"
+     ],
+     "text": "Your Archfiend Skills deal # increased damage and casting any Archfiend Skill activates all their Lesser Demon Upgrades for free with 200% longer durations."
+    }
+   ]
+  },
+  {
+   "id": "1HFocus_Unique_Warlock_002",
+   "name": "Eye of Baal",
+   "slot": "Offhand",
+   "item_type": "Focus",
+   "mythic": false,
+   "charm": true,
+   "tags": [],
+   "text": "Soul Shard Skills and their demons deal ×80% increased damage. Casting a Soul Shard Skill increases all your damage by ×10% for 15 seconds, up to ×50%.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.8,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "Soul Shard Skills and their demons deal ×80% increased damage"
+    },
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.1,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "Casting a Soul Shard Skill increases all your damage by ×10% for 15 seconds, up to ×50%."
+    }
+   ]
+  },
+  {
+   "id": "1HMace_Unique_Warlock_001",
+   "name": "Spine of Tathamet",
+   "slot": "Weapon",
+   "item_type": "Mace",
+   "mythic": false,
+   "charm": false,
+   "tags": [],
+   "text": "Hell Fracture deals # increased damage and every 3rd cast creates a triple fracture.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": null,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [
+      "Hell Fracture"
+     ],
+     "tags": [],
+     "text": "Hell Fracture deals # increased damage and every 3rd cast creates a triple fracture."
+    }
+   ]
+  },
+  {
+   "id": "1HSword_Unique_Warlock_001",
+   "name": "Elegy",
+   "slot": "Weapon",
+   "item_type": "Sword",
+   "mythic": false,
+   "charm": false,
+   "tags": [],
+   "text": "Blazing Scream is now an Archfiend Skill and deals # increased damage. Blazing Scream gains the Skull Splitter Variant for free and the Lesser Demon skulls deal the same damage as the main skull.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": null,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [
+      "Blazing Scream"
+     ],
+     "tags": [
+      "Archfiend"
+     ],
+     "text": "Blazing Scream is now an Archfiend Skill and deals # increased damage"
+    }
+   ]
+  },
+  {
+   "id": "1HSword_Unique_Warlock_002",
+   "name": "The Blade of Sight Aflame",
+   "slot": "Weapon",
+   "item_type": "Sword",
+   "mythic": false,
+   "charm": false,
+   "tags": [],
+   "text": "Hitting a Lesser Demon with Bombardment explodes it for # of a Bombardment impact if the Demon has less than 3 |4second:seconds; duration left. Bombardment deals # increased damage.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": null,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [
+      "Bombardment"
+     ],
+     "tags": [],
+     "text": "Bombardment deals # increased damage."
+    }
+   ]
+  },
+  {
+   "id": "2HAxe_Unique_Warlock_001",
+   "name": "Dirge of Odium",
+   "slot": "Weapon (2H)",
+   "item_type": "Axe2H",
+   "mythic": false,
+   "charm": true,
+   "tags": [],
+   "text": "Your Basic Skills deal ×0.5% increased damage per Wrath you have but you lose 10% Wrath per second. Every 50 Wrath gained beyond your Maximum generates 1 Dominance.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.005,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Basic",
+      "Wrath"
+     ],
+     "text": "Your Basic Skills deal ×0.5% increased damage per Wrath you have but you lose 10% Wrath per second"
+    },
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": -0.1,
+     "chance": null,
+     "mult": false,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Basic",
+      "Wrath"
+     ],
+     "text": "Your Basic Skills deal ×0.5% increased damage per Wrath you have but you lose 10% Wrath per second"
+    }
+   ]
+  },
+  {
+   "id": "2HMace_Unique_Warlock_001",
+   "name": "Scepter of the Three",
+   "slot": "Weapon (2H)",
+   "item_type": "Mace2H",
+   "mythic": false,
+   "charm": true,
+   "tags": [],
+   "text": "You can now equip all Ultimate Skills and gain 15 Ranks in them. Hitting enemies with Non-Ultimate Skills builds up your Ultimate Skill damage by ×1.25%, up to ×125%. After starting Ultimate Skills the damage bonus is reset once all have ended.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.0125,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Ultimate"
+     ],
+     "text": "Hitting enemies with Non-Ultimate Skills builds up your Ultimate Skill damage by ×1.25%, up to ×125%"
+    }
+   ]
+  },
+  {
+   "id": "2HSword_Unique_Warlock_001",
+   "name": "Anathema of the Primes",
+   "slot": "Weapon (2H)",
+   "item_type": "Sword2H",
+   "mythic": false,
+   "charm": true,
+   "tags": [],
+   "text": "Hitting enemies with a Core Skill increases the damage they take from you by ×20% per Skill, up to ×60%. Archfiend Demonform Skill Variants are Core Skills and cost Wrath.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.2,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Core"
+     ],
+     "text": "Hitting enemies with a Core Skill increases the damage they take from you by ×20% per Skill, up to ×60%"
+    }
+   ]
+  },
+  {
+   "id": "Amulet_Unique_Warlock_001",
+   "name": "Seed of Horazon",
+   "slot": "Amulet",
+   "item_type": "Amulet",
+   "mythic": false,
+   "charm": true,
+   "tags": [],
+   "text": "Your Demonology Skills deal # increased damage per Wrath you have and you take # reduced damage per Dominance you have.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": null,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Demonology",
+      "Wrath"
+     ],
+     "text": "Your Demonology Skills deal # increased damage per Wrath you have and you take # reduced damage per Dominance you have."
+    },
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": null,
+     "chance": null,
+     "mult": false,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Demonology",
+      "Wrath"
+     ],
+     "text": "Your Demonology Skills deal # increased damage per Wrath you have and you take # reduced damage per Dominance you have."
+    }
+   ]
+  },
+  {
+   "id": "Amulet_Unique_Warlock_002",
+   "name": "Moloch's Beating Flame",
+   "slot": "Amulet",
+   "item_type": "Amulet",
+   "mythic": false,
+   "charm": true,
+   "tags": [
+    "Keyword_Volatility"
+   ],
+   "text": "Hellfire Skills deal ×20% increased damage for every Skill you have Empowered by Volatility. Casting a Volatility Empowered Skill increases you Core Stats by +5% for 10 seconds, up to +50%.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.2,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Hellfire"
+     ],
+     "text": "Hellfire Skills deal ×20% increased damage for every Skill you have Empowered by Volatility"
+    }
+   ]
+  },
+  {
+   "id": "Amulet_Unique_Warlock_003",
+   "name": "Night Terror",
+   "slot": "Amulet",
+   "item_type": "Amulet",
+   "mythic": false,
+   "charm": true,
+   "tags": [
+    "Keyword_Shadowform",
+    "Keyword_Stealth"
+   ],
+   "text": "Your Abyss Skills deal ×8% increased damage for each stack of Shadowform. This bonus is increased by 100% while you have Stealth.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.08,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Abyss"
+     ],
+     "text": "Your Abyss Skills deal ×8% increased damage for each stack of Shadowform"
+    }
+   ]
+  },
+  {
+   "id": "Amulet_Unique_Warlock_004",
+   "name": "The Hemat Stone",
+   "slot": "Amulet",
+   "item_type": "Amulet",
+   "mythic": false,
+   "charm": true,
+   "tags": [],
+   "text": "Bonuses from Command Valloch and the Ritualist Shard and its Fragments have +200% increased Potency. Your Occult Skills deal # increased damage.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": null,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Occult"
+     ],
+     "text": "Your Occult Skills deal # increased damage."
+    }
+   ]
+  },
+  {
+   "id": "Boots_Unique_Warlock_001",
+   "name": "Footfalls of the Waning World",
+   "slot": "Boots",
+   "item_type": "Boots",
+   "mythic": false,
+   "charm": false,
+   "tags": [
+    "Keyword_Shadowform"
+   ],
+   "text": "Your Evade is now Nether Step and your Evade Cooldown is reduced by 1 seconds as you lose or consume Shadowform stacks.",
+   "effects": []
+  },
+  {
+   "id": "Boots_Unique_Warlock_002",
+   "name": "Hellhound's Sabatons",
+   "slot": "Boots",
+   "item_type": "Boots",
+   "mythic": false,
+   "charm": true,
+   "tags": [],
+   "text": "Abodian deals # increased damage. Command Abodian periodically triggers your Non-Archfiend Hellfire Skills while moving and its Cooldown is reduced by 50%.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": null,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Abodian"
+     ],
+     "text": "Abodian deals # increased damage"
+    },
+    {
+     "kind": "cooldown",
+     "up_to": false,
+     "value": 0.5,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [],
+     "skills": [
+      "Command Abodian"
+     ],
+     "tags": [
+      "Hellfire"
+     ],
+     "text": "Command Abodian periodically triggers your Non-Archfiend Hellfire Skills while moving and its Cooldown is reduced by 50%."
+    }
+   ]
+  },
+  {
+   "id": "Chest_Unique_Warlock_001",
+   "name": "Fleshwrit Carapace",
+   "slot": "Chest",
+   "item_type": "ChestArmor",
+   "mythic": false,
+   "charm": true,
+   "tags": [],
+   "text": "Sigil Skills deal # increased damage. Active Sigils gain 1 |4kill:kills; every second and unused kills are saved when they expire.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": null,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Sigil"
+     ],
+     "text": "Sigil Skills deal # increased damage"
+    }
+   ]
+  },
+  {
+   "id": "Chest_Unique_Warlock_002",
+   "name": "Ae'grom's Schism",
+   "slot": "Chest",
+   "item_type": "ChestArmor",
+   "mythic": false,
+   "charm": true,
+   "tags": [],
+   "text": "Ae'grom and its summons deal ×150% increased damage. You additionally summon Ae'grom's other half and gain a second Charge of Command Ae'grom.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 1.5,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "Ae'grom and its summons deal ×150% increased damage"
+    }
+   ]
+  },
+  {
+   "id": "Gloves_Unique_Warlock_001",
+   "name": "Gauntlets of Sheol",
+   "slot": "Gloves",
+   "item_type": "Gloves",
+   "mythic": false,
+   "charm": false,
+   "tags": [],
+   "text": "While Fiend of Abaddon is alive you periodically sacrifice all other Archfiend Summons, dealing Fiend of Abaddon's damage around them and increasing Fiend of Abaddon's damage by ×50% per demon killed, up to # for 60 seconds.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.5,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [
+      "kill"
+     ],
+     "skills": [
+      "Fiend of Abaddon"
+     ],
+     "tags": [
+      "Archfiend"
+     ],
+     "text": "While Fiend of Abaddon is alive you periodically sacrifice all other Archfiend Summons, dealing Fiend of Abaddon's damage around them and increasing Fiend of Abaddon's damage by ×50% per demon killed, up to # for 60 seconds."
+    }
+   ]
+  },
+  {
+   "id": "Gloves_Unique_Warlock_002",
+   "name": "Hand of Apotheosis",
+   "slot": "Gloves",
+   "item_type": "Gloves",
+   "mythic": false,
+   "charm": true,
+   "tags": [
+    "Keyword_Demonform"
+   ],
+   "text": "Any Demonform grants you all Metamorphosis Upgrades for free and they are # more potent.",
+   "effects": []
+  },
+  {
+   "id": "Gloves_Unique_Warlock_003",
+   "name": "Thrice-Woven Nightmare",
+   "slot": "Gloves",
+   "item_type": "Gloves",
+   "mythic": false,
+   "charm": false,
+   "tags": [],
+   "text": "Terror Swarm gains the Devouring Swarm Variant for free and deals # increased damage.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": null,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [
+      "Terror Swarm"
+     ],
+     "tags": [],
+     "text": "Terror Swarm gains the Devouring Swarm Variant for free and deals # increased damage."
+    }
+   ]
+  },
+  {
+   "id": "Gloves_Unique_Warlock_004",
+   "name": "Hands of the Worldbreaker",
+   "slot": "Gloves",
+   "item_type": "Gloves",
+   "mythic": false,
+   "charm": false,
+   "tags": [],
+   "text": "Apocalypse deals up to ×350% increased damage when cast in Sigil of Chaos based on the number of kills the Sigil has stored. \n\nApocalypse is now also a Sigil Skill.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": true,
+     "value": 3.5,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [
+      "cooldown_cast",
+      "kill"
+     ],
+     "skills": [
+      "Sigil of Chaos",
+      "Apocalypse"
+     ],
+     "tags": [],
+     "text": "Apocalypse deals up to ×350% increased damage when cast in Sigil of Chaos based on the number of kills the Sigil has stored"
+    }
+   ]
+  },
+  {
+   "id": "Helm_Unique_Warlock_001",
+   "name": "Nails of the Gore-Crowned",
+   "slot": "Helm",
+   "item_type": "Helm",
+   "mythic": false,
+   "charm": false,
+   "tags": [
+    "Keyword_Eviscerated"
+   ],
+   "text": "Hellion Sting deals # increased damage and bursts out of enemies when you Eviscerate them. Hellion Sting gains # Eviscerate Chance each second it has not Eviscerated.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": null,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [
+      "Hellion Sting"
+     ],
+     "tags": [],
+     "text": "Hellion Sting deals # increased damage and bursts out of enemies when you Eviscerate them"
+    }
+   ]
+  },
+  {
+   "id": "Helm_Unique_Warlock_002",
+   "name": "Cowl of Malefic Torment",
+   "slot": "Helm",
+   "item_type": "Helm",
+   "mythic": false,
+   "charm": false,
+   "tags": [
+    "Keyword_Hex"
+   ],
+   "text": "Hex dooms enemies, maintaining the Hex and dealing # of Doom's damage every second until they die. Doom deals # increased damage.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": null,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [],
+     "skills": [
+      "Doom"
+     ],
+     "tags": [],
+     "text": "Hex dooms enemies, maintaining the Hex and dealing # of Doom's damage every second until they die"
+    },
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": null,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [
+      "Doom"
+     ],
+     "tags": [],
+     "text": "Doom deals # increased damage."
+    }
+   ]
+  },
+  {
+   "id": "Helm_Unique_Warlock_003",
+   "name": "Cage of Madness",
+   "slot": "Helm",
+   "item_type": "Helm",
+   "mythic": false,
+   "charm": false,
+   "tags": [],
+   "text": "Your Evade transforms you into an angry Lunatic for up to 15 seconds that explodes dealing Command Fallen's Base damage and you gain # increased Command Fallen damage every second you are transformed.\n\nWhile you are an angry Lunatic, your Movement speed is increased by ×60% and you periodically spawn a Mini Lunatic that seeks enemies. \n\nCommand Fallen deals # increased damage.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": null,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [
+      "Command Fallen"
+     ],
+     "tags": [
+      "Lunatic",
+      "Fallen"
+     ],
+     "text": "Your Evade transforms you into an angry Lunatic for up to 15 seconds that explodes dealing Command Fallen's Base damage and you gain # increased Command Fallen damage every second you are transformed."
+    },
+    {
+     "kind": "movement_speed",
+     "up_to": false,
+     "value": 0.6,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Lunatic"
+     ],
+     "text": "While you are an angry Lunatic, your Movement speed is increased by ×60% and you periodically spawn a Mini Lunatic that seeks enemies"
+    },
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": null,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [
+      "Command Fallen"
+     ],
+     "tags": [
+      "Fallen"
+     ],
+     "text": "Command Fallen deals # increased damage."
+    }
+   ]
+  },
+  {
+   "id": "Helm_Unique_Warlock_004",
+   "name": "Rictus of Terror",
+   "slot": "Helm",
+   "item_type": "Helm",
+   "mythic": false,
+   "charm": true,
+   "tags": [
+    "Keyword_Stealth",
+    "Keyword_Shadowform"
+   ],
+   "text": "Command Laalish is now an Ultimate Skill and deals ×120% increased damage. Command Laalish's Terror Realm lasts 50% longer and while within your Abyss Skill casts do not break Shadowform Stealth.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 1.2,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [
+      "Command Laalish"
+     ],
+     "tags": [
+      "Ultimate"
+     ],
+     "text": "Command Laalish is now an Ultimate Skill and deals ×120% increased damage"
+    },
+    {
+     "kind": "duration",
+     "up_to": false,
+     "value": 0.5,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [],
+     "skills": [
+      "Command Laalish"
+     ],
+     "tags": [
+      "Abyss"
+     ],
+     "text": "Command Laalish's Terror Realm lasts 50% longer and while within your Abyss Skill casts do not break Shadowform Stealth."
+    }
+   ]
+  },
+  {
+   "id": "Helm_Unique_Warlock_005",
+   "name": "Bridle of Tor'Baalos",
+   "slot": "Helm",
+   "item_type": "Helm",
+   "mythic": false,
+   "charm": false,
+   "tags": [
+    "Keyword_Brimstone"
+   ],
+   "text": "Your Brimstones and Molten Bomb deal # increased damage. Molten Bomb explodes all Brimstones instantly if there are at least 4 total but enemy proximity no longer detonates them.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": null,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [
+      "Molten Bomb"
+     ],
+     "tags": [],
+     "text": "Your Brimstones and Molten Bomb deal # increased damage"
+    }
+   ]
+  },
+  {
+   "id": "Pants_Unique_Warlock_001",
+   "name": "Kabraxis' Will",
+   "slot": "Pants",
+   "item_type": "Legs",
+   "mythic": false,
+   "charm": false,
+   "tags": [],
+   "text": "Wall of Agony gains the Fallen Army Variant for free and deals # increased damage.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": null,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [
+      "Wall of Agony"
+     ],
+     "tags": [
+      "Fallen"
+     ],
+     "text": "Wall of Agony gains the Fallen Army Variant for free and deals # increased damage."
+    }
+   ]
+  },
+  {
+   "id": "Pants_Unique_Warlock_002",
+   "name": "Sashes of the Wretched",
+   "slot": "Pants",
+   "item_type": "Legs",
+   "mythic": false,
+   "charm": false,
+   "tags": [],
+   "text": "Summon a Tortured Wretch when your Current Life drops below 55% of your Maximum Life. Enemies Tortured Wretch attempts to Taunt take # increased damage and deal # less damage for 20 seconds.",
+   "effects": [
+    {
+     "kind": "max_life",
+     "up_to": false,
+     "value": 0.55,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [],
+     "skills": [
+      "Tortured Wretch"
+     ],
+     "tags": [],
+     "text": "Summon a Tortured Wretch when your Current Life drops below 55% of your Maximum Life"
+    },
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": null,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [
+      "Tortured Wretch"
+     ],
+     "tags": [],
+     "text": "Enemies Tortured Wretch attempts to Taunt take # increased damage and deal # less damage for 20 seconds."
+    },
+    {
+     "kind": "damage_reduction",
+     "up_to": false,
+     "value": null,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [
+      "Tortured Wretch"
+     ],
+     "tags": [],
+     "text": "Enemies Tortured Wretch attempts to Taunt take # increased damage and deal # less damage for 20 seconds."
+    }
+   ]
+  },
+  {
+   "id": "Pants_Unique_Warlock_003",
+   "name": "Bindings of Attrition",
+   "slot": "Pants",
+   "item_type": "Legs",
+   "mythic": false,
+   "charm": false,
+   "tags": [],
+   "text": "Casting Dark Prison consumes # of your Maximum Life to reset its Cooldown. You gain # Damage Reduction while Dark Prison is active.",
+   "effects": [
+    {
+     "kind": "cooldown",
+     "up_to": false,
+     "value": null,
+     "chance": null,
+     "mult": false,
+     "conditional": false,
+     "conditions": [],
+     "skills": [
+      "Dark Prison"
+     ],
+     "tags": [],
+     "text": "Casting Dark Prison consumes # of your Maximum Life to reset its Cooldown"
+    },
+    {
+     "kind": "damage_reduction",
+     "up_to": false,
+     "value": null,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [],
+     "skills": [
+      "Dark Prison"
+     ],
+     "tags": [],
+     "text": "You gain # Damage Reduction while Dark Prison is active."
+    }
+   ]
+  },
+  {
+   "id": "Pants_Unique_Warlock_004",
+   "name": "Morlu Fleshward",
+   "slot": "Pants",
+   "item_type": "Legs",
+   "mythic": false,
+   "charm": true,
+   "tags": [],
+   "text": "You cannot recover above 65% of your Maximum Life but your Defensive Skills deal # increased damage.",
+   "effects": [
+    {
+     "kind": "max_life",
+     "up_to": false,
+     "value": 0.65,
+     "chance": null,
+     "mult": false,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Defensive"
+     ],
+     "text": "You cannot recover above 65% of your Maximum Life but your Defensive Skills deal # increased damage."
+    },
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": null,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Defensive"
+     ],
+     "text": "You cannot recover above 65% of your Maximum Life but your Defensive Skills deal # increased damage."
+    }
+   ]
+  },
+  {
+   "id": "Ring_Unique_Warlock_001",
+   "name": "Lurid Pact",
+   "slot": "Ring",
+   "item_type": "Ring",
+   "mythic": false,
+   "charm": false,
+   "tags": [],
+   "text": "Rampage deals ×240% increased damage. Each enemy or demon killed by Rampage increases the size of the brute and its smashes by 5%, up to 50%.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 2.4,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [
+      "Rampage"
+     ],
+     "tags": [],
+     "text": "Rampage deals ×240% increased damage"
+    },
+    {
+     "kind": "size",
+     "up_to": false,
+     "value": 0.05,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [
+      "kill"
+     ],
+     "skills": [
+      "Rampage"
+     ],
+     "tags": [],
+     "text": "Each enemy or demon killed by Rampage increases the size of the brute and its smashes by 5%, up to 50%."
+    }
+   ]
+  },
+  {
+   "id": "Ring_Unique_Warlock_002",
+   "name": "Sire of Sin",
+   "slot": "Ring",
+   "item_type": "Ring",
+   "mythic": false,
+   "charm": false,
+   "tags": [],
+   "text": "Infernal Breath gains the Explosive Death Variant for free and deals # increased damage.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": null,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [
+      "Infernal Breath"
+     ],
+     "tags": [],
+     "text": "Infernal Breath gains the Explosive Death Variant for free and deals # increased damage."
+    }
+   ]
+  },
+  {
+   "id": "Ring_Unique_Warlock_003",
+   "name": "Hecaton Chasm",
+   "slot": "Ring",
+   "item_type": "Ring",
+   "mythic": false,
+   "charm": false,
+   "tags": [],
+   "text": "Tyrant's Grasp deals # increased damage and summons 5 additional demonic hands in all directions.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": null,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [
+      "Tyrant's Grasp"
+     ],
+     "tags": [],
+     "text": "Tyrant's Grasp deals # increased damage and summons 5 additional demonic hands in all directions."
+    }
+   ]
+  },
+  {
+   "id": "Ring_Unique_Warlock_004",
+   "name": "Seal of the Ophanim",
+   "slot": "Ring",
+   "item_type": "Ring",
+   "mythic": false,
+   "charm": false,
+   "tags": [],
+   "text": "Profane Sentinel deals ×270% increased damage and summons an additional eye that follows you for 10 seconds.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 2.7,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [
+      "Profane Sentinel"
+     ],
+     "tags": [],
+     "text": "Profane Sentinel deals ×270% increased damage and summons an additional eye that follows you for 10 seconds."
+    }
+   ]
+  },
+  {
+   "id": "Ring_Unique_Warlock_005",
+   "name": "The Fecund Seal",
+   "slot": "Ring",
+   "item_type": "Ring",
+   "mythic": false,
+   "charm": false,
+   "tags": [],
+   "text": "Sigil of Summons deals ×140% increased damage and you can summon up to 2 additional Lesser Demons with 10 kills outside the ritual.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 1.4,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [
+      "kill"
+     ],
+     "skills": [
+      "Sigil of Summons"
+     ],
+     "tags": [
+      "Lesser Demon"
+     ],
+     "text": "Sigil of Summons deals ×140% increased damage and you can summon up to 2 additional Lesser Demons with 10 kills outside the ritual."
+    }
+   ]
+  },
+  {
+   "id": "Ring_Unique_Warlock_006",
+   "name": "Hellbrand Signet",
+   "slot": "Ring",
+   "item_type": "Ring",
+   "mythic": false,
+   "charm": false,
+   "tags": [],
+   "text": "Sigil of Chaos gains the Diabolic Rebuke Variant for free and deals # increased damage.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": null,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [
+      "Sigil of Chaos"
+     ],
+     "tags": [],
+     "text": "Sigil of Chaos gains the Diabolic Rebuke Variant for free and deals # increased damage."
+    }
+   ]
+  },
+  {
+   "id": "Ring_Unique_Warlock_007",
+   "name": "The Eightfold Idol",
+   "slot": "Ring",
+   "item_type": "Ring",
+   "mythic": false,
+   "charm": false,
+   "tags": [],
+   "text": "Blazing Scream leaves Sigil of Subversion Shadow or Lava trails behind. You deal ×80% increased Abyss or Hellfire Skill damage to enemies on Sigil of Subversion trails based on their type.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.8,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [
+      "Sigil of Subversion"
+     ],
+     "tags": [
+      "Hellfire",
+      "Abyss"
+     ],
+     "text": "You deal ×80% increased Abyss or Hellfire Skill damage to enemies on Sigil of Subversion trails based on their type."
+    }
+   ]
+  }
+ ],
+ "tempers": [
+  {
+   "family": "CC_Duration_Reduction_Generic_All",
+   "tier": 3,
+   "label": "CC Duration Reduction Generic All",
+   "kind": "duration",
+   "attributes": [
+    "CC_Duration_Reduction"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "CDR_Tag_Generic_Mobility",
+   "tier": 3,
+   "label": "CDR Tag Generic Mobility",
+   "kind": "cooldown",
+   "attributes": [
+    "Skill_Tag_Cooldown_Reduction_Percent"
+   ],
+   "scope": "Mobility",
+   "generic": true
+  },
+  {
+   "family": "CDR_Tag_Generic_Ultimate",
+   "tier": 3,
+   "label": "CDR Tag Generic Ultimate",
+   "kind": "cooldown",
+   "attributes": [
+    "Skill_Tag_Cooldown_Reduction_Percent"
+   ],
+   "scope": "Ultimate",
+   "generic": true
+  },
+  {
+   "family": "CritDamage_Generic_All",
+   "tier": 3,
+   "label": "CritDamage Generic All",
+   "kind": "crit_damage",
+   "attributes": [
+    "Crit_Damage_Percent"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Damage_Generic_All",
+   "tier": 3,
+   "label": "Damage Generic All",
+   "kind": "damage",
+   "attributes": [
+    "Damage_Percent_All_From_Skills"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Damage_Generic_LuckHit_Vulnerable",
+   "tier": 3,
+   "label": "Damage Generic LuckHit Vulnerable",
+   "kind": "vulnerable_damage",
+   "attributes": [
+    "On_Hit_Vulnerable_Proc_Chance",
+    "On_Hit_Vulnerable_Proc_Duration_Seconds"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Damage_Generic_LuckHit_Weakened",
+   "tier": 3,
+   "label": "Damage Generic LuckHit Weakened",
+   "kind": "damage",
+   "attributes": [
+    "On_Hit_Weakened_Proc_Chance",
+    "On_Hit_Weakened_Proc_Duration_Seconds"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Damage_Generic_Tag_Basic",
+   "tier": 3,
+   "label": "Damage Generic Tag Basic",
+   "kind": "damage",
+   "attributes": [
+    "Damage_Percent_Bonus_Per_Skill_Tag"
+   ],
+   "scope": "Basic",
+   "generic": true
+  },
+  {
+   "family": "Damage_Generic_Tag_Core",
+   "tier": 3,
+   "label": "Damage Generic Tag Core",
+   "kind": "damage",
+   "attributes": [
+    "Damage_Percent_Bonus_Per_Skill_Tag"
+   ],
+   "scope": "Core",
+   "generic": true
+  },
+  {
+   "family": "Damage_Generic_Tag_Ultimate",
+   "tier": 3,
+   "label": "Damage Generic Tag Ultimate",
+   "kind": "damage",
+   "attributes": [
+    "Damage_Percent_Bonus_Per_Skill_Tag"
+   ],
+   "scope": "Ultimate",
+   "generic": true
+  },
+  {
+   "family": "Damage_Generic_To_Poisoned",
+   "tier": 3,
+   "label": "Damage Generic To Poisoned",
+   "kind": "damage",
+   "attributes": [
+    "Damage_Percent_Bonus_Against_Dot_Type"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Damage_Generic_Type_Cold",
+   "tier": 3,
+   "label": "Damage Generic Type Cold",
+   "kind": "damage",
+   "attributes": [
+    "Damage_Type_Percent_Bonus"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Damage_Generic_Type_Fire",
+   "tier": 3,
+   "label": "Damage Generic Type Fire",
+   "kind": "damage",
+   "attributes": [
+    "Damage_Type_Percent_Bonus"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Damage_Generic_Type_Holy",
+   "tier": 3,
+   "label": "Damage Generic Type Holy",
+   "kind": "damage",
+   "attributes": [
+    "Damage_Type_Percent_Bonus"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Damage_Generic_Type_Lightning",
+   "tier": 3,
+   "label": "Damage Generic Type Lightning",
+   "kind": "damage",
+   "attributes": [
+    "Damage_Type_Percent_Bonus"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Damage_Generic_Type_Physical",
+   "tier": 3,
+   "label": "Damage Generic Type Physical",
+   "kind": "damage",
+   "attributes": [
+    "Damage_Type_Percent_Bonus"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Damage_Generic_Type_Poison",
+   "tier": 3,
+   "label": "Damage Generic Type Poison",
+   "kind": "damage",
+   "attributes": [
+    "Damage_Type_Percent_Bonus"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Damage_Generic_Type_Shadow",
+   "tier": 3,
+   "label": "Damage Generic Type Shadow",
+   "kind": "damage",
+   "attributes": [
+    "Damage_Type_Percent_Bonus"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Damage_Generic_WhileFortified",
+   "tier": 3,
+   "label": "Damage Generic WhileFortified",
+   "kind": "damage",
+   "attributes": [
+    "Damage_Percent_Bonus_When_Fortified"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Damage_Generic_to_CCd",
+   "tier": 3,
+   "label": "Damage Generic to CCd",
+   "kind": "damage",
+   "attributes": [
+    "Damage_Percent_Bonus_Vs_CC_All"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Damage_Generic_to_DoT",
+   "tier": 3,
+   "label": "Damage Generic to DoT",
+   "kind": "damage",
+   "attributes": [
+    "DOT_DPS_Bonus_Percent"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Damage_Generic_to_Frozen",
+   "tier": 3,
+   "label": "Damage Generic to Frozen",
+   "kind": "damage",
+   "attributes": [
+    "Damage_Percent_Bonus_Vs_CC_Target"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Damage_Generic_to_LowLife",
+   "tier": 3,
+   "label": "Damage Generic to LowLife",
+   "kind": "damage",
+   "attributes": [
+    "Damage_Bonus_To_Low_Health"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Damage_Generic_to_Vulnerable",
+   "tier": 3,
+   "label": "Damage Generic to Vulnerable",
+   "kind": "vulnerable_damage",
+   "attributes": [
+    "Vulnerable_Health_Damage_Bonus"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Damage_Generic_vs_Close",
+   "tier": 3,
+   "label": "Damage Generic vs Close",
+   "kind": "damage",
+   "attributes": [
+    "Damage_Bonus_To_Near"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Damage_Generic_vs_Distant",
+   "tier": 3,
+   "label": "Damage Generic vs Distant",
+   "kind": "damage",
+   "attributes": [
+    "Damage_Bonus_To_Far"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Duration_Generic_CC_All",
+   "tier": 3,
+   "label": "Duration Generic CC All",
+   "kind": "duration",
+   "attributes": [
+    "CC_Duration_Bonus_Percent"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Duration_Generic_CC_FreezeFrozen",
+   "tier": 3,
+   "label": "Duration Generic CC FreezeFrozen",
+   "kind": "duration",
+   "attributes": [
+    "CC_Duration_Bonus_Percent_Per_Type"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Duration_Generic_CC_Immobilize",
+   "tier": 3,
+   "label": "Duration Generic CC Immobilize",
+   "kind": "duration",
+   "attributes": [
+    "CC_Duration_Bonus_Percent_Per_Type"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Duration_Generic_CC_Stun",
+   "tier": 3,
+   "label": "Duration Generic CC Stun",
+   "kind": "duration",
+   "attributes": [
+    "CC_Duration_Bonus_Percent_Per_Type"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_Armor",
+   "tier": 3,
+   "label": "Generic Armor",
+   "kind": "other",
+   "attributes": [
+    "Armor_Bonus"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_AttackSpeed",
+   "tier": 3,
+   "label": "Generic AttackSpeed",
+   "kind": "attack_speed",
+   "attributes": [
+    "Attack_Speed_Percent_Bonus"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_BarrierGain",
+   "tier": 3,
+   "label": "Generic BarrierGain",
+   "kind": "defense",
+   "attributes": [
+    "Barrier_Bonus_Percent"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_CDR",
+   "tier": 3,
+   "label": "Generic CDR",
+   "kind": "cooldown",
+   "attributes": [
+    "Power_Cooldown_Reduction_Percent_All"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_CritChance",
+   "tier": 3,
+   "label": "Generic CritChance",
+   "kind": "crit_chance",
+   "attributes": [
+    "Crit_Percent_Bonus"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_DamageWhenSpendingResolve",
+   "tier": 3,
+   "label": "Generic DamageWhenSpendingResolve",
+   "kind": "damage",
+   "attributes": [
+    "Paladin_Juggernaut_Damage_When_Spending_Resolve"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_Dodge",
+   "tier": 3,
+   "label": "Generic Dodge",
+   "kind": "other",
+   "attributes": [
+    "Dodge_Chance_Bonus"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_Evade_CDR",
+   "tier": 3,
+   "label": "Generic Evade CDR",
+   "kind": "cooldown",
+   "attributes": [
+    "Power_Cooldown_Reduction_Percent"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_FortifyGain",
+   "tier": 3,
+   "label": "Generic FortifyGain",
+   "kind": "defense",
+   "attributes": [
+    "Fortified_Health_Application_Bonus"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_LifeMax",
+   "tier": 3,
+   "label": "Generic LifeMax",
+   "kind": "defense",
+   "attributes": [
+    "Flat_Hitpoints_Max_Bonus_Unscaled_By_Player_Health"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_LuckyHit_Daze",
+   "tier": 3,
+   "label": "Generic LuckyHit Daze",
+   "kind": "other",
+   "attributes": [
+    "On_Hit_CC_Proc_Chance"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Cold",
+   "tier": 3,
+   "label": "Generic LuckyHit FlatDamage ElementalSurge Cold",
+   "kind": "damage",
+   "attributes": [
+    "Proc_Flat_Element_Damage_On_Hit"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Fire",
+   "tier": 3,
+   "label": "Generic LuckyHit FlatDamage ElementalSurge Fire",
+   "kind": "damage",
+   "attributes": [
+    "Proc_Flat_Element_Damage_On_Hit"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Lightning",
+   "tier": 3,
+   "label": "Generic LuckyHit FlatDamage ElementalSurge Lightning",
+   "kind": "damage",
+   "attributes": [
+    "Proc_Flat_Element_Damage_On_Hit"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Physical",
+   "tier": 3,
+   "label": "Generic LuckyHit FlatDamage ElementalSurge Physical",
+   "kind": "damage",
+   "attributes": [
+    "Proc_Flat_Element_Damage_On_Hit"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Poison",
+   "tier": 3,
+   "label": "Generic LuckyHit FlatDamage ElementalSurge Poison",
+   "kind": "damage",
+   "attributes": [
+    "Proc_Flat_Element_Damage_On_Hit"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Shadow",
+   "tier": 3,
+   "label": "Generic LuckyHit FlatDamage ElementalSurge Shadow",
+   "kind": "damage",
+   "attributes": [
+    "Proc_Flat_Element_Damage_On_Hit"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_LuckyHit_Freeze",
+   "tier": 3,
+   "label": "Generic LuckyHit Freeze",
+   "kind": "other",
+   "attributes": [
+    "On_Hit_CC_Proc_Chance"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_LuckyHit_HealLife",
+   "tier": 3,
+   "label": "Generic LuckyHit HealLife",
+   "kind": "defense",
+   "attributes": [
+    "Flat_Hitpoints_On_Hit"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_LuckyHit_Immobilize",
+   "tier": 3,
+   "label": "Generic LuckyHit Immobilize",
+   "kind": "other",
+   "attributes": [
+    "On_Hit_CC_Proc_Chance"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_LuckyHit_Resource",
+   "tier": 3,
+   "label": "Generic LuckyHit Resource",
+   "kind": "resource_gen",
+   "attributes": [
+    "Proc_Resource_On_Hit_Flat_All_Primary"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_LuckyHit_Slow",
+   "tier": 3,
+   "label": "Generic LuckyHit Slow",
+   "kind": "other",
+   "attributes": [
+    "On_Hit_CC_Proc_Chance"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_LuckyHit_Stun",
+   "tier": 3,
+   "label": "Generic LuckyHit Stun",
+   "kind": "other",
+   "attributes": [
+    "On_Hit_CC_Proc_Chance"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_Overpower_CriticalDamage",
+   "tier": 3,
+   "label": "Generic Overpower CriticalDamage",
+   "kind": "damage",
+   "attributes": [
+    "Plus_All_Stats"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_Overpower_DamagePerStack",
+   "tier": 3,
+   "label": "Generic Overpower DamagePerStack",
+   "kind": "damage",
+   "attributes": [
+    "Overpower_Damage_Bonus_Per_Stack"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_Resistance_All",
+   "tier": 3,
+   "label": "Generic Resistance All",
+   "kind": "resistance",
+   "attributes": [
+    "Resistance_All_Bonus"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_Resistance_Single_Cold",
+   "tier": 3,
+   "label": "Generic Resistance Single Cold",
+   "kind": "resistance",
+   "attributes": [
+    "Resistance"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_Resistance_Single_Fire",
+   "tier": 3,
+   "label": "Generic Resistance Single Fire",
+   "kind": "resistance",
+   "attributes": [
+    "Resistance"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_Resistance_Single_Lightning",
+   "tier": 3,
+   "label": "Generic Resistance Single Lightning",
+   "kind": "resistance",
+   "attributes": [
+    "Resistance"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_Resistance_Single_Physical",
+   "tier": 3,
+   "label": "Generic Resistance Single Physical",
+   "kind": "resistance",
+   "attributes": [
+    "Resistance"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_Resistance_Single_Poison",
+   "tier": 3,
+   "label": "Generic Resistance Single Poison",
+   "kind": "resistance",
+   "attributes": [
+    "Resistance"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_Resistance_Single_Shadow",
+   "tier": 3,
+   "label": "Generic Resistance Single Shadow",
+   "kind": "resistance",
+   "attributes": [
+    "Resistance"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_ResolveStacks",
+   "tier": 3,
+   "label": "Generic ResolveStacks",
+   "kind": "other",
+   "attributes": [
+    "MaxStacks"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_ResourceGain",
+   "tier": 3,
+   "label": "Generic ResourceGain",
+   "kind": "resource_gen",
+   "attributes": [
+    "Resource_Gain_And_Regen_Bonus_Percent_All_Primary"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_Resource_Cost_Reduction",
+   "tier": 3,
+   "label": "Generic Resource Cost Reduction",
+   "kind": "resource_gen",
+   "attributes": [
+    "Resource_Cost_Reduction_Percent_All"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_Thorns",
+   "tier": 3,
+   "label": "Generic Thorns",
+   "kind": "other",
+   "attributes": [
+    "Thorns_Flat"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_Thorns_WhileFortified",
+   "tier": 3,
+   "label": "Generic Thorns WhileFortified",
+   "kind": "defense",
+   "attributes": [
+    "Thorns_Percent_Bonus_While_Fortified"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Luck_Generic_All",
+   "tier": 3,
+   "label": "Luck Generic All",
+   "kind": "lucky_hit",
+   "attributes": [
+    "Combat_Effect_Chance_Bonus"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "MovementSpeed_Generic",
+   "tier": 3,
+   "label": "MovementSpeed Generic",
+   "kind": "movement_speed",
+   "attributes": [
+    "Movement_Bonus_Run_Speed"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "MovementSpeed_Generic_AfterEliteKill",
+   "tier": 3,
+   "label": "MovementSpeed Generic AfterEliteKill",
+   "kind": "movement_speed",
+   "attributes": [
+    "Movement_Bonus_On_Elite_Kill",
+    "Movement_Bonus_On_Elite_Kill_Duration"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "OverpowerDamage_Generic_All",
+   "tier": 3,
+   "label": "OverpowerDamage Generic All",
+   "kind": "damage",
+   "attributes": [
+    "Plus_All_Stats"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Resource_After_Tag_Generic_Ultimate",
+   "tier": 3,
+   "label": "Resource After Tag Generic Ultimate",
+   "kind": "resource_gen",
+   "attributes": [
+    "Primary_Resource_On_Cast_Per_Skill_Tag"
+   ],
+   "scope": "Ultimate",
+   "generic": true
+  },
+  {
+   "family": "Resource_Gain_Generic_Tag_Basics",
+   "tier": 3,
+   "label": "Resource Gain Generic Tag Basics",
+   "kind": "resource_gen",
+   "attributes": [
+    "Resource_Gain_Bonus_Percent_Per_Skill_Tag"
+   ],
+   "scope": "Basics",
+   "generic": true
+  }
+ ],
+ "glyphs": [
+  {
+   "id": "Rare_011_Intelligence_Side",
+   "name": "Guzzler",
+   "text": "You gain ×5% increased damage and +0% increased Potion Healing for each missing Healing Potion, up to ×20% each.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.05,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "You gain ×5% increased damage and +0% increased Potion Healing for each missing Healing Potion, up to ×20% each."
+    },
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.0,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "You gain ×5% increased damage and +0% increased Potion Healing for each missing Healing Potion, up to ×20% each."
+    }
+   ],
+   "legendary_bonus": null
+  },
+  {
+   "id": "Rare_111_Willpower_Main",
+   "name": "Blood Frenzy",
+   "text": "You deal ×0% increased damage against enemies you have Eviscerated.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.0,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "You deal ×0% increased damage against enemies you have Eviscerated."
+    }
+   ],
+   "legendary_bonus": {
+    "start": 0.004999999888241291,
+    "per_level": 0.0010000000474974513,
+    "note": "Legendary glyph bonus: x damage, scales with glyph level"
+   }
+  },
+  {
+   "id": "Rare_112_Willpower_Main",
+   "name": "Eliminator",
+   "text": "Demonology Skills deal ×0% increased damage.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.0,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Demonology"
+     ],
+     "text": "Demonology Skills deal ×0% increased damage."
+    }
+   ],
+   "legendary_bonus": null
+  },
+  {
+   "id": "Rare_113_Willpower_Main",
+   "name": "Death Aura",
+   "text": "You gain +0% to All Resistances for 10 seconds when one of your Demons dies.",
+   "effects": [
+    {
+     "kind": "resistance",
+     "up_to": false,
+     "value": 0.0,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "You gain +0% to All Resistances for 10 seconds when one of your Demons dies."
+    }
+   ],
+   "legendary_bonus": {
+    "start": 0.004999999888241291,
+    "per_level": 0.0010000000474974513,
+    "note": "Legendary glyph bonus: x damage, scales with glyph level"
+   }
+  },
+  {
+   "id": "Rare_114_Intelligence_Side",
+   "name": "Occultist",
+   "text": "Hitting an enemy while you have Overpower increases the damage you deal to them by ×0% for 10 seconds.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.0,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [
+      "overpower"
+     ],
+     "skills": [],
+     "tags": [],
+     "text": "Hitting an enemy while you have Overpower increases the damage you deal to them by ×0% for 10 seconds."
+    }
+   ],
+   "legendary_bonus": null
+  },
+  {
+   "id": "Rare_115_Intelligence_Side",
+   "name": "Unbound",
+   "text": "After spending 50 Wrath, you deal ×0% increased damage and gain 0% increased Wrath Regeneration for 3 seconds.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.0,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Wrath"
+     ],
+     "text": "After spending 50 Wrath, you deal ×0% increased damage and gain 0% increased Wrath Regeneration for 3 seconds."
+    },
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.0,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Wrath"
+     ],
+     "text": "After spending 50 Wrath, you deal ×0% increased damage and gain 0% increased Wrath Regeneration for 3 seconds."
+    }
+   ],
+   "legendary_bonus": {
+    "start": 0.004999999888241291,
+    "per_level": 0.0010000000474974513,
+    "note": "Legendary glyph bonus: x damage, scales with glyph level"
+   }
+  },
+  {
+   "id": "Rare_116_Intelligence_Side",
+   "name": "Hellforge",
+   "text": "Skills empowered by Volatility deal an additional ×0% damage.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.0,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "Skills empowered by Volatility deal an additional ×0% damage."
+    }
+   ],
+   "legendary_bonus": null
+  },
+  {
+   "id": "Rare_117_Strength_Side",
+   "name": "Abyssal",
+   "text": "Increase damage to Vulnerable targets by ×0%.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.0,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [
+      "vulnerable"
+     ],
+     "skills": [],
+     "tags": [],
+     "text": "Increase damage to Vulnerable targets by ×0%."
+    }
+   ],
+   "legendary_bonus": null
+  },
+  {
+   "id": "Rare_118_Willpower_Main",
+   "name": "Ichor Carapace",
+   "text": "You gain +0% increased Armor.",
+   "effects": [
+    {
+     "kind": "armor",
+     "up_to": false,
+     "value": 0.0,
+     "chance": null,
+     "mult": false,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "You gain +0% increased Armor."
+    }
+   ],
+   "legendary_bonus": null
+  },
+  {
+   "id": "Rare_119_Strength_Side",
+   "name": "Wrath",
+   "text": "Skills that Critically Strike generate 0 Wrath.",
+   "effects": [],
+   "legendary_bonus": null
+  },
+  {
+   "id": "Rare_120_Willpower_Main",
+   "name": "Eldritch Sight",
+   "text": "Dealing damage to a Vulnerable target increases your damage by ×0% for 20 seconds, up to ×0%.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.0,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [
+      "vulnerable"
+     ],
+     "skills": [],
+     "tags": [],
+     "text": "Dealing damage to a Vulnerable target increases your damage by ×0% for 20 seconds, up to ×0%."
+    }
+   ],
+   "legendary_bonus": null
+  },
+  {
+   "id": "Rare_121_Intelligence_Side",
+   "name": "Entropy",
+   "text": "Skills empowered by Volatility deal an additional ×0% damage.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.0,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "Skills empowered by Volatility deal an additional ×0% damage."
+    }
+   ],
+   "legendary_bonus": null
+  },
+  {
+   "id": "Rare_122_Willpower_Main",
+   "name": "Vanguard",
+   "text": "You deal ×0% increased damage against Close enemies.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.0,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [
+      "close"
+     ],
+     "skills": [],
+     "tags": [],
+     "text": "You deal ×0% increased damage against Close enemies."
+    }
+   ],
+   "legendary_bonus": null
+  },
+  {
+   "id": "Rare_123_Willpower_Main",
+   "name": "Mastermind",
+   "text": "You deal ×0% increased damage while in Shadowform.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.0,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "You deal ×0% increased damage while in Shadowform."
+    }
+   ],
+   "legendary_bonus": null
+  },
+  {
+   "id": "Rare_124_Willpower_Main",
+   "name": "Archfiend",
+   "text": "Demonform increases your Demonology Skill damage by ×0%.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.0,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Demonology"
+     ],
+     "text": "Demonform increases your Demonology Skill damage by ×0%."
+    }
+   ],
+   "legendary_bonus": null
+  },
+  {
+   "id": "Rare_125_Willpower_Main",
+   "name": "Control",
+   "text": "You deal ×0% increased damage to Slowed or Taunted enemies or instead deal ×0% increased damage to Tethered or Knocked Down enemies.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.0,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [
+      "crowd_controlled"
+     ],
+     "skills": [],
+     "tags": [],
+     "text": "You deal ×0% increased damage to Slowed or Taunted enemies or instead deal ×0% increased damage to Tethered or Knocked Down enemies."
+    },
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.0,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [
+      "crowd_controlled"
+     ],
+     "skills": [],
+     "tags": [],
+     "text": "You deal ×0% increased damage to Slowed or Taunted enemies or instead deal ×0% increased damage to Tethered or Knocked Down enemies."
+    }
+   ],
+   "legendary_bonus": null
+  },
+  {
+   "id": "Rare_126_Strength_Side",
+   "name": "Destruction",
+   "text": "Each Hex stack increases Abyss Skill damage taken by enemies up to ×0% based on their missing Life.",
+   "effects": [
+    {
+     "kind": "damage_taken",
+     "up_to": true,
+     "value": 0.0,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Abyss"
+     ],
+     "text": "Each Hex stack increases Abyss Skill damage taken by enemies up to ×0% based on their missing Life."
+    }
+   ],
+   "legendary_bonus": null
+  },
+  {
+   "id": "Rare_127_Intelligence_Side",
+   "name": "Attrition",
+   "text": "Hits from Archfiend Skills increase the damage enemies take by ×0% for 20 seconds, stacking up to ×0%.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.0,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Archfiend"
+     ],
+     "text": "Hits from Archfiend Skills increase the damage enemies take by ×0% for 20 seconds, stacking up to ×0%."
+    }
+   ],
+   "legendary_bonus": {
+    "start": 0.004999999888241291,
+    "per_level": 0.0010000000474974513,
+    "note": "Legendary glyph bonus: x damage, scales with glyph level"
+   }
+  },
+  {
+   "id": "Rare_128_Strength_Side",
+   "name": "Demonologist",
+   "text": "You gain ×0% increased damage while you have a Greater Demon summoned.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.0,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Greater Demon"
+     ],
+     "text": "You gain ×0% increased damage while you have a Greater Demon summoned."
+    }
+   ],
+   "legendary_bonus": null
+  },
+  {
+   "id": "Rare_129_Strength_Side",
+   "name": "Empowered",
+   "text": "Your Occult Skills deal ×0% increased damage while you have any Overpower.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.0,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [
+      "overpower"
+     ],
+     "skills": [],
+     "tags": [
+      "Occult"
+     ],
+     "text": "Your Occult Skills deal ×0% increased damage while you have any Overpower."
+    }
+   ],
+   "legendary_bonus": {
+    "start": 0.004999999888241291,
+    "per_level": 0.0010000000474974513,
+    "note": "Legendary glyph bonus: x damage, scales with glyph level"
+   }
+  },
+  {
+   "id": "Rare_133_Intelligence_Side",
+   "name": "Superiority",
+   "text": "You gain 0% Damage Reduction and your Dominance Regeneration is increased by 0% of your most recent Dominance spend.",
+   "effects": [
+    {
+     "kind": "damage_reduction",
+     "up_to": false,
+     "value": 0.0,
+     "chance": null,
+     "mult": false,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "You gain 0% Damage Reduction and your Dominance Regeneration is increased by 0% of your most recent Dominance spend."
+    },
+    {
+     "kind": "damage_reduction",
+     "up_to": false,
+     "value": 0.0,
+     "chance": null,
+     "mult": false,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "You gain 0% Damage Reduction and your Dominance Regeneration is increased by 0% of your most recent Dominance spend."
+    }
+   ],
+   "legendary_bonus": {
+    "start": 0.004999999888241291,
+    "per_level": 0.0010000000474974513,
+    "note": "Legendary glyph bonus: x damage, scales with glyph level"
+   }
+  },
+  {
+   "id": "Rare_Will_Generic",
+   "name": "Headhunter",
+   "text": "You deal ×18% increased damage to Elites.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.18,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [
+      "elite_or_boss"
+     ],
+     "skills": [],
+     "tags": [],
+     "text": "You deal ×18% increased damage to Elites."
+    }
+   ],
+   "legendary_bonus": {
+    "start": 0.004999999888241291,
+    "per_level": 0.0010000000474974513,
+    "note": "Legendary glyph bonus: x damage, scales with glyph level"
+   }
+  }
+ ]
+}

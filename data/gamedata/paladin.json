@@ -1,0 +1,7077 @@
+{
+ "patch": "3.2.4.74043",
+ "season_number": 16,
+ "generated": "2026-11-30",
+ "source": "Diablo IV game data via DiabloTools/d4data (https://github.com/DiabloTools/d4data)",
+ "copyright": "Skill, item and glyph names, numbers and descriptions are game data (c) Blizzard Entertainment, Inc. Not covered by the Sanctuary Architect licence.",
+ "values_note": "Values are at max legendary rank / top unique roll, base character (no gear bonuses). '#' marks a value the export does not carry (server-side or a payload).",
+ "class": "Paladin",
+ "tag_vocabulary": [
+  "Damage Over Time",
+  "Crackling Energy",
+  "Corpse & Macabre",
+  "Weapon Mastery",
+  "Shapeshifting",
+  "Enchantments",
+  "Shadow Clone",
+  "Non-Physical",
+  "Enchantment",
+  "Dust Devils",
+  "Conjuration",
+  "Earthquakes",
+  "Spirit Hall",
+  "Earthquake",
+  "Companions",
+  "Ice Spikes",
+  "Dust Devil",
+  "Juggernaut",
+  "Subterfuge",
+  "Lucky Hit",
+  "Summoning",
+  "Defensive",
+  "Ice Spike",
+  "Elemental",
+  "Poisoning",
+  "Pyromancy",
+  "Lightning",
+  "Companion",
+  "Imbuement",
+  "Channeled",
+  "Brawling",
+  "Bleeding",
+  "Mobility",
+  "Werewolf",
+  "Hellfire",
+  "Skeleton",
+  "Familiar",
+  "Skeletal",
+  "Grenades",
+  "Ultimate",
+  "Werebear",
+  "Disciple",
+  "Physical",
+  "Minions",
+  "Lunatic",
+  "Mastery",
+  "Justice",
+  "Potency",
+  "Burning",
+  "Macabre",
+  "Arbiter",
+  "Grenade",
+  "Agility",
+  "Angelic",
+  "Poison",
+  "Seeker",
+  "Minion",
+  "Divine",
+  "Zealot",
+  "Shadow",
+  "Thorns",
+  "Fallen",
+  "Auras",
+  "Traps",
+  "Basic",
+  "Shout",
+  "Focus",
+  "Golem",
+  "Wrath",
+  "Shock",
+  "Hydra",
+  "Curse",
+  "Frost",
+  "Valor",
+  "Holy",
+  "Cold",
+  "Trap",
+  "Core",
+  "Fire",
+  "Aura"
+ ],
+ "skills": [
+  {
+   "id": "Paladin_BlessedShield",
+   "name": "Blessed Shield",
+   "level_req": 0,
+   "category": "Core",
+   "tags": [
+    "Divine"
+   ],
+   "damage_type": "Holy",
+   "coeff": 2.16,
+   "cooldown": 0,
+   "cost": 28.0,
+   "charges": 0,
+   "channelled": false,
+   "basic": false,
+   "text": "Bless and hurl your shield with Holy energy, dealing # damage that ricochets up to 3 times.",
+   "mods": [
+    {
+     "id": 2,
+     "name": "Shield of Justice",
+     "text": "Blessed Shield detonates Judgement and ricochets 5 additional times.\n\nWhenever Blessed Shield detonates Judgement, it empowers your next throw to deal ×40% increased damage, up to a maximum of 5 times and it increases your Judgement damage by ×50% for 5 seconds.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.4,
+       "chance": null,
+       "mult": true,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Blessed Shield"
+       ],
+       "tags": [],
+       "text": "Whenever Blessed Shield detonates Judgement, it empowers your next throw to deal ×40% increased damage, up to a maximum of 5 times and it increases your Judgement damage by ×50% for 5 seconds."
+      },
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.5,
+       "chance": null,
+       "mult": true,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Blessed Shield"
+       ],
+       "tags": [],
+       "text": "Whenever Blessed Shield detonates Judgement, it empowers your next throw to deal ×40% increased damage, up to a maximum of 5 times and it increases your Judgement damage by ×50% for 5 seconds."
+      }
+     ],
+     "slot": "A",
+     "group": "variant",
+     "level": 2
+    },
+    {
+     "id": 3,
+     "name": "Shield of the Revenant",
+     "text": "Blessed Shield now boomerangs and pierces instead of ricocheting, dealing # damage. \n\nHitting enemies with Blessed Shield increases its damage by 5% for 6 seconds up to 5 times.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.05,
+       "chance": null,
+       "mult": false,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Blessed Shield"
+       ],
+       "tags": [],
+       "text": "Hitting enemies with Blessed Shield increases its damage by 5% for 6 seconds up to 5 times."
+      }
+     ],
+     "slot": "B",
+     "group": "variant",
+     "level": 2
+    },
+    {
+     "id": 4,
+     "name": "Shield of Retribution",
+     "text": "Blessed Shield becomes a Juggernaut Skill.\n\nBlessed Shield travels straight without returning, pulsing 70% of your Thorns damage for 3 seconds before bursting for # damage.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.7,
+       "chance": null,
+       "mult": false,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Blessed Shield"
+       ],
+       "tags": [
+        "Thorns"
+       ],
+       "text": "Blessed Shield travels straight without returning, pulsing 70% of your Thorns damage for 3 seconds before bursting for # damage."
+      }
+     ],
+     "slot": "C",
+     "group": "variant",
+     "level": 32
+    },
+    {
+     "id": 5,
+     "name": "Damage Bonus",
+     "text": "Blessed Shield deals 75% of your shield's Block Chance as additional damage.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.75,
+       "chance": null,
+       "mult": false,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Blessed Shield"
+       ],
+       "tags": [],
+       "text": "Blessed Shield deals 75% of your shield's Block Chance as additional damage."
+      }
+     ],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 2
+    },
+    {
+     "id": 6,
+     "name": "Cast Speed",
+     "text": "Blessed Shield gains +20% increased Cast Speed.",
+     "effects": [],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 2
+    },
+    {
+     "id": 7,
+     "name": "Armor and Block Chance Bonus",
+     "text": "Blessed Shield increases your Armor by +2% and Block Chance by +2% for 6 seconds each time it hits an enemy.",
+     "effects": [
+      {
+       "kind": "armor",
+       "up_to": false,
+       "value": 0.02,
+       "chance": null,
+       "mult": false,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Blessed Shield"
+       ],
+       "tags": [],
+       "text": "Blessed Shield increases your Armor by +2% and Block Chance by +2% for 6 seconds each time it hits an enemy."
+      }
+     ],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 2
+    },
+    {
+     "id": 8,
+     "name": "Faith Generation",
+     "text": "When Blessed Shield hits a Crowd Controlled enemy, gain 5 Faith.",
+     "effects": [],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 2
+    }
+   ],
+   "unlock_level": 2,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Paladin_ShieldBash",
+   "name": "Shield Bash",
+   "level_req": 0,
+   "category": "Core",
+   "tags": [
+    "Juggernaut",
+    "Mobility"
+   ],
+   "damage_type": "Physical",
+   "coeff": 2.05,
+   "cooldown": 0,
+   "cost": 32.0,
+   "charges": 0,
+   "channelled": false,
+   "basic": false,
+   "text": "Charge at an enemy and bash in front of you, dealing # damage.",
+   "mods": [
+    {
+     "id": 0,
+     "name": "Enhanced Shield Bash",
+     "text": "Hits with Shield Bash counts as Blocks. This effect can trigger once per Cast.",
+     "effects": [],
+     "slot": "A",
+     "group": "variant",
+     "level": 2
+    },
+    {
+     "id": 1,
+     "name": "Lay Siege",
+     "text": "Whenever you have Resolve, Shield Bash increases impact size by ×50% and deals # damage.\n\nGain 1 Resolve per enemy hit.",
+     "effects": [
+      {
+       "kind": "size",
+       "up_to": false,
+       "value": 0.5,
+       "chance": null,
+       "mult": true,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Shield Bash"
+       ],
+       "tags": [],
+       "text": "Whenever you have Resolve, Shield Bash increases impact size by ×50% and deals # damage."
+      }
+     ],
+     "slot": "B",
+     "group": "variant",
+     "level": 2
+    },
+    {
+     "id": 2,
+     "name": "Smite",
+     "text": "Shield Bash smites the first enemy it hits, dealing # damage, Stunning for # second, and Knocking Back enemies behind for # damage.",
+     "effects": [],
+     "slot": "C",
+     "group": "variant",
+     "level": 32
+    },
+    {
+     "id": 3,
+     "name": "Breach",
+     "text": "Hits with Shield Bash grant you +10% Retribution Chance for 5 seconds, stacking up to 5 times.",
+     "effects": [],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 2
+    },
+    {
+     "id": 4,
+     "name": "Hits Are Blocks",
+     "text": "Shield Bash's hits counts as Blocks. This effect can trigger once per Cast.",
+     "effects": [],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 2
+    },
+    {
+     "id": 5,
+     "name": "Size Bonus",
+     "text": "Shield Bash gains 40% increased size.",
+     "effects": [
+      {
+       "kind": "size",
+       "up_to": false,
+       "value": 0.4,
+       "chance": null,
+       "mult": false,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Shield Bash"
+       ],
+       "tags": [],
+       "text": "Shield Bash gains 40% increased size."
+      }
+     ],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 2
+    },
+    {
+     "id": 6,
+     "name": "Distance",
+     "text": "Shield Bash now travels farther.",
+     "effects": [],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 2
+    },
+    {
+     "id": 7,
+     "name": "Damage Bonus",
+     "text": "Shield Bash deals ×100% more damage to its primary target.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 1.0,
+       "chance": null,
+       "mult": true,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Shield Bash"
+       ],
+       "tags": [],
+       "text": "Shield Bash deals ×100% more damage to its primary target."
+      }
+     ],
+     "slot": null,
+     "group": "other",
+     "level": 2
+    }
+   ],
+   "unlock_level": 2,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Paladin_Punish",
+   "name": "Clash",
+   "level_req": 0,
+   "category": "Basic",
+   "tags": [
+    "Juggernaut"
+   ],
+   "damage_type": "Physical",
+   "coeff": 1.15,
+   "cooldown": 0,
+   "cost": 0,
+   "charges": 0,
+   "channelled": false,
+   "basic": true,
+   "text": "Strike an enemy with your weapon and shield, dealing # damage. \n\nStriking enemies with Clash grants you Crusader's March, increasing your Block Chance by +30% for # seconds.",
+   "mods": [
+    {
+     "id": 0,
+     "name": "Enhanced Clash",
+     "text": "Whenever you cast Clash, gain Crusader's March for # seconds.\n\nCrusader's March grants you ×30% Block Chance and 2 stacks of Resolve.",
+     "effects": [],
+     "slot": "A",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 1,
+     "name": "Punishment",
+     "text": "You are emboldened during Crusader's March, granting:\n+30% Retribution Chance\n# Thorns\n×20% Thorns damage",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.2,
+       "chance": null,
+       "mult": true,
+       "conditional": false,
+       "conditions": [],
+       "skills": [],
+       "tags": [
+        "Thorns"
+       ],
+       "text": "×20% Thorns damage"
+      }
+     ],
+     "slot": "B",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 2,
+     "name": "Skirmish",
+     "text": "Clash becomes a Zealot Skill and cleaves in an area for # damage.\n\nCrusaders March no longer grants Block Chance or Resolve, instead granting +10% Critical Strike Chance up to +30%.",
+     "effects": [],
+     "slot": "C",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 3,
+     "name": "Seize Them",
+     "text": "Your Resolve empowers Clash, dealing ×8% increased damage per stack of Resolve, up to 16 stacks.\n\nEvery 3rd strike, enemies are Pulled in.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.08,
+       "chance": null,
+       "mult": true,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Clash"
+       ],
+       "tags": [],
+       "text": "Your Resolve empowers Clash, dealing ×8% increased damage per stack of Resolve, up to 16 stacks."
+      }
+     ],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 4,
+     "name": "Resolve",
+     "text": "Striking an enemy with Clash grants 2 stacks of Resolve.",
+     "effects": [],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 5,
+     "name": "Faith Generation",
+     "text": "Clash generates 10 additional Faith.",
+     "effects": [],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 0
+    },
+    {
+     "id": 6,
+     "name": "Damage Increase",
+     "text": "Clash deals ×20% increased damage",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.2,
+       "chance": null,
+       "mult": true,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Clash"
+       ],
+       "tags": [],
+       "text": "Clash deals ×20% increased damage"
+      }
+     ],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 0
+    },
+    {
+     "id": 7,
+     "name": "Crusader's March Effectiveness",
+     "text": "Increase the effect of Crusader's March by ×25%",
+     "effects": [],
+     "slot": null,
+     "group": "other",
+     "level": 0
+    }
+   ],
+   "unlock_level": 0,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Paladin_SpearOfTheHeavens",
+   "name": "Spear of the Heavens",
+   "level_req": 0,
+   "category": "Justice",
+   "tags": [
+    "Divine",
+    "Justice"
+   ],
+   "damage_type": "Holy",
+   "coeff": 1.6,
+   "cooldown": 14.0,
+   "cost": 0,
+   "charges": 0,
+   "channelled": false,
+   "basic": false,
+   "text": "Rain down 4 heavenly spears from the sky, dealing # damage and Knocking Down enemies for # seconds. After 1.5 seconds, the spears burst, dealing # damage.",
+   "mods": [
+    {
+     "id": 2,
+     "name": "Pronouncement of Heaven",
+     "text": "Spear of the Heavens gains 3 initial spears that deal # damage per second for 12 seconds. These spears can be marked with Judgement.",
+     "effects": [],
+     "slot": "A",
+     "group": "variant",
+     "level": 2
+    },
+    {
+     "id": 3,
+     "name": "Part the Heavens",
+     "text": "Spear of the Heavens now drops 8 spears along the path toward your target.",
+     "effects": [],
+     "slot": "B",
+     "group": "variant",
+     "level": 2
+    },
+    {
+     "id": 4,
+     "name": "Fist of the Heavens ",
+     "text": "Spear of the Heavens becomes a {c_Important}Core Skill and is now pure Holy energy that crashes down from the sky.\n\nOn impact it deals # damage and breaks into 5 projectiles, dealing # additional damage to enemies in their path.",
+     "effects": [],
+     "slot": "C",
+     "group": "variant",
+     "level": 38
+    },
+    {
+     "id": 13,
+     "name": "Cooldown Reduction",
+     "text": "Consuming Judgement reduces Spear of the Heavens active cooldown by 0.5 seconds.",
+     "effects": [],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 2
+    },
+    {
+     "id": 14,
+     "name": "Judgement Damage Bonus",
+     "text": "Spear of the Heavens deals ×40% increased damage against enemies affected by Judgement.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.4,
+       "chance": null,
+       "mult": true,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Spear of the Heavens"
+       ],
+       "tags": [],
+       "text": "Spear of the Heavens deals ×40% increased damage against enemies affected by Judgement."
+      }
+     ],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 2
+    },
+    {
+     "id": 15,
+     "name": "Projectiles",
+     "text": "Spear of the Heavens releases 3 additional projectiles after its 1st impact.",
+     "effects": [],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 2
+    },
+    {
+     "id": 16,
+     "name": "Vulnerable",
+     "text": "Spear of the Heavens applies Vulnerable to enemies for 4 seconds.",
+     "effects": [],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 2
+    }
+   ],
+   "unlock_level": 2,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Paladin_BlessedHammer",
+   "name": "Blessed Hammer",
+   "level_req": 0,
+   "category": "Core",
+   "tags": [
+    "Divine"
+   ],
+   "damage_type": "Holy",
+   "coeff": 1.15,
+   "cooldown": 0,
+   "cost": 10.0,
+   "charges": 0,
+   "channelled": false,
+   "basic": false,
+   "text": "Throw a Blessed Hammer that spirals out, dealing # damage.",
+   "mods": [
+    {
+     "id": 2,
+     "name": "Shattering Blow",
+     "text": "Blessed Hammer deals # damage and shatters into 3 small explosions on impact, dealing # damage each.",
+     "effects": [],
+     "slot": "A",
+     "group": "variant",
+     "level": 2
+    },
+    {
+     "id": 3,
+     "name": "Disciple's Halo",
+     "text": "Blessed Hammer becomes a Disciple Skill.\n\nBlessed Hammer follows and orbits around you, dealing # damage and attacking 20% faster.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.2,
+       "chance": null,
+       "mult": false,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Blessed Hammer"
+       ],
+       "tags": [],
+       "text": "Blessed Hammer follows and orbits around you, dealing # damage and attacking 20% faster."
+      }
+     ],
+     "slot": "B",
+     "group": "variant",
+     "level": 2
+    },
+    {
+     "id": 4,
+     "name": "Mortar Combat",
+     "text": "Blessed Hammer mortars 3 hammers to the ground, dealing # damage in an area.",
+     "effects": [],
+     "slot": "C",
+     "group": "variant",
+     "level": 32
+    },
+    {
+     "id": 5,
+     "name": "Cost Reduction",
+     "text": "Casting Blessed Hammer reduces its cost by 5% for 2 seconds, up to 5 times.",
+     "effects": [
+      {
+       "kind": "resource_cost",
+       "up_to": false,
+       "value": 0.05,
+       "chance": null,
+       "mult": false,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Blessed Hammer"
+       ],
+       "tags": [],
+       "text": "Casting Blessed Hammer reduces its cost by 5% for 2 seconds, up to 5 times."
+      }
+     ],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 2
+    },
+    {
+     "id": 6,
+     "name": "Damage Bonus",
+     "text": "Hitting enemies with Blessed Hammer increases its damage by ×5% up to 5 times, for 3 seconds.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.05,
+       "chance": null,
+       "mult": true,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Blessed Hammer"
+       ],
+       "tags": [],
+       "text": "Hitting enemies with Blessed Hammer increases its damage by ×5% up to 5 times, for 3 seconds."
+      }
+     ],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 2
+    },
+    {
+     "id": 7,
+     "name": "Slow",
+     "text": "Blessed Hammer now Slows enemies by 50% for 5 seconds.",
+     "effects": [],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 2
+    },
+    {
+     "id": 8,
+     "name": "Cast Speed",
+     "text": "Blessed Hammer gains +15% increased Cast Speed and its hammers travel +25% faster.",
+     "effects": [],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 2
+    }
+   ],
+   "unlock_level": 2,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Paladin_ShieldCharge_Channel_Short",
+   "name": "Shield Charge",
+   "level_req": 0,
+   "category": "Valor",
+   "tags": [
+    "Juggernaut",
+    "Channeled",
+    "Mobility",
+    "Valor"
+   ],
+   "damage_type": "Physical",
+   "coeff": 1.8,
+   "cooldown": 8.0,
+   "cost": 0,
+   "charges": 0,
+   "channelled": true,
+   "basic": false,
+   "text": "Charge with your shield and push enemies Back, granting +60% Armor and dealing # damage while Channeling.",
+   "mods": [
+    {
+     "id": 2,
+     "name": "Relentless Charge",
+     "text": "Shield Charge becomes a Core Skill that deals # damage.\n\nShield Charge now costs 20 Faith to Cast and an additional 1 Faith per second.",
+     "effects": [],
+     "slot": "A",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 3,
+     "name": "Virtuous Charge",
+     "text": "Shield Charge becomes a Judicator Skill and consumes Judgement on impact, increasing the ending nova damage by +20% for each Judgement consumed up to 100%.\n\nWhen Shield Charge ends you release a Holy nova, dealing # damage and Stunning enemies for # seconds.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.2,
+       "chance": null,
+       "mult": false,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Shield Charge"
+       ],
+       "tags": [],
+       "text": "Shield Charge becomes a Judicator Skill and consumes Judgement on impact, increasing the ending nova damage by +20% for each Judgement consumed up to 100%."
+      }
+     ],
+     "slot": "B",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 4,
+     "name": "Phalanx Charge",
+     "text": "Shield Charge surges forward in a wave of energy and Knocks enemies Back, dealing # damage.",
+     "effects": [],
+     "slot": "C",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 15,
+     "name": "Resolve",
+     "text": "Shield Charge grants 1 Resolve whenever it hits an enemy.",
+     "effects": [],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 16,
+     "name": "Damage Bonus",
+     "text": "Shield Charge's damage increases by ×10% when it hits an enemy for 6 seconds, up to ×30%.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.1,
+       "chance": null,
+       "mult": true,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Shield Charge"
+       ],
+       "tags": [],
+       "text": "Shield Charge's damage increases by ×10% when it hits an enemy for 6 seconds, up to ×30%."
+      }
+     ],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 17,
+     "name": "Retribution",
+     "text": "Shield Charge grants +10% Retribution chance while charging when you hit an enemy up to +30%.",
+     "effects": [],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 0
+    },
+    {
+     "id": 18,
+     "name": "Hit Count As Blocking",
+     "text": "Shield Charge's hits count as Blocks.",
+     "effects": [],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 0
+    }
+   ],
+   "unlock_level": 0,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Paladin_Impale",
+   "name": "Divine Lance",
+   "level_req": 0,
+   "category": "Core",
+   "tags": [
+    "Disciple",
+    "Mobility"
+   ],
+   "damage_type": "Holy",
+   "coeff": 1.1,
+   "cooldown": 0,
+   "cost": 25.0,
+   "charges": 0,
+   "channelled": false,
+   "basic": false,
+   "text": "Impale enemies with a heavenly lance, stabbing 2 times for # damage each.",
+   "mods": [
+    {
+     "id": 0,
+     "name": "Enhanced Divine Lance",
+     "text": "Divine Lance's damage is increased by 30% of your Movement Speed bonus.\n\nCurrent Bonus: ×-30%",
+     "effects": [
+      {
+       "kind": "movement_speed",
+       "up_to": false,
+       "value": 0.3,
+       "chance": null,
+       "mult": false,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Divine Lance"
+       ],
+       "tags": [
+        "Divine"
+       ],
+       "text": "Divine Lance's damage is increased by 30% of your Movement Speed bonus."
+      }
+     ],
+     "slot": "A",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 1,
+     "name": "Tip of the Spear",
+     "text": "Divine Lance flurries, stabbing 2 additional times and deals # damage each.\n\nKilling Vulnerable enemies with Divine Lance increases its Attack Speed by 5% for 10 seconds, up to 30%.",
+     "effects": [
+      {
+       "kind": "attack_speed",
+       "up_to": false,
+       "value": 0.05,
+       "chance": null,
+       "mult": false,
+       "conditional": true,
+       "conditions": [
+        "vulnerable",
+        "kill"
+       ],
+       "skills": [
+        "Divine Lance"
+       ],
+       "tags": [
+        "Divine"
+       ],
+       "text": "Killing Vulnerable enemies with Divine Lance increases its Attack Speed by 5% for 10 seconds, up to 30%."
+      }
+     ],
+     "slot": "B",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 2,
+     "name": "Zealous Joust",
+     "text": "Divine Lance becomes a Zealot Skill.\n\nDivine Lance now stabs with 2 additional spears in a wider area, dealing # damage each and has ×10% increased Critical Strike Damage.",
+     "effects": [
+      {
+       "kind": "crit_damage",
+       "up_to": false,
+       "value": 0.1,
+       "chance": null,
+       "mult": true,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Divine Lance"
+       ],
+       "tags": [
+        "Divine"
+       ],
+       "text": "Divine Lance now stabs with 2 additional spears in a wider area, dealing # damage each and has ×10% increased Critical Strike Damage."
+      }
+     ],
+     "slot": "C",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 3,
+     "name": "Divine Javelin",
+     "text": "Throw Divine Lance, dealing # damage to the first enemy hit and bursting for an additional # damage.\n\nThe first time an enemy is hit by a Divine Lance, they are impaled and dragged with it.",
+     "effects": [],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 4,
+     "name": "Cast Speed",
+     "text": "Divine Lance gains +20% increased Cast Speed.",
+     "effects": [],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 5,
+     "name": "Stacking Damage",
+     "text": "Successive hits on the same target with Divine Lance deal 5% more damage up to 30%.",
+     "effects": [],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 0
+    },
+    {
+     "id": 6,
+     "name": "Damage Bonus",
+     "text": "Divine Lance deals ×15% increased damage. \n\nDouble this bonus against Vulnerable enemies.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.15,
+       "chance": null,
+       "mult": true,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Divine Lance"
+       ],
+       "tags": [
+        "Divine"
+       ],
+       "text": "Divine Lance deals ×15% increased damage"
+      }
+     ],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 0
+    },
+    {
+     "id": 7,
+     "name": "Cost Reduction",
+     "text": "Killing enemies with Divine Lance reduces the cost of your next Divine Lance by 10% up to 50%",
+     "effects": [],
+     "slot": null,
+     "group": "other",
+     "level": 0
+    }
+   ],
+   "unlock_level": 0,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Paladin_PreTrailZeal",
+   "name": "Zeal",
+   "level_req": 0,
+   "category": "Core",
+   "tags": [
+    "Zealot"
+   ],
+   "damage_type": "Physical",
+   "coeff": 0.8,
+   "cooldown": 0,
+   "cost": 0,
+   "charges": 0,
+   "channelled": false,
+   "basic": false,
+   "text": "Strike enemies with blinding speed, dealing # damage followed immediately by 3 additional strikes dealing # damage each.",
+   "mods": [
+    {
+     "id": 2,
+     "name": "Zealot's Legacy",
+     "text": "Zeal extends its assault, randomly seeking surrounding enemies and striking 4 additional times.",
+     "effects": [],
+     "slot": "A",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 3,
+     "name": "Death or Glory",
+     "text": "Zeal costs ×10% Maximum Life instead of Faith and strikes around you in a circle. \n\nWhenever you lose Life, Zeal's damage increases by 60% and Critical Strike Chance by 20% for 6 seconds.",
+     "effects": [
+      {
+       "kind": "max_life",
+       "up_to": false,
+       "value": 0.1,
+       "chance": null,
+       "mult": true,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Zeal"
+       ],
+       "tags": [],
+       "text": "Zeal costs ×10% Maximum Life instead of Faith and strikes around you in a circle"
+      },
+      {
+       "kind": "crit_chance",
+       "up_to": false,
+       "value": 0.6,
+       "chance": null,
+       "mult": false,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Zeal"
+       ],
+       "tags": [],
+       "text": "Whenever you lose Life, Zeal's damage increases by 60% and Critical Strike Chance by 20% for 6 seconds."
+      },
+      {
+       "kind": "crit_chance",
+       "up_to": false,
+       "value": 0.2,
+       "chance": null,
+       "mult": false,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Zeal"
+       ],
+       "tags": [],
+       "text": "Whenever you lose Life, Zeal's damage increases by 60% and Critical Strike Chance by 20% for 6 seconds."
+      }
+     ],
+     "slot": "B",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 4,
+     "name": "Cull the Wicked",
+     "text": "Zeal's cleave is larger, gains 2 additional strikes, and deals ×25% increased damage to Weakened enemies.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.25,
+       "chance": null,
+       "mult": true,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Zeal"
+       ],
+       "tags": [],
+       "text": "Zeal's cleave is larger, gains 2 additional strikes, and deals ×25% increased damage to Weakened enemies."
+      }
+     ],
+     "slot": "C",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 5,
+     "name": "Additional Strikes",
+     "text": "Zeal gains 2 additional strikes.",
+     "effects": [],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 6,
+     "name": "Critical Strike Chance",
+     "text": "Zeal has an additional +6% Critical Strike Chance.\n\nDouble this bonus against Weakened enemies.",
+     "effects": [
+      {
+       "kind": "crit_chance",
+       "up_to": false,
+       "value": 0.06,
+       "chance": null,
+       "mult": false,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Zeal"
+       ],
+       "tags": [],
+       "text": "Zeal has an additional +6% Critical Strike Chance."
+      }
+     ],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 7,
+     "name": "Weaken",
+     "text": "Zeal Weakens enemies for 4 seconds.",
+     "effects": [],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 0
+    },
+    {
+     "id": 8,
+     "name": "Fortify",
+     "text": "Critically Striking enemies with Zeal has a 25% chance to grant 1% of Maximum Life (#) as Fortify.",
+     "effects": [
+      {
+       "kind": "max_life",
+       "up_to": false,
+       "value": 0.0025,
+       "chance": 0.25,
+       "mult": false,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Zeal"
+       ],
+       "tags": [],
+       "text": "Critically Striking enemies with Zeal has a 25% chance to grant 1% of Maximum Life (#) as Fortify."
+      }
+     ],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 0
+    }
+   ],
+   "unlock_level": 0,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Paladin_Advance_lunge",
+   "name": "Advance",
+   "level_req": 0,
+   "category": "Basic",
+   "tags": [
+    "Zealot",
+    "Mobility"
+   ],
+   "damage_type": "Physical",
+   "coeff": 1.05,
+   "cooldown": 0,
+   "cost": 0,
+   "charges": 0,
+   "channelled": false,
+   "basic": true,
+   "text": "Advance forward with your weapon, dealing # damage.",
+   "mods": [
+    {
+     "id": 1,
+     "name": "Vanguard's Rush",
+     "text": "Advance rushes into enemies, granting 1 Fervor on each strike and deals an additional ×25% damage per stack of Fervor you have.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.25,
+       "chance": null,
+       "mult": true,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Advance"
+       ],
+       "tags": [],
+       "text": "Advance rushes into enemies, granting 1 Fervor on each strike and deals an additional ×25% damage per stack of Fervor you have."
+      }
+     ],
+     "slot": "A",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 2,
+     "name": "Wave Dash",
+     "text": "Advance becomes a Juggernaut Skill. \n\nAdvance's impact waves out, dealing # damage and gains 1 Resolve for every 1 meter you dash.",
+     "effects": [],
+     "slot": "B",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 3,
+     "name": "Flash of the Blade",
+     "text": "Advance becomes a Disciple Skill and has a 10 second cooldown.\n\nAdvance becomes a dash that cuts through enemies, applying Vulnerable and dealing # damage.",
+     "effects": [],
+     "slot": "C",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 4,
+     "name": "Unhindered",
+     "text": "Casting Advance grants you Unhindered for # seconds.",
+     "effects": [],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 5,
+     "name": "Critical Strike Chance",
+     "text": "Advance grants +5% Critical Strike Chance for 8 seconds.",
+     "effects": [
+      {
+       "kind": "crit_chance",
+       "up_to": false,
+       "value": 0.05,
+       "chance": null,
+       "mult": false,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Advance"
+       ],
+       "tags": [],
+       "text": "Advance grants +5% Critical Strike Chance for 8 seconds."
+      }
+     ],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 6,
+     "name": "Weaken",
+     "text": "Advance Weakens enemies for 8 seconds.",
+     "effects": [],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 0
+    },
+    {
+     "id": 7,
+     "name": "Fortify",
+     "text": "Grants 2% of Maximum Life (#) as Fortify when Advance hits an enemy for the first time.",
+     "effects": [
+      {
+       "kind": "max_life",
+       "up_to": false,
+       "value": 0.02,
+       "chance": null,
+       "mult": false,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Advance"
+       ],
+       "tags": [],
+       "text": "Grants 2% of Maximum Life (#) as Fortify when Advance hits an enemy for the first time."
+      }
+     ],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 0
+    }
+   ],
+   "unlock_level": 0,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Paladin_StormBolt",
+   "name": "Holy Bolt",
+   "level_req": 0,
+   "category": "Basic",
+   "tags": [
+    "Divine",
+    "Basic"
+   ],
+   "damage_type": "Holy",
+   "coeff": 0.9,
+   "cooldown": 0,
+   "cost": 0,
+   "charges": 0,
+   "channelled": false,
+   "basic": true,
+   "text": "Throw a Holy hammer, dealing # damage.",
+   "mods": [
+    {
+     "id": 1,
+     "name": "Ricocheting Bolt",
+     "text": "Holy Bolt deals # damage and ricochets 3 times.",
+     "effects": [],
+     "slot": "A",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 2,
+     "name": "Divine Bolt",
+     "text": "Holy Bolt becomes a Disciple Skill.\n\nHoly Bolt pierces, deals # damage, and applies Vulnerable.",
+     "effects": [],
+     "slot": "B",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 3,
+     "name": "Storm Bolt",
+     "text": "Holy Bolt becomes a Justice Skill with a 7 second Cooldown.\n\nHoly Bolt is hurled and smashes the ground, dealing # damage and Stunning enemies in an area for # seconds.",
+     "effects": [],
+     "slot": "C",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 4,
+     "name": "Damage Increase",
+     "text": "Holy Bolt deals ×20% increased damage.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.2,
+       "chance": null,
+       "mult": true,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Holy Bolt"
+       ],
+       "tags": [
+        "Holy"
+       ],
+       "text": "Holy Bolt deals ×20% increased damage."
+      }
+     ],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 5,
+     "name": "Faith Generation",
+     "text": "Holy Bolt generates an additional 7 Faith.",
+     "effects": [],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 6,
+     "name": "Slow",
+     "text": "Holy Bolt Slows enemies by 50% for 5 seconds.",
+     "effects": [],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 0
+    },
+    {
+     "id": 7,
+     "name": "Cast Speed",
+     "text": "Increase Holy Bolt's Cast Speed by +10% when hitting an enemy for 4 seconds, up to +30%.\n\nDecrease Holy Bolt's Cooldown by 30%.",
+     "effects": [
+      {
+       "kind": "cooldown",
+       "up_to": false,
+       "value": 0.3,
+       "chance": null,
+       "mult": false,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Holy Bolt"
+       ],
+       "tags": [
+        "Holy"
+       ],
+       "text": "Decrease Holy Bolt's Cooldown by 30%."
+      }
+     ],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 0
+    }
+   ],
+   "unlock_level": 0,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Paladin_LanceDive_OLD",
+   "name": "Falling Star",
+   "level_req": 0,
+   "category": "Valor",
+   "tags": [
+    "Disciple",
+    "Mobility"
+   ],
+   "damage_type": "Holy",
+   "coeff": null,
+   "cooldown": 12.0,
+   "cost": 0,
+   "charges": 0,
+   "channelled": false,
+   "basic": false,
+   "text": "Soar into the air with angelic wings and dive onto the battlefield, dealing # damage on takeoff and # damage on landing.",
+   "mods": [
+    {
+     "id": 1,
+     "name": "Enhanced Falling Star",
+     "text": "Killing a Vulnerable enemy reduces the cooldown of Falling Star by 0.5 second.",
+     "effects": [],
+     "slot": "A",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 2,
+     "name": "Starfall",
+     "text": "When landing, Falling Star deals # damage and erupts 3 additional times.",
+     "effects": [],
+     "slot": "B",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 3,
+     "name": "Fanatic Descent",
+     "text": "Falling Star becomes a Zealot skill, now dealing # damage on landing and Weakening enemies hit for 4 seconds.",
+     "effects": [],
+     "slot": "C",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 4,
+     "name": "Faster Than Light",
+     "text": "Falling Star cuts through the battlefield, Knocking Down enemies for 2 seconds when landing and creating a fissure along your path that deals # damage before erupting for # damage.",
+     "effects": [],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 13,
+     "name": "Additional Charge",
+     "text": "Falling Star has 1 additional Charge.",
+     "effects": [],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 14,
+     "name": "Vulnerable",
+     "text": "Falling Star applies Vulnerable to enemies for 4 seconds on landing.",
+     "effects": [],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 0
+    },
+    {
+     "id": 15,
+     "name": "Cooldown Reduction",
+     "text": "Killing a Vulnerable enemy reduces the Cooldown of Falling Star by 0.5 seconds.",
+     "effects": [],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 0
+    },
+    {
+     "id": 16,
+     "name": "Damage",
+     "text": "Falling Star deals ×20% increased damage if it is cast again within 15 seconds.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.2,
+       "chance": null,
+       "mult": true,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Falling Star"
+       ],
+       "tags": [],
+       "text": "Falling Star deals ×20% increased damage if it is cast again within 15 seconds."
+      }
+     ],
+     "slot": null,
+     "group": "other",
+     "level": 0
+    }
+   ],
+   "unlock_level": 0,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Paladin_Defensive_Aura",
+   "name": "Defiance Aura",
+   "level_req": 0,
+   "category": "Aura",
+   "tags": [
+    "Juggernaut",
+    "Defensive"
+   ],
+   "damage_type": null,
+   "coeff": null,
+   "cooldown": 20.0,
+   "cost": 25.0,
+   "charges": 0,
+   "channelled": false,
+   "basic": true,
+   "text": "Faith Cost: #\nCooldown: # seconds\nPassive: Your presence reinforces you and your allies, granting # Armor and # bonus on All Resistances.\n\nActive: You become Unstoppable for 2 seconds.",
+   "mods": [
+    {
+     "id": 2,
+     "name": "Rite of Might",
+     "text": "Defiance Aura's increases your damage by # for 4 seconds whenever you gain Resolve.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": null,
+       "chance": null,
+       "mult": true,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Defiance Aura"
+       ],
+       "tags": [
+        "Aura"
+       ],
+       "text": "Defiance Aura's increases your damage by # for 4 seconds whenever you gain Resolve."
+      }
+     ],
+     "slot": "A",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 3,
+     "name": "Rite of Prayer",
+     "text": "Defiance Aura's passive also Heals you and your allies for # of your Maximum Life (#) per second.\n\nHealing yourself and allies grants # stacks of Resolve every 1 second.",
+     "effects": [
+      {
+       "kind": "max_life",
+       "up_to": false,
+       "value": null,
+       "chance": null,
+       "mult": false,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Defiance Aura"
+       ],
+       "tags": [
+        "Aura"
+       ],
+       "text": "Defiance Aura's passive also Heals you and your allies for # of your Maximum Life (#) per second."
+      }
+     ],
+     "slot": "B",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 4,
+     "name": "Rite of Thorns",
+     "text": "Defiance Aura's passive also grants # Thorns and increases you and your allies' Thorns by #.\n\nDefiance Aura's active instead releases a nova dealing ×500% of your Thorns damage.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 5.0,
+       "chance": null,
+       "mult": true,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Defiance Aura"
+       ],
+       "tags": [
+        "Thorns",
+        "Aura"
+       ],
+       "text": "Defiance Aura's active instead releases a nova dealing ×500% of your Thorns damage."
+      }
+     ],
+     "slot": "C",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 13,
+     "name": "Maximum Life",
+     "text": "Defiance Aura's passive also grants you and your allies 15% Maximum Life.",
+     "effects": [],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 14,
+     "name": "Bonus Healing",
+     "text": "Defiance Aura grants you and your allies 25% Healing received.",
+     "effects": [],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 15,
+     "name": "Potency",
+     "text": "Defiance Aura gains 15% more bonus from potency.",
+     "effects": [],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 0
+    },
+    {
+     "id": 16,
+     "name": "Unstoppable",
+     "text": "Whenever you or an ally are Injured, they become Unstoppable for 2 seconds and gain 10 Resolve. This can only occur once every 5 seconds",
+     "effects": [],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 0
+    }
+   ],
+   "unlock_level": 0,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Paladin_Offensive_Aura",
+   "name": "Fanaticism Aura",
+   "level_req": 0,
+   "category": "Aura",
+   "tags": [
+    "Zealot"
+   ],
+   "damage_type": null,
+   "coeff": null,
+   "cooldown": 15.0,
+   "cost": 10.0,
+   "charges": 0,
+   "channelled": false,
+   "basic": false,
+   "text": "Faith Cost: #\nCooldown: # seconds\nPassive: Spending Faith emanates power from you, granting you and your allies # Attack Speed and # Critical Strike Chance for 3 seconds up to a maximum of 4 times.\n\nActive: Weaken all Nearby enemies for 4 seconds.",
+   "mods": [
+    {
+     "id": 2,
+     "name": "Rite of Vengeance",
+     "text": "Fanaticism Aura Passive increases Critical Strike Damage by # for you and your allies.\n\nCritical Strikes trigger Fanaticism's Passive.",
+     "effects": [
+      {
+       "kind": "crit_damage",
+       "up_to": false,
+       "value": null,
+       "chance": null,
+       "mult": true,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Fanaticism Aura"
+       ],
+       "tags": [
+        "Aura"
+       ],
+       "text": "Fanaticism Aura Passive increases Critical Strike Damage by # for you and your allies."
+      }
+     ],
+     "slot": "A",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 3,
+     "name": "Rite of Humility",
+     "text": "Fanaticism Aura's active instead makes Nearby enemies Vulnerable for 4 seconds. \n\nDamaging Vulnerable enemies will also trigger Fanaticism's Passive.",
+     "effects": [],
+     "slot": "B",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 4,
+     "name": "Rite of Redemption",
+     "text": "Weakened enemies who die within Fanaticism Aura's radius Heal you for # and Fortify for # of your Maximum Life (#).",
+     "effects": [
+      {
+       "kind": "size",
+       "up_to": false,
+       "value": null,
+       "chance": null,
+       "mult": false,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Fanaticism Aura"
+       ],
+       "tags": [
+        "Aura"
+       ],
+       "text": "Weakened enemies who die within Fanaticism Aura's radius Heal you for # and Fortify for # of your Maximum Life (#)."
+      },
+      {
+       "kind": "max_life",
+       "up_to": false,
+       "value": null,
+       "chance": null,
+       "mult": false,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Fanaticism Aura"
+       ],
+       "tags": [
+        "Aura"
+       ],
+       "text": "Weakened enemies who die within Fanaticism Aura's radius Heal you for # and Fortify for # of your Maximum Life (#)."
+      }
+     ],
+     "slot": "C",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 9,
+     "name": "Additional Maximum Resource",
+     "text": "Fanaticism Aura's passive also grants you and your allies 15% Maximum Resource.",
+     "effects": [],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 10,
+     "name": "Extra Passive Stack",
+     "text": "Fanaticism Aura's passive stacks 1 additional time.",
+     "effects": [],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 11,
+     "name": "Resource Generation",
+     "text": "Fanaticism Aura increases Resource Generation for you and your allies by 25%.",
+     "effects": [
+      {
+       "kind": "resource_gen",
+       "up_to": false,
+       "value": 0.25,
+       "chance": null,
+       "mult": false,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Fanaticism Aura"
+       ],
+       "tags": [
+        "Aura"
+       ],
+       "text": "Fanaticism Aura increases Resource Generation for you and your allies by 25%."
+      }
+     ],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 0
+    },
+    {
+     "id": 12,
+     "name": "Potency",
+     "text": "Fanaticism Aura gains 15% more bonus from potency.",
+     "effects": [],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 0
+    }
+   ],
+   "unlock_level": 0,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Paladin_Condemn",
+   "name": "Condemn",
+   "level_req": 0,
+   "category": "Justice",
+   "tags": [
+    "Angelic",
+    "Disciple"
+   ],
+   "damage_type": "Holy",
+   "coeff": 2.4,
+   "cooldown": 15.0,
+   "cost": 0,
+   "charges": 0,
+   "channelled": false,
+   "basic": false,
+   "text": "Harness the Light and Pull enemies in after 1.5 seconds, briefly Stunning them and dealing # damage.\n\nWhile Casting Condemn, you become Unhindered for # seconds.",
+   "mods": [
+    {
+     "id": 1,
+     "name": "Enhanced Condemn",
+     "text": "While Casting Condemn, become Unhindered for # seconds.",
+     "effects": [],
+     "slot": "A",
+     "group": "variant",
+     "level": 2
+    },
+    {
+     "id": 2,
+     "name": "Gather the Guilty",
+     "text": "Condemn now has 1 additional Charge and applies Vulnerable for 4 seconds.",
+     "effects": [],
+     "slot": "B",
+     "group": "variant",
+     "level": 2
+    },
+    {
+     "id": 3,
+     "name": "Atonement",
+     "text": "Condemn Casts significantly faster instead of Pulling enemies in, dealing # damage.",
+     "effects": [],
+     "slot": "C",
+     "group": "variant",
+     "level": 38
+    },
+    {
+     "id": 4,
+     "name": "Shepherd the Flock",
+     "text": "Condemn's build up marks all enemies and drags them to your location after it Casts.",
+     "effects": [],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 2
+    },
+    {
+     "id": 9,
+     "name": "Weaken",
+     "text": "Condemn applies Weaken to enemies for 4 seconds.",
+     "effects": [],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 2
+    },
+    {
+     "id": 10,
+     "name": "Cooldown Reduction",
+     "text": "Condemn reduces its cooldown by 1 second for each enemy hit, up to 4 seconds.",
+     "effects": [],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 2
+    },
+    {
+     "id": 11,
+     "name": "Movement Speed",
+     "text": "Casting Condemn increases your Movement Speed by 30% for 3 seconds.",
+     "effects": [
+      {
+       "kind": "movement_speed",
+       "up_to": false,
+       "value": 0.3,
+       "chance": null,
+       "mult": false,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Condemn"
+       ],
+       "tags": [],
+       "text": "Casting Condemn increases your Movement Speed by 30% for 3 seconds."
+      }
+     ],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 2
+    },
+    {
+     "id": 12,
+     "name": "Size Increase",
+     "text": "Condemn's size is increased by 50%.",
+     "effects": [
+      {
+       "kind": "size",
+       "up_to": false,
+       "value": 0.5,
+       "chance": null,
+       "mult": false,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Condemn"
+       ],
+       "tags": [],
+       "text": "Condemn's size is increased by 50%."
+      }
+     ],
+     "slot": null,
+     "group": "other",
+     "level": 2
+    }
+   ],
+   "unlock_level": 2,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Paladin_Smite_FalconPunch_Recast_1",
+   "name": "Aegis",
+   "level_req": 0,
+   "category": "Valor",
+   "tags": [
+    "Juggernaut",
+    "Defensive"
+   ],
+   "damage_type": null,
+   "coeff": null,
+   "cooldown": 20.0,
+   "cost": 0,
+   "charges": 0,
+   "channelled": false,
+   "basic": false,
+   "text": "Surround yourself with shields of the Light, Taunting Close enemies and gaining 30% Block Chance and 30% Armor for # seconds.",
+   "mods": [
+    {
+     "id": 2,
+     "name": "Stay Resolute",
+     "text": "Passive: Gaining or spending Resolve has a 4% chance to trigger a free Aegis. \n\nCasting Aegis grants 0 stacks of Resolve.",
+     "effects": [],
+     "slot": "A",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 3,
+     "name": "Faith Is My Shield",
+     "text": "Aegis now applies Judgement instead of Taunting enemies. \n\nBlocking while Aegis is active applies Judgement to the attacker.",
+     "effects": [],
+     "slot": "B",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 4,
+     "name": "Impunity",
+     "text": "While Aegis is active, you gain 40% Thorns and Retribution Chance.",
+     "effects": [],
+     "slot": "C",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 13,
+     "name": "Unstoppable",
+     "text": "Casting Aegis grants Unstoppable for # seconds.",
+     "effects": [],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 14,
+     "name": "Block Damage Reduction",
+     "text": "Casting Aegis increases your Block Damage Reduction by 15% while active.",
+     "effects": [
+      {
+       "kind": "damage_reduction",
+       "up_to": false,
+       "value": 0.15,
+       "chance": null,
+       "mult": false,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Aegis"
+       ],
+       "tags": [],
+       "text": "Casting Aegis increases your Block Damage Reduction by 15% while active."
+      }
+     ],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 15,
+     "name": "Duration",
+     "text": "Increase Aegis's duration by 4.",
+     "effects": [],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 0
+    },
+    {
+     "id": 16,
+     "name": "Cooldown Reduction",
+     "text": "Reduce Aegis's cooldown by 4 seconds.",
+     "effects": [],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 0
+    }
+   ],
+   "unlock_level": 0,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Paladin_Purify",
+   "name": "Purify",
+   "level_req": 0,
+   "category": "Justice",
+   "tags": [
+    "Divine",
+    "Defensive"
+   ],
+   "damage_type": null,
+   "coeff": 3.8,
+   "cooldown": 12.0,
+   "cost": 0,
+   "charges": 0,
+   "channelled": false,
+   "basic": false,
+   "text": "Enshroud your enemies in the Light, Dazing them for # seconds.",
+   "mods": [
+    {
+     "id": 2,
+     "name": "Sentence",
+     "text": "Purify also Judges enemies and its cooldown is reduced by 4 seconds.",
+     "effects": [],
+     "slot": "A",
+     "group": "variant",
+     "level": 2
+    },
+    {
+     "id": 3,
+     "name": "Surrender",
+     "text": "Instead of Dazing enemies, Purify now Stuns for # seconds.",
+     "effects": [],
+     "slot": "B",
+     "group": "variant",
+     "level": 2
+    },
+    {
+     "id": 4,
+     "name": "Absolution",
+     "text": "Purify now can be cast on enemies. Instead of Dazing them, it deals # damage and makes enemies Vulnerable for # seconds.",
+     "effects": [],
+     "slot": "C",
+     "group": "variant",
+     "level": 38
+    },
+    {
+     "id": 13,
+     "name": "Faith Generation",
+     "text": "Purify generates 10 Faith for each enemy it hits.",
+     "effects": [],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 2
+    },
+    {
+     "id": 14,
+     "name": "Cooldown Reduction",
+     "text": "Purify reduces its cooldown by 1 second per enemy it hits up to 3 seconds.",
+     "effects": [],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 2
+    },
+    {
+     "id": 15,
+     "name": "Echo",
+     "text": "Purify echoes 2 additional times outward from where it is Cast.",
+     "effects": [],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 2
+    },
+    {
+     "id": 16,
+     "name": "Size Bonus",
+     "text": "Increase the size of Purify by 50%.",
+     "effects": [
+      {
+       "kind": "size",
+       "up_to": false,
+       "value": 0.5,
+       "chance": null,
+       "mult": false,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Purify"
+       ],
+       "tags": [],
+       "text": "Increase the size of Purify by 50%."
+      }
+     ],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 2
+    }
+   ],
+   "unlock_level": 2,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Paladin_Consecration",
+   "name": "Consecration",
+   "level_req": 0,
+   "category": "Justice",
+   "tags": [
+    "Divine",
+    "Defensive"
+   ],
+   "damage_type": "Holy",
+   "coeff": 0.375,
+   "cooldown": 18.0,
+   "cost": 0,
+   "charges": 0,
+   "channelled": false,
+   "basic": false,
+   "text": "Bathe in the Light for # seconds, Healing you and your allies for 4% Maximum Life (#) per second and damaging enemies for # damage per second.",
+   "mods": [
+    {
+     "id": 2,
+     "name": "Hallowed Ground",
+     "text": "Consecration's size is increased by 55.56%\n\nWhile inside Consecration, you and your allies deal ×7% additional damage and consume ×15% less resource.",
+     "effects": [
+      {
+       "kind": "size",
+       "up_to": false,
+       "value": 0.5556,
+       "chance": null,
+       "mult": false,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Consecration"
+       ],
+       "tags": [],
+       "text": "Consecration's size is increased by 55.56%"
+      },
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.07,
+       "chance": null,
+       "mult": true,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Consecration"
+       ],
+       "tags": [],
+       "text": "While inside Consecration, you and your allies deal ×7% additional damage and consume ×15% less resource."
+      },
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.15,
+       "chance": null,
+       "mult": true,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Consecration"
+       ],
+       "tags": [],
+       "text": "While inside Consecration, you and your allies deal ×7% additional damage and consume ×15% less resource."
+      }
+     ],
+     "slot": "A",
+     "group": "variant",
+     "level": 2
+    },
+    {
+     "id": 3,
+     "name": "Bastion",
+     "text": "Consecration Immobilizes enemies and can be cast anywhere.",
+     "effects": [],
+     "slot": "B",
+     "group": "variant",
+     "level": 2
+    },
+    {
+     "id": 4,
+     "name": "Sanctify",
+     "text": "Consecration lasts 3 seconds, increasing its damage and Healing by 20% each second.\n\nConsecration detonates when it expires, dealing # damage to all enemies and Healing you and your allies for 15% of their Maximum Life (#).",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.2,
+       "chance": null,
+       "mult": false,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Consecration"
+       ],
+       "tags": [],
+       "text": "Consecration lasts 3 seconds, increasing its damage and Healing by 20% each second."
+      },
+      {
+       "kind": "max_life",
+       "up_to": false,
+       "value": 0.15,
+       "chance": null,
+       "mult": false,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Consecration"
+       ],
+       "tags": [],
+       "text": "Consecration detonates when it expires, dealing # damage to all enemies and Healing you and your allies for 15% of their Maximum Life (#)."
+      }
+     ],
+     "slot": "C",
+     "group": "variant",
+     "level": 38
+    },
+    {
+     "id": 13,
+     "name": "Weaken",
+     "text": "Consecration Weakens enemies within.",
+     "effects": [],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 2
+    },
+    {
+     "id": 14,
+     "name": "Duration",
+     "text": "Increase the duration of Consecration by ×35%.",
+     "effects": [],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 2
+    },
+    {
+     "id": 15,
+     "name": "Fortify",
+     "text": "Consecration's initial Cast Fortifies you for 0.5% of Maximum Life (#) per enemy hit.",
+     "effects": [
+      {
+       "kind": "max_life",
+       "up_to": false,
+       "value": 0.005,
+       "chance": null,
+       "mult": false,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Consecration"
+       ],
+       "tags": [],
+       "text": "Consecration's initial Cast Fortifies you for 0.5% of Maximum Life (#) per enemy hit."
+      }
+     ],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 2
+    },
+    {
+     "id": 16,
+     "name": "Resource Generation",
+     "text": "Consecration increases Primary Resource Generation for you and your allies by +10%.",
+     "effects": [
+      {
+       "kind": "resource_gen",
+       "up_to": false,
+       "value": 0.1,
+       "chance": null,
+       "mult": false,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Consecration"
+       ],
+       "tags": [],
+       "text": "Consecration increases Primary Resource Generation for you and your allies by +10%."
+      }
+     ],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 2
+    }
+   ],
+   "unlock_level": 2,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Paladin_Brandish",
+   "name": "Brandish",
+   "level_req": 0,
+   "category": "Basic",
+   "tags": [
+    "Disciple"
+   ],
+   "damage_type": "Holy",
+   "coeff": 0.75,
+   "cooldown": 0,
+   "cost": 0,
+   "charges": 0,
+   "channelled": false,
+   "basic": true,
+   "text": "Brandish the Light, unleashing an arc that deals # damage.",
+   "mods": [
+    {
+     "id": 2,
+     "name": "Cross Strike",
+     "text": "Brandish unleashes 2 additional arcs, dealing # damage.",
+     "effects": [],
+     "slot": "A",
+     "group": "variant",
+     "level": 2
+    },
+    {
+     "id": 3,
+     "name": "Sword of Mastery",
+     "text": "While Healthy, Brandish deals # damage and travels 100% faster.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 1.0,
+       "chance": null,
+       "mult": false,
+       "conditional": true,
+       "conditions": [
+        "healthy"
+       ],
+       "skills": [
+        "Brandish"
+       ],
+       "tags": [],
+       "text": "While Healthy, Brandish deals # damage and travels 100% faster."
+      }
+     ],
+     "slot": "B",
+     "group": "variant",
+     "level": 2
+    },
+    {
+     "id": 4,
+     "name": "Returning Light",
+     "text": "Brandish's light returns to you, dealing # damage on its return.",
+     "effects": [],
+     "slot": "C",
+     "group": "variant",
+     "level": 30
+    },
+    {
+     "id": 5,
+     "name": "Cast Speed",
+     "text": "Brandish has +20% increased Cast Speed.",
+     "effects": [],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 2
+    },
+    {
+     "id": 6,
+     "name": "Damage Increase",
+     "text": "Brandish deals ×20% increased damage",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.2,
+       "chance": null,
+       "mult": true,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Brandish"
+       ],
+       "tags": [],
+       "text": "Brandish deals ×20% increased damage"
+      }
+     ],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 2
+    },
+    {
+     "id": 7,
+     "name": "Vulnerable",
+     "text": "Brandish applies Vulnerable to enemies for 4 seconds.",
+     "effects": [],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 2
+    },
+    {
+     "id": 8,
+     "name": "Faith Generation",
+     "text": "Brandish generates 5 additional Faith.",
+     "effects": [],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 2
+    }
+   ],
+   "unlock_level": 2,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Paladin_HolyShock_Aura",
+   "name": "Holy Light Aura",
+   "level_req": 0,
+   "category": "Aura",
+   "tags": [
+    "Divine"
+   ],
+   "damage_type": "Holy",
+   "coeff": null,
+   "cooldown": 25.0,
+   "cost": 0,
+   "charges": 0,
+   "channelled": false,
+   "basic": false,
+   "text": "Cooldown: # seconds\nLucky Hit Chance: #%\nPassive: You and your allies emanate the Light, dealing # damage every 2 seconds to 3 random Nearby enemies. Attack Speed further increases this damage.\n\nActive: Unleash 2 pure bolts of light, dealing # Holy damage to the Closest enemy and chaining up to 4 additional enemies before returning to you. When your first bolt of light returns, Heal for # of your Maximum Life (#).",
+   "mods": [
+    {
+     "id": 1,
+     "name": "Enhanced Holy Light",
+     "text": "Holy Light's passive now targets # additional enemies.",
+     "effects": [],
+     "slot": "A",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 2,
+     "name": "Rite of Judgement",
+     "text": "Holy Light's active also Judges enemies and its Cooldown is reduced per rank.",
+     "effects": [],
+     "slot": "B",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 3,
+     "name": "Rite of Mercy",
+     "text": "Holy Light's active chains 2 more times and Fortifies you and your allies for # of their Maximum Life (#).",
+     "effects": [
+      {
+       "kind": "max_life",
+       "up_to": false,
+       "value": null,
+       "chance": null,
+       "mult": false,
+       "conditional": false,
+       "conditions": [],
+       "skills": [],
+       "tags": [
+        "Holy"
+       ],
+       "text": "Holy Light's active chains 2 more times and Fortifies you and your allies for # of their Maximum Life (#)."
+      }
+     ],
+     "slot": "C",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 4,
+     "name": "Rite of Submission",
+     "text": "Holy Light's active now Stuns enemies for # seconds and deals # damage in an area if the enemy dies during this effect.",
+     "effects": [],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 13,
+     "name": "Additional Targets",
+     "text": "Holy Light Aura's passive now targets 1 additional enemies.",
+     "effects": [],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 14,
+     "name": "Additional Bounce",
+     "text": "Holy Light Aura's active bounces 1 additional time.",
+     "effects": [],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 0
+    },
+    {
+     "id": 15,
+     "name": "Potency",
+     "text": "Holy Light Aura gains 15% more bonus from potency.",
+     "effects": [],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 0
+    },
+    {
+     "id": 16,
+     "name": "Judgement Damage Bonus",
+     "text": "Holy Light Aura's deals ×40% increased damage against enemies affected by Judgement.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.4,
+       "chance": null,
+       "mult": true,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Holy Light Aura"
+       ],
+       "tags": [
+        "Holy",
+        "Aura"
+       ],
+       "text": "Holy Light Aura's deals ×40% increased damage against enemies affected by Judgement."
+      }
+     ],
+     "slot": null,
+     "group": "other",
+     "level": 0
+    }
+   ],
+   "unlock_level": 0,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Paladin_HeavensFury",
+   "name": "Heaven's Fury",
+   "level_req": 0,
+   "category": "Ultimate",
+   "tags": [
+    "Divine"
+   ],
+   "damage_type": "Holy",
+   "coeff": 2.0,
+   "cooldown": 15.0,
+   "cost": 0,
+   "charges": 0,
+   "channelled": false,
+   "basic": false,
+   "text": "Grasp the Light, dealing # damage around you per second before releasing it to seek Nearby enemies and dealing # damage per hit for 7 seconds.",
+   "mods": [
+    {
+     "id": 1,
+     "name": "Enhanced Heaven's Fury",
+     "text": "Heaven's Fury's light Judges enemies.",
+     "effects": [],
+     "slot": "A",
+     "group": "variant",
+     "level": 2
+    },
+    {
+     "id": 2,
+     "name": "Triplicate",
+     "text": "Heaven's Fury splits into 3 beams, dealing # damage each hit for 7 seconds.",
+     "effects": [],
+     "slot": "B",
+     "group": "variant",
+     "level": 2
+    },
+    {
+     "id": 3,
+     "name": "Walk With The Light",
+     "text": "Heaven's Fury splits into 5 orbiting beams, dealing # damage each hit for 7 seconds.",
+     "effects": [],
+     "slot": "C",
+     "group": "variant",
+     "level": 40
+    },
+    {
+     "id": 4,
+     "name": "Final Justice",
+     "text": "Heaven's Fury can Cast anywhere, concentrating the Light as it grows and Pulls enemies in while dealing # damage per second before erupting for # damage. \n\nHeaven's Fury's Cooldown is increased by 10 seconds.",
+     "effects": [],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 2
+    },
+    {
+     "id": 13,
+     "name": "Judgement",
+     "text": "Heaven's Fury's light Judges enemies.",
+     "effects": [],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 2
+    },
+    {
+     "id": 14,
+     "name": "Damage Bonus",
+     "text": "Enemies hit by Heaven's Fury take 20% increased damage from Heaven's Fury forever.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.2,
+       "chance": null,
+       "mult": false,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Heaven's Fury"
+       ],
+       "tags": [],
+       "text": "Enemies hit by Heaven's Fury take 20% increased damage from Heaven's Fury forever."
+      }
+     ],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 2
+    },
+    {
+     "id": 15,
+     "name": "Slow",
+     "text": "Heaven's Fury Slows enemies by 50% for 5 seconds.",
+     "effects": [],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 2
+    },
+    {
+     "id": 16,
+     "name": "Duration",
+     "text": "Increase Heaven's Fury duration by 4 seconds.",
+     "effects": [],
+     "slot": null,
+     "group": "other",
+     "level": 2
+    }
+   ],
+   "unlock_level": 2,
+   "exclusive_group": 3
+  },
+  {
+   "id": "Paladin_Disciple_of_Justice",
+   "name": "Arbiter of Justice",
+   "level_req": 0,
+   "category": "Ultimate",
+   "tags": [
+    "Disciple",
+    "Mobility"
+   ],
+   "damage_type": "Holy",
+   "coeff": 6.0,
+   "cooldown": 120.0,
+   "cost": 0,
+   "charges": 0,
+   "channelled": false,
+   "basic": false,
+   "text": "Ascend to the heavens and crash upon the battlefield as an Arbiter for 20 seconds, dealing # damage upon landing.",
+   "mods": [
+    {
+     "id": 1,
+     "name": "Enhanced Arbiter of Justice",
+     "text": "Arbiter form's Wing Strikes recast time is reduced by 0.5 seconds.",
+     "effects": [],
+     "slot": "A",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 2,
+     "name": "Seraph's Wings",
+     "text": "Arbiter form gains the following benefits:\n\n Wing Strikes deal ×200% increased damage \n Wing Strikes apply Vulnerable",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 2.0,
+       "chance": null,
+       "mult": true,
+       "conditional": false,
+       "conditions": [],
+       "skills": [],
+       "tags": [
+        "Wing Strike"
+       ],
+       "text": "Wing Strikes deal ×200% increased damage"
+      }
+     ],
+     "slot": "B",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 3,
+     "name": "Reach of the Law",
+     "text": "Arbiter's Wing Strikes now apply Judgement to enemies.",
+     "effects": [],
+     "slot": "C",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 4,
+     "name": "Divine Intervention",
+     "text": "Arbiter of Justice ascends for an additional 2 seconds and rains Blessed Spears on the battlefield.\n\nUpon landing, Arbiter of Justice bombards the battlefield with 10 additional Blessed Spears, applying Vulnerable for 4 seconds.",
+     "effects": [],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 13,
+     "name": "Wing Strike Recast",
+     "text": "Arbiter form's Wing Strikes recast time is reduced by 0.5 seconds.",
+     "effects": [],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 14,
+     "name": "Cooldown Reduction",
+     "text": "Reduce Arbiter of Justice's Cooldown by 20 seconds.",
+     "effects": [],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 0
+    },
+    {
+     "id": 15,
+     "name": "Duration",
+     "text": "Arbiter's duration is increased by 10 seconds.",
+     "effects": [],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 0
+    },
+    {
+     "id": 16,
+     "name": "Movement Speed",
+     "text": "Arbiter form grants an additional ×15% Movement Speed.",
+     "effects": [
+      {
+       "kind": "movement_speed",
+       "up_to": false,
+       "value": 0.15,
+       "chance": null,
+       "mult": true,
+       "conditional": false,
+       "conditions": [],
+       "skills": [],
+       "tags": [
+        "Arbiter"
+       ],
+       "text": "Arbiter form grants an additional ×15% Movement Speed."
+      }
+     ],
+     "slot": null,
+     "group": "other",
+     "level": 0
+    }
+   ],
+   "unlock_level": 0,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Paladin_Fortress",
+   "name": "Fortress",
+   "level_req": 0,
+   "category": "Ultimate",
+   "tags": [
+    "Juggernaut",
+    "Defensive"
+   ],
+   "damage_type": "Physical",
+   "coeff": null,
+   "cooldown": 60.0,
+   "cost": 0,
+   "charges": 0,
+   "channelled": false,
+   "basic": false,
+   "text": "Make your stand, becoming Immune for # seconds and create a defensive area around you for 8 seconds.\n\nStanding in your Fortress grants you and your allies 0 Resolve stacks every 0.5 seconds.",
+   "mods": [
+    {
+     "id": 2,
+     "name": "Entrench",
+     "text": "While inside of Fortress your Life cannot be reduced below 1.\n\nFortress duration is reduced by 50%.",
+     "effects": [],
+     "slot": "A",
+     "group": "variant",
+     "level": 2
+    },
+    {
+     "id": 3,
+     "name": "Barricade",
+     "text": "Killing enemies inside of your Fortress extends its duration by 0.5 seconds up to 20 seconds.\n\nYou may recast Fortress to move it to your current location.",
+     "effects": [],
+     "slot": "B",
+     "group": "variant",
+     "level": 2
+    },
+    {
+     "id": 4,
+     "name": "Rampart of Thorns",
+     "text": "Enemies inside Fortress are Slowed by 50% and take 500% of your Thorns damage per second.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 5.0,
+       "chance": null,
+       "mult": false,
+       "conditional": true,
+       "conditions": [
+        "crowd_controlled"
+       ],
+       "skills": [
+        "Fortress"
+       ],
+       "tags": [
+        "Thorns"
+       ],
+       "text": "Enemies inside Fortress are Slowed by 50% and take 500% of your Thorns damage per second."
+      }
+     ],
+     "slot": "C",
+     "group": "variant",
+     "level": 40
+    },
+    {
+     "id": 13,
+     "name": "Free Cast",
+     "text": "While inside of your Fortress your Skills are free to Cast.",
+     "effects": [],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 2
+    },
+    {
+     "id": 14,
+     "name": "Unstoppable",
+     "text": "While inside of your Fortress you are Unstoppable.",
+     "effects": [],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 2
+    },
+    {
+     "id": 15,
+     "name": "Resolve Damage Bonus",
+     "text": "While inside of your Fortress you gain ×4% damage per stack of Resolve.",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.04,
+       "chance": null,
+       "mult": true,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Fortress"
+       ],
+       "tags": [],
+       "text": "While inside of your Fortress you gain ×4% damage per stack of Resolve."
+      }
+     ],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 2
+    },
+    {
+     "id": 16,
+     "name": "Duration",
+     "text": "Increase Fortress's duration by 4 seconds.",
+     "effects": [],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 2
+    }
+   ],
+   "unlock_level": 2,
+   "exclusive_group": 3
+  },
+  {
+   "id": "Paladin_Sacrifice",
+   "name": "Rally",
+   "level_req": 0,
+   "category": "Valor",
+   "tags": [
+    "Zealot"
+   ],
+   "damage_type": null,
+   "coeff": null,
+   "cooldown": 0.5,
+   "cost": 0,
+   "charges": 3,
+   "channelled": false,
+   "basic": false,
+   "text": "Rally forth, generating 16 Faith and gaining +15% Movement Speed for # seconds.",
+   "mods": [
+    {
+     "id": 1,
+     "name": "Enhanced Rally",
+     "text": "Rally's increases your Movement Speed by an additional +5% and generates 0.15 additional Faith.",
+     "effects": [
+      {
+       "kind": "movement_speed",
+       "up_to": false,
+       "value": 0.05,
+       "chance": null,
+       "mult": false,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Rally"
+       ],
+       "tags": [],
+       "text": "Rally's increases your Movement Speed by an additional +5% and generates 0.15 additional Faith."
+      }
+     ],
+     "slot": "A",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 2,
+     "name": "Words of Rejuvenation",
+     "text": "Rally generates 20 more Faith and gains 1 additional Charge.",
+     "effects": [],
+     "slot": "B",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 3,
+     "name": "Words of Inspiration",
+     "text": "Rally spends all available Charges, reducing all active Justice Skill Cooldowns by 3 seconds per Charge.",
+     "effects": [],
+     "slot": "C",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 4,
+     "name": "Words of Sacrifice",
+     "text": "Rally now costs 35% of your Maximum Life (#) and can stack up to 3 times.",
+     "effects": [
+      {
+       "kind": "max_life",
+       "up_to": false,
+       "value": 0.35,
+       "chance": null,
+       "mult": false,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Rally"
+       ],
+       "tags": [],
+       "text": "Rally now costs 35% of your Maximum Life (#) and can stack up to 3 times."
+      }
+     ],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 13,
+     "name": "Critical Strike Chance",
+     "text": "Casting Rally increases your Critical Strike Chance by +5% while active.",
+     "effects": [
+      {
+       "kind": "crit_chance",
+       "up_to": false,
+       "value": 0.05,
+       "chance": null,
+       "mult": false,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Rally"
+       ],
+       "tags": [],
+       "text": "Casting Rally increases your Critical Strike Chance by +5% while active."
+      }
+     ],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 14,
+     "name": "Duration Bonus",
+     "text": "Increases Rally's duration by 4 seconds.",
+     "effects": [],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 0
+    },
+    {
+     "id": 15,
+     "name": "Cost Reduction",
+     "text": "Rally's Cooldown and Costs are reduced by 15%.",
+     "effects": [
+      {
+       "kind": "cooldown",
+       "up_to": false,
+       "value": 0.15,
+       "chance": null,
+       "mult": false,
+       "conditional": false,
+       "conditions": [],
+       "skills": [
+        "Rally"
+       ],
+       "tags": [],
+       "text": "Rally's Cooldown and Costs are reduced by 15%."
+      }
+     ],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 0
+    },
+    {
+     "id": 16,
+     "name": "Unhindered and Movement Speed",
+     "text": "Casting Rally's increases your Movement Speed by an additional +5% and grants Unhindered while active.",
+     "effects": [
+      {
+       "kind": "movement_speed",
+       "up_to": false,
+       "value": 0.05,
+       "chance": null,
+       "mult": false,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Rally"
+       ],
+       "tags": [],
+       "text": "Casting Rally's increases your Movement Speed by an additional +5% and grants Unhindered while active."
+      }
+     ],
+     "slot": null,
+     "group": "other",
+     "level": 0
+    }
+   ],
+   "unlock_level": 0,
+   "exclusive_group": -1
+  },
+  {
+   "id": "Paladin_Trinity",
+   "name": "Zenith",
+   "level_req": 0,
+   "category": "Ultimate",
+   "tags": [
+    "Zealot"
+   ],
+   "damage_type": "Physical",
+   "coeff": 5.5,
+   "cooldown": 25.0,
+   "cost": 0,
+   "charges": 0,
+   "channelled": false,
+   "basic": false,
+   "text": "Summon a divine sword that cleaves the battlefield for # damage. \n\nCasting Zenith again cuts through the battlefield for # damage and Knocks Down enemies for # seconds.",
+   "mods": [
+    {
+     "id": 1,
+     "name": "Enhanced Zenith",
+     "text": "While Zenith is active, you are Unstoppable.",
+     "effects": [],
+     "slot": "A",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 2,
+     "name": "Empyrean Edge",
+     "text": "Zenith is now also a Mobility Skill that:\nDashes to enemies\nGains ×25% Critical Strike Damage",
+     "effects": [
+      {
+       "kind": "damage",
+       "up_to": false,
+       "value": 0.25,
+       "chance": null,
+       "mult": true,
+       "conditional": false,
+       "conditions": [],
+       "skills": [],
+       "tags": [],
+       "text": "Gains ×25% Critical Strike Damage"
+      }
+     ],
+     "slot": "B",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 3,
+     "name": "Sermon of Steel",
+     "text": "Zenith unleashes your wrath, dealing # damage and can be cast indefinitely for # seconds before starting its Cooldown.\n\nInstead of Knocking Down enemies, Zenith's 2nd strike extends this duration by 0.5 second.",
+     "effects": [],
+     "slot": "C",
+     "group": "variant",
+     "level": 0
+    },
+    {
+     "id": 4,
+     "name": "Sunder",
+     "text": "Zenith sunders a rift in the ground with a single strike, Knocking Down enemies and dealing # damage.\n\nAfter 0.75 second, the rift detonates for # damage.",
+     "effects": [],
+     "slot": "1",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 13,
+     "name": "Unstoppable",
+     "text": "While Zenith is active, you are Unstoppable.",
+     "effects": [],
+     "slot": "2",
+     "group": "upgrade_1_2",
+     "level": 0
+    },
+    {
+     "id": 14,
+     "name": "Weaken",
+     "text": "Killing Weakened enemies with Zenith reduces its cooldown by 2 seconds.",
+     "effects": [],
+     "slot": "3",
+     "group": "upgrade_3_4",
+     "level": 0
+    },
+    {
+     "id": 15,
+     "name": "Critical Strike Chance",
+     "text": "Casting Zenith increases your +5% Critical Strike Chance for # seconds.",
+     "effects": [
+      {
+       "kind": "crit_chance",
+       "up_to": false,
+       "value": 0.05,
+       "chance": null,
+       "mult": false,
+       "conditional": true,
+       "conditions": [],
+       "skills": [
+        "Zenith"
+       ],
+       "tags": [],
+       "text": "Casting Zenith increases your +5% Critical Strike Chance for # seconds."
+      }
+     ],
+     "slot": "4",
+     "group": "upgrade_3_4",
+     "level": 0
+    },
+    {
+     "id": 16,
+     "name": "Weaken",
+     "text": "Zenith applies Weaken to enemies.",
+     "effects": [],
+     "slot": null,
+     "group": "other",
+     "level": 0
+    }
+   ],
+   "unlock_level": 0,
+   "exclusive_group": -1
+  }
+ ],
+ "aspects": [
+  {
+   "id": "legendary_paladin_005",
+   "name": "Aspect of Celestial Strife",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "Keyword_Arbiter",
+    "Keyword_Vulnerable",
+    "Search_Damage",
+    "Archetype_Paladin_Disciple_Signature"
+   ],
+   "text": "While in Arbiter, kills grant ×1.5% increased Vulnerable damage, up to a maximum of ×75%.",
+   "effects": [
+    {
+     "kind": "vulnerable_damage",
+     "up_to": false,
+     "value": 0.015,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [
+      "vulnerable",
+      "kill"
+     ],
+     "skills": [],
+     "tags": [
+      "Arbiter"
+     ],
+     "text": "While in Arbiter, kills grant ×1.5% increased Vulnerable damage, up to a maximum of ×75%."
+    }
+   ]
+  },
+  {
+   "id": "legendary_paladin_006",
+   "name": "Aspect of Proselytizing",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "Skill_Divine",
+    "Skill_Chain",
+    "Search_Holy",
+    "Search_Damage",
+    "Archetype_Paladin_Judicator_Signature"
+   ],
+   "text": "Judicator Skills have a 40% chance to chain to a Close enemy for ×150% of their damage. If no enemy is within range, damage the initial target instead.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.6,
+     "chance": 0.4000000059604645,
+     "mult": true,
+     "conditional": false,
+     "conditions": [
+      "close"
+     ],
+     "skills": [],
+     "tags": [
+      "Judicator"
+     ],
+     "text": "Judicator Skills have a 40% chance to chain to a Close enemy for ×150% of their damage"
+    }
+   ]
+  },
+  {
+   "id": "legendary_paladin_007",
+   "name": "Aspect of the Valintyr",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "Skill_Primary_Justice",
+    "Search_Damage",
+    "Archetype_Paladin_Judicator_Signature"
+   ],
+   "text": "Justice Skills deal ×80% increased damage.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.8,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Justice"
+     ],
+     "text": "Justice Skills deal ×80% increased damage."
+    }
+   ]
+  },
+  {
+   "id": "legendary_paladin_008_x2",
+   "name": "Bulwark's Aspect",
+   "type": "Defensive",
+   "max_rank": 16,
+   "in_codex": true,
+   "tags": [
+    "Search_Block",
+    "Archetype_Paladin_Juggernaut_Support"
+   ],
+   "text": "You no longer Dodge, but you gain 35% Block Damage Reduction and +15% Block Chance.",
+   "effects": [
+    {
+     "kind": "damage_reduction",
+     "up_to": false,
+     "value": 0.35,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "You no longer Dodge, but you gain 35% Block Damage Reduction and +15% Block Chance."
+    },
+    {
+     "kind": "damage_reduction",
+     "up_to": false,
+     "value": 0.15,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "You no longer Dodge, but you gain 35% Block Damage Reduction and +15% Block Chance."
+    }
+   ]
+  },
+  {
+   "id": "legendary_paladin_009_x2",
+   "name": "Lord of Blood's Aspect",
+   "type": "Utility",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "Search_Healing",
+    "Skill_Zealot",
+    "Search_LuckyHit",
+    "HoradricCube_Legendary_Utility_Mobility",
+    "Archetype_Paladin_Zealot_Support"
+   ],
+   "text": "Lucky Hit: Zealot Skills have up to a 20% chance to heal you for 6% of your missing Life.",
+   "effects": []
+  },
+  {
+   "id": "legendary_paladin_011",
+   "name": "Vanguard's Aspect",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": true,
+   "tags": [
+    "Search_Damage",
+    "Skill_Juggernaut",
+    "Archetype_Paladin_Juggernaut_Signature"
+   ],
+   "text": "Juggernaut Skills deal ×140% increased damage to the first 3 enemies hit.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 1.4,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Juggernaut"
+     ],
+     "text": "Juggernaut Skills deal ×140% increased damage to the first 3 enemies hit."
+    }
+   ]
+  },
+  {
+   "id": "legendary_paladin_012",
+   "name": "Aspect of Lagera's Sovereignty",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "Skill_Disciple",
+    "Search_Damage",
+    "Archetype_Paladin_Disciple_Signature"
+   ],
+   "text": "Your Disciple Skills deal ×60% increased damage.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.6,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Disciple"
+     ],
+     "text": "Your Disciple Skills deal ×60% increased damage."
+    }
+   ]
+  },
+  {
+   "id": "legendary_paladin_019",
+   "name": "Aspect of Akarat's Blessing",
+   "type": "Resource",
+   "max_rank": 16,
+   "in_codex": false,
+   "tags": [
+    "Search_Block",
+    "Search_Cooldown",
+    "Archetype_Paladin_Juggernaut_Support"
+   ],
+   "text": "Blocks have a 17.5% chance to reduce all Cooldowns by 1 second.",
+   "effects": []
+  },
+  {
+   "id": "legendary_paladin_020",
+   "name": "Aspect of the Indomitable",
+   "type": "Defensive",
+   "max_rank": 16,
+   "in_codex": false,
+   "tags": [
+    "Search_Block",
+    "Search_Armor",
+    "Search_CrowdControl",
+    "Archetype_Paladin_Juggernaut_Support"
+   ],
+   "text": "Gain Armor and Impairment Reduction equal to 45% of your Block Chance.\n\nCurrent Bonus: #",
+   "effects": [
+    {
+     "kind": "armor",
+     "up_to": false,
+     "value": -0.45,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "Gain Armor and Impairment Reduction equal to 45% of your Block Chance."
+    }
+   ]
+  },
+  {
+   "id": "legendary_paladin_021",
+   "name": "(DNS) of Righteous Pursuit Aspect",
+   "type": "Mobility",
+   "max_rank": 11,
+   "in_codex": false,
+   "tags": [
+    "HoradricCube_Legendary_Utility_Mobility"
+   ],
+   "text": "Justice Skills increase your Movement Speed by 30% for 4 seconds.",
+   "effects": [
+    {
+     "kind": "movement_speed",
+     "up_to": false,
+     "value": 0.3,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Justice"
+     ],
+     "text": "Justice Skills increase your Movement Speed by 30% for 4 seconds."
+    }
+   ]
+  },
+  {
+   "id": "legendary_paladin_022",
+   "name": "Aspect of the Northern Guard",
+   "type": "Utility",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "HoradricCube_Legendary_Utility_Mobility",
+    "Search_Block",
+    "Keyword_Freeze"
+   ],
+   "text": "Blocks have a 45% chance to Freeze the attacker for 3 seconds.",
+   "effects": []
+  },
+  {
+   "id": "legendary_paladin_031",
+   "name": "Aspect of Glynn's Anvil",
+   "type": "Defensive",
+   "max_rank": 16,
+   "in_codex": false,
+   "tags": [
+    "Keyword_Guardian",
+    "Search_DamageReduction",
+    "Archetype_Paladin_Juggernaut_Support"
+   ],
+   "text": "Your maximum Resolve is increased by 2 and you gain 4% Damage Reduction per Resolve, up to 40%.",
+   "effects": [
+    {
+     "kind": "damage_reduction",
+     "up_to": false,
+     "value": 0.04,
+     "chance": null,
+     "mult": false,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "Your maximum Resolve is increased by 2 and you gain 4% Damage Reduction per Resolve, up to 40%."
+    }
+   ]
+  },
+  {
+   "id": "legendary_paladin_033",
+   "name": "Aspect of the Juggernaut's Covenant",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "Skill_Juggernaut",
+    "Search_Damage",
+    "Keyword_Guardian",
+    "Archetype_Paladin_Juggernaut_Signature"
+   ],
+   "text": "Consuming Resolve stacks with Juggernaut Oath grants an additional ×100% damage.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 1.0,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Juggernaut"
+     ],
+     "text": "Consuming Resolve stacks with Juggernaut Oath grants an additional ×100% damage."
+    }
+   ]
+  },
+  {
+   "id": "legendary_paladin_036",
+   "name": "Aspect of the Zealot's Covenant",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "Skill_Zealot",
+    "Search_Damage",
+    "Keyword_Fervor",
+    "Search_Resource",
+    "Archetype_Paladin_Zealot_Signature"
+   ],
+   "text": "Additional hits from Zealot Oath deal ×120% increased damage.\n\nYour Maximum Fervor is increased by 1 and its duration is increased by 2 seconds.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 1.2,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Zealot"
+     ],
+     "text": "Additional hits from Zealot Oath deal ×120% increased damage."
+    }
+   ]
+  },
+  {
+   "id": "legendary_paladin_038",
+   "name": "Aspect of Jacques' Fervor",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "Search_Critical",
+    "Keyword_Fervor",
+    "Search_Damage",
+    "Archetype_Paladin_Zealot_Signature"
+   ],
+   "text": "Each stack of Fervor grants you ×20% bonus Critical Strike Damage.",
+   "effects": [
+    {
+     "kind": "crit_damage",
+     "up_to": false,
+     "value": 0.2,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "Each stack of Fervor grants you ×20% bonus Critical Strike Damage."
+    }
+   ]
+  },
+  {
+   "id": "legendary_paladin_039",
+   "name": "Apostle's Aspect",
+   "type": "Defensive",
+   "max_rank": 21,
+   "in_codex": true,
+   "tags": [
+    "Search_Healing",
+    "Keyword_Fervor",
+    "Archetype_Paladin_Zealot_Support"
+   ],
+   "text": "Each stack of Fervor grants you 20% bonus Healing Received from all sources.",
+   "effects": []
+  },
+  {
+   "id": "legendary_paladin_040",
+   "name": "The Penitent's Aspect",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "Search_Critical",
+    "Search_Life",
+    "Search_Damage",
+    "Archetype_Paladin_Zealot_Signature"
+   ],
+   "text": "Spending Health on a Skill grants you 15% Critical Strike Chance and ×55% Critical Strike Damage for 4 seconds.",
+   "effects": [
+    {
+     "kind": "crit_chance",
+     "up_to": false,
+     "value": 0.15,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "Spending Health on a Skill grants you 15% Critical Strike Chance and ×55% Critical Strike Damage for 4 seconds."
+    },
+    {
+     "kind": "crit_damage",
+     "up_to": false,
+     "value": 0.55,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "Spending Health on a Skill grants you 15% Critical Strike Chance and ×55% Critical Strike Damage for 4 seconds."
+    }
+   ]
+  },
+  {
+   "id": "legendary_paladin_042",
+   "name": "Aspect of Lapa's Scripture",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "Search_Thorns",
+    "Keyword_Guardian",
+    "Archetype_Paladin_Juggernaut_Signature"
+   ],
+   "text": "Losing Resolve grants you 0.11 Thorns for 10 seconds. Stacks up to 20 times.",
+   "effects": []
+  },
+  {
+   "id": "legendary_paladin_045",
+   "name": "Aspect of Tyrael's Jurisdiction",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "Keyword_Arbiter",
+    "Search_Damage",
+    "Archetype_Paladin_Disciple_Signature"
+   ],
+   "text": "Arbiter's Wing Strikes now seek nearby enemies and deal ×240% increased damage.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 2.4,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Arbiter"
+     ],
+     "text": "Arbiter's Wing Strikes now seek nearby enemies and deal ×240% increased damage."
+    }
+   ]
+  },
+  {
+   "id": "legendary_paladin_047",
+   "name": "Aspect of Ascension",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "Skill_Primary_Angelic",
+    "Keyword_Arbiter",
+    "Search_Damage",
+    "Archetype_Paladin_Disciple_Signature"
+   ],
+   "text": "Casting a Skill that grants Arbiter form increases your damage by ×7%, stacking up to 10 times. All stacks are lost when leaving Arbiter form.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.07,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Arbiter"
+     ],
+     "text": "Casting a Skill that grants Arbiter form increases your damage by ×7%, stacking up to 10 times"
+    }
+   ]
+  },
+  {
+   "id": "legendary_paladin_048",
+   "name": "Aspect of the Judicator",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "Keyword_Judgement",
+    "Skill_Divine",
+    "Search_Damage",
+    "Archetype_Paladin_Judicator_Signature"
+   ],
+   "text": "Increase the damage and size of Judgement's explosion by ×80%.",
+   "effects": [
+    {
+     "kind": "size",
+     "up_to": false,
+     "value": 0.8,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "Increase the damage and size of Judgement's explosion by ×80%."
+    }
+   ]
+  },
+  {
+   "id": "legendary_paladin_049",
+   "name": "Aspect of Watkins' Law",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "Skill_Divine",
+    "Search_Damage",
+    "Keyword_Judgement",
+    "Archetype_Paladin_Judicator_Signature"
+   ],
+   "text": "Your Judicator Skills deal ×65% increased damage against enemies affected by Judgement, then consume and reapply Judgement. Consuming and reapplying can only happen once every 3 seconds per enemy.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.65,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Judicator"
+     ],
+     "text": "Your Judicator Skills deal ×65% increased damage against enemies affected by Judgement, then consume and reapply Judgement"
+    }
+   ]
+  },
+  {
+   "id": "legendary_paladin_050",
+   "name": "Aspect of Pilgrim's Progress",
+   "type": "Resource",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "Skill_Primary_Angelic",
+    "Search_ResourceFaith",
+    "Search_Resource",
+    "Archetype_Paladin_Disciple_Support"
+   ],
+   "text": "Your Disciple Skills with Cooldowns generate up to 60 Faith based on how far your travel with them.",
+   "effects": []
+  },
+  {
+   "id": "legendary_paladin_052",
+   "name": "Aspect of Valiance",
+   "type": "Utility",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "HoradricCube_Legendary_Utility_Mobility",
+    "Skill_Primary_Valor",
+    "Keyword_Guardian",
+    "Archetype_Paladin_Juggernaut_Support"
+   ],
+   "text": "Valor Skills generate # Resolve when cast.",
+   "effects": []
+  },
+  {
+   "id": "legendary_paladin_053_x2",
+   "name": "Aspect of Dominance",
+   "type": "Utility",
+   "max_rank": 16,
+   "in_codex": false,
+   "tags": [
+    "Search_CrowdControl",
+    "Keyword_Guardian",
+    "Archetype_Paladin_Juggernaut_Support",
+    "HoradricCube_Legendary_Utility_Mobility"
+   ],
+   "text": "Crowd Controlling an enemy grants 16 Resolve.",
+   "effects": []
+  },
+  {
+   "id": "legendary_paladin_054",
+   "name": "Aspect of Swift Spirit",
+   "type": "Mobility",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "HoradricCube_Legendary_Utility_Mobility",
+    "Keyword_Guardian",
+    "Search_MovementSpeed"
+   ],
+   "text": "Losing Resolve grants ×5% Movement Speed for 10 seconds, stacking up to 5 times.",
+   "effects": [
+    {
+     "kind": "movement_speed",
+     "up_to": false,
+     "value": 0.05,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "Losing Resolve grants ×5% Movement Speed for 10 seconds, stacking up to 5 times."
+    }
+   ]
+  },
+  {
+   "id": "legendary_paladin_055",
+   "name": "Aspect of Militance",
+   "type": "Defensive",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "Keyword_Fortify",
+    "Search_Critical",
+    "Keyword_Fervor",
+    "Archetype_Paladin_Zealot_Support",
+    "Search_LuckyHit"
+   ],
+   "text": "Lucky Hit: Critically Striking has up to a 25% chance to Fortify for 0.5% of your Maximum Life for each stack of Fervor you have.",
+   "effects": [
+    {
+     "kind": "max_life",
+     "up_to": false,
+     "value": 0.0013,
+     "chance": 0.25,
+     "mult": false,
+     "conditional": false,
+     "conditions": [
+      "lucky_hit"
+     ],
+     "skills": [],
+     "tags": [
+      "Lucky Hit"
+     ],
+     "text": "Lucky Hit: Critically Striking has up to a 25% chance to Fortify for 0.5% of your Maximum Life for each stack of Fervor you have."
+    }
+   ]
+  },
+  {
+   "id": "legendary_paladin_059_x2",
+   "name": "Aspect of the Disciple",
+   "type": "Utility",
+   "max_rank": 16,
+   "in_codex": false,
+   "tags": [
+    "Skill_Disciple",
+    "Keyword_Weaken",
+    "Archetype_Paladin_Disciple_Support",
+    "HoradricCube_Legendary_Utility_Mobility"
+   ],
+   "text": "Your Disciple skills now Weaken enemies for 8 seconds. You take 25% reduced damage from Weakened enemies.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": -0.25,
+     "chance": null,
+     "mult": false,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "You take 25% reduced damage from Weakened enemies."
+    }
+   ]
+  },
+  {
+   "id": "legendary_paladin_061",
+   "name": "Aspect of the Golden Hour",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "Keyword_Judgement",
+    "Search_Damage",
+    "Archetype_Paladin_Judicator_Signature"
+   ],
+   "text": "Judgement detonations can detonate other Judgements early. \n\nJudgement deals ×100% increased damage.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 1.0,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Judgement"
+     ],
+     "text": "Judgement deals ×100% increased damage."
+    }
+   ]
+  },
+  {
+   "id": "legendary_paladin_062",
+   "name": "Aspect of Firm Decree",
+   "type": "Defensive",
+   "max_rank": 16,
+   "in_codex": false,
+   "tags": [
+    "Keyword_Judgement",
+    "Search_DamageReduction",
+    "Archetype_Paladin_Judicator_Support"
+   ],
+   "text": "Judging an enemy grants you 35% Damage Reduction for 8 seconds.",
+   "effects": [
+    {
+     "kind": "damage_reduction",
+     "up_to": false,
+     "value": 0.35,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "Judging an enemy grants you 35% Damage Reduction for 8 seconds."
+    }
+   ]
+  },
+  {
+   "id": "legendary_paladin_063_x2",
+   "name": "Aspect of the Light's Mending",
+   "type": "Utility",
+   "max_rank": 16,
+   "in_codex": false,
+   "tags": [
+    "Keyword_Judgement",
+    "Search_Healing",
+    "Archetype_Paladin_Judicator_Support",
+    "HoradricCube_Legendary_Utility_Mobility"
+   ],
+   "text": "Consuming Judgement Heals 5.5% of your Maximum Life to you and Nearby Allies.",
+   "effects": [
+    {
+     "kind": "max_life",
+     "up_to": false,
+     "value": 0.055,
+     "chance": null,
+     "mult": false,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "Consuming Judgement Heals 5.5% of your Maximum Life to you and Nearby Allies."
+    }
+   ]
+  },
+  {
+   "id": "legendary_paladin_065",
+   "name": "Aspect of Dazzling Light",
+   "type": "Utility",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "HoradricCube_Legendary_Utility_Mobility",
+    "Keyword_Judgement",
+    "Search_CrowdControl",
+    "Keyword_Daze",
+    "Archetype_Paladin_Judicator_Support"
+   ],
+   "text": "The first time you apply Judgement to an enemy, you Daze them for 3 seconds.",
+   "effects": []
+  },
+  {
+   "id": "legendary_paladin_066",
+   "name": "Aspect of Dedication",
+   "type": "Resource",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "Keyword_Judgement",
+    "Skill_Divine",
+    "Search_ResourceFaith",
+    "Search_Resource",
+    "Search_ResourceFaith",
+    "Archetype_Paladin_Judicator_Support"
+   ],
+   "text": "Gain 25 Faith every 10 times you consume Judgement.",
+   "effects": []
+  },
+  {
+   "id": "legendary_paladin_067",
+   "name": "Aspect of Exorcism",
+   "type": "Offensive",
+   "max_rank": 16,
+   "in_codex": false,
+   "tags": [
+    "Keyword_Execute",
+    "Archetype_Paladin_Disciple_Signature",
+    "Search_LuckyHit"
+   ],
+   "text": "Lucky Hit: Up to a 45% chance to Execute enemies.",
+   "effects": []
+  },
+  {
+   "id": "legendary_paladin_068",
+   "name": "Aspect of Angelic Masterwork",
+   "type": "Defensive",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "Skill_Primary_Angelic",
+    "Search_Armor",
+    "Search_Resistance",
+    "Keyword_Arbiter",
+    "Archetype_Paladin_Disciple_Support"
+   ],
+   "text": "Your All Resistance is increased by 140% while in Arbiter form.",
+   "effects": [
+    {
+     "kind": "resistance",
+     "up_to": false,
+     "value": 1.4,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Arbiter"
+     ],
+     "text": "Your All Resistance is increased by 140% while in Arbiter form."
+    }
+   ]
+  },
+  {
+   "id": "legendary_paladin_071",
+   "name": "Aspect of the Arbiter's Zephyr",
+   "type": "Mobility",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "HoradricCube_Legendary_Utility_Mobility",
+    "Search_Evade",
+    "Keyword_Arbiter",
+    "Search_Cooldown",
+    "Archetype_Paladin_Disciple_Support"
+   ],
+   "text": "Arbiter's evade cooldown is reduced by 3 Seconds.",
+   "effects": []
+  },
+  {
+   "id": "legendary_paladin_072",
+   "name": "Aspect of Contemplation",
+   "type": "Resource",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "Keyword_Judgement",
+    "Skill_Divine",
+    "Search_Cooldown",
+    "Archetype_Paladin_Judicator_Support"
+   ],
+   "text": "Every time you consume Judgement, reduce one of your active Cooldowns by 0.2 seconds.",
+   "effects": []
+  },
+  {
+   "id": "legendary_paladin_074",
+   "name": "Virtuous Aspect",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": true,
+   "tags": [
+    "Skill_Primary_Valor",
+    "Search_Damage"
+   ],
+   "text": "Using a Valor skill increases your damage by ×60% for 7 seconds.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.6,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Valor"
+     ],
+     "text": "Using a Valor skill increases your damage by ×60% for 7 seconds."
+    }
+   ]
+  },
+  {
+   "id": "legendary_paladin_075",
+   "name": "Aspect of Chastisement",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "Skill_Juggernaut",
+    "Search_Damage",
+    "Archetype_Paladin_Juggernaut_Signature"
+   ],
+   "text": "Your Juggernaut Skills deal ×75% increased damage to Bosses and Crowd Controlled enemies.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.75,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [
+      "elite_or_boss",
+      "crowd_controlled"
+     ],
+     "skills": [],
+     "tags": [
+      "Juggernaut"
+     ],
+     "text": "Your Juggernaut Skills deal ×75% increased damage to Bosses and Crowd Controlled enemies."
+    }
+   ]
+  },
+  {
+   "id": "legendary_paladin_076_x2",
+   "name": "Aspect of Excellence",
+   "type": "Utility",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "Keyword_Guardian",
+    "Keyword_Retribution",
+    "Archetype_Paladin_Juggernaut_Support",
+    "HoradricCube_Legendary_Utility_Mobility"
+   ],
+   "text": "Losing # Resolve grants 50% increased Retribution chance for 10 seconds.\n\nRetribution gains +50% increased Size.",
+   "effects": [
+    {
+     "kind": "size",
+     "up_to": false,
+     "value": 0.5,
+     "chance": null,
+     "mult": false,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Retribution"
+     ],
+     "text": "Retribution gains +50% increased Size."
+    }
+   ]
+  },
+  {
+   "id": "legendary_paladin_080",
+   "name": "Aspect of Holy Cadence",
+   "type": "Mobility",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "HoradricCube_Legendary_Utility_Mobility",
+    "Keyword_Judgement",
+    "Search_MovementSpeed",
+    "Archetype_Paladin_Judicator_Support"
+   ],
+   "text": "When Judgement detonates you gain ×35% increased Movement Speed for 8 seconds.",
+   "effects": [
+    {
+     "kind": "movement_speed",
+     "up_to": false,
+     "value": 0.35,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "When Judgement detonates you gain ×35% increased Movement Speed for 8 seconds."
+    }
+   ]
+  },
+  {
+   "id": "legendary_paladin_081",
+   "name": "Aspect of Utmost Glory",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "Keyword_Weaken",
+    "Keyword_Healthy",
+    "Search_Damage",
+    "Archetype_Paladin_Zealot_Signature"
+   ],
+   "text": "While Healthy your Skills deal ×35% increased damage. Double this bonus against Weakened enemies.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.35,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [
+      "healthy"
+     ],
+     "skills": [],
+     "tags": [],
+     "text": "While Healthy your Skills deal ×35% increased damage"
+    }
+   ]
+  },
+  {
+   "id": "legendary_paladin_082",
+   "name": "Aspect of Holy Punishment",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "Search_Damage",
+    "Search_Holy"
+   ],
+   "text": "Holy and Fire damage are increased by ×60%.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.6,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Holy",
+      "Fire"
+     ],
+     "text": "Holy and Fire damage are increased by ×60%."
+    }
+   ]
+  },
+  {
+   "id": "legendary_paladin_084",
+   "name": "Revelator's Aspect",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": true,
+   "tags": [
+    "Skill_Zealot",
+    "Search_Damage",
+    "Keyword_Fervor",
+    "Archetype_Paladin_Zealot_Signature"
+   ],
+   "text": "Zealot Skills deal ×32.5% increased damage, doubled while at 3 or more stacks of Fervor.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.325,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Zealot"
+     ],
+     "text": "Zealot Skills deal ×32.5% increased damage, doubled while at 3 or more stacks of Fervor."
+    }
+   ]
+  },
+  {
+   "id": "legendary_paladin_085",
+   "name": "Aspect of Heavenly Strength",
+   "type": "Defensive",
+   "max_rank": 16,
+   "in_codex": false,
+   "tags": [
+    "Search_DamageReduction",
+    "Search_2H",
+    "Archetype_Paladin_Zealot_Support"
+   ],
+   "text": "While wielding a Two-Handed Weapon, gain 35% Damage Reduction.",
+   "effects": [
+    {
+     "kind": "damage_reduction",
+     "up_to": false,
+     "value": 0.35,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "While wielding a Two-Handed Weapon, gain 35% Damage Reduction."
+    }
+   ]
+  }
+ ],
+ "uniques": [
+  {
+   "id": "1HFlail_Unique_Paladin_003",
+   "name": "Light's Rebuke",
+   "slot": "Weapon",
+   "item_type": "Flail",
+   "mythic": false,
+   "charm": false,
+   "tags": [
+    "Search_Damage"
+   ],
+   "text": "Enemies impaled by the first strike of Divine Lance take 200% increased damage from Divine Lance's subsequent hits.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 2.0,
+     "chance": null,
+     "mult": false,
+     "conditional": false,
+     "conditions": [],
+     "skills": [
+      "Divine Lance"
+     ],
+     "tags": [
+      "Divine"
+     ],
+     "text": "Enemies impaled by the first strike of Divine Lance take 200% increased damage from Divine Lance's subsequent hits."
+    }
+   ]
+  },
+  {
+   "id": "1HFlail_Unique_Paladin_004",
+   "name": "Sunbrand",
+   "slot": "Weapon",
+   "item_type": "Flail",
+   "mythic": false,
+   "charm": false,
+   "tags": [
+    "Search_Copy_Ultimate"
+   ],
+   "text": "Heaven's Fury gains 3 additional rays and deals 105% increased damage.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 1.05,
+     "chance": null,
+     "mult": false,
+     "conditional": false,
+     "conditions": [],
+     "skills": [
+      "Heaven's Fury"
+     ],
+     "tags": [],
+     "text": "Heaven's Fury gains 3 additional rays and deals 105% increased damage."
+    }
+   ]
+  },
+  {
+   "id": "1HMace_Unique_Paladin_001",
+   "name": "Herald's Morningstar",
+   "slot": "Weapon",
+   "item_type": "Mace",
+   "mythic": false,
+   "charm": false,
+   "tags": [],
+   "text": "Blessed Hammer deals ×100% increased damage.\n\nLucky Hit: Up to a 20% chance to spawn a base Blessed Hammer on the target hit.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 1.0,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [
+      "Blessed Hammer"
+     ],
+     "tags": [],
+     "text": "Blessed Hammer deals ×100% increased damage."
+    },
+    {
+     "kind": "lucky_hit",
+     "up_to": false,
+     "value": 0.2,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [
+      "lucky_hit"
+     ],
+     "skills": [
+      "Blessed Hammer"
+     ],
+     "tags": [
+      "Lucky Hit"
+     ],
+     "text": "Lucky Hit: Up to a 20% chance to spawn a base Blessed Hammer on the target hit."
+    }
+   ]
+  },
+  {
+   "id": "1HShield_Unique_Paladin_001",
+   "name": "Gate of the Red Dawn",
+   "slot": "Offhand",
+   "item_type": "Shield",
+   "mythic": false,
+   "charm": false,
+   "tags": [
+    "Skill_Juggernaut",
+    "Search_Copy_Core"
+   ],
+   "text": "Juggernaut Core Skills are empowered, dealing ×120% increased damage to the first enemy hit and storing the damage dealt to that target, up to 10 times. \n\nFortress unleashes this stored damage to all enemies within its area.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 1.2,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Juggernaut",
+      "Core"
+     ],
+     "text": "Juggernaut Core Skills are empowered, dealing ×120% increased damage to the first enemy hit and storing the damage dealt to that target, up to 10 times"
+    }
+   ]
+  },
+  {
+   "id": "1HShield_Unique_Paladin_002",
+   "name": "Bastion of Sir Matthias",
+   "slot": "Offhand",
+   "item_type": "Shield",
+   "mythic": false,
+   "charm": false,
+   "tags": [
+    "Skill_Juggernaut",
+    "Search_Block"
+   ],
+   "text": "Blocking has a 15% chance to retaliate with a Shield Bash. Your Shield Bash damage is increased by ×100%.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 1.0,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [
+      "Shield Bash"
+     ],
+     "tags": [],
+     "text": "Your Shield Bash damage is increased by ×100%."
+    }
+   ]
+  },
+  {
+   "id": "1HShield_Unique_Paladin_003",
+   "name": "Ward of the White Dove",
+   "slot": "Offhand",
+   "item_type": "Shield",
+   "mythic": false,
+   "charm": false,
+   "tags": [
+    "Search_Block"
+   ],
+   "text": "Blessed Shield deals ×99% increased damage. Casting another Skill makes your next 3 Blessed Shields double this bonus and cost 7 less Faith to Cast.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.99,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [
+      "Blessed Shield"
+     ],
+     "tags": [],
+     "text": "Blessed Shield deals ×99% increased damage"
+    }
+   ]
+  },
+  {
+   "id": "1HShield_Unique_Paladin_004",
+   "name": "Herald of Zakarum",
+   "slot": "Offhand",
+   "item_type": "Shield",
+   "mythic": false,
+   "charm": true,
+   "tags": [
+    "Search_Block",
+    "Keyword_Retribution"
+   ],
+   "text": "Gain 50% increased Strength, Resistance, Armor and Retribution Chance.\n\nRetribution gains +50% increased Size.",
+   "effects": [
+    {
+     "kind": "size",
+     "up_to": false,
+     "value": 0.5,
+     "chance": null,
+     "mult": false,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Retribution"
+     ],
+     "text": "Retribution gains +50% increased Size."
+    }
+   ]
+  },
+  {
+   "id": "1HShield_Unique_Paladin_005",
+   "name": "Cathedral's Song",
+   "slot": "Offhand",
+   "item_type": "Shield",
+   "mythic": false,
+   "charm": true,
+   "tags": [
+    "Keyword_Judgement",
+    "Skill_Primary_Angelic"
+   ],
+   "text": "Consuming Judgement 100 times calls down Spear of the Heavens on a random enemy. Judgement on Bosses counts as 10.\n\nYour Spear of the Heavens damage is increased by #.",
+   "effects": []
+  },
+  {
+   "id": "1HSword_Unique_Paladin_001",
+   "name": "Supplication",
+   "slot": "Weapon",
+   "item_type": "Sword",
+   "mythic": false,
+   "charm": false,
+   "tags": [
+    "Skill_Primary_Basic"
+   ],
+   "text": "Brandish unleashes in all directions dealing ×160% increased damage.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 1.6,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [
+      "Brandish"
+     ],
+     "tags": [],
+     "text": "Brandish unleashes in all directions dealing ×160% increased damage."
+    }
+   ]
+  },
+  {
+   "id": "1HSword_Unique_Paladin_002",
+   "name": "Griswold's Opus",
+   "slot": "Weapon",
+   "item_type": "Sword",
+   "mythic": false,
+   "charm": true,
+   "tags": [],
+   "text": "Dealing direct damage grants # increased Critical Strike Damage for each enemy hit within 10 seconds, up to #.\n\nAt Maximum you gain:\n\nLucky Hit: Critical Strikes have up to a 50% chance to deal double damage, Heal for # Life, and refresh the duration of the bonus.",
+   "effects": [
+    {
+     "kind": "crit_damage",
+     "up_to": false,
+     "value": null,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "Dealing direct damage grants # increased Critical Strike Damage for each enemy hit within 10 seconds, up to #."
+    },
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.5,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [
+      "lucky_hit"
+     ],
+     "skills": [],
+     "tags": [
+      "Lucky Hit"
+     ],
+     "text": "Lucky Hit: Critical Strikes have up to a 50% chance to deal double damage, Heal for # Life, and refresh the duration of the bonus."
+    }
+   ]
+  },
+  {
+   "id": "2HAxe_Unique_Paladin_001",
+   "name": "Sundered Night",
+   "slot": "Weapon (2H)",
+   "item_type": "Axe2H",
+   "mythic": false,
+   "charm": true,
+   "tags": [],
+   "text": "Casting an Aura Skill triggers a Consecration beneath you. \n\nYou gain 100% Aura Potency while standing in Consecration.",
+   "effects": []
+  },
+  {
+   "id": "2HSword_Unique_Paladin_002",
+   "name": "Red Sermon",
+   "slot": "Weapon (2H)",
+   "item_type": "Sword2H",
+   "mythic": false,
+   "charm": false,
+   "tags": [
+    "Search_Damage"
+   ],
+   "text": "Zeal gains the Death or Glory Variant for free and deals ×60% increased damage.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.6,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [
+      "Zeal"
+     ],
+     "tags": [],
+     "text": "Zeal gains the Death or Glory Variant for free and deals ×60% increased damage."
+    }
+   ]
+  },
+  {
+   "id": "Amulet_Unique_Paladin_002",
+   "name": "Sanctis of Kethamar",
+   "slot": "Amulet",
+   "item_type": "Amulet",
+   "mythic": false,
+   "charm": true,
+   "tags": [
+    "Keyword_Arbiter",
+    "Skill_Primary_Aura"
+   ],
+   "text": "Arbiter form increases Aura Potency by 30% and Wing Strike damage by ×100%",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 1.0,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Potency",
+      "Arbiter",
+      "Aura"
+     ],
+     "text": "Arbiter form increases Aura Potency by 30% and Wing Strike damage by ×100%"
+    }
+   ]
+  },
+  {
+   "id": "Amulet_Unique_Paladin_003",
+   "name": "Judgment of Auriel",
+   "slot": "Amulet",
+   "item_type": "Amulet",
+   "mythic": false,
+   "charm": false,
+   "tags": [
+    "Keyword_Arbiter"
+   ],
+   "text": "Arbiter of Justice gains all Variants and grants you ×0.67% increased damage and Damage Reduction for each Skill Rank it has while in Arbiter form. This bonus doubles for 30 seconds after Arbiter of Justice lands.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.0067,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [
+      "Arbiter of Justice"
+     ],
+     "tags": [
+      "Justice",
+      "Arbiter"
+     ],
+     "text": "Arbiter of Justice gains all Variants and grants you ×0.67% increased damage and Damage Reduction for each Skill Rank it has while in Arbiter form"
+    }
+   ]
+  },
+  {
+   "id": "Boots_Unique_Paladin_001",
+   "name": "March of the Stalwart Soul",
+   "slot": "Boots",
+   "item_type": "Boots",
+   "mythic": false,
+   "charm": false,
+   "tags": [],
+   "text": "Advance deals ×80% increased damage, gains 3 Skill Ranks, and travels twice as far.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.8,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [
+      "Advance"
+     ],
+     "tags": [],
+     "text": "Advance deals ×80% increased damage, gains 3 Skill Ranks, and travels twice as far."
+    }
+   ]
+  },
+  {
+   "id": "Chest_Unique_Paladin_001",
+   "name": "Mantle of the Grey",
+   "slot": "Chest",
+   "item_type": "ChestArmor",
+   "mythic": false,
+   "charm": true,
+   "tags": [
+    "Keyword_Guardian"
+   ],
+   "text": "Juggernaut Oath makes your Juggernaut Skills 25% larger but Consumes up to 16 Resolve, granting # increased Juggernaut Skill damage for each point Consumed.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": null,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Juggernaut"
+     ],
+     "text": "Juggernaut Oath makes your Juggernaut Skills 25% larger but Consumes up to 16 Resolve, granting # increased Juggernaut Skill damage for each point Consumed."
+    }
+   ]
+  },
+  {
+   "id": "Gloves_Unique_Paladin_003",
+   "name": "Dawnfire",
+   "slot": "Gloves",
+   "item_type": "Gloves",
+   "mythic": false,
+   "charm": false,
+   "tags": [
+    "Search_CrowdControl",
+    "Keyword_Unstoppable"
+   ],
+   "text": "Holy Light's passive now deals 0 Fire Damage every second in a small area around you. Each time an enemy dies within this aura, it increases its damage by ×15% and burn area by +10% for 20 seconds, up to 10 times.\n\nActivating Holy Light Aura refreshes this duration.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.15,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "Each time an enemy dies within this aura, it increases its damage by ×15% and burn area by +10% for 20 seconds, up to 10 times."
+    }
+   ]
+  },
+  {
+   "id": "Helm_Unique_Paladin_002",
+   "name": "Judicant's Glaivehelm",
+   "slot": "Helm",
+   "item_type": "Helm",
+   "mythic": false,
+   "charm": true,
+   "tags": [
+    "Skill_Divine",
+    "Keyword_Judgement"
+   ],
+   "text": "Lucky Hit: Judicator Skills have up to a 40% chance to call down a Blessed Spear that carries a Judgement mark and deals Judgement's damage on impact.",
+   "effects": []
+  },
+  {
+   "id": "Pants_Unique_Paladin_002",
+   "name": "Arcadia",
+   "slot": "Pants",
+   "item_type": "Legs",
+   "mythic": false,
+   "charm": true,
+   "tags": [
+    "Keyword_Fortify"
+   ],
+   "text": "Rally Fortifies you for 8% of your Maximum Life. Whenever you recover 8% of your Maximum Life, gain a charge of Rally.",
+   "effects": [
+    {
+     "kind": "max_life",
+     "up_to": false,
+     "value": 0.08,
+     "chance": null,
+     "mult": false,
+     "conditional": false,
+     "conditions": [],
+     "skills": [
+      "Rally"
+     ],
+     "tags": [],
+     "text": "Rally Fortifies you for 8% of your Maximum Life"
+    },
+    {
+     "kind": "max_life",
+     "up_to": false,
+     "value": 0.08,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [],
+     "skills": [
+      "Rally"
+     ],
+     "tags": [],
+     "text": "Whenever you recover 8% of your Maximum Life, gain a charge of Rally."
+    }
+   ]
+  },
+  {
+   "id": "Ring_Unique_Paladin_001",
+   "name": "Argent Veil",
+   "slot": "Ring",
+   "item_type": "Ring",
+   "mythic": false,
+   "charm": true,
+   "tags": [
+    "Keyword_Arbiter",
+    "Search_Copy_Core",
+    "Search_Evade"
+   ],
+   "text": "Arbiter's Evade triggers a random equipped non-Channeled Core Skill for every 2 meters traveled. \n\nCore Skills deal ×15% increased damage during Arbiter's Evade and for 4 seconds after.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.15,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Arbiter",
+      "Core"
+     ],
+     "text": "Core Skills deal ×15% increased damage during Arbiter's Evade and for 4 seconds after."
+    }
+   ]
+  },
+  {
+   "id": "Ring_Unique_Paladin_002",
+   "name": "Seal of the Second Trumpet",
+   "slot": "Ring",
+   "item_type": "Ring",
+   "mythic": false,
+   "charm": true,
+   "tags": [
+    "Search_CrowdControl",
+    "Keyword_Judgement"
+   ],
+   "text": "Judgement deals ×150% increased damage and has a 33% chance to explode twice when using the Judicator Oath.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 1.5,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Judgement"
+     ],
+     "text": "Judgement deals ×150% increased damage and has a 33% chance to explode twice when using the Judicator Oath."
+    }
+   ]
+  },
+  {
+   "id": "Ring_Unique_Paladin_003",
+   "name": "Wreath of Auric Laurel",
+   "slot": "Ring",
+   "item_type": "Ring",
+   "mythic": false,
+   "charm": false,
+   "tags": [
+    "Search_CrowdControl"
+   ],
+   "text": "Lucky Hit: Holy Bolt has up to a 40% chance to trigger Purify. \n\nPurify causes enemies to take ×55% increased damage from you for 4 seconds.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.55,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [
+      "Purify"
+     ],
+     "tags": [],
+     "text": "Purify causes enemies to take ×55% increased damage from you for 4 seconds."
+    }
+   ]
+  }
+ ],
+ "tempers": [
+  {
+   "family": "CC_Duration_Reduction_Generic_All",
+   "tier": 3,
+   "label": "CC Duration Reduction Generic All",
+   "kind": "duration",
+   "attributes": [
+    "CC_Duration_Reduction"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "CDR_Tag_Generic_Mobility",
+   "tier": 3,
+   "label": "CDR Tag Generic Mobility",
+   "kind": "cooldown",
+   "attributes": [
+    "Skill_Tag_Cooldown_Reduction_Percent"
+   ],
+   "scope": "Mobility",
+   "generic": true
+  },
+  {
+   "family": "CDR_Tag_Generic_Ultimate",
+   "tier": 3,
+   "label": "CDR Tag Generic Ultimate",
+   "kind": "cooldown",
+   "attributes": [
+    "Skill_Tag_Cooldown_Reduction_Percent"
+   ],
+   "scope": "Ultimate",
+   "generic": true
+  },
+  {
+   "family": "CritDamage_Generic_All",
+   "tier": 3,
+   "label": "CritDamage Generic All",
+   "kind": "crit_damage",
+   "attributes": [
+    "Crit_Damage_Percent"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Damage_ArbiterWings_Paladin",
+   "tier": 3,
+   "label": "Damage ArbiterWings Paladin",
+   "kind": "damage",
+   "attributes": [
+    "Paladin_Arbiter_WingStrike_Damage"
+   ],
+   "scope": null,
+   "generic": false
+  },
+  {
+   "family": "Damage_Generic_All",
+   "tier": 3,
+   "label": "Damage Generic All",
+   "kind": "damage",
+   "attributes": [
+    "Damage_Percent_All_From_Skills"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Damage_Generic_LuckHit_Vulnerable",
+   "tier": 3,
+   "label": "Damage Generic LuckHit Vulnerable",
+   "kind": "vulnerable_damage",
+   "attributes": [
+    "On_Hit_Vulnerable_Proc_Chance",
+    "On_Hit_Vulnerable_Proc_Duration_Seconds"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Damage_Generic_LuckHit_Weakened",
+   "tier": 3,
+   "label": "Damage Generic LuckHit Weakened",
+   "kind": "damage",
+   "attributes": [
+    "On_Hit_Weakened_Proc_Chance",
+    "On_Hit_Weakened_Proc_Duration_Seconds"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Damage_Generic_Tag_Basic",
+   "tier": 3,
+   "label": "Damage Generic Tag Basic",
+   "kind": "damage",
+   "attributes": [
+    "Damage_Percent_Bonus_Per_Skill_Tag"
+   ],
+   "scope": "Basic",
+   "generic": true
+  },
+  {
+   "family": "Damage_Generic_Tag_Core",
+   "tier": 3,
+   "label": "Damage Generic Tag Core",
+   "kind": "damage",
+   "attributes": [
+    "Damage_Percent_Bonus_Per_Skill_Tag"
+   ],
+   "scope": "Core",
+   "generic": true
+  },
+  {
+   "family": "Damage_Generic_Tag_Ultimate",
+   "tier": 3,
+   "label": "Damage Generic Tag Ultimate",
+   "kind": "damage",
+   "attributes": [
+    "Damage_Percent_Bonus_Per_Skill_Tag"
+   ],
+   "scope": "Ultimate",
+   "generic": true
+  },
+  {
+   "family": "Damage_Generic_To_Poisoned",
+   "tier": 3,
+   "label": "Damage Generic To Poisoned",
+   "kind": "damage",
+   "attributes": [
+    "Damage_Percent_Bonus_Against_Dot_Type"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Damage_Generic_Type_Cold",
+   "tier": 3,
+   "label": "Damage Generic Type Cold",
+   "kind": "damage",
+   "attributes": [
+    "Damage_Type_Percent_Bonus"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Damage_Generic_Type_Fire",
+   "tier": 3,
+   "label": "Damage Generic Type Fire",
+   "kind": "damage",
+   "attributes": [
+    "Damage_Type_Percent_Bonus"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Damage_Generic_Type_Holy",
+   "tier": 3,
+   "label": "Damage Generic Type Holy",
+   "kind": "damage",
+   "attributes": [
+    "Damage_Type_Percent_Bonus"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Damage_Generic_Type_Lightning",
+   "tier": 3,
+   "label": "Damage Generic Type Lightning",
+   "kind": "damage",
+   "attributes": [
+    "Damage_Type_Percent_Bonus"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Damage_Generic_Type_Physical",
+   "tier": 3,
+   "label": "Damage Generic Type Physical",
+   "kind": "damage",
+   "attributes": [
+    "Damage_Type_Percent_Bonus"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Damage_Generic_Type_Poison",
+   "tier": 3,
+   "label": "Damage Generic Type Poison",
+   "kind": "damage",
+   "attributes": [
+    "Damage_Type_Percent_Bonus"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Damage_Generic_Type_Shadow",
+   "tier": 3,
+   "label": "Damage Generic Type Shadow",
+   "kind": "damage",
+   "attributes": [
+    "Damage_Type_Percent_Bonus"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Damage_Generic_WhileFortified",
+   "tier": 3,
+   "label": "Damage Generic WhileFortified",
+   "kind": "damage",
+   "attributes": [
+    "Damage_Percent_Bonus_When_Fortified"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Damage_Generic_to_CCd",
+   "tier": 3,
+   "label": "Damage Generic to CCd",
+   "kind": "damage",
+   "attributes": [
+    "Damage_Percent_Bonus_Vs_CC_All"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Damage_Generic_to_DoT",
+   "tier": 3,
+   "label": "Damage Generic to DoT",
+   "kind": "damage",
+   "attributes": [
+    "DOT_DPS_Bonus_Percent"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Damage_Generic_to_Frozen",
+   "tier": 3,
+   "label": "Damage Generic to Frozen",
+   "kind": "damage",
+   "attributes": [
+    "Damage_Percent_Bonus_Vs_CC_Target"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Damage_Generic_to_LowLife",
+   "tier": 3,
+   "label": "Damage Generic to LowLife",
+   "kind": "damage",
+   "attributes": [
+    "Damage_Bonus_To_Low_Health"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Damage_Generic_to_Vulnerable",
+   "tier": 3,
+   "label": "Damage Generic to Vulnerable",
+   "kind": "vulnerable_damage",
+   "attributes": [
+    "Vulnerable_Health_Damage_Bonus"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Damage_Generic_vs_Close",
+   "tier": 3,
+   "label": "Damage Generic vs Close",
+   "kind": "damage",
+   "attributes": [
+    "Damage_Bonus_To_Near"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Damage_Generic_vs_Distant",
+   "tier": 3,
+   "label": "Damage Generic vs Distant",
+   "kind": "damage",
+   "attributes": [
+    "Damage_Bonus_To_Far"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Damage_Tag_Paladin_Disciple",
+   "tier": 3,
+   "label": "Damage Tag Paladin Disciple",
+   "kind": "damage",
+   "attributes": [
+    "Damage_Percent_Bonus_Per_Skill_Tag"
+   ],
+   "scope": "Disciple",
+   "generic": false
+  },
+  {
+   "family": "Damage_Type_Vulnerable_Paladin",
+   "tier": 3,
+   "label": "Damage Type Vulnerable Paladin",
+   "kind": "vulnerable_damage",
+   "attributes": [
+    "Vulnerable_Health_Damage_Bonus"
+   ],
+   "scope": null,
+   "generic": false
+  },
+  {
+   "family": "Damage_WhileArbiter_Paladin",
+   "tier": 3,
+   "label": "Damage WhileArbiter Paladin",
+   "kind": "damage",
+   "attributes": [
+    "Damage_Percent_Bonus_While_Affected_By_Power"
+   ],
+   "scope": null,
+   "generic": false
+  },
+  {
+   "family": "Defensive_Block_Chance_Paladin",
+   "tier": 3,
+   "label": "Defensive Block Chance Paladin",
+   "kind": "defense",
+   "attributes": [
+    "Block_Chance"
+   ],
+   "scope": null,
+   "generic": false
+  },
+  {
+   "family": "Defensive_CDR_Paladin_Aegis",
+   "tier": 3,
+   "label": "Defensive CDR Paladin Aegis",
+   "kind": "cooldown",
+   "attributes": [
+    "Power_Cooldown_Reduction_Percent"
+   ],
+   "scope": null,
+   "generic": false
+  },
+  {
+   "family": "Defensive_FortifiedHealth_Generation_Paladin",
+   "tier": 3,
+   "label": "Defensive FortifiedHealth Generation Paladin",
+   "kind": "defense",
+   "attributes": [
+    "Fortified_Health_Application_Bonus"
+   ],
+   "scope": null,
+   "generic": false
+  },
+  {
+   "family": "Defensive_OnHit_Fortify_Tag_Paladin_Zealot",
+   "tier": 3,
+   "label": "Defensive OnHit Fortify Tag Paladin Zealot",
+   "kind": "other",
+   "attributes": [],
+   "scope": "Zealot",
+   "generic": false
+  },
+  {
+   "family": "Defensive_PassiveSkillRank_Paladin_Longevity",
+   "tier": 3,
+   "label": "Defensive PassiveSkillRank Paladin Longevity",
+   "kind": "other",
+   "attributes": [
+    "Plus_All_Stats"
+   ],
+   "scope": null,
+   "generic": false
+  },
+  {
+   "family": "Defensive_PassiveSkillRank_Paladin_PerfectGuard",
+   "tier": 3,
+   "label": "Defensive PassiveSkillRank Paladin PerfectGuard",
+   "kind": "other",
+   "attributes": [
+    "Plus_All_Stats"
+   ],
+   "scope": null,
+   "generic": false
+  },
+  {
+   "family": "Defensive_PassiveSkillRank_Resolve_Paladin",
+   "tier": 3,
+   "label": "Defensive PassiveSkillRank Resolve Paladin",
+   "kind": "other",
+   "attributes": [
+    "Plus_All_Stats"
+   ],
+   "scope": null,
+   "generic": false
+  },
+  {
+   "family": "Defensive_ResolveGeneration_Paladin",
+   "tier": 3,
+   "label": "Defensive ResolveGeneration Paladin",
+   "kind": "other",
+   "attributes": [
+    "Bonus_Percent_Per_Power"
+   ],
+   "scope": null,
+   "generic": false
+  },
+  {
+   "family": "Defensive_Resolve_MaxStacks_Paladin",
+   "tier": 3,
+   "label": "Defensive Resolve MaxStacks Paladin",
+   "kind": "other",
+   "attributes": [
+    "MaxStacks"
+   ],
+   "scope": null,
+   "generic": false
+  },
+  {
+   "family": "Defensive_Skill_CDR_Paladin_Condemn",
+   "tier": 3,
+   "label": "Defensive Skill CDR Paladin Condemn",
+   "kind": "cooldown",
+   "attributes": [
+    "Power_Cooldown_Reduction_Percent"
+   ],
+   "scope": "Condemn",
+   "generic": false
+  },
+  {
+   "family": "Defensive_Skill_CDR_Paladin_Consecration",
+   "tier": 3,
+   "label": "Defensive Skill CDR Paladin Consecration",
+   "kind": "cooldown",
+   "attributes": [
+    "Power_Cooldown_Reduction_Percent"
+   ],
+   "scope": "Consecration",
+   "generic": false
+  },
+  {
+   "family": "Defensive_Skill_CDR_Paladin_Purify",
+   "tier": 3,
+   "label": "Defensive Skill CDR Paladin Purify",
+   "kind": "cooldown",
+   "attributes": [
+    "Power_Cooldown_Reduction_Percent"
+   ],
+   "scope": "Purify",
+   "generic": false
+  },
+  {
+   "family": "Defensive_WhileArbiter_Paladin_Armor",
+   "tier": 3,
+   "label": "Defensive WhileArbiter Paladin Armor",
+   "kind": "other",
+   "attributes": [
+    "Paladin_Arbiter_AdditionalArmor"
+   ],
+   "scope": null,
+   "generic": false
+  },
+  {
+   "family": "Double_Damage_Skill_Paladin_Advance",
+   "tier": 3,
+   "label": "Double Damage Skill Paladin Advance",
+   "kind": "damage",
+   "attributes": [
+    "Plus_All_Stats"
+   ],
+   "scope": "Advance",
+   "generic": false
+  },
+  {
+   "family": "Double_Damage_Skill_Paladin_BlessedHammer",
+   "tier": 3,
+   "label": "Double Damage Skill Paladin BlessedHammer",
+   "kind": "damage",
+   "attributes": [
+    "Plus_All_Stats"
+   ],
+   "scope": "BlessedHammer",
+   "generic": false
+  },
+  {
+   "family": "Double_Damage_Skill_Paladin_BlessedShield",
+   "tier": 3,
+   "label": "Double Damage Skill Paladin BlessedShield",
+   "kind": "damage",
+   "attributes": [
+    "Plus_All_Stats"
+   ],
+   "scope": "BlessedShield",
+   "generic": false
+  },
+  {
+   "family": "Double_Damage_Skill_Paladin_Brandish",
+   "tier": 3,
+   "label": "Double Damage Skill Paladin Brandish",
+   "kind": "damage",
+   "attributes": [
+    "Plus_All_Stats"
+   ],
+   "scope": "Brandish",
+   "generic": false
+  },
+  {
+   "family": "Double_Damage_Skill_Paladin_DivineLance",
+   "tier": 3,
+   "label": "Double Damage Skill Paladin DivineLance",
+   "kind": "damage",
+   "attributes": [
+    "Plus_All_Stats"
+   ],
+   "scope": "DivineLance",
+   "generic": false
+  },
+  {
+   "family": "Double_Damage_Skill_Paladin_HeavensFury",
+   "tier": 3,
+   "label": "Double Damage Skill Paladin HeavensFury",
+   "kind": "damage",
+   "attributes": [
+    "Plus_All_Stats"
+   ],
+   "scope": "HeavensFury",
+   "generic": false
+  },
+  {
+   "family": "Double_Damage_Skill_Paladin_HolyBolt",
+   "tier": 3,
+   "label": "Double Damage Skill Paladin HolyBolt",
+   "kind": "damage",
+   "attributes": [
+    "Plus_All_Stats"
+   ],
+   "scope": "HolyBolt",
+   "generic": false
+  },
+  {
+   "family": "Double_Damage_Skill_Paladin_LanceDive",
+   "tier": 3,
+   "label": "Double Damage Skill Paladin LanceDive",
+   "kind": "damage",
+   "attributes": [
+    "Plus_All_Stats"
+   ],
+   "scope": "LanceDive",
+   "generic": false
+  },
+  {
+   "family": "Double_Damage_Skill_Paladin_Zeal",
+   "tier": 3,
+   "label": "Double Damage Skill Paladin Zeal",
+   "kind": "damage",
+   "attributes": [
+    "Plus_All_Stats"
+   ],
+   "scope": "Zeal",
+   "generic": false
+  },
+  {
+   "family": "Double_Damage_Skill_Paladin_Zenith",
+   "tier": 3,
+   "label": "Double Damage Skill Paladin Zenith",
+   "kind": "damage",
+   "attributes": [
+    "Plus_All_Stats"
+   ],
+   "scope": "Zenith",
+   "generic": false
+  },
+  {
+   "family": "Duration_Generic_CC_All",
+   "tier": 3,
+   "label": "Duration Generic CC All",
+   "kind": "duration",
+   "attributes": [
+    "CC_Duration_Bonus_Percent"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Duration_Generic_CC_FreezeFrozen",
+   "tier": 3,
+   "label": "Duration Generic CC FreezeFrozen",
+   "kind": "duration",
+   "attributes": [
+    "CC_Duration_Bonus_Percent_Per_Type"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Duration_Generic_CC_Immobilize",
+   "tier": 3,
+   "label": "Duration Generic CC Immobilize",
+   "kind": "duration",
+   "attributes": [
+    "CC_Duration_Bonus_Percent_Per_Type"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Duration_Generic_CC_Stun",
+   "tier": 3,
+   "label": "Duration Generic CC Stun",
+   "kind": "duration",
+   "attributes": [
+    "CC_Duration_Bonus_Percent_Per_Type"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Duration_Paladin_Arbiter",
+   "tier": 3,
+   "label": "Duration Paladin Arbiter",
+   "kind": "duration",
+   "attributes": [
+    "Power_Duration_Bonus_Pct"
+   ],
+   "scope": null,
+   "generic": false
+  },
+  {
+   "family": "Duration_Skill_Paladin_Consecration",
+   "tier": 3,
+   "label": "Duration Skill Paladin Consecration",
+   "kind": "duration",
+   "attributes": [
+    "Plus_All_Stats"
+   ],
+   "scope": "Consecration",
+   "generic": false
+  },
+  {
+   "family": "Duration_Skill_Paladin_HeavensFury",
+   "tier": 3,
+   "label": "Duration Skill Paladin HeavensFury",
+   "kind": "duration",
+   "attributes": [
+    "Plus_All_Stats"
+   ],
+   "scope": "HeavensFury",
+   "generic": false
+  },
+  {
+   "family": "Duration_Skill_Paladin_Rally",
+   "tier": 3,
+   "label": "Duration Skill Paladin Rally",
+   "kind": "duration",
+   "attributes": [
+    "Plus_All_Stats"
+   ],
+   "scope": "Rally",
+   "generic": false
+  },
+  {
+   "family": "Duration_Stun_Skill_Paladin_Zenith",
+   "tier": 3,
+   "label": "Duration Stun Skill Paladin Zenith",
+   "kind": "duration",
+   "attributes": [
+    "Plus_All_Stats"
+   ],
+   "scope": "Zenith",
+   "generic": false
+  },
+  {
+   "family": "Generic_Armor",
+   "tier": 3,
+   "label": "Generic Armor",
+   "kind": "other",
+   "attributes": [
+    "Armor_Bonus"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_AttackSpeed",
+   "tier": 3,
+   "label": "Generic AttackSpeed",
+   "kind": "attack_speed",
+   "attributes": [
+    "Attack_Speed_Percent_Bonus"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_BarrierGain",
+   "tier": 3,
+   "label": "Generic BarrierGain",
+   "kind": "defense",
+   "attributes": [
+    "Barrier_Bonus_Percent"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_CDR",
+   "tier": 3,
+   "label": "Generic CDR",
+   "kind": "cooldown",
+   "attributes": [
+    "Power_Cooldown_Reduction_Percent_All"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_CritChance",
+   "tier": 3,
+   "label": "Generic CritChance",
+   "kind": "crit_chance",
+   "attributes": [
+    "Crit_Percent_Bonus"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_DamageWhenSpendingResolve",
+   "tier": 3,
+   "label": "Generic DamageWhenSpendingResolve",
+   "kind": "damage",
+   "attributes": [
+    "Paladin_Juggernaut_Damage_When_Spending_Resolve"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_Dodge",
+   "tier": 3,
+   "label": "Generic Dodge",
+   "kind": "other",
+   "attributes": [
+    "Dodge_Chance_Bonus"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_Evade_CDR",
+   "tier": 3,
+   "label": "Generic Evade CDR",
+   "kind": "cooldown",
+   "attributes": [
+    "Power_Cooldown_Reduction_Percent"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_FortifyGain",
+   "tier": 3,
+   "label": "Generic FortifyGain",
+   "kind": "defense",
+   "attributes": [
+    "Fortified_Health_Application_Bonus"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_LifeMax",
+   "tier": 3,
+   "label": "Generic LifeMax",
+   "kind": "defense",
+   "attributes": [
+    "Flat_Hitpoints_Max_Bonus_Unscaled_By_Player_Health"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_LuckyHit_Daze",
+   "tier": 3,
+   "label": "Generic LuckyHit Daze",
+   "kind": "other",
+   "attributes": [
+    "On_Hit_CC_Proc_Chance"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Cold",
+   "tier": 3,
+   "label": "Generic LuckyHit FlatDamage ElementalSurge Cold",
+   "kind": "damage",
+   "attributes": [
+    "Proc_Flat_Element_Damage_On_Hit"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Fire",
+   "tier": 3,
+   "label": "Generic LuckyHit FlatDamage ElementalSurge Fire",
+   "kind": "damage",
+   "attributes": [
+    "Proc_Flat_Element_Damage_On_Hit"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Lightning",
+   "tier": 3,
+   "label": "Generic LuckyHit FlatDamage ElementalSurge Lightning",
+   "kind": "damage",
+   "attributes": [
+    "Proc_Flat_Element_Damage_On_Hit"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Physical",
+   "tier": 3,
+   "label": "Generic LuckyHit FlatDamage ElementalSurge Physical",
+   "kind": "damage",
+   "attributes": [
+    "Proc_Flat_Element_Damage_On_Hit"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Poison",
+   "tier": 3,
+   "label": "Generic LuckyHit FlatDamage ElementalSurge Poison",
+   "kind": "damage",
+   "attributes": [
+    "Proc_Flat_Element_Damage_On_Hit"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Shadow",
+   "tier": 3,
+   "label": "Generic LuckyHit FlatDamage ElementalSurge Shadow",
+   "kind": "damage",
+   "attributes": [
+    "Proc_Flat_Element_Damage_On_Hit"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_LuckyHit_Freeze",
+   "tier": 3,
+   "label": "Generic LuckyHit Freeze",
+   "kind": "other",
+   "attributes": [
+    "On_Hit_CC_Proc_Chance"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_LuckyHit_HealLife",
+   "tier": 3,
+   "label": "Generic LuckyHit HealLife",
+   "kind": "defense",
+   "attributes": [
+    "Flat_Hitpoints_On_Hit"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_LuckyHit_Immobilize",
+   "tier": 3,
+   "label": "Generic LuckyHit Immobilize",
+   "kind": "other",
+   "attributes": [
+    "On_Hit_CC_Proc_Chance"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_LuckyHit_Resource",
+   "tier": 3,
+   "label": "Generic LuckyHit Resource",
+   "kind": "resource_gen",
+   "attributes": [
+    "Proc_Resource_On_Hit_Flat_All_Primary"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_LuckyHit_Slow",
+   "tier": 3,
+   "label": "Generic LuckyHit Slow",
+   "kind": "other",
+   "attributes": [
+    "On_Hit_CC_Proc_Chance"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_LuckyHit_Stun",
+   "tier": 3,
+   "label": "Generic LuckyHit Stun",
+   "kind": "other",
+   "attributes": [
+    "On_Hit_CC_Proc_Chance"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_Overpower_CriticalDamage",
+   "tier": 3,
+   "label": "Generic Overpower CriticalDamage",
+   "kind": "damage",
+   "attributes": [
+    "Plus_All_Stats"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_Overpower_DamagePerStack",
+   "tier": 3,
+   "label": "Generic Overpower DamagePerStack",
+   "kind": "damage",
+   "attributes": [
+    "Overpower_Damage_Bonus_Per_Stack"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_Resistance_All",
+   "tier": 3,
+   "label": "Generic Resistance All",
+   "kind": "resistance",
+   "attributes": [
+    "Resistance_All_Bonus"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_Resistance_Single_Cold",
+   "tier": 3,
+   "label": "Generic Resistance Single Cold",
+   "kind": "resistance",
+   "attributes": [
+    "Resistance"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_Resistance_Single_Fire",
+   "tier": 3,
+   "label": "Generic Resistance Single Fire",
+   "kind": "resistance",
+   "attributes": [
+    "Resistance"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_Resistance_Single_Lightning",
+   "tier": 3,
+   "label": "Generic Resistance Single Lightning",
+   "kind": "resistance",
+   "attributes": [
+    "Resistance"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_Resistance_Single_Physical",
+   "tier": 3,
+   "label": "Generic Resistance Single Physical",
+   "kind": "resistance",
+   "attributes": [
+    "Resistance"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_Resistance_Single_Poison",
+   "tier": 3,
+   "label": "Generic Resistance Single Poison",
+   "kind": "resistance",
+   "attributes": [
+    "Resistance"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_Resistance_Single_Shadow",
+   "tier": 3,
+   "label": "Generic Resistance Single Shadow",
+   "kind": "resistance",
+   "attributes": [
+    "Resistance"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_ResolveStacks",
+   "tier": 3,
+   "label": "Generic ResolveStacks",
+   "kind": "other",
+   "attributes": [
+    "MaxStacks"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_ResourceGain",
+   "tier": 3,
+   "label": "Generic ResourceGain",
+   "kind": "resource_gen",
+   "attributes": [
+    "Resource_Gain_And_Regen_Bonus_Percent_All_Primary"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_Resource_Cost_Reduction",
+   "tier": 3,
+   "label": "Generic Resource Cost Reduction",
+   "kind": "resource_gen",
+   "attributes": [
+    "Resource_Cost_Reduction_Percent_All"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_Thorns",
+   "tier": 3,
+   "label": "Generic Thorns",
+   "kind": "other",
+   "attributes": [
+    "Thorns_Flat"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Generic_Thorns_WhileFortified",
+   "tier": 3,
+   "label": "Generic Thorns WhileFortified",
+   "kind": "defense",
+   "attributes": [
+    "Thorns_Percent_Bonus_While_Fortified"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Luck_Generic_All",
+   "tier": 3,
+   "label": "Luck Generic All",
+   "kind": "lucky_hit",
+   "attributes": [
+    "Combat_Effect_Chance_Bonus"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "MovementSpeed_Generic",
+   "tier": 3,
+   "label": "MovementSpeed Generic",
+   "kind": "movement_speed",
+   "attributes": [
+    "Movement_Bonus_Run_Speed"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "MovementSpeed_Generic_AfterEliteKill",
+   "tier": 3,
+   "label": "MovementSpeed Generic AfterEliteKill",
+   "kind": "movement_speed",
+   "attributes": [
+    "Movement_Bonus_On_Elite_Kill",
+    "Movement_Bonus_On_Elite_Kill_Duration"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Offensive_CritChance_Tag_Zealot_Paladin",
+   "tier": 3,
+   "label": "Offensive CritChance Tag Zealot Paladin",
+   "kind": "crit_chance",
+   "attributes": [
+    "Crit_Percent_Bonus_Per_Skill_Tag"
+   ],
+   "scope": "Paladin",
+   "generic": false
+  },
+  {
+   "family": "Offensive_CritDamage_Tag_Zealot_Paladin",
+   "tier": 3,
+   "label": "Offensive CritDamage Tag Zealot Paladin",
+   "kind": "crit_damage",
+   "attributes": [
+    "Crit_Damage_Percent_Per_Skill_Tag"
+   ],
+   "scope": "Paladin",
+   "generic": false
+  },
+  {
+   "family": "Offensive_Damage_After_Resolve_Paladin",
+   "tier": 3,
+   "label": "Offensive Damage After Resolve Paladin",
+   "kind": "damage",
+   "attributes": [
+    "Paladin_Juggernaut_Damage_When_Spending_Resolve"
+   ],
+   "scope": null,
+   "generic": false
+  },
+  {
+   "family": "Offensive_Damage_Tag_Holy_Paladin",
+   "tier": 3,
+   "label": "Offensive Damage Tag Holy Paladin",
+   "kind": "damage",
+   "attributes": [
+    "Damage_Type_Percent_Bonus"
+   ],
+   "scope": "Paladin",
+   "generic": false
+  },
+  {
+   "family": "Offensive_Damage_Tag_Judicator_Paladin",
+   "tier": 3,
+   "label": "Offensive Damage Tag Judicator Paladin",
+   "kind": "damage",
+   "attributes": [
+    "Damage_Percent_Bonus_Per_Skill_Tag"
+   ],
+   "scope": "Paladin",
+   "generic": false
+  },
+  {
+   "family": "Offensive_Damage_Tag_Juggernaut_Paladin",
+   "tier": 3,
+   "label": "Offensive Damage Tag Juggernaut Paladin",
+   "kind": "damage",
+   "attributes": [
+    "Damage_Percent_Bonus_Per_Skill_Tag"
+   ],
+   "scope": "Paladin",
+   "generic": false
+  },
+  {
+   "family": "Offensive_Damage_Tag_Justice_Paladin",
+   "tier": 3,
+   "label": "Offensive Damage Tag Justice Paladin",
+   "kind": "damage",
+   "attributes": [
+    "Damage_Percent_Bonus_Per_Skill_Tag"
+   ],
+   "scope": "Paladin",
+   "generic": false
+  },
+  {
+   "family": "Offensive_Damage_Tag_Zealot_Paladin",
+   "tier": 3,
+   "label": "Offensive Damage Tag Zealot Paladin",
+   "kind": "damage",
+   "attributes": [
+    "Damage_Percent_Bonus_Per_Skill_Tag"
+   ],
+   "scope": "Paladin",
+   "generic": false
+  },
+  {
+   "family": "Offensive_Damage_Type_CC_Paladin",
+   "tier": 3,
+   "label": "Offensive Damage Type CC Paladin",
+   "kind": "damage",
+   "attributes": [
+    "Damage_Percent_Bonus_Vs_CC_All"
+   ],
+   "scope": null,
+   "generic": false
+  },
+  {
+   "family": "Offensive_Damage_Type_Judgement_Paladin",
+   "tier": 3,
+   "label": "Offensive Damage Type Judgement Paladin",
+   "kind": "damage",
+   "attributes": [
+    "Paladin_Judgement_DamageTakenWhileJudged"
+   ],
+   "scope": null,
+   "generic": false
+  },
+  {
+   "family": "Offensive_Damage_Weakened_Zealot_Paladin",
+   "tier": 3,
+   "label": "Offensive Damage Weakened Zealot Paladin",
+   "kind": "damage",
+   "attributes": [
+    "Damage_Bonus_Percent_To_Weakened"
+   ],
+   "scope": null,
+   "generic": false
+  },
+  {
+   "family": "OverpowerDamage_Generic_All",
+   "tier": 3,
+   "label": "OverpowerDamage Generic All",
+   "kind": "damage",
+   "attributes": [
+    "Plus_All_Stats"
+   ],
+   "scope": null,
+   "generic": true
+  },
+  {
+   "family": "Resource_After_Skill_Paladin_Advance",
+   "tier": 3,
+   "label": "Resource After Skill Paladin Advance",
+   "kind": "resource_gen",
+   "attributes": [
+    "Resource_Gain_Bonus_Percent_Per_Power"
+   ],
+   "scope": "Advance",
+   "generic": false
+  },
+  {
+   "family": "Resource_After_Skill_Paladin_Brandish",
+   "tier": 3,
+   "label": "Resource After Skill Paladin Brandish",
+   "kind": "resource_gen",
+   "attributes": [
+    "Resource_Gain_Bonus_Percent_Per_Power"
+   ],
+   "scope": "Brandish",
+   "generic": false
+  },
+  {
+   "family": "Resource_After_Skill_Paladin_Clash",
+   "tier": 3,
+   "label": "Resource After Skill Paladin Clash",
+   "kind": "resource_gen",
+   "attributes": [
+    "Resource_Gain_Bonus_Percent_Per_Power"
+   ],
+   "scope": "Clash",
+   "generic": false
+  },
+  {
+   "family": "Resource_After_Skill_Paladin_HolyBolt",
+   "tier": 3,
+   "label": "Resource After Skill Paladin HolyBolt",
+   "kind": "resource_gen",
+   "attributes": [
+    "Resource_Gain_Bonus_Percent_Per_Power"
+   ],
+   "scope": "HolyBolt",
+   "generic": false
+  },
+  {
+   "family": "Resource_After_Tag_CDR_Justice_Paladin",
+   "tier": 3,
+   "label": "Resource After Tag CDR Justice Paladin",
+   "kind": "cooldown",
+   "attributes": [
+    "Skill_Tag_Cooldown_Reduction_Percent"
+   ],
+   "scope": "Paladin",
+   "generic": false
+  },
+  {
+   "family": "Resource_After_Tag_Generic_Ultimate",
+   "tier": 3,
+   "label": "Resource After Tag Generic Ultimate",
+   "kind": "resource_gen",
+   "attributes": [
+    "Primary_Resource_On_Cast_Per_Skill_Tag"
+   ],
+   "scope": "Ultimate",
+   "generic": true
+  },
+  {
+   "family": "Resource_After_Tag_Paladin_Justice",
+   "tier": 3,
+   "label": "Resource After Tag Paladin Justice",
+   "kind": "resource_gen",
+   "attributes": [
+    "Primary_Resource_On_Cast_Per_Skill_Tag"
+   ],
+   "scope": "Justice",
+   "generic": false
+  },
+  {
+   "family": "Resource_After_Tag_Paladin_Valor",
+   "tier": 3,
+   "label": "Resource After Tag Paladin Valor",
+   "kind": "resource_gen",
+   "attributes": [
+    "Primary_Resource_On_Cast_Per_Skill_Tag"
+   ],
+   "scope": "Valor",
+   "generic": false
+  },
+  {
+   "family": "Resource_CDR_Paladin_ArbiterofJustice",
+   "tier": 3,
+   "label": "Resource CDR Paladin ArbiterofJustice",
+   "kind": "cooldown",
+   "attributes": [
+    "Power_Cooldown_Reduction_Percent"
+   ],
+   "scope": null,
+   "generic": false
+  },
+  {
+   "family": "Resource_CDR_Paladin_Fortress",
+   "tier": 3,
+   "label": "Resource CDR Paladin Fortress",
+   "kind": "cooldown",
+   "attributes": [
+    "Power_Cooldown_Reduction_Percent"
+   ],
+   "scope": null,
+   "generic": false
+  },
+  {
+   "family": "Resource_CDR_Paladin_HeavensFury",
+   "tier": 3,
+   "label": "Resource CDR Paladin HeavensFury",
+   "kind": "cooldown",
+   "attributes": [
+    "Power_Cooldown_Reduction_Percent"
+   ],
+   "scope": null,
+   "generic": false
+  },
+  {
+   "family": "Resource_CDR_Paladin_Zenith",
+   "tier": 3,
+   "label": "Resource CDR Paladin Zenith",
+   "kind": "cooldown",
+   "attributes": [
+    "Power_Cooldown_Reduction_Percent"
+   ],
+   "scope": null,
+   "generic": false
+  },
+  {
+   "family": "Resource_Gain_Generic_Tag_Basics",
+   "tier": 3,
+   "label": "Resource Gain Generic Tag Basics",
+   "kind": "resource_gen",
+   "attributes": [
+    "Resource_Gain_Bonus_Percent_Per_Skill_Tag"
+   ],
+   "scope": "Basics",
+   "generic": true
+  },
+  {
+   "family": "Size_Skill_Paladin_Condemn",
+   "tier": 3,
+   "label": "Size Skill Paladin Condemn",
+   "kind": "other",
+   "attributes": [
+    "Plus_All_Stats"
+   ],
+   "scope": "Condemn",
+   "generic": false
+  },
+  {
+   "family": "Size_Skill_Paladin_DivineLance",
+   "tier": 3,
+   "label": "Size Skill Paladin DivineLance",
+   "kind": "other",
+   "attributes": [
+    "Plus_All_Stats"
+   ],
+   "scope": "DivineLance",
+   "generic": false
+  },
+  {
+   "family": "Size_Skill_Paladin_ShieldBash",
+   "tier": 3,
+   "label": "Size Skill Paladin ShieldBash",
+   "kind": "other",
+   "attributes": [
+    "Plus_All_Stats"
+   ],
+   "scope": "ShieldBash",
+   "generic": false
+  },
+  {
+   "family": "Size_Skill_Paladin_SpearofHeavens",
+   "tier": 3,
+   "label": "Size Skill Paladin SpearofHeavens",
+   "kind": "other",
+   "attributes": [
+    "Plus_All_Stats"
+   ],
+   "scope": "SpearofHeavens",
+   "generic": false
+  },
+  {
+   "family": "Size_Skill_Paladin_Zeal",
+   "tier": 3,
+   "label": "Size Skill Paladin Zeal",
+   "kind": "other",
+   "attributes": [
+    "Plus_All_Stats"
+   ],
+   "scope": "Zeal",
+   "generic": false
+  },
+  {
+   "family": "Size_Tag_Paladin_Retribution",
+   "tier": 3,
+   "label": "Size Tag Paladin Retribution",
+   "kind": "other",
+   "attributes": [
+    "Plus_All_Stats"
+   ],
+   "scope": "Retribution",
+   "generic": false
+  },
+  {
+   "family": "Skill_Paladin_Duration_Aegis",
+   "tier": 3,
+   "label": "Skill Paladin Duration Aegis",
+   "kind": "duration",
+   "attributes": [
+    "Plus_All_Stats"
+   ],
+   "scope": null,
+   "generic": false
+  },
+  {
+   "family": "Special_Paladin_Arbiter_WingCount",
+   "tier": 3,
+   "label": "Special Paladin Arbiter WingCount",
+   "kind": "other",
+   "attributes": [],
+   "scope": null,
+   "generic": false
+  },
+  {
+   "family": "Special_Type_Aura_Paladin_EnhancementPotency",
+   "tier": 3,
+   "label": "Special Type Aura Paladin EnhancementPotency",
+   "kind": "other",
+   "attributes": [
+    "Paladin_Aura_Enhancement_Potency"
+   ],
+   "scope": null,
+   "generic": false
+  },
+  {
+   "family": "Special_Type_Aura_Paladin_Potency",
+   "tier": 3,
+   "label": "Special Type Aura Paladin Potency",
+   "kind": "other",
+   "attributes": [
+    "Paladin_Aura_Potency"
+   ],
+   "scope": null,
+   "generic": false
+  },
+  {
+   "family": "Special_Type_Aura_Paladin_Potency_Defiance",
+   "tier": 3,
+   "label": "Special Type Aura Paladin Potency Defiance",
+   "kind": "other",
+   "attributes": [
+    "Paladin_Aura_Potency_Per_Skill"
+   ],
+   "scope": null,
+   "generic": false
+  },
+  {
+   "family": "Special_Type_Aura_Paladin_Potency_Fanaticism",
+   "tier": 3,
+   "label": "Special Type Aura Paladin Potency Fanaticism",
+   "kind": "other",
+   "attributes": [
+    "Paladin_Aura_Potency_Per_Skill"
+   ],
+   "scope": null,
+   "generic": false
+  },
+  {
+   "family": "Special_Type_Aura_Paladin_Potency_HolyLight",
+   "tier": 3,
+   "label": "Special Type Aura Paladin Potency HolyLight",
+   "kind": "other",
+   "attributes": [
+    "Paladin_Aura_Potency_Per_Skill"
+   ],
+   "scope": null,
+   "generic": false
+  },
+  {
+   "family": "Special_Type_CDR_Aura_Paladin_Actives",
+   "tier": 3,
+   "label": "Special Type CDR Aura Paladin Actives",
+   "kind": "cooldown",
+   "attributes": [
+    "Skill_Tag_Cooldown_Reduction_Percent"
+   ],
+   "scope": null,
+   "generic": false
+  }
+ ],
+ "glyphs": [
+  {
+   "id": "Rare_011_Willpower_Side",
+   "name": "Imbiber",
+   "text": "You gain ×5% increased damage and +0% increased Potion Healing for each missing Healing Potion, up to ×20% each.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.05,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "You gain ×5% increased damage and +0% increased Potion Healing for each missing Healing Potion, up to ×20% each."
+    },
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.0,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "You gain ×5% increased damage and +0% increased Potion Healing for each missing Healing Potion, up to ×20% each."
+    }
+   ],
+   "legendary_bonus": null
+  },
+  {
+   "id": "Rare_014_Strength_Main",
+   "name": "Turf",
+   "text": "You gain 0% Damage Reduction against Close enemies.",
+   "effects": [
+    {
+     "kind": "damage_reduction",
+     "up_to": false,
+     "value": 0.0,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [
+      "close"
+     ],
+     "skills": [],
+     "tags": [],
+     "text": "You gain 0% Damage Reduction against Close enemies."
+    }
+   ],
+   "legendary_bonus": null
+  },
+  {
+   "id": "Rare_016_Intelligence_Side",
+   "name": "Exploit",
+   "text": "When an enemy is damaged by you, they become Vulnerable for 0 seconds. This cannot happen more than once every 5 seconds per enemy.",
+   "effects": [],
+   "legendary_bonus": null
+  },
+  {
+   "id": "Rare_020_Intelligence_Side",
+   "name": "Control",
+   "text": "You deal ×0% increased damage to Slowed or Chilled enemies or, instead, ×0% increased damage to Stunned or Frozen enemies.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.0,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [
+      "crowd_controlled"
+     ],
+     "skills": [],
+     "tags": [],
+     "text": "You deal ×0% increased damage to Slowed or Chilled enemies or, instead, ×0% increased damage to Stunned or Frozen enemies."
+    },
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.0,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [
+      "crowd_controlled"
+     ],
+     "skills": [],
+     "tags": [],
+     "text": "You deal ×0% increased damage to Slowed or Chilled enemies or, instead, ×0% increased damage to Stunned or Frozen enemies."
+    }
+   ],
+   "legendary_bonus": null
+  },
+  {
+   "id": "Rare_033_Intelligence_Side",
+   "name": "Revenge",
+   "text": "Dealing Thorns damage to an enemy increases all damage it takes from you by ×0%, up to ×0%, for 10 seconds.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.0,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Thorns"
+     ],
+     "text": "Dealing Thorns damage to an enemy increases all damage it takes from you by ×0%, up to ×0%, for 10 seconds."
+    }
+   ],
+   "legendary_bonus": {
+    "start": 0.004999999888241291,
+    "per_level": 0.0010000000474974513,
+    "note": "Legendary glyph bonus: x damage, scales with glyph level"
+   }
+  },
+  {
+   "id": "Rare_034_Willpower_Side",
+   "name": "Undaunted",
+   "text": "You gain up to 0% Damage Reduction the more Fortify you have.",
+   "effects": [
+    {
+     "kind": "damage_reduction",
+     "up_to": true,
+     "value": 0.0,
+     "chance": null,
+     "mult": false,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "You gain up to 0% Damage Reduction the more Fortify you have."
+    }
+   ],
+   "legendary_bonus": {
+    "start": 0.004999999888241291,
+    "per_level": 0.0010000000474974513,
+    "note": "Legendary glyph bonus: x damage, scales with glyph level"
+   }
+  },
+  {
+   "id": "Rare_049_Strength_Main",
+   "name": "Outmatch",
+   "text": "You deal ×0% increased Physical damage to Non-Elites and Bosses.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.0,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [
+      "elite_or_boss"
+     ],
+     "skills": [],
+     "tags": [
+      "Physical"
+     ],
+     "text": "You deal ×0% increased Physical damage to Non-Elites and Bosses."
+    }
+   ],
+   "legendary_bonus": null
+  },
+  {
+   "id": "Rare_050_Willpower_Side",
+   "name": "Spirit",
+   "text": "Critical Strikes increase the damage an enemy takes from you by ×0% for 20 seconds, up to ×0%.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.0,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "Critical Strikes increase the damage an enemy takes from you by ×0% for 20 seconds, up to ×0%."
+    }
+   ],
+   "legendary_bonus": null
+  },
+  {
+   "id": "Rare_055_Willpower_Side",
+   "name": "Chip",
+   "text": "Physical damage increases the damage an enemy takes from you by ×0%, up to ×0%, for 15 seconds.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.0,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Physical"
+     ],
+     "text": "Physical damage increases the damage an enemy takes from you by ×0%, up to ×0%, for 15 seconds."
+    }
+   ],
+   "legendary_bonus": null
+  },
+  {
+   "id": "Rare_063_Intelligence_Side",
+   "name": "Canny",
+   "text": "Non-Physical damage increases all the Non-Physical damage an enemy takes from you by ×0%, up to ×0%, for 15 seconds.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.0,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Non-Physical"
+     ],
+     "text": "Non-Physical damage increases all the Non-Physical damage an enemy takes from you by ×0%, up to ×0%, for 15 seconds."
+    }
+   ],
+   "legendary_bonus": null
+  },
+  {
+   "id": "Rare_076_Strength_Main",
+   "name": "Diminish",
+   "text": "You take 0% reduced Physical damage from Vulnerable enemies.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": -0.0,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [
+      "vulnerable"
+     ],
+     "skills": [],
+     "tags": [
+      "Physical"
+     ],
+     "text": "You take 0% reduced Physical damage from Vulnerable enemies."
+    }
+   ],
+   "legendary_bonus": null
+  },
+  {
+   "id": "Rare_103_Strength_Main",
+   "name": "Sentinel",
+   "text": "You deal ×1.5% increased damage for each stack of Resolve you have.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.015,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "You deal ×1.5% increased damage for each stack of Resolve you have."
+    }
+   ],
+   "legendary_bonus": null
+  },
+  {
+   "id": "Rare_104_Dexterity_Side",
+   "name": "Honed",
+   "text": "Skills that Critically Strike generate 1 Faith.",
+   "effects": [],
+   "legendary_bonus": null
+  },
+  {
+   "id": "Rare_105_Strength_Main",
+   "name": "Law",
+   "text": "Judging an enemy causes them to take ×15% damage from you for 5 seconds.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.15,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "Judging an enemy causes them to take ×15% damage from you for 5 seconds."
+    }
+   ],
+   "legendary_bonus": {
+    "start": 0.004999999888241291,
+    "per_level": 0.0010000000474974513,
+    "note": "Legendary glyph bonus: x damage, scales with glyph level"
+   }
+  },
+  {
+   "id": "Rare_106_Strength_Main",
+   "name": "Retribution",
+   "text": "Retribution gains ×10% increased damage and +50% increased Size.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.1,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Retribution"
+     ],
+     "text": "Retribution gains ×10% increased damage and +50% increased Size."
+    },
+    {
+     "kind": "size",
+     "up_to": false,
+     "value": 0.5,
+     "chance": null,
+     "mult": false,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Retribution"
+     ],
+     "text": "Retribution gains ×10% increased damage and +50% increased Size."
+    }
+   ],
+   "legendary_bonus": {
+    "start": 0.004999999888241291,
+    "per_level": 0.0010000000474974513,
+    "note": "Legendary glyph bonus: x damage, scales with glyph level"
+   }
+  },
+  {
+   "id": "Rare_106_Willpower_Side",
+   "name": "Arbiter ",
+   "text": "You deal ×3% increased damage for each second you've been in Arbiter form, up to ×18%.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.03,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Arbiter"
+     ],
+     "text": "You deal ×3% increased damage for each second you've been in Arbiter form, up to ×18%."
+    }
+   ],
+   "legendary_bonus": null
+  },
+  {
+   "id": "Rare_107_Strength_Main",
+   "name": "Resplendence",
+   "text": "After casting an Aura Skill, the active cooldown of every Non-Aura skill is reduced by 2 seconds.",
+   "effects": [],
+   "legendary_bonus": {
+    "start": 0.004999999888241291,
+    "per_level": 0.0010000000474974513,
+    "note": "Legendary glyph bonus: x damage, scales with glyph level"
+   }
+  },
+  {
+   "id": "Rare_108_Intelligence_Side",
+   "name": "Judicator",
+   "text": "Deal an additional ×20% Non-physical Damage to Elites.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.2,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [
+      "elite_or_boss"
+     ],
+     "skills": [],
+     "tags": [],
+     "text": "Deal an additional ×20% Non-physical Damage to Elites."
+    }
+   ],
+   "legendary_bonus": null
+  },
+  {
+   "id": "Rare_109_Dexterity_Side",
+   "name": "Feverous",
+   "text": "You deal ×5% increased damage for each stack of Fervor you have.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.05,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "You deal ×5% increased damage for each stack of Fervor you have."
+    }
+   ],
+   "legendary_bonus": {
+    "start": 0.004999999888241291,
+    "per_level": 0.0010000000474974513,
+    "note": "Legendary glyph bonus: x damage, scales with glyph level"
+   }
+  },
+  {
+   "id": "Rare_110_Strength_Main",
+   "name": "Apostle",
+   "text": "Disciple skills deal an additional ×15% damage to Vulnerable enemies.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.15,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [
+      "vulnerable"
+     ],
+     "skills": [],
+     "tags": [
+      "Disciple"
+     ],
+     "text": "Disciple skills deal an additional ×15% damage to Vulnerable enemies."
+    }
+   ],
+   "legendary_bonus": null
+  },
+  {
+   "id": "Rare_Str_Generic",
+   "name": "Challenger",
+   "text": "You deal ×18% increased damage to Elites.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.18,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [
+      "elite_or_boss"
+     ],
+     "skills": [],
+     "tags": [],
+     "text": "You deal ×18% increased damage to Elites."
+    }
+   ],
+   "legendary_bonus": null
+  }
+ ]
+}

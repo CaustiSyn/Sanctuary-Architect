@@ -1,0 +1,2435 @@
+{
+ "patch": "3.2.4.74043",
+ "season_number": 16,
+ "generated": "2026-11-30",
+ "source": "Diablo IV game data via DiabloTools/d4data (https://github.com/DiabloTools/d4data)",
+ "copyright": "Skill, item and glyph names, numbers and descriptions are game data (c) Blizzard Entertainment, Inc. Not covered by the Sanctuary Architect licence.",
+ "values_note": "Values are at max legendary rank / top unique roll, base character (no gear bonuses). '#' marks a value the export does not carry (server-side or a payload).",
+ "class": "Generic",
+ "aspects": [
+  {
+   "id": "Legendary_Generic_110",
+   "name": "Accelerating Aspect",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "FILTER_Build_All_Generic",
+    "Search_AttackSpeed",
+    "Search_Critical",
+    "Skill_Primary_Core",
+    "Search_Copy_Core",
+    "Raid_Legendaries"
+   ],
+   "text": "Critical Strikes with Core Skills increase your Attack Speed by +50% for 5 seconds.",
+   "effects": [
+    {
+     "kind": "attack_speed",
+     "up_to": false,
+     "value": 0.5,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Core"
+     ],
+     "text": "Critical Strikes with Core Skills increase your Attack Speed by +50% for 5 seconds."
+    }
+   ]
+  },
+  {
+   "id": "Legendary_Generic_111",
+   "name": "Exploiter's Aspect",
+   "type": "Utility",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "HoradricCube_Legendary_Utility_Mobility",
+    "Keyword_Unstoppable",
+    "FILTER_Build_All_Generic",
+    "Search_CrowdControl"
+   ],
+   "text": "You have +50% increased Crowd Control Duration. While enemies are Unstoppable, you deal ×50% increased damage to them.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.5,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "While enemies are Unstoppable, you deal ×50% increased damage to them."
+    }
+   ]
+  },
+  {
+   "id": "legendary_generic_006",
+   "name": "Starlight Aspect",
+   "type": "Resource",
+   "max_rank": 16,
+   "in_codex": true,
+   "tags": [
+    "FILTER_Build_All_Generic",
+    "Search_Life",
+    "Search_Healing",
+    "Search_Resource",
+    "Raid_Legendaries"
+   ],
+   "text": "Every 10% of your Life that you Heal grants you 35% Primary Resource Cost Reduction for 2 seconds, up to 6 seconds.",
+   "effects": [
+    {
+     "kind": "resource_cost",
+     "up_to": false,
+     "value": 0.35,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "Every 10% of your Life that you Heal grants you 35% Primary Resource Cost Reduction for 2 seconds, up to 6 seconds."
+    }
+   ]
+  },
+  {
+   "id": "legendary_generic_009",
+   "name": "Aspect of Might",
+   "type": "Defensive",
+   "max_rank": 16,
+   "in_codex": false,
+   "tags": [
+    "FILTER_Build_All_Generic",
+    "Skill_Primary_Basic",
+    "Search_DamageReduction"
+   ],
+   "text": "Basic Skills grant 35% Damage Reduction for 4 seconds.",
+   "effects": [
+    {
+     "kind": "damage_reduction",
+     "up_to": false,
+     "value": 0.35,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Basic"
+     ],
+     "text": "Basic Skills grant 35% Damage Reduction for 4 seconds."
+    }
+   ]
+  },
+  {
+   "id": "legendary_generic_011",
+   "name": "Aspect of the Protector",
+   "type": "Defensive",
+   "max_rank": 16,
+   "in_codex": false,
+   "tags": [
+    "FILTER_Build_All_Generic",
+    "Keyword_Barrier",
+    "Search_Elite"
+   ],
+   "text": "Damaging an Elite enemy grants you a Barrier for 100% of your Maximum Life for 10 seconds. This effect can only happen once every 20 seconds.",
+   "effects": [
+    {
+     "kind": "max_life",
+     "up_to": false,
+     "value": 1.0,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [
+      "elite_or_boss",
+      "barrier"
+     ],
+     "skills": [],
+     "tags": [],
+     "text": "Damaging an Elite enemy grants you a Barrier for 100% of your Maximum Life for 10 seconds"
+    }
+   ]
+  },
+  {
+   "id": "legendary_generic_014",
+   "name": "Aspect of Inner Calm",
+   "type": "Offensive",
+   "max_rank": 26,
+   "in_codex": false,
+   "tags": [
+    "FILTER_Build_All_Generic",
+    "Search_Damage"
+   ],
+   "text": "While standing still, deal up to ×75% increased damage.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": true,
+     "value": 0.75,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "While standing still, deal up to ×75% increased damage."
+    }
+   ]
+  },
+  {
+   "id": "legendary_generic_016",
+   "name": "Wind Striker Aspect",
+   "type": "Mobility",
+   "max_rank": 21,
+   "in_codex": true,
+   "tags": [
+    "HoradricCube_Legendary_Utility_Mobility",
+    "FILTER_Build_All_Generic",
+    "Search_Critical",
+    "Raid_Legendaries"
+   ],
+   "text": "Critical Strikes grant +50% Movement Speed for 1 second, up to 6 seconds.",
+   "effects": [
+    {
+     "kind": "movement_speed",
+     "up_to": false,
+     "value": 0.5,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "Critical Strikes grant +50% Movement Speed for 1 second, up to 6 seconds."
+    }
+   ]
+  },
+  {
+   "id": "legendary_generic_021",
+   "name": "Aspect of the Umbral",
+   "type": "Resource",
+   "max_rank": 16,
+   "in_codex": false,
+   "tags": [
+    "FILTER_Build_All_Generic",
+    "Search_CrowdControl",
+    "Search_Resource",
+    "Keyword_Incapacitated"
+   ],
+   "text": "Incapacitating enemies generates 11.5 Primary Resource.",
+   "effects": []
+  },
+  {
+   "id": "legendary_generic_027",
+   "name": "Conceited Aspect",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": true,
+   "tags": [
+    "FILTER_Build_All_RequiresBarrier",
+    "Keyword_Barrier"
+   ],
+   "text": "Deal ×60% increased damage while you have a Barrier active.",
+   "effects": [
+    {
+     "kind": "barrier",
+     "up_to": false,
+     "value": 0.6,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [
+      "barrier"
+     ],
+     "skills": [],
+     "tags": [],
+     "text": "Deal ×60% increased damage while you have a Barrier active."
+    }
+   ]
+  },
+  {
+   "id": "legendary_generic_034",
+   "name": "Protecting Aspect",
+   "type": "Defensive",
+   "max_rank": 16,
+   "in_codex": true,
+   "tags": [
+    "Keyword_Healthy",
+    "Keyword_Immune",
+    "FILTER_Build_All_Generic"
+   ],
+   "text": "When hit while not Healthy, you form a protective bubble that grants all Players inside Immune. The bubble lasts for 11.5 seconds and can only form once every 90 seconds.",
+   "effects": []
+  },
+  {
+   "id": "legendary_generic_036",
+   "name": "Aspect of Disobedience",
+   "type": "Defensive",
+   "max_rank": 16,
+   "in_codex": false,
+   "tags": [
+    "Search_DamageReduction",
+    "Search_DoT"
+   ],
+   "text": "Your Damage over Time grants you 2.5% Damage Reduction for 2 seconds, stacking up to 30 times.",
+   "effects": [
+    {
+     "kind": "damage_reduction",
+     "up_to": false,
+     "value": 0.025,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "Your Damage over Time grants you 2.5% Damage Reduction for 2 seconds, stacking up to 30 times."
+    }
+   ]
+  },
+  {
+   "id": "legendary_generic_038_x2",
+   "name": "Aspect of Retribution",
+   "type": "Utility",
+   "max_rank": 16,
+   "in_codex": false,
+   "tags": [
+    "FILTER_Build_All_Generic",
+    "HoradricCube_Legendary_Utility_Mobility",
+    "Search_CrowdControl"
+   ],
+   "text": "Distant enemies have a 20% chance to be Stunned for 2 seconds when they hit you. You deal ×30% increased damage to Distant enemies.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.3,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [
+      "distant"
+     ],
+     "skills": [],
+     "tags": [],
+     "text": "You deal ×30% increased damage to Distant enemies."
+    }
+   ]
+  },
+  {
+   "id": "legendary_generic_043",
+   "name": "Rapid Aspect",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": true,
+   "tags": [
+    "FILTER_Build_All_Generic",
+    "Skill_Primary_Basic",
+    "Search_AttackSpeed",
+    "Raid_Legendaries"
+   ],
+   "text": "Basic Skills gain +60%{/c } Attack Speed.",
+   "effects": [
+    {
+     "kind": "attack_speed",
+     "up_to": false,
+     "value": 0.6,
+     "chance": null,
+     "mult": false,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Basic"
+     ],
+     "text": "Basic Skills gain +60%{/c } Attack Speed."
+    }
+   ]
+  },
+  {
+   "id": "legendary_generic_063",
+   "name": "Edgemaster's Aspect",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": true,
+   "tags": [
+    "FILTER_Build_All_Generic",
+    "Search_Resource",
+    "Raid_Legendaries"
+   ],
+   "text": "Skills deal up to ×60% increased damage based on your available Primary Resource when cast, receiving the maximum benefit while you have full Primary Resource.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": true,
+     "value": 0.6,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [
+      "cooldown_cast"
+     ],
+     "skills": [],
+     "tags": [],
+     "text": "Skills deal up to ×60% increased damage based on your available Primary Resource when cast, receiving the maximum benefit while you have full Primary Resource."
+    }
+   ]
+  },
+  {
+   "id": "legendary_generic_065",
+   "name": "Aspect of the Crowded Sage",
+   "type": "Defensive",
+   "max_rank": 16,
+   "in_codex": false,
+   "tags": [
+    "FILTER_Build_All_RequiresMelee",
+    "SEARCH_DODGE",
+    "Search_Life",
+    "Search_Healing"
+   ],
+   "text": "You have 8% increased Dodge Chance. Successful Dodges restore 20% of your Maximum Life.",
+   "effects": [
+    {
+     "kind": "max_life",
+     "up_to": false,
+     "value": 0.2,
+     "chance": null,
+     "mult": false,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "Successful Dodges restore 20% of your Maximum Life."
+    }
+   ]
+  },
+  {
+   "id": "legendary_generic_067",
+   "name": "Aspect of the Expectant",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "FILTER_Build_All_Generic",
+    "Skill_Primary_Basic",
+    "Skill_Primary_Core",
+    "Search_Copy_Core"
+   ],
+   "text": "Basic Skills grant ×8% increased damage for 4 seconds, stacking up to 10 times.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.08,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Basic"
+     ],
+     "text": "Basic Skills grant ×8% increased damage for 4 seconds, stacking up to 10 times."
+    }
+   ]
+  },
+  {
+   "id": "legendary_generic_100",
+   "name": "Ghostwalker Aspect",
+   "type": "Mobility",
+   "max_rank": 21,
+   "in_codex": true,
+   "tags": [
+    "HoradricCube_Legendary_Utility_Mobility",
+    "FILTER_Build_Barb_RequiresBerserk",
+    "FILTER_Flex_Barb_Charge",
+    "FILTER_Flex_Druid_Trample",
+    "FILTER_Flex_Druid_GrizzlyRage",
+    "FILTER_Flex_Rogue_ShadowStep",
+    "FILTER_Flex_Rogue_Stealth",
+    "FILTER_Flex_Rogue_ShadowClone",
+    "FILTER_Flex_Sorc_Teleport",
+    "FILTER_LOGICAL_OR",
+    "Keyword_Unstoppable",
+    "Search_MovementSpeed",
+    "Keyword_Unhindered"
+   ],
+   "text": "While Unstoppable and for 4 seconds after, you gain ×20% increased Movement Speed and are Unhindered.",
+   "effects": [
+    {
+     "kind": "movement_speed",
+     "up_to": false,
+     "value": 0.2,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "While Unstoppable and for 4 seconds after, you gain ×20% increased Movement Speed and are Unhindered."
+    }
+   ]
+  },
+  {
+   "id": "legendary_generic_102",
+   "name": "Aspect of Shared Misery",
+   "type": "Utility",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "HoradricCube_Legendary_Utility_Mobility",
+    "FILTER_Build_All_Generic",
+    "Search_CrowdControl",
+    "Search_LuckyHit",
+    "Skill_Chain"
+   ],
+   "text": "Lucky Hit: When you hit a Crowd Controlled enemy, there is up to a 55% chance for that Crowd Control effect to spread to another unaffected enemy.",
+   "effects": []
+  },
+  {
+   "id": "legendary_generic_103",
+   "name": "Eluding Aspect",
+   "type": "Utility",
+   "max_rank": 16,
+   "in_codex": true,
+   "tags": [
+    "HoradricCube_Legendary_Utility_Mobility",
+    "FILTER_Build_All_Generic",
+    "Keyword_Unstoppable",
+    "Search_CrowdControl"
+   ],
+   "text": "Becoming Crowd Controlled grants you Unstoppable and 25% Damage Reduction for 4 seconds. This effect has a 6 second Cooldown.",
+   "effects": [
+    {
+     "kind": "damage_reduction",
+     "up_to": false,
+     "value": 0.25,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [
+      "crowd_controlled"
+     ],
+     "skills": [],
+     "tags": [],
+     "text": "Becoming Crowd Controlled grants you Unstoppable and 25% Damage Reduction for 4 seconds"
+    }
+   ]
+  },
+  {
+   "id": "legendary_generic_104",
+   "name": "Assimilation Aspect",
+   "type": "Defensive",
+   "max_rank": 16,
+   "in_codex": true,
+   "tags": [
+    "SEARCH_DODGE",
+    "Keyword_Fortify",
+    "Search_Life"
+   ],
+   "text": "Gain 8% increased Dodge Chance. When you Dodge, Fortify for 22% of your Maximum Life.",
+   "effects": [
+    {
+     "kind": "max_life",
+     "up_to": false,
+     "value": 0.22,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "When you Dodge, Fortify for 22% of your Maximum Life."
+    }
+   ]
+  },
+  {
+   "id": "legendary_generic_106",
+   "name": "Needleflare Aspect",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": true,
+   "tags": [
+    "FILTER_Build_All_Generic",
+    "Search_Minion",
+    "Search_Thorns",
+    "Archetype_Spiritborn_Gorilla_Signature"
+   ],
+   "text": "Thorns damage dealt has a 60% chance to deal damage to all enemies around you and your Minions.",
+   "effects": []
+  },
+  {
+   "id": "legendary_generic_107",
+   "name": "Aspect of the Deflecting Barrier",
+   "type": "Defensive",
+   "max_rank": 16,
+   "in_codex": false,
+   "tags": [
+    "Keyword_Barrier"
+   ],
+   "text": "You have a 25% chance after taking direct damage to gain a Barrier equal to 20% of your Maximum Life for 10 seconds. This chance is doubled against Distant enemies.",
+   "effects": [
+    {
+     "kind": "max_life",
+     "up_to": false,
+     "value": 0.05,
+     "chance": 0.25,
+     "mult": false,
+     "conditional": false,
+     "conditions": [
+      "barrier"
+     ],
+     "skills": [],
+     "tags": [],
+     "text": "You have a 25% chance after taking direct damage to gain a Barrier equal to 20% of your Maximum Life for 10 seconds"
+    }
+   ]
+  },
+  {
+   "id": "legendary_generic_109",
+   "name": "Smiting Aspect",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": true,
+   "tags": [
+    "FILTER_Build_All_Generic",
+    "Keyword_Injured",
+    "Keyword_Healthy",
+    "Search_CrowdControl",
+    "Search_Critical"
+   ],
+   "text": "You have +30% increased Critical Strike Chance against Injured enemies. While you are Healthy, you gain +60% increased Crowd Control Duration.",
+   "effects": [
+    {
+     "kind": "crit_chance",
+     "up_to": false,
+     "value": 0.3,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [
+      "injured"
+     ],
+     "skills": [],
+     "tags": [],
+     "text": "You have +30% increased Critical Strike Chance against Injured enemies"
+    }
+   ]
+  },
+  {
+   "id": "legendary_generic_112",
+   "name": "Craven Aspect",
+   "type": "Mobility",
+   "max_rank": 16,
+   "in_codex": true,
+   "tags": [
+    "HoradricCube_Legendary_Utility_Mobility",
+    "FILTER_Build_All_RequiresRanged",
+    "Keyword_Hindered",
+    "Search_MovementSpeed"
+   ],
+   "text": "Each Nearby Hindered enemy grants you +2.5% increased Movement Speed.",
+   "effects": [
+    {
+     "kind": "movement_speed",
+     "up_to": false,
+     "value": 0.025,
+     "chance": null,
+     "mult": false,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "Each Nearby Hindered enemy grants you +2.5% increased Movement Speed."
+    }
+   ]
+  },
+  {
+   "id": "legendary_generic_113",
+   "name": "Aspect of Audacity",
+   "type": "Utility",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "HoradricCube_Legendary_Utility_Mobility",
+    "FILTER_Build_All_Generic",
+    "Search_CrowdControl"
+   ],
+   "text": "Gain 15% Damage Reduction against Close enemies. When there are at least 5 Close enemies, Stun them for [5 seconds. Can only occur once every 20 seconds.",
+   "effects": [
+    {
+     "kind": "damage_reduction",
+     "up_to": false,
+     "value": 0.15,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [
+      "close"
+     ],
+     "skills": [],
+     "tags": [],
+     "text": "Gain 15% Damage Reduction against Close enemies"
+    }
+   ]
+  },
+  {
+   "id": "legendary_generic_114",
+   "name": "Aspect of Elemental Fate",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "FILTER_Build_All_Generic",
+    "Search_Damage",
+    "Search_Fire",
+    "Search_Lightning",
+    "Search_Physical",
+    "Search_Cold",
+    "Search_Poison",
+    "Search_Shadow"
+   ],
+   "text": "Gain ×60% increased damage to a set of damage types for # seconds alternating randomly between 2 sets: \nFire, Lightning, Holy, and Physical. \nCold, Poison, and Shadow.\n\nFate can favor you granting the same bonus more than once, stacking up to # times. At Maximum, it's your lucky day!",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": true,
+     "value": 0.6,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "Gain ×60% increased damage to a set of damage types for # seconds alternating randomly between 2 sets:"
+    }
+   ]
+  },
+  {
+   "id": "legendary_generic_115",
+   "name": "Aspect of Slaughter",
+   "type": "Mobility",
+   "max_rank": 16,
+   "in_codex": false,
+   "tags": [
+    "HoradricCube_Legendary_Utility_Mobility",
+    "FILTER_Build_All_Generic",
+    "Search_MovementSpeed"
+   ],
+   "text": "You gain +45% increased Movement Speed. Taking damage from Close enemies Slows you by 30% for 2 seconds.",
+   "effects": [
+    {
+     "kind": "movement_speed",
+     "up_to": false,
+     "value": 0.45,
+     "chance": null,
+     "mult": false,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "You gain +45% increased Movement Speed"
+    },
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.3,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [
+      "close"
+     ],
+     "skills": [],
+     "tags": [],
+     "text": "Taking damage from Close enemies Slows you by 30% for 2 seconds."
+    }
+   ]
+  },
+  {
+   "id": "legendary_generic_116",
+   "name": "Aspect of Adaptability",
+   "type": "Resource",
+   "max_rank": 16,
+   "in_codex": false,
+   "tags": [
+    "FILTER_Build_All_Generic",
+    "Skill_Primary_Basic",
+    "Search_Resource"
+   ],
+   "text": "Basic Skills generate 30 additional Primary Resource, once per Skill.",
+   "effects": []
+  },
+  {
+   "id": "legendary_generic_117",
+   "name": "Juggernaut's Aspect",
+   "type": "Defensive",
+   "max_rank": 51,
+   "in_codex": true,
+   "tags": [
+    "FILTER_Build_All_Generic",
+    "Search_Evade",
+    "Search_Armor",
+    "Search_Cooldown"
+   ],
+   "text": "You gain +150% Total Armor, but your Evade has 100% increased Cooldown.",
+   "effects": [
+    {
+     "kind": "armor",
+     "up_to": false,
+     "value": 1.5,
+     "chance": null,
+     "mult": false,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "You gain +150% Total Armor, but your Evade has 100% increased Cooldown."
+    },
+    {
+     "kind": "cooldown",
+     "up_to": false,
+     "value": -1.0,
+     "chance": null,
+     "mult": false,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "You gain +150% Total Armor, but your Evade has 100% increased Cooldown."
+    }
+   ]
+  },
+  {
+   "id": "legendary_generic_118",
+   "name": "Hectic Aspect",
+   "type": "Utility",
+   "max_rank": 16,
+   "in_codex": true,
+   "tags": [
+    "HoradricCube_Legendary_Utility_Mobility",
+    "Search_Cooldown",
+    "Skill_Primary_Basic",
+    "Search_Cooldown"
+   ],
+   "text": "After Casting 5 Basic Skills, one of your active Cooldowns is reduced by 6 seconds.",
+   "effects": []
+  },
+  {
+   "id": "legendary_generic_119",
+   "name": "Undying Aspect",
+   "type": "Utility",
+   "max_rank": 16,
+   "in_codex": true,
+   "tags": [
+    "HoradricCube_Legendary_Utility_Mobility",
+    "Search_Healing",
+    "Search_Life",
+    "Raid_Legendaries",
+    "Keyword_Injured"
+   ],
+   "text": "Casting a Skill Heals you for 3.5% of your Maximum Life. Double this bonus while Injured.",
+   "effects": [
+    {
+     "kind": "max_life",
+     "up_to": false,
+     "value": 0.035,
+     "chance": null,
+     "mult": false,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "Casting a Skill Heals you for 3.5% of your Maximum Life"
+    }
+   ]
+  },
+  {
+   "id": "legendary_generic_120",
+   "name": "Aspect of the Moonrise",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "Search_AttackSpeed",
+    "Skill_Primary_Basic",
+    "Search_MovementSpeed"
+   ],
+   "text": "Damaging an enemy with a Basic Skill grants you 4% Attack Speed for 10 seconds, stacking up to 5 times. Upon reaching maximum stacks, you enter a Vampiric Bloodrage, gaining ×60% Basic Skill damage and 15% Movement Speed for 10 seconds.",
+   "effects": [
+    {
+     "kind": "attack_speed",
+     "up_to": false,
+     "value": 0.04,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Basic"
+     ],
+     "text": "Damaging an enemy with a Basic Skill grants you 4% Attack Speed for 10 seconds, stacking up to 5 times"
+    },
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.6,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Basic"
+     ],
+     "text": "Upon reaching maximum stacks, you enter a Vampiric Bloodrage, gaining ×60% Basic Skill damage and 15% Movement Speed for 10 seconds."
+    },
+    {
+     "kind": "movement_speed",
+     "up_to": false,
+     "value": 0.15,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Basic"
+     ],
+     "text": "Upon reaching maximum stacks, you enter a Vampiric Bloodrage, gaining ×60% Basic Skill damage and 15% Movement Speed for 10 seconds."
+    }
+   ]
+  },
+  {
+   "id": "legendary_generic_121",
+   "name": "Aspect of Metamorphosis",
+   "type": "Mobility",
+   "max_rank": 16,
+   "in_codex": false,
+   "tags": [
+    "HoradricCube_Legendary_Utility_Mobility",
+    "Search_Evade",
+    "Keyword_S02_VampCurse",
+    "Search_Physical",
+    "Search_Evade"
+   ],
+   "text": "Evade transforms you into a cloud of bats, dealing 0 Physical damage and inflicting Vampiric Curse to enemies in your path. Evade's Cooldown is increased by 2.5 seconds.",
+   "effects": []
+  },
+  {
+   "id": "legendary_generic_122",
+   "name": "Aspect of Accursed Touch",
+   "type": "Utility",
+   "max_rank": 16,
+   "in_codex": false,
+   "tags": [
+    "HoradricCube_Legendary_Utility_Mobility",
+    "Keyword_Vulnerable",
+    "Keyword_S02_VampCurse",
+    "Search_LuckyHit"
+   ],
+   "text": "Lucky Hit: Up to a 45% chance for your Skills to inflict Vampiric Curse on enemies. Enemies afflicted with Vampiric Curse are also Vulnerable.\n\nVampiric Curse's stored souls deal 70% increased damage.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.7,
+     "chance": null,
+     "mult": false,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Curse"
+     ],
+     "text": "Vampiric Curse's stored souls deal 70% increased damage."
+    }
+   ]
+  },
+  {
+   "id": "legendary_generic_123_x2",
+   "name": "Blood Boiling Aspect",
+   "type": "Utility",
+   "max_rank": 16,
+   "in_codex": true,
+   "tags": [
+    "HoradricCube_Legendary_Utility_Mobility",
+    "Keyword_Overpower",
+    "Search_Physical"
+   ],
+   "text": "Every 6 seconds, gain 1 stack of Overpower. Spending Overpower spawns 1 Volatile Blood Drop, and collecting it causes it to explode, dealing 0 Physical damage around you.",
+   "effects": []
+  },
+  {
+   "id": "legendary_generic_124",
+   "name": "Aspect of Frosty Strides",
+   "type": "Utility",
+   "max_rank": 16,
+   "in_codex": false,
+   "tags": [
+    "HoradricCube_Legendary_Utility_Mobility",
+    "Keyword_Freeze",
+    "Keyword_Vulnerable",
+    "Search_Cold",
+    "Skill_Cold",
+    "Damage_Override_Cold",
+    "Search_Evade",
+    "Search_Life"
+   ],
+   "text": "While below 60% Life, Evade Freezes Close enemies, deals 0 Cold damage to them, and makes them Vulnerable for 3 seconds.",
+   "effects": []
+  },
+  {
+   "id": "legendary_generic_125",
+   "name": "Aspect of Concussive Strikes",
+   "type": "Utility",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "HoradricCube_Legendary_Utility_Mobility",
+    "Keyword_Daze",
+    "Search_MovementSpeed"
+   ],
+   "text": "Your Daze effects last +40% longer. Dazing an enemy increases your Movement Speed by +40% for 3 seconds.",
+   "effects": [
+    {
+     "kind": "duration",
+     "up_to": false,
+     "value": 0.4,
+     "chance": null,
+     "mult": false,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "Your Daze effects last +40% longer"
+    },
+    {
+     "kind": "movement_speed",
+     "up_to": false,
+     "value": 0.4,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "Dazing an enemy increases your Movement Speed by +40% for 3 seconds."
+    }
+   ]
+  },
+  {
+   "id": "legendary_generic_126_x2",
+   "name": "Aspect of Apogeic Furor",
+   "type": "Resource",
+   "max_rank": 16,
+   "in_codex": false,
+   "tags": [
+    "Search_Copy_Ultimate",
+    "Search_Cooldown"
+   ],
+   "text": "Casting an Ultimate Skill reduces the Cooldowns of your other Skills by 14 seconds.",
+   "effects": []
+  },
+  {
+   "id": "legendary_generic_126_x1",
+   "name": "Aspect of Assistance",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "HoradricCube_Legendary_Utility_Mobility",
+    "Search_Copy_Ultimate"
+   ],
+   "text": "Your Reinforcement Cooldown is reduced by ×32.5%. After casting your Ultimate Skill, your Reinforcement Mercenary is called. This cannot occur more than once each 30 seconds.",
+   "effects": [
+    {
+     "kind": "cooldown",
+     "up_to": false,
+     "value": 0.325,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "Your Reinforcement Cooldown is reduced by ×32.5%"
+    }
+   ]
+  },
+  {
+   "id": "legendary_generic_127",
+   "name": "Vehement Brawler's Aspect",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": true,
+   "tags": [
+    "Search_Copy_Ultimate",
+    "Search_Damage"
+   ],
+   "text": "Casting an Ultimate Skill increases your damage by ×55% for 8 seconds. Gain 2 additional Ultimate Skill Ranks.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.55,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Ultimate"
+     ],
+     "text": "Casting an Ultimate Skill increases your damage by ×55% for 8 seconds"
+    }
+   ]
+  },
+  {
+   "id": "legendary_generic_128_x2",
+   "name": "Aspect of Deluge",
+   "type": "Resource",
+   "max_rank": 16,
+   "in_codex": false,
+   "tags": [
+    "Keyword_Overpower",
+    "Search_Resource",
+    "Search_ResourceEnergy",
+    "Search_ResourceEssence",
+    "Search_ResourceFaith",
+    "Search_ResourceFury",
+    "Search_ResourceMana",
+    "Search_ResourceSpirit",
+    "Search_ResourceVigor",
+    "Search_ResourceWrath"
+   ],
+   "text": "Overpower stacks increase your Primary Maximum Resource by 21 and regeneration by 2.",
+   "effects": []
+  },
+  {
+   "id": "legendary_generic_129_x2",
+   "name": "Vulpine's Aspect",
+   "type": "Resource",
+   "max_rank": 16,
+   "in_codex": true,
+   "tags": [
+    "Keyword_Barrier",
+    "Search_Resource",
+    "Search_ResourceEnergy",
+    "Search_ResourceEssence",
+    "Search_ResourceFaith",
+    "Search_ResourceFury",
+    "Search_ResourceMana",
+    "Search_ResourceSpirit",
+    "Search_ResourceVigor",
+    "Search_ResourceWrath"
+   ],
+   "text": "Gain 30 Primary Resource per second while you have a Barrier.",
+   "effects": []
+  },
+  {
+   "id": "legendary_generic_130_x2",
+   "name": "Everliving Aspect",
+   "type": "Defensive",
+   "max_rank": 16,
+   "in_codex": true,
+   "tags": [
+    "FILTER_Build_Sorc_Generic",
+    "Search_CrowdControl",
+    "Search_DamageReduction",
+    "Archetype_Sorcerer_Shock_Support",
+    "Archetype_Sorcerer_Pyromancy_Support",
+    "Archetype_Sorcerer_Frost_Support",
+    "Archetype_Sorcerer_Conjuration_Support"
+   ],
+   "text": "Each Crowd Controlled enemy Nearby grants 3.5% Damage Reduction, up to 13 enemies.",
+   "effects": [
+    {
+     "kind": "damage_reduction",
+     "up_to": false,
+     "value": 0.035,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [
+      "crowd_controlled"
+     ],
+     "skills": [],
+     "tags": [],
+     "text": "Each Crowd Controlled enemy Nearby grants 3.5% Damage Reduction, up to 13 enemies."
+    }
+   ]
+  },
+  {
+   "id": "legendary_generic_131_x2",
+   "name": "Aspect of the Orange Herald",
+   "type": "Resource",
+   "max_rank": 16,
+   "in_codex": false,
+   "tags": [
+    "Search_Cooldown",
+    "Archetype_Sorcerer_Shock_Support",
+    "Archetype_Sorcerer_Pyromancy_Support",
+    "Archetype_Sorcerer_Frost_Support",
+    "Skill_Primary_Core"
+   ],
+   "text": "Cast Core Skill damage reduces the Cooldown of one of your Skills by 2.2 |4seconds;second.",
+   "effects": []
+  },
+  {
+   "id": "legendary_generic_132_x2",
+   "name": "Sapping Aspect",
+   "type": "Resource",
+   "max_rank": 16,
+   "in_codex": true,
+   "tags": [
+    "FILTER_LOGICAL_OR",
+    "Search_ResourceMana",
+    "Archetype_Barbarian_Slayer_Support",
+    "Search_DoT"
+   ],
+   "text": "Gain 2.5 Primary Resource per second for each Nearby enemy affected by your Damage Over Time effects.",
+   "effects": []
+  },
+  {
+   "id": "legendary_generic_133_x2",
+   "name": "Sickfoot's Aspect",
+   "type": "Mobility",
+   "max_rank": 16,
+   "in_codex": true,
+   "tags": [
+    "HoradricCube_Legendary_Utility_Mobility",
+    "Search_MovementSpeed",
+    "Search_DoT",
+    "Archetype_Barbarian_Slayer_Support"
+   ],
+   "text": "Gain up to +2.5% increased Movement and Damage over Time Speed for each Nearby enemy affected by your Damage over Time effects, stacks up to 25 times.",
+   "effects": []
+  },
+  {
+   "id": "legendary_generic_134_x2",
+   "name": "Writhing Aspect",
+   "type": "Offensive",
+   "max_rank": 16,
+   "in_codex": true,
+   "tags": [
+    "Search_DoT",
+    "Archetype_Barbarian_Slayer_Signature"
+   ],
+   "text": "Enemies take 10.5% increased Damage Over Time for every second they've been affected by a Damage Over Time, up to 10 seconds.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.105,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Damage Over Time"
+     ],
+     "text": "Enemies take 10.5% increased Damage Over Time for every second they've been affected by a Damage Over Time, up to 10 seconds."
+    }
+   ]
+  },
+  {
+   "id": "legendary_generic_135_x2",
+   "name": "Aspect of Channeling",
+   "type": "Offensive",
+   "max_rank": 21,
+   "in_codex": false,
+   "tags": [
+    "Raid_Legendaries",
+    "Skill_Channeled",
+    "Search_Damage"
+   ],
+   "text": "While channeling a Skill, all damage is increased by ×70%.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.7,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [
+      "channelling"
+     ],
+     "skills": [],
+     "tags": [],
+     "text": "While channeling a Skill, all damage is increased by ×70%."
+    }
+   ]
+  }
+ ],
+ "uniques": [
+  {
+   "id": "1HAxe_Unique_Generic_001",
+   "name": "The Butcher's Cleaver",
+   "slot": "Weapon",
+   "item_type": "Axe",
+   "mythic": false,
+   "charm": true,
+   "tags": [
+    "FILTER_Build_All_Generic",
+    "Keyword_Injured"
+   ],
+   "text": "Your attacks Critically Strike Injured Enemies. Killing Elites Fears and Slows nearby enemies by 95% for 2 seconds.",
+   "effects": []
+  },
+  {
+   "id": "1HAxe_Unique_Generic_003",
+   "name": "Thousand-Eye Reaver",
+   "slot": "Weapon",
+   "item_type": "Axe",
+   "mythic": false,
+   "charm": true,
+   "tags": [
+    "Keyword_Hunter"
+   ],
+   "text": "Moving grants Ferocity, and Maximum Ferocity is increased by #. Ferocity also increases Movement Speed by # per stack.",
+   "effects": [
+    {
+     "kind": "movement_speed",
+     "up_to": false,
+     "value": null,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "Ferocity also increases Movement Speed by # per stack."
+    }
+   ]
+  },
+  {
+   "id": "1HDagger_Unique_Generic_001",
+   "name": "Rustbitten Dirk",
+   "slot": "Weapon",
+   "item_type": "Dagger",
+   "mythic": false,
+   "charm": true,
+   "tags": [],
+   "text": "Deal ×120% increased damage to isolated enemies.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 1.2,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [
+      "isolated"
+     ],
+     "skills": [],
+     "tags": [],
+     "text": "Deal ×120% increased damage to isolated enemies."
+    }
+   ]
+  },
+  {
+   "id": "1HFocus_Unique_Generic_001",
+   "name": "Henri's Perquisition",
+   "slot": "Offhand",
+   "item_type": "Focus",
+   "mythic": false,
+   "charm": true,
+   "tags": [
+    "FILTER_Build_All_Generic"
+   ],
+   "text": "You gain Primary Stat equal to # of your Dexterity.",
+   "effects": []
+  },
+  {
+   "id": "1HSword_Unique_Generic_001",
+   "name": "Doombringer",
+   "slot": "Weapon",
+   "item_type": "Sword",
+   "mythic": true,
+   "charm": true,
+   "tags": [
+    "FILTER_Build_All_Generic"
+   ],
+   "text": "Lucky Hit: Up to a 40% chance to deal 0 Shadow damage to surrounding enemies and reduce their damage dealt by 25% for 5 seconds.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": -0.1,
+     "chance": 0.4,
+     "mult": false,
+     "conditional": false,
+     "conditions": [
+      "lucky_hit"
+     ],
+     "skills": [],
+     "tags": [
+      "Lucky Hit",
+      "Shadow"
+     ],
+     "text": "Lucky Hit: Up to a 40% chance to deal 0 Shadow damage to surrounding enemies and reduce their damage dealt by 25% for 5 seconds."
+    }
+   ]
+  },
+  {
+   "id": "1HSword_Unique_Generic_002",
+   "name": "El'Druin, Sword of Justice",
+   "slot": "Weapon",
+   "item_type": "Sword",
+   "mythic": true,
+   "charm": true,
+   "tags": [
+    "FILTER_Build_All_Generic"
+   ],
+   "text": "Your attacks condemn enemies. When they become Injured, they are smote for # Holy damage for each time they were condemned, up to # times.",
+   "effects": []
+  },
+  {
+   "id": "1HSword_Unique_Generic_100",
+   "name": "Azurewrath",
+   "slot": "Weapon",
+   "item_type": "Sword",
+   "mythic": false,
+   "charm": true,
+   "tags": [
+    "Keyword_Freeze",
+    "FILTER_Build_Barb_Generic"
+   ],
+   "text": "After Freeze expires, enemies take 150% of the damage you dealt to them while Frozen.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 1.5,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [
+      "crowd_controlled"
+     ],
+     "skills": [],
+     "tags": [],
+     "text": "After Freeze expires, enemies take 150% of the damage you dealt to them while Frozen."
+    }
+   ]
+  },
+  {
+   "id": "1HSword_Unique_Generic_103",
+   "name": "In-Geom",
+   "slot": "Weapon",
+   "item_type": "Sword",
+   "mythic": false,
+   "charm": true,
+   "tags": [
+    "FILTER_Build_All_Generic"
+   ],
+   "text": "Defeating an Elite pack reduces your Skill Cooldowns by # seconds for 15 seconds.",
+   "effects": []
+  },
+  {
+   "id": "2HAxe_Unique_Generic_001",
+   "name": "Messerschmidt's Reaver",
+   "slot": "Weapon (2H)",
+   "item_type": "Axe2H",
+   "mythic": false,
+   "charm": false,
+   "tags": [],
+   "text": "Lucky Hit: Attacks have up to a 30% chance to explode, dealing 0 Fire Damage and reducing your Cooldowns by 1 second.",
+   "effects": []
+  },
+  {
+   "id": "2HMace_Unique_Generic_001",
+   "name": "The Furnace",
+   "slot": "Weapon (2H)",
+   "item_type": "Mace2H",
+   "mythic": false,
+   "charm": true,
+   "tags": [],
+   "text": "You deal # more damage to Elites.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": null,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [
+      "elite_or_boss"
+     ],
+     "skills": [],
+     "tags": [],
+     "text": "You deal # more damage to Elites."
+    }
+   ]
+  },
+  {
+   "id": "2HPolearm_Unique_Generic_001",
+   "name": "Shattered Vow",
+   "slot": "Weapon (2H)",
+   "item_type": "Polearm",
+   "mythic": true,
+   "charm": true,
+   "tags": [
+    "FILTER_Build_All_Generic"
+   ],
+   "text": "Enemies afflicted by more Damage over Time than remaining Life are Executed.",
+   "effects": []
+  },
+  {
+   "id": "2HStaff_Unique_Generic_100",
+   "name": "Ahavarion, Spear of Lycander",
+   "slot": "Weapon (2H)",
+   "item_type": "Staff",
+   "mythic": true,
+   "charm": false,
+   "tags": [
+    "FILTER_Build_All_Generic"
+   ],
+   "text": "Gain a random Shrine effect for 20 seconds after killing an Elite enemy. Can only occur once every 30 seconds.",
+   "effects": []
+  },
+  {
+   "id": "2HSword_Unique_Generic_001",
+   "name": "The Grandfather",
+   "slot": "Weapon (2H)",
+   "item_type": "Sword2H",
+   "mythic": true,
+   "charm": true,
+   "tags": [
+    "FILTER_Build_All_Generic"
+   ],
+   "text": "Increases your Critical Strike Damage by ×120%.",
+   "effects": [
+    {
+     "kind": "crit_damage",
+     "up_to": false,
+     "value": 1.2,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "Increases your Critical Strike Damage by ×120%."
+    }
+   ]
+  },
+  {
+   "id": "Amulet_Unique_Generic_100",
+   "name": "Melted Heart of Selig",
+   "slot": "Amulet",
+   "item_type": "Amulet",
+   "mythic": true,
+   "charm": true,
+   "tags": [
+    "FILTER_Legendary_Resource",
+    "FILTER_Build_All_Generic"
+   ],
+   "text": "Damage is dealt to your Primary Resource before Life and damage taken this way is drastically reduced.\n\nYour Primary Resource is doubled but Maximum Life is reduced by 75%.",
+   "effects": [
+    {
+     "kind": "max_life",
+     "up_to": false,
+     "value": -0.75,
+     "chance": null,
+     "mult": false,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "Your Primary Resource is doubled but Maximum Life is reduced by 75%."
+    }
+   ]
+  },
+  {
+   "id": "Amulet_Unique_Generic_101",
+   "name": "Banished Lord's Talisman",
+   "slot": "Amulet",
+   "item_type": "Amulet",
+   "mythic": false,
+   "charm": true,
+   "tags": [
+    "Keyword_Overpower"
+   ],
+   "text": "After you spend 275 of your Primary Resource, gain 4 stacks of Overpower. Consuming Overpower increases your Critical Strikes damage by ×100% for 8 seconds.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 1.0,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [
+      "overpower"
+     ],
+     "skills": [],
+     "tags": [],
+     "text": "Consuming Overpower increases your Critical Strikes damage by ×100% for 8 seconds."
+    }
+   ]
+  },
+  {
+   "id": "Amulet_Unique_Generic_102",
+   "name": "Blood-Mad Idol",
+   "slot": "Amulet",
+   "item_type": "Amulet",
+   "mythic": false,
+   "charm": true,
+   "tags": [
+    "Keyword_Berserk"
+   ],
+   "text": "You are always Berserking but take ×200% increased damage as Burning over 8 seconds. While Burning, Berserking grants an additional ×100% increased damage.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 2.0,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Burning"
+     ],
+     "text": "You are always Berserking but take ×200% increased damage as Burning over 8 seconds"
+    },
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 1.0,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Burning"
+     ],
+     "text": "While Burning, Berserking grants an additional ×100% increased damage."
+    }
+   ]
+  },
+  {
+   "id": "Boots_Unique_Generic_001",
+   "name": "Penitent Greaves",
+   "slot": "Boots",
+   "item_type": "Boots",
+   "mythic": false,
+   "charm": true,
+   "tags": [
+    "FILTER_LOGICAL_OR",
+    "FILTER_Build_All_RequiresMelee",
+    "FILTER_Build_Sorc_Cold",
+    "FILTER_Flex_Rogue_ColdImbue",
+    "Keyword_Unhindered",
+    "Keyword_Chill"
+   ],
+   "text": "You are permanently Unhindered and leave behind a trail of frost that Chills enemies. \n\nYour Chill effects cause enemies to take ×15% increased damage from you.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.15,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "Your Chill effects cause enemies to take ×15% increased damage from you."
+    }
+   ]
+  },
+  {
+   "id": "Boots_Unique_Generic_002",
+   "name": "Flickerstep",
+   "slot": "Boots",
+   "item_type": "Boots",
+   "mythic": false,
+   "charm": true,
+   "tags": [
+    "FILTER_Build_All_Generic"
+   ],
+   "text": "Each enemy you Evade through reduces your active Ultimate Cooldown by 4 seconds, up to 10 seconds.",
+   "effects": []
+  },
+  {
+   "id": "Boots_Unique_Generic_003",
+   "name": "Yen's Blessing",
+   "slot": "Boots",
+   "item_type": "Boots",
+   "mythic": false,
+   "charm": true,
+   "tags": [],
+   "text": "Casting a Skill has a 60% chance to trigger a Non-Mobility, Non-Ultimate Skill that is currently on Cooldown. Can only occur once every 8 seconds.",
+   "effects": []
+  },
+  {
+   "id": "Chest_Unique_Generic_100",
+   "name": "Razorplate",
+   "slot": "Chest",
+   "item_type": "ChestArmor",
+   "mythic": false,
+   "charm": true,
+   "tags": [
+    "FILTER_LOGICAL_OR",
+    "FILTER_Build_Barb_Generic",
+    "FILTER_Build_Necro_Army",
+    "FILTER_Build_Druid_Bear"
+   ],
+   "text": "Thorns has a 30% chance to deal ×250% increased damage.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.75,
+     "chance": 0.3,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Thorns"
+     ],
+     "text": "Thorns has a 30% chance to deal ×250% increased damage."
+    }
+   ]
+  },
+  {
+   "id": "Chest_Unique_Generic_101",
+   "name": "Soulbrand",
+   "slot": "Chest",
+   "item_type": "ChestArmor",
+   "mythic": false,
+   "charm": true,
+   "tags": [
+    "Keyword_Barrier",
+    "FILTER_Build_All_Generic"
+   ],
+   "text": "Your Healing Potions grant a Barrier for 100% of your Maximum Life for 1 second.\n\nYou gain 30% Damage Reduction while you have a Barrier and may drink your Healing Potion while at full Life.",
+   "effects": [
+    {
+     "kind": "max_life",
+     "up_to": false,
+     "value": 1.0,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [
+      "barrier"
+     ],
+     "skills": [],
+     "tags": [],
+     "text": "Your Healing Potions grant a Barrier for 100% of your Maximum Life for 1 second."
+    },
+    {
+     "kind": "barrier",
+     "up_to": false,
+     "value": -0.3,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [
+      "barrier"
+     ],
+     "skills": [],
+     "tags": [],
+     "text": "You gain 30% Damage Reduction while you have a Barrier and may drink your Healing Potion while at full Life."
+    }
+   ]
+  },
+  {
+   "id": "Chest_Unique_Generic_103",
+   "name": "Shroud of False Death",
+   "slot": "Chest",
+   "item_type": "ChestArmor",
+   "mythic": true,
+   "charm": true,
+   "tags": [
+    "FILTER_Build_All_Generic"
+   ],
+   "text": "When you would be dealt fatal damage, instead you Heal to full Life, gain a Barrier for 100% of your Maximum Life for 3 seconds, and Knock Back Close enemies. This power is disabled once used until you return to town.",
+   "effects": [
+    {
+     "kind": "max_life",
+     "up_to": false,
+     "value": 1.0,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [
+      "close",
+      "barrier"
+     ],
+     "skills": [],
+     "tags": [],
+     "text": "When you would be dealt fatal damage, instead you Heal to full Life, gain a Barrier for 100% of your Maximum Life for 3 seconds, and Knock Back Close enemies"
+    }
+   ]
+  },
+  {
+   "id": "Chest_Unique_Generic_104",
+   "name": "Squirt's Blouse",
+   "slot": "Chest",
+   "item_type": "ChestArmor",
+   "mythic": false,
+   "charm": true,
+   "tags": [],
+   "text": "While not taking damage, you take up to 50% more damage and deal up to ×50% more damage. This bonus is reset upon getting hit.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": true,
+     "value": 0.5,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "While not taking damage, you take up to 50% more damage and deal up to ×50% more damage"
+    }
+   ]
+  },
+  {
+   "id": "Chest_Unique_Generic_127",
+   "name": "Tyrael's Might",
+   "slot": "Chest",
+   "item_type": "ChestArmor",
+   "mythic": true,
+   "charm": true,
+   "tags": [],
+   "text": "Gain 20% Damage Reduction. While at full Life, your Skills unleash a divine barrage dealing 0 damage.",
+   "effects": [
+    {
+     "kind": "damage_reduction",
+     "up_to": false,
+     "value": 0.2,
+     "chance": null,
+     "mult": false,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "Gain 20% Damage Reduction"
+    }
+   ]
+  },
+  {
+   "id": "Gloves_Unique_Generic_002",
+   "name": "Fists of Fate",
+   "slot": "Gloves",
+   "item_type": "Gloves",
+   "mythic": false,
+   "charm": true,
+   "tags": [
+    "FILTER_Build_All_Generic"
+   ],
+   "text": "Your attacks randomly deal 1% to 300% of their normal damage.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.505,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "Your attacks randomly deal 1% to 300% of their normal damage."
+    }
+   ]
+  },
+  {
+   "id": "Gloves_Unique_Generic_003",
+   "name": "Frostburn",
+   "slot": "Gloves",
+   "item_type": "Gloves",
+   "mythic": false,
+   "charm": true,
+   "tags": [
+    "FILTER_Build_All_Generic",
+    "Keyword_Freeze"
+   ],
+   "text": "Lucky Hit: Up to a 50% chance to Freeze enemies for 1 second.\n\nYou deal ×50% increased damage to Frozen enemies.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.5,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [
+      "crowd_controlled"
+     ],
+     "skills": [],
+     "tags": [],
+     "text": "You deal ×50% increased damage to Frozen enemies."
+    }
+   ]
+  },
+  {
+   "id": "Gloves_Unique_Generic_004",
+   "name": "Paingorger's Gauntlets",
+   "slot": "Gloves",
+   "item_type": "Gloves",
+   "mythic": false,
+   "charm": true,
+   "tags": [
+    "FILTER_Build_All_Generic"
+   ],
+   "text": "Damaging enemies with a Non-Basic Skill cast marks them for 3 seconds. When a Basic Skill first hits a marked enemy, the Basic Skill's damage is echoed to all marked enemies, dealing ×125% increased damage.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 1.25,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Basic"
+     ],
+     "text": "When a Basic Skill first hits a marked enemy, the Basic Skill's damage is echoed to all marked enemies, dealing ×125% increased damage."
+    }
+   ]
+  },
+  {
+   "id": "Gloves_Unique_Generic_005",
+   "name": "Wyrdskin",
+   "slot": "Gloves",
+   "item_type": "Gloves",
+   "mythic": false,
+   "charm": true,
+   "tags": [
+    "Keyword_Vulnerable",
+    "Keyword_Weaken"
+   ],
+   "text": "Attacks apply Vulnerable to Distant Enemies, and Weakened to Close Enemies. You deal ×40% increased damage to Enemies that are both Vulnerable and Weakened.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.4,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [
+      "vulnerable"
+     ],
+     "skills": [],
+     "tags": [],
+     "text": "You deal ×40% increased damage to Enemies that are both Vulnerable and Weakened."
+    }
+   ]
+  },
+  {
+   "id": "Gloves_Unique_Generic_006",
+   "name": "Nemesis Bracers",
+   "slot": "Gloves",
+   "item_type": "Gloves",
+   "mythic": false,
+   "charm": true,
+   "tags": [],
+   "text": "Shrines will spawn an Elite Pack.",
+   "effects": []
+  },
+  {
+   "id": "Helm_Unique_Generic_001",
+   "name": "Andariel's Visage",
+   "slot": "Helm",
+   "item_type": "Helm",
+   "mythic": true,
+   "charm": true,
+   "tags": [
+    "FILTER_Build_All_Generic"
+   ],
+   "text": "Lucky Hit: Up to a 20% chance to trigger a poison nova that deals 40% of the damage dealt over 5 seconds to enemies in the area.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.08,
+     "chance": 0.2,
+     "mult": false,
+     "conditional": false,
+     "conditions": [
+      "lucky_hit"
+     ],
+     "skills": [],
+     "tags": [
+      "Lucky Hit"
+     ],
+     "text": "Lucky Hit: Up to a 20% chance to trigger a poison nova that deals 40% of the damage dealt over 5 seconds to enemies in the area."
+    }
+   ]
+  },
+  {
+   "id": "Helm_Unique_Generic_002",
+   "name": "Harlequin Crest",
+   "slot": "Helm",
+   "item_type": "Helm",
+   "mythic": true,
+   "charm": true,
+   "tags": [
+    "FILTER_Build_All_Generic"
+   ],
+   "text": "Gain +6 Rank to all Skills.",
+   "effects": []
+  },
+  {
+   "id": "Helm_Unique_Generic_003",
+   "name": "Godslayer Crown",
+   "slot": "Helm",
+   "item_type": "Helm",
+   "mythic": false,
+   "charm": true,
+   "tags": [
+    "FILTER_Build_Sorc_Cold",
+    "FILTER_Flex_Druid_VineCreeper",
+    "FILTER_Flex_Barb_GroundStomp",
+    "FILTER_LOGICAL_OR",
+    "FILTER_Flex_Sorc_FrostNova",
+    "Keyword_Incapacitated"
+   ],
+   "text": "When you attempt to Incapacitate an enemy, you mark them and all surrounding enemies, pulling them in and dealing ×10% increased damage to them.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.1,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "When you attempt to Incapacitate an enemy, you mark them and all surrounding enemies, pulling them in and dealing ×10% increased damage to them."
+    }
+   ]
+  },
+  {
+   "id": "Helm_Unique_Generic_004",
+   "name": "Heir of Perdition",
+   "slot": "Helm",
+   "item_type": "Helm",
+   "mythic": true,
+   "charm": true,
+   "tags": [
+    "FILTER_Build_All_Generic"
+   ],
+   "text": "Succumb to hatred and earn Mother's Favor. Slaughtering enemies briefly steals +15% Critical Strike Chance from surrounding allies with Mother's Favor.\nMother's Favor always grants you ×15% increased damage.",
+   "effects": [
+    {
+     "kind": "crit_chance",
+     "up_to": false,
+     "value": 0.15,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "Slaughtering enemies briefly steals +15% Critical Strike Chance from surrounding allies with Mother's Favor."
+    },
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.15,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "Mother's Favor always grants you ×15% increased damage."
+    }
+   ]
+  },
+  {
+   "id": "Helm_Unique_Generic_005",
+   "name": "Leoric's Crown",
+   "slot": "Helm",
+   "item_type": "Helm",
+   "mythic": false,
+   "charm": false,
+   "tags": [
+    "FILTER_Build_All_Generic"
+   ],
+   "text": "This item counts as Jewelry and increases the effect of any gem socketed into the helm by #",
+   "effects": []
+  },
+  {
+   "id": "OPAL_Amulet_Unique_Generic_100",
+   "name": "Bell of the Bovine",
+   "slot": "Amulet",
+   "item_type": "Amulet",
+   "mythic": false,
+   "charm": false,
+   "tags": [
+    "KEYWORD_OPAL_Moo"
+   ],
+   "text": "Lucky Hit: Up to a 30% chance to Moo when hitting an enemy.\n\nLucky Moo: Up to a 50% chance to summon a Cow that explodes for 0 Fire damage. This damage is increased by 50% on Tuesdays.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.5,
+     "chance": null,
+     "mult": false,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "This damage is increased by 50% on Tuesdays."
+    }
+   ]
+  },
+  {
+   "id": "Pants_Unique_Generic_100",
+   "name": "Temerity",
+   "slot": "Pants",
+   "item_type": "Legs",
+   "mythic": false,
+   "charm": true,
+   "tags": [
+    "FILTER_Legendary_Defensive",
+    "FILTER_Build_All_Generic"
+   ],
+   "text": "Effects that Heal you beyond 100% Life grant you Barrier equal to 100% of the overhealed amount that lasts for 8 seconds. \n\nYou may now drink your Healing Potion while at full Life.",
+   "effects": [
+    {
+     "kind": "barrier",
+     "up_to": false,
+     "value": 1.0,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [
+      "barrier"
+     ],
+     "skills": [],
+     "tags": [],
+     "text": "Effects that Heal you beyond 100% Life grant you Barrier equal to 100% of the overhealed amount that lasts for 8 seconds"
+    },
+    {
+     "kind": "barrier",
+     "up_to": false,
+     "value": 1.0,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [
+      "barrier"
+     ],
+     "skills": [],
+     "tags": [],
+     "text": "Effects that Heal you beyond 100% Life grant you Barrier equal to 100% of the overhealed amount that lasts for 8 seconds"
+    }
+   ]
+  },
+  {
+   "id": "Pants_Unique_Generic_101",
+   "name": "Tassets of the Dawning Sky",
+   "slot": "Pants",
+   "item_type": "Legs",
+   "mythic": false,
+   "charm": true,
+   "tags": [
+    "FILTER_Build_All_Generic"
+   ],
+   "text": "When you take damage from a Non-Physical damage type, you gain +160% Resistance to that damage type for # seconds. This effect can only apply to one damage type at a time.",
+   "effects": [
+    {
+     "kind": "resistance",
+     "up_to": false,
+     "value": 1.6,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Non-Physical"
+     ],
+     "text": "When you take damage from a Non-Physical damage type, you gain +160% Resistance to that damage type for # seconds"
+    }
+   ]
+  },
+  {
+   "id": "Pants_Unique_Generic_102",
+   "name": "Tibault's Will",
+   "slot": "Pants",
+   "item_type": "Legs",
+   "mythic": false,
+   "charm": true,
+   "tags": [
+    "Keyword_Unstoppable",
+    "FILTER_Flex_Sorc_Teleport",
+    "FILTER_Flex_Barb_Charge",
+    "FILTER_Flex_Barb_Leap",
+    "FILTER_Flex_Druid_Trample",
+    "FILTER_Flex_Rogue_Dash",
+    "FILTER_Flex_Rogue_ShadowStep",
+    "FILTER_Flex_Sorc_FlameShield",
+    "FILTER_LOGICAL_OR"
+   ],
+   "text": "You deal ×20% increased damage and gain 25 Primary Resource Regeneration while Unstoppable and for 5 seconds after.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.2,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "You deal ×20% increased damage and gain 25 Primary Resource Regeneration while Unstoppable and for 5 seconds after."
+    }
+   ]
+  },
+  {
+   "id": "Ring_Unique_Generic_100",
+   "name": "Mother's Embrace",
+   "slot": "Ring",
+   "item_type": "Ring",
+   "mythic": false,
+   "charm": true,
+   "tags": [
+    "FILTER_Build_All_Generic"
+   ],
+   "text": "If a Core Skill hits 4 or more enemies, 60% of the Resource cost is refunded.",
+   "effects": [
+    {
+     "kind": "resource_cost",
+     "up_to": false,
+     "value": 0.6,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [
+      "Core"
+     ],
+     "text": "If a Core Skill hits 4 or more enemies, 60% of the Resource cost is refunded."
+    }
+   ]
+  },
+  {
+   "id": "Ring_Unique_Generic_101",
+   "name": "Ring of Starless Skies",
+   "slot": "Ring",
+   "item_type": "Ring",
+   "mythic": true,
+   "charm": true,
+   "tags": [
+    "FILTER_Legendary_Resource",
+    "FILTER_Build_All_Generic"
+   ],
+   "text": "Spending your Primary Resource reduces the Resource cost of your Skills and increases your damage by ×10% for 3 seconds, up to ×50%.",
+   "effects": [
+    {
+     "kind": "resource_cost",
+     "up_to": false,
+     "value": 0.1,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "Spending your Primary Resource reduces the Resource cost of your Skills and increases your damage by ×10% for 3 seconds, up to ×50%."
+    }
+   ]
+  },
+  {
+   "id": "Ring_Unique_Generic_102",
+   "name": "X'Fal's Corroded Signet",
+   "slot": "Ring",
+   "item_type": "Ring",
+   "mythic": false,
+   "charm": true,
+   "tags": [
+    "FILTER_Build_Barb_Bleed",
+    "FILTER_Build_Druid_Wolf",
+    "FILTER_Flex_Druid_VineCreeper",
+    "FILTER_Spender_Sorc_Incinerate",
+    "FILTER_Flex_Sorc_Firewall",
+    "FILTER_Build_Necro_Shadow",
+    "FILTER_Flex_Rogue_PoisonImbue",
+    "FILTER_Flex_Rogue_PoisonTrap",
+    "FILTER_LOGICAL_OR",
+    "FILTER_Spender_Necro_Blight",
+    "FILTER_Build_Necro_Shadow"
+   ],
+   "text": "Each Damage over Time type you apply explodes every second, dealing 0 damage over 4 seconds to surrounding enemies.",
+   "effects": []
+  },
+  {
+   "id": "Ring_Unique_Generic_103",
+   "name": "Wendigo Brand",
+   "slot": "Ring",
+   "item_type": "Ring",
+   "mythic": false,
+   "charm": true,
+   "tags": [],
+   "text": "Every 15 kills in the last 60 seconds increases your damage by ×2%, and Attack Speed by +1%.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.02,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [
+      "kill"
+     ],
+     "skills": [],
+     "tags": [],
+     "text": "Every 15 kills in the last 60 seconds increases your damage by ×2%, and Attack Speed by +1%."
+    },
+    {
+     "kind": "attack_speed",
+     "up_to": false,
+     "value": 0.01,
+     "chance": null,
+     "mult": false,
+     "conditional": true,
+     "conditions": [
+      "kill"
+     ],
+     "skills": [],
+     "tags": [],
+     "text": "Every 15 kills in the last 60 seconds increases your damage by ×2%, and Attack Speed by +1%."
+    }
+   ]
+  },
+  {
+   "id": "Ring_Unique_Generic_104_x2",
+   "name": "Thundergod's Blessing",
+   "slot": "Ring",
+   "item_type": "Ring",
+   "mythic": false,
+   "charm": true,
+   "tags": [],
+   "text": "Lightning damage against Close enemies has a 25% chance to grant Resolve and deal ×300% increased damage.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.75,
+     "chance": 0.25,
+     "mult": true,
+     "conditional": false,
+     "conditions": [
+      "close"
+     ],
+     "skills": [],
+     "tags": [
+      "Lightning"
+     ],
+     "text": "Lightning damage against Close enemies has a 25% chance to grant Resolve and deal ×300% increased damage."
+    }
+   ]
+  },
+  {
+   "id": "Ring_Unique_Generic_105_x2",
+   "name": "Signet of Pelghain",
+   "slot": "Ring",
+   "item_type": "Ring",
+   "mythic": false,
+   "charm": true,
+   "tags": [
+    "Keyword_Freeze"
+   ],
+   "text": "Your Freeze effects cause enemies to permanently take ×15% increased Cold damage from you for each second they are Frozen.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": 0.15,
+     "chance": null,
+     "mult": true,
+     "conditional": true,
+     "conditions": [
+      "crowd_controlled"
+     ],
+     "skills": [],
+     "tags": [
+      "Cold"
+     ],
+     "text": "Your Freeze effects cause enemies to permanently take ×15% increased Cold damage from you for each second they are Frozen."
+    }
+   ]
+  },
+  {
+   "id": "Ring_Unique_Generic_106_x2",
+   "name": "Sliver of Hate",
+   "slot": "Ring",
+   "item_type": "Ring",
+   "mythic": false,
+   "charm": false,
+   "tags": [
+    "FILTER_Build_All_Generic"
+   ],
+   "text": "Chance on being hit to unleash Hatred, Fearing and inflicting 0 Corrupting damage over 5 seconds to surrounding enemies.",
+   "effects": []
+  },
+  {
+   "id": "Ring_Unique_Generic_108",
+   "name": "Stone of Jordan",
+   "slot": "Ring",
+   "item_type": "Ring",
+   "mythic": false,
+   "charm": true,
+   "tags": [],
+   "text": "Your Resistances are each equal to your highest, and you deal # more damage of that Element.",
+   "effects": [
+    {
+     "kind": "damage",
+     "up_to": false,
+     "value": null,
+     "chance": null,
+     "mult": true,
+     "conditional": false,
+     "conditions": [],
+     "skills": [],
+     "tags": [],
+     "text": "Your Resistances are each equal to your highest, and you deal # more damage of that Element."
+    }
+   ]
+  },
+  {
+   "id": "x1_Ring_Unique_Generic_104",
+   "name": "[PH] Thorn Pulse",
+   "slot": "Ring",
+   "item_type": "Ring",
+   "mythic": false,
+   "charm": false,
+   "tags": [],
+   "text": "You continually pulse Thorns damage every 5 seconds. The frequency increases up to 1s for 10 enemies.",
+   "effects": []
+  }
+ ]
+}

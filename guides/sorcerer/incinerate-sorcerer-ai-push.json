@@ -1,0 +1,837 @@
+{
+  "meta": {
+    "class": "Sorcerer",
+    "build_name": "Incinerate Sorcerer (AI theorycraft)",
+    "archetype": "Channel / Crowd Control",
+    "purpose": "Endgame Push",
+    "season": "Season 16: Season of Tyrael's Gambit",
+    "season_number": 16,
+    "patch": "3.3.0",
+    "updated": "2026-11-30",
+    "difficulty": "Theorycraft",
+    "budget": "No Mythics",
+    "tagline": "Engine-derived off-meta Pit pusher: channel {s:Incinerate} behind a CC wall of {s:Frost Nova} and {u:Raiment of the Infinite} pulls, stacking channel and crowd-control multipliers no meta Sorcerer guide in the app uses.",
+    "also_good_for": [
+      "Speedfarming",
+      "Bossing"
+    ],
+    "ai_crafted": true,
+    "theorycraft": {
+      "engine": "1.0",
+      "assumptions": "2026.11.30",
+      "gamedata_patch": "3.2.4.74043",
+      "objective": "pushing",
+      "scores": {
+        "speedfarming": {
+          "ratio": 1.0,
+          "vs_meta": 3.1051,
+          "vs_meta_guide": 11.8179,
+          "grade": "S"
+        },
+        "bossing": {
+          "ratio": 1.0,
+          "vs_meta": 8.1798,
+          "vs_meta_guide": 38.47,
+          "grade": "S"
+        },
+        "pushing": {
+          "ratio": 1.0,
+          "vs_meta": 2.2751,
+          "vs_meta_guide": 8.6301,
+          "grade": "S"
+        },
+        "overall": {
+          "ratio": 1.0,
+          "vs_meta": 3.6664,
+          "vs_meta_guide": 14.8492,
+          "grade": "S"
+        }
+      },
+      "reference": {
+        "speedfarming": "searched: Incinerate",
+        "bossing": "searched: Incinerate",
+        "pushing": "searched: Incinerate",
+        "overall": "searched: Incinerate"
+      },
+      "meta_reference": {
+        "speedfarming": "sorcerer/ball-lightning-sorcerer-overall",
+        "bossing": "sorcerer/ball-lightning-sorcerer-overall",
+        "pushing": "sorcerer/ball-lightning-sorcerer-overall",
+        "overall": "sorcerer/ball-lightning-sorcerer-overall"
+      },
+      "meta_skill": {
+        "speedfarming": "Ball Lightning",
+        "bossing": "Ball Lightning",
+        "pushing": "Ball Lightning",
+        "overall": "Ball Lightning"
+      },
+      "novelty": 0.909,
+      "picks": {
+        "class": "Sorcerer",
+        "main_skill": "Incinerate",
+        "bar": [
+          "Incinerate",
+          "Teleport",
+          "Flame Shield",
+          "Frost Nova",
+          "Ice Armor",
+          "Inferno"
+        ],
+        "mods": [
+          "Focused Flame",
+          "Healthy Damage Bonus",
+          "Overpower"
+        ],
+        "aspects": [
+          "Aspect of Channeling",
+          "Aspect of Conflagration",
+          "Vanquishing Aspect",
+          "Shattered Aspect",
+          "Shivering Aspect",
+          "Aspect of the Protector",
+          "Elementalist's Aspect"
+        ],
+        "uniques": [
+          "Flamescar",
+          "Raiment of the Infinite",
+          "Fists of Fate"
+        ],
+        "tempers": [
+          "Damage Generic LuckHit Vulnerable",
+          "Damage Generic to Vulnerable",
+          "CritDamage Generic All",
+          "CritDamage Sorc Tag Pyromancy",
+          "Damage Generic All",
+          "AttackSpeed Sorc Tag Pyromancy"
+        ],
+        "paragon_boards": [
+          "Frigid Fate",
+          "Enchantment Master",
+          "Fundamental Release",
+          "Icefall"
+        ],
+        "glyphs": [
+          "Eliminator",
+          "Reinforced",
+          "Imbiber",
+          "Pyromaniac"
+        ],
+        "stage": "endgame",
+        "level": 60
+      }
+    },
+    "slug": "incinerate-sorcerer-ai-push"
+  },
+  "tiers": {
+    "speedfarming": {
+      "grade": "S",
+      "note": "100% of the best build found",
+      "reason": "Model score 1.00x the reference (searched: Incinerate). Against the meta skill (Ball Lightning) optimised the same way: 3.11x. Hits ~2 enemies per cast, 1.60 casts/s, toughness index 88k, mobility 1.62."
+    },
+    "bossing": {
+      "grade": "S",
+      "note": "100% of the best build found",
+      "reason": "Model score 1.00x the reference (searched: Incinerate). Against the meta skill (Ball Lightning) optimised the same way: 8.18x. Hits ~1 enemies per cast, 1.60 casts/s, toughness index 126k, mobility 1.62."
+    },
+    "pushing": {
+      "grade": "S",
+      "note": "100% of the best build found",
+      "reason": "Model score 1.00x the reference (searched: Incinerate). Against the meta skill (Ball Lightning) optimised the same way: 2.28x. Hits ~2 enemies per cast, 1.60 casts/s, toughness index 113k, mobility 1.62."
+    },
+    "overall": {
+      "grade": "S",
+      "note": "100% of the best build found",
+      "reason": "Model score 1.00x the reference (searched: Incinerate). Against the meta skill (Ball Lightning) optimised the same way: 3.67x."
+    }
+  },
+  "overview": {
+    "summary": "**AI-crafted, off-meta.** The Sanctuary Architect theorycraft engine built this from Diablo IV game data, not from a meta guide. It tried every damaging Sorcerer skill as the main skill (with the app's Ball Lightning meta build excluded) and searched modifiers, aspects, uniques, Paragon legendary nodes, glyphs and tempers for the best Pit push score.\n\n{s:Incinerate} won because channelling unlocks a stack of separate [x] multipliers: {s:Focused Flame} raises the channel ramp to x200%, {l:Aspect of Channeling} adds x70% to everything while channelling, {u:Flamescar} adds a final x300% charge, and {l:Aspect of Conflagration} adds x45% Burning. A second layer comes from crowd control: {s:Frost Nova} and {u:Raiment of the Infinite} lock packs in place, which turns on {l:Vanquishing Aspect}, {l:Shattered Aspect} and {l:Shivering Aspect}.\n\nEvery number here is a model estimate on a typical endgame character. Treat this as a strong lead to test on a low Pit tier before you Masterwork anything.",
+    "core_mechanic": "Channel {s:Incinerate} into crowd-controlled packs: channel multipliers x CC multipliers x Vulnerable.",
+    "playstyle": "Stationary channeller. {s:Teleport} into a pack ({u:Raiment of the Infinite} pulls Close enemies and gives 50% Damage Reduction for 8 seconds), drop {s:Frost Nova}, then hold {s:Incinerate}. Move only between packs. Bosses get {s:Inferno} and a long channel.",
+    "key_items": [
+      "{u:Flamescar}: +63% Pit push score",
+      "{s:Focused Flame}: +58% Pit push score",
+      "{l:Aspect of Channeling}: +30% Pit push score",
+      "{u:Raiment of the Infinite}: +24% Pit push score",
+      "{u:Fists of Fate}: +23% Pit push score",
+      "{g:Frigid Fate}: +22% Pit push score"
+    ],
+    "strengths": [
+      "Speedfarming: S",
+      "Bossing: S",
+      "Pit push: S",
+      "Overall: S"
+    ],
+    "weaknesses": [
+      "Stationary while channelling; ranged elites that kite out of the beam cut damage hard.",
+      "{u:Flamescar}'s final charge costs 50 extra Mana per second, so Mana sustain decides how long the top multiplier stays up.",
+      "{s:Incinerate} is a beam: the model credits about 2 enemies per cast, so clear speed relies on the {s:Teleport} pull grouping packs.",
+      "The {s:Healthy Damage Bonus} modifier is mostly off in the Pit; swap it if you take a lot of hits."
+    ]
+  },
+  "skills": {
+    "bar": [
+      {
+        "slot": "LMB",
+        "name": "Incinerate",
+        "note": "Main damage"
+      },
+      {
+        "slot": "RMB",
+        "name": "Teleport",
+        "note": "Defensive"
+      },
+      {
+        "slot": "1",
+        "name": "Flame Shield",
+        "note": "Defensive"
+      },
+      {
+        "slot": "2",
+        "name": "Frost Nova",
+        "note": "Defensive"
+      },
+      {
+        "slot": "3",
+        "name": "Ice Armor",
+        "note": "Defensive"
+      },
+      {
+        "slot": "4",
+        "name": "Inferno",
+        "note": "Ultimate"
+      }
+    ],
+    "allocation": [
+      {
+        "order": 1,
+        "skill": "Incinerate",
+        "points": "max",
+        "modifiers": "Focused Flame / Healthy Damage Bonus / Overpower",
+        "note": "Modifiers chosen by the engine for this objective."
+      }
+    ],
+    "rotation": [
+      {
+        "action": "{s:Teleport} into the pack",
+        "detail": "{u:Raiment of the Infinite} pulls Close enemies to you and grants 50% Damage Reduction for 8 seconds."
+      },
+      {
+        "action": "Cast {s:Frost Nova}",
+        "detail": "Freezes the pulled pack: turns on {l:Vanquishing Aspect}, {l:Shattered Aspect} and {l:Shivering Aspect}."
+      },
+      {
+        "action": "Channel {s:Incinerate} to full ramp",
+        "detail": "{s:Focused Flame} raises the ramp to x200%; {l:Aspect of Channeling} adds x70% while you hold it."
+      },
+      {
+        "action": "Keep {s:Flame Shield} and {s:Ice Armor} on cooldown",
+        "detail": "Defensive layers for a stationary build; both are Defensive Skills for {l:Aspect of the Protector}."
+      }
+    ],
+    "rotation_boss": [
+      {
+        "action": "Cast {s:Inferno} on the boss",
+        "detail": "Ultimate burst; also feeds {g:Fundamental Release}'s Burning bonus."
+      },
+      {
+        "action": "Channel {s:Incinerate} without breaking",
+        "detail": "Bosses do not move far; the full ramp and {u:Flamescar}'s final charge stay up as long as Mana lasts."
+      }
+    ],
+    "notes": "The engine picks modifiers per group (variant, upgrade 1 or 2, upgrade 3 or 4) by marginal score."
+  },
+  "paragon": {
+    "summary": "Legendary nodes and glyphs ranked by marginal score for this build.",
+    "boards": [
+      {
+        "order": 1,
+        "board": "Starting Board",
+        "glyph": "Eliminator",
+        "glyph_level": "46",
+        "legendary_node": "—",
+        "rotation": 0,
+        "allocated": [
+          "..........#..........",
+          ".........##..........",
+          ".........#...........",
+          ".........#...........",
+          ".........#.#.........",
+          ".........#.#.........",
+          ".........####........",
+          "............#........",
+          "............#........",
+          "............#........",
+          "............#........",
+          "............#........",
+          "............#........",
+          "..........###........",
+          "..........#..........",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          "....................."
+        ]
+      },
+      {
+        "order": 2,
+        "board": "Frigid Fate",
+        "glyph": "Reinforced",
+        "glyph_level": "46",
+        "legendary_node": "Frigid Fate",
+        "attach": {
+          "to": 1,
+          "dir": "N"
+        },
+        "rotation": 0,
+        "note": "Deal ×60% increased damage to Vulnerable enemies.",
+        "allocated": [
+          "..........#..........",
+          "..........##.........",
+          "...........##........",
+          "............#........",
+          "............#........",
+          "............#........",
+          "........#####........",
+          "........#...#........",
+          "........#...#........",
+          "........##..#........",
+          "............#........",
+          "............#........",
+          ".........####........",
+          "...........#.........",
+          "...........#.........",
+          "...........#.........",
+          "..........##.........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#.........."
+        ]
+      },
+      {
+        "order": 3,
+        "board": "Enchantment Master",
+        "glyph": "Imbiber",
+        "glyph_level": "46",
+        "legendary_node": "Enchantment Master",
+        "attach": {
+          "to": 2,
+          "dir": "N"
+        },
+        "rotation": 0,
+        "note": "Increases your Enchantment Potency by #%. \n\nIf your equipped Enchantments are different elements, deal ×60% increased damage with their elements. If they are th",
+        "allocated": [
+          "..........#..........",
+          "..........##.........",
+          "...........#.........",
+          "...........#.........",
+          "...........#.........",
+          ".....#######.........",
+          ".........#...........",
+          ".........#...........",
+          ".........#...........",
+          ".........###.........",
+          "...........##........",
+          "............#........",
+          "............#........",
+          "............#........",
+          "............#........",
+          "............###......",
+          "............#.##.....",
+          "............#..###...",
+          "..........###........",
+          "..........#..........",
+          "..........#.........."
+        ]
+      },
+      {
+        "order": 4,
+        "board": "Fundamental Release",
+        "glyph": "Pyromaniac",
+        "glyph_level": "46",
+        "legendary_node": "Fundamental Release",
+        "attach": {
+          "to": 3,
+          "dir": "N"
+        },
+        "rotation": 0,
+        "note": "Casting a Pyromancy, Shock, or Frost Skill increases your Burning, Shocking, or Frostbite damage by ×30% for 8 seconds. Each element only stacks once, maxing at",
+        "allocated": [
+          "..........#..........",
+          "..........####.......",
+          ".............#.......",
+          "............##.......",
+          "............#........",
+          "............#........",
+          "..........###........",
+          "............#........",
+          "............#........",
+          "............#........",
+          "..........###........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........###........",
+          "............#........",
+          "............#........",
+          "...........##........",
+          "..........##.........",
+          "..........#.........."
+        ]
+      },
+      {
+        "order": 5,
+        "board": "Icefall",
+        "glyph": "",
+        "glyph_level": "46",
+        "legendary_node": "Icefall",
+        "attach": {
+          "to": 4,
+          "dir": "N"
+        },
+        "rotation": 0,
+        "note": "Your Frost Skills deal ×60% increased damage. All Skills deal an extra ×15% increased damage if the enemy is Frozen or a Boss.",
+        "allocated": [
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".............#####...",
+          "..........####...#...",
+          "...............###...",
+          "............####.....",
+          "...........##........",
+          "...........#.........",
+          "...........#.........",
+          "..........##.........",
+          "...........#.........",
+          "...........#.........",
+          "...........#.........",
+          "...........#.........",
+          "..........##.........",
+          "..........#..........",
+          "..........#..........",
+          "..........#.........."
+        ]
+      }
+    ],
+    "glyph_priority": [
+      "{g:Eliminator}",
+      "{g:Reinforced}",
+      "{g:Imbiber}",
+      "{g:Pyromaniac}"
+    ]
+  },
+  "gear": {
+    "slots": [
+      {
+        "slot": "Weapon",
+        "item": "Flamescar",
+        "rarity": "Unique",
+        "power": "Incinerate gains one final charge, irradiating the area around you and increasing damage dealt by ×300% but costing an additional 50 Mana per second."
+      },
+      {
+        "slot": "Chest",
+        "item": "Raiment of the Infinite",
+        "rarity": "Unique",
+        "power": "Teleport pulls Close enemies to you and you gain 50% Damage Reduction for 8 seconds."
+      },
+      {
+        "slot": "Gloves",
+        "item": "Fists of Fate",
+        "rarity": "Unique",
+        "power": "Your attacks randomly deal 1% to 300% of their normal damage."
+      },
+      {
+        "slot": "Helm",
+        "item": "Aspect of Channeling",
+        "rarity": "Legendary",
+        "power": "While channeling a Skill, all damage is increased by ×70%."
+      },
+      {
+        "slot": "Pants",
+        "item": "Aspect of Conflagration",
+        "rarity": "Legendary",
+        "power": "While channeling Incinerate, your Burning damage is increased by ×45%. \n\nEnemies damaged by Incinerate explode, Burning all surrounding enemies for 0 over 6 seconds. Can only occur once every 3 second"
+      },
+      {
+        "slot": "Boots",
+        "item": "Vanquishing Aspect",
+        "rarity": "Legendary",
+        "power": "You deal ×90% more damage to Incapacitated enemies."
+      },
+      {
+        "slot": "Amulet",
+        "item": "Shattered Aspect",
+        "rarity": "Legendary",
+        "power": "After Freeze expires, enemies explode for ×75% of the damage you dealt to them while Frozen."
+      },
+      {
+        "slot": "Ring",
+        "item": "Shivering Aspect",
+        "rarity": "Legendary",
+        "power": "Enemies take up to ×120% increased damage based on how Chilled or Staggered they have built up."
+      },
+      {
+        "slot": "Ring",
+        "item": "Aspect of the Protector",
+        "rarity": "Legendary",
+        "power": "Damaging an Elite enemy grants you a Barrier for 100% of your Maximum Life for 10 seconds. This effect can only happen once every 20 seconds."
+      },
+      {
+        "slot": "Offhand",
+        "item": "Elementalist's Aspect",
+        "rarity": "Legendary",
+        "power": "Skill Casts at or above 100 Mana gain a +45% increased Critical Strike Chance."
+      }
+    ],
+    "aspects": [
+      {
+        "name": "Aspect of Channeling",
+        "slot": "Amulet",
+        "why": "While channeling a Skill, all damage is increased by ×70%. Model gain: +30% Pit push."
+      },
+      {
+        "name": "Aspect of Conflagration",
+        "slot": "Any",
+        "why": "While channeling Incinerate, your Burning damage is increased by ×45%. \n\nEnemies damaged by Incinerate explode, Burning all surrounding enemies for 0 over 6 seconds. Can only occur once every 3 seconds. Model gain: +20% Pit push."
+      },
+      {
+        "name": "Vanquishing Aspect",
+        "slot": "Any",
+        "why": "You deal ×90% more damage to Incapacitated enemies. Model gain: +20% Pit push."
+      },
+      {
+        "name": "Shattered Aspect",
+        "slot": "Any",
+        "why": "After Freeze expires, enemies explode for ×75% of the damage you dealt to them while Frozen. Model gain: +17% Pit push."
+      },
+      {
+        "name": "Shivering Aspect",
+        "slot": "Any",
+        "why": "Enemies take up to ×120% increased damage based on how Chilled or Staggered they have built up. Model gain: +15% Pit push."
+      },
+      {
+        "name": "Aspect of the Protector",
+        "slot": "Any",
+        "why": "Damaging an Elite enemy grants you a Barrier for 100% of your Maximum Life for 10 seconds. This effect can only happen once every 20 seconds. Model gain: +16% Pit push."
+      },
+      {
+        "name": "Elementalist's Aspect",
+        "slot": "Any",
+        "why": "Skill Casts at or above 100 Mana gain a +45% increased Critical Strike Chance. Model gain: +15% Pit push."
+      }
+    ],
+    "uniques": [
+      {
+        "name": "Flamescar",
+        "slot": "Weapon",
+        "priority": "BiS",
+        "why": "Incinerate gains one final charge, irradiating the area around you and increasing damage dealt by ×300% but costing an additional 50 Mana per second. Model gain: +63% Pit push."
+      },
+      {
+        "name": "Raiment of the Infinite",
+        "slot": "Chest",
+        "priority": "BiS",
+        "why": "Teleport pulls Close enemies to you and you gain 50% Damage Reduction for 8 seconds. Model gain: +24% Pit push."
+      },
+      {
+        "name": "Fists of Fate",
+        "slot": "Gloves",
+        "priority": "BiS",
+        "why": "Your attacks randomly deal 1% to 300% of their normal damage. Model gain: +23% Pit push."
+      }
+    ]
+  },
+  "stats": {
+    "priority": [
+      {
+        "stat": "Vulnerable Damage",
+        "why": "+5% Pit push score per typical roll in the model."
+      },
+      {
+        "stat": "Maximum Life",
+        "why": "+5% Pit push score per typical roll in the model."
+      },
+      {
+        "stat": "Damage Reduction",
+        "why": "+4% Pit push score per typical roll in the model."
+      },
+      {
+        "stat": "Critical Strike Damage",
+        "why": "+4% Pit push score per typical roll in the model."
+      },
+      {
+        "stat": "Attack Speed",
+        "why": "+3% Pit push score per typical roll in the model."
+      },
+      {
+        "stat": "Damage (additive)",
+        "why": "+3% Pit push score per typical roll in the model."
+      },
+      {
+        "stat": "Critical Strike Chance",
+        "why": "+2% Pit push score per typical roll in the model."
+      },
+      {
+        "stat": "Movement Speed",
+        "why": "+0% Pit push score per typical roll in the model."
+      }
+    ],
+    "tempering": [
+      {
+        "slot": "Weapon / Gloves / Rings",
+        "manual": "Damage Generic LuckHit Vulnerable",
+        "affix": "Damage Generic LuckHit Vulnerable"
+      },
+      {
+        "slot": "Weapon / Gloves / Rings",
+        "manual": "Damage Generic to Vulnerable",
+        "affix": "Damage Generic to Vulnerable"
+      },
+      {
+        "slot": "Weapon / Gloves / Rings",
+        "manual": "CritDamage Generic All",
+        "affix": "CritDamage Generic All"
+      },
+      {
+        "slot": "Weapon / Gloves / Rings",
+        "manual": "CritDamage Sorc Tag Pyromancy",
+        "affix": "CritDamage Sorc Tag Pyromancy"
+      },
+      {
+        "slot": "Weapon / Gloves / Rings",
+        "manual": "Damage Generic All",
+        "affix": "Damage Generic All"
+      },
+      {
+        "slot": "Weapon / Gloves / Rings",
+        "manual": "AttackSpeed Sorc Tag Pyromancy",
+        "affix": "AttackSpeed Sorc Tag Pyromancy"
+      }
+    ],
+    "masterworking": "Crit the affix at the top of Stat Priority on each piece first; the model ranks them by marginal gain."
+  },
+  "seasonal": {
+    "system_name": "Tyrael's Boons (seasonal War Plans tree)",
+    "summary": "The engine does not score seasonal powers yet. Pick the ones that add a multiplier to {s:Incinerate} or its damage type, then re-check the grades in game.",
+    "sections": []
+  },
+  "variants": [
+    {
+      "name": "Speedfarming pivot",
+      "purpose": "Speedfarming",
+      "swaps": [
+        "Swap {l:Aspect of the Protector} for {l:Aspect of the Untarnished Blaze}",
+        "Add {l:Aspect of Tenuous Agility}",
+        "Drop {u:Raiment of the Infinite}"
+      ]
+    },
+    {
+      "name": "Bossing pivot",
+      "purpose": "Bossing",
+      "swaps": [
+        "Swap {l:Vanquishing Aspect} for {l:Exploiter's Aspect}",
+        "Swap {l:Shattered Aspect} for {l:Flash Fire Aspect}",
+        "Swap {l:Shivering Aspect} for {l:Storm Splitter's Aspect}",
+        "Drop {l:Aspect of the Protector}",
+        "Swap {u:Raiment of the Infinite} for {u:Stone of Jordan}",
+        "Add {u:Heir of Perdition}",
+        "Swap {g:Icefall} for {g:Searing Heat}"
+      ]
+    },
+    {
+      "name": "Overall pivot",
+      "purpose": "Overall",
+      "swaps": [
+        "Swap {l:Vanquishing Aspect} for {l:Exploiter's Aspect}",
+        "Swap {l:Shattered Aspect} for {l:Storm Splitter's Aspect}",
+        "Swap {l:Shivering Aspect} for {l:Flash Fire Aspect}",
+        "Drop {l:Aspect of the Protector}",
+        "Swap {u:Raiment of the Infinite} for {u:Heir of Perdition}",
+        "Add {u:Stone of Jordan}"
+      ]
+    }
+  ],
+  "tooltips": {
+    "Incinerate": {
+      "kind": "Skill · Core",
+      "text": "Channel a beam of fire, dealing # damage and an additional # Burning damage over # seconds.   Incinerate's damage increases by ×50% every second you channel it, up to ×100%."
+    },
+    "Teleport": {
+      "kind": "Skill · Defensive",
+      "text": "Transform into lightning and surge to the target location, dealing # damage around you upon arrival."
+    },
+    "Flame Shield": {
+      "kind": "Skill · Defensive",
+      "text": "Engulf yourself in flames for # |4second:seconds;, becoming Immune and dealing # Burning damage over # seconds to surrounding enemies."
+    },
+    "Frost Nova": {
+      "kind": "Skill · Defensive",
+      "text": "Unleash a torrent of frost, Freezing enemies around you for # seconds."
+    },
+    "Ice Armor": {
+      "kind": "Skill · Defensive",
+      "text": "A Barrier of ice forms around you for # seconds, absorbing 30% of your Maximum Life (#) in damage."
+    },
+    "Inferno": {
+      "kind": "Skill · Ultimate",
+      "text": "Summon a fiery serpent that deals # damage and Burns enemies for # damage over 4 seconds, stacking up to # times."
+    },
+    "Focused Flame": {
+      "kind": "Modifier · Incinerate",
+      "text": "Incinerate maximum damage bonus while channeling is increased to ×200%.  Incinerate's Size is increased by 200% when you reach the maximum damage bonus."
+    },
+    "Healthy Damage Bonus": {
+      "kind": "Modifier · Incinerate",
+      "text": "Incinerate deals ×25% increased damage while you are Healthy."
+    },
+    "Overpower": {
+      "kind": "Modifier · Incinerate",
+      "text": "Incinerate gains a 20% chance to deal double damage while you have a stack of Overpower."
+    },
+    "Aspect of Channeling": {
+      "kind": "Aspect · Offensive",
+      "text": "While channeling a Skill, all damage is increased by ×70%."
+    },
+    "Aspect of Conflagration": {
+      "kind": "Aspect · Offensive",
+      "text": "While channeling Incinerate, your Burning damage is increased by ×45%.   Enemies damaged by Incinerate explode, Burning all surrounding enemies for 0 over 6 seconds. Can only occur once every 3 seconds."
+    },
+    "Vanquishing Aspect": {
+      "kind": "Aspect · Offensive",
+      "text": "You deal ×90% more damage to Incapacitated enemies."
+    },
+    "Shattered Aspect": {
+      "kind": "Aspect · Offensive",
+      "text": "After Freeze expires, enemies explode for ×75% of the damage you dealt to them while Frozen."
+    },
+    "Shivering Aspect": {
+      "kind": "Aspect · Offensive",
+      "text": "Enemies take up to ×120% increased damage based on how Chilled or Staggered they have built up."
+    },
+    "Aspect of the Protector": {
+      "kind": "Aspect · Defensive",
+      "text": "Damaging an Elite enemy grants you a Barrier for 100% of your Maximum Life for 10 seconds. This effect can only happen once every 20 seconds."
+    },
+    "Elementalist's Aspect": {
+      "kind": "Aspect · Offensive",
+      "text": "Skill Casts at or above 100 Mana gain a +45% increased Critical Strike Chance."
+    },
+    "Flamescar": {
+      "kind": "Unique · Weapon",
+      "text": "Incinerate gains one final charge, irradiating the area around you and increasing damage dealt by ×300% but costing an additional 50 Mana per second."
+    },
+    "Raiment of the Infinite": {
+      "kind": "Unique · Chest",
+      "text": "Teleport pulls Close enemies to you and you gain 50% Damage Reduction for 8 seconds."
+    },
+    "Fists of Fate": {
+      "kind": "Unique · Gloves",
+      "text": "Your attacks randomly deal 1% to 300% of their normal damage."
+    },
+    "Frigid Fate": {
+      "kind": "Paragon legendary node",
+      "text": "Deal ×60% increased damage to Vulnerable enemies."
+    },
+    "Enchantment Master": {
+      "kind": "Paragon legendary node",
+      "text": "Increases your Enchantment Potency by #%.   If your equipped Enchantments are different elements, deal ×60% increased damage with their elements. If they are the same, they deal ×75% increased damage."
+    },
+    "Fundamental Release": {
+      "kind": "Paragon legendary node",
+      "text": "Casting a Pyromancy, Shock, or Frost Skill increases your Burning, Shocking, or Frostbite damage by ×30% for 8 seconds. Each element only stacks once, maxing at ×90%, with each element active."
+    },
+    "Icefall": {
+      "kind": "Paragon legendary node",
+      "text": "Your Frost Skills deal ×60% increased damage. All Skills deal an extra ×15% increased damage if the enemy is Frozen or a Boss."
+    },
+    "Eliminator": {
+      "kind": "Glyph",
+      "text": "You deal ×18% increased damage to Elites."
+    },
+    "Reinforced": {
+      "kind": "Glyph",
+      "text": "You gain # Damage Reduction while you have an active Barrier."
+    },
+    "Imbiber": {
+      "kind": "Glyph",
+      "text": "You gain ×5% increased damage and +0% increased Potion Healing for each missing Healing Potion, up to ×20% each."
+    },
+    "Pyromaniac": {
+      "kind": "Glyph",
+      "text": "Every Pyromancy Skill you cast or every second you channel Incinerate increases your Fire damage by ×3% for 6 seconds, up to ×15%."
+    },
+    "Aspect of the Untarnished Blaze": {
+      "kind": "Variant pick",
+      "text": "While Healthy, your Pyromancy Skills deal ×70% increased damage."
+    },
+    "Aspect of Tenuous Agility": {
+      "kind": "Variant pick",
+      "text": "Gain +80% Movement Speed. This bonus is removed for 10 seconds after you Cast any Defensive Skill."
+    },
+    "Exploiter's Aspect": {
+      "kind": "Variant pick",
+      "text": "You have +50% increased Crowd Control Duration. While enemies are Unstoppable, you deal ×50% increased damage to them."
+    },
+    "Flash Fire Aspect": {
+      "kind": "Variant pick",
+      "text": "Increase the Critical Strike Damage of Pyromancy Skills by ×45%. Double this bonus against Healthy targets."
+    },
+    "Storm Splitter's Aspect": {
+      "kind": "Variant pick",
+      "text": "Your non-Channeled Shock Skills deal ×45% increased damage and have a 15% chance to trigger themselves on Cast."
+    },
+    "Stone of Jordan": {
+      "kind": "Variant pick",
+      "text": "Your Resistances are each equal to your highest, and you deal # more damage of that Element."
+    },
+    "Heir of Perdition": {
+      "kind": "Variant pick",
+      "text": "Succumb to hatred and earn Mother's Favor. Slaughtering enemies briefly steals +15% Critical Strike Chance from surrounding allies with Mother's Favor.\nMother's Favor always grants you ×15% increased damage."
+    },
+    "Searing Heat": {
+      "kind": "Variant pick",
+      "text": "Pyromancy Skills have a +5% increased Critical Strike Chance and all of your Skills deal increased Direct damage equal to 10% of your Critical Strike Damage Bonus, up to ×70%."
+    }
+  },
+  "sources": [
+    {
+      "title": "DiabloTools/d4data (Diablo IV game data)",
+      "url": "https://github.com/DiabloTools/d4data",
+      "accessed": "2026-11-30",
+      "note": "Skills, aspects, uniques, tempers, glyphs, Paragon nodes"
+    },
+    {
+      "title": "Sanctuary Architect theorycraft engine",
+      "url": "https://github.com/CaustiSyn/Sanctuary-Architect/tree/Sanctuary-Architect/tools/theorycraft",
+      "accessed": "2026-11-30",
+      "note": "Damage model and build search"
+    },
+    {
+      "title": "https://d4guides.gg/en/news/diablo-4-season-of-tyrael-s-gambit-season-16-starts-december-1",
+      "url": "https://d4guides.gg/en/news/diablo-4-season-of-tyrael-s-gambit-season-16-starts-december-1",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "https://www.duskforge.gg/d4/guides/seasons/next-season",
+      "url": "https://www.duskforge.gg/d4/guides/seasons/next-season",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "confidence_notes": [
+    "AI-crafted: picks and grades come from the Sanctuary Architect theorycraft engine (engine 1.0, assumptions 2026.11.30), not from a published guide.",
+    "Grades compare this build with the best of every build the engine searched for this class and the class's meta guides in the app; they are relative, not in-game DPS.",
+    "Conditional bonuses (while Healthy, against Elites, after casting...) use the uptimes in data/theorycraft/assumptions.json; real uptime depends on play.",
+    "Values the game computes server-side (shown as # in tooltips, e.g. glyph powers and temper rolls) use typical defaults.",
+    "The skill tree modifiers, seasonal powers and class mechanic choices beyond the main skill are not fully modelled; check them in game.",
+    "Against the meta main skill optimised by the same engine, this build scores 2.28x to 8.18x across the four vectors. Large gaps usually mean the model over-credits stacked conditional multipliers or misses what the meta skill gets from mechanics it cannot see. Treat it as a lead to test, not a proven upgrade.",
+    "Novelty: 91% of the main skill, aspects and uniques are not used by any meta guide for this class in the app.",
+    "Paragon routes are computed (shortest connection to each legendary node, glyph socket and the rare nodes in glyph range), not copied from a creator's planner. Board layouts are Blizzard game data via d4data."
+  ]
+}

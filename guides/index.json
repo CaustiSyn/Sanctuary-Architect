@@ -27,7 +27,7 @@
       "https://mobalytics.gg/diablo-4"
     ]
   },
-  "count": 6,
+  "count": 8,
   "guides": [
     {
       "id": "barbarian/double-swing-barbarian-leveling",
@@ -68,7 +68,8 @@
         "Ring of Red Furor"
       ],
       "transition_to": null,
-      "demo": false
+      "demo": false,
+      "ai_crafted": false
     },
     {
       "id": "rogue/dance-of-knives-rogue-leveling",
@@ -108,7 +109,8 @@
         "Penitent Greaves"
       ],
       "transition_to": "rogue/dance-of-knives-rogue-overall",
-      "demo": false
+      "demo": false,
+      "ai_crafted": false
     },
     {
       "id": "rogue/dance-of-knives-rogue-overall",
@@ -152,7 +154,54 @@
         "Ring of Starless Skies"
       ],
       "transition_to": null,
-      "demo": false
+      "demo": false,
+      "ai_crafted": false
+    },
+    {
+      "id": "rogue/penetrating-shot-rogue-ai-overall",
+      "path": "guides/rogue/penetrating-shot-rogue-ai-overall.html",
+      "class": "Rogue",
+      "build_name": "Eaglehorn Penetrating Shot Rogue (AI theorycraft)",
+      "archetype": "AI-crafted · Marksman / Combo Points",
+      "purpose": "Overall",
+      "types": [
+        "Overall",
+        "Speedfarming",
+        "Endgame Push",
+        "Bossing"
+      ],
+      "tier": "S",
+      "grades": {
+        "speedfarming": "S",
+        "bossing": "A+",
+        "pushing": "S",
+        "overall": "S"
+      },
+      "season": "Season 16: Season of Tyrael's Gambit",
+      "season_number": 16,
+      "patch": "3.3.0",
+      "updated": "2026-11-30",
+      "difficulty": "Medium",
+      "budget": "Mythic: Heir of Perdition (swap a Rare helm until it drops)",
+      "tagline": "Engine-derived ranged Rogue: Eaglehorn-bouncing Penetrating Shots fed by Heartseeker Combo Points and Condemnation, with Rain of Arrows locking packs in place for Cheap Shot. Top of every searched off-meta skill once the model's misreads were removed.",
+      "keywords": [
+        "Heartseeker",
+        "Penetrating Shot",
+        "Dash",
+        "Concealment",
+        "Dark Shroud",
+        "Rain of Arrows",
+        "Eaglehorn",
+        "Rustbitten Dirk",
+        "Fists of Fate",
+        "Condemnation",
+        "Heir of Perdition",
+        "Stone of Jordan",
+        "Bands of Ichorous Rose"
+      ],
+      "transition_to": null,
+      "demo": false,
+      "ai_crafted": true
     },
     {
       "id": "sorcerer/ball-lightning-sorcerer-overall",
@@ -196,7 +245,49 @@
         "Ring of Starless Skies"
       ],
       "transition_to": null,
-      "demo": false
+      "demo": false,
+      "ai_crafted": false
+    },
+    {
+      "id": "sorcerer/incinerate-sorcerer-ai-push",
+      "path": "guides/sorcerer/incinerate-sorcerer-ai-push.html",
+      "class": "Sorcerer",
+      "build_name": "Incinerate Sorcerer (AI theorycraft)",
+      "archetype": "Channel / Crowd Control",
+      "purpose": "Endgame Push",
+      "types": [
+        "Endgame Push",
+        "Speedfarming",
+        "Bossing"
+      ],
+      "tier": "S",
+      "grades": {
+        "speedfarming": "S",
+        "bossing": "S",
+        "pushing": "S",
+        "overall": "S"
+      },
+      "season": "Season 16: Season of Tyrael's Gambit",
+      "season_number": 16,
+      "patch": "3.3.0",
+      "updated": "2026-11-30",
+      "difficulty": "Theorycraft",
+      "budget": "No Mythics",
+      "tagline": "Engine-derived off-meta Pit pusher: channel Incinerate behind a CC wall of Frost Nova and Raiment of the Infinite pulls, stacking channel and crowd-control multipliers no meta Sorcerer guide in the app uses.",
+      "keywords": [
+        "Incinerate",
+        "Teleport",
+        "Flame Shield",
+        "Frost Nova",
+        "Ice Armor",
+        "Inferno",
+        "Flamescar",
+        "Raiment of the Infinite",
+        "Fists of Fate"
+      ],
+      "transition_to": null,
+      "demo": false,
+      "ai_crafted": true
     },
     {
       "id": "warlock/demo-layout-preview-endgame",
@@ -224,7 +315,8 @@
       "tagline": "**Demo guide, not a real build.** It previews the zoomable Paragon map and the gear paper doll with placeholder data. Real guides are generated with the SanctuaryArchitect skill after research.",
       "keywords": [],
       "transition_to": null,
-      "demo": true
+      "demo": true,
+      "ai_crafted": false
     },
     {
       "id": "warlock/demo-layout-preview-leveling",
@@ -256,7 +348,8 @@
         "Example Unique"
       ],
       "transition_to": null,
-      "demo": true
+      "demo": true,
+      "ai_crafted": false
     }
   ]
 }
