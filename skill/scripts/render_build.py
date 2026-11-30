@@ -20,6 +20,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import lineage  # noqa: E402  (near-duplicate detection and version history)
+
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = ROOT / "assets" / "template.html"
 CLASSES = ROOT / "assets" / "classes.json"
@@ -132,6 +135,13 @@ def validate(d):
             warnings.append("ai_crafted guide does not cite the game data source (DiabloTools/d4data)")
     elif not any(site in srcs for site in ("maxroll.gg", "mobalytics.gg", "d4builds.gg")):
         warnings.append("sources cite none of maxroll.gg, mobalytics.gg or d4builds.gg; cross-check against at least one")
+
+    sup = meta.get("superseded_by")
+    if sup and not re.fullmatch(r"[a-z0-9-]+/[a-z0-9-]+", str(sup)):
+        errors.append(f"meta.superseded_by '{sup}' must be a guide id like rogue/some-build-overall")
+    for i, e in enumerate(d.get("changelog") or []):
+        if not isinstance(e, dict) or not (e.get("from") or e.get("summary")):
+            errors.append(f"changelog[{i}] needs at least `from` and `summary`")
 
     glossary = {k.lower() for k in load_json(GLOSSARY) if not k.startswith("_")}
     tips = {k.lower() for k in (d.get("tooltips") or {})}
@@ -298,24 +308,52 @@ def index_entry(data, gid):
         "transition_to": (t.get("to") or {}).get("guide"),
         "demo": bool(meta.get("demo")),
         "ai_crafted": bool(meta.get("ai_crafted")),
+        "version": lineage.version_label(meta),
     }
 
 
 def rebuild_index(repo):
+    """guides: the current builds (one card each). history: older versions merged into a
+    current build (meta.superseded_by), kept so the app can still open them from the change
+    log. merge_candidates: current builds that look like older versions of another one."""
     repo = Path(repo)
-    entries = []
-    for src in sorted((repo / "guides").glob("*/*.json")):
+    guides = lineage.all_guides(repo)
+    entries, history = [], []
+    for gid, (src, data) in guides.items():
         try:
-            data = load_json(src)
-            gid = f"{src.parent.name}/{src.stem}"
-            entries.append(index_entry(data, gid))
-        except Exception as e:  # keep the index buildable when one file is broken
-            print(f"WARN : skipped {src}: {e}")
+            e = index_entry(data, gid)
+        except Exception as ex:  # keep the index buildable when one file is broken
+            print(f"WARN : skipped {src}: {ex}")
+            continue
+        if (data.get("meta") or {}).get("superseded_by"):
+            e["superseded_by"] = lineage.resolve_root(gid, guides)
+            history.append(e)
+        else:
+            entries.append(e)
+    by_root = {}
+    for h in history:
+        by_root.setdefault(h["superseded_by"], []).append(h)
+    for e in entries:
+        olds = sorted(by_root.get(e["id"], []), key=lambda h: lineage.version_key(guides[h["id"]][1]["meta"]), reverse=True)
+        log = guides[e["id"]][1].get("changelog") or []
+        if olds:
+            e["versions"] = [{k: h[k] for k in ("id", "build_name", "version", "season_number", "updated")} for h in olds]
+        if log:
+            e["changelog_count"] = len(log)
+            e["last_change"] = log[0].get("summary", "")
+    cands = lineage.find_candidates(guides)
+    for c in cands:
+        print(f"NOTE : {c['older']} looks like an older version of {c['newer']} (similarity {c['score']:.2f}). "
+              f"Merge: python skill/scripts/lineage.py merge {c['older']} {c['newer']}")
     season_file = repo / "data" / "season.json"
     season = load_json(season_file) if season_file.exists() else {}
     out = {"current_season": season, "count": len(entries), "guides": entries}
+    if history:
+        out["history"] = history
+    if cands:
+        out["merge_candidates"] = [{k: c[k] for k in ("older", "newer", "score", "same_version")} for c in cands]
     (repo / "guides" / "index.json").write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"OK   : index.json rebuilt ({len(entries)} guide(s))")
+    print(f"OK   : index.json rebuilt ({len(entries)} guide(s)" + (f", {len(history)} older version(s)" if history else "") + ")")
 
 
 def main():

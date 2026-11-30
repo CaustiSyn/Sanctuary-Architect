@@ -144,6 +144,15 @@ main{min-width:0}
 .card p{margin:.4em 0 .8em}
 .callout{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 14px;margin:10px 0}
 .callout.gold{border-left-color:var(--gold)}
+.callout.old{border-left-color:var(--tier-C)}
+/* change log */
+.chg{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:baseline;margin:4px 0}
+.chg .k{font-family:var(--font-head);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);min-width:92px}
+.chg .add,.chg .rem,.chg .swp{font-size:14px;padding:1px 7px;border:1px solid var(--border);background:var(--panel2)}
+.chg .add{border-color:#3f8f4f}.chg .add::before{content:"+ ";color:#4fb862;font-weight:700}
+.chg .rem{border-color:#8f3f3f;text-decoration:line-through;text-decoration-color:rgba(200,80,80,.7)}.chg .rem::before{content:"\2212 ";color:#d06060;font-weight:700;display:inline-block;text-decoration:none}
+.tl .ver{font-size:13px;color:var(--muted);font-family:var(--font-head);letter-spacing:.06em}
+.tl.now h4{color:var(--accent)}
 
 /* tags / tokens */
 .t-leg{color:var(--r-leg);font-weight:700}.t-uni{color:var(--r-uni);font-weight:700}.t-myth{color:var(--r-myth);font-weight:700}
@@ -473,6 +482,7 @@ function page(id,title,test,render){ P.push({id:id,title:title,test:test,render:
 
 page("overview","Overview",function(){return true;},function(){
   var o = D.overview||{}, s = D.skills||{}, out = "";
+  if(M.superseded_by) out += '<div class="callout old"><strong>Older version.</strong> This guide was merged into a newer version of the same build and is kept for reference. '+guideLink(M.superseded_by,"Open the current guide")+'</div>';
   out += card("Build Summary", para(o.summary) + (o.core_mechanic?'<div class="callout gold"><strong>Core loop:</strong> '+fmt(o.core_mechanic)+'</div>':""));
   if(has(s.bar)) out += card("Skill Bar at a Glance", skillbar(s.bar));
   if(has(o.key_items)) out += card("Key Items", list(o.key_items));
@@ -890,6 +900,35 @@ page("variants","Variants & Swaps",function(){return has(D.variants);},function(
   return arr(D.variants).map(function(v){ return card(v.name, (v.purpose?'<p class="muted"><strong>Use for:</strong> '+fmt(v.purpose)+'</p>':"")+list(v.swaps)); }).join("");
 });
 
+/* Change log: older versions merged into this guide (skill/scripts/lineage.py merge). */
+function chgRow(label, c, k){
+  if(!c) return "";
+  var bits = arr(c.added).map(function(x){return '<span class="add">'+named(k,x)+'</span>';}).concat(arr(c.removed).map(function(x){return '<span class="rem">'+named(k,x)+'</span>';}));
+  return bits.length ? '<div class="chg"><span class="k">'+esc(label)+'</span>'+bits.join("")+'</div>' : "";
+}
+function versionLabel(m){ return [m.season_number?"Season "+m.season_number:(m.season||""), m.patch||"", m.updated||""].filter(Boolean).join(" · "); }
+page("changelog","Change Log",function(){return has(D.changelog);},function(){
+  var GR = {speedfarming:"Speedfarming",bossing:"Bossing",pushing:"Endgame Push",overall:"Overall"};
+  var out = '<div class="tl now"><h4>Current: '+esc(M.build_name||"")+'</h4><div class="ver">'+esc(versionLabel(M))+'</div></div>';
+  out += arr(D.changelog).map(function(e){
+    var c = e.changes||{}, body = "";
+    body += chgRow("Skills", c.skills, "s") + chgRow("Uniques", c.uniques, "u") + chgRow("Aspects", c.aspects, "l");
+    if(c.paragon){
+      body += chgRow("Boards", {added:c.paragon.added, removed:c.paragon.removed}, "");
+      if(has(c.paragon.glyphs)) body += '<div class="chg"><span class="k">Glyphs</span>'+arr(c.paragon.glyphs).map(function(g){
+        return '<span class="swp">'+esc(g.board)+': '+(g.from?named("g",g.from):"–")+' ➜ '+(g.to?named("g",g.to):"–")+'</span>';}).join("")+'</div>';
+    }
+    if(c.grades) body += '<div class="chg"><span class="k">Grades</span>'+Object.keys(c.grades).map(function(k){
+      var v = c.grades[k]; return '<span class="swp">'+esc(GR[k]||k)+': '+esc(v[0]||"–")+' ➜ <b>'+esc(v[1]||"–")+'</b></span>';}).join("")+'</div>';
+    if(c.stats) body += '<div class="chg"><span class="k">Stat priority</span><span class="swp">'+arr(c.stats.to).map(esc).join(" › ")+'</span><span class="muted"> (was '+arr(c.stats.from).map(esc).join(" › ")+')</span></div>';
+    if(c.meta) body += Object.keys(c.meta).map(function(k){ var v=c.meta[k]; return '<div class="chg"><span class="k">'+esc(k.replace("_"," "))+'</span><span class="swp">'+esc(v[0]||"–")+' ➜ '+esc(v[1]||"–")+'</span></div>'; }).join("");
+    return '<div class="tl"><h4>'+esc(e.from||"Older version")+(e.to?' <span class="muted">➜ '+esc(e.to)+'</span>':"")+'</h4>'+
+      (e.build_name && e.build_name!==M.build_name?'<div class="ver">was “'+esc(e.build_name)+'”</div>':"")+
+      para(e.summary)+body+list(e.notes)+(e.guide?'<div>'+guideLink(e.guide,"Open this version")+'</div>':"")+'</div>';
+  }).join("");
+  return card("Version History", '<p class="muted">Older guides for this build were folded in here instead of staying as separate builds. Each entry lists what changed on the way to the version above it.</p><div class="timeline">'+out+'</div>');
+});
+
 page("sources","Sources & Notes",function(){return has(D.sources)||has(D.confidence_notes);},function(){
   var out = "";
   if(has(D.confidence_notes)) out += card("Verification Notes",'<div class="callout">'+list(D.confidence_notes)+'</div>');
@@ -940,6 +979,7 @@ if(EMBEDDED){
     if(d.cmd==="index") document.body.classList.toggle("menu-open");
     else if(d.cmd==="theme" && (d.theme==="light"||d.theme==="dark")) document.documentElement.setAttribute("data-theme",d.theme);
     else if(d.cmd==="home") location.hash = "#/"+P[0].id;
+    else if(d.cmd==="goto" && P.some(function(p){return p.id===d.page;})) location.hash = "#/"+d.page;
   });
   try{ window.parent.postMessage({type:"sb-guide-ready", season:M.season||"", patch:M.patch||""},"*"); }catch(e){}
 }

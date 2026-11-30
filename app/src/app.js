@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var DEFAULTS = { repo: "CaustiSyn/Sanctuary-Architect", ref: "HEAD", token: "", theme: "dark" };
+  var DEFAULTS = { repo: "CaustiSyn/Sanctuary-Architect", ref: "HEAD", token: "", theme: "dark", sort: "best" };
   var TYPES = [
     ["Leveling", "Leveling"], ["Endgame", "All Endgame"], ["Overall", "Overall"],
     ["Speedfarming", "Speedfarm"], ["Bossing", "Bossing"], ["Endgame Push", "Pit Push"]
@@ -118,6 +118,32 @@
   function tierRank(g) { var i = TIERS.indexOf(String(g || "").trim()); return i < 0 ? 99 : i; }
   function tierLetter(g) { var l = String(g || "").charAt(0).toUpperCase(); return "SABCD".indexOf(l) > -1 ? l : "D"; }
   function gradeFor(g) { var k = $("tierFor").value; return k === "focus" ? g.tier : (g.grades || {})[k]; }
+  /* mean tier rank over the four content vectors: breaks ties between two builds of one tier */
+  function breadth(g) {
+    var v = ["speedfarming", "bossing", "pushing", "overall"].map(function (k) { return tierRank((g.grades || {})[k]); }).filter(function (r) { return r < 99; });
+    return v.length ? v.reduce(function (a, b) { return a + b; }, 0) / v.length : 99;
+  }
+  function patchKey(p) {
+    var n = (String(p || "").split("(")[0].match(/\d+/g) || []).map(Number);
+    while (n.length < 4) n.push(0);
+    n.push(/pre/i.test(String(p || "")) ? 0 : 1);
+    return n;
+  }
+  function cmpArr(a, b) { for (var i = 0; i < Math.max(a.length, b.length); i++) { var d = (a[i] || 0) - (b[i] || 0); if (d) return d; } return 0; }
+  /* newest version first: season, then patch, then research date */
+  function cmpVersion(a, b) {
+    return ((b.season_number || 0) - (a.season_number || 0)) || cmpArr(patchKey(b.patch), patchKey(a.patch)) || String(b.updated).localeCompare(String(a.updated));
+  }
+  function byId(id) {
+    var all = (state.index.guides || []).concat(state.index.history || []);
+    for (var i = 0; i < all.length; i++) if (all[i].id === id) return all[i];
+    return null;
+  }
+  /* merge_candidates: a live guide that looks like an older version of another one */
+  function newerOf(g) {
+    var c = (state.index.merge_candidates || []).filter(function (m) { return m.older === g.id && !m.same_version; })[0];
+    return c ? byId(c.newer) : null;
+  }
 
   /* ---------------- filters ---------------- */
   function chip(label, pressed, color, onClick) {
@@ -164,7 +190,7 @@
     }
     if ($("curOnly").checked && !isCurrent(g)) return false;
     if (words.length) {
-      var hay = [g.build_name, g["class"], g.archetype, g.purpose, g.tagline, g.ai_crafted ? "ai-crafted ai off-meta offmeta theorycraft" : "meta", (g.types || []).join(" "), (g.keywords || []).join(" "), g.season].join(" ").toLowerCase();
+      var hay = [g.build_name, g["class"], g.archetype, g.purpose, g.tagline, g.ai_crafted ? "ai-crafted ai off-meta offmeta theorycraft" : "meta", (g.types || []).join(" "), (g.keywords || []).join(" "), g.season, (g.versions || []).map(function (v) { return v.build_name; }).join(" ")].join(" ").toLowerCase();
       if (!words.every(function (w) { return hay.indexOf(w) > -1; })) return false;
     }
     return true;
@@ -178,21 +204,41 @@
   function render() {
     if (!state.index) return;
     var words = $("q").value.toLowerCase().split(/\s+/).filter(Boolean);
-    var list = (state.index.guides || []).filter(function (g) { return matches(g, words); });
+    var pool = (state.index.guides || []).concat($("showOld").checked ? (state.index.history || []) : []);
+    var list = pool.filter(function (g) { return matches(g, words); });
     var sort = $("sort").value;
+    var tier = function (a, b) { return tierRank(gradeFor(a)) - tierRank(gradeFor(b)) || breadth(a) - breadth(b); };
+    var name = function (a, b) { return a.build_name.localeCompare(b.build_name); };
+    /* sinks: demo guides, then older merged versions, then last season's builds */
+    var sink = function (g) { return (g.demo ? 4 : 0) + (g.superseded_by ? 2 : 0) + (isCurrent(g) ? 0 : 1); };
     list.sort(function (a, b) {
-      if (sort === "updated") return String(b.updated).localeCompare(String(a.updated));
-      if (sort === "class") return a["class"].localeCompare(b["class"]) || tierRank(gradeFor(a)) - tierRank(gradeFor(b));
-      if (sort === "name") return a.build_name.localeCompare(b.build_name);
-      return tierRank(gradeFor(a)) - tierRank(gradeFor(b)) || String(b.updated).localeCompare(String(a.updated));
+      if (sort === "updated") return String(b.updated).localeCompare(String(a.updated)) || name(a, b);
+      if (sort === "season") return cmpVersion(a, b) || tier(a, b) || name(a, b);
+      if (sort === "class") return a["class"].localeCompare(b["class"]) || sink(a) - sink(b) || tier(a, b) || name(a, b);
+      if (sort === "name") return name(a, b) || cmpVersion(a, b);
+      if (sort === "tier") return tier(a, b) || cmpVersion(a, b) || name(a, b);
+      /* Recommended: current, real builds first; then tier for the chosen content; then how
+         well it does everywhere else; then the newest research. */
+      return sink(a) - sink(b) || tier(a, b) || cmpVersion(a, b) || name(a, b);
     });
     var total = (state.index.guides || []).length;
-    $("count").textContent = list.length + " of " + total + " build" + (total === 1 ? "" : "s");
+    var older = (state.index.history || []).length;
+    $("count").textContent = list.length + " of " + pool.length + " build" + (pool.length === 1 ? "" : "s") + (older && !$("showOld").checked ? " · " + older + " older version" + (older === 1 ? "" : "s") + " hidden" : "");
     var grid = $("grid");
     if (!list.length) {
       grid.innerHTML = '<div class="empty">' + (total ? "No builds match these filters." : "No guides in the repository yet.") + "</div>";
     } else {
-      grid.innerHTML = list.map(cardHtml).join("");
+      var groupBy = sort === "class" ? function (g) { return g["class"]; } : sort === "season" ? function (g) { return g.season_number ? "Season " + g.season_number : "Unknown season"; } : null;
+      var last = null, html = "";
+      list.forEach(function (g) {
+        if (groupBy && groupBy(g) !== last) {
+          last = groupBy(g);
+          var n = list.filter(function (x) { return groupBy(x) === last; }).length;
+          html += '<h2 class="ghead">' + esc(last) + " <small>" + n + " build" + (n === 1 ? "" : "s") + "</small></h2>";
+        }
+        html += cardHtml(g);
+      });
+      grid.innerHTML = html;
     }
     var src = { live: "", cache: "Offline: showing guides saved on this device.", bundled: "Offline: showing guides bundled with the app." }[state.source] || "";
     status(src);
@@ -208,7 +254,18 @@
     }).join("");
     if (g.ai_crafted) tags += '<span class="tag ai" title="Derived by the theorycraft engine from game data, not from a meta guide">AI-crafted · Off-meta</span>';
     if (g.demo) tags += '<span class="tag warn">Demo</span>';
-    if (outdated) tags += '<span class="tag warn">Outdated: S' + esc(g.season_number) + "</span>";
+    if (g.superseded_by) {
+      var cur = byId(g.superseded_by);
+      tags += '<span class="tag old link" data-open="' + esc(g.superseded_by) + '" title="Merged into a newer version of this build. Open the current guide.">Older version · current: ' + esc(cur ? cur.build_name : g.superseded_by) + " ▶</span>";
+    } else if (outdated) tags += '<span class="tag warn">Outdated: S' + esc(g.season_number) + "</span>";
+    var nv = !g.superseded_by && newerOf(g);
+    if (nv) tags += '<span class="tag warn link" data-open="' + esc(nv.id) + '" title="Looks like an older version of a newer build (same skills and items). Open the newer one.">Newer version: ' + esc(nv.build_name) + " ▶</span>";
+    var vers = g.versions || [];
+    if (vers.length || g.changelog_count) {
+      var n = vers.length || g.changelog_count;
+      var tip = "Change log: " + (g.last_change || "") + (vers.length ? "\nOlder versions: " + vers.map(function (v) { return v.version; }).join("; ") : "");
+      tags += '<span class="tag ver" data-open="' + esc(g.id) + '" data-page="changelog" title="' + esc(tip) + '">📜 ' + n + " older version" + (n === 1 ? "" : "s") + "</span>";
+    }
     var grades = [["speedfarming", "Farm"], ["bossing", "Boss"], ["pushing", "Push"], ["overall", "Overall"]].map(function (k) {
       var v = (g.grades || {})[k[0]] || "–";
       return "<div>" + k[1] + '<b style="color:var(--tier-' + tierLetter(v) + ')">' + esc(v) + "</b></div>";
@@ -217,7 +274,7 @@
     var emblem = '<div class="emb" aria-hidden="true">' +
       (c.portrait_url ? '<img src="' + esc(c.portrait_url) + '" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()">' :
         known ? '<i style="--ico:url(\'icons/' + esc(String(g["class"]).toLowerCase()) + '.png\')"></i>' : crestSvg(c.crest)) + "</div>";
-    return '<button class="card" type="button" data-id="' + esc(g.id) + '" style="--c:' + esc(c.color) + ";--c2:" + esc(c.color2 || "#222") + '">' +
+    return '<button class="card' + (g.superseded_by ? " archived" : "") + '" type="button" data-id="' + esc(g.id) + '" style="--c:' + esc(c.color) + ";--c2:" + esc(c.color2 || "#222") + '">' +
       '<div class="banner">' + emblem + '<div class="bt"><div class="cls">' + esc(g["class"]) + (g.archetype ? " · " + esc(g.archetype) : "") + "</div><h3>" + esc(g.build_name) + "</h3></div>" +
       '<div class="tierbadge" style="--tc:var(--tier-' + tierLetter(gr) + ')" title="Tier for the selected content"><small>Tier</small><span>' + esc(gr) + "</span></div></div>" +
       '<div class="body"><div class="tags">' + tags + "</div>" +
@@ -227,8 +284,10 @@
   }
 
   /* ---------------- viewer ---------------- */
-  function openGuide(id, push) {
-    var g = (state.index.guides || []).filter(function (x) { return x.id === id; })[0];
+  var pendingPage = null;
+  function openGuide(id, push, pageId) {
+    var g = byId(id);
+    pendingPage = pageId || null;
     if (!g) { status("That guide is not in the index yet."); return; }
     $("vtitle").textContent = g.build_name + " · " + g["class"];
     $("openWeb").href = "https://github.com/" + cfg.repo + "/blob/" + (cfg.ref === "HEAD" ? "HEAD" : cfg.ref) + "/" + g.path;
@@ -250,7 +309,10 @@
   window.addEventListener("message", function (e) {
     var d = e.data || {};
     if (d.type === "sb-open-guide" && d.id) openGuide(d.id);
-    if (d.type === "sb-guide-ready" && $("vseason")) $("vseason").textContent = d.season || "";
+    if (d.type === "sb-guide-ready") {
+      if ($("vseason")) $("vseason").textContent = d.season || "";
+      if (pendingPage) { toGuide({ type: "sb-cmd", cmd: "goto", page: pendingPage }); pendingPage = null; }
+    }
   });
   window.addEventListener("popstate", function (e) {
     if (e.state && e.state.guide) openGuide(e.state.guide, false); else closeGuide();
@@ -258,7 +320,11 @@
 
   /* ---------------- wiring ---------------- */
   function applyTheme() { document.documentElement.setAttribute("data-theme", cfg.theme === "light" ? "light" : "dark"); }
-  $("grid").addEventListener("click", function (e) { var c = e.target.closest(".card"); if (c) openGuide(c.getAttribute("data-id")); });
+  $("grid").addEventListener("click", function (e) {
+    var t = e.target.closest("[data-open]");
+    if (t) { e.stopPropagation(); openGuide(t.getAttribute("data-open"), true, t.getAttribute("data-page")); return; }
+    var c = e.target.closest(".card"); if (c) openGuide(c.getAttribute("data-id"));
+  });
   /* Navigation bar: Home closes the guide, Back/Forward walk the browser history (which
      includes chapter changes inside the guide), Index and Theme are sent to the guide. */
   function toGuide(msg) { try { $("frame").contentWindow.postMessage(msg, "*"); } catch (e) {} }
@@ -279,11 +345,14 @@
   };
   }
   $("q").addEventListener("input", render);
-  $("sort").onchange = render;
+  $("sort").value = cfg.sort || "best";
+  if (!$("sort").value) $("sort").value = "best";
+  $("sort").onchange = function () { cfg.sort = $("sort").value; saveCfg(); render(); };
+  $("showOld").onchange = render;
   $("tierFor").onchange = render;
   $("curOnly").onchange = render;
   $("clearBtn").onclick = function () {
-    state.f.cls.clear(); state.f.type.clear(); state.f.tier.clear(); state.f.origin.clear(); $("q").value = ""; $("curOnly").checked = false;
+    state.f.cls.clear(); state.f.type.clear(); state.f.tier.clear(); state.f.origin.clear(); $("q").value = ""; $("curOnly").checked = false; $("showOld").checked = false;
     buildFilters(); render();
   };
   $("refreshBtn").onclick = refresh;

@@ -168,9 +168,60 @@ page read like a real guide.
 | VIII | Leveling & Progression | `progression` |
 | IX | Endgame Transition | `transition` |
 | X | Variants & Swaps | `variants` |
-| XI | Sources & Notes | `sources`, `confidence_notes` |
+| XI | Change Log | `changelog` (written by `scripts/lineage.py merge`) |
+| XII | Sources & Notes | `sources`, `confidence_notes` |
 
 Each card title becomes a clickable sub-entry in the sidebar index for its page.
+
+## Versions and change log
+
+One build should be one card in the app. When a guide is an older version of another
+(same class, same purpose, same origin: meta or AI-crafted; mostly the same skills, items
+and paragon; older season, patch or research date), fold it in instead of keeping two
+cards or deleting the old one:
+
+```bash
+python skill/scripts/lineage.py candidates                 # pairs scoring >= 0.70 (--all: >= 0.50)
+python skill/scripts/lineage.py diff OLD_ID NEW_ID         # preview what changed
+python skill/scripts/lineage.py merge OLD_ID NEW_ID --note "Why it changed"   # --note may repeat
+python skill/scripts/lineage.py unmerge OLD_ID             # undo
+```
+
+`merge` never deletes anything. It sets `meta.superseded_by` on the old guide (it still
+renders, shows an "Older version" banner and opens from the change log) and adds an entry
+to the current guide's `changelog`, newest first. The old guide's own change log is carried
+over, and anything that pointed at the old guide now points at the current one.
+
+```json
+"changelog": [{
+  "guide": "rogue/dance-of-knives-rogue-overall-s15",
+  "from": "Season 15 · 2.5.0 · 2026-09-20",
+  "to": "Season 16 · 3.3.0 · 2026-11-30",
+  "season_number": 15, "patch": "2.5.0", "updated": "2026-09-20",
+  "build_name": "Dance of Knives Rogue",
+  "summary": "Season 15 → 16; 2 skill changes; glyph swaps; Overall A → S ▲",
+  "changes": {
+    "skills":  {"added": ["Shadow Clone"], "removed": ["Shadow Step"]},
+    "uniques": {"added": [], "removed": []},
+    "aspects": {"added": [], "removed": []},
+    "paragon": {"added": [], "removed": [], "glyphs": [{"board": "Exploit Weakness", "from": "Exploit", "to": "Tracker"}]},
+    "grades":  {"overall": ["A", "S"]},
+    "stats":   {"from": ["..."], "to": ["..."]},
+    "meta":    {"budget": ["old", "new"]}
+  },
+  "notes": ["Hand-written: why it changed."],
+  "similarity": 0.82
+}]
+```
+
+Similarity is a weighted overlap (Jaccard) of the skill bar (40%), uniques (20%), aspects
+(15%), name and archetype words (15%) and paragon legendary nodes and glyphs (10%); a
+feature neither guide lists is left out of the average. Class, purpose and meta/AI origin
+must match, demo guides never match, and a Leveling guide is never a duplicate of the
+endgame build it hands off to. `render_build.py` prints a NOTE for every candidate and
+lists them in `index.json` as `merge_candidates`; the app tags the older card with a link
+to the newer one until it is merged. Merged guides move from `guides` to `history` in
+`index.json`, and their current guide gets `versions`, `changelog_count` and `last_change`.
 
 
 ## Paragon map data

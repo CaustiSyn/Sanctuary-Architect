@@ -73,6 +73,14 @@ select{background:var(--panel);border:1px solid var(--border-strong);padding:8px
 .tag.focus{border-color:var(--gold);color:var(--gold-bright)}
 .tag.warn{border-color:var(--accent);color:var(--accent)}
 .tag.ai{border-color:#4b8fbf;color:#7cc4f2}
+.tag.ver{border-color:var(--gold);color:var(--gold-bright);cursor:pointer}
+.tag.ver:hover,.tag.link:hover{background:var(--accent-soft)}
+.tag.link{cursor:pointer;border-style:dashed}
+.tag.old{border-color:var(--muted);color:var(--muted)}
+.card.archived{opacity:.72}
+.card.archived:hover{opacity:1}
+.ghead{grid-column:1/-1;display:flex;align-items:baseline;gap:10px;margin:10px 0 -4px;padding-bottom:4px;border-bottom:1px solid var(--border);font-family:var(--font-head);letter-spacing:.08em;color:var(--gold)}
+.ghead small{color:var(--muted);font-size:12px;letter-spacing:.04em}
 .tagline{font-size:14px;color:var(--muted);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .grades{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:auto;border-top:1px solid var(--border);padding-top:8px}
 .grades div{text-align:center;font-size:10px;font-family:var(--font-head);letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
