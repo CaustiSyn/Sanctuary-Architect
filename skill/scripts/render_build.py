@@ -224,11 +224,11 @@ def icon_payload(data):
             out["runes"][name] = _uri(rel)
     types = load_json(ASPECT_TYPES).get("types", {}) if ASPECT_TYPES.exists() else {}
     names = set(re.findall(r"\{l:([^{}]+)\}", blob)) | {a.get("name") for a in (data.get("gear") or {}).get("aspects") or [] if a.get("name")}
-    for n in names:
+    for n in sorted(names):
         t = types.get(_norm_aspect(n))
         if t:
             out["aspects"][n] = t
-    for t in set(out["aspects"].values()):
+    for t in sorted(set(out["aspects"].values())):
         out["aspect_types"][t] = _uri(m.get("aspect_types", {}).get(t, ""))
     return out
 
