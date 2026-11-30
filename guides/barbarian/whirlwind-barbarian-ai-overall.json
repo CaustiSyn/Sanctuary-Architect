@@ -1,0 +1,947 @@
+{
+  "meta": {
+    "class": "Barbarian",
+    "build_name": "Whirlwind Barbarian (AI theorycraft)",
+    "archetype": "AI-crafted · Whirlwind",
+    "purpose": "Overall",
+    "season": "Season 16: Season of Tyrael's Gambit",
+    "season_number": 16,
+    "patch": "3.3.0",
+    "updated": "2026-11-30",
+    "difficulty": "Theorycraft",
+    "budget": "Mythic: The Grandfather",
+    "tagline": "Off-meta channelled Fire Whirlwind: B overall, B+ farming and Pit, weak on bosses.",
+    "also_good_for": [
+      "Speedfarming",
+      "Endgame Push"
+    ],
+    "ai_crafted": true,
+    "theorycraft": {
+      "engine": "1.0",
+      "assumptions": "2026.11.30",
+      "gamedata_patch": "3.2.4.74043",
+      "objective": "overall",
+      "scores": {
+        "speedfarming": {
+          "ratio": 0.6352,
+          "vs_meta": null,
+          "vs_meta_guide": null,
+          "grade": "B+"
+        },
+        "bossing": {
+          "ratio": 0.4041,
+          "vs_meta": null,
+          "vs_meta_guide": null,
+          "grade": "C"
+        },
+        "pushing": {
+          "ratio": 0.6764,
+          "vs_meta": null,
+          "vs_meta_guide": null,
+          "grade": "B+"
+        },
+        "overall": {
+          "ratio": 0.5694,
+          "vs_meta": null,
+          "vs_meta_guide": null,
+          "grade": "B"
+        }
+      },
+      "reference": {
+        "speedfarming": "searched: Upheaval",
+        "bossing": "searched: Upheaval",
+        "pushing": "searched: Death Blow",
+        "overall": "searched: Upheaval"
+      },
+      "meta_reference": {},
+      "meta_skill": {},
+      "novelty": null,
+      "picks": {
+        "class": "Barbarian",
+        "main_skill": "Whirlwind",
+        "bar": [
+          "Whirlwind",
+          "Lunging Strike",
+          "Ground Stomp",
+          "Rallying Cry",
+          "Iron Skin",
+          "Challenging Shout"
+        ],
+        "mods": [
+          "Bursting",
+          "Movement Speed",
+          "Cost Damage Bonus",
+          "Weaken"
+        ],
+        "aspects": [
+          "Aspect of Channeling",
+          "Aspect of the Iron Warrior",
+          "Accelerating Aspect",
+          "Aspect of Elemental Fate",
+          "Smiting Aspect",
+          "Edgemaster's Aspect",
+          "Irrepressible Aspect"
+        ],
+        "uniques": [
+          "Bane of Ahjad-Den",
+          "The Grandfather",
+          "Tuskhelm of Joritz the Mighty",
+          "Stone of Jordan",
+          "Nomad's Longing Heart"
+        ],
+        "tempers": [
+          "Damage Generic LuckHit Vulnerable",
+          "Damage Generic LuckHit Vulnerable BarbRogue",
+          "Damage Generic to Vulnerable",
+          "Generic CritChance",
+          "Generic CritChance BarbRogue",
+          "Damage BarbRogue WithDualWield"
+        ],
+        "paragon_boards": [
+          "Warbringer",
+          "Blood Rage",
+          "Flawless Technique",
+          "Weapons Master"
+        ],
+        "glyphs": [
+          "Challenger",
+          "Imbiber"
+        ],
+        "stage": "endgame",
+        "level": 60
+      }
+    },
+    "slug": "whirlwind-barbarian-ai-overall"
+  },
+  "tiers": {
+    "speedfarming": {
+      "grade": "B+",
+      "note": "64% of the best build found",
+      "reason": "Model score 0.64x the reference (searched: Upheaval). Hits ~7 enemies per cast, 1.86 casts/s, toughness index 117k, mobility 1.77."
+    },
+    "bossing": {
+      "grade": "C",
+      "note": "40% of the best build found",
+      "reason": "Model score 0.40x the reference (searched: Upheaval). Hits ~1 enemies per cast, 1.83 casts/s, toughness index 117k, mobility 1.77."
+    },
+    "pushing": {
+      "grade": "B+",
+      "note": "68% of the best build found",
+      "reason": "Model score 0.68x the reference (searched: Death Blow). Hits ~6 enemies per cast, 1.83 casts/s, toughness index 117k, mobility 1.77."
+    },
+    "overall": {
+      "grade": "B",
+      "note": "57% of the best build found",
+      "reason": "Model score 0.57x the reference (searched: Upheaval)."
+    }
+  },
+  "overview": {
+    "summary": "**AI-crafted, off-meta.** Built by the Sanctuary Architect theorycraft engine from Diablo IV game data, not copied from a meta guide, then hand-checked for tooltip misreads (see Sources & Notes).\n\n{s:Whirlwind} with the Bursting modifier turns into a moving Fire explosion. Damage comes from multipliers that only work while you keep channelling: {l:Aspect of Channeling}, {u:Bane of Ahjad-Den}'s Mighty Throws and Cost Damage Bonus. {m:The Grandfather} adds critical damage on top. In the model it stacks about ×31 of multipliers over 385% additive damage at 60% Critical Strike Chance.\n\n**The honest verdict:** after corrections, Whirlwind scores 57% of the best Barbarian build the engine found (Upheaval). It is a fun, smooth speedfarmer and a decent pusher, but a weak boss killer. Test it at a low Pit tier before investing Masterworking materials.",
+    "core_mechanic": "Never stop channelling {s:Whirlwind}: {l:Aspect of Channeling} (×70%) and {u:Bane of Ahjad-Den} only pay out mid-channel, and Fury comes from movement ({s:Rallying Cry}), pulls ({s:Ground Stomp}) and taking hits ({s:Challenging Shout}).",
+    "playstyle": "Cast your shouts, pull the pack with Ground Stomp, then hold Whirlwind and steer through everything. Lunging Strike is only a Fury refill. Fluid and low-APM, with no cooldown juggling during the spin.",
+    "key_items": [
+      "{u:Bane of Ahjad-Den}: +49% Overall score",
+      "{m:The Grandfather}: +46% Overall score",
+      "{l:Aspect of Channeling}: +39% Overall score",
+      "{s:Cost Damage Bonus}: +23% Overall score",
+      "{u:Tuskhelm of Joritz the Mighty}: +17% Overall score",
+      "{g:Warbringer}: +16% Overall score"
+    ],
+    "strengths": [
+      "Constant movement while dealing damage: fast Helltides and Nightmare Dungeons.",
+      "Fire conversion lines up {u:Stone of Jordan} and {l:Aspect of Elemental Fate} without extra gear.",
+      "Fury sustain is built from movement and hits, so it scales with pack density."
+    ],
+    "weaknesses": [
+      "Bossing is weak (C): one target means fewer Fury refills and no pack-wide damage.",
+      "Breaking the channel drops your biggest multipliers; stuns or getting body-blocked hurt.",
+      "Needs {m:The Grandfather} (Mythic) and {u:Bane of Ahjad-Den} to come online.",
+      "Engine data is Season 15 (3.2.4); recheck the grades once 3.3.0 data publishes."
+    ]
+  },
+  "skills": {
+    "bar": [
+      {
+        "slot": "LMB",
+        "name": "Lunging Strike",
+        "note": "Generator; Berserking on crit (Tuskhelm)"
+      },
+      {
+        "slot": "RMB",
+        "name": "Whirlwind",
+        "note": "Main damage, channel"
+      },
+      {
+        "slot": "1",
+        "name": "Ground Stomp",
+        "note": "Pull + 30 Fury"
+      },
+      {
+        "slot": "2",
+        "name": "Rallying Cry",
+        "note": "Fury per metre travelled"
+      },
+      {
+        "slot": "3",
+        "name": "Iron Skin",
+        "note": "Unstoppable + 40% DR (Iron Warrior)"
+      },
+      {
+        "slot": "4",
+        "name": "Challenging Shout",
+        "note": "DR + Fury when hit"
+      }
+    ],
+    "allocation": [
+      {
+        "order": 1,
+        "skill": "Whirlwind",
+        "points": "max",
+        "modifiers": "Bursting / Movement Speed / Cost Damage Bonus",
+        "note": "Engine picks. Bursting converts to Fire, which Stone of Jordan and Elemental Fate both reward."
+      },
+      {
+        "order": 2,
+        "skill": "Rallying Cry",
+        "points": "1+",
+        "modifiers": "Booming / Fortify / Fury Gain",
+        "note": "Hand pick: Fury Gain restores 2 Fury per 3 m travelled, and Whirlwind never stops moving."
+      },
+      {
+        "order": 3,
+        "skill": "Ground Stomp",
+        "points": "1+",
+        "modifiers": "Enhanced Ground Stomp / Fury Generation / Size Bonus",
+        "note": "Hand pick: pulls the pack into your spin and returns 30 Fury."
+      },
+      {
+        "order": 4,
+        "skill": "Challenging Shout",
+        "points": "1+",
+        "modifiers": "Bawl / Weaken / Fury Generation",
+        "note": "Hand pick: 3 Fury every time you are hit while it is up."
+      },
+      {
+        "order": 5,
+        "skill": "Iron Skin",
+        "points": "1+",
+        "modifiers": "Enhanced Iron Skin / Movement Speed / Maximum Life",
+        "note": "Hand pick: Aspect of the Iron Warrior already adds Unstoppable, so take the bigger barrier."
+      },
+      {
+        "order": 6,
+        "skill": "Lunging Strike",
+        "points": "1",
+        "modifiers": "Enhanced Lunging Strike / Range / Fury Generation / Berserking",
+        "note": "Hand pick: the Berserking upgrade is the second Berserking source Tuskhelm needs."
+      }
+    ],
+    "rotation": [
+      {
+        "action": "Cast {s:Rallying Cry} as you move into the next pack",
+        "detail": "Fury Gain pays out per metre, so cast it while travelling and the channel starts on a full bar."
+      },
+      {
+        "action": "{s:Iron Skin} before engaging dense or elite packs",
+        "detail": "{l:Aspect of the Iron Warrior} makes it Unstoppable with 40% Damage Reduction, the build's main defensive window."
+      },
+      {
+        "action": "{s:Ground Stomp} in the middle of the pack",
+        "detail": "Pulls enemies in so every spin tick hits the whole pack, and returns 30 Fury."
+      },
+      {
+        "action": "{s:Challenging Shout} when the pack closes in",
+        "detail": "Taunts the pack onto you; with Fury Generation, every hit you take refills Fury."
+      },
+      {
+        "action": "Channel {s:Whirlwind} and do not let go",
+        "detail": "{l:Aspect of Channeling} (×70%) and {u:Bane of Ahjad-Den}'s Mighty Throws only work while the channel is unbroken. Steer through the pack, don't stop."
+      },
+      {
+        "action": "Tap {s:Lunging Strike} only when Fury runs dry",
+        "detail": "One lunge restarts Fury and can crit for Berserking. Go straight back into the spin."
+      }
+    ],
+    "rotation_boss": [
+      {
+        "action": "Pre-cast {s:Rallying Cry} and run in",
+        "detail": "Arrive with full Fury; the boss fight has no pack to refill from."
+      },
+      {
+        "action": "{s:Iron Skin}, then {s:Challenging Shout} on the boss",
+        "detail": "Defences up before the first big hit; Shout's Fury-on-hit sustains the channel."
+      },
+      {
+        "action": "Spin in small circles through the boss's hitbox",
+        "detail": "Keep the channel alive for Aspect of Channeling; single-target damage is this build's weak point (C grade), so uptime is everything."
+      },
+      {
+        "action": "{s:Lunging Strike} to refill Fury and fish for Berserking",
+        "detail": "Keeps {u:Tuskhelm of Joritz the Mighty}'s ×50% up when Blood Rage has no kills to proc from."
+      }
+    ]
+  },
+  "paragon": {
+    "summary": "Legendary nodes and glyphs ranked by marginal score for this build.",
+    "boards": [
+      {
+        "order": 1,
+        "board": "Starting Board",
+        "glyph": "Challenger",
+        "glyph_level": "46",
+        "legendary_node": "—",
+        "rotation": 0,
+        "allocated": [
+          "..........#..........",
+          ".........##..........",
+          ".........#...........",
+          ".........#...........",
+          ".........#.#.........",
+          ".........#.#.........",
+          ".........####........",
+          "............#........",
+          "............#........",
+          "............#........",
+          "............#........",
+          "............#........",
+          "............#........",
+          "..........###........",
+          "..........#..........",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          "....................."
+        ]
+      },
+      {
+        "order": 2,
+        "board": "Warbringer",
+        "glyph": "Imbiber",
+        "glyph_level": "46",
+        "legendary_node": "Warbringer",
+        "attach": {
+          "to": 1,
+          "dir": "N"
+        },
+        "rotation": 0,
+        "note": "For every 300 Fury you spend, gain 2% of your Maximum Life (#) as Fortify. Deal ×45% increased damage while Fortified.",
+        "allocated": [
+          "..........#..........",
+          "..........##.........",
+          "...........#.........",
+          "...........#.........",
+          "...........#.........",
+          "...........#.........",
+          "...........#.........",
+          "..........##.........",
+          "..........#..........",
+          "..........#..........",
+          "..........####.......",
+          "..........#..##......",
+          "........###...#......",
+          "..............#......",
+          ".............##......",
+          "..########...#.......",
+          ".....#...#.###.......",
+          ".....#...###.........",
+          ".....#....#..........",
+          "..........#..........",
+          "..........#.........."
+        ]
+      },
+      {
+        "order": 3,
+        "board": "Blood Rage",
+        "glyph": "",
+        "glyph_level": "46",
+        "legendary_node": "Blood Rage",
+        "attach": {
+          "to": 2,
+          "dir": "N"
+        },
+        "rotation": 0,
+        "note": "Killing an enemy affected by a Damage Over Time effect has #% chance to grant Berserking for 5 seconds. Your damage is increased by ×45% while Berserking.",
+        "allocated": [
+          "..........#..........",
+          "..........##.........",
+          "...........##........",
+          "............#........",
+          "............#........",
+          "............#........",
+          "........#####........",
+          "........#...#........",
+          "........#...#........",
+          "........##..#........",
+          "............#........",
+          "............#........",
+          ".........####........",
+          "...........#.........",
+          "...........#.........",
+          "...........#.........",
+          "..........##.........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#.........."
+        ]
+      },
+      {
+        "order": 4,
+        "board": "Flawless Technique",
+        "glyph": "",
+        "glyph_level": "46",
+        "legendary_node": "Flawless Technique",
+        "attach": {
+          "to": 3,
+          "dir": "N"
+        },
+        "rotation": 0,
+        "note": "Consecutive attacking with the same weapon increases your Critical Strike chance by +5% and Critical Strike Damage by ×45% for 4 seconds.",
+        "allocated": [
+          "..........#..........",
+          "..........#####......",
+          "..............#......",
+          "..............#......",
+          "..............#......",
+          ".............#####...",
+          "..........####...#...",
+          "...............###...",
+          "............####.....",
+          "...........##........",
+          "...........#.........",
+          "...........#.........",
+          "..........##.........",
+          "...........#.........",
+          "...........#.........",
+          "...........#.........",
+          "...........#.........",
+          "..........##.........",
+          "..........#..........",
+          "..........#..........",
+          "..........#.........."
+        ]
+      },
+      {
+        "order": 5,
+        "board": "Weapons Master",
+        "glyph": "",
+        "glyph_level": "46",
+        "legendary_node": "Weapons Master",
+        "attach": {
+          "to": 4,
+          "dir": "N"
+        },
+        "rotation": 0,
+        "note": "Swapping weapons grants you 4 Fury. You deal ×75% increased damage to Injured and Healthy enemies.",
+        "allocated": [
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....#####...........",
+          ".........#...........",
+          ".........#...........",
+          ".........#...........",
+          ".........###.........",
+          "...........##........",
+          "............#........",
+          "............#........",
+          "............#........",
+          "............#........",
+          "............###......",
+          "............#.##.....",
+          "............#..###...",
+          "..........###........",
+          "..........#..........",
+          "..........#.........."
+        ]
+      }
+    ],
+    "glyph_priority": [
+      "{g:Challenger}",
+      "{g:Imbiber}"
+    ]
+  },
+  "gear": {
+    "slots": [
+      {
+        "slot": "Gloves",
+        "item": "Bane of Ahjad-Den",
+        "rarity": "Unique",
+        "power": "While channeling Whirlwind, you now periodically hurl out a Mighty Throw that deals ×90% increased damage."
+      },
+      {
+        "slot": "Weapon (2H)",
+        "item": "The Grandfather",
+        "rarity": "Mythic",
+        "power": "Increases your Critical Strike Damage by ×120%."
+      },
+      {
+        "slot": "Helm",
+        "item": "Tuskhelm of Joritz the Mighty",
+        "rarity": "Unique",
+        "power": "When you gain Berserking while already Berserk, you become more enraged granting ×50% increased damage, # Fury per second, and # Cooldown Reduction."
+      },
+      {
+        "slot": "Ring",
+        "item": "Stone of Jordan",
+        "rarity": "Unique",
+        "power": "Your Resistances are each equal to your highest, and you deal # more damage of that Element."
+      },
+      {
+        "slot": "Amulet",
+        "item": "Nomad's Longing Heart",
+        "rarity": "Unique",
+        "power": "Core Skills deal ×40% increased damage, but cost ×25% more Fury. The damage is doubled against Injured and Healthy enemies."
+      },
+      {
+        "slot": "Chest",
+        "item": "Aspect of Channeling",
+        "rarity": "Legendary",
+        "power": "While channeling a Skill, all damage is increased by ×70%."
+      },
+      {
+        "slot": "Pants",
+        "item": "Aspect of the Iron Warrior",
+        "rarity": "Legendary",
+        "power": "Iron Skin grants Unstoppable, and 40% Damage Reduction."
+      },
+      {
+        "slot": "Boots",
+        "item": "Accelerating Aspect",
+        "rarity": "Legendary",
+        "power": "Critical Strikes with Core Skills increase your Attack Speed by +50% for 5 seconds."
+      },
+      {
+        "slot": "Weapon",
+        "item": "Aspect of Elemental Fate",
+        "rarity": "Legendary",
+        "power": "Gain ×60% increased damage to a set of damage types for # seconds alternating randomly between 2 sets: \nFire, Lightning, Holy, and Physical. \nCold, Poison, and Shadow.\n\nFate can favor you granting the"
+      },
+      {
+        "slot": "Weapon",
+        "item": "Smiting Aspect",
+        "rarity": "Legendary",
+        "power": "You have +30% increased Critical Strike Chance against Injured enemies. While you are Healthy, you gain +60% increased Crowd Control Duration."
+      }
+    ],
+    "aspects": [
+      {
+        "name": "Aspect of Channeling",
+        "slot": "Any",
+        "why": "While channeling a Skill, all damage is increased by ×70%. Model gain: +39% Overall."
+      },
+      {
+        "name": "Aspect of the Iron Warrior",
+        "slot": "Any",
+        "why": "Iron Skin grants Unstoppable, and 40% Damage Reduction. Model gain: +14% Overall."
+      },
+      {
+        "name": "Accelerating Aspect",
+        "slot": "Any",
+        "why": "Critical Strikes with Core Skills increase your Attack Speed by +50% for 5 seconds. Model gain: +13% Overall."
+      },
+      {
+        "name": "Aspect of Elemental Fate",
+        "slot": "Any",
+        "why": "Gain ×60% increased damage to a set of damage types for # seconds alternating randomly between 2 sets: \nFire, Lightning, Holy, and Physical. \nCold, Poison, and Shadow.\n\nFate can favor you granting the same bonus more than once, stacking up to # times. At Maximum, it's your lucky day! Model gain: +12% Overall."
+      },
+      {
+        "name": "Smiting Aspect",
+        "slot": "Any",
+        "why": "You have +30% increased Critical Strike Chance against Injured enemies. While you are Healthy, you gain +60% increased Crowd Control Duration. Model gain: +10% Overall."
+      },
+      {
+        "name": "Edgemaster's Aspect",
+        "slot": "Any",
+        "why": "Skills deal up to ×60% increased damage based on your available Primary Resource when cast, receiving the maximum benefit while you have full Primary Resource. Model gain: +12% Overall."
+      },
+      {
+        "name": "Irrepressible Aspect",
+        "slot": "Any",
+        "why": "Casting a Weapon Mastery Skill Fortifies you for 5% of your Maximum Life. Increase your Maximum Life by +45%. Model gain: +10% Overall."
+      }
+    ],
+    "uniques": [
+      {
+        "name": "Bane of Ahjad-Den",
+        "slot": "Gloves",
+        "priority": "BiS",
+        "why": "While channeling Whirlwind, you now periodically hurl out a Mighty Throw that deals ×90% increased damage. Model gain: +49% Overall."
+      },
+      {
+        "name": "The Grandfather",
+        "slot": "Weapon (2H)",
+        "priority": "Mythic",
+        "why": "Increases your Critical Strike Damage by ×120%. Model gain: +46% Overall."
+      },
+      {
+        "name": "Tuskhelm of Joritz the Mighty",
+        "slot": "Helm",
+        "priority": "BiS",
+        "why": "When you gain Berserking while already Berserk, you become more enraged granting ×50% increased damage, # Fury per second, and # Cooldown Reduction. Model gain: +17% Overall."
+      },
+      {
+        "name": "Stone of Jordan",
+        "slot": "Ring",
+        "priority": "BiS",
+        "why": "Your Resistances are each equal to your highest, and you deal # more damage of that Element. Model gain: +15% Overall."
+      },
+      {
+        "name": "Nomad's Longing Heart",
+        "slot": "Amulet",
+        "priority": "BiS",
+        "why": "Core Skills deal ×40% increased damage, but cost ×25% more Fury. The damage is doubled against Injured and Healthy enemies. Model gain: +10% Overall."
+      }
+    ]
+  },
+  "stats": {
+    "priority": [
+      {
+        "stat": "Vulnerable Damage",
+        "why": "+6% Overall score per typical roll in the model."
+      },
+      {
+        "stat": "Critical Strike Chance",
+        "why": "+4% Overall score per typical roll in the model."
+      },
+      {
+        "stat": "Damage (additive)",
+        "why": "+4% Overall score per typical roll in the model."
+      },
+      {
+        "stat": "Attack Speed",
+        "why": "+3% Overall score per typical roll in the model."
+      },
+      {
+        "stat": "Critical Strike Damage",
+        "why": "+3% Overall score per typical roll in the model."
+      },
+      {
+        "stat": "Maximum Life",
+        "why": "+3% Overall score per typical roll in the model."
+      },
+      {
+        "stat": "Damage Reduction",
+        "why": "+2% Overall score per typical roll in the model."
+      },
+      {
+        "stat": "Movement Speed",
+        "why": "+1% Overall score per typical roll in the model."
+      }
+    ],
+    "tempering": [
+      {
+        "slot": "Weapon / Gloves / Rings",
+        "manual": "Damage Generic LuckHit Vulnerable",
+        "affix": "Damage Generic LuckHit Vulnerable"
+      },
+      {
+        "slot": "Weapon / Gloves / Rings",
+        "manual": "Damage Generic LuckHit Vulnerable BarbRogue",
+        "affix": "Damage Generic LuckHit Vulnerable BarbRogue"
+      },
+      {
+        "slot": "Weapon / Gloves / Rings",
+        "manual": "Damage Generic to Vulnerable",
+        "affix": "Damage Generic to Vulnerable"
+      },
+      {
+        "slot": "Weapon / Gloves / Rings",
+        "manual": "Generic CritChance",
+        "affix": "Generic CritChance"
+      },
+      {
+        "slot": "Weapon / Gloves / Rings",
+        "manual": "Generic CritChance BarbRogue",
+        "affix": "Generic CritChance BarbRogue"
+      },
+      {
+        "slot": "Weapon / Gloves / Rings",
+        "manual": "Damage BarbRogue WithDualWield",
+        "affix": "Damage BarbRogue WithDualWield"
+      }
+    ],
+    "masterworking": "Crit the affix at the top of Stat Priority on each piece first; the model ranks them by marginal gain."
+  },
+  "seasonal": {
+    "system_name": "Tyrael's Boons (seasonal War Plans tree), Horadric Items",
+    "summary": "Season 16's seasonal systems are economy and itemisation, not a damage power the engine scores. Picks below are hand-judged for a {s:Whirlwind} build. Seasonal Blessings become a static set of five and need no choices.",
+    "sections": [
+      {
+        "title": "Tyrael's Boons: what to take",
+        "items": [
+          {
+            "name": "Trash for Treasure",
+            "why": "Unlocks the Greater Temper recipe (30 Scrolls of Restoration + 1,000 Obducite turns a Tempered Affix into a Greater Affix). Temper rolls are this build's biggest damage lever after the uniques, so take it first."
+          },
+          {
+            "name": "Scent of Gold",
+            "why": "More gold, XP, Gem Fragments and Legendary chance. {s:Whirlwind} clears fast and loots on the move, so this compounds."
+          },
+          {
+            "name": "Curious Addition / Merchant of Mystery",
+            "why": "Fill the last selections with these to target the missing uniques ({u:Bane of Ahjad-Den}, {u:Tuskhelm of Joritz the Mighty}). Unassigning costs 5,000,000 gold, so plan the four picks before spending points."
+          }
+        ]
+      },
+      {
+        "title": "Horadric Items and Talisman",
+        "items": [
+          {
+            "name": "Horadric jewellery",
+            "why": "A Horadric ring or amulet adds +1 to one Talisman set's count. The ring and amulet slots are taken by {u:Stone of Jordan} and {u:Nomad's Longing Heart}, so use a Horadric ring in the second ring slot to free a charm."
+          },
+          {
+            "name": "Horadric Seal affixes",
+            "why": "Arms of Arreat now gives Vulnerable Damage, which is this build's top stat in the model, so it is the preferred Seal affix. Berserker's Crucible now gives Elite damage."
+          }
+        ]
+      }
+    ]
+  },
+  "variants": [
+    {
+      "name": "Speedfarming pivot",
+      "purpose": "Speedfarming",
+      "swaps": [
+        "Main skill: {s:Upheaval} instead of {s:Whirlwind}",
+        "Swap {l:Aspect of Channeling} for {l:Aspect of Slaughter}",
+        "Drop {l:Aspect of the Iron Warrior}",
+        "Drop {l:Irrepressible Aspect}",
+        "Swap {u:Bane of Ahjad-Den} for {u:Hellhammer}",
+        "Add {u:Fists of Fate}",
+        "Add {u:Azurewrath}"
+      ]
+    },
+    {
+      "name": "Bossing pivot",
+      "purpose": "Bossing",
+      "swaps": [
+        "Main skill: {s:Upheaval} instead of {s:Whirlwind}",
+        "Swap {l:Aspect of Channeling} for {l:Aspect of the Relentless Armsmaster}",
+        "Swap {l:Aspect of the Iron Warrior} for {l:Aspect of Sundered Ground}",
+        "Drop {l:Irrepressible Aspect}",
+        "Swap {u:Bane of Ahjad-Den} for {u:Hellhammer}",
+        "Add {u:Fists of Fate}",
+        "Swap {g:Weapons Master} for {g:Carnage}"
+      ]
+    },
+    {
+      "name": "Pushing pivot",
+      "purpose": "Pushing",
+      "swaps": [
+        "Main skill: {s:Upheaval} instead of {s:Whirlwind}",
+        "Swap {l:Aspect of Channeling} for {l:Aspect of the Relentless Armsmaster}",
+        "Swap {l:Aspect of Elemental Fate} for {l:Aspect of Tempering Blows}",
+        "Drop {l:Smiting Aspect}",
+        "Drop {l:Edgemaster's Aspect}",
+        "Swap {u:Bane of Ahjad-Den} for {u:Hellhammer}",
+        "Swap {u:Nomad's Longing Heart} for {u:Fists of Fate}",
+        "Add {u:Soulbrand}",
+        "Add {u:Temerity}"
+      ]
+    }
+  ],
+  "tooltips": {
+    "Whirlwind": {
+      "kind": "Skill · Core",
+      "text": "Rapidly attack surrounding enemies for # damage."
+    },
+    "Lunging Strike": {
+      "kind": "Skill · Basic",
+      "text": "Lunge forward and strike an enemy, dealing # damage."
+    },
+    "Ground Stomp": {
+      "kind": "Skill · Defensive",
+      "text": "Smash the ground, dealing # damage and Stunning surrounding enemies for # seconds."
+    },
+    "Rallying Cry": {
+      "kind": "Skill · Defensive",
+      "text": "Bellow a rallying cry, increasing your Movement Speed by # for 4 seconds.  Nearby allies gain half of Rallying Cry's effects."
+    },
+    "Iron Skin": {
+      "kind": "Skill · Defensive",
+      "text": "Cooldown: # seconds"
+    },
+    "Challenging Shout": {
+      "kind": "Skill · Defensive",
+      "text": "Taunt Nearby enemies and gain # Damage Reduction for 8 seconds."
+    },
+    "Bursting": "Whirlwind also explodes for Fire damage plus Burning, and Whirlwind becomes Fire damage. The Burning feeds Blood Rage's Berserking procs.",
+    "Movement Speed": "×12% Movement Speed during Whirlwind. Small, but it keeps you moving between packs without breaking the channel.",
+    "Cost Damage Bonus": "Whirlwind deals ×40% more damage for 10 extra Fury. Worth it only with the Fury plan below.",
+    "Weaken": {
+      "kind": "Modifier · Whirlwind",
+      "text": "Critical Strikes from Whirlwind Weaken enemies for 4 seconds."
+    },
+    "Aspect of Channeling": {
+      "kind": "Aspect · Offensive",
+      "text": "While channeling a Skill, all damage is increased by ×70%."
+    },
+    "Aspect of the Iron Warrior": {
+      "kind": "Aspect · Defensive",
+      "text": "Iron Skin grants Unstoppable, and 40% Damage Reduction."
+    },
+    "Accelerating Aspect": {
+      "kind": "Aspect · Offensive",
+      "text": "Critical Strikes with Core Skills increase your Attack Speed by +50% for 5 seconds."
+    },
+    "Aspect of Elemental Fate": {
+      "kind": "Aspect · Offensive",
+      "text": "Gain ×60% increased damage to a set of damage types for # seconds alternating randomly between 2 sets:  Fire, Lightning, Holy, and Physical.  Cold, Poison, and Shadow.  Fate can favor you granting the same bonus more than once, stacking up to # times. At Maximum, it's your lucky day!"
+    },
+    "Smiting Aspect": {
+      "kind": "Aspect · Offensive",
+      "text": "You have +30% increased Critical Strike Chance against Injured enemies. While you are Healthy, you gain +60% increased Crowd Control Duration."
+    },
+    "Edgemaster's Aspect": {
+      "kind": "Aspect · Offensive",
+      "text": "Skills deal up to ×60% increased damage based on your available Primary Resource when cast, receiving the maximum benefit while you have full Primary Resource."
+    },
+    "Irrepressible Aspect": {
+      "kind": "Aspect · Defensive",
+      "text": "Casting a Weapon Mastery Skill Fortifies you for 5% of your Maximum Life. Increase your Maximum Life by +45%."
+    },
+    "Bane of Ahjad-Den": {
+      "kind": "Unique · Gloves",
+      "text": "While channeling Whirlwind, you now periodically hurl out a Mighty Throw that deals ×90% increased damage."
+    },
+    "The Grandfather": {
+      "kind": "Mythic · Weapon (2H)",
+      "text": "Increases your Critical Strike Damage by ×120%."
+    },
+    "Tuskhelm of Joritz the Mighty": {
+      "kind": "Unique · Helm",
+      "text": "When you gain Berserking while already Berserk, you become more enraged granting ×50% increased damage, # Fury per second, and # Cooldown Reduction."
+    },
+    "Stone of Jordan": {
+      "kind": "Unique · Ring",
+      "text": "Your Resistances are each equal to your highest, and you deal # more damage of that Element."
+    },
+    "Nomad's Longing Heart": {
+      "kind": "Unique · Amulet",
+      "text": "Core Skills deal ×40% increased damage, but cost ×25% more Fury. The damage is doubled against Injured and Healthy enemies."
+    },
+    "Warbringer": {
+      "kind": "Paragon legendary node",
+      "text": "For every 300 Fury you spend, gain 2% of your Maximum Life (#) as Fortify. Deal ×45% increased damage while Fortified."
+    },
+    "Blood Rage": {
+      "kind": "Paragon legendary node",
+      "text": "Killing an enemy affected by a Damage Over Time effect has #% chance to grant Berserking for 5 seconds. Your damage is increased by ×45% while Berserking."
+    },
+    "Flawless Technique": {
+      "kind": "Paragon legendary node",
+      "text": "Consecutive attacking with the same weapon increases your Critical Strike chance by +5% and Critical Strike Damage by ×45% for 4 seconds."
+    },
+    "Weapons Master": {
+      "kind": "Paragon legendary node",
+      "text": "Swapping weapons grants you 4 Fury. You deal ×75% increased damage to Injured and Healthy enemies."
+    },
+    "Challenger": {
+      "kind": "Glyph",
+      "text": "You deal ×18% increased damage to Elites."
+    },
+    "Imbiber": {
+      "kind": "Glyph",
+      "text": "You gain ×5% increased damage and +0% increased Potion Healing for each missing Healing Potion, up to ×20% each."
+    },
+    "Aspect of Slaughter": {
+      "kind": "Variant pick",
+      "text": "You gain +45% increased Movement Speed. Taking damage from Close enemies Slows you by 30% for 2 seconds."
+    },
+    "Hellhammer": {
+      "kind": "Variant pick",
+      "text": "Upheaval gains the Iron Burst Variant for free and deals ×75% increased damage."
+    },
+    "Fists of Fate": {
+      "kind": "Variant pick",
+      "text": "Your attacks randomly deal 1% to 300% of their normal damage."
+    },
+    "Azurewrath": {
+      "kind": "Variant pick",
+      "text": "After Freeze expires, enemies take 150% of the damage you dealt to them while Frozen."
+    },
+    "Aspect of the Relentless Armsmaster": {
+      "kind": "Variant pick",
+      "text": "Gain ×75% increased Fury Generation and 15% reduced Fury cost while all damage bonuses from the Walking Arsenal Key Passive are active."
+    },
+    "Aspect of Sundered Ground": {
+      "kind": "Variant pick",
+      "text": "Every 20 seconds, your next Upheaval cast is guaranteed to Overpower and deals ×70% increased damage. Upheaval Critical Strikes against Elites reduce this timer by 1 second."
+    },
+    "Carnage": {
+      "kind": "Variant pick",
+      "text": "Berserking now additionally grants +15% Attack Speed. You deal ×45% increased Fire and Physical damage."
+    },
+    "Aspect of Tempering Blows": {
+      "kind": "Variant pick",
+      "text": "After swapping weapons 5 times, gain 35% Damage Reduction for 10 seconds."
+    },
+    "Soulbrand": {
+      "kind": "Variant pick",
+      "text": "Your Healing Potions grant a Barrier for 100% of your Maximum Life for 1 second.\n\nYou gain 30% Damage Reduction while you have a Barrier and may drink your Healing Potion while at full Life."
+    },
+    "Temerity": {
+      "kind": "Variant pick",
+      "text": "Effects that Heal you beyond 100% Life grant you Barrier equal to 100% of the overhealed amount that lasts for 8 seconds. \n\nYou may now drink your Healing Potion while at full Life."
+    },
+    "Tyrael's Boons": "Season 16 War Plans tree: up to 4 of 6 selections across four economy paths; Trash for Treasure unlocks Greater Temper.",
+    "Greater Temper": "Season 16 recipe: upgrades an item's Tempered Affix to a Greater Affix for 30 Scrolls of Restoration and 1,000 Obducite.",
+    "Upheaval": "Barbarian Core skill that tears up the ground in front of you. The engine's top Barbarian build for Overall; Whirlwind scores 57% of it."
+  },
+  "sources": [
+    {
+      "title": "DiabloTools/d4data (Diablo IV game data)",
+      "url": "https://github.com/DiabloTools/d4data",
+      "accessed": "2026-11-30",
+      "note": "Skills, aspects, uniques, tempers, glyphs, Paragon nodes"
+    },
+    {
+      "title": "Sanctuary Architect theorycraft engine",
+      "url": "https://github.com/CaustiSyn/Sanctuary-Architect/tree/Sanctuary-Architect/tools/theorycraft",
+      "accessed": "2026-11-30",
+      "note": "Damage model and build search"
+    },
+    {
+      "title": "https://d4guides.gg/en/news/diablo-4-season-of-tyrael-s-gambit-season-16-starts-december-1",
+      "url": "https://d4guides.gg/en/news/diablo-4-season-of-tyrael-s-gambit-season-16-starts-december-1",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "https://www.duskforge.gg/d4/guides/seasons/next-season",
+      "url": "https://www.duskforge.gg/d4/guides/seasons/next-season",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Icy Veins: Diablo 4 Season 16 PTR patch notes (3.3.0)",
+      "url": "https://www.icy-veins.com/d4/news/diablo-4-season-16-ptr-patch-notes-double-swing-damage-doubled/",
+      "accessed": "2026-11-30",
+      "note": "Tyrael's Boons, Greater Temper, Barbarian changes"
+    },
+    {
+      "title": "Icy Veins: Talisman charms and Horadric Items in Season 16",
+      "url": "https://www.icy-veins.com/d4/news/supercharge-talisman-charms-with-horadric-items-in-season-16/",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "confidence_notes": [
+    "AI-crafted: picks and grades come from the Sanctuary Architect theorycraft engine (engine 1.0, assumptions 2026.11.30), not from a published guide.",
+    "Grades compare this build with the best of every build the engine searched for this class and the class's meta guides in the app; they are relative, not in-game DPS.",
+    "Conditional bonuses (while Healthy, against Elites, after casting...) use the uptimes in data/theorycraft/assumptions.json; real uptime depends on play.",
+    "Values the game computes server-side (shown as # in tooltips, e.g. glyph powers and temper rolls) use typical defaults.",
+    "The skill tree modifiers, seasonal powers and class mechanic choices beyond the main skill are not fully modelled; check them in game.",
+    "Hand corrections to the engine (tooltip misreads found with `explain`): excluded Ring of Red Furor (only triggers on non-Channeled skills; Whirlwind is Channeled), Rustbitten Dirk (a dagger, Barbarian cannot equip it), Exploiter's Aspect (parsed as always-on; it needs Unstoppable enemies), Twin Strikes (Double Swing only, was applied to other skills), Aspect of Inner Calm (needs standing still; Whirlwind moves), Squirt's Blouse (up to 50% more damage taken on a melee channeler that is hit constantly).",
+    "Aspect of Limitless Rage was excluded: Season 16 redesigns it (Fury from Basic Skills only), and the game data used here predates that change.",
+    "Game data is patch 3.2.4 (Season 15). DiabloTools/d4data had not published 3.3.0 on 2026-11-30. The 3.3.0 PTR notes list no changes to Whirlwind, Bane of Ahjad-Den, The Grandfather, Tuskhelm, Nomad's Longing Heart, Aspect of Channeling or the other picks; re-run the engine when 3.3.0 data lands.",
+    "Bane of Ahjad-Den's Mighty Throws are modelled as a ×90% Whirlwind multiplier; in game they are a separate damage source, so its real value may differ.",
+    "Tuskhelm needs a second Berserking source while already Berserk. Lunging Strike's Berserking upgrade and the Blood Rage node (Bursting's Burning counts as a damage-over-time effect) are the hand-picked sources; the engine assumes the uptime from assumptions.json.",
+    "Defensive-skill modifiers, the Fury plan and the Seasonal page are hand-picked from tooltips; the engine only chooses Whirlwind's own modifiers.",
+    "Grades: Whirlwind ranked 4th of the Barbarian skills the engine searched for Overall, behind Upheaval, Death Blow and Hammer of the Ancients. Grades are relative to the best build found (Upheaval; Death Blow for push), not in-game DPS. No Barbarian endgame meta guide is in the app yet, so there is no vs-meta ratio.",
+    "Paragon routes are computed (shortest connection to each legendary node, glyph socket and the rare nodes in glyph range), not copied from a creator's planner. Board layouts are Blizzard game data via d4data."
+  ]
+}

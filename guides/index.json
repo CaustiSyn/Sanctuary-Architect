@@ -27,7 +27,7 @@
       "https://mobalytics.gg/diablo-4"
     ]
   },
-  "count": 8,
+  "count": 10,
   "guides": [
     {
       "id": "barbarian/double-swing-barbarian-leveling",
@@ -70,6 +70,90 @@
       "transition_to": null,
       "demo": false,
       "ai_crafted": false
+    },
+    {
+      "id": "barbarian/whirlwind-barbarian-ai-leveling",
+      "path": "guides/barbarian/whirlwind-barbarian-ai-leveling.html",
+      "class": "Barbarian",
+      "build_name": "Whirlwind Barbarian Leveling (AI theorycraft)",
+      "archetype": "AI-crafted · Whirlwind",
+      "purpose": "Leveling",
+      "types": [
+        "Leveling"
+      ],
+      "tier": "B",
+      "grades": {
+        "speedfarming": "B+",
+        "bossing": "C",
+        "pushing": "B+",
+        "overall": "B"
+      },
+      "season": "Season 16: Season of Tyrael's Gambit",
+      "season_number": 16,
+      "patch": "3.3.0",
+      "updated": "2026-11-30",
+      "difficulty": "Theorycraft",
+      "budget": "Mythic: The Grandfather",
+      "tagline": "Death Blow to level 32, then Fire Whirlwind into the endgame build.",
+      "keywords": [
+        "Lunging Strike",
+        "Whirlwind",
+        "Ground Stomp",
+        "Rallying Cry",
+        "Iron Skin",
+        "Challenging Shout",
+        "Bane of Ahjad-Den",
+        "The Grandfather",
+        "Tuskhelm of Joritz the Mighty",
+        "Stone of Jordan",
+        "Nomad's Longing Heart"
+      ],
+      "transition_to": "barbarian/whirlwind-barbarian-ai-overall",
+      "demo": false,
+      "ai_crafted": true
+    },
+    {
+      "id": "barbarian/whirlwind-barbarian-ai-overall",
+      "path": "guides/barbarian/whirlwind-barbarian-ai-overall.html",
+      "class": "Barbarian",
+      "build_name": "Whirlwind Barbarian (AI theorycraft)",
+      "archetype": "AI-crafted · Whirlwind",
+      "purpose": "Overall",
+      "types": [
+        "Overall",
+        "Speedfarming",
+        "Endgame Push"
+      ],
+      "tier": "B",
+      "grades": {
+        "speedfarming": "B+",
+        "bossing": "C",
+        "pushing": "B+",
+        "overall": "B"
+      },
+      "season": "Season 16: Season of Tyrael's Gambit",
+      "season_number": 16,
+      "patch": "3.3.0",
+      "updated": "2026-11-30",
+      "difficulty": "Theorycraft",
+      "budget": "Mythic: The Grandfather",
+      "tagline": "Off-meta channelled Fire Whirlwind: B overall, B+ farming and Pit, weak on bosses.",
+      "keywords": [
+        "Lunging Strike",
+        "Whirlwind",
+        "Ground Stomp",
+        "Rallying Cry",
+        "Iron Skin",
+        "Challenging Shout",
+        "Bane of Ahjad-Den",
+        "The Grandfather",
+        "Tuskhelm of Joritz the Mighty",
+        "Stone of Jordan",
+        "Nomad's Longing Heart"
+      ],
+      "transition_to": null,
+      "demo": false,
+      "ai_crafted": true
     },
     {
       "id": "rogue/dance-of-knives-rogue-leveling",
