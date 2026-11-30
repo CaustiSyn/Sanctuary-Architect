@@ -1,0 +1,908 @@
+{
+  "meta": {
+    "class": "Rogue",
+    "build_name": "Dance of Knives Rogue Leveling",
+    "archetype": "Spin-to-Win / Poison Imbuement",
+    "purpose": "Leveling",
+    "season": "Season 16: Season of Tyrael's Gambit",
+    "season_number": 16,
+    "patch": "3.3.0 (pre-launch)",
+    "updated": "2026-11-30",
+    "difficulty": "Easy",
+    "budget": "Starter (no uniques required; Codex aspects from three dungeons)",
+    "also_good_for": [
+      "Speedfarming"
+    ],
+    "slug": "dance-of-knives-rogue-leveling",
+    "tagline": "The Season 16 starter pick on every list: {s:Dance of Knives} from level 3, Star Shards at 15, Inner Sight at 20, and the same bar carries you straight into the endgame guide. **Pre-launch guide:** Season 16 starts December 1; re-verify after launch."
+  },
+  "tiers": {
+    "speedfarming": {
+      "grade": "S",
+      "note": "Fastest Rogue leveler",
+      "reason": "Auto-aimed knives while moving, Dash between packs, no stopping to aim. d4guides and leprestore name it the best Season 16 starter."
+    },
+    "bossing": {
+      "grade": "B",
+      "note": "Campaign bosses fine, Lilith-style fights slower",
+      "reason": "Before Poison Imbuement ranks and Shadow Clone, single target is the weakest part; Combo Points from 15-20 help."
+    },
+    "pushing": {
+      "grade": "B",
+      "note": "Reaches Torment I comfortably",
+      "reason": "A leveling setup is not built to push. A Season 16 creator run reached Torment 10 on Dance of Knives before swapping builds."
+    },
+    "overall": {
+      "grade": "S",
+      "note": "Best Season 16 Rogue starter",
+      "reason": "S-tier leveling on Icy Veins (S15) and the recommended Season 16 starter on d4guides, Maxroll and Mobalytics; no 3.3.0 nerfs."
+    }
+  },
+  "overview": {
+    "summary": "Dance of Knives is the fastest way to level a Rogue in Season 16. You get {s:Dance of Knives} at level 3 and never stop using it: it is the same skill you spin with at Torment XII.\n\nEarly on, {s:Blade Shift} covers Energy. At 15 the Star Shards upgrade turns every knife into area damage and Combo Points boosts it; at 20 Inner Sight fixes Energy for good, Blade Shift leaves the bar and the build plays like the endgame version with leveling gear.\n\nThe Codex aspects come from three dungeons you can run on the way. Uniques are a bonus, not a requirement.",
+    "core_mechanic": "Spin {s:Dance of Knives} → Star Shards + Pierce and Size hit the whole pack → {s:Poison Imbuement} adds damage → {s:Dash} to the next pack.",
+    "playstyle": "Hold the spin button and walk through packs. Before level 20, tap {s:Blade Shift} when Energy runs low; after Inner Sight, just keep spinning. Use {s:Concealment} on elites and {s:Dark Shroud} whenever it is down.",
+    "key_items": [
+      "{l:Edgemaster's Aspect} (Oldstones dungeon): weapon damage boost while you have Energy",
+      "{l:Cheat's Aspect} (Luban's Rest dungeon): Damage Reduction and Movement Speed, doubled at low Life",
+      "{l:Aspect of the Protector} (Lost Archives dungeon): Barrier on elite engage",
+      "{l:Aspect of Imitated Imbuement} and {l:Aspect of Channeling} when they drop: both carry into the endgame"
+    ],
+    "strengths": [
+      "Main skill at level 3, Star Shards at 15: no dead early levels",
+      "Same skill bar as the endgame guide",
+      "Very high movement; no aiming",
+      "Codex aspects are target-farmable from three dungeons"
+    ],
+    "weaknesses": [
+      "Energy-starved from 3 to 20 without Blade Shift",
+      "Single-target bosses are slower than packs",
+      "Dark Shroud downtime hurts in early Torment"
+    ]
+  },
+  "skills": {
+    "bar": [
+      {
+        "slot": "LMB",
+        "name": "Blade Shift",
+        "note": "Energy until 20, then Shadow Clone"
+      },
+      {
+        "slot": "RMB",
+        "name": "Dance of Knives",
+        "note": "Main damage (channel)"
+      },
+      {
+        "slot": "1",
+        "name": "Dash",
+        "note": "Mobility, Weaken"
+      },
+      {
+        "slot": "2",
+        "name": "Concealment",
+        "note": "Energy, Stealth"
+      },
+      {
+        "slot": "3",
+        "name": "Dark Shroud",
+        "note": "Damage Reduction"
+      },
+      {
+        "slot": "4",
+        "name": "Poison Imbuement",
+        "note": "Damage boost from 13"
+      }
+    ],
+    "allocation": [
+      {
+        "order": 1,
+        "skill": "Blade Shift",
+        "points": "1-3 (levels 1-2)",
+        "modifiers": "Energy (5)",
+        "note": "Opens the Core tier and covers Energy until level 20. Refund at 20 once Inner Sight is picked."
+      },
+      {
+        "order": 2,
+        "skill": "Dance of Knives",
+        "points": "15",
+        "modifiers": "Energy Cost Reduction (6) / Pierce and Size (10) / Variant: Star Shards (15)",
+        "note": "Unlocked at 3. Pierce and Size at 10 massively raises AoE (Maxroll); Star Shards at 15 is the build's big spike."
+      },
+      {
+        "order": 3,
+        "skill": "Dash",
+        "points": "2-5",
+        "modifiers": "Weaken (7) / Charges and Cooldown Reduction (11) / Variant: Echo (16), Primer (34)",
+        "note": "Mobility; Echo is the placeholder until Primer is available at 34."
+      },
+      {
+        "order": 4,
+        "skill": "Concealment",
+        "points": "15",
+        "modifiers": "Energy (12) / Ferocity (17) / Variant: Calculation (20)",
+        "note": "Taken at 8. Energy refill and Stealth; max after Dance of Knives."
+      },
+      {
+        "order": 5,
+        "skill": "Dark Shroud",
+        "points": "15",
+        "modifiers": "Movement Speed (12) / Healing (17) / Variant: Overflow (20)",
+        "note": "Taken at 8. Points from Blade Shift move here at 20 (Maxroll)."
+      },
+      {
+        "order": 6,
+        "skill": "Poison Imbuement",
+        "points": "15",
+        "modifiers": "Vulnerable (18) / Energy (21) / Variant: Toxic Touch (23)",
+        "note": "Imbuement tier unlocks at 13. Shadow Imbuement (Endemic) is the d4guides alternative for packs."
+      },
+      {
+        "order": 7,
+        "skill": "Shadow Clone",
+        "points": "1",
+        "modifiers": "Weaken and Vulnerable / Variant: Relentless",
+        "note": "Replaces Blade Shift on the bar once the Ultimate tier is open and Inner Sight covers Energy."
+      }
+    ],
+    "class_mechanic": {
+      "name": "Specialization",
+      "summary": "Unlock it with the True Potential questline at level 15. Take Combo Points first, then switch to Inner Sight at 20 (Maxroll).",
+      "choices": [
+        {
+          "name": "Combo Points (15-19)",
+          "why": "Three Blade Shift casts raise Dance of Knives damage while you still need Blade Shift for Energy."
+        },
+        {
+          "name": "Inner Sight (20+)",
+          "why": "Full gauge = free skills for 4 seconds plus Crit Chance and Crit Damage. Solves Energy, so Blade Shift leaves the bar."
+        }
+      ]
+    },
+    "rotation": [
+      {
+        "action": "Cast {s:Dark Shroud}",
+        "detail": "Damage Reduction before engaging."
+      },
+      {
+        "action": "Cast {s:Poison Imbuement} (from 13)",
+        "detail": "Imbue before spinning so the first knives carry Poison."
+      },
+      {
+        "action": "{s:Dash} into the pack",
+        "detail": "Weaken softens it; restart the spin on arrival."
+      },
+      {
+        "action": "Hold {s:Dance of Knives} and circle through the pack",
+        "detail": "Star Shards and Pierce hit everything around you."
+      },
+      {
+        "action": "Tap {s:Blade Shift} or {s:Concealment} when Energy is low",
+        "detail": "Before 20, three Blade Shifts also fill Combo Points; after 20 Inner Sight handles Energy."
+      }
+    ],
+    "rotation_boss": [
+      {
+        "action": "Imbue, Dark Shroud, then spin on top of the boss",
+        "detail": "Knives at range miss single targets; stay close."
+      },
+      {
+        "action": "Cast {s:Shadow Clone} when available",
+        "detail": "Doubles damage for its duration."
+      },
+      {
+        "action": "Use Concealment for crit windows",
+        "detail": "Calculation grants Crit Chance out of Stealth."
+      }
+    ],
+    "notes": "Play on Expert or Hard at the start; raise difficulty once Star Shards and Inner Sight are online. Attack Speed raises Dance of Knives' damage, not its throw rate."
+  },
+  "paragon": {
+    "summary": "Paragon starts after the campaign levels. Rush the Legendary node on each board and ignore glyph rares until about Paragon 130. Follow the endgame board order so nothing is wasted at the transition.",
+    "boards": [
+      {
+        "order": 1,
+        "board": "Starting Board",
+        "glyph": "Versatility",
+        "legendary_node": "—",
+        "rotation": 0,
+        "note": "Socket Versatility first (Maxroll and Mobalytics glyph order).",
+        "allocated": [
+          "..........#..........",
+          ".........##..........",
+          ".........#...........",
+          ".........#...........",
+          ".........#.#.........",
+          ".........#.#.........",
+          ".........####........",
+          "............#........",
+          "............#........",
+          "............#........",
+          "............#........",
+          "............#........",
+          "............#........",
+          "..........###........",
+          "..........#..........",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          "....................."
+        ]
+      },
+      {
+        "order": 2,
+        "board": "Exploit Weakness",
+        "glyph": "Tracker",
+        "legendary_node": "Exploit Weakness",
+        "attach": {
+          "to": 1,
+          "dir": "N"
+        },
+        "rotation": 0,
+        "note": "Vulnerable damage; Poison Imbuement: Vulnerable keeps it active.",
+        "allocated": [
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          "..........####..#####",
+          "..........#..####....",
+          "........###...#......",
+          "..............#......",
+          ".............##......",
+          "..########...#.......",
+          ".....#...#.###.......",
+          ".....#...###.........",
+          ".....#....#..........",
+          "..........#..........",
+          "..........#.........."
+        ]
+      },
+      {
+        "order": 3,
+        "board": "Eldritch Bounty",
+        "glyph": "Canny",
+        "legendary_node": "Eldritch Bounty",
+        "attach": {
+          "to": 2,
+          "dir": "E"
+        },
+        "rotation": 0,
+        "note": "Imbuement board; take the Legendary node and stop until endgame.",
+        "allocated": [
+          ".....................",
+          ".....................",
+          "...............#.....",
+          "...............#.....",
+          "...............#.....",
+          ".......############..",
+          "......##.............",
+          ".######..............",
+          ".#...................",
+          ".#...................",
+          "##...................",
+          ".#...................",
+          ".#...................",
+          ".#...................",
+          ".#...................",
+          ".##.##...............",
+          "..###................",
+          ".....................",
+          ".....................",
+          ".....................",
+          "....................."
+        ]
+      }
+    ],
+    "glyph_priority": [
+      "{g:Versatility} first",
+      "{g:Bane} and {g:Efficacy} next once you reach the endgame boards",
+      "{g:Canny} and {g:Tracker} last"
+    ],
+    "node_notes": "d4guides' leveling path uses Chip/Pride and Leyrana's Instinct instead; following the endgame layout avoids a Paragon respec at 70."
+  },
+  "gear": {
+    "slots": [
+      {
+        "slot": "Helm",
+        "item": "Aspect of Disobedience",
+        "rarity": "Legendary",
+        "power": "Armor on hit, stacking.",
+        "affixes": [
+          "Maximum Life",
+          "Cooldown Reduction",
+          "Dexterity",
+          "Armor"
+        ]
+      },
+      {
+        "slot": "Chest",
+        "item": "Cheat's Aspect",
+        "rarity": "Legendary",
+        "power": "15-20% Damage Reduction and 10% Movement Speed, doubled below 50% Life.",
+        "affixes": [
+          "Maximum Life",
+          "Dexterity",
+          "Armor",
+          "Resistance to All Elements"
+        ],
+        "socket": "Runes: Bac + Que"
+      },
+      {
+        "slot": "Gloves",
+        "item": "Aspect of Accursed Touch",
+        "rarity": "Legendary",
+        "power": "Lucky Hit effect for Imbued skills; Maxroll's leveling pick.",
+        "affixes": [
+          "Attack Speed",
+          "Critical Strike Chance",
+          "Ranks to Dance of Knives",
+          "Dexterity"
+        ]
+      },
+      {
+        "slot": "Pants",
+        "item": "Aspect of the Protector",
+        "rarity": "Legendary",
+        "power": "Barrier when you damage an elite.",
+        "affixes": [
+          "Maximum Life",
+          "Dexterity",
+          "Armor"
+        ],
+        "socket": "Runes: Igni + Vex"
+      },
+      {
+        "slot": "Boots",
+        "item": "Aspect of Debilitating Toxins",
+        "rarity": "Legendary",
+        "power": "Poisoned enemies deal less damage to you.",
+        "affixes": [
+          "Movement Speed",
+          "Maximum Life",
+          "Dexterity"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "item": "Aspect of Imitated Imbuement",
+        "rarity": "Legendary",
+        "power": "Imbuement casts add Non-Physical damage; clones copy Imbuements later.",
+        "affixes": [
+          "Ranks to Core Skills",
+          "Critical Strike Chance",
+          "Attack Speed",
+          "Dexterity"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "item": "Aspect of Malice",
+        "rarity": "Legendary",
+        "power": "Damage against Vulnerable enemies.",
+        "affixes": [
+          "Critical Strike Chance",
+          "Attack Speed",
+          "Vulnerable Damage Multiplier"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "item": "Rare Ring",
+        "rarity": "Rare",
+        "power": "Best stats until a second offensive aspect drops.",
+        "affixes": [
+          "Critical Strike Chance",
+          "Attack Speed",
+          "Energy Regeneration"
+        ]
+      },
+      {
+        "slot": "Weapon 1",
+        "item": "Edgemaster's Aspect",
+        "rarity": "Legendary",
+        "power": "Bonus damage scaling with your current Energy.",
+        "affixes": [
+          "Weapon Damage",
+          "Dexterity",
+          "Vulnerable Damage Multiplier"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "item": "Highest damage dagger/sword",
+        "rarity": "Rare",
+        "power": "Swap for {u:Etna's Lost Dagger} or {u:Asheara's Khanjar} if one drops.",
+        "affixes": [
+          "Weapon Damage",
+          "Dexterity"
+        ]
+      },
+      {
+        "slot": "Ranged",
+        "item": "Aspect of Channeling",
+        "rarity": "Legendary",
+        "power": "More damage while channeling; keep it for endgame.",
+        "affixes": [
+          "Dexterity",
+          "Critical Strike Damage Multiplier"
+        ]
+      }
+    ],
+    "aspects": [
+      {
+        "name": "Edgemaster's Aspect",
+        "slot": "Weapon",
+        "why": "Codex aspect from the Oldstones dungeon (Scosglen); best early damage."
+      },
+      {
+        "name": "Cheat's Aspect",
+        "slot": "Chest",
+        "why": "Codex aspect from Luban's Rest (Scosglen); survival plus speed."
+      },
+      {
+        "name": "Aspect of the Protector",
+        "slot": "Pants",
+        "why": "Codex aspect from Lost Archives (Fractured Peaks); Barrier on elites."
+      },
+      {
+        "name": "Aspect of Channeling",
+        "slot": "Ranged Weapon",
+        "why": "Drop/salvage; always-on multiplier and an endgame keeper."
+      },
+      {
+        "name": "Aspect of Imitated Imbuement",
+        "slot": "Amulet",
+        "why": "Drop/salvage; endgame core aspect."
+      },
+      {
+        "name": "Aspect of Debilitating Toxins",
+        "slot": "Boots",
+        "why": "Damage Reduction against poisoned enemies."
+      },
+      {
+        "name": "Aspect of Accursed Touch",
+        "slot": "Gloves",
+        "why": "Maxroll's Season 16 leveling list."
+      }
+    ],
+    "uniques": [
+      {
+        "name": "Etna's Lost Dagger",
+        "slot": "Weapon",
+        "priority": "Leveling",
+        "why": "Equip on sight; core endgame unique."
+      },
+      {
+        "name": "Asheara's Khanjar",
+        "slot": "Weapon",
+        "priority": "Leveling",
+        "why": "Equip on sight; endgame dagger."
+      },
+      {
+        "name": "Death's Pavane",
+        "slot": "Pants",
+        "priority": "Leveling",
+        "why": "Direct Dance of Knives damage."
+      },
+      {
+        "name": "Penitent Greaves",
+        "slot": "Boots",
+        "priority": "Leveling",
+        "why": "Listed on Maxroll's Season 16 leveling guide."
+      }
+    ],
+    "extra_slots": [
+      {
+        "slot": "Talisman",
+        "item": "Any charms with Maximum Life / Dexterity",
+        "note": "Start collecting Spellbound Steel pieces; three equipped give +40% Maximum Life in Season 16."
+      }
+    ]
+  },
+  "stats": {
+    "priority": [
+      {
+        "stat": "Weapon Damage (melee weapons)",
+        "why": "Dance of Knives scales with your weapons; upgrade them first."
+      },
+      {
+        "stat": "Maximum Life",
+        "why": "Main defense while leveling."
+      },
+      {
+        "stat": "Dexterity",
+        "why": "Main stat."
+      },
+      {
+        "stat": "Armor / Resistance to All Elements",
+        "why": "Cheap defense."
+      },
+      {
+        "stat": "Energy Regeneration",
+        "why": "Fewer Blade Shift taps before 20."
+      },
+      {
+        "stat": "Movement Speed",
+        "why": "Leveling speed."
+      },
+      {
+        "stat": "Attack Speed / Critical Strike Chance",
+        "why": "Damage once the basics are covered."
+      }
+    ],
+    "tempering": [
+      {
+        "slot": "Weapons",
+        "manual": "Offensive",
+        "affix": "Damage over Time or Critical Strike Chance"
+      },
+      {
+        "slot": "Armor",
+        "manual": "Defensive",
+        "affix": "Maximum Life"
+      },
+      {
+        "slot": "Boots",
+        "manual": "Mobility",
+        "affix": "Movement Speed"
+      }
+    ],
+    "masterworking": "Skip masterworking while leveling; save materials for endgame items.",
+    "gems": [
+      {
+        "slot": "Weapons / Armor",
+        "gem": "Emerald",
+        "why": "Dexterity scaling."
+      },
+      {
+        "slot": "Jewelry",
+        "gem": "Diamond",
+        "why": "Resistance to All Elements."
+      }
+    ]
+  },
+  "seasonal": {
+    "system_name": "Season of Tyrael's Gambit",
+    "summary": "While leveling, the seasonal systems speed you up rather than change the build.",
+    "sections": [
+      {
+        "title": "While leveling",
+        "items": [
+          {
+            "name": "Tyrael's Boons: Scent of Gold",
+            "detail": "Spend first points here for experience, Gold and Legendary chance. Respecs cost 5,000,000 Gold per point on the PTR."
+          },
+          {
+            "name": "Spellbound Steel charms",
+            "detail": "Equip pieces as they drop; the 3-piece gives +40% Maximum Life in 3.3.0."
+          },
+          {
+            "name": "Horadric Items",
+            "detail": "Keep any Horadric amulet or rings you find; the endgame guide needs them for the second set."
+          }
+        ]
+      }
+    ]
+  },
+  "systems": {
+    "runes": [
+      {
+        "name": "Igni + Vex",
+        "recipe": "Ritual: Igni / Invocation: Vex",
+        "note": "Ranks to Dance of Knives and Poison Imbuement once you have both runes."
+      },
+      {
+        "name": "Bac + Que",
+        "recipe": "Ritual: Bac / Invocation: Que",
+        "note": "From Maxroll's Season 16 leveling list."
+      }
+    ],
+    "mercenary": {
+      "hired": "Subo (map reveal, materials) early",
+      "reinforcement": "Raheir (Bastion)",
+      "notes": "Sources disagree (d4guides lists Raheir twice in one place and Subo + Varyana in another). Subo speeds up leveling; Raheir adds safety."
+    },
+    "consumables": [
+      "Elixirs from level 10 for experience",
+      "Incense from level 45"
+    ]
+  },
+  "progression": [
+    {
+      "stage": "Opening",
+      "level_range": "1-7",
+      "focus": "Get the spin online and cover Energy.",
+      "changes": [
+        "Levels 1-2: {s:Blade Shift}",
+        "Level 3: {s:Dance of Knives}",
+        "Level 4: {s:Dash}",
+        "Level 5: Blade Shift: Energy",
+        "Level 6: Dance of Knives: Energy Cost Reduction",
+        "Level 7: Dash: Weaken"
+      ]
+    },
+    {
+      "stage": "Subterfuge",
+      "level_range": "8-14",
+      "focus": "Defense and Energy refill; first AoE spike at 10.",
+      "changes": [
+        "Level 8: {s:Concealment} and {s:Dark Shroud}",
+        "Level 10: Dance of Knives: Pierce and Size (big AoE jump)",
+        "Level 11: Dash: Charges and Cooldown Reduction",
+        "Level 12: Concealment: Energy, Dark Shroud: Movement Speed",
+        "Level 13: {s:Poison Imbuement}",
+        "Run Oldstones, Luban's Rest and Lost Archives for the Codex aspects"
+      ]
+    },
+    {
+      "stage": "Star Shards",
+      "level_range": "15-20",
+      "focus": "The build's power spike.",
+      "changes": [
+        "Level 15: Dance of Knives variant Star Shards",
+        "Level 15: finish True Potential, pick Combo Points",
+        "Level 16: Dash variant Echo (placeholder)",
+        "Level 17: Concealment: Ferocity, Dark Shroud: Healing",
+        "Level 18: Poison Imbuement: Vulnerable",
+        "Level 20: swap to Inner Sight, refund Blade Shift into Dark Shroud, take Calculation and Overflow"
+      ]
+    },
+    {
+      "stage": "Ranks",
+      "level_range": "21-34",
+      "focus": "Push ranks into the main skills.",
+      "changes": [
+        "Level 21: Poison Imbuement: Energy",
+        "Level 23: Poison Imbuement variant Toxic Touch",
+        "Add {s:Shadow Clone} when the Ultimate tier opens",
+        "Level 34: Dash variant Primer replaces Echo"
+      ]
+    },
+    {
+      "stage": "Finish",
+      "level_range": "35-70",
+      "focus": "Max ranks, collect endgame pieces.",
+      "changes": [
+        "Max Dance of Knives, Poison Imbuement, Concealment and Dark Shroud",
+        "Equip {u:Etna's Lost Dagger}, {u:Asheara's Khanjar} and any Spellbound Steel charms on sight",
+        "Start Paragon on the endgame boards",
+        "Run Nightmare Dungeons / Helltide for gear in the 50s"
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "name": "Shadow Imbuement leveling",
+      "purpose": "Leveling",
+      "swaps": [
+        "{s:Shadow Imbuement} (Endemic) instead of Poison Imbuement at 13 (d4guides)",
+        "{s:Puncture} instead of Blade Shift for the first levels"
+      ]
+    }
+  ],
+  "transition": {
+    "from": "Dance of Knives Rogue Leveling",
+    "to": {
+      "build_name": "Dance of Knives Rogue",
+      "purpose": "Overall",
+      "guide": "rogue/dance-of-knives-rogue-overall"
+    },
+    "when": "Level 70 with Torment I unlocked and your first solid legendaries. Ideally once three Spellbound Steel charms or {u:Etna's Lost Dagger} have dropped.",
+    "summary": "The endgame build keeps the same spin, the same Imbuement and five of six skills. What changes is the Specialization (Preparation once the Spellbound Steel 5-piece is on), the gear (Etna's, Asheara's, Cowl of the Nameless, Shrouded Gift) and the Talisman: Spellbound Steel 5 first, then Phoba of the Sightless through Horadric jewelry.",
+    "steps": [
+      {
+        "action": "Skill bar",
+        "detail": "Replace {s:Blade Shift} with {s:Shadow Clone} if not done yet; set Dance of Knives modifiers to Pierce and Size / Slow and Movement Speed / Star Shards."
+      },
+      {
+        "action": "Specialization",
+        "detail": "Stay on Inner Sight until the Spellbound Steel 5-piece; then switch to Preparation."
+      },
+      {
+        "action": "Gear",
+        "detail": "Move {l:Aspect of Imitated Imbuement} to a ring, add {l:Aspect of Corruption} (amulet), {l:Aspect of Malice}, {l:Aspect of Debilitating Toxins} (chest) and {l:Aspect of Disobedience} (boots)."
+      },
+      {
+        "action": "Paragon",
+        "detail": "Continue to Cheap Shot and Danse Macabre; socket Bane and Efficacy."
+      },
+      {
+        "action": "Tyrael's Boons",
+        "detail": "Move from Scent of Gold to Curious Addition for gearing."
+      }
+    ],
+    "keep": [
+      "Aspect of Channeling (crossbow)",
+      "Aspect of Imitated Imbuement",
+      "Aspect of Debilitating Toxins",
+      "Igni + Vex runes",
+      "Any Spellbound Steel charms",
+      "Starting Board, Exploit Weakness and Eldritch Bounty Paragon"
+    ],
+    "alternatives": [
+      {
+        "build_name": "Shadow Imbuement Dance of Knives",
+        "purpose": "Speedfarming",
+        "why": "d4guides' S-tier Season 16 version; even faster clear with Assassin's Stride."
+      },
+      {
+        "build_name": "Poison Penetrating Shot Rogue",
+        "purpose": "Endgame Push",
+        "why": "Maxroll Season 16 guide using the same Imbuement gear (Imitated Imbuement, Sightless + Spellbound Steel)."
+      }
+    ]
+  },
+  "tooltips": {
+    "Dance of Knives": {
+      "kind": "Skill · Core (Cutthroat)",
+      "text": "Channel to spin and throw knives while moving; carries your Imbuements."
+    },
+    "Blade Shift": {
+      "kind": "Skill · Basic",
+      "text": "Generator; Energy upgrade at 5. Leaves the bar at 20 once Inner Sight covers Energy."
+    },
+    "Dash": {
+      "kind": "Skill · Agility",
+      "text": "Gap closer; Weaken at 7, Primer at 34."
+    },
+    "Concealment": {
+      "kind": "Skill · Subterfuge",
+      "text": "Stealth and Energy refill; Calculation adds Crit Chance."
+    },
+    "Dark Shroud": {
+      "kind": "Skill · Subterfuge",
+      "text": "Shadows that grant Damage Reduction."
+    },
+    "Poison Imbuement": {
+      "kind": "Skill · Imbuement",
+      "text": "Imbues attacks with Poison; Vulnerable upgrade at 18."
+    },
+    "Shadow Imbuement": {
+      "kind": "Skill · Imbuement",
+      "text": "Alternative imbuement: imbued enemies explode; Endemic resets it on kills."
+    },
+    "Shadow Clone": {
+      "kind": "Skill · Ultimate",
+      "text": "Clone that mimics your attacks; replaces Blade Shift later."
+    },
+    "Puncture": {
+      "kind": "Skill · Basic",
+      "text": "d4guides' opener instead of Blade Shift."
+    },
+    "Edgemaster's Aspect": {
+      "kind": "Aspect · Offensive",
+      "text": "Damage scaling with current Energy. Codex: Oldstones (Scosglen)."
+    },
+    "Cheat's Aspect": {
+      "kind": "Aspect · Defensive",
+      "text": "15-20% Damage Reduction and 10% Movement Speed, doubled below 50% Life. Codex: Luban's Rest (Scosglen)."
+    },
+    "Aspect of the Protector": {
+      "kind": "Aspect · Defensive",
+      "text": "Barrier when damaging an elite. Codex: Lost Archives (Fractured Peaks)."
+    },
+    "Aspect of Channeling": {
+      "kind": "Aspect · Offensive",
+      "text": "More damage while channeling."
+    },
+    "Aspect of Imitated Imbuement": {
+      "kind": "Aspect · Offensive",
+      "text": "Imbuement casts add Non-Physical damage; clones copy Imbuements."
+    },
+    "Aspect of Debilitating Toxins": {
+      "kind": "Aspect · Defensive",
+      "text": "Poisoned enemies deal less damage to you."
+    },
+    "Aspect of Disobedience": {
+      "kind": "Aspect · Defensive",
+      "text": "Armor on hit, stacking."
+    },
+    "Aspect of Accursed Touch": {
+      "kind": "Aspect · Utility",
+      "text": "Lucky Hit effect for Imbued skills; on Maxroll's Season 16 leveling list."
+    },
+    "Aspect of Malice": {
+      "kind": "Aspect · Offensive",
+      "text": "Damage against Vulnerable enemies."
+    },
+    "Aspect of Corruption": {
+      "kind": "Aspect · Offensive",
+      "text": "Imbuement potency; endgame amulet."
+    },
+    "Etna's Lost Dagger": {
+      "kind": "Unique · Dagger",
+      "text": "Core endgame unique: Imbuement potency after two elemental damage types."
+    },
+    "Asheara's Khanjar": {
+      "kind": "Unique · Dagger",
+      "text": "Endgame dagger; drops from Astaroth."
+    },
+    "Death's Pavane": {
+      "kind": "Unique · Pants",
+      "text": "Direct Dance of Knives damage."
+    },
+    "Penitent Greaves": {
+      "kind": "Unique · Boots",
+      "text": "On Maxroll's Season 16 leveling item list."
+    },
+    "Versatility": {
+      "kind": "Glyph",
+      "text": "First glyph to level."
+    },
+    "Bane": {
+      "kind": "Glyph",
+      "text": "Poison damage."
+    },
+    "Efficacy": {
+      "kind": "Glyph",
+      "text": "Imbuement scaling."
+    },
+    "Canny": {
+      "kind": "Glyph",
+      "text": "Dexterity damage."
+    },
+    "Tracker": {
+      "kind": "Glyph",
+      "text": "Damage over Time."
+    },
+    "Igni": {
+      "kind": "Rune · Ritual",
+      "text": "With Vex: ranks to Dance of Knives and Poison Imbuement."
+    },
+    "Vex": {
+      "kind": "Rune · Invocation",
+      "text": "Invocation half of Igni + Vex."
+    }
+  },
+  "sources": [
+    {
+      "title": "Maxroll: Dance of Knives Rogue Leveling Guide (Season 16)",
+      "url": "https://maxroll.gg/d4/build-guides/dance-of-knives-rogue-leveling-guide",
+      "accessed": "2026-11-30",
+      "note": "Search snippets only"
+    },
+    {
+      "title": "Mobalytics: Dance of Knives Leveling (M1PY, Season 16)",
+      "url": "https://mobalytics.gg/diablo-4/builds/rogue-dance-of-knives-leveling",
+      "accessed": "2026-11-30",
+      "note": "Search snippets only"
+    },
+    {
+      "title": "d4guides: Dance of Knives Leveling Rogue Build (Season 16)",
+      "url": "https://d4guides.gg/en/build/rogue-dance-of-knives-leveling",
+      "accessed": "2026-11-30"
+    },
+    {
+      "title": "d4guides: Season 16 Class Updates",
+      "url": "https://d4guides.gg/en/guides/season/season-16-class-updates-winners-losers-of-all-8-classes",
+      "accessed": "2026-11-30"
+    },
+    {
+      "title": "Icy Veins: Dance of Knives Leveling (Season 15)",
+      "url": "https://www.icy-veins.com/d4/guides/dance-of-knives-rogue-leveling-build",
+      "accessed": "2026-11-30"
+    },
+    {
+      "title": "MMOSO: Tyrael's Boons path guide",
+      "url": "https://www.mmoso.com/news/diablo-4-tyraels-boons-guide",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "confidence_notes": [
+    "**Pre-launch.** Season 16 starts December 1, 2026; re-verify after launch.",
+    "Skill unlock levels follow d4guides' Season 16 table; the Blade Shift opener, Combo Points at 15 and Inner Sight at 20 follow Maxroll's Season 16 leveling snippets. The two sources pick different openers (Puncture vs Blade Shift) and imbuements (Shadow vs Poison).",
+    "Poison Imbuement upgrade levels (18, 21, 23) are placed on d4guides' Imbuement unlock levels; exact node names per level were not readable.",
+    "The level at which Shadow Clone (Ultimate tier) unlocks was not confirmed; it is placed in the 21-34 band.",
+    "Gear slot assignment for leveling aspects is a suggestion; d4builds' Season 16 leveling page places them differently.",
+    "Paragon routes are computed, not copied from a creator's planner.",
+    "Paragon routes are computed (shortest connection to each legendary node, glyph socket and the rare nodes in glyph range), not copied from a creator's planner. Board layouts are Blizzard game data via d4data."
+  ]
+}
