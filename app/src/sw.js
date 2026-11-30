@@ -1,6 +1,6 @@
 /* Caches the app shell so the web app opens offline. Guides are cached by app.js (IndexedDB). */
-var V = "sa-shell-3";
-var SHELL = ["./", "index.html", "app.js?v=3", "styles.css?v=3", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
+var V = "sa-shell-4";
+var SHELL = ["./", "index.html", "app.js?v=4", "styles.css?v=4", "d4-logo.png", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", function (e) { e.waitUntil(caches.open(V).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener("activate", function (e) {
   e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k !== V; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); }));

@@ -68,7 +68,9 @@ page read like a real guide.
     },
     "rotation":      [ {"action": "Cast {s:Dark Prison} on the pack", "detail": "Why / timing"} ],
     "rotation_boss": [ {"action": "...", "detail": "..."} ],
-    "notes": "Optional extra skill discussion."
+    "notes": "Optional extra skill discussion.",
+    "tree": [ {"category": "Core", "skills": [{"name": "Blazing Scream", "max": 5}]} ],      // optional: every class skill, so untaken ones show
+    "level_plan": [ {"level": 2, "skill": "Blazing Scream", "points": 1, "pick": "Modifier: ...", "note": "..."} ]  // Leveling: one entry per point; drives the level slider
   },
 
   "paragon": {
