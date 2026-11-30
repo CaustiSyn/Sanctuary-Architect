@@ -8,87 +8,87 @@
  "class": "Rogue",
  "tag_vocabulary": [
   "Damage Over Time",
-  "Corpse & Macabre",
   "Crackling Energy",
+  "Corpse & Macabre",
   "Weapon Mastery",
   "Shapeshifting",
-  "Non-Physical",
   "Enchantments",
   "Shadow Clone",
-  "Spirit Hall",
+  "Non-Physical",
   "Enchantment",
-  "Earthquakes",
   "Dust Devils",
   "Conjuration",
+  "Earthquakes",
+  "Spirit Hall",
   "Concealment",
-  "Juggernaut",
-  "Dust Devil",
-  "Subterfuge",
   "Earthquake",
   "Companions",
   "Ice Spikes",
-  "Imbueable",
-  "Ice Spike",
-  "Elemental",
+  "Dust Devil",
+  "Juggernaut",
+  "Subterfuge",
   "Cutthroat",
-  "Defensive",
-  "Pyromancy",
-  "Companion",
   "Lucky Hit",
-  "Poisoning",
-  "Imbuement",
   "Summoning",
-  "Channeled",
+  "Defensive",
+  "Ice Spike",
+  "Imbueable",
+  "Elemental",
+  "Poisoning",
+  "Pyromancy",
   "Lightning",
-  "Werebear",
-  "Werewolf",
-  "Skeletal",
-  "Marksman",
-  "Skeleton",
-  "Mobility",
-  "Grenades",
-  "Hellfire",
-  "Familiar",
-  "Physical",
+  "Companion",
+  "Imbuement",
+  "Channeled",
   "Brawling",
-  "Ultimate",
   "Bleeding",
-  "Arbiter",
-  "Mastery",
+  "Mobility",
+  "Werewolf",
+  "Hellfire",
+  "Skeleton",
+  "Marksman",
+  "Familiar",
+  "Skeletal",
+  "Grenades",
+  "Ultimate",
+  "Werebear",
+  "Physical",
   "Minions",
   "Lunatic",
-  "Grenade",
-  "Macabre",
+  "Mastery",
   "Justice",
-  "Burning",
   "Potency",
+  "Burning",
+  "Macabre",
+  "Arbiter",
+  "Grenade",
   "Agility",
-  "Fallen",
-  "Seeker",
   "Poison",
-  "Zealot",
+  "Seeker",
   "Minion",
+  "Zealot",
   "Shadow",
   "Thorns",
+  "Fallen",
+  "Auras",
+  "Traps",
   "Basic",
-  "Chain",
+  "Shout",
+  "Focus",
   "Golem",
   "Wrath",
+  "Chain",
   "Shock",
-  "Traps",
-  "Auras",
-  "Curse",
   "Hydra",
+  "Curse",
   "Frost",
-  "Shout",
   "Valor",
-  "Focus",
   "Holy",
-  "Core",
-  "Aura",
   "Cold",
+  "Trap",
+  "Core",
   "Fire",
-  "Trap"
+  "Aura"
  ],
  "skills": [
   {
@@ -2652,7 +2652,6 @@
        ],
        "tags": [
         "Non-Physical",
-        "Physical",
         "Poison",
         "Trap"
        ],
@@ -3685,7 +3684,8 @@
      "skills": [],
      "tags": [
       "Grenades",
-      "Grenade"
+      "Grenade",
+      "Stun Grenade"
      ],
      "text": "Your Stun Grenades deal ×120% increased damage."
     }
@@ -3806,7 +3806,6 @@
      "skills": [],
      "tags": [
       "Non-Physical",
-      "Physical",
       "Poison"
      ],
      "text": "You deal ×60% increased Non-Physical damage to enemies affected by this Poison."
@@ -4084,7 +4083,9 @@
      "conditional": false,
      "conditions": [],
      "skills": [],
-     "tags": [],
+     "tags": [
+      "Arrow Storm"
+     ],
      "text": "Your Arrow Storms deal ×120% increased damage and gain +50% increased Size."
     },
     {
@@ -4096,7 +4097,9 @@
      "conditional": false,
      "conditions": [],
      "skills": [],
-     "tags": [],
+     "tags": [
+      "Arrow Storm"
+     ],
      "text": "Your Arrow Storms deal ×120% increased damage and gain +50% increased Size."
     }
    ]
@@ -4213,7 +4216,8 @@
      "skills": [],
      "tags": [
       "Grenades",
-      "Grenade"
+      "Grenade",
+      "Stun Grenade"
      ],
      "text": "Your Stun Grenades deal ×120% increased damage."
     }
@@ -4625,7 +4629,8 @@
      "skills": [],
      "tags": [
       "Grenades",
-      "Grenade"
+      "Grenade",
+      "Stun Grenade"
      ],
      "text": "Stun Grenades deal ×50% increased damage."
     }
@@ -4794,7 +4799,9 @@
       "vulnerable"
      ],
      "skills": [],
-     "tags": [],
+     "tags": [
+      "Arrow Storm"
+     ],
      "text": "Your Arrow Storms deal ×25% increased damage and continuously apply Vulnerable."
     }
    ]
@@ -4905,7 +4912,8 @@
      "conditions": [],
      "skills": [],
      "tags": [
-      "Bleeding"
+      "Bleeding",
+      "Arrow Storm"
      ],
      "text": "Your Arrow Storms deal 60% of their total damage done as additional Bleeding damage over 6 seconds."
     }
@@ -4936,7 +4944,6 @@
      "skills": [],
      "tags": [
       "Non-Physical",
-      "Physical",
       "Poison"
      ],
      "text": "When your Poison damage Critically Strikes, you deal ×60% increased Non-Physical damage for 9 seconds."
@@ -5033,8 +5040,7 @@
      "skills": [],
      "tags": [
       "Non-Physical",
-      "Lucky Hit",
-      "Physical"
+      "Lucky Hit"
      ],
      "text": "Dealing Non-Physical damage increases your Attack Speed and Lucky Hit Chance by +6% for 8 seconds, up to +60%."
     }
@@ -5174,7 +5180,8 @@
      "skills": [],
      "tags": [
       "Grenades",
-      "Grenade"
+      "Grenade",
+      "Stun Grenade"
      ],
      "text": "Stun Grenades gain [+45% increased Size and +90% increased Crowd Control Duration."
     },
@@ -5191,7 +5198,8 @@
      "skills": [],
      "tags": [
       "Grenades",
-      "Grenade"
+      "Grenade",
+      "Stun Grenade"
      ],
      "text": "Stun Grenades gain [+45% increased Size and +90% increased Crowd Control Duration."
     }
@@ -5265,7 +5273,9 @@
      "conditional": true,
      "conditions": [],
      "skills": [],
-     "tags": [],
+     "tags": [
+      "Shade"
+     ],
      "text": "Shade Skills deal ×60% increased damage and gain a 50% chance to spawn an additional Shade."
     }
    ]
@@ -5414,7 +5424,6 @@
      "tags": [
       "Non-Physical",
       "Imbuement",
-      "Physical",
       "Potency"
      ],
      "text": "Dealing 2 different types of Non-Physical damage increases the Potency of your Imbuement Skills by ×60% and Non-Physical damage by ×60% for 8 seconds"
@@ -5431,7 +5440,6 @@
      "tags": [
       "Non-Physical",
       "Imbuement",
-      "Physical",
       "Potency"
      ],
      "text": "Dealing 2 different types of Non-Physical damage increases the Potency of your Imbuement Skills by ×60% and Non-Physical damage by ×60% for 8 seconds"
@@ -5613,7 +5621,7 @@
     "Keyword_Reload",
     "Search_Damage"
    ],
-   "text": "Basic and Core Skills that use this weapon now {b}Reload{/b}.\n{b}Reload{/b} Skills deal ×50% increased damage and every second {b}Reload{/b} Skill increases this bonus by ×100% for 2 seconds.",
+   "text": "Basic and Core Skills that use this weapon now Reload.\nReload Skills deal ×50% increased damage and every second Reload Skill increases this bonus by ×100% for 2 seconds.",
    "effects": [
     {
      "kind": "damage",
@@ -5624,8 +5632,10 @@
      "conditional": true,
      "conditions": [],
      "skills": [],
-     "tags": [],
-     "text": "{b}Reload{/b} Skills deal ×50% increased damage and every second {b}Reload{/b} Skill increases this bonus by ×100% for 2 seconds."
+     "tags": [
+      "Reload"
+     ],
+     "text": "Reload Skills deal ×50% increased damage and every second Reload Skill increases this bonus by ×100% for 2 seconds."
     },
     {
      "kind": "damage",
@@ -5636,8 +5646,10 @@
      "conditional": true,
      "conditions": [],
      "skills": [],
-     "tags": [],
-     "text": "{b}Reload{/b} Skills deal ×50% increased damage and every second {b}Reload{/b} Skill increases this bonus by ×100% for 2 seconds."
+     "tags": [
+      "Reload"
+     ],
+     "text": "Reload Skills deal ×50% increased damage and every second Reload Skill increases this bonus by ×100% for 2 seconds."
     }
    ]
   },
@@ -8326,10 +8338,7 @@
      "conditional": false,
      "conditions": [],
      "skills": [],
-     "tags": [
-      "Basic",
-      "Core"
-     ],
+     "tags": [],
      "text": "Non-Basic and Non-Core Skills deal ×0% increased damage."
     }
    ],
@@ -8416,8 +8425,8 @@
      "conditions": [],
      "skills": [],
      "tags": [
-      "Ultimate",
-      "Grenade"
+      "Grenade",
+      "Non-Ultimate Grenade"
      ],
      "text": "Non-Ultimate Grenade Skills have ×0% increased radius and ×0% increased damage."
     },
@@ -8431,8 +8440,8 @@
      "conditions": [],
      "skills": [],
      "tags": [
-      "Ultimate",
-      "Grenade"
+      "Grenade",
+      "Non-Ultimate Grenade"
      ],
      "text": "Non-Ultimate Grenade Skills have ×0% increased radius and ×0% increased damage."
     }
@@ -8532,8 +8541,7 @@
      "conditions": [],
      "skills": [],
      "tags": [
-      "Non-Physical",
-      "Physical"
+      "Non-Physical"
      ],
      "text": "Non-Physical damage increases all the Non-Physical damage an enemy takes from you by ×0%, up to ×0%, for 15 seconds."
     }
@@ -8562,8 +8570,8 @@
      "conditions": [],
      "skills": [],
      "tags": [
-      "Ultimate",
-      "Trap"
+      "Trap",
+      "Non-Ultimate Trap"
      ],
      "text": "Non-Ultimate Trap Skills have ×0% increased radius."
     }

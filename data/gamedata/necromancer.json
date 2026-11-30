@@ -8,85 +8,85 @@
  "class": "Necromancer",
  "tag_vocabulary": [
   "Damage Over Time",
-  "Corpse & Macabre",
   "Crackling Energy",
+  "Corpse & Macabre",
   "Weapon Mastery",
   "Shapeshifting",
-  "Non-Physical",
   "Enchantments",
   "Shadow Clone",
-  "Spirit Hall",
+  "Non-Physical",
   "Enchantment",
-  "Earthquakes",
   "Dust Devils",
   "Conjuration",
-  "Juggernaut",
-  "Dust Devil",
-  "Corruption",
-  "Subterfuge",
+  "Earthquakes",
+  "Spirit Hall",
   "Earthquake",
   "Companions",
   "Ice Spikes",
+  "Dust Devil",
+  "Juggernaut",
+  "Subterfuge",
+  "Corruption",
+  "Lucky Hit",
+  "Summoning",
+  "Defensive",
   "Ice Spike",
   "Elemental",
-  "Defensive",
-  "Pyromancy",
-  "Companion",
-  "Lucky Hit",
   "Poisoning",
-  "Imbuement",
-  "Summoning",
-  "Channeled",
+  "Pyromancy",
   "Lightning",
-  "Werebear",
-  "Werewolf",
-  "Skeletal",
-  "Skeleton",
-  "Grenades",
-  "Hellfire",
-  "Familiar",
-  "Physical",
+  "Companion",
+  "Imbuement",
+  "Channeled",
   "Brawling",
-  "Ultimate",
   "Bleeding",
-  "Arbiter",
-  "Mastery",
+  "Werewolf",
+  "Hellfire",
+  "Skeleton",
+  "Familiar",
+  "Skeletal",
+  "Grenades",
+  "Ultimate",
+  "Werebear",
+  "Physical",
   "Minions",
   "Lunatic",
-  "Grenade",
-  "Macabre",
+  "Mastery",
   "Justice",
-  "Burning",
   "Potency",
+  "Burning",
+  "Macabre",
+  "Arbiter",
+  "Grenade",
   "Agility",
-  "Corpse",
-  "Fallen",
-  "Seeker",
   "Poison",
-  "Zealot",
+  "Seeker",
   "Minion",
+  "Zealot",
   "Shadow",
+  "Corpse",
   "Thorns",
-  "Basic",
-  "Golem",
-  "Blood",
-  "Wrath",
-  "Shock",
-  "Traps",
+  "Fallen",
   "Auras",
-  "Curse",
-  "Hydra",
-  "Frost",
+  "Traps",
+  "Basic",
   "Shout",
-  "Valor",
   "Focus",
+  "Golem",
+  "Wrath",
+  "Blood",
+  "Shock",
+  "Hydra",
+  "Curse",
+  "Frost",
+  "Valor",
   "Holy",
-  "Core",
-  "Bone",
-  "Aura",
   "Cold",
+  "Bone",
+  "Trap",
+  "Core",
   "Fire",
-  "Trap"
+  "Aura"
  ],
  "skills": [
   {
@@ -3081,7 +3081,9 @@
      "conditional": false,
      "conditions": [],
      "skills": [],
-     "tags": [],
+     "tags": [
+      "Desecrated Ground"
+     ],
      "text": "Your Desecrated Ground deals ×120% increased damage and Slows enemies by 50%."
     },
     {
@@ -3093,7 +3095,9 @@
      "conditional": false,
      "conditions": [],
      "skills": [],
-     "tags": [],
+     "tags": [
+      "Desecrated Ground"
+     ],
      "text": "Your Desecrated Ground deals ×120% increased damage and Slows enemies by 50%."
     }
    ]
@@ -3142,7 +3146,9 @@
      "conditional": false,
      "conditions": [],
      "skills": [],
-     "tags": [],
+     "tags": [
+      "Summon"
+     ],
      "text": "Your Summons gain +50% Attack Speed."
     }
    ]
@@ -3263,7 +3269,9 @@
      "conditional": false,
      "conditions": [],
      "skills": [],
-     "tags": [],
+     "tags": [
+      "Darkness"
+     ],
      "text": "Darkness Skills deal ×25% increased damage to Weakened enemies."
     }
    ]
@@ -3328,7 +3336,9 @@
       "vulnerable"
      ],
      "skills": [],
-     "tags": [],
+     "tags": [
+      "Desecrated Ground"
+     ],
      "text": "Your Desecrated Ground deals ×45% increased damage and makes enemies Vulnerable."
     }
    ]
@@ -3499,8 +3509,8 @@
      "skills": [],
      "tags": [
       "Minions",
-      "Corpse",
-      "Minion"
+      "Minion",
+      "Corpse"
      ],
      "text": "When a Corpse is formed from your Skills or your Minions, Fortify for 7% of your Maximum Life."
     }
@@ -3938,7 +3948,9 @@
       "crowd_controlled"
      ],
      "skills": [],
-     "tags": [],
+     "tags": [
+      "Darkness"
+     ],
      "text": "Your Darkness Skills deal ×35% increased damage to Crowd Controlled enemies and ×35% increased damage to Elites"
     },
     {
@@ -3953,7 +3965,9 @@
       "crowd_controlled"
      ],
      "skills": [],
-     "tags": [],
+     "tags": [
+      "Darkness"
+     ],
      "text": "Your Darkness Skills deal ×35% increased damage to Crowd Controlled enemies and ×35% increased damage to Elites"
     }
    ]
@@ -5476,7 +5490,8 @@
      "conditions": [],
      "skills": [],
      "tags": [
-      "Shadow"
+      "Shadow",
+      "Soulrift"
      ],
      "text": "Soulrift deals 350% of its Shadow damage per second to surrounding enemies for every 30 Essence you gain while it's active."
     }
@@ -7652,8 +7667,7 @@
      "conditions": [],
      "skills": [],
      "tags": [
-      "Non-Physical",
-      "Physical"
+      "Non-Physical"
      ],
      "text": "You deal ×0% increased Non-Physical damage."
     }
@@ -7811,7 +7825,9 @@
      "conditional": true,
      "conditions": [],
      "skills": [],
-     "tags": [],
+     "tags": [
+      "Summon"
+     ],
      "text": "Each time your Summons deal damage to an enemy, that enemy takes ×0% increased damage from you for 10 seconds, up to ×0%."
     }
    ],

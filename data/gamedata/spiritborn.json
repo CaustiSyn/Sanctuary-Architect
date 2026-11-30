@@ -8,86 +8,86 @@
  "class": "Spiritborn",
  "tag_vocabulary": [
   "Damage Over Time",
-  "Corpse & Macabre",
   "Crackling Energy",
+  "Corpse & Macabre",
   "Weapon Mastery",
-  "Shapeshifting",
   "Spirit Forest",
+  "Shapeshifting",
   "Spirit Plains",
-  "Non-Physical",
   "Enchantments",
   "Shadow Clone",
-  "Spirit Hall",
+  "Non-Physical",
   "Enchantment",
-  "Earthquakes",
   "Dust Devils",
   "Conjuration",
+  "Earthquakes",
   "Spirit Soil",
-  "Juggernaut",
-  "Dust Devil",
-  "Subterfuge",
-  "Spirit Sky",
+  "Spirit Hall",
   "Earthquake",
   "Companions",
   "Ice Spikes",
-  "Ice Spike",
-  "Incarnate",
-  "Elemental",
-  "Defensive",
-  "Pyromancy",
-  "Companion",
+  "Dust Devil",
+  "Spirit Sky",
+  "Juggernaut",
+  "Subterfuge",
   "Lucky Hit",
-  "Poisoning",
-  "Imbuement",
   "Summoning",
+  "Defensive",
+  "Ice Spike",
+  "Elemental",
+  "Incarnate",
+  "Poisoning",
+  "Pyromancy",
   "Lightning",
-  "Werebear",
-  "Werewolf",
-  "Skeletal",
-  "Skeleton",
-  "Mobility",
-  "Grenades",
-  "Hellfire",
-  "Familiar",
-  "Physical",
+  "Companion",
+  "Imbuement",
   "Brawling",
-  "Ultimate",
   "Bleeding",
-  "Arbiter",
-  "Mastery",
+  "Mobility",
+  "Werewolf",
+  "Hellfire",
+  "Skeleton",
+  "Familiar",
+  "Skeletal",
+  "Grenades",
+  "Ultimate",
+  "Werebear",
+  "Physical",
   "Minions",
   "Lunatic",
-  "Grenade",
-  "Macabre",
+  "Mastery",
   "Justice",
-  "Burning",
   "Potency",
+  "Burning",
+  "Macabre",
+  "Arbiter",
+  "Grenade",
   "Agility",
-  "Fallen",
-  "Seeker",
   "Poison",
-  "Zealot",
+  "Seeker",
   "Minion",
+  "Zealot",
   "Shadow",
   "Thorns",
+  "Fallen",
+  "Auras",
+  "Traps",
   "Basic",
+  "Shout",
+  "Focus",
   "Golem",
   "Wrath",
   "Shock",
-  "Traps",
-  "Auras",
-  "Curse",
   "Hydra",
+  "Curse",
   "Frost",
-  "Shout",
   "Valor",
-  "Focus",
   "Holy",
-  "Core",
-  "Aura",
   "Cold",
+  "Trap",
+  "Core",
   "Fire",
-  "Trap"
+  "Aura"
  ],
  "skills": [
   {
@@ -3307,7 +3307,9 @@
       "injured"
      ],
      "skills": [],
-     "tags": [],
+     "tags": [
+      "Jaguar"
+     ],
      "text": "Your Jaguar Skills gain +50% Critical Strike Chance and they deal ×30% increased damage to Injured enemies."
     },
     {
@@ -3321,7 +3323,9 @@
       "injured"
      ],
      "skills": [],
-     "tags": [],
+     "tags": [
+      "Jaguar"
+     ],
      "text": "Your Jaguar Skills gain +50% Critical Strike Chance and they deal ×30% increased damage to Injured enemies."
     }
    ]
@@ -3666,7 +3670,8 @@
      "conditions": [],
      "skills": [],
      "tags": [
-      "Poison"
+      "Poison",
+      "Eagle"
      ],
      "text": "Enemies you Poison have 100% Reduced Healing and your Eagle Skills gain +50% increased Critical Strike Chance and ×30% increased damage against them."
     },
@@ -3680,7 +3685,8 @@
      "conditions": [],
      "skills": [],
      "tags": [
-      "Poison"
+      "Poison",
+      "Eagle"
      ],
      "text": "Enemies you Poison have 100% Reduced Healing and your Eagle Skills gain +50% increased Critical Strike Chance and ×30% increased damage against them."
     }
@@ -3779,7 +3785,9 @@
      "conditional": false,
      "conditions": [],
      "skills": [],
-     "tags": [],
+     "tags": [
+      "Pestilent Swarm"
+     ],
      "text": "Pestilent Swarms deal ×60% increased damage, last 50% longer, and spiral outwards."
     },
     {
@@ -3791,7 +3799,9 @@
      "conditional": false,
      "conditions": [],
      "skills": [],
-     "tags": [],
+     "tags": [
+      "Pestilent Swarm"
+     ],
      "text": "Pestilent Swarms deal ×60% increased damage, last 50% longer, and spiral outwards."
     }
    ]
@@ -3852,7 +3862,9 @@
       "crowd_controlled"
      ],
      "skills": [],
-     "tags": [],
+     "tags": [
+      "Centipede"
+     ],
      "text": "Centipede Skills deal ×45% increased damage, further increased to ×90% against Crowd Controlled enemies."
     }
    ]
@@ -7387,8 +7399,7 @@
      "conditions": [],
      "skills": [],
      "tags": [
-      "Non-Physical",
-      "Physical"
+      "Non-Physical"
      ],
      "text": "Non-Physical damage increases all the Non-Physical damage an enemy takes from you by ×0%, up to ×0%, for 15 seconds."
     }
@@ -7628,7 +7639,9 @@
       "crowd_controlled"
      ],
      "skills": [],
-     "tags": [],
+     "tags": [
+      "Centipede"
+     ],
      "text": "Your Centipede Skills deal ×0% increased damage to Crowd Controlled enemies."
     }
    ],

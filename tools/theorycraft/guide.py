@@ -66,8 +66,9 @@ def build_guide(result, leveling=None, variants=(), objective=None, A=None):
         g = c["grade"] or grade(c["ratio"] or 0, A)
         vs = c.get("vs_meta")
         note = f"{c['ratio']:.0%} of the best build found" if c["ratio"] is not None else ""
+        meta_skill = (result.get("meta_skill") or {}).get(k)
         reason = (f"Model score {c['ratio']:.2f}x the reference ({result['reference'].get(k, 'n/a')})."
-                  + (f" Against the best meta guide in the app: {vs:.2f}x." if vs else ""))
+                  + (f" Against the meta skill ({meta_skill}) optimised the same way: {vs:.2f}x." if vs else ""))
         if k in CONTENT:
             d = detail[k]
             reason += (f" Hits ~{d['targets']:.0f} enemies per cast, {d['casts_per_second']:.2f} casts/s, "
@@ -173,10 +174,12 @@ def build_guide(result, leveling=None, variants=(), objective=None, A=None):
         "The skill tree modifiers, seasonal powers and class mechanic choices beyond the main skill are not fully modelled; check them in game.",
         "Paragon routes are computed by tools/paragon_autopath.py, not a creator's exact path.",
     ]
-    if vs_meta and max(vs_meta) > 1.5:
-        notes.append(f"The model rates this build up to {max(vs_meta):.1f}x the best meta guide. Large gaps usually mean "
-                     "the model over-credits stacked conditional multipliers or misses what the meta build gets from "
-                     "mechanics it cannot see. Treat it as a lead to test, not a proven upgrade.")
+    if vs_meta:
+        notes.append(f"Against the meta main skill optimised by the same engine, this build scores "
+                     f"{min(vs_meta):.2f}x to {max(vs_meta):.2f}x across the four vectors. "
+                     + ("Large gaps usually mean the model over-credits stacked conditional multipliers or misses "
+                        "what the meta skill gets from mechanics it cannot see. Treat it as a lead to test, not a "
+                        "proven upgrade." if max(vs_meta) > 1.5 else "That is within the model's margin of error."))
     if result.get("novelty") is not None:
         notes.append(f"Novelty: {result['novelty']:.0%} of the main skill, aspects and uniques are not used by any meta guide for this class in the app.")
 
@@ -202,9 +205,11 @@ def build_guide(result, leveling=None, variants=(), objective=None, A=None):
                 "objective": objective,
                 "scores": {k: {"ratio": round(card[k]["ratio"], 4) if card[k]["ratio"] is not None else None,
                                "vs_meta": round(card[k]["vs_meta"], 4) if card[k].get("vs_meta") else None,
+                               "vs_meta_guide": round(card[k]["vs_meta_guide"], 4) if card[k].get("vs_meta_guide") else None,
                                "grade": tiers[k]["grade"]} for k in OBJECTIVES},
                 "reference": result.get("reference"),
                 "meta_reference": result.get("meta_reference"),
+                "meta_skill": result.get("meta_skill"),
                 "novelty": round(result["novelty"], 3) if result.get("novelty") is not None else None,
                 "picks": b.summary(),
             },

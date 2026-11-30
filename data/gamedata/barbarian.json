@@ -8,90 +8,90 @@
  "class": "Barbarian",
  "tag_vocabulary": [
   "Damage Over Time",
-  "Corpse & Macabre",
   "Crackling Energy",
+  "Corpse & Macabre",
   "Weapon Mastery",
   "Shapeshifting",
-  "Non-Physical",
   "Enchantments",
   "Shadow Clone",
-  "Spirit Hall",
-  "Bludgeoning",
+  "Non-Physical",
   "Enchantment",
-  "Earthquakes",
   "Dust Devils",
-  "GroundStomp",
   "Conjuration",
-  "Juggernaut",
-  "Dust Devil",
-  "Subterfuge",
+  "Earthquakes",
+  "Spirit Hall",
+  "GroundStomp",
+  "Bludgeoning",
   "Earthquake",
   "Companions",
   "Ice Spikes",
-  "Ice Spike",
-  "DualWield",
-  "Elemental",
-  "Defensive",
-  "Pyromancy",
-  "Companion",
+  "Dust Devil",
+  "Juggernaut",
+  "Subterfuge",
   "Lucky Hit",
-  "Whirlwind",
-  "Poisoning",
-  "Imbuement",
+  "DualWield",
   "Summoning",
-  "Channeled",
+  "Defensive",
+  "Ice Spike",
+  "Elemental",
+  "Poisoning",
+  "Whirlwind",
+  "Pyromancy",
   "Lightning",
-  "Werebear",
-  "Werewolf",
-  "Skeletal",
-  "Slashing",
-  "Skeleton",
-  "Mobility",
-  "Grenades",
-  "Hellfire",
-  "Familiar",
-  "Physical",
+  "Companion",
+  "Imbuement",
+  "Channeled",
   "Brawling",
-  "Ultimate",
+  "Slashing",
   "Bleeding",
-  "Arbiter",
-  "Mastery",
+  "Mobility",
+  "Werewolf",
+  "Hellfire",
+  "Skeleton",
+  "Familiar",
+  "Skeletal",
+  "Grenades",
+  "Ultimate",
+  "Werebear",
+  "Physical",
   "Minions",
   "Lunatic",
-  "Grenade",
-  "Macabre",
+  "Mastery",
   "Justice",
-  "Burning",
   "Martial",
   "Potency",
-  "Agility",
   "Ancient",
-  "Fallen",
-  "Seeker",
+  "Burning",
+  "Macabre",
+  "Arbiter",
+  "Grenade",
+  "Agility",
   "Poison",
-  "Zealot",
-  "Combat",
+  "Seeker",
   "Minion",
+  "Zealot",
   "Shadow",
+  "Combat",
   "Thorns",
+  "Fallen",
+  "Auras",
+  "Traps",
   "Basic",
+  "Shout",
+  "Focus",
   "Golem",
   "Wrath",
   "Shock",
-  "Traps",
-  "Auras",
-  "Curse",
   "Hydra",
+  "Curse",
   "Frost",
-  "Shout",
   "Valor",
-  "Focus",
   "Holy",
-  "Core",
-  "Aura",
   "Cold",
+  "Trap",
+  "Core",
   "Fire",
-  "Trap"
+  "Aura"
  ],
  "skills": [
   {
@@ -3105,7 +3105,8 @@
        "conditions": [],
        "skills": [],
        "tags": [
-        "Bludgeoning"
+        "Bludgeoning",
+        "Two Handed Bludgeoning"
        ],
        "text": "Two Handed Bludgeoning deals ×25% increased Critical Strike Damage"
       },
@@ -3121,7 +3122,8 @@
        ],
        "skills": [],
        "tags": [
-        "Slashing"
+        "Slashing",
+        "Two Handed Slashing"
        ],
        "text": "Two Handed Slashing deals ×20% increased damage to Vulnerable enemies."
       }
@@ -3561,8 +3563,8 @@
      "conditions": [],
      "skills": [],
      "tags": [
-      "Physical",
-      "Bleeding"
+      "Bleeding",
+      "Physical"
      ],
      "text": "Incapacitating a Bleeding enemy deals 60% of their total Bleeding amount as Physical damage."
     }
@@ -3795,10 +3797,10 @@
      "conditions": [],
      "skills": [],
      "tags": [
-      "Earthquakes",
       "Dust Devils",
-      "Dust Devil",
-      "Earthquake"
+      "Earthquakes",
+      "Earthquake",
+      "Dust Devil"
      ],
      "text": "Your skills that create Iron Shrapnel, Earthquakes, or Dust Devils deal ×60% increased damage."
     }
@@ -4146,7 +4148,9 @@
      "conditional": false,
      "conditions": [],
      "skills": [],
-     "tags": [],
+     "tags": [
+      "Summon"
+     ],
      "text": "Your Summons deal 40% increased damage."
     }
    ]
@@ -4792,7 +4796,9 @@
      "conditional": false,
      "conditions": [],
      "skills": [],
-     "tags": [],
+     "tags": [
+      "Summon"
+     ],
      "text": "Your Summons deal 40% increased damage."
     }
    ]

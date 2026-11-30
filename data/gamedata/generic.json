@@ -2167,8 +2167,7 @@
      "conditions": [],
      "skills": [],
      "tags": [
-      "Non-Physical",
-      "Physical"
+      "Non-Physical"
      ],
      "text": "When you take damage from a Non-Physical damage type, you gain +160% Resistance to that damage type for # seconds"
     }

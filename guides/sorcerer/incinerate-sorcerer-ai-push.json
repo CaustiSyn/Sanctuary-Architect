@@ -24,22 +24,26 @@
       "scores": {
         "speedfarming": {
           "ratio": 1.0,
-          "vs_meta": 11.8179,
+          "vs_meta": 3.1051,
+          "vs_meta_guide": 11.8179,
           "grade": "S"
         },
         "bossing": {
           "ratio": 1.0,
-          "vs_meta": 38.47,
+          "vs_meta": 8.1798,
+          "vs_meta_guide": 38.47,
           "grade": "S"
         },
         "pushing": {
           "ratio": 1.0,
-          "vs_meta": 8.6301,
+          "vs_meta": 2.2751,
+          "vs_meta_guide": 8.6301,
           "grade": "S"
         },
         "overall": {
           "ratio": 1.0,
-          "vs_meta": 14.8492,
+          "vs_meta": 3.6664,
+          "vs_meta_guide": 14.8492,
           "grade": "S"
         }
       },
@@ -54,6 +58,12 @@
         "bossing": "sorcerer/ball-lightning-sorcerer-overall",
         "pushing": "sorcerer/ball-lightning-sorcerer-overall",
         "overall": "sorcerer/ball-lightning-sorcerer-overall"
+      },
+      "meta_skill": {
+        "speedfarming": "Ball Lightning",
+        "bossing": "Ball Lightning",
+        "pushing": "Ball Lightning",
+        "overall": "Ball Lightning"
       },
       "novelty": 0.909,
       "picks": {
@@ -116,22 +126,22 @@
     "speedfarming": {
       "grade": "S",
       "note": "100% of the best build found",
-      "reason": "Model score 1.00x the reference (searched: Incinerate). Against the best meta guide in the app: 11.82x. Hits ~2 enemies per cast, 1.60 casts/s, toughness index 88k, mobility 1.62."
+      "reason": "Model score 1.00x the reference (searched: Incinerate). Against the meta skill (Ball Lightning) optimised the same way: 3.11x. Hits ~2 enemies per cast, 1.60 casts/s, toughness index 88k, mobility 1.62."
     },
     "bossing": {
       "grade": "S",
       "note": "100% of the best build found",
-      "reason": "Model score 1.00x the reference (searched: Incinerate). Against the best meta guide in the app: 38.47x. Hits ~1 enemies per cast, 1.60 casts/s, toughness index 126k, mobility 1.62."
+      "reason": "Model score 1.00x the reference (searched: Incinerate). Against the meta skill (Ball Lightning) optimised the same way: 8.18x. Hits ~1 enemies per cast, 1.60 casts/s, toughness index 126k, mobility 1.62."
     },
     "pushing": {
       "grade": "S",
       "note": "100% of the best build found",
-      "reason": "Model score 1.00x the reference (searched: Incinerate). Against the best meta guide in the app: 8.63x. Hits ~2 enemies per cast, 1.60 casts/s, toughness index 113k, mobility 1.62."
+      "reason": "Model score 1.00x the reference (searched: Incinerate). Against the meta skill (Ball Lightning) optimised the same way: 2.28x. Hits ~2 enemies per cast, 1.60 casts/s, toughness index 113k, mobility 1.62."
     },
     "overall": {
       "grade": "S",
       "note": "100% of the best build found",
-      "reason": "Model score 1.00x the reference (searched: Incinerate). Against the best meta guide in the app: 14.85x."
+      "reason": "Model score 1.00x the reference (searched: Incinerate). Against the meta skill (Ball Lightning) optimised the same way: 3.67x."
     }
   },
   "overview": {
@@ -820,7 +830,7 @@
     "Conditional bonuses (while Healthy, against Elites, after casting...) use the uptimes in data/theorycraft/assumptions.json; real uptime depends on play.",
     "Values the game computes server-side (shown as # in tooltips, e.g. glyph powers and temper rolls) use typical defaults.",
     "The skill tree modifiers, seasonal powers and class mechanic choices beyond the main skill are not fully modelled; check them in game.",
-    "The model rates this build up to 38.5x the best meta guide. Large gaps usually mean the model over-credits stacked conditional multipliers or misses what the meta build gets from mechanics it cannot see. Treat it as a lead to test, not a proven upgrade.",
+    "Against the meta main skill optimised by the same engine, this build scores 2.28x to 8.18x across the four vectors. Large gaps usually mean the model over-credits stacked conditional multipliers or misses what the meta skill gets from mechanics it cannot see. Treat it as a lead to test, not a proven upgrade.",
     "Novelty: 91% of the main skill, aspects and uniques are not used by any meta guide for this class in the app.",
     "Paragon routes are computed (shortest connection to each legendary node, glyph socket and the rare nodes in glyph range), not copied from a creator's planner. Board layouts are Blizzard game data via d4data."
   ]

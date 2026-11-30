@@ -15,7 +15,7 @@ from .formula import Evaluator
 
 _PH = re.compile(r"\[([^\[\]]+?)\]")
 _IF = re.compile(r"\{if:([^}]*)\}((?:(?!\{if:).)*?)(?:\{else\}((?:(?!\{if:).)*?))?\{/if\}", re.S)
-_TAG = re.compile(r"\{/?(?:c|u|c_[a-z_]+|c:[0-9A-Fa-f]+|icon:[^}]*)\}")
+_TAG = re.compile(r"\{/?(?:c|u|b|i|c_[a-z_]+|c:[0-9A-Fa-f]+|icon:[^}]*)\}")
 
 
 def _resolve_ifs(s):
@@ -155,6 +155,30 @@ def _clause(text, start, end):
     return text[lo:hi].strip()
 
 
+_SUBJECT = re.compile(r"(?:^|\b(?:Your|your)\s+)((?:[A-Z][\w'-]+\s+){0,2}[A-Z][\w'-]+?)s?\s+(?:Skills?\s+)?(?:deals?|gains?|have|has)\b")
+_GENERIC_SUBJECTS = {"you", "your", "skill", "skills", "it", "this", "they", "enemies", "enemy", "all", "attack",
+                     "attacks", "damage", "each", "every", "core", "basic", "ultimate", "mastery", "defensive",
+                     "non-basic", "non-physical", "critical strike", "lucky hit", "elite", "elites", "boss", "bosses"}
+
+
+def _unknown_subject(clause, skill_names, tag_names):
+    """A capitalised subject such as 'Arrow Storms' or 'Reload Skills' that is neither one of
+    the class's skills nor a known tag: the effect only helps builds that have that source."""
+    m = _SUBJECT.search(clause)
+    if not m:
+        return None
+    subj = re.sub(r"^(?:Your|your)\s+", "", m.group(1).strip())
+    subj = re.sub(r"\s+Skills?$", "", subj)
+    low = subj.lower()
+    if not subj or low.endswith("'s"):
+        return None
+    if low in _GENERIC_SUBJECTS or any(low in (t.lower(), t.lower() + "s", t.lower().rstrip("s")) for t in tag_names):
+        return None
+    if any(low.startswith(s.lower()) for s in skill_names):
+        return None
+    return subj
+
+
 def parse_effects(text, values, skill_names=(), tag_names=()):
     """values: list of (number, spec, start, end) from render(with_values=True)."""
     effects = []
@@ -202,7 +226,10 @@ def parse_effects(text, values, skill_names=(), tag_names=()):
             unnamed = re.sub(r"\b" + re.escape(sn) + r"\b", "", unnamed)
         conds = [k for k, rx in _COND_RE if rx.search(unnamed)]
         scope_skills = [s for s in skill_names if re.search(r"\b" + re.escape(s) + r"(?:'s)?\b", clause, re.I)]
-        scope_tags = [t for t in tag_names if re.search(r"\b" + re.escape(t) + r"s?\b", clause)]
+        scope_tags = [t for t in tag_names if re.search(r"(?<!Non-)\b" + re.escape(t) + r"s?\b", clause)]
+        subj = _unknown_subject(clause, skill_names, tag_names)
+        if subj and not scope_skills:
+            scope_tags.append(subj)  # "Your Arrow Storms deal ...": a source this skill may not have
         value = None if v is None else sign * v / 100.0
         p = chance if (chance is not None and chance_clause == clause) else None
         if p is not None and value is not None:

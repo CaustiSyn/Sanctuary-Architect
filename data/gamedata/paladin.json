@@ -8,85 +8,85 @@
  "class": "Paladin",
  "tag_vocabulary": [
   "Damage Over Time",
-  "Corpse & Macabre",
   "Crackling Energy",
+  "Corpse & Macabre",
   "Weapon Mastery",
   "Shapeshifting",
-  "Non-Physical",
   "Enchantments",
   "Shadow Clone",
-  "Spirit Hall",
+  "Non-Physical",
   "Enchantment",
-  "Earthquakes",
   "Dust Devils",
   "Conjuration",
-  "Juggernaut",
-  "Dust Devil",
-  "Subterfuge",
+  "Earthquakes",
+  "Spirit Hall",
   "Earthquake",
   "Companions",
   "Ice Spikes",
+  "Dust Devil",
+  "Juggernaut",
+  "Subterfuge",
+  "Lucky Hit",
+  "Summoning",
+  "Defensive",
   "Ice Spike",
   "Elemental",
-  "Defensive",
-  "Pyromancy",
-  "Companion",
-  "Lucky Hit",
   "Poisoning",
-  "Imbuement",
-  "Summoning",
-  "Channeled",
+  "Pyromancy",
   "Lightning",
-  "Werebear",
-  "Werewolf",
-  "Skeletal",
-  "Skeleton",
-  "Mobility",
-  "Grenades",
-  "Hellfire",
-  "Familiar",
-  "Physical",
+  "Companion",
+  "Imbuement",
+  "Channeled",
   "Brawling",
-  "Disciple",
-  "Ultimate",
   "Bleeding",
-  "Arbiter",
-  "Angelic",
-  "Mastery",
+  "Mobility",
+  "Werewolf",
+  "Hellfire",
+  "Skeleton",
+  "Familiar",
+  "Skeletal",
+  "Grenades",
+  "Ultimate",
+  "Werebear",
+  "Disciple",
+  "Physical",
   "Minions",
   "Lunatic",
-  "Grenade",
-  "Macabre",
+  "Mastery",
   "Justice",
-  "Burning",
   "Potency",
+  "Burning",
+  "Macabre",
+  "Arbiter",
+  "Grenade",
   "Agility",
-  "Divine",
-  "Fallen",
-  "Seeker",
+  "Angelic",
   "Poison",
-  "Zealot",
+  "Seeker",
   "Minion",
+  "Divine",
+  "Zealot",
   "Shadow",
   "Thorns",
+  "Fallen",
+  "Auras",
+  "Traps",
   "Basic",
+  "Shout",
+  "Focus",
   "Golem",
   "Wrath",
   "Shock",
-  "Traps",
-  "Auras",
-  "Curse",
   "Hydra",
+  "Curse",
   "Frost",
-  "Shout",
   "Valor",
-  "Focus",
   "Holy",
-  "Core",
-  "Aura",
   "Cold",
+  "Trap",
+  "Core",
   "Fire",
-  "Trap"
+  "Aura"
  ],
  "skills": [
   {
@@ -2772,7 +2772,9 @@
        "conditional": false,
        "conditions": [],
        "skills": [],
-       "tags": [],
+       "tags": [
+        "Wing Strike"
+       ],
        "text": "Wing Strikes deal ×200% increased damage"
       }
      ],
@@ -3322,7 +3324,9 @@
       "close"
      ],
      "skills": [],
-     "tags": [],
+     "tags": [
+      "Judicator"
+     ],
      "text": "Judicator Skills have a 40% chance to chain to a Close enemy for ×150% of their damage"
     }
    ]
@@ -3845,7 +3849,9 @@
      "conditional": true,
      "conditions": [],
      "skills": [],
-     "tags": [],
+     "tags": [
+      "Judicator"
+     ],
      "text": "Your Judicator Skills deal ×65% increased damage against enemies affected by Judgement, then consume and reapply Judgement"
     }
    ]
@@ -4005,7 +4011,9 @@
      "conditional": false,
      "conditions": [],
      "skills": [],
-     "tags": [],
+     "tags": [
+      "Judgement"
+     ],
      "text": "Judgement deals ×100% increased damage."
     }
    ]
@@ -4257,7 +4265,9 @@
      "conditional": false,
      "conditions": [],
      "skills": [],
-     "tags": [],
+     "tags": [
+      "Retribution"
+     ],
      "text": "Retribution gains +50% increased Size."
     }
    ]
@@ -4619,7 +4629,9 @@
      "conditional": false,
      "conditions": [],
      "skills": [],
-     "tags": [],
+     "tags": [
+      "Retribution"
+     ],
      "text": "Retribution gains +50% increased Size."
     }
    ]
@@ -4768,8 +4780,8 @@
      "conditions": [],
      "skills": [],
      "tags": [
-      "Arbiter",
       "Potency",
+      "Arbiter",
       "Aura"
      ],
      "text": "Arbiter form increases Aura Potency by 30% and Wing Strike damage by ×100%"
@@ -4800,8 +4812,8 @@
       "Arbiter of Justice"
      ],
      "tags": [
-      "Arbiter",
-      "Justice"
+      "Justice",
+      "Arbiter"
      ],
      "text": "Arbiter of Justice gains all Variants and grants you ×0.67% increased damage and Damage Reduction for each Skill Rank it has while in Arbiter form"
     }
@@ -4997,7 +5009,9 @@
      "conditional": true,
      "conditions": [],
      "skills": [],
-     "tags": [],
+     "tags": [
+      "Judgement"
+     ],
      "text": "Judgement deals ×150% increased damage and has a 33% chance to explode twice when using the Judicator Oath."
     }
    ]
@@ -6812,8 +6826,7 @@
      "conditions": [],
      "skills": [],
      "tags": [
-      "Non-Physical",
-      "Physical"
+      "Non-Physical"
      ],
      "text": "Non-Physical damage increases all the Non-Physical damage an enemy takes from you by ×0%, up to ×0%, for 15 seconds."
     }
@@ -6909,7 +6922,9 @@
      "conditional": false,
      "conditions": [],
      "skills": [],
-     "tags": [],
+     "tags": [
+      "Retribution"
+     ],
      "text": "Retribution gains ×10% increased damage and +50% increased Size."
     },
     {
@@ -6921,7 +6936,9 @@
      "conditional": false,
      "conditions": [],
      "skills": [],
-     "tags": [],
+     "tags": [
+      "Retribution"
+     ],
      "text": "Retribution gains ×10% increased damage and +50% increased Size."
     }
    ],

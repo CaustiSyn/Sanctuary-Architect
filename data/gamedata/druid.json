@@ -7,92 +7,92 @@
  "values_note": "Values are at max legendary rank / top unique roll, base character (no gear bonuses). '#' marks a value the export does not carry (server-side or a payload).",
  "class": "Druid",
  "tag_vocabulary": [
-  "Nature Magic Earth",
   "Nature Magic Storm",
+  "Nature Magic Earth",
   "Damage Over Time",
-  "Corpse & Macabre",
   "Crackling Energy",
+  "Corpse & Macabre",
   "Weapon Mastery",
   "Shapeshifting",
-  "Non-Physical",
-  "Nature Magic",
   "Enchantments",
   "Shadow Clone",
-  "StormStrike",
-  "Spirit Hall",
+  "Nature Magic",
+  "Non-Physical",
   "Enchantment",
-  "Earthquakes",
   "Dust Devils",
   "Conjuration",
-  "Juggernaut",
-  "Dust Devil",
-  "Subterfuge",
+  "Earthquakes",
+  "Spirit Hall",
+  "StormStrike",
   "Earthquake",
   "Companions",
   "Ice Spikes",
-  "Ice Spike",
-  "Versatile",
-  "Elemental",
-  "Defensive",
-  "Pyromancy",
-  "Companion",
+  "Dust Devil",
+  "Juggernaut",
+  "Subterfuge",
   "Lucky Hit",
-  "Poisoning",
-  "Imbuement",
   "Summoning",
-  "Channeled",
+  "Versatile",
+  "Defensive",
+  "Ice Spike",
+  "Elemental",
+  "Poisoning",
+  "Pyromancy",
   "Lightning",
-  "Werebear",
-  "Werewolf",
-  "Skeletal",
-  "Skeleton",
-  "Mobility",
-  "Grenades",
-  "Hellfire",
-  "Familiar",
-  "Physical",
+  "Companion",
+  "Imbuement",
+  "Channeled",
   "Brawling",
-  "Ultimate",
   "Bleeding",
-  "Arbiter",
-  "Mastery",
+  "Mobility",
+  "Werewolf",
+  "Hellfire",
+  "Skeleton",
+  "Familiar",
+  "Skeletal",
+  "Grenades",
+  "Ultimate",
+  "Werebear",
+  "Physical",
   "Minions",
   "Lunatic",
-  "Grenade",
-  "Macabre",
+  "Mastery",
   "Justice",
-  "Burning",
   "Potency",
+  "Burning",
+  "Macabre",
+  "Arbiter",
+  "Grenade",
   "Agility",
-  "Fallen",
-  "Seeker",
   "Poison",
-  "Zealot",
+  "Seeker",
   "Minion",
+  "Zealot",
   "Shadow",
   "Thorns",
+  "Fallen",
+  "Auras",
+  "Traps",
   "Basic",
-  "Chain",
+  "Shout",
+  "Focus",
   "Golem",
   "Wrath",
-  "Shock",
+  "Chain",
   "Human",
-  "Traps",
-  "Auras",
-  "Curse",
+  "Shock",
   "Hydra",
+  "Curse",
   "Frost",
-  "Shout",
   "Valor",
-  "Focus",
-  "Bear",
-  "Wolf",
   "Holy",
-  "Core",
-  "Aura",
+  "Bear",
   "Cold",
+  "Trap",
+  "Core",
   "Fire",
-  "Trap"
+  "Wolf",
+  "Aura"
  ],
  "skills": [
   {
@@ -2874,8 +2874,7 @@
         "Cyclone Armor"
        ],
        "tags": [
-        "Non-Physical",
-        "Physical"
+        "Non-Physical"
        ],
        "text": "Cyclone Armor's damage and Non-Physical Damage Reduction are increased by ×5%."
       }
@@ -3122,7 +3121,9 @@
        "conditional": true,
        "conditions": [],
        "skills": [],
-       "tags": [],
+       "tags": [
+        "This Direct Damage"
+       ],
        "text": "This Direct Damage gains +150% (+300% while Berserking) bonus Critical Strike Damage."
       },
       {
@@ -3134,7 +3135,9 @@
        "conditional": true,
        "conditions": [],
        "skills": [],
-       "tags": [],
+       "tags": [
+        "This Direct Damage"
+       ],
        "text": "This Direct Damage gains +150% (+300% while Berserking) bonus Critical Strike Damage."
       }
      ],
@@ -4298,7 +4301,9 @@
      "conditional": false,
      "conditions": [],
      "skills": [],
-     "tags": [],
+     "tags": [
+      "Dancing Bolt"
+     ],
      "text": "Dancing Bolt deals ×145% increased damage and moves 50% faster."
     },
     {
@@ -4310,7 +4315,9 @@
      "conditional": false,
      "conditions": [],
      "skills": [],
-     "tags": [],
+     "tags": [
+      "Dancing Bolt"
+     ],
      "text": "Dancing Bolt deals ×145% increased damage and moves 50% faster."
     }
    ]
@@ -4344,7 +4351,9 @@
      "conditional": false,
      "conditions": [],
      "skills": [],
-     "tags": [],
+     "tags": [
+      "Dire Werewolve"
+     ],
      "text": "Dire Werewolves gain +40% Movement Speed and Spirit Cost Reduction instead of Damage Reduction"
     },
     {
@@ -4388,8 +4397,7 @@
      "conditions": [],
      "skills": [],
      "tags": [
-      "Non-Physical",
-      "Physical"
+      "Non-Physical"
      ],
      "text": "You deal ×60% increased Non-Physical damage to enemies that are Hindered or Weakened."
     }
@@ -4767,7 +4775,9 @@
       "crowd_controlled"
      ],
      "skills": [],
-     "tags": [],
+     "tags": [
+      "Earth"
+     ],
      "text": "Earth Skills deal ×70% increased damage to Crowd Controlled enemies."
     }
    ]
@@ -4908,8 +4918,8 @@
      ],
      "skills": [],
      "tags": [
-      "Werebear",
-      "Werewolf"
+      "Werewolf",
+      "Werebear"
      ],
      "text": "You deal ×60% increased Werebear Skill damage to Poisoned enemies or Werewolf Skill damage to Crowd Controlled enemies."
     }
@@ -4976,7 +4986,9 @@
       "healthy"
      ],
      "skills": [],
-     "tags": [],
+     "tags": [
+      "Earth"
+     ],
      "text": "Your Earth Skills deal ×180% damage to Healthy enemies."
     }
    ]
@@ -5839,7 +5851,9 @@
      "conditional": false,
      "conditions": [],
      "skills": [],
-     "tags": [],
+     "tags": [
+      "Tectonic Spike"
+     ],
      "text": "Tectonic Spikes gain ×100% increased damage, and its Size is increased by 50%."
     },
     {
@@ -5851,7 +5865,9 @@
      "conditional": false,
      "conditions": [],
      "skills": [],
-     "tags": [],
+     "tags": [
+      "Tectonic Spike"
+     ],
      "text": "Tectonic Spikes gain ×100% increased damage, and its Size is increased by 50%."
     }
    ]
@@ -5977,7 +5993,9 @@
      "conditional": true,
      "conditions": [],
      "skills": [],
-     "tags": [],
+     "tags": [
+      "Earth"
+     ],
      "text": "Earth Skills deal 35% increased damage to Poisoned enemies."
     }
    ]
@@ -6188,7 +6206,8 @@
      ],
      "skills": [],
      "tags": [
-      "Lightning"
+      "Lightning",
+      "Lightning Bolt"
      ],
      "text": "Your Lightning Bolts deal ×40% increased damage and Stun for 2 seconds."
     }
@@ -6370,7 +6389,8 @@
      "conditions": [],
      "skills": [],
      "tags": [
-      "Poisoning"
+      "Poisoning",
+      "Dire Werewolve"
      ],
      "text": "Dire Werewolves gain ×125% Critical Strike Damage, ×125% bonus Poisoning damage and Spirit Cost Reduction instead of Armor"
     },
@@ -6384,7 +6404,8 @@
      "conditions": [],
      "skills": [],
      "tags": [
-      "Poisoning"
+      "Poisoning",
+      "Dire Werewolve"
      ],
      "text": "Dire Werewolves gain ×125% Critical Strike Damage, ×125% bonus Poisoning damage and Spirit Cost Reduction instead of Armor"
     },
@@ -7105,8 +7126,8 @@
      "skills": [],
      "tags": [
       "Companions",
-      "Companion",
       "Lightning",
+      "Companion",
       "Wolf"
      ],
      "text": "Your Wolf Companions are infused with the power of the storm, dealing ×100% increased Lightning damage and gaining the Storm Howl ability."
@@ -7293,7 +7314,9 @@
      "conditional": false,
      "conditions": [],
      "skills": [],
-     "tags": [],
+     "tags": [
+      "Earth"
+     ],
      "text": "Your Earth Skills deal ×50% bonus Critical Strike damage"
     }
    ]
@@ -9430,8 +9453,8 @@
      ],
      "skills": [],
      "tags": [
-      "Werebear",
-      "Werewolf"
+      "Werewolf",
+      "Werebear"
      ],
      "text": "While in Werewolf or Werebear form, Close enemies take ×0% increased damage from you."
     }
@@ -9575,8 +9598,7 @@
      "tags": [
       "Non-Physical",
       "Companions",
-      "Companion",
-      "Physical"
+      "Companion"
      ],
      "text": "You and your Companions deal ×0% increased Non-Physical damage."
     }

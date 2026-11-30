@@ -329,7 +329,7 @@ def search(cls, objective="overall", top=5, stage="endgame", level=60, exclude_m
     results.sort(key=lambda x: -x[0])
     # Grades: against the best of (the class's meta guides in the repo, every searched build),
     # per vector. The top build for a vector therefore earns S or S+ only by matching or beating
-    # everything else, and "vs_meta" says how it compares with the best existing guide.
+    # everything else.
     meta_ref, meta_src = reference_scores(cls, data, A, repo) if stage == "endgame" else ({}, {})
     ref, ref_src = dict(meta_ref), dict(meta_src)
     for _, b in results:
@@ -337,6 +337,32 @@ def search(cls, objective="overall", top=5, stage="endgame", level=60, exclude_m
         for k in OBJECTIVES:
             if r[k]["score"] > ref.get(k, 0) * 1.0:
                 ref[k], ref_src[k] = r[k]["score"], f"searched: {b.main['name']}"
+    # "vs_meta": like for like inside the model. The meta guides' main skills are optimised by
+    # the same search, and each build is compared with the best of those. (A guide scored as
+    # written is kept as "vs_meta_guide", but guides list fewer bonuses than the search finds,
+    # so that ratio overstates the gap.)
+    meta_opt = {}
+    if stage == "endgame":
+        mains = set()
+        for _, g in meta_guides(cls, repo):
+            mb, _ = build_from_guide(g, data)
+            if mb:
+                mains.add(mb.main["name"])
+        searched = {b.main["name"]: b for _, b in results}
+        for name in mains:
+            mb = searched.get(name)
+            if mb is None:
+                main = next((x for x in data["skills"] if x["name"] == name), None)
+                mb = optimise_main(data, main, objective, A, stage, level, beam, exclude_items) if main else None
+            if mb is None:
+                continue
+            r = evaluate_all(mb, A)
+            for k in OBJECTIVES:
+                if r[k]["score"] > meta_opt.get(k, (0, ""))[0]:
+                    meta_opt[k] = (r[k]["score"], name)
+    for k, (sc, name) in meta_opt.items():  # grades also count the optimised meta skill
+        if sc > ref.get(k, 0):
+            ref[k], ref_src[k] = sc, f"meta skill optimised: {name}"
     meta_items = set()
     for _, g in meta_guides(cls, repo):
         for s in (g.get("skills") or {}).get("bar", []):
@@ -349,9 +375,11 @@ def search(cls, objective="overall", top=5, stage="endgame", level=60, exclude_m
         novelty = (len(picks - meta_items) / len(picks)) if picks and meta_items else None
         card = score_card(b, ref, A)
         for k in OBJECTIVES:
-            card[k]["vs_meta"] = (card[k]["score"] / meta_ref[k]) if meta_ref.get(k) else None
+            card[k]["vs_meta"] = (card[k]["score"] / meta_opt[k][0]) if meta_opt.get(k) else None
+            card[k]["vs_meta_guide"] = (card[k]["score"] / meta_ref[k]) if meta_ref.get(k) else None
         out.append({"objective": objective, "build": b, "summary": b.summary(), "card": card,
-                    "reference": ref_src, "meta_reference": meta_src, "novelty": novelty})
+                    "reference": ref_src, "meta_reference": meta_src,
+                    "meta_skill": {k: v[1] for k, v in meta_opt.items()}, "novelty": novelty})
     return out
 
 
