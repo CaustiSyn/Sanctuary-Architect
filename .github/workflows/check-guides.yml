@@ -2,16 +2,16 @@ name: Check guides
 
 on:
   push:
-    paths: ["guides/**", "skill/**", "data/**"]
+    paths: ["guides/**", "skill/**", "data/**", ".github/workflows/check-guides.yml"]
   pull_request:
-    paths: ["guides/**", "skill/**", "data/**"]
+    paths: ["guides/**", "skill/**", "data/**", ".github/workflows/check-guides.yml"]
 
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with: { python-version: "3.12" }
       - name: Every guide re-renders cleanly and index.json is current
         run: |
