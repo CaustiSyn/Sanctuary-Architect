@@ -1,0 +1,487 @@
+#!/usr/bin/env python3
+"""Build data/gamedata/<class>.json (skills, aspects, uniques, tempers, glyphs) from d4data.
+
+d4data (https://github.com/DiabloTools/d4data) is the community's parse of the Diablo IV
+game files. The game data belongs to Blizzard Entertainment; this script only reads it and
+writes the numbers and tooltips the theorycraft engine needs, in our own format. The output
+is credited and excluded from the Sanctuary Architect licence (see data/gamedata/README.md).
+
+Usage:
+    python tools/gamedata_from_d4data.py /path/to/d4data [--out data/gamedata] [--season 16]
+
+Sparse checkout it needs (see data/gamedata/README.md for the exact command):
+    json/base/meta/{SkillKit,Affix,Item,ParagonGlyph,ParagonGlyphAffix,ParagonThreshold}
+    json/base/meta/Power/{<Class>_*,ParagonGlyph_*}
+    json/enUS_Text/meta/StringList/{Power_*,Affix_*,Item_*,ParagonGlyph*}
+"""
+import argparse
+import datetime as dt
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from theorycraft.formula import Evaluator  # noqa: E402
+from theorycraft.text import parse_effects, render  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+# our class name -> (SkillKit file, Power prefix, affix code)
+CLASSES = {
+    "Barbarian": ("Barbarian", "Barbarian_", "barb"),
+    "Druid": ("Druid", "Druid_", "druid"),
+    "Necromancer": ("Necromancer", "Necromancer_", "necro"),
+    "Paladin": ("Paladin_NEW", "Paladin_", "paladin"),
+    "Rogue": ("Rogue", "Rogue_", "rogue"),
+    "Sorcerer": ("Sorcerer", "Sorcerer_", "sorc"),
+    "Spiritborn": ("Spiritborn", "Spiritborn_", "spiritborn"),
+    "Warlock": ("Warlock", "Warlock_", "warlock"),
+}
+DAMAGE_TYPES = {0: "Physical", 1: "Fire", 2: "Lightning", 3: "Cold", 4: "Poison", 5: "Shadow", 6: "Holy"}
+SLOTS = {
+    "Helm": "Helm", "ChestArmor": "Chest", "Gloves": "Gloves", "Legs": "Pants", "Boots": "Boots",
+    "Amulet": "Amulet", "Ring": "Ring", "Shield": "Offhand", "Focus": "Offhand",
+    "FocusBookOffHand": "Offhand", "OffHandTotem": "Offhand",
+}
+TWO_HANDED = re.compile(r"2H|Staff|Bow|Polearm|Glaive|Quarterstaff|Crossbow")
+ASPECT_TYPES = {"Offensive": "Offensive", "Defensive": "Defensive", "Utility": "Utility",
+                "Resource": "Resource", "Movement": "Mobility"}
+CAT_TAGS = {  # tPrimaryTag -> category
+    "Basic": "Basic", "Core": "Core", "Ultimate": "Ultimate", "Defensive": "Defensive",
+    "Mastery": "Mastery", "Conjuration": "Conjuration", "Agility": "Agility", "Subterfuge": "Subterfuge",
+    "Imbuement": "Imbuement", "Shout": "Shout", "Brawling": "Brawling", "WeaponMastery": "Weapon Mastery",
+    "Companion": "Companion", "Wrath": "Wrath", "Shapeshifting": "Shapeshifting", "Macabre": "Macabre",
+    "Curse": "Curse", "Corpse": "Corpse & Macabre", "Summoning": "Summoning", "Potency": "Potency",
+    "Focus": "Focus", "Valor": "Valor", "Justice": "Justice", "Aura": "Aura",
+}
+
+
+def load(p):
+    return json.loads(Path(p).read_text(encoding="utf-8"))
+
+
+class D4:
+    def __init__(self, root):
+        self.root = Path(root)
+        self.meta = self.root / "json" / "base" / "meta"
+        self.stl_dir = self.root / "json" / "enUS_Text" / "meta" / "StringList"
+        bv = self.root / "buildVersion.txt"
+        self.build = bv.read_text().strip().split()[0] if bv.exists() else ""
+
+    def stl(self, name):
+        p = self.stl_dir / f"{name}.stl.json"
+        if not p.exists():
+            return {}
+        return {s["szLabel"]: s["szText"] for s in load(p)["arStrings"]}
+
+    def json(self, group, name, ext):
+        p = self.meta / group / f"{name}.{ext}.json"
+        return load(p) if p.exists() else None
+
+
+# Damage sources that only some builds have: an effect scoped to one of these applies only
+# when the main skill carries it (a tag or its name).
+SUBSYSTEMS = {"Thorns", "Ice Spikes", "Ice Spike", "Crackling Energy", "Minions", "Minion", "Golem", "Skeleton",
+              "Skeletal", "Companion", "Companions", "Werewolf", "Werebear", "Trap", "Traps", "Grenade", "Grenades",
+              "Familiar", "Hydra", "Enchantment", "Enchantments", "Hellfire", "Dust Devil", "Dust Devils", "Earthquake",
+              "Earthquakes", "Shadow Clone", "Fallen", "Lunatic", "Bleeding", "Poisoning", "Burning", "Lucky Hit",
+              "Spirit Hall", "Seeker", "Arbiter", "Aura", "Auras", "Zealot", "Juggernaut"}
+
+
+def tag_label(t):
+    t = re.sub(r"^(?:Skill_)?(?:Primary_)?", "", t)
+    return t.replace("_", " ").strip()
+
+
+# ---------------------------------------------------------------------------
+# Skills
+# ---------------------------------------------------------------------------
+def power_formulas(pw):
+    return {f"SF_{i}": f["tFormula"]["value"] for i, f in enumerate(pw.get("ptScriptFormulas") or [])}
+
+
+def skill_entry(d4, power_name, level_req, skill_names, tag_vocab):
+    pw = d4.json("Power", power_name, "pow")
+    if not pw:
+        return None
+    s = d4.stl("Power_" + power_name)
+    name = s.get("name")
+    if not name:
+        return None
+    sf = power_formulas(pw)
+    ev = Evaluator(sf)
+    tags = [tag_label(t["gbidSkillTag"]["name"]) for t in pw.get("arSkillTags") or []
+            if not t.get("bSearchOnly") and t["gbidSkillTag"]["name"].startswith("Skill_")]
+    prim = ((pw.get("tPrimaryTag") or {}).get("gbidSkillTag") or {}).get("name") or ""
+    category = None
+    for key, cat in CAT_TAGS.items():
+        if key.lower() in prim.lower():
+            category = cat
+            break
+    coeff = None
+    for p in pw.get("arPayloads") or []:
+        hp = ((p.get("tDamage") or {}).get("tHitpointScalar") or {}).get("value")
+        v = ev.evaluate(hp)
+        if v:
+            coeff = round(v, 4)
+            break
+    cd = ev.evaluate((pw.get("tCooldownTime") or {}).get("value"), 0.0)
+    cost = None
+    for rc in pw.get("arResourceCosts") or []:
+        cost = ev.evaluate((rc.get("tInitialCost") or {}).get("value"))
+        break
+    charges = ev.evaluate((pw.get("tMaxCharges") or {}).get("value"), 0.0)
+    desc_t = s.get("desc", "")
+    desc, _ = render(re.sub(r"^.*?(?:\{/if\}|\n)(?=[A-Z])", "", desc_t, count=1, flags=re.S), ev)
+    mods = []
+    for m in pw.get("arMods") or []:
+        mid = m.get("dwModId")
+        mt = s.get(f"Mod{mid}_Description")
+        if not mt:
+            continue
+        txt, vals = render(mt, ev, with_values=True)
+        mods.append({"id": mid, "_slot": MOD_SLOTS.get(m.get("dwModMask")),
+                     "name": s.get(f"Mod{mid}_Name", f"Mod {mid}"), "text": txt,
+                     "effects": parse_effects(txt, vals, skill_names, tag_vocab)})
+    dmg = DAMAGE_TYPES.get(pw.get("eDamageType"))
+    return {
+        "id": power_name,
+        "name": name,
+        "level_req": level_req,
+        "category": category or (tags[0] if tags else None),
+        "tags": tags,
+        "damage_type": dmg,
+        "coeff": coeff,
+        "cooldown": round(cd, 3) if cd else 0,
+        "cost": round(cost, 2) if cost else 0,
+        "charges": int(charges) if charges else 0,
+        "channelled": bool(pw.get("bChannelled")),
+        "basic": bool(pw.get("bIsBasicAttack")) or category == "Basic",
+        "text": desc,
+        "mods": mods,
+    }
+
+
+def skills_for(d4, cls):
+    kit, prefix, _ = CLASSES[cls]
+    sk = d4.json("SkillKit", kit, "skl")
+    if not sk:
+        return [], []
+    entries = [(e["snoPower"]["name"], e.get("nLevelReq", 1)) for e in sk["arActiveSkillEntries"]]
+    tree = tree_levels(sk)
+    names = [d4.stl("Power_" + n).get("name") for n, _ in entries]
+    names = [n for n in names if n]
+    # tag vocabulary: every Skill_* tag the class's powers carry
+    vocab = set()
+    for n, _ in entries:
+        pw = d4.json("Power", n, "pow") or {}
+        for t in pw.get("arSkillTags") or []:
+            if t["gbidSkillTag"]["name"].startswith("Skill_"):
+                vocab.add(tag_label(t["gbidSkillTag"]["name"]))
+    vocab |= SUBSYSTEMS | set(CAT_TAGS.values())
+    vocab |= {"Core", "Basic", "Ultimate", "Mastery", "Defensive", "Fire", "Cold", "Lightning",
+              "Poison", "Shadow", "Physical", "Holy", "Frost", "Shock", "Pyromancy", "Burning",
+              "Bleeding", "Damage Over Time", "Non-Physical", "Elemental"}
+    vocab = sorted(vocab, key=len, reverse=True)
+    out = []
+    for n, lvl in entries:
+        e = skill_entry(d4, n, lvl, names, vocab)
+        if not e:
+            continue
+        key = _norm(n.split("_", 1)[1] if "_" in n else n)
+        node = tree.get(key, {})
+        e["unlock_level"] = node.get("unlock", {}).get("level", lvl)
+        e["exclusive_group"] = node.get("unlock", {}).get("group", -1)
+        for m in e["mods"]:
+            slot = m.pop("_slot", None)
+            m["slot"], m["group"] = slot, MOD_GROUP.get(slot, "other")
+            m["level"] = node.get("mods", {}).get(slot, {}).get("level", e["unlock_level"])
+        out.append(e)
+    return out, vocab
+
+
+def _norm(s):
+    s = re.sub(r"[^a-z]", "", s.lower())
+    return s[:-1] if s.endswith("s") else s
+
+
+MOD_SLOTS = {1: "A", 2: "B", 4: "C", 8: "1", 16: "2", 32: "3", 64: "4"}
+MOD_GROUP = {"A": "variant", "B": "variant", "C": "variant", "1": "upgrade_1_2", "2": "upgrade_1_2",
+             "3": "upgrade_3_4", "4": "upgrade_3_4"}
+
+
+def tree_levels(sk):
+    """Skill-tree unlock and modifier levels keyed by normalised skill name."""
+    out = {}
+    for n in sk.get("arNodes") or []:
+        r = (n.get("gbidReward") or {}).get("name") or ""
+        m = re.match(r"^[A-Za-z]+_Unlock_(\w+)$", r)
+        if m:
+            out.setdefault(_norm(m.group(1)), {})["unlock"] = {"level": n.get("dwNodeRequiredPlayerLevel", 1),
+                                                               "group": n.get("nExclusiveGroupId", -1)}
+            continue
+        m = re.match(r"^[A-Za-z]+_Mod_(\w+?)_Upgrade(\w)$", r)
+        if m:
+            out.setdefault(_norm(m.group(1)), {}).setdefault("mods", {})[m.group(2)] = {
+                "slot": m.group(2), "group": MOD_GROUP.get(m.group(2), "other"),
+                "level": n.get("dwNodeRequiredPlayerLevel", 1)}
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Aspects, uniques, tempers
+# ---------------------------------------------------------------------------
+def affix_values(aff, rank, roll="max"):
+    names = {}
+    for a in aff.get("ptItemAffixAttributes") or []:
+        t = a["tAttribute"]
+        names[t["__eAttribute_name__"]] = (t.get("szAttributeFormula") or {}).get("value") or "0"
+    for i, v in enumerate(aff.get("arStaticValues") or []):
+        names[f'Affix."Static Value {i}"'] = v
+        names[f"Affix.Static_Value_{i}"] = v
+    return Evaluator(names, legendary_rank=rank, roll=roll)
+
+
+def aspect_name(raw):
+    raw = raw.strip()
+    if raw.lower().startswith("of ") or raw.lower().startswith("of "):
+        return "Aspect " + raw
+    return raw + " Aspect"
+
+
+def aspects_for(d4, code, skill_names, vocab, codex_names):
+    out, seen = [], {}
+    for f in sorted((d4.meta / "Affix").glob("*.aff.json")):
+        stem = f.name[:-len(".aff.json")]
+        m = re.match(r"(?i)^legendary_([a-z]+)_\w+$", stem)
+        if not m or m.group(1).lower() != code or re.search(r"(?i)test|template", stem):
+            continue
+        s = d4.stl("Affix_" + stem)
+        if not s.get("Name") or "(PH)" in s.get("Name", "") or not s.get("Desc"):
+            continue
+        aff = load(f)
+        tags = [t["name"] for t in aff.get("arAffixSkillTags") or [] if t]
+        types = [ASPECT_TYPES[t.split("_")[-1]] for t in tags if t.startswith("FILTER_Legendary_") and t.split("_")[-1] in ASPECT_TYPES]
+        if not types:
+            continue
+        rank = max(aff.get("arMaxLegendaryRanks") or [16])
+        ev = affix_values(aff, rank)
+        txt, vals = render(s["Desc"], ev, with_values=True)
+        name = aspect_name(s["Name"])
+        key = re.sub(r"\b(aspect|of|the)\b|[^a-z ]", "", name.lower()).split()
+        key = " ".join(key)
+        entry = {
+            "id": stem, "name": name, "type": types[0], "max_rank": rank,
+            "in_codex": key in codex_names,
+            "tags": [t for t in tags if not t.startswith("FILTER_Legendary_")],
+            "text": txt, "effects": parse_effects(txt, vals, skill_names, vocab),
+        }
+        # Older and newer copies of one aspect share a name; keep the codex-listed / newest one.
+        if name in seen:
+            prev = out[seen[name]]
+            if stem.lower().endswith("_x2") or (entry["in_codex"] and not prev["in_codex"]):
+                out[seen[name]] = entry
+            continue
+        seen[name] = len(out)
+        out.append(entry)
+    return out
+
+
+def uniques_for(d4, code, skill_names, vocab):
+    """Uniques for one class code ('sorc', ..., or 'generic')."""
+    out, seen = [], {}
+    charms = set()
+    for f in (d4.meta / "Item").glob("Talisman_Charm_Unique_*.itm.json"):
+        charms.add(f.name[len("Talisman_Charm_Unique_"):-len(".itm.json")])
+    for f in sorted((d4.meta / "Item").glob("*_Unique_*.itm.json")):
+        stem = f.name[:-len(".itm.json")]
+        if re.match(r"^(S\d\d_|Talisman_|TEMPLATE|Test)", stem) or "NoPowers" in stem:
+            continue
+        m = re.match(r"^\w+?_Unique_([A-Za-z]+)_", stem)
+        if not m or m.group(1).lower() != code:
+            continue
+        it = load(f)
+        itype = it["snoItemType"]["name"]
+        if itype in ("Charm", "Fish", "CollectiblePower", "Quest", "ReputationCache", "Junk", "Cache_Generic",
+                     "QuestGlyph", "HoradricSeal"):
+            continue
+        name = (d4.stl("Item_" + stem).get("Name") or "").replace("\u00a0", " ").strip()
+        affs = [a["name"] for a in it.get("arForcedAffixes") or []]
+        power = next((a for a in affs if a == stem), affs[0] if affs else None)
+        if not name or not power:
+            continue
+        aff = d4.json("Affix", power, "aff")
+        desc = d4.stl("Affix_" + power).get("Desc")
+        if not aff or not desc:
+            continue
+        ev = affix_values(aff, 16)
+        txt, vals = render(desc, ev, with_values=True)
+        slot = SLOTS.get(itype) or ("Weapon (2H)" if TWO_HANDED.search(itype) else "Weapon")
+        entry = {
+            "id": stem, "name": name, "slot": slot, "item_type": itype,
+            "mythic": it.get("eMagicType") == 4, "charm": stem in charms,
+            "tags": [t["name"] for t in aff.get("arAffixSkillTags") or [] if t],
+            "text": txt, "effects": parse_effects(txt, vals, skill_names, vocab),
+        }
+        if name in seen:
+            if stem.endswith("_x2"):
+                out[seen[name]] = entry
+            continue
+        seen[name] = len(out)
+        out.append(entry)
+    return out
+
+
+TEMPER_KIND = [
+    (r"Crit_Damage", "crit_damage"), (r"Crit_Percent", "crit_chance"), (r"Attack_Speed", "attack_speed"),
+    (r"Cooldown", "cooldown"), (r"Chance_For_Double_Damage", "double_damage"), (r"Vulnerable", "vulnerable_damage"),
+    (r"Damage", "damage"), (r"Resource|Primary_Resource", "resource_gen"), (r"Resistance", "resistance"),
+    (r"Movement", "movement_speed"), (r"Projectiles", "projectiles"), (r"Combat_Effect|Hit_Effect", "lucky_hit"),
+    (r"Duration", "duration"), (r"Block|Fortified|Barrier|Life", "defense"),
+]
+
+
+def tempers_for(d4, code):
+    fams = {}
+    rx = re.compile(r"^Tempered_(\w+?)_Tier(\d)$")
+    for f in sorted((d4.meta / "Affix").glob("Tempered_*.aff.json")):
+        stem = f.name[:-len(".aff.json")]
+        m = rx.match(stem)
+        if not m:
+            continue
+        fam, tier = m.group(1), int(m.group(2))
+        parts = fam.split("_")
+        lower = [p.lower() for p in parts]
+        is_class = code in lower or (code == "barb" and "barbrogue" in lower) or (code == "rogue" and "barbrogue" in lower)
+        if not (is_class or "generic" in lower):
+            continue
+        if any(c in lower for c in ("barb", "druid", "necro", "rogue", "sorc", "spiritborn", "paladin", "warlock",
+                                    "barbrogue")) and not is_class:
+            continue
+        if fam in fams and fams[fam]["tier"] >= tier:
+            continue
+        aff = load(f)
+        attrs = [a["tAttribute"]["__eAttribute_name__"] for a in aff.get("ptItemAffixAttributes") or []]
+        label = d4.stl("Affix_" + stem).get("Name_Prefix") or fam.replace("_", " ")
+        label = re.sub(r"\{/?c[^}]*\}", "", label)
+        kind = "other"
+        for pat, k in TEMPER_KIND:
+            if any(re.search(pat, a) for a in attrs + [fam]):
+                kind = k
+                break
+        scope = None
+        m2 = re.search(r"_(?:Skill|Tag)_(\w+)$", fam)
+        if m2:
+            scope = m2.group(1).split("_")[-1]
+        fams[fam] = {"family": fam, "tier": tier, "label": label.strip(), "kind": kind,
+                     "attributes": attrs, "scope": scope, "generic": "generic" in lower}
+    return sorted(fams.values(), key=lambda x: x["family"])
+
+
+# ---------------------------------------------------------------------------
+# Glyphs
+# ---------------------------------------------------------------------------
+def class_index(d4, code):
+    tag = {"barb": "Barb_", "sorc": "Sorc_", "necro": "Necro_", "spiritborn": "Spiritborn_",
+           "druid": "Druid_", "rogue": "Rogue_", "paladin": "Paladin_", "warlock": "Warlock_"}[code]
+    files = sorted((d4.meta / "ParagonThreshold").glob(tag + "*.pth.json"))
+    vecs = [load(f)["arUsableByClass"] for f in files]
+    if not vecs:
+        return None
+    common = [all(v[i] for v in vecs) for i in range(len(vecs[0]))]
+    return common.index(True) if sum(common) == 1 else None
+
+
+def glyphs_for(d4, code, skill_names, vocab):
+    cidx = class_index(d4, code)
+    out = []
+    for f in sorted((d4.meta / "ParagonGlyph").glob("Rare_*.gph.json")):
+        g = load(f)
+        use = g.get("fUsableByClass") or []
+        if cidx is None or cidx >= len(use) or not use[cidx]:
+            continue
+        stem = f.name[:-len(".gph.json")]
+        name = d4.stl("ParagonGlyph_" + stem).get("Name")
+        if not name:
+            continue
+        texts, effects, legendary = [], [], None
+        for a in g.get("arAffixes") or []:
+            an = a["name"]
+            gaf = d4.json("ParagonGlyphAffix", an, "gaf") or {}
+            pp = gaf.get("snoBonusPassivePower")
+            if pp:
+                s = d4.stl("Power_" + pp["name"])
+                pw = d4.json("Power", pp["name"], "pow") or {}
+                ev = Evaluator(power_formulas(pw))
+                desc = (s.get("desc") or "").split("\r\n\r\nCurrent")[0]
+                txt, vals = render(desc, ev, with_values=True)
+                if txt:
+                    texts.append(txt)
+                    effects += parse_effects(txt, vals, skill_names, vocab)
+                continue
+            if an.startswith("MultDmgPercentAll"):
+                legendary = {"start": gaf.get("flStartingBonusScalar"), "per_level": gaf.get("flAddedBonusScalarPerLevel"),
+                             "note": "Legendary glyph bonus: x damage, scales with glyph level"}
+        out.append({"id": stem, "name": name, "text": "\n".join(texts), "effects": effects,
+                    "legendary_bonus": legendary})
+    # duplicates (several Rare_NNN share a name) collapse to one
+    uniq = {}
+    for gl in out:
+        uniq.setdefault(gl["name"], gl)
+    return list(uniq.values())
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("d4data")
+    ap.add_argument("--out", default=str(ROOT / "data" / "gamedata"))
+    ap.add_argument("--season", type=int, default=None)
+    a = ap.parse_args()
+    d4 = D4(a.d4data)
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    codex = set()
+    at = ROOT / "skill" / "assets" / "aspect-types.json"
+    if at.exists():
+        codex = {k for k in load(at).get("types", {})}
+    season = a.season or (load(ROOT / "data" / "season.json").get("season_number") if (ROOT / "data" / "season.json").exists() else None)
+    header = {
+        "patch": d4.build, "season_number": season, "generated": dt.date.today().isoformat(),
+        "source": "Diablo IV game data via DiabloTools/d4data (https://github.com/DiabloTools/d4data)",
+        "copyright": "Skill, item and glyph names, numbers and descriptions are game data (c) Blizzard "
+                     "Entertainment, Inc. Not covered by the Sanctuary Architect licence.",
+        "values_note": "Values are at max legendary rank / top unique roll, base character (no gear bonuses). "
+                       "'#' marks a value the export does not carry (server-side or a payload).",
+    }
+    all_names, all_vocab = [], set()
+    for cls, (_, _, code) in CLASSES.items():
+        skills, vocab = skills_for(d4, cls)
+        names = [s["name"] for s in skills]
+        all_names += names
+        all_vocab |= set(vocab)
+        doc = dict(header, **{
+            "class": cls,
+            "tag_vocabulary": vocab,
+            "skills": skills,
+            "aspects": aspects_for(d4, code, names, vocab, codex),
+            "uniques": uniques_for(d4, code, names, vocab),
+            "tempers": tempers_for(d4, code),
+            "glyphs": glyphs_for(d4, code, names, vocab),
+        })
+        p = out / f"{cls.lower()}.json"
+        p.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"OK   : {p} ({len(skills)} skills, {len(doc['aspects'])} aspects, {len(doc['uniques'])} uniques, "
+              f"{len(doc['tempers'])} tempers, {len(doc['glyphs'])} glyphs)")
+    vocab = sorted(all_vocab, key=len, reverse=True)
+    doc = dict(header, **{
+        "class": "Generic",
+        "aspects": aspects_for(d4, "generic", all_names, vocab, codex),
+        "uniques": uniques_for(d4, "generic", all_names, vocab),
+    })
+    p = out / "generic.json"
+    p.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"OK   : {p} ({len(doc['aspects'])} aspects, {len(doc['uniques'])} uniques)")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,6 +1,6 @@
 ---
 name: sanctuary-builder
-description: Generate a Maxroll-style, Diablo 4 themed, multi-page HTML build guide, saved to the Sanctuary Architect repo and app (clickable index, tier grades, skills, paragon, gear, stats, seasonal mechanics, rotation) for any Diablo 4 class, researched against the current season. Use this skill whenever the user names a Diablo 4 / D4 class (Barbarian, Druid, Necromancer, Rogue, Sorcerer, Spiritborn, Paladin, Warlock, or any newer class) or asks for a D4 build, build guide, leveling build, Pit push build, speedfarm build or bossing build, even if they only type the class name.
+description: Generate a Maxroll-style, Diablo 4 themed, multi-page HTML build guide, saved to the Sanctuary Architect repo and app (clickable index, tier grades, skills, paragon, gear, stats, seasonal mechanics, rotation) for any Diablo 4 class, researched against the current season, or derived from game data by the AI theorycraft engine for off-meta builds and leveling paths. Use this skill whenever the user names a Diablo 4 / D4 class (Barbarian, Druid, Necromancer, Rogue, Sorcerer, Spiritborn, Paladin, Warlock, or any newer class) or asks for a D4 build, build guide, leveling build, Pit push build, speedfarm build, bossing build or an AI-made / off-meta build, even if they only type the class name.
 ---
 
 # SanctuaryArchitect
@@ -39,7 +39,7 @@ If the `ask_user_input_v0` tool is available, ask in a single call with these qu
    - If Stage = Leveling: ask it as **"Where should this leveling build hand off to?"**
      (same options, plus `Recommend one for me`). The guide ends with a transition path
      into that endgame build, so always get this answer; never skip it for Leveling.
-3. **"Which build?"** options: `Top meta pick`, `Strong off-meta alternative`, `I have a skill in mind`
+3. **"Which build?"** options: `Top meta pick`, `Strong off-meta alternative`, `AI theorycraft (off-meta, built from game data)`, `I have a skill in mind`
 
 Precede it with one short line, e.g. "Warlock it is. Three quick calls before I research."
 If the tool is unavailable, ask the same three things in one compact message.
@@ -50,6 +50,13 @@ Do not ask anything else; make reasonable assumptions and record them in
 Map answers to `meta.purpose`: Leveling → `Leveling`; otherwise the focus
 (`Overall`, `Endgame Push`, `Speedfarming`, `Bossing`). If a build is strong at a second
 content type, list it in `meta.also_good_for` so the app's type filter finds it.
+
+**AI theorycraft mode.** If they pick `AI theorycraft`, or ask for a build "made by AI",
+"off-meta", "better than the meta", or a leveling path worked out from the numbers, read
+`references/theorycraft-mode.md` and follow it instead of Steps 2 and 3: the build comes from
+the game data and the repo's theorycraft engine (`python -m tools.theorycraft`), not from meta
+guides. The season check below still applies. Never scrape Maxroll or Mobalytics. Steps 4 and
+5 are the same, and the guide is labelled AI-crafted in the app automatically.
 
 ### Step 2: Research (required every time)
 
@@ -173,3 +180,5 @@ already verify.
 - `references/build-schema.md`: full JSON shape, highlight tokens, page map.
 - `references/research-protocol.md`: sources, search plan, current-season landmarks,
   per-purpose emphasis.
+- `references/theorycraft-mode.md`: AI theorycraft (off-meta) mode: the engine in
+  `tools/theorycraft/`, game data in `data/gamedata/`, assumptions, workflow and limits.

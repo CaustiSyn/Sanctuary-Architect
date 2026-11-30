@@ -72,6 +72,7 @@ select{background:var(--panel);border:1px solid var(--border-strong);padding:8px
 .tag{font-family:var(--font-head);font-size:11px;letter-spacing:.05em;padding:2px 7px;border:1px solid var(--border-strong);color:var(--muted);background:var(--panel2)}
 .tag.focus{border-color:var(--gold);color:var(--gold-bright)}
 .tag.warn{border-color:var(--accent);color:var(--accent)}
+.tag.ai{border-color:#4b8fbf;color:#7cc4f2}
 .tagline{font-size:14px;color:var(--muted);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .grades{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:auto;border-top:1px solid var(--border);padding-top:8px}
 .grades div{text-align:center;font-size:10px;font-family:var(--font-head);letter-spacing:.08em;color:var(--muted);text-transform:uppercase}

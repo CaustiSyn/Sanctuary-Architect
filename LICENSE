@@ -45,8 +45,9 @@ PROPRIETARY LICENSE. NOT OPEN SOURCE.
    no ownership of them. Paragon board data in skill/assets/paragon/ (board layouts, node
    names and descriptions) is Diablo IV game data (c) Blizzard Entertainment, Inc.,
    read via the community project DiabloTools/d4data; it is excluded from this licence
-   and remains Blizzard's. Aspect types (skill/assets/aspect-types.json) come from the
-   same game data. The Diablo IV logo and the UI icons in skill/assets/icons/ and
+   and remains Blizzard's. Aspect types (skill/assets/aspect-types.json) and the skill,
+   aspect, unique, temper and glyph data in data/gamedata/ come from the same game data
+   and are likewise excluded from this licence. The Diablo IV logo and the UI icons in skill/assets/icons/ and
    app/src/icons/ (class emblems, skills, gear slots, aspect types, runes) are
    (c) Blizzard Entertainment, Inc., cut from Fernando Forero's Diablo IV icon sheets;
    they are excluded from this licence and remain Blizzard's.

@@ -10,12 +10,13 @@
     ["Leveling", "Leveling"], ["Endgame", "All Endgame"], ["Overall", "Overall"],
     ["Speedfarming", "Speedfarm"], ["Bossing", "Bossing"], ["Endgame Push", "Pit Push"]
   ];
+  var ORIGINS = [["meta", "Meta guides"], ["ai", "AI-crafted (off-meta)"]];
   var TIERS = ["S+", "S", "A+", "A", "B+", "B", "C", "D"];
   var TIER_CHIPS = [["S", ["S+", "S"]], ["A", ["A+", "A"]], ["B", ["B+", "B"]], ["C/D", ["C", "D"]]];
   var FOCUS = { "Speedfarming": "speedfarming", "Bossing": "bossing", "Endgame Push": "pushing", "Overall": "overall", "Leveling": "overall" };
 
   var cfg = loadCfg();
-  var state = { index: null, classes: {}, crests: {}, f: { cls: new Set(), type: new Set(), tier: new Set() }, source: "" };
+  var state = { index: null, classes: {}, crests: {}, f: { cls: new Set(), type: new Set(), tier: new Set(), origin: new Set() }, source: "" };
   var $ = function (id) { return document.getElementById(id); };
 
   /* ---------------- storage ---------------- */
@@ -135,6 +136,8 @@
     names.forEach(function (n) { fc.appendChild(chip(n, state.f.cls.has(n), clsInfo(n).color, function () { toggle(state.f.cls, n); })); });
     var ft = $("fType"); ft.innerHTML = "";
     TYPES.forEach(function (t) { ft.appendChild(chip(t[1], state.f.type.has(t[0]), null, function () { toggle(state.f.type, t[0]); })); });
+    var fo = $("fOrigin"); fo.innerHTML = "";
+    ORIGINS.forEach(function (o) { fo.appendChild(chip(o[1], state.f.origin.has(o[0]), o[0] === "ai" ? "#5fb3e8" : null, function () { toggle(state.f.origin, o[0]); })); });
     var fr = $("fTier"); fr.innerHTML = "";
     TIER_CHIPS.forEach(function (t) {
       fr.appendChild(chip(t[0], state.f.tier.has(t[0]), getComputedStyle(document.documentElement).getPropertyValue("--tier-" + t[1][1].charAt(0)).trim(), function () { toggle(state.f.tier, t[0]); }));
@@ -153,6 +156,7 @@
       });
       if (!ok) return false;
     }
+    if (f.origin.size && !f.origin.has(g.ai_crafted ? "ai" : "meta")) return false;
     if (f.tier.size) {
       var gr = gradeFor(g);
       var okT = TIER_CHIPS.some(function (t) { return f.tier.has(t[0]) && t[1].indexOf(String(gr || "").trim()) > -1; });
@@ -160,7 +164,7 @@
     }
     if ($("curOnly").checked && !isCurrent(g)) return false;
     if (words.length) {
-      var hay = [g.build_name, g["class"], g.archetype, g.purpose, g.tagline, (g.types || []).join(" "), (g.keywords || []).join(" "), g.season].join(" ").toLowerCase();
+      var hay = [g.build_name, g["class"], g.archetype, g.purpose, g.tagline, g.ai_crafted ? "ai-crafted ai off-meta offmeta theorycraft" : "meta", (g.types || []).join(" "), (g.keywords || []).join(" "), g.season].join(" ").toLowerCase();
       if (!words.every(function (w) { return hay.indexOf(w) > -1; })) return false;
     }
     return true;
@@ -202,6 +206,7 @@
       var lbl = t === "Endgame Push" ? "Pit Push" : t;
       return '<span class="tag' + (i === 0 ? " focus" : "") + '">' + esc(lbl) + "</span>";
     }).join("");
+    if (g.ai_crafted) tags += '<span class="tag ai" title="Derived by the theorycraft engine from game data, not from a meta guide">AI-crafted · Off-meta</span>';
     if (g.demo) tags += '<span class="tag warn">Demo</span>';
     if (outdated) tags += '<span class="tag warn">Outdated: S' + esc(g.season_number) + "</span>";
     var grades = [["speedfarming", "Farm"], ["bossing", "Boss"], ["pushing", "Push"], ["overall", "Overall"]].map(function (k) {
@@ -278,7 +283,7 @@
   $("tierFor").onchange = render;
   $("curOnly").onchange = render;
   $("clearBtn").onclick = function () {
-    state.f.cls.clear(); state.f.type.clear(); state.f.tier.clear(); $("q").value = ""; $("curOnly").checked = false;
+    state.f.cls.clear(); state.f.type.clear(); state.f.tier.clear(); state.f.origin.clear(); $("q").value = ""; $("curOnly").checked = false;
     buildFilters(); render();
   };
   $("refreshBtn").onclick = refresh;

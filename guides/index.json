@@ -27,7 +27,7 @@
       "https://mobalytics.gg/diablo-4"
     ]
   },
-  "count": 6,
+  "count": 7,
   "guides": [
     {
       "id": "barbarian/double-swing-barbarian-leveling",
@@ -68,7 +68,8 @@
         "Ring of Red Furor"
       ],
       "transition_to": null,
-      "demo": false
+      "demo": false,
+      "ai_crafted": false
     },
     {
       "id": "rogue/dance-of-knives-rogue-leveling",
@@ -108,7 +109,8 @@
         "Penitent Greaves"
       ],
       "transition_to": "rogue/dance-of-knives-rogue-overall",
-      "demo": false
+      "demo": false,
+      "ai_crafted": false
     },
     {
       "id": "rogue/dance-of-knives-rogue-overall",
@@ -152,7 +154,8 @@
         "Ring of Starless Skies"
       ],
       "transition_to": null,
-      "demo": false
+      "demo": false,
+      "ai_crafted": false
     },
     {
       "id": "sorcerer/ball-lightning-sorcerer-overall",
@@ -196,7 +199,49 @@
         "Ring of Starless Skies"
       ],
       "transition_to": null,
-      "demo": false
+      "demo": false,
+      "ai_crafted": false
+    },
+    {
+      "id": "sorcerer/incinerate-sorcerer-ai-push",
+      "path": "guides/sorcerer/incinerate-sorcerer-ai-push.html",
+      "class": "Sorcerer",
+      "build_name": "Incinerate Sorcerer (AI theorycraft)",
+      "archetype": "Channel / Crowd Control",
+      "purpose": "Endgame Push",
+      "types": [
+        "Endgame Push",
+        "Speedfarming",
+        "Bossing"
+      ],
+      "tier": "S",
+      "grades": {
+        "speedfarming": "S",
+        "bossing": "S",
+        "pushing": "S",
+        "overall": "S"
+      },
+      "season": "Season 16: Season of Tyrael's Gambit",
+      "season_number": 16,
+      "patch": "3.3.0",
+      "updated": "2026-11-30",
+      "difficulty": "Theorycraft",
+      "budget": "No Mythics",
+      "tagline": "Engine-derived off-meta Pit pusher: channel Incinerate behind a CC wall of Frost Nova and Raiment of the Infinite pulls, stacking channel and crowd-control multipliers no meta Sorcerer guide in the app uses.",
+      "keywords": [
+        "Incinerate",
+        "Teleport",
+        "Flame Shield",
+        "Frost Nova",
+        "Ice Armor",
+        "Inferno",
+        "Flamescar",
+        "Raiment of the Infinite",
+        "Fists of Fate"
+      ],
+      "transition_to": null,
+      "demo": false,
+      "ai_crafted": true
     },
     {
       "id": "warlock/demo-layout-preview-endgame",
@@ -224,7 +269,8 @@
       "tagline": "**Demo guide, not a real build.** It previews the zoomable Paragon map and the gear paper doll with placeholder data. Real guides are generated with the SanctuaryArchitect skill after research.",
       "keywords": [],
       "transition_to": null,
-      "demo": true
+      "demo": true,
+      "ai_crafted": false
     },
     {
       "id": "warlock/demo-layout-preview-leveling",
@@ -256,7 +302,8 @@
         "Example Unique"
       ],
       "transition_to": null,
-      "demo": true
+      "demo": true,
+      "ai_crafted": false
     }
   ]
 }

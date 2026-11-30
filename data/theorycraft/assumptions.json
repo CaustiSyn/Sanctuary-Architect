@@ -1,0 +1,137 @@
+{
+  "_note": "Inputs the theorycraft engine cannot read from game data: a typical endgame character, the shape of each content type, and default magnitudes for values the game computes server-side. Every AI-crafted guide records the version below; change a number here and re-run to see how sensitive a build is to it.",
+  "version": "2026.11.30",
+  "character": {
+    "endgame": {
+      "level": 60,
+      "main_stat": 2500,
+      "main_stat_damage_per_point": 0.001,
+      "additive_damage": 3.5,
+      "crit_chance": 0.35,
+      "crit_damage_bonus": 1.2,
+      "base_crit_multiplier": 0.5,
+      "vulnerable_base": 0.2,
+      "vulnerable_damage_bonus": 0.6,
+      "attack_speed": 0.25,
+      "cooldown_reduction": 0.3,
+      "base_casts_per_second": 1.2,
+      "life": 12000,
+      "base_damage_reduction": 0.75,
+      "skill_rank_bonus": 0.6,
+      "movement_speed": 0.3
+    },
+    "leveling": {
+      "main_stat": 200,
+      "main_stat_damage_per_point": 0.001,
+      "additive_damage": 0.4,
+      "crit_chance": 0.1,
+      "crit_damage_bonus": 0.1,
+      "base_crit_multiplier": 0.5,
+      "vulnerable_base": 0.2,
+      "vulnerable_damage_bonus": 0.0,
+      "attack_speed": 0.0,
+      "cooldown_reduction": 0.05,
+      "base_casts_per_second": 1.2,
+      "life": 1500,
+      "base_damage_reduction": 0.4,
+      "skill_rank_bonus": 0.0,
+      "movement_speed": 0.0
+    }
+  },
+  "content": {
+    "speedfarming": {
+      "label": "Speedfarming (Helltides / Nightmare Dungeons)",
+      "targets": 10,
+      "weights": {"damage": 0.55, "mobility": 0.35, "survival": 0.1},
+      "uptime": {"elite_or_boss": 0.15, "vulnerable": 0.5, "crowd_controlled": 0.8, "close": 0.7, "distant": 0.4,
+                 "healthy": 0.6, "injured": 0.4, "fortified": 0.5, "barrier": 0.4, "overpower": 0.3,
+                 "lucky_hit": 0.5, "cooldown_cast": 0.6, "kill": 0.9, "isolated": 0.1, "_default": 0.6}
+    },
+    "bossing": {
+      "label": "Bossing (Uber bosses)",
+      "targets": 1,
+      "weights": {"damage": 0.85, "mobility": 0.0, "survival": 0.15},
+      "uptime": {"elite_or_boss": 1.0, "vulnerable": 0.9, "crowd_controlled": 0.05, "close": 0.8, "distant": 0.2,
+                 "healthy": 0.1, "injured": 0.35, "fortified": 0.6, "barrier": 0.5, "overpower": 0.3,
+                 "lucky_hit": 0.5, "cooldown_cast": 0.5, "kill": 0.05, "isolated": 0.9, "_default": 0.55}
+    },
+    "pushing": {
+      "label": "Endgame Push (The Pit)",
+      "targets": 6,
+      "weights": {"damage": 0.5, "mobility": 0.05, "survival": 0.45},
+      "uptime": {"elite_or_boss": 0.4, "vulnerable": 0.8, "crowd_controlled": 0.5, "close": 0.75, "distant": 0.3,
+                 "healthy": 0.3, "injured": 0.35, "fortified": 0.6, "barrier": 0.5, "overpower": 0.3,
+                 "lucky_hit": 0.5, "cooldown_cast": 0.55, "kill": 0.6, "isolated": 0.25, "_default": 0.55}
+    }
+  },
+  "overall_weights": {"speedfarming": 0.3, "bossing": 0.3, "pushing": 0.4},
+  "aoe": {
+    "_note": "Estimated enemies hit per cast, from skill tags and tooltip words. Capped by the content's target count.",
+    "default": 1.5,
+    "rules": [
+      {"match": "around you|all enemies|area|explod|nova|storm|wave|quake|ground|pool|wall|field", "targets": 6},
+      {"match": "chain|bounce|jump", "targets": 4},
+      {"match": "pierc|cone|line|sweep|swipe|whirl|spin", "targets": 4},
+      {"match": "projectile|bolt|arrow|shard", "targets": 2}
+    ],
+    "channelled_bonus": 1.2,
+    "tick_seconds": 3.0
+  },
+  "unknown_values": {
+    "_note": "Used when a tooltip number is computed server-side ('#'), e.g. glyph powers. up_to_factor scales 'up to X%' bonuses that ramp with distance, stacks or build-up.",
+    "up_to_factor": 0.6,
+    "damage_mult": 0.25,
+    "damage_add": 0.3,
+    "crit_damage": 0.3,
+    "crit_chance": 0.05,
+    "damage_reduction": 0.1,
+    "other": 0.1
+  },
+  "temper": {
+    "_note": "Top-tier tempering rolls by kind (the export stores them as 0; magnitudes are typical in-game ranges).",
+    "picks": 6,
+    "damage": 0.35,
+    "crit_damage": 0.4,
+    "crit_chance": 0.06,
+    "attack_speed": 0.08,
+    "cooldown": 0.1,
+    "double_damage": 0.25,
+    "vulnerable_damage": 0.35,
+    "projectiles": 0.4,
+    "lucky_hit": 0.08,
+    "resource_gen": 0.1,
+    "movement_speed": 0.1,
+    "defense": 0.08,
+    "resistance": 0.08,
+    "duration": 0.1,
+    "other": 0.02
+  },
+  "paragon": {
+    "boards": 5,
+    "glyphs": 5,
+    "glyph_level": 46,
+    "legendary_glyph_bonus": 0.1
+  },
+  "gear": {
+    "slots": ["Helm", "Chest", "Gloves", "Pants", "Boots", "Amulet", "Ring", "Ring", "Weapon", "Offhand"],
+    "class_slots": {
+      "Barbarian": ["Helm", "Chest", "Gloves", "Pants", "Boots", "Amulet", "Ring", "Ring", "Weapon", "Weapon", "Weapon (2H)", "Weapon (2H)"],
+      "Rogue": ["Helm", "Chest", "Gloves", "Pants", "Boots", "Amulet", "Ring", "Ring", "Weapon", "Weapon", "Weapon (2H)"],
+      "Druid": ["Helm", "Chest", "Gloves", "Pants", "Boots", "Amulet", "Ring", "Ring", "Weapon (2H)", "Offhand"],
+      "Necromancer": ["Helm", "Chest", "Gloves", "Pants", "Boots", "Amulet", "Ring", "Ring", "Weapon (2H)", "Offhand"]
+    },
+    "amulet_aspect_bonus": 0.5,
+    "max_mythics": 1
+  },
+  "leveling": {
+    "bands": [[1, 10], [10, 20], [20, 30], [30, 40], [40, 50], [50, 60]],
+    "aspects_by_level": {"1": 0, "10": 1, "20": 2, "30": 3, "40": 5, "50": 7, "60": 9},
+    "uniques_from_level": 50,
+    "mythics_from_level": 60,
+    "skill_points": "level - 1"
+  },
+  "grades": {
+    "_note": "A build's vector score divided by the reference score (the best meta guide for the class in the repo, or the best searched build) maps to a grade.",
+    "S+": 1.15, "S": 0.97, "A+": 0.85, "A": 0.72, "B+": 0.6, "B": 0.48, "C": 0.33, "D": 0
+  }
+}

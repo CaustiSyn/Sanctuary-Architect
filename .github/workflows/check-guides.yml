@@ -2,9 +2,9 @@ name: Check guides
 
 on:
   push:
-    paths: ["guides/**", "skill/**", "data/**", ".github/workflows/check-guides.yml"]
+    paths: ["guides/**", "skill/**", "data/**", "tools/**", "tests/**", ".github/workflows/check-guides.yml"]
   pull_request:
-    paths: ["guides/**", "skill/**", "data/**", ".github/workflows/check-guides.yml"]
+    paths: ["guides/**", "skill/**", "data/**", "tools/**", "tests/**", ".github/workflows/check-guides.yml"]
 
 jobs:
   check:
@@ -17,3 +17,5 @@ jobs:
         run: |
           python skill/scripts/render_build.py --all .
           git diff --exit-code -- guides || (echo "::error::guides/ is out of date. Run: python skill/scripts/render_build.py --all ." && exit 1)
+      - name: Theorycraft engine tests
+        run: python -m unittest discover -s tests -v

@@ -73,6 +73,7 @@ b,strong{color:var(--gold-bright);font-weight:700}
 .hero h1{font-size:clamp(28px,5vw,48px);font-weight:900;color:var(--gold-bright);text-shadow:var(--h1-shadow,none);margin:.15em 0 .25em}
 .hero .sub{color:var(--muted);max-width:820px}
 .meta-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 20px}.meta-row .pill{white-space:normal;max-width:100%}
+.pill.ai{color:#9fd8ff;border-color:#4b8fbf;background:rgba(40,90,130,.22)}
 .tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:860px}
 .tier{background:var(--panel);border:1px solid var(--border);outline:1px solid var(--border);outline-offset:-5px;padding:12px 12px 10px;text-align:center}
 .tier .lbl{font-family:var(--font-head);font-size:12px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
@@ -448,6 +449,7 @@ var M = D.meta||{}, T = D.tiers||{};
   }).join("");
   var pills = [M.purpose&&("Focus: "+M.purpose), M.season&&M.season, M.patch&&("Patch "+M.patch), M.difficulty&&("Difficulty: "+M.difficulty), M.budget&&("Budget: "+M.budget), M.updated&&("Updated "+M.updated)]
     .filter(Boolean).map(function(p){return '<span class="pill">'+esc(p)+'</span>';}).join("");
+  if (M.ai_crafted) pills = '<span class="pill ai" title="Derived by the Sanctuary Architect theorycraft engine from game data, not copied from a meta guide. See Sources &amp; Notes for its assumptions.">AI-crafted · Off-meta</span>' + pills;
   var C = D._class||{}, hero = document.getElementById("hero").parentNode;
   hero.classList.add("banner");
   hero.style.setProperty("--cls", C.color||"#c9a15a");
@@ -462,7 +464,7 @@ var M = D.meta||{}, T = D.tiers||{};
     (M.tagline?'<div class="sub">'+fmt(M.tagline)+'</div>':"")+
     '<div class="meta-row">'+pills+'</div><div class="tiers">'+tiers+'</div></div>'+portrait+'</div>';
   document.getElementById("seasonPill").textContent = M.season||"";
-  document.getElementById("foot").innerHTML = "Sanctuary Architect guide"+(M.updated?" · researched "+esc(M.updated):"")+" · © 2026 Kevin Webb and Sylvain Duval. All rights reserved. Guide text, layout and original art may not be copied or republished without permission. Diablo IV is a trademark of Blizzard Entertainment; unofficial fan guide, not affiliated with Blizzard. Paragon board data is Diablo IV game data © Blizzard Entertainment, via DiabloTools/d4data. Diablo IV logo and UI icons © Blizzard Entertainment; icon art by Fernando Forero. Verify numbers in-game.";
+  document.getElementById("foot").innerHTML = "Sanctuary Architect guide"+(M.updated?" · researched "+esc(M.updated):"")+" · © 2026 Kevin Webb and Sylvain Duval. All rights reserved. Guide text, layout and original art may not be copied or republished without permission. Diablo IV is a trademark of Blizzard Entertainment; unofficial fan guide, not affiliated with Blizzard. Paragon board and theorycraft game data is Diablo IV game data © Blizzard Entertainment, via DiabloTools/d4data. Diablo IV logo and UI icons © Blizzard Entertainment; icon art by Fernando Forero. Verify numbers in-game.";
 })();
 
 /* ---------- pages ---------- */

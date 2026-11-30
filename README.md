@@ -115,6 +115,8 @@ pull request before merging and block force pushes. Then nothing can overwrite h
 | `skill/assets/paragon/<class>.json` | Paragon board layouts per class (entered once per season from a planner); guides mark which nodes are taken. |
 | `guides/index.json` | Search/filter index the app reads. Rebuilt by the renderer. |
 | `data/season.json` | The live season/patch; guides older than this are flagged in the app. |
+| `data/gamedata/<class>.json` | Skills, aspects, uniques, tempers and glyphs from the game data (via DiabloTools/d4data), for the theorycraft engine. |
+| `tools/theorycraft/` | Theorycraft engine: damage model, build search, leveling planner, guide export (`python -m tools.theorycraft`). Assumptions in `data/theorycraft/assumptions.json`; tests in `tests/`. |
 | `app/` | Tauri 2 app (one web UI, three targets). `app/src` is the UI. |
 | `site/` | GitHub Pages landing page with install buttons; `app/src` is published beside it as an installable web app (PWA). |
 | `tools/bundle.py` | Copies guides into the app so it works offline on first launch. |
@@ -133,7 +135,7 @@ Full illustrated guide: [How to create a build](https://caustisyn.github.io/Sanc
 
 1. Open Claude in the *Diablo 4 Seasonal Builder* project (the `sanctuary-builder` skill, with access to this repo).
 2. Type a class, e.g. `Necromancer`, or describe the build.
-3. Answer three questions: **Leveling or Endgame**; **Overall, Pit Push, Speedfarming or Bossing** (for Leveling: which endgame build it hands off to); **meta pick, off-meta, or a skill you have in mind**.
+3. Answer three questions: **Leveling or Endgame**; **Overall, Pit Push, Speedfarming or Bossing** (for Leveling: which endgame build it hands off to); **meta pick, off-meta, AI theorycraft, or a skill you have in mind**.
 4. Claude confirms the live season and patch on maxroll.gg/d4 and mobalytics.gg/diablo-4 (updating `data/season.json` if needed).
 5. It researches skills, rotation, Paragon (glyphs, legendary nodes, and the boards read from a d4builds/Maxroll/Mobalytics planner), gear and stat priorities, seasonal powers and systems, cross-checking each claim. Anything unconfirmed goes in the guide's Verification Notes.
 6. It renders the guide into `guides/<class>/<slug>.html` + `.json`, rebuilds `guides/index.json`, and opens a PR on a `claude/<class>-<slug>` branch with a preview.
@@ -149,6 +151,26 @@ Full illustrated guide: [How to create a build](https://caustisyn.github.io/Sanc
    ```
 3. Preview with `python3 -m http.server` → `http://localhost:8000/guides/<class>/<slug>.html`.
 4. Commit `guides/`, `data/` and any new `skill/assets/paragon/<class>.json` on a branch, open a PR, and merge once Check guides passes.
+
+**AI-crafted (off-meta) builds**
+
+Pick **AI theorycraft (off-meta)** at step 3 (or ask for an off-meta / AI-made build). Claude
+then derives the build from game data with the theorycraft engine instead of meta guides: it
+tries every damaging skill as the main skill, searches modifiers, aspects, uniques, Paragon
+legendary nodes, glyphs and tempers, scores Speedfarming, Bossing, Pit push and Overall, and
+can plan the leveling path band by band. You can run it yourself:
+
+```bash
+python -m tools.theorycraft search  --class Sorcerer --for pushing --off-meta   # ranked builds
+python -m tools.theorycraft explain --class Sorcerer --main Incinerate         # why each pick scores
+python -m tools.theorycraft level   --class Barbarian                          # leveling path
+python -m tools.theorycraft guide   --class Sorcerer --for pushing --off-meta --out build.json
+```
+
+These guides carry an **AI-crafted · Off-meta** badge, and the app's **Source** filter shows or
+hides them. Grades are relative to the builds the engine searched and the class's meta guides
+in the app; the guide's Sources & Notes page lists the model's assumptions and blind spots.
+How it works: `skill/references/theorycraft-mode.md`.
 
 Leveling guides must include a `transition` block (hand-off into a recommended endgame
 build). After editing the template or glossary, re-render everything with
@@ -186,7 +208,7 @@ republished or reused without written permission from both. Full terms in [LICEN
 Diablo® and Diablo IV are trademarks of Blizzard Entertainment, Inc. Sanctuary Architect is
 not affiliated with or endorsed by Blizzard Entertainment; game names referenced in guides
 belong to Blizzard and are used for identification and commentary only. The Paragon
-board data under `skill/assets/paragon/` is Blizzard's game data (via DiabloTools/d4data)
+board data under `skill/assets/paragon/` and the game data under `data/gamedata/` are Blizzard's (via DiabloTools/d4data)
 and is excluded from the creators' copyright claim, as are the Diablo IV logo and the UI
 icons (© Blizzard Entertainment; icon art by Fernando Forero).
 
