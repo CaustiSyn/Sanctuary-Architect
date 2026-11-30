@@ -194,6 +194,7 @@
     status(src);
   }
 
+  var CLASS_ICONS = ["barbarian", "druid", "necromancer", "paladin", "rogue", "sorcerer", "spiritborn", "warlock"];
   function cardHtml(g) {
     var c = clsInfo(g["class"]), gr = gradeFor(g) || "–";
     var outdated = !isCurrent(g);
@@ -207,12 +208,13 @@
       var v = (g.grades || {})[k[0]] || "–";
       return "<div>" + k[1] + '<b style="color:var(--tier-' + tierLetter(v) + ')">' + esc(v) + "</b></div>";
     }).join("");
-    var portrait = '<div class="portrait"><div class="frame">' +
-      (c.portrait_url ? '<img src="' + esc(c.portrait_url) + '" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()">' : "") +
-      "</div>" + (c.portrait_url ? "" : crestSvg(c.crest)) + "</div>";
+    var known = CLASS_ICONS.indexOf(String(g["class"]).toLowerCase()) > -1;
+    var emblem = '<div class="emb" aria-hidden="true">' +
+      (c.portrait_url ? '<img src="' + esc(c.portrait_url) + '" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()">' :
+        known ? '<i style="--ico:url(\'icons/' + esc(String(g["class"]).toLowerCase()) + '.png\')"></i>' : crestSvg(c.crest)) + "</div>";
     return '<button class="card" type="button" data-id="' + esc(g.id) + '" style="--c:' + esc(c.color) + ";--c2:" + esc(c.color2 || "#222") + '">' +
-      '<div class="banner"><div class="cls">' + esc(g["class"]) + (g.archetype ? " · " + esc(g.archetype) : "") + "</div><h3>" + esc(g.build_name) + "</h3>" + portrait +
-      '<div class="tierbadge" style="--tc:var(--tier-' + tierLetter(gr) + ')"><span>' + esc(gr) + "</span></div></div>" +
+      '<div class="banner">' + emblem + '<div class="bt"><div class="cls">' + esc(g["class"]) + (g.archetype ? " · " + esc(g.archetype) : "") + "</div><h3>" + esc(g.build_name) + "</h3></div>" +
+      '<div class="tierbadge" style="--tc:var(--tier-' + tierLetter(gr) + ')" title="Tier for the selected content"><small>Tier</small><span>' + esc(gr) + "</span></div></div>" +
       '<div class="body"><div class="tags">' + tags + "</div>" +
       (g.tagline ? '<div class="tagline">' + esc(g.tagline.replace(/\*\*/g, "")) + "</div>" : "") +
       '<div class="meta">' + esc(g.season) + (g.patch ? " · " + esc(g.patch) : "") + " · updated " + esc(g.updated) + "</div>" +

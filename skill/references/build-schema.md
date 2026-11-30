@@ -226,3 +226,17 @@ is known. If a layout is missing the map shows an empty frame and the renderer w
 item cards on hover/tap, plus a "Name + stats only" switch for a compact list. List
 `affixes` **in priority order**: the card numbers them as the recommended stats, and any
 affix also in `greater_affixes` gets a ★.
+
+## Icons
+
+The renderer embeds icons from `skill/assets/icons/icons.json` for whatever the guide
+names, so nothing extra goes in the JSON:
+- **Skills**: any `{s:Name}` or skill-bar entry whose name matches `icons.json` →
+  `skills.<class>` gets that icon, tinted with its element colour.
+- **Aspects**: the type (Offensive, Defensive, Utility, Resource, Mobility) comes from
+  `skill/assets/aspect-types.json` (game data). Matching aspects get the type icon and a
+  Type column.
+- **Gear**: each slot's icon is picked from its `slot` name, and the item card shows a
+  mini inventory with that slot highlighted.
+- **Runes**: `{r:Name}` gets an icon once `icons.json` → `runes` maps the name to a glyph
+  in `icons/rune/`.

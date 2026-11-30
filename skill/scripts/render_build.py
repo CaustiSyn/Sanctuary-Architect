@@ -26,6 +26,8 @@ CLASSES = ROOT / "assets" / "classes.json"
 LOGO = ROOT / "assets" / "d4-logo.png"  # Diablo IV logo (Blizzard trademark), shown top-left
 GLOSSARY = ROOT / "assets" / "glossary.json"
 CRESTS = ROOT / "assets" / "crests.json"
+ICONS = ROOT / "assets" / "icons"  # cut from Fernando Forero's D4 UI sheets, (c) Blizzard; not ours to licence
+ASPECT_TYPES = ROOT / "assets" / "aspect-types.json"  # from Blizzard game data via d4data
 PARAGON_DIR = ROOT / "assets" / "paragon"
 EMPTY_CELLS = set(" .-")
 
@@ -192,6 +194,45 @@ def load_json(p):
     return json.loads(Path(p).read_text(encoding="utf-8"))
 
 
+def _uri(rel):
+    p = ICONS / rel
+    return "data:image/png;base64," + base64.b64encode(p.read_bytes()).decode() if p.exists() else None
+
+
+def _norm_aspect(name):
+    n = re.sub(r"[^a-z0-9 ]", "", str(name).lower().replace("\u2019", "'"))
+    n = re.sub(r"\baspect\b", "", n)
+    return re.sub(r"\s+", " ", n).strip()
+
+
+def icon_payload(data):
+    """Embed only the icons this guide uses, as data URIs, so the page stays self-contained."""
+    if not (ICONS / "icons.json").exists():
+        return {}
+    m = load_json(ICONS / "icons.json")
+    cls = str(data["meta"].get("class", "")).lower()
+    blob = json.dumps(data, ensure_ascii=False)
+    out = {"elements": m.get("elements", {}), "class": _uri(m.get("classes", {}).get(cls, "")) if cls else None,
+           "skills": {}, "slots": {}, "aspects": {}, "aspect_types": {}, "runes": {}}
+    for name, v in (m.get("skills", {}).get(cls) or {}).items():
+        if name in blob:
+            out["skills"][name] = {"u": _uri(v["icon"]), "c": m["elements"].get(v.get("element"), "")}
+    if (data.get("gear") or {}).get("slots"):
+        out["slots"] = {k: _uri(v) for k, v in m.get("slots", {}).items()}
+    for name, rel in (m.get("runes") or {}).items():
+        if name in blob:
+            out["runes"][name] = _uri(rel)
+    types = load_json(ASPECT_TYPES).get("types", {}) if ASPECT_TYPES.exists() else {}
+    names = set(re.findall(r"\{l:([^{}]+)\}", blob)) | {a.get("name") for a in (data.get("gear") or {}).get("aspects") or [] if a.get("name")}
+    for n in names:
+        t = types.get(_norm_aspect(n))
+        if t:
+            out["aspects"][n] = t
+    for t in set(out["aspects"].values()):
+        out["aspect_types"][t] = _uri(m.get("aspect_types", {}).get(t, ""))
+    return out
+
+
 def render(data):
     classes = load_json(CLASSES)
     cls = classes.get(data["meta"]["class"]) or classes.get("_default")
@@ -201,6 +242,7 @@ def render(data):
     lib = paragon_library(data["meta"]["class"])
     used = {b.get("board") for b in (data.get("paragon") or {}).get("boards") or [] if not b.get("layout")}
     payload_obj["_paragon_layouts"] = {k: v for k, v in lib.items() if k in used}
+    payload_obj["_icons"] = icon_payload(data)
     payload_obj["_glossary"] = {k: v for k, v in load_json(GLOSSARY).items() if not k.startswith("_")}
     payload = json.dumps(payload_obj, ensure_ascii=False).replace("</", "<\\/")
     meta = data["meta"]

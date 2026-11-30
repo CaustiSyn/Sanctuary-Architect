@@ -136,7 +136,11 @@ The script validates the JSON and prints warnings. Fix every ERROR. Treat WARNs 
 checklist: fill the gap if research supports it, otherwise leave it and note why.
 
 **Art.** Banner colours and the crest per class come from `assets/classes.json` and
-`assets/crests.json` (original art). Do not copy Blizzard images into the repo. To show
+`assets/crests.json` (original art). Icons (class emblem, skills, gear slots, aspect types,
+runes) come from `assets/icons/icons.json` and are embedded automatically; they are
+Blizzard art from Fernando Forero's sheets, credited in LICENSE. Name skills exactly as
+the game does so their icons match, and add new skill or rune icons to `icons.json`
+rather than other Blizzard images. To show
 an official class portrait, put an officially hosted image URL in that class's
 `portrait_url`; the app loads it by link and falls back to the crest if it fails.
 
