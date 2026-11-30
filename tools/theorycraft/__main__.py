@@ -51,7 +51,8 @@ def cmd_search(a):
     exclude = set(a.exclude or [])
     if a.off_meta:
         exclude |= meta_mains(a.cls, data)
-    res = search(a.cls, a.objective, top=a.top, exclude_mains=exclude, only_mains=a.main or ())
+    res = search(a.cls, a.objective, top=a.top, exclude_mains=exclude, only_mains=a.main or (),
+                 exclude_items=a.exclude_item or ())
     for i, r in enumerate(res, 1):
         s = r["summary"]
         print(f"#{i} {s['main_skill']:<22} {fmt_card(r)}")
@@ -65,7 +66,7 @@ def cmd_search(a):
 
 
 def cmd_explain(a):
-    res = search(a.cls, a.objective, top=1, only_mains=[a.main])
+    res = search(a.cls, a.objective, top=1, only_mains=[a.main], exclude_items=a.exclude_item or ())
     if not res:
         sys.exit(f"no build found for main skill {a.main}")
     r = res[0]
@@ -90,7 +91,8 @@ def cmd_guide(a):
     exclude = set(a.exclude or [])
     if a.off_meta:
         exclude |= meta_mains(a.cls, data)
-    res = search(a.cls, a.objective, top=max(a.rank, 3), exclude_mains=exclude, only_mains=a.main or ())
+    res = search(a.cls, a.objective, top=max(a.rank, 3), exclude_mains=exclude, only_mains=a.main or (),
+                 exclude_items=a.exclude_item or ())
     if len(res) < a.rank:
         sys.exit("not enough builds found")
     r = res[a.rank - 1]
@@ -99,7 +101,8 @@ def cmd_guide(a):
     for k in OBJECTIVES:
         if k == a.objective:
             continue
-        alt = search(a.cls, k, top=1, exclude_mains=exclude, only_mains=a.main or ())
+        alt = search(a.cls, k, top=1, exclude_mains=exclude, only_mains=a.main or (),
+                     exclude_items=a.exclude_item or ())
         if not alt:
             continue
         s, base = alt[0]["summary"], r["summary"]
@@ -149,6 +152,9 @@ def main(argv=None):
     for name in ("search", "explain", "level", "guide", "meta"):
         p = sub.add_parser(name)
         p.add_argument("--class", dest="cls", required=True)
+        if name in ("search", "explain", "guide"):
+            p.add_argument("--exclude-item", action="append",
+                           help="drop an aspect, unique, board or glyph from the gear search (repeatable)")
         p.add_argument("--for", dest="objective", default="overall", choices=OBJECTIVES)
         if name in ("search", "guide"):
             p.add_argument("--top", type=int, default=5)

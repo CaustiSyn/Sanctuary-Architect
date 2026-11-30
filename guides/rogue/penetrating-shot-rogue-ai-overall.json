@@ -1,0 +1,1204 @@
+{
+  "meta": {
+    "class": "Rogue",
+    "build_name": "Eaglehorn Penetrating Shot Rogue (AI theorycraft)",
+    "archetype": "AI-crafted · Marksman / Combo Points",
+    "purpose": "Overall",
+    "season": "Season 16: Season of Tyrael's Gambit",
+    "season_number": 16,
+    "patch": "3.3.0",
+    "updated": "2026-11-30",
+    "difficulty": "Medium",
+    "budget": "Mythic: Heir of Perdition (swap a Rare helm until it drops)",
+    "tagline": "Engine-derived ranged Rogue: Eaglehorn-bouncing Penetrating Shots fed by Heartseeker Combo Points and Condemnation, with Rain of Arrows locking packs in place for Cheap Shot. Top of every searched off-meta skill once the model's misreads were removed.",
+    "also_good_for": [
+      "Speedfarming",
+      "Endgame Push",
+      "Bossing"
+    ],
+    "ai_crafted": true,
+    "theorycraft": {
+      "engine": "1.0",
+      "assumptions": "2026.11.30",
+      "gamedata_patch": "3.2.4.74043",
+      "objective": "overall",
+      "scores": {
+        "speedfarming": {
+          "ratio": 1.0,
+          "vs_meta": 3.0018,
+          "vs_meta_guide": 10.6331,
+          "grade": "S"
+        },
+        "bossing": {
+          "ratio": 0.9589,
+          "vs_meta": 5.261,
+          "vs_meta_guide": 93.3755,
+          "grade": "A+"
+        },
+        "pushing": {
+          "ratio": 1.0,
+          "vs_meta": 3.0843,
+          "vs_meta_guide": 9.6093,
+          "grade": "S"
+        },
+        "overall": {
+          "ratio": 1.0,
+          "vs_meta": 3.5909,
+          "vs_meta_guide": 19.5949,
+          "grade": "S"
+        }
+      },
+      "reference": {
+        "speedfarming": "searched: Penetrating Shot",
+        "bossing": "searched: Poison Trap",
+        "pushing": "searched: Penetrating Shot",
+        "overall": "searched: Penetrating Shot"
+      },
+      "meta_reference": {
+        "speedfarming": "rogue/dance-of-knives-rogue-overall",
+        "bossing": "rogue/dance-of-knives-rogue-overall",
+        "pushing": "rogue/dance-of-knives-rogue-overall",
+        "overall": "rogue/dance-of-knives-rogue-overall"
+      },
+      "meta_skill": {
+        "speedfarming": "Dance of Knives",
+        "bossing": "Dance of Knives",
+        "pushing": "Dance of Knives",
+        "overall": "Dance of Knives"
+      },
+      "novelty": 0.917,
+      "picks": {
+        "class": "Rogue",
+        "main_skill": "Penetrating Shot",
+        "bar": [
+          "Penetrating Shot",
+          "Heartseeker",
+          "Dash",
+          "Rain of Arrows"
+        ],
+        "mods": [
+          "Trick Shot",
+          "Damage Increase",
+          "Vulnerable"
+        ],
+        "aspects": [
+          "High Velocity Aspect",
+          "Exploiter's Aspect",
+          "Aspect of Debilitating Toxins",
+          "Ravenous Aspect",
+          "Accelerating Aspect"
+        ],
+        "uniques": [
+          "Eaglehorn",
+          "Rustbitten Dirk",
+          "Fists of Fate",
+          "Condemnation",
+          "Heir of Perdition",
+          "Stone of Jordan"
+        ],
+        "tempers": [
+          "Damage Generic LuckHit Vulnerable",
+          "Damage Generic LuckHit Vulnerable BarbRogue",
+          "Damage Generic to Vulnerable",
+          "CritDamage Generic All",
+          "CritDamage Rogue Tag Marksman",
+          "Damage BarbRogue WithDualWield"
+        ],
+        "paragon_boards": [
+          "Leyrana's Instinct",
+          "Cheap Shot",
+          "Tricks of the Trade",
+          "Eldritch Bounty"
+        ],
+        "glyphs": [
+          "Headhunter"
+        ],
+        "stage": "endgame",
+        "level": 60
+      }
+    },
+    "slug": "penetrating-shot-rogue-ai-overall"
+  },
+  "tiers": {
+    "speedfarming": {
+      "grade": "S",
+      "note": "Top searched build; piercing line clear at ~1.8 casts/s",
+      "reason": "Model score 1.00x the reference (searched: Penetrating Shot). Against the meta skill (Dance of Knives) optimised the same way: 3.00x. Hits ~6 enemies per cast, 1.84 casts/s, toughness index 90k, mobility 1.62."
+    },
+    "bossing": {
+      "grade": "A+",
+      "note": "96% of best (Poison Trap edges it); Rustbitten Dirk carries single target",
+      "reason": "Model score 0.96x the reference (searched: Poison Trap). Against the meta skill (Dance of Knives) optimised the same way: 5.26x. Hits ~1 enemies per cast, 1.33 casts/s, toughness index 90k, mobility 1.62."
+    },
+    "pushing": {
+      "grade": "S",
+      "note": "Top searched build; ranged, with Debilitating Toxins and Dark Shroud for toughness",
+      "reason": "Model score 1.00x the reference (searched: Penetrating Shot). Against the meta skill (Dance of Knives) optimised the same way: 3.08x. Hits ~6 enemies per cast, 1.83 casts/s, toughness index 90k, mobility 1.62."
+    },
+    "overall": {
+      "grade": "S",
+      "note": "Best all-round result of the off-meta search",
+      "reason": "Model score 1.00x the reference (searched: Penetrating Shot). Against the meta skill (Dance of Knives) optimised the same way: 3.59x."
+    }
+  },
+  "overview": {
+    "summary": "This build came out of the Sanctuary Architect theorycraft engine, not a creator guide. Searching every damaging Rogue skill except the meta {s:Dance of Knives}, {s:Penetrating Shot} scored highest on Overall, Speedfarming and Pit push, and 96% of the best on bosses.\n\nThe damage is a stack of unconditional [x] multipliers on one Core Marksman skill: {u:Eaglehorn} (×75%, arrows bounce off walls), {l:High Velocity Aspect} (×55%, ×80% vs Healthy) in the amulet, the {g:Leyrana's Instinct} node (×60% Core), {u:Heir of Perdition} (×15%), {g:Cheap Shot} (×50%, doubled vs Crowd Controlled) and {g:Tricks of the Trade}. {u:Condemnation} adds ×60% to Core Skills after spending 3 Combo Points, and {s:Heartseeker} always builds 3, so every Penetrating Shot after a Heartseeker is empowered.\n\nBefore landing here the engine first proposed Poison Trap. That result leaned on items the bar could not trigger (Etna's Lost Dagger, Toxic Alchemist's Aspect, Cassia's Grace, Aspect of Assistance) and on The Grandfather, a two-handed sword Rogue cannot wield. Those were excluded; Penetrating Shot is the result that survives an item-by-item check.",
+    "core_mechanic": "Heartseeker builds 3 Combo Points, Penetrating Shot spends them for Condemnation's ×60%, Rain of Arrows Immobilizes so Cheap Shot doubles, Eaglehorn bounces every arrow back through the pack.",
+    "playstyle": "Ranged and positional. Fight with a wall or corridor behind the pack so Eaglehorn's bounce sends arrows back through it. Alternate one Heartseeker and one Penetrating Shot, open each pack with Rain of Arrows, and keep Dash charges for repositioning rather than damage.",
+    "key_items": [
+      "{u:Eaglehorn}: ×75% Penetrating Shot damage and wall bounces; the build does not exist without it",
+      "{l:High Velocity Aspect} in the amulet: largest aspect multiplier for Marksman skills",
+      "{u:Condemnation}: ×60% Core damage after a 3-point Heartseeker",
+      "{u:Rustbitten Dirk}: ×120% vs isolated targets, the bossing engine",
+      "{u:Heir of Perdition}: Mythic helm, flat ×15% plus Crit Chance"
+    ],
+    "strengths": [
+      "Fully ranged; stays out of melee in high Pit tiers",
+      "Almost every multiplier is unconditional, so real damage should track the model more closely than conditional builds",
+      "Piercing + Trick Shot side arrows + wall bounces cover packs and corridors",
+      "No set or Charm dependency in the core"
+    ],
+    "weaknesses": [
+      "Open arenas without walls lose Eaglehorn's bounce value",
+      "Energy hungry: Penetrating Shot costs 35 Energy; Ravenous Aspect and Heartseeker Energy are mandatory",
+      "Unproven: no published guide runs this exact kit, and the engine's grades are relative to its own search, not in-game DPS",
+      "Physical damage: Eldritch Bounty's ×60% elemental bonus is unused unless you add an Imbuement (see Variants)"
+    ]
+  },
+  "skills": {
+    "bar": [
+      {
+        "slot": "LMB",
+        "name": "Heartseeker",
+        "note": "Builds 3 Combo Points, Energy, Crit"
+      },
+      {
+        "slot": "RMB",
+        "name": "Penetrating Shot",
+        "note": "Main damage (Trick Shot)"
+      },
+      {
+        "slot": "1",
+        "name": "Dash",
+        "note": "Mobility, Weaken"
+      },
+      {
+        "slot": "2",
+        "name": "Concealment",
+        "note": "Unstoppable, Vulnerable, Energy"
+      },
+      {
+        "slot": "3",
+        "name": "Dark Shroud",
+        "note": "Damage Reduction"
+      },
+      {
+        "slot": "4",
+        "name": "Rain of Arrows",
+        "note": "Ultimate, Immobilize for Cheap Shot"
+      }
+    ],
+    "allocation": [
+      {
+        "order": 1,
+        "skill": "Penetrating Shot",
+        "points": "5",
+        "modifiers": "Damage Increase / Vulnerable / Variant: Trick Shot",
+        "note": "Engine pick. Trick Shot is the largest modifier (+29% Overall)."
+      },
+      {
+        "order": 2,
+        "skill": "Heartseeker",
+        "points": "1",
+        "modifiers": "Energy / Weakened / Variant: Procession",
+        "note": "Combo Point builder. Energy keeps Penetrating Shot fed; Weakened adds toughness."
+      },
+      {
+        "order": 3,
+        "skill": "Rain of Arrows",
+        "points": "1",
+        "modifiers": "Cooldown / Cast Speed and Lucky Hit / Supreme Rain of Arrows",
+        "note": "Keep the base Immobilize (no Monsoon/Crashing Waves): Immobilize is Crowd Control for Cheap Shot and Exploiter's."
+      },
+      {
+        "order": 4,
+        "skill": "Concealment",
+        "points": "1",
+        "modifiers": "Energy / Unstoppable / Variant: Concealing Fate",
+        "note": "Concealing Fate makes the pack Vulnerable; Energy refills the bar."
+      },
+      {
+        "order": 5,
+        "skill": "Dash",
+        "points": "1",
+        "modifiers": "Weaken / Charges and Cooldown Reduction / Variant: Primer",
+        "note": "Primer's Stealth and Ferocity on reposition."
+      },
+      {
+        "order": 6,
+        "skill": "Dark Shroud",
+        "points": "1",
+        "modifiers": "Critical Strike / Healing / Variant: Shadow Dancer",
+        "note": "Hand-picked defensive slot; the engine leaves slot 3 open."
+      },
+      {
+        "order": 7,
+        "skill": "Passives",
+        "points": "rest",
+        "modifiers": "Exploit, Malice, Precision key passive line",
+        "note": "Not modelled by the engine; take Marksman crit and Vulnerable passives."
+      }
+    ],
+    "rotation": [
+      {
+        "action": "Open with {s:Rain of Arrows} on the pack",
+        "detail": "Immobilize is Crowd Control: {g:Cheap Shot} doubles to ×100% and {l:Exploiter's Aspect} extends it."
+      },
+      {
+        "action": "Cast {s:Concealment}, then break it with {s:Penetrating Shot}",
+        "detail": "Concealing Fate makes the pack Vulnerable and refunds 40 Energy."
+      },
+      {
+        "action": "Alternate {s:Heartseeker} and {s:Penetrating Shot}",
+        "detail": "One Heartseeker = 3 Combo Points; the next Penetrating Shot gets Condemnation's ×60%."
+      },
+      {
+        "action": "Angle shots into walls",
+        "detail": "{u:Eaglehorn} bounces send the arrow back through the pack for a second hit."
+      },
+      {
+        "action": "{s:Dash} out, {s:Dark Shroud} on cooldown",
+        "detail": "Dash is for spacing, not damage; Dark Shroud holds Damage Reduction while you channel the loop."
+      }
+    ],
+    "class_mechanic": {
+      "name": "Specialization",
+      "summary": "Combo Points. Condemnation's ×60% only exists if Heartseeker builds Combo Points for Penetrating Shot to consume.",
+      "choices": [
+        {
+          "name": "Combo Points",
+          "why": "Required for Condemnation; also raises Penetrating Shot damage per point spent."
+        },
+        {
+          "name": "Inner Sight (not taken)",
+          "why": "Leyrana's Instinct mentions it, but its ×60% Core bonus is unconditional; only the Dodge part needs Inner Sight."
+        }
+      ]
+    },
+    "rotation_boss": [
+      {
+        "action": "Keep the boss isolated from adds",
+        "detail": "{u:Rustbitten Dirk}'s ×120% only applies to isolated enemies; kill adds first."
+      },
+      {
+        "action": "Stand so the boss is between you and a wall",
+        "detail": "Eaglehorn bounces turn one shot into two hits on a single target."
+      },
+      {
+        "action": "{s:Rain of Arrows} whenever the boss can be Immobilized",
+        "detail": "Bosses often ignore it (Unstoppable); then {l:Exploiter's Aspect} pays out instead (×50% vs Unstoppable)."
+      },
+      {
+        "action": "Heartseeker, Penetrating Shot, repeat",
+        "detail": "Never cast two Penetrating Shots in a row without the 3 Combo Points."
+      }
+    ],
+    "notes": "Modifier picks for Penetrating Shot are the engine's; the support skills' modifiers are chosen by hand for Energy, Vulnerable and Crowd Control uptime."
+  },
+  "paragon": {
+    "summary": "Leyrana's Instinct (×60% Core) and Cheap Shot (×50%, doubled vs Crowd Controlled) are the two big nodes. Tricks of the Trade adds ×20% per Marksman/Mobility hit. Eldritch Bounty is taken for its ×25% All Resistance; its elemental bonus only works with an Imbuement variant.",
+    "boards": [
+      {
+        "order": 1,
+        "board": "Starting Board",
+        "glyph": "Headhunter",
+        "glyph_level": "46",
+        "legendary_node": "—",
+        "rotation": 0,
+        "allocated": [
+          "..........#..........",
+          ".........##..........",
+          ".........#...........",
+          ".........#...........",
+          ".........#.#.........",
+          ".........#.#.........",
+          ".........####........",
+          "............#........",
+          "............#........",
+          "............#........",
+          "............#........",
+          "............#........",
+          "............#........",
+          "..........###........",
+          "..........#..........",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          "....................."
+        ]
+      },
+      {
+        "order": 2,
+        "board": "Leyrana's Instinct",
+        "glyph": "",
+        "glyph_level": "46",
+        "legendary_node": "Leyrana's Instinct",
+        "attach": {
+          "to": 1,
+          "dir": "N"
+        },
+        "rotation": 0,
+        "note": "Your Core Skills deal ×60% increased damage. When Inner Sight's gauge becomes full, you gain +100% Dodge Chance for # seconds.",
+        "allocated": [
+          "..........#..........",
+          "..........###........",
+          "..........#.#........",
+          "..........#.#...##...",
+          "..........#.#####....",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          ".........##..........",
+          "........##...........",
+          "........#............",
+          "........#............",
+          "........#............",
+          ".....#..#............",
+          ".....######..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#.........."
+        ]
+      },
+      {
+        "order": 3,
+        "board": "Cheap Shot",
+        "glyph": "",
+        "glyph_level": "46",
+        "legendary_node": "Cheap Shot",
+        "attach": {
+          "to": 2,
+          "dir": "N"
+        },
+        "rotation": 0,
+        "note": "You deal ×50% increased damage, doubled against Crowd Controlled enemies.",
+        "allocated": [
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........##.........",
+          "...........#.........",
+          "...........#.........",
+          "...........#.........",
+          "......##...##........",
+          ".......#..##.........",
+          ".......#..#..........",
+          ".......##.#..........",
+          "........###..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#.........."
+        ]
+      },
+      {
+        "order": 4,
+        "board": "Tricks of the Trade",
+        "glyph": "",
+        "glyph_level": "46",
+        "legendary_node": "Tricks of the Trade",
+        "attach": {
+          "to": 3,
+          "dir": "N"
+        },
+        "rotation": 0,
+        "note": "Enemies damaged by your Marksman, Cutthroat, Mobility, or Trap Skills take ×20% increased damage each while in combat.",
+        "allocated": [
+          "..........#..........",
+          "..........##.........",
+          "...........##........",
+          "............#........",
+          "............#........",
+          "............#........",
+          "........#####........",
+          "........#...#........",
+          "........#...#........",
+          "........##..#........",
+          "............#........",
+          "............#........",
+          ".........####........",
+          "...........#.........",
+          "...........#.........",
+          "...........#.........",
+          "..........##.........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#.........."
+        ]
+      },
+      {
+        "order": 5,
+        "board": "Eldritch Bounty",
+        "glyph": "",
+        "glyph_level": "46",
+        "legendary_node": "Eldritch Bounty",
+        "attach": {
+          "to": 4,
+          "dir": "N"
+        },
+        "rotation": 0,
+        "note": "You gain ×25% Resistance to All Elements. You gain ×60% increased Poison, Shadow, and Cold damage.",
+        "allocated": [
+          ".....................",
+          ".....................",
+          "...............#.....",
+          "...............#.....",
+          "...............#.....",
+          "...............####..",
+          "...............#.....",
+          "...............#.....",
+          "...............#.....",
+          "...............#.....",
+          "..............##.....",
+          "..............#......",
+          "..............#......",
+          "..............#......",
+          ".............##......",
+          "....##.......#.......",
+          "....#........#.......",
+          "....#.......##.......",
+          "....#####..##........",
+          "........####.........",
+          "..........#.........."
+        ]
+      }
+    ],
+    "glyph_priority": [
+      "{g:Headhunter} first (bossing value +15%)",
+      "Then Dexterity / Crit Damage glyphs on the remaining sockets; the engine scores only Headhunter (server-side glyph values use defaults)."
+    ],
+    "node_notes": "Routes are computed by the autopather; grab Dexterity rares inside each glyph radius."
+  },
+  "gear": {
+    "slots": [
+      {
+        "slot": "Helm",
+        "item": "Heir of Perdition",
+        "rarity": "Mythic",
+        "power": "Mother's Favor: flat ×15% damage and stolen Crit Chance.",
+        "affixes": [
+          "Cooldown Reduction",
+          "Maximum Life",
+          "Dexterity",
+          "Armor"
+        ],
+        "greater_affixes": [
+          "Cooldown Reduction"
+        ],
+        "temper": [
+          "Utility: Cooldown Reduction"
+        ],
+        "masterwork": "Cooldown Reduction",
+        "socket": "Royal Diamond"
+      },
+      {
+        "slot": "Chest",
+        "item": "Aspect of Debilitating Toxins",
+        "rarity": "Legendary",
+        "power": "35% Damage Reduction; Poisoned enemies deal 15% less damage.",
+        "affixes": [
+          "Maximum Life",
+          "Dexterity",
+          "Armor",
+          "Damage Reduction"
+        ],
+        "greater_affixes": [
+          "Maximum Life"
+        ],
+        "temper": [
+          "Defensive: Maximum Life"
+        ],
+        "masterwork": "Maximum Life",
+        "socket": "Royal Diamond"
+      },
+      {
+        "slot": "Gloves",
+        "item": "Fists of Fate",
+        "rarity": "Unique",
+        "power": "Attacks deal 1% to 300% damage at random (average ×1.5).",
+        "affixes": [
+          "Critical Strike Chance",
+          "Attack Speed",
+          "Ranks to Penetrating Shot",
+          "Lucky Hit Chance"
+        ],
+        "greater_affixes": [
+          "Critical Strike Chance"
+        ],
+        "temper": [
+          "Offensive: Critical Strike Chance (Marksman)"
+        ],
+        "masterwork": "Critical Strike Chance"
+      },
+      {
+        "slot": "Pants",
+        "item": "Exploiter's Aspect",
+        "rarity": "Legendary",
+        "power": "+50% Crowd Control duration; ×50% damage to Unstoppable enemies.",
+        "affixes": [
+          "Maximum Life",
+          "Dexterity",
+          "Armor",
+          "Resistance to All Elements"
+        ],
+        "greater_affixes": [
+          "Maximum Life"
+        ],
+        "temper": [
+          "Defensive: Maximum Life"
+        ],
+        "masterwork": "Maximum Life",
+        "socket": "Royal Diamond"
+      },
+      {
+        "slot": "Boots",
+        "item": "Ravenous Aspect",
+        "rarity": "Legendary",
+        "power": "Killing a Vulnerable or Weakened enemy: ×115% Energy Regeneration for 4s.",
+        "affixes": [
+          "Movement Speed",
+          "Energy Cost Reduction",
+          "Maximum Life",
+          "Dexterity"
+        ],
+        "greater_affixes": [
+          "Movement Speed"
+        ],
+        "temper": [
+          "Mobility: Movement Speed"
+        ],
+        "masterwork": "Movement Speed"
+      },
+      {
+        "slot": "Amulet",
+        "item": "High Velocity Aspect",
+        "rarity": "Legendary",
+        "power": "Marksman Skills ×55% damage, ×80% vs Healthy (amulet ×1.5).",
+        "affixes": [
+          "Ranks to Penetrating Shot",
+          "Dexterity",
+          "Cooldown Reduction",
+          "Movement Speed"
+        ],
+        "greater_affixes": [
+          "Ranks to Penetrating Shot"
+        ],
+        "temper": [
+          "Offensive: Vulnerable Damage"
+        ],
+        "masterwork": "Ranks to Penetrating Shot",
+        "socket": "Royal Skull"
+      },
+      {
+        "slot": "Ring 1",
+        "item": "Stone of Jordan",
+        "rarity": "Unique",
+        "power": "All Resistances equal your highest, plus bonus damage of that element.",
+        "affixes": [
+          "Critical Strike Chance",
+          "Critical Strike Damage",
+          "Vulnerable Damage",
+          "Maximum Life"
+        ],
+        "greater_affixes": [
+          "Critical Strike Damage"
+        ],
+        "temper": [
+          "Offensive: Vulnerable Damage"
+        ],
+        "masterwork": "Critical Strike Damage",
+        "socket": "Royal Ruby"
+      },
+      {
+        "slot": "Ring 2",
+        "item": "Accelerating Aspect",
+        "rarity": "Legendary",
+        "power": "Core Skill Critical Strikes: +50% Attack Speed for 5s.",
+        "affixes": [
+          "Critical Strike Chance",
+          "Critical Strike Damage",
+          "Vulnerable Damage",
+          "Maximum Life"
+        ],
+        "greater_affixes": [
+          "Critical Strike Chance"
+        ],
+        "temper": [
+          "Offensive: Critical Strike Damage"
+        ],
+        "masterwork": "Critical Strike Chance",
+        "socket": "Royal Ruby"
+      },
+      {
+        "slot": "Weapon 1 (melee)",
+        "item": "Rustbitten Dirk",
+        "rarity": "Unique",
+        "power": "×120% damage to isolated enemies.",
+        "affixes": [
+          "Dexterity",
+          "Critical Strike Damage",
+          "Vulnerable Damage",
+          "Core Skill Damage"
+        ],
+        "greater_affixes": [
+          "Critical Strike Damage"
+        ],
+        "temper": [
+          "Weapon: Vulnerable Damage (Lucky Hit)"
+        ],
+        "masterwork": "Critical Strike Damage",
+        "socket": "Royal Emerald"
+      },
+      {
+        "slot": "Weapon 2 (melee)",
+        "item": "Condemnation",
+        "rarity": "Unique",
+        "power": "Core Skills ×60% after consuming 3 Combo Points; Basic Skills always build 3.",
+        "affixes": [
+          "Dexterity",
+          "Critical Strike Damage",
+          "Vulnerable Damage",
+          "Core Skill Damage"
+        ],
+        "greater_affixes": [
+          "Vulnerable Damage"
+        ],
+        "temper": [
+          "Weapon: Damage with Dual Wield"
+        ],
+        "masterwork": "Vulnerable Damage",
+        "socket": "Royal Emerald"
+      },
+      {
+        "slot": "Ranged",
+        "item": "Eaglehorn",
+        "rarity": "Unique",
+        "power": "Penetrating Shot ×75% damage and bounces off walls.",
+        "affixes": [
+          "Dexterity",
+          "Critical Strike Damage",
+          "Vulnerable Damage",
+          "Ranks to Penetrating Shot"
+        ],
+        "greater_affixes": [
+          "Critical Strike Damage"
+        ],
+        "temper": [
+          "Weapon: Critical Strike Damage (Marksman)"
+        ],
+        "masterwork": "Critical Strike Damage",
+        "socket": "Royal Emerald"
+      }
+    ],
+    "aspects": [
+      {
+        "name": "High Velocity Aspect",
+        "slot": "Amulet",
+        "why": "Largest Marksman multiplier (×55%, ×80% vs Healthy); the amulet's ×1.5 makes it worth +36% Overall in the model."
+      },
+      {
+        "name": "Exploiter's Aspect",
+        "slot": "Pants",
+        "why": "Longer Rain of Arrows Immobilize keeps Cheap Shot doubled; ×50% vs Unstoppable covers bosses. +17% Overall."
+      },
+      {
+        "name": "Aspect of Debilitating Toxins",
+        "slot": "Chest",
+        "why": "35% Damage Reduction; the model's biggest toughness pick (+31% Pit push)."
+      },
+      {
+        "name": "Ravenous Aspect",
+        "slot": "Boots",
+        "why": "Energy sustain for a 35-Energy Core spender; Concealing Fate and Heartseeker Weakened keep it active. +21% Speedfarming."
+      },
+      {
+        "name": "Accelerating Aspect",
+        "slot": "Ring 2",
+        "why": "+50% Attack Speed on Core crits; raises cast rate and Energy throughput. +13% Overall."
+      }
+    ],
+    "uniques": [
+      {
+        "name": "Eaglehorn",
+        "slot": "Ranged",
+        "priority": "BiS",
+        "why": "×75% Penetrating Shot damage and wall bounces. Biggest single pick (+42% Overall)."
+      },
+      {
+        "name": "Rustbitten Dirk",
+        "slot": "Weapon 1",
+        "priority": "BiS",
+        "why": "×120% vs isolated enemies: +86% on bosses, small in packs."
+      },
+      {
+        "name": "Fists of Fate",
+        "slot": "Gloves",
+        "priority": "BiS",
+        "why": "Average ×1.5 damage with high variance. +29% Overall in expectation."
+      },
+      {
+        "name": "Condemnation",
+        "slot": "Weapon 2",
+        "priority": "BiS",
+        "why": "×60% Core damage every Heartseeker → Penetrating Shot cycle. +20% Overall."
+      },
+      {
+        "name": "Heir of Perdition",
+        "slot": "Helm",
+        "priority": "Mythic",
+        "why": "Flat ×15% plus Crit Chance. +17% Overall; a Rare CDR helm is fine until it drops."
+      },
+      {
+        "name": "Stone of Jordan",
+        "slot": "Ring 1",
+        "priority": "BiS",
+        "why": "Resistance coverage plus elemental bonus. Value is a default estimate ('#' in the tooltip)."
+      },
+      {
+        "name": "Bands of Ichorous Rose",
+        "slot": "Gloves",
+        "priority": "Alt",
+        "why": "Only for the Poison Trap bossing pivot (see Variants)."
+      }
+    ],
+    "extra_slots": [
+      {
+        "slot": "Talisman (Seal)",
+        "item": "Any seal with free charm slots",
+        "note": "Charms and sets are not modelled by the engine; nothing in the core depends on them."
+      },
+      {
+        "slot": "Charms",
+        "item": "Resistance and Maximum Life charms; Ranks to Penetrating Shot",
+        "note": "Use charms to cap resistances so jewelry can stay offensive. A Marksman-oriented set, if Season 16 has one, is untested here."
+      }
+    ]
+  },
+  "stats": {
+    "priority": [
+      {
+        "stat": "Vulnerable Damage",
+        "why": "Top marginal gain in the model (+6% per roll): Concealing Fate and Lucky Hit tempers keep enemies Vulnerable."
+      },
+      {
+        "stat": "Critical Strike Damage",
+        "why": "Deadeye-free build still crits often; Marksman Crit Damage tempers stack with it."
+      },
+      {
+        "stat": "Critical Strike Chance",
+        "why": "Feeds Accelerating Aspect and Heir of Perdition's stolen crit."
+      },
+      {
+        "stat": "Ranks to Penetrating Shot",
+        "why": "Raises the base coefficient every multiplier scales from."
+      },
+      {
+        "stat": "Dexterity",
+        "why": "Main stat; additive damage."
+      },
+      {
+        "stat": "Attack Speed",
+        "why": "More casts per second; Accelerating covers most of it."
+      },
+      {
+        "stat": "Maximum Life",
+        "why": "Top defensive stat; then Armor and Resistances."
+      },
+      {
+        "stat": "Energy Cost Reduction",
+        "why": "Smooths the 35-Energy Penetrating Shot."
+      }
+    ],
+    "tempering": [
+      {
+        "slot": "Weapons",
+        "manual": "Weapon: Vulnerable Damage on Lucky Hit",
+        "affix": "Lucky Hit: chance to make enemies Vulnerable / damage to Vulnerable"
+      },
+      {
+        "slot": "Ranged",
+        "manual": "Weapon: Marksman Critical Strike Damage",
+        "affix": "Critical Strike Damage with Marksman Skills"
+      },
+      {
+        "slot": "Gloves",
+        "manual": "Offensive: Marksman Critical Strike Chance",
+        "affix": "Critical Strike Chance with Marksman Skills"
+      },
+      {
+        "slot": "Rings / Amulet",
+        "manual": "Offensive: Vulnerable / Critical Strike Damage",
+        "affix": "Damage to Vulnerable Enemies; Critical Strike Damage"
+      },
+      {
+        "slot": "Armor",
+        "manual": "Defensive: Maximum Life",
+        "affix": "Maximum Life"
+      },
+      {
+        "slot": "Boots",
+        "manual": "Mobility: Movement Speed",
+        "affix": "Movement Speed"
+      }
+    ],
+    "masterworking": "Crit Critical Strike Damage on the bow and melee weapons, Ranks to Penetrating Shot on the amulet, Critical Strike Chance on gloves, Maximum Life on armor.",
+    "breakpoints": [
+      {
+        "stat": "Resistances",
+        "target": "70% (capped) in Torment",
+        "note": "Stone of Jordan equalises them to your highest; push one element with charms and gems."
+      },
+      {
+        "stat": "Armor",
+        "target": "Capped",
+        "note": "Chest, pants and helm Armor rolls plus Dark Shroud."
+      },
+      {
+        "stat": "Energy",
+        "target": "Never empty mid-pack",
+        "note": "If you starve, add Energy Cost Reduction or swap Dark Shroud to the Overflow variant."
+      }
+    ],
+    "gems": [
+      {
+        "slot": "Weapons",
+        "gem": "Royal Emerald",
+        "why": "Critical Strike Damage to Vulnerable enemies."
+      },
+      {
+        "slot": "Armor",
+        "gem": "Royal Diamond",
+        "why": "All Resistance; pairs with Stone of Jordan."
+      },
+      {
+        "slot": "Jewelry",
+        "gem": "Royal Ruby / Skull",
+        "why": "Life; switch to resistance gems for whichever element is short."
+      }
+    ]
+  },
+  "seasonal": {
+    "system_name": "Season of Tyrael's Gambit",
+    "summary": "Season 16 adds Horadric Items (legendaries that interact with Talisman sets), Tyrael's Boons (a seasonal War Plans tree) and War Plans Tactics. The engine does not score seasonal systems; these recommendations are judged by hand from the season's data in the repo.",
+    "sections": [
+      {
+        "title": "Tyrael's Boons",
+        "intro": "Four paths; pick one branch per path. Respec is expensive, so plan ahead.",
+        "items": [
+          {
+            "name": "Scent of Gold (leveling)",
+            "detail": "Gold, experience and Legendary chance while you hunt Eaglehorn and Condemnation."
+          },
+          {
+            "name": "Curious Addition (early gearing)",
+            "detail": "Purveyor of Curiosities gambling: target bows (Eaglehorn) and gloves (Fists of Fate)."
+          },
+          {
+            "name": "Merchant of Mystery",
+            "detail": "Archetype Caches for Forgotten Souls once you are in Torment."
+          },
+          {
+            "name": "Trash for Treasure (endgame)",
+            "detail": "Greater Temper recipe: push the Vulnerable and Marksman Crit tempers to Greater Affix values."
+          }
+        ]
+      },
+      {
+        "title": "Horadric Items",
+        "items": [
+          {
+            "name": "Use Horadric jewelry for charm slots",
+            "detail": "This build has no required set, so use Horadric rolls on rings or amulet to add resistance/life charms rather than a set piece."
+          }
+        ]
+      },
+      {
+        "title": "Seasonal Ranks",
+        "items": [
+          {
+            "name": "Skill and Paragon points",
+            "detail": "Spend the extra Paragon points to reach Eldritch Bounty earlier for its resistances."
+          }
+        ]
+      }
+    ]
+  },
+  "variants": [
+    {
+      "name": "Poison Trap bossing pivot",
+      "purpose": "Bossing",
+      "swaps": [
+        "Main skill: {s:Poison Trap} (Contamination) instead of {s:Penetrating Shot}; it scored S on Bossing (Penetrating Shot A+, 96%)",
+        "Swap {u:Eaglehorn} for {u:Bands of Ichorous Rose} (Poison Trap ×90%, free Infiltrator variant)",
+        "Swap {l:High Velocity Aspect} for {l:Infiltrator's Aspect} (−50% Poison Trap cooldown)",
+        "Add {l:Trickster's Aspect} (Trap ×60%)",
+        "Swap {g:Leyrana's Instinct} for {g:Deadly Ambush} and {g:Danse Macabre}",
+        "Optional, not modelled: {u:Etna's Lost Dagger} only if the bar adds Poison + Shadow damage (two Imbuements on a Basic skill)"
+      ]
+    },
+    {
+      "name": "Caltrops (simple alternative)",
+      "purpose": "Speedfarming",
+      "swaps": [
+        "Main skill: {s:Caltrops}, the #2 Overall result (A+, 91%)",
+        "Aspects: {l:Trickster's Aspect}, {l:Trapper's Aspect}, {l:Exploiter's Aspect}, {l:Aspect of Debilitating Toxins}",
+        "Uniques: {u:Desperate March}, {u:Scoundrel's Leathers}; keep {u:Rustbitten Dirk}, {u:Fists of Fate}, {u:Heir of Perdition}, {u:Stone of Jordan}"
+      ]
+    },
+    {
+      "name": "Shadow Imbuement test (untested)",
+      "purpose": "Endgame Push",
+      "swaps": [
+        "Swap {s:Dark Shroud} for {s:Shadow Imbuement} (Vulnerable upgrade)",
+        "Penetrating Shot becomes Shadow damage, so {g:Eldritch Bounty}'s ×60% and Stone of Jordan's element bonus start counting",
+        "Not modelled by the engine: test on a low Pit tier against the base bar"
+      ]
+    }
+  ],
+  "tooltips": {
+    "Penetrating Shot": {
+      "kind": "Skill · Core",
+      "text": "Main damage. Pierces every enemy in a line; Trick Shot splits side arrows, Eaglehorn bounces it off walls."
+    },
+    "Heartseeker": {
+      "kind": "Skill · Basic",
+      "text": "Builds 3 Combo Points every cast via Condemnation; Energy and Weakened upgrades keep the loop fed."
+    },
+    "Dash": {
+      "kind": "Skill · Agility",
+      "text": "Dash forward and slash enemies for # damage. Any enemies hit are Slowed by 30% for # seconds."
+    },
+    "Rain of Arrows": {
+      "kind": "Skill · Ultimate",
+      "text": "Arrows rain down over a large area dealing # damage and Immobilizing enemies for 3 seconds."
+    },
+    "Trick Shot": {
+      "kind": "Modifier · Penetrating Shot",
+      "text": "Whenever Penetrating Shot damages an enemy, 2 additional arrows split off to either side. These side arrows deal ×50% of Penetrating Shot's Base damage and do not split."
+    },
+    "Damage Increase": {
+      "kind": "Modifier · Penetrating Shot",
+      "text": "Penetrating Shot's arrows deal ×25% increased damage. This bonus is reduced by ×5% per enemy they pierce."
+    },
+    "Vulnerable": {
+      "kind": "Modifier · Penetrating Shot",
+      "text": "Penetrating Shot deals ×20% increased damage to Vulnerable enemies."
+    },
+    "High Velocity Aspect": {
+      "kind": "Aspect · Offensive",
+      "text": "Marksman Skills deal ×55% increased damage. This bonus increases to ×80% against Healthy enemies."
+    },
+    "Exploiter's Aspect": {
+      "kind": "Aspect",
+      "text": "+50% Crowd Control duration and ×50% damage to Unstoppable enemies."
+    },
+    "Aspect of Debilitating Toxins": {
+      "kind": "Aspect · Defensive",
+      "text": "You gain 35% Damage Reduction, and Poisoned enemies deal 15% less damage to you."
+    },
+    "Ravenous Aspect": {
+      "kind": "Aspect · Resource",
+      "text": "×115% Energy Regeneration for 4s after killing a Vulnerable or Weakened enemy."
+    },
+    "Accelerating Aspect": {
+      "kind": "Aspect · Offensive",
+      "text": "+50% Attack Speed for 5s after a Core Skill crit."
+    },
+    "Eaglehorn": {
+      "kind": "Unique · Bow",
+      "text": "Penetrating Shot deals ×75% more damage and bounces off walls."
+    },
+    "Rustbitten Dirk": {
+      "kind": "Unique · Weapon",
+      "text": "Deal ×120% increased damage to isolated enemies."
+    },
+    "Fists of Fate": {
+      "kind": "Unique · Gloves",
+      "text": "Attacks deal 1% to 300% damage at random; the model credits the ×1.5 average."
+    },
+    "Condemnation": {
+      "kind": "Unique · Weapon",
+      "text": "Core Skills ×60% after consuming 3 Combo Points; Basic Skills always build 3."
+    },
+    "Heir of Perdition": {
+      "kind": "Mythic · Helm",
+      "text": "Succumb to hatred and earn Mother's Favor. Slaughtering enemies briefly steals +15% Critical Strike Chance from surrounding allies with Mother's Favor. Mother's Favor always grants you ×15% increased damage."
+    },
+    "Stone of Jordan": {
+      "kind": "Unique · Ring",
+      "text": "Your Resistances are each equal to your highest, and you deal # more damage of that Element."
+    },
+    "Leyrana's Instinct": {
+      "kind": "Paragon · Legendary Node",
+      "text": "Core Skills ×60% damage. The build's biggest Paragon pick."
+    },
+    "Cheap Shot": {
+      "kind": "Paragon legendary node",
+      "text": "You deal ×50% increased damage, doubled against Crowd Controlled enemies."
+    },
+    "Tricks of the Trade": {
+      "kind": "Paragon legendary node",
+      "text": "Enemies damaged by your Marksman, Cutthroat, Mobility, or Trap Skills take ×20% increased damage each while in combat."
+    },
+    "Eldritch Bounty": {
+      "kind": "Paragon · Legendary Node",
+      "text": "×25% All Resistance; ×60% Poison/Shadow/Cold only matters with the Shadow Imbuement variant."
+    },
+    "Headhunter": {
+      "kind": "Glyph",
+      "text": "You deal ×18% increased damage to Elites."
+    },
+    "Infiltrator's Aspect": {
+      "kind": "Variant pick",
+      "text": "Poison Trap has no arm time, and no longer breaks Stealth and triggers no Cooldown while you are in Stealth. All Poison Traps activate when you exit Stealth and begin Poison Trap's Cooldown. Poison Trap's Cooldown is reduced by 50%."
+    },
+    "Trickster's Aspect": {
+      "kind": "Variant pick",
+      "text": "Trap and Grenade Skills deal ×60% increased damage."
+    },
+    "Toxic Alchemist's Aspect": {
+      "kind": "Variant pick",
+      "text": "Lucky Hit: Shadow damage has up to a 75% chance to create a toxic explosion that applies 0 Poisoning damage over 5 seconds to the target and surrounding enemies. You deal ×60% increased Non-Physical damage to enemies affected by this Poison."
+    },
+    "Aspect of Malice": {
+      "kind": "Variant pick",
+      "text": "You deal ×55% increased damage to Vulnerable enemies, and ×20% increased damage to Knocked Down enemies."
+    },
+    "Aspect of Contamination": {
+      "kind": "Variant pick",
+      "text": "When your Poison damage Critically Strikes, you deal ×60% increased Non-Physical damage for 9 seconds."
+    },
+    "Frostbitten Aspect": {
+      "kind": "Variant pick",
+      "text": "Enemies hit by your Stun Grenades have a chance equal to your Critical Strike Chance to be Frozen for 2 seconds. \n\nYou deal ×75% increased Critical Strike Damage against Frozen or Stunned enemies."
+    },
+    "Aspect of Noxious Ice": {
+      "kind": "Variant pick",
+      "text": "Chilled enemies Poisoned by Poison Imbuement will be further Chilled for 20% per second. You deal ×40% additional Poison damage to Frozen enemies."
+    },
+    "Trapper's Aspect": {
+      "kind": "Variant pick",
+      "text": "Trap Skills deal ×60% increased damage to Vulnerable enemies."
+    },
+    "Bands of Ichorous Rose": {
+      "kind": "Variant pick",
+      "text": "Lucky Hit: Poison or Cold Imbued Skills have up to a 35% chance to deploy a Poison Trap while it is equipped, depending on your equipped Poison Trap's element.\n\nPoison Trap gains the Infiltrator Variant for free and deals ×90% increased damage."
+    },
+    "Etna's Lost Dagger": {
+      "kind": "Variant pick",
+      "text": "Dealing 2 different types of Non-Physical damage increases the Potency of your Imbuement Skills by ×60% and Non-Physical damage by ×60% for 8 seconds. \n\nBasic Skills are now Imbueable."
+    },
+    "Deadly Ambush": {
+      "kind": "Variant pick",
+      "text": "You deal ×60% increased Critical Strike Damage and Damage Over Time to enemies affected by your Trap Skills."
+    },
+    "Danse Macabre": {
+      "kind": "Variant pick",
+      "text": "Casting a Mobility or Subterfuge Skill increases your damage by ×60% for 10 seconds."
+    },
+    "Scoundrel's Leathers": {
+      "kind": "Variant pick",
+      "text": "Your Trap Skills can be thrown and deal # increased damage."
+    },
+    "The Furnace": {
+      "kind": "Variant pick",
+      "text": "You deal # more damage to Elites."
+    },
+    "Cheat's Aspect": {
+      "kind": "Variant pick",
+      "text": "You gain +20% Damage Reduction and +10% increased Movement Speed. \nThese bonuses are doubled while below 50% Maximum Life."
+    },
+    "Shroud of False Death": {
+      "kind": "Variant pick",
+      "text": "When you would be dealt fatal damage, instead you Heal to full Life, gain a Barrier for 100% of your Maximum Life for 3 seconds, and Knock Back Close enemies. This power is disabled once used until you return to town."
+    },
+    "Concealment": {
+      "kind": "Skill · Subterfuge",
+      "text": "Unstoppable, 40 Energy, and Concealing Fate makes the pack Vulnerable when you break it."
+    },
+    "Dark Shroud": {
+      "kind": "Skill · Subterfuge",
+      "text": "Damage Reduction and Resistance shadows; the hand-picked defensive slot."
+    },
+    "Shadow Imbuement": {
+      "kind": "Skill · Imbuement",
+      "text": "Variant only: converts Penetrating Shot to Shadow and adds Vulnerable."
+    },
+    "Caltrops": {
+      "kind": "Skill · Agility",
+      "text": "Second-best Overall skill in the search; the simpler alternative."
+    },
+    "Desperate March": "Caltrops variant unique (engine pick).",
+    "Dance of Knives": {
+      "kind": "Skill · Core",
+      "text": "The current meta Rogue skill; excluded from the search so the result is off-meta."
+    },
+    "Poison Trap": {
+      "kind": "Skill · Subterfuge",
+      "text": "Trap that poisons a zone; best searched skill for Bossing once Etna's/Toxic Alchemist are treated honestly."
+    }
+  },
+  "sources": [
+    {
+      "title": "Sanctuary Architect theorycraft engine (branch claude/project-thread-kxtaz9)",
+      "url": "https://github.com/CaustiSyn/Sanctuary-Architect",
+      "accessed": "2026-11-30",
+      "note": "search / explain / guide runs, objective Overall"
+    },
+    {
+      "title": "DiabloTools/d4data (game data, build 3.2.4.74043)",
+      "url": "https://github.com/DiabloTools/d4data",
+      "accessed": "2026-11-30"
+    },
+    {
+      "title": "Blizzard: The 3.3.0 PTR: What You Need to Know",
+      "url": "https://news.blizzard.com/en-us/article/24302578/",
+      "accessed": "2026-11-30",
+      "note": "Season 16 systems"
+    },
+    {
+      "title": "Icy Veins: Diablo 4 Season 16 PTR Patch Notes (3.3.0)",
+      "url": "https://www.icy-veins.com/d4/news/diablo-4-season-16-ptr-patch-notes-double-swing-damage-doubled/",
+      "accessed": "2026-11-30",
+      "note": "Rogue section checked against every pick"
+    }
+  ],
+  "confidence_notes": [
+    "AI-crafted: picks and grades come from the Sanctuary Architect theorycraft engine (engine 1.0, assumptions 2026.11.30), not from a published guide.",
+    "Grades compare this build with the best of every build the engine searched for this class and the class's meta guides in the app; they are relative, not in-game DPS.",
+    "Conditional bonuses (while Healthy, against Elites, after casting...) use the uptimes in data/theorycraft/assumptions.json; real uptime depends on play.",
+    "Values the game computes server-side (shown as # in tooltips, e.g. glyph powers and temper rolls) use typical defaults.",
+    "The skill tree modifiers, seasonal powers and class mechanic choices beyond the main skill are not fully modelled; check them in game.",
+    "Against the meta main skill optimised by the same engine, this build scores 3.00x to 5.26x across the four vectors. Large gaps usually mean the model over-credits stacked conditional multipliers or misses what the meta skill gets from mechanics it cannot see. Treat it as a lead to test, not a proven upgrade.",
+    "Novelty: 92% of the main skill, aspects and uniques are not used by any meta guide for this class in the app.",
+    "**Pre-launch, older game data.** Season 16 (patch 3.3.0) starts December 1, 2026. The engine's game data is patch 3.2.4 (Season 15); d4data had not published 3.3.0. The 3.3.0 PTR Rogue notes (Icy Veins) were checked by hand: Penetrating Shot only loses value on its Ferocity upgrade (not taken), Rain of Arrows' Ferocity upgrade also drops (not taken), Combo Points bonus damage was fixed to apply correctly (favourable), and Eaglehorn no longer benefits from Poison Imbuement (irrelevant here). No changes listed for Condemnation, Rustbitten Dirk, Fists of Fate, Heir of Perdition, the five aspects or the four Paragon nodes. Re-check live notes after launch.",
+    "Engine corrections made by hand: excluded The Grandfather (two-handed sword; Rogue's 2H slot is ranged only), Cassia's Grace (buffs Arrow Storms the build does not have), Aspect of Assistance (Mercenary cooldown, misparsed as damage) and Fist of the Iron Rose (needs Close enemies hit by both Marksman and Cutthroat skills). Added an --exclude-item flag to the engine CLI to do this.",
+    "The engine's first pick was Poison Trap. It depended on Etna's Lost Dagger and Toxic Alchemist's Aspect, which need two non-Physical elements and Shadow damage that its bar did not have. With those treated honestly Poison Trap falls to #3 Overall, but stays best for Bossing; it is listed as a Variant.",
+    "Bar slots 2-4 (Concealment, Dark Shroud) and all support-skill modifiers are hand-picked for Energy, Vulnerable and Crowd Control uptime; the engine picked only Penetrating Shot, Heartseeker, Dash and Rain of Arrows.",
+    "Aspect slot placement follows aspect categories (Offensive in amulet/ring, Defensive chest, Utility pants, Resource boots); Exploiter's and Accelerating categories were not in the repo's type table, so check in game.",
+    "Stone of Jordan and Scoundrel's Leathers show '#' in their tooltips; their values are engine defaults. Fists of Fate is credited at its average roll, but its variance is large.",
+    "No Maxroll or Mobalytics content was used to build this guide (AI theorycraft mode).",
+    "Paragon routes are computed (shortest connection to each legendary node, glyph socket and the rare nodes in glyph range), not copied from a creator's planner. Board layouts are Blizzard game data via d4data."
+  ]
+}
