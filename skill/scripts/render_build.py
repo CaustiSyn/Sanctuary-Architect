@@ -219,8 +219,9 @@ def icon_payload(data):
             out["skills"][name] = {"u": _uri(v["icon"]), "c": m["elements"].get(v.get("element"), "")}
     if (data.get("gear") or {}).get("slots"):
         out["slots"] = {k: _uri(v) for k, v in m.get("slots", {}).items()}
+    rune_names = set(re.findall(r"\{r:([^{}]+)\}", blob))
     for name, rel in (m.get("runes") or {}).items():
-        if name in blob:
+        if name in rune_names:
             out["runes"][name] = _uri(rel)
     types = load_json(ASPECT_TYPES).get("types", {}) if ASPECT_TYPES.exists() else {}
     names = set(re.findall(r"\{l:([^{}]+)\}", blob)) | {a.get("name") for a in (data.get("gear") or {}).get("aspects") or [] if a.get("name")}
