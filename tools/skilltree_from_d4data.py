@@ -43,12 +43,13 @@ SCALE = 0.1  # game units -> our map units
 POINTS_RULE = {
     "per_level": 1,
     "first_level": 2,
+    "season_rank_bonus": 12,
     "skill_cost": 1,
     "modifier_cost": 1,
-    "note": ("One skill point per level from level 2. Unlocking a skill costs 1 point and each "
-             "modifier node costs 1 point; skill ranks rise with character level up to the rank "
-             "cap. Point income is our assumption (the game files do not list it); the level "
-             "gates, layout and rank caps come from the game data."),
+    "note": ("One skill point per level from 2 to 70, plus up to 12 bonus points from Season Rank. "
+             "Unlocking a skill costs 1 point and each modifier node costs 1 point; skill ranks rise "
+             "with character level up to the rank cap. Point income confirmed by Syl 2026-12-01; the "
+             "level gates, layout and rank caps come from the game data."),
 }
 
 

@@ -1051,10 +1051,10 @@ function initStMap(){
     edges.forEach(function(el){ var ab = el.getAttribute("data-e").split(","), on = L.on[ab[0]] && L.on[ab[1]], fut = !on && L.ever[ab[0]] && L.ever[ab[1]];
       el.classList.toggle("on", !!on); el.classList.toggle("fut", !!fut); el.classList.toggle("off", !on && !fut); });
     S.plan.forEach(function(p){ if(p.level<=v) spent++; });
-    var have = Math.max(0, (v-first+1)*per), cap = arr(S.t.rank_cap)[v-1];
+    var have = Math.max(0, (v-first+1)*per), cap = arr(S.t.rank_cap)[v-1], bonus = +rule.season_rank_bonus||0;
     cnt.textContent = spent+" / "+S.plan.length+" points";
     var here = S.plan.filter(function(p){return p.level===v;}), next = S.plan.filter(function(p){return p.level>v;})[0];
-    now.innerHTML = '<h4>Level '+v+' · '+spent+' of '+have+' skill point'+(have===1?"":"s")+' spent'+(cap?' · skill rank cap '+cap:"")+'</h4>'+
+    now.innerHTML = '<h4>Level '+v+' · '+spent+' of '+have+' skill point'+(have===1?"":"s")+' spent'+(bonus?' (+ up to '+bonus+' from Season Rank)':"")+(cap?' · skill rank cap '+cap:"")+'</h4>'+
       (here.length?'<ul>'+here.map(function(p){ return '<li><strong>'+named("s",p.skill)+'</strong> · '+fmt(p.pick||"")+(p.note?' <span class="muted">· '+fmt(p.note)+'</span>':"")+'</li>'; }).join("")+'</ul>'
         : '<p class="muted">'+(v<first?"Skill points start at level "+first+".":spent>=S.plan.length?"Build complete: "+(have-spent)+" spare point"+(have-spent===1?"":"s")+" for extra skills or respecs.":"No new point for this build at this level (the next node is still level-gated).")+'</p>');
     nx.innerHTML = next ? 'Next point: level <b>'+next.level+'</b> · '+esc(next.skill)+' · '+esc(String(next.pick||"").replace(/\{[a-z]:([^}]+)\}/g,"$1")) : "Skill tree complete at level "+S.done;
