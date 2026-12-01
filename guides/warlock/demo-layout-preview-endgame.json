@@ -12,7 +12,8 @@
     "updated": "2026-11-29",
     "difficulty": "n/a",
     "budget": "n/a",
-    "tagline": "**Demo guide, not a real build.** It previews the zoomable Paragon map and the gear paper doll with placeholder data. Real guides are generated with the SanctuaryArchitect skill after research."
+    "tagline": "**Demo guide, not a real build.** It previews the zoomable Paragon map and the gear paper doll with placeholder data. Real guides are generated with the SanctuaryArchitect skill after research.",
+    "submitted_by": "syncrosys"
   },
   "tiers": {
     "speedfarming": {

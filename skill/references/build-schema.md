@@ -37,7 +37,10 @@ page read like a real guide.
     "tagline": "One or two sentences selling the build.",
     "season_number": 16,                     // integer; the app flags guides older than the live season
     "also_good_for": ["Bossing"],            // optional extra content types for the app's type filter
-    "slug": "optional-url-slug"
+    "slug": "optional-url-slug",
+    "submitted_by": "syncrosys",             // GitHub login of who asked for / submitted the build; "Claude" if no person did
+    "updated_by": "real-caustic",            // optional: who submitted the latest in-place update, when someone else
+    "nuances": ["Keep Shadow Step for mobility"]  // optional: preferences the submitter asked for while building it
   },
 
   "tiers": {                                 // grade all four vectors, S+ to D
@@ -223,6 +226,22 @@ lists them in `index.json` as `merge_candidates`; the app tags the older card wi
 to the newer one until it is merged. Merged guides move from `guides` to `history` in
 `index.json`, and their current guide gets `versions`, `changelog_count` and `last_change`.
 
+
+### Submitters
+
+`meta.submitted_by` is the submitter's GitHub login, or `Claude` when no person asked for the
+build. The app and guide show a display name from `skill/assets/submitters.json` (a login not
+listed there is capitalised per hyphen part: `real-caustic` → `Real-Caustic`). When someone
+else updates a guide in place, set `meta.updated_by`. `index.json` carries `submitter` and
+`submitted_by` per guide, `updated_by`/`updater` when set, and a top-level `submitters` list
+for the app's **By** filter.
+
+Near-identical guides from different submitters are versions of one build: merge them and
+the card shows who submitted the latest version (`first_submitted_by` and `contributors`
+keep the rest; each changelog entry has `by`). When either submitter wrote down `nuances`,
+the guides stay separate builds: `lineage.py candidates` skips the pair and `merge` refuses
+it without `--force`. `tools/backfill_submitters.py` fills `submitted_by` for older guides
+from git history and their pull requests.
 
 ## Paragon map data
 

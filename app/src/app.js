@@ -16,7 +16,7 @@
   var FOCUS = { "Speedfarming": "speedfarming", "Bossing": "bossing", "Endgame Push": "pushing", "Overall": "overall", "Leveling": "overall" };
 
   var cfg = loadCfg();
-  var state = { index: null, classes: {}, crests: {}, f: { cls: new Set(), type: new Set(), tier: new Set(), origin: new Set() }, source: "" };
+  var state = { index: null, classes: {}, crests: {}, f: { cls: new Set(), type: new Set(), tier: new Set(), origin: new Set(), by: new Set() }, source: "" };
   var $ = function (id) { return document.getElementById(id); };
 
   /* ---------------- storage ---------------- */
@@ -162,6 +162,13 @@
     names.forEach(function (n) { fc.appendChild(chip(n, state.f.cls.has(n), clsInfo(n).color, function () { toggle(state.f.cls, n); })); });
     var ft = $("fType"); ft.innerHTML = "";
     TYPES.forEach(function (t) { ft.appendChild(chip(t[1], state.f.type.has(t[0]), null, function () { toggle(state.f.type, t[0]); })); });
+    /* Submitted by: one chip per person (or Claude) who submitted a current build */
+    var fs = $("fBy"), subs = state.index.submitters || [];
+    if (fs) {
+      fs.innerHTML = "";
+      fs.parentNode.hidden = !subs.length;
+      subs.forEach(function (p) { fs.appendChild(chip(p.name + " (" + p.builds + ")", state.f.by.has(p.login), null, function () { toggle(state.f.by, p.login); })); });
+    }
     var fo = $("fOrigin"); fo.innerHTML = "";
     ORIGINS.forEach(function (o) { fo.appendChild(chip(o[1], state.f.origin.has(o[0]), o[0] === "ai" ? "#5fb3e8" : null, function () { toggle(state.f.origin, o[0]); })); });
     var fr = $("fTier"); fr.innerHTML = "";
@@ -183,6 +190,7 @@
       if (!ok) return false;
     }
     if (f.origin.size && !f.origin.has(g.ai_crafted ? "ai" : "meta")) return false;
+    if (f.by.size && !f.by.has(g.submitter) && !f.by.has(g.updater)) return false;
     if (f.tier.size) {
       var gr = gradeFor(g);
       var okT = TIER_CHIPS.some(function (t) { return f.tier.has(t[0]) && t[1].indexOf(String(gr || "").trim()) > -1; });
@@ -190,7 +198,7 @@
     }
     if ($("curOnly").checked && !isCurrent(g)) return false;
     if (words.length) {
-      var hay = [g.build_name, g["class"], g.archetype, g.purpose, g.tagline, g.ai_crafted ? "ai-crafted ai off-meta offmeta theorycraft" : "meta", (g.types || []).join(" "), (g.keywords || []).join(" "), g.season, (g.versions || []).map(function (v) { return v.build_name; }).join(" ")].join(" ").toLowerCase();
+      var hay = [g.build_name, g["class"], g.archetype, g.purpose, g.tagline, g.ai_crafted ? "ai-crafted ai off-meta offmeta theorycraft" : "meta", (g.types || []).join(" "), (g.keywords || []).join(" "), g.season, g.submitted_by, g.updated_by, (g.contributors || []).join(" "), (g.versions || []).map(function (v) { return v.build_name; }).join(" ")].join(" ").toLowerCase();
       if (!words.every(function (w) { return hay.indexOf(w) > -1; })) return false;
     }
     return true;
@@ -215,6 +223,7 @@
       if (sort === "updated") return String(b.updated).localeCompare(String(a.updated)) || name(a, b);
       if (sort === "season") return cmpVersion(a, b) || tier(a, b) || name(a, b);
       if (sort === "class") return a["class"].localeCompare(b["class"]) || sink(a) - sink(b) || tier(a, b) || name(a, b);
+      if (sort === "by") return byName(a).localeCompare(byName(b)) || sink(a) - sink(b) || tier(a, b) || name(a, b);
       if (sort === "name") return name(a, b) || cmpVersion(a, b);
       if (sort === "tier") return tier(a, b) || cmpVersion(a, b) || name(a, b);
       /* Recommended: current, real builds first; then tier for the chosen content; then how
@@ -228,7 +237,7 @@
     if (!list.length) {
       grid.innerHTML = '<div class="empty">' + (total ? "No builds match these filters." : "No guides in the repository yet.") + "</div>";
     } else {
-      var groupBy = sort === "class" ? function (g) { return g["class"]; } : sort === "season" ? function (g) { return g.season_number ? "Season " + g.season_number : "Unknown season"; } : null;
+      var groupBy = sort === "class" ? function (g) { return g["class"]; } : sort === "season" ? function (g) { return g.season_number ? "Season " + g.season_number : "Unknown season"; } : sort === "by" ? function (g) { return "Submitted by " + byName(g); } : null;
       var last = null, html = "";
       list.forEach(function (g) {
         if (groupBy && groupBy(g) !== last) {
@@ -242,6 +251,20 @@
     }
     var src = { live: "", cache: "Offline: showing guides saved on this device.", bundled: "Offline: showing guides bundled with the app." }[state.source] || "";
     status(src);
+  }
+
+  /* who submitted the build: the latest update's submitter when it differs from the original */
+  function byName(g) { return g.submitted_by || "Unknown"; }
+  function bylineHtml(g) {
+    if (!g.submitted_by && !g.updated_by) return "";
+    var latest = g.updated_by || g.submitted_by;
+    var merged = (g.versions || []).length > 0;
+    var first = g.updated_by ? g.submitted_by : g.first_submitted_by;
+    var txt = (merged || g.updated_by ? "Latest update by " : "Submitted by ") + "<b>" + esc(latest) + "</b>" +
+      (first && first !== latest ? ' <span class="muted">· first by ' + esc(first) + "</span>" : "");
+    var tip = (g.contributors || []).length > 1 ? ' title="Contributors: ' + esc(g.contributors.join(", ")) + '"' : "";
+    var nu = (g.nuances || []).length ? '<span class="nu" title="' + esc("Submitter's preferences:\n• " + g.nuances.join("\n• ")) + '">★ ' + g.nuances.length + " preference" + (g.nuances.length === 1 ? "" : "s") + "</span>" : "";
+    return '<div class="byline"' + tip + ">" + txt + nu + "</div>";
   }
 
   var CLASS_ICONS = ["barbarian", "druid", "necromancer", "paladin", "rogue", "sorcerer", "spiritborn", "warlock"];
@@ -279,6 +302,7 @@
       '<div class="tierbadge" style="--tc:var(--tier-' + tierLetter(gr) + ')" title="Tier for the selected content"><small>Tier</small><span>' + esc(gr) + "</span></div></div>" +
       '<div class="body"><div class="tags">' + tags + "</div>" +
       (g.tagline ? '<div class="tagline">' + esc(g.tagline.replace(/\*\*/g, "")) + "</div>" : "") +
+      bylineHtml(g) +
       '<div class="meta">' + esc(g.season) + (g.patch ? " · " + esc(g.patch) : "") + " · updated " + esc(g.updated) + "</div>" +
       '<div class="grades">' + grades + "</div></div></button>";
   }
@@ -352,7 +376,7 @@
   $("tierFor").onchange = render;
   $("curOnly").onchange = render;
   $("clearBtn").onclick = function () {
-    state.f.cls.clear(); state.f.type.clear(); state.f.tier.clear(); state.f.origin.clear(); $("q").value = ""; $("curOnly").checked = false; $("showOld").checked = false;
+    state.f.cls.clear(); state.f.type.clear(); state.f.tier.clear(); state.f.origin.clear(); state.f.by.clear(); $("q").value = ""; $("curOnly").checked = false; $("showOld").checked = false;
     buildFilters(); render();
   };
   $("refreshBtn").onclick = refresh;

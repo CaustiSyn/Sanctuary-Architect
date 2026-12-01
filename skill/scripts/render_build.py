@@ -22,6 +22,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lineage  # noqa: E402  (near-duplicate detection and version history)
+import submitters  # noqa: E402  (who submitted each build)
 
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = ROOT / "assets" / "template.html"
@@ -135,6 +136,15 @@ def validate(d):
             warnings.append("ai_crafted guide does not cite the game data source (DiabloTools/d4data)")
     elif not any(site in srcs for site in ("maxroll.gg", "mobalytics.gg", "d4builds.gg")):
         warnings.append("sources cite none of maxroll.gg, mobalytics.gg or d4builds.gg; cross-check against at least one")
+
+    if not meta.get("submitted_by"):
+        warnings.append("meta.submitted_by missing: set it to the requester's GitHub login (or \"Claude\" when no person asked)")
+    for k in ("submitted_by", "updated_by"):
+        if meta.get(k) and not submitters.valid(meta[k]):
+            errors.append(f"meta.{k} '{meta[k]}' is not a GitHub login or \"Claude\"")
+    nu = meta.get("nuances")
+    if nu is not None and not (isinstance(nu, list) and all(isinstance(x, str) and x.strip() for x in nu)):
+        errors.append("meta.nuances must be a list of non-empty strings")
 
     sup = meta.get("superseded_by")
     if sup and not re.fullmatch(r"[a-z0-9-]+/[a-z0-9-]+", str(sup)):
@@ -263,6 +273,8 @@ def render(data):
     used = {b.get("board") for b in (data.get("paragon") or {}).get("boards") or [] if not b.get("layout")}
     payload_obj["_paragon_layouts"] = {k: v for k, v in lib.items() if k in used}
     payload_obj["_icons"] = icon_payload(data)
+    logins = [data["meta"].get("submitted_by"), data["meta"].get("updated_by")] + [e.get("by") for e in data.get("changelog") or []]
+    payload_obj["_names"] = {submitters.key(x): submitters.display(x) for x in logins if submitters.key(x)}
     payload_obj["_glossary"] = {k: v for k, v in load_json(GLOSSARY).items() if not k.startswith("_")}
     payload = json.dumps(payload_obj, ensure_ascii=False).replace("</", "<\\/")
     meta = data["meta"]
@@ -309,7 +321,22 @@ def index_entry(data, gid):
         "demo": bool(meta.get("demo")),
         "ai_crafted": bool(meta.get("ai_crafted")),
         "version": lineage.version_label(meta),
+        **submitter_fields(meta),
     }
+
+
+def submitter_fields(meta):
+    sub, upd = submitters.of(meta)
+    out = {}
+    if sub:
+        out["submitter"] = sub
+        out["submitted_by"] = submitters.display(sub)
+    if upd and upd != sub:
+        out["updated_by"] = submitters.display(upd)
+        out["updater"] = upd
+    if meta.get("nuances"):
+        out["nuances"] = [TOKEN_RE.sub(lambda m: m.group(2), n) for n in meta["nuances"]]
+    return out
 
 
 def rebuild_index(repo):
@@ -337,7 +364,14 @@ def rebuild_index(repo):
         olds = sorted(by_root.get(e["id"], []), key=lambda h: lineage.version_key(guides[h["id"]][1]["meta"]), reverse=True)
         log = guides[e["id"]][1].get("changelog") or []
         if olds:
-            e["versions"] = [{k: h[k] for k in ("id", "build_name", "version", "season_number", "updated")} for h in olds]
+            e["versions"] = [{k: h.get(k) for k in ("id", "build_name", "version", "season_number", "updated", "submitted_by") if h.get(k) is not None} for h in olds]
+        # who started this build and who submitted its latest version
+        firsts = [h for h in olds if h.get("submitter")]
+        if firsts and firsts[-1]["submitter"] != e.get("submitter"):
+            e["first_submitted_by"] = firsts[-1]["submitted_by"]
+        if olds:
+            e["contributors"] = list(dict.fromkeys(
+                [x for x in [e.get("updated_by"), e.get("submitted_by")] + [h.get("submitted_by") for h in olds] if x]))
         if log:
             e["changelog_count"] = len(log)
             e["last_change"] = log[0].get("summary", "")
@@ -348,6 +382,12 @@ def rebuild_index(repo):
     season_file = repo / "data" / "season.json"
     season = load_json(season_file) if season_file.exists() else {}
     out = {"current_season": season, "count": len(entries), "guides": entries}
+    subs = {}
+    for e in entries:
+        if e.get("submitter"):
+            subs.setdefault(e["submitter"], {"login": e["submitter"], "name": e["submitted_by"], "builds": 0})["builds"] += 1
+    if subs:
+        out["submitters"] = sorted(subs.values(), key=lambda x: (-x["builds"], x["name"].lower()))
     if history:
         out["history"] = history
     if cands:
