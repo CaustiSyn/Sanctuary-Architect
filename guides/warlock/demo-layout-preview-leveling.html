@@ -404,6 +404,10 @@ footer{max-width:1240px;margin:0 auto;padding:18px;color:var(--muted);font-size:
 .lf-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0 14px}
 .lf-swatch{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:6px;border:1px solid rgba(0,0,0,.45)}
 tr.lf-off td{opacity:.55}
+.lf-quick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-8px 0 18px}
+.lf-quick .btn{border-color:var(--cls,var(--gold))}
+.lf-quick .lf-how{font-size:13px;color:var(--gold)}
+.lf-top-msg{font-size:13px}
 .lf-act{white-space:nowrap}
 </style>
 </head>
@@ -526,6 +530,9 @@ var M = D.meta||{}, T = D.tiers||{};
     '<h1>'+esc(M.build_name||"Build Guide")+'</h1>'+
     (M.tagline?'<div class="sub">'+fmt(M.tagline)+'</div>':"")+
     '<div class="meta-row">'+pills+'</div>'+
+    (has(D._loot_filters)?'<div class="lf-quick">'+arr(D._loot_filters).map(function(f,i){
+        return '<button class="btn lf-top" type="button" data-lf="'+i+'" title="'+esc(f.name)+': copies the in-game import code">Copy '+esc(String(f.label).replace(/\s*\(.*\)$/,""))+' loot filter</button>';
+      }).join("")+'<span class="muted lf-top-msg" role="status" aria-live="polite"></span><a class="lf-how" href="#/lootfilter">How to import</a></div>':"")+
     (has(M.nuances)?'<div class="nuances"><span class="k">'+esc(M.submitted_by?who(M.submitted_by)+"\u2019s preferences":"Build preferences")+'</span><ul>'+arr(M.nuances).map(function(n){return '<li>'+fmt(n)+'</li>';}).join("")+'</ul></div>':"")+
     '<div class="tiers">'+tiers+'</div></div>'+portrait+'</div>';
   document.getElementById("seasonPill").textContent = M.season||"";
@@ -1185,13 +1192,26 @@ function go(){
   document.title = pg.title+" · "+(M.build_name||"Build Guide");
 }
 window.addEventListener("hashchange",go);
+function lfCopy(text, done){
+  function fallback(){
+    var ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly","");
+    ta.style.position = "fixed"; ta.style.top = "-1000px"; document.body.appendChild(ta); ta.select();
+    var ok = false; try{ ok = document.execCommand("copy"); }catch(err){}
+    document.body.removeChild(ta); done(ok);
+  }
+  try{ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(function(){done(true);}, fallback); return; } }catch(err){}
+  fallback();
+}
 document.addEventListener("click",function(e){
-  var b = e.target.closest && e.target.closest(".lf-copy"); if(!b) return;
-  var i = b.getAttribute("data-lf"), ta = document.getElementById("lf-code-"+i), msg = document.getElementById("lf-msg-"+i);
-  function done(ok){ if(msg) msg.textContent = ok ? "Copied. Paste it in game." : "Select the code and copy it."; }
-  ta.focus(); ta.select();
-  try{ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(ta.value).then(function(){done(true);},function(){ done(document.execCommand && document.execCommand("copy")); }); return; } }catch(err){}
-  try{ done(document.execCommand("copy")); }catch(err){ done(false); }
+  var b = e.target.closest && e.target.closest(".lf-copy, .lf-top"); if(!b) return;
+  var i = +b.getAttribute("data-lf"), f = arr(D._loot_filters)[i]; if(!f) return;
+  var top = b.classList.contains("lf-top");
+  var msg = top ? document.querySelector(".lf-top-msg") : document.getElementById("lf-msg-"+i);
+  lfCopy(f.code, function(ok){
+    if(msg) msg.textContent = ok ? (top ? f.label.replace(/\s*\(.*\)$/,"")+" filter copied. In game: Loot Filter › New Filter › Import." : "Copied. Paste it in game.")
+                                 : "Couldn\u2019t copy automatically: open Loot Filters and copy the code there.";
+    if(!ok && top) location.hash = "#/lootfilter";
+  });
 });
 document.getElementById("menuBtn").onclick=function(){document.body.classList.toggle("menu-open");};
 document.getElementById("scrim").onclick=function(){document.body.classList.remove("menu-open");};
