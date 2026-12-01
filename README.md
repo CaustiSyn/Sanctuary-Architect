@@ -82,6 +82,33 @@ git tag v0.1.0 && git push origin v0.1.0
 
 The landing page is deployed by `.github/workflows/pages.yml` (enable **Settings → Pages → Source: GitHub Actions** once).
 
+## Install the Claude skill or plugin
+
+Every change to `skill/` (or the app version) on the default branch is packaged by the
+**Package skill** workflow and committed to `dist/`, with a version that goes up on every
+skill change (`dist/latest.json`).
+
+- **Claude Code plugin** (updates through Claude Code):
+  ```
+  /plugin marketplace add CaustiSyn/Sanctuary-Architect
+  /plugin install sanctuary-architect@sanctuary-architect
+  ```
+  Turn on auto-update for the marketplace under `/plugin` → Marketplaces to get new versions at startup.
+- **Claude Code skill**: unzip [`dist/sanctuary-architect-skill.zip`](dist/sanctuary-architect-skill.zip) into `~/.claude/skills/`.
+- **claude.ai**: upload `dist/sanctuary-architect-skill.zip` under Settings → Capabilities → Skills.
+
+Then type `/sanctuary-architect` (or just a class name). On every run the skill first runs
+`scripts/check_update.py`, which compares its own `version.json` with `dist/latest.json`:
+
+| Installed as | When a newer version exists |
+|---|---|
+| Claude Code skill folder | Updates itself in place, re-reads the new instructions, then runs. |
+| Claude Code plugin | Uses a fresh copy for this run and runs `claude plugin update`; the new version loads after `/reload-plugins` or a restart. |
+| claude.ai upload | Uses a fresh copy for this run if the sandbox can reach GitHub; uploaded skills are read-only, so re-upload the zip to keep it. |
+| No network | Runs with the installed copy. |
+
+Desktop and Android app builds stay as release assets (see Install above), not in `dist/`.
+
 ## Backups and undoing a change
 
 Git keeps every version of every file, so nothing committed is ever lost. On top of that,
@@ -136,7 +163,7 @@ Full illustrated guide: [How to create a build](https://caustisyn.github.io/Sanc
 
 **With Claude (recommended)**
 
-1. Open Claude in the *Diablo 4 Seasonal Builder* project (the `sanctuary-builder` skill, with access to this repo).
+1. Open Claude in the *Diablo 4 Seasonal Builder* project (the `sanctuary-architect` skill, with access to this repo).
 2. Type a class, e.g. `Necromancer`, or describe the build.
 3. Answer three questions: **Leveling or Endgame**; **Overall, Pit Push, Speedfarming or Bossing** (for Leveling: which endgame build it hands off to); **meta pick, off-meta, AI theorycraft, or a skill you have in mind**.
 4. Claude confirms the live season and patch on maxroll.gg/d4 and mobalytics.gg/diablo-4 (updating `data/season.json` if needed).

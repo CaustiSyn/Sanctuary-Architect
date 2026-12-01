@@ -2,7 +2,7 @@
 format of skill/references/build-schema.md, marked `meta.ai_crafted`.
 
 Everything numeric is filled from the engine; prose fields get a factual first draft built
-from the score breakdown. The sanctuary-builder skill (AI theorycraft mode) then has Claude
+from the score breakdown. The sanctuary-architect skill (AI theorycraft mode) then has Claude
 rewrite the prose, check the picks, and keep every caveat in `confidence_notes`.
 """
 import datetime as dt
