@@ -251,6 +251,44 @@ tr:hover td{background:var(--accent-soft)}
 .spicks{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
 .spicks .chip{font-size:11px;padding:2px 6px;border:1px solid var(--border-strong);background:var(--bg)}
 .spicks .chip.new{border-color:var(--gold);color:var(--gold-bright)}
+
+/* skill tree map (the class's in-game tree, zoom / pan, level slider) */
+.stmap{height:min(76vh,720px)}
+.stmap .sl{stroke:var(--border-strong);stroke-width:1.4;fill:none}
+.stmap .sl.on{stroke:var(--pn-link);stroke-width:2.6}
+.stmap .sl.fut{stroke:var(--pn-link);stroke-width:1.6;stroke-dasharray:4 3;opacity:.5}
+.stmap .sn{stroke:rgba(0,0,0,.5);stroke-width:1;fill:var(--panel2);cursor:pointer}
+.stmap .sn.hub{fill:var(--bg);stroke:var(--pn-gate);stroke-width:2}
+.stmap .sn.gate{fill:var(--border-strong);stroke:none}
+.stmap .sn.skill{fill:var(--panel2);stroke:var(--border-strong);stroke-width:2}
+.stmap .sn.lock{opacity:.35}
+.stmap .sn.on.skill{fill:var(--pn-rare);stroke:#fff7dc;stroke-width:2.4}
+.stmap .sn.on.mod{fill:var(--pn-magic);stroke:#fff7dc;stroke-width:1.6}
+.stmap .sn.on.var{fill:var(--pn-leg)}
+.stmap .sn.on.gate,.stmap .sn.on.hub{fill:var(--pn-gate)}
+.stmap .sn.fut{stroke:var(--gold);stroke-width:1.6;stroke-dasharray:3 2}
+.stmap .sn.new{filter:drop-shadow(0 0 6px var(--gold-bright))}
+.stmap text{font-family:var(--font-head);fill:var(--text);pointer-events:none;text-anchor:middle}
+.stmap .hl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;fill:var(--gold-bright);paint-order:stroke;stroke:var(--bg2);stroke-width:3px}
+.stmap .sn.on.hub~.hl{fill:#1a120c}
+.stmap .hs{font-size:9px;fill:var(--muted)}
+.stmap .sk{font-size:9.5px;font-weight:700;paint-order:stroke;stroke:var(--bg2);stroke-width:3px}
+.stmap .sk.off{opacity:.55}
+.stmap .lvb{font-size:7.5px;font-weight:700;fill:#1a120c}
+.stmap .lvb.sk2{font-size:9px;fill:var(--gold-bright);paint-order:stroke;stroke:var(--bg2);stroke-width:3px}
+.stmap .ini{font-size:10px;font-weight:700;fill:var(--muted)}
+.stmap image{pointer-events:none}
+.stmap.only .sn.off,.stmap.only .sl.off,.stmap.only .lbl.off{display:none}
+.stmap.only .sn.fut,.stmap.only .sl.fut{display:none}
+.stnow{margin-top:10px}
+.stnow h4{margin:0 0 6px;font-family:var(--font-head);font-size:14px;color:var(--gold-bright)}
+.stnow ul{margin:0;padding-left:18px}
+.stplan{margin-top:10px}
+.stplan summary{cursor:pointer;font-family:var(--font-head);font-size:13px;letter-spacing:.06em;color:var(--gold);text-transform:uppercase}
+.stplan td:first-child{white-space:nowrap}
+.stplan tr.cur td{background:var(--accent-soft)}
+.stplan tr.fut td{opacity:.55}
+.plevel .btn{padding:4px 10px}
 .snow{margin-top:12px;padding:10px 12px;border:1px dashed var(--border-strong)}
 .snow h4{margin:0 0 6px;font-family:var(--font-head);color:var(--gold-bright)}
 .snow ul{margin:0;padding-left:18px}
@@ -484,7 +522,7 @@ var M = D.meta||{}, T = D.tiers||{};
     (has(M.nuances)?'<div class="nuances"><span class="k">'+esc(M.submitted_by?who(M.submitted_by)+"\u2019s preferences":"Build preferences")+'</span><ul>'+arr(M.nuances).map(function(n){return '<li>'+fmt(n)+'</li>';}).join("")+'</ul></div>':"")+
     '<div class="tiers">'+tiers+'</div></div>'+portrait+'</div>';
   document.getElementById("seasonPill").textContent = M.season||"";
-  document.getElementById("foot").innerHTML = "Sanctuary Architect guide"+(M.updated?" · researched "+esc(M.updated):"")+" · © 2026 Kevin Webb and Sylvain Duval. All rights reserved. Guide text, layout and original art may not be copied or republished without permission. Diablo IV is a trademark of Blizzard Entertainment; unofficial fan guide, not affiliated with Blizzard. Paragon board and theorycraft game data is Diablo IV game data © Blizzard Entertainment, via DiabloTools/d4data. Diablo IV logo and UI icons © Blizzard Entertainment; icon art by Fernando Forero. Verify numbers in-game.";
+  document.getElementById("foot").innerHTML = "Sanctuary Architect guide"+(M.updated?" · researched "+esc(M.updated):"")+" · © 2026 Kevin Webb and Sylvain Duval. All rights reserved. Guide text, layout and original art may not be copied or republished without permission. Diablo IV is a trademark of Blizzard Entertainment; unofficial fan guide, not affiliated with Blizzard. Skill tree, Paragon board and theorycraft game data is Diablo IV game data © Blizzard Entertainment, via DiabloTools/d4data. Diablo IV logo and UI icons © Blizzard Entertainment; icon art by Fernando Forero. Verify numbers in-game.";
 })();
 
 /* ---------- pages ---------- */
@@ -515,7 +553,8 @@ function skillbar(bar){
 
 page("skills","Skills & Rotation",function(){return has(D.skills);},function(){
   var s = D.skills||{}, out = "";
-  if(has(s.level_plan)) out += card("Skill Tree by Level", skillTreeByLevel(s));
+  if(stHas()) out += card("Skill Tree", stMapHtml());
+  else if(has(s.level_plan)) out += card("Skill Tree by Level", skillTreeByLevel(s));
   if(has(s.bar)) out += card("Skill Bar", skillbar(s.bar));
   if(has(s.allocation)) out += card("Skill Allocation", table(["#","Skill","Pts","Modifiers / Variant","Notes"],
     arr(s.allocation).map(function(a,i){ return [esc(a.order||i+1),''+named('s',a.skill)+'',esc(a.points||""),fmt(a.modifiers||a.upgrades||""),fmt(a.note||"")]; })));
@@ -880,7 +919,141 @@ function initSkillTree(){
   var saved = null; try{ saved = localStorage.getItem(key); }catch(_){}
   render(saved!=null ? saved : T.maxLevel);
 }
-page.after = page.after||{}; page.after.skills = initSkillTree;
+/* ---------- Skill tree: the class's in-game tree with this guide's points, level by level ----------
+   D._skill_tree is the class layout (assets/skilltree/<class>.json, from game data); D._skill_plan is
+   one entry per skill point ({level, node, skill, pick}), worked out at render time from the guide's
+   allocation (skill/scripts/skilltree_plan.py) or taken from skills.tree_plan. */
+function stHas(){ return !!(D._skill_tree && arr(D._skill_plan).length); }
+function stModel(){
+  var t = D._skill_tree, plan = arr(D._skill_plan), N = t.nodes, at = {}, kids = {};
+  plan.forEach(function(p,k){ if(at[p.node]==null) at[p.node] = {lv:p.level, k:k+1, p:p}; });
+  N.forEach(function(n,i){ if(n.p!=null) (kids[n.p] = kids[n.p]||[]).push(i); });
+  return {t:t, N:N, plan:plan, at:at, kids:kids, max:t.max_level||70, done:plan.length?plan[plan.length-1].level:1};
+}
+function stSvg(S){
+  var N = S.N, g = "", e = "", lbl = "";
+  arr(S.t.edges).concat(arr(S.t.hub_edges)).forEach(function(ab){ var a = N[ab[0]], b = N[ab[1]];
+    e += '<line class="sl off" data-e="'+ab[0]+','+ab[1]+'" x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'"/>'; });
+  N.forEach(function(n,i){
+    var x = n.x, y = n.y, at = S.at[i], kind = n.t==="mod"&&n.var?"mod var":n.t;
+    var tk = n.t==="hub" ? "Cluster · opens at level "+(n.req||0)
+      : n.t==="gate" ? "Branch of "+(n.skill||"a skill")+" · opens at level "+n.req+(n.choice==="variant"?" · pick one variant":" · pick one of two")
+      : (n.t==="skill" ? (n.cat||"Skill")+" skill" : (n.var?"Variant":"Modifier")+" of "+(n.skill||"")) + " · requires level "+n.req + (at?" · taken at level "+at.lv:" · not taken");
+    var a = ' class="sn tip off '+kind+'" data-n="'+i+'" tabindex="-1" data-tt="'+esc(n.n||(n.t==="gate"?"Branch":""))+'" data-tk="'+esc(tk)+'" data-tx="'+esc(n.d||"")+'"';
+    if(n.t==="hub"){ g += '<circle'+a+' cx="'+x+'" cy="'+y+'" r="30"/>';
+      lbl += '<text class="hl" x="'+x+'" y="'+(y+2)+'">'+esc(n.n||"")+'</text><text class="hs" x="'+x+'" y="'+(y+14)+'">Level '+(n.req||1)+'+</text>'; }
+    else if(n.t==="gate") g += '<polygon'+a+' points="'+x+','+(y-6)+' '+(x+6)+','+y+' '+x+','+(y+6)+' '+(x-6)+','+y+'"/>';
+    else if(n.t==="skill"){
+      var icv = (IC.skills||{})[n.n];
+      g += '<circle'+a+' cx="'+x+'" cy="'+y+'" r="19"/>'+(icv&&icv.u?'<image href="'+icv.u+'" x="'+(x-13)+'" y="'+(y-13)+'" width="26" height="26"/>':'<text class="ini" x="'+x+'" y="'+(y+3.5)+'">'+esc(initials(n.n))+'</text>');
+      lbl += '<text class="sk lbl off" data-l="'+i+'" x="'+x+'" y="'+(y+31)+'">'+esc(n.n)+'</text>'; }
+    else { var r = n.var?11:9;
+      g += n.var ? '<polygon'+a+' points="'+[0,1,2,3,4,5].map(function(k){var q=Math.PI/3*k+Math.PI/6;return (x+r*Math.cos(q)).toFixed(1)+","+(y+r*Math.sin(q)).toFixed(1);}).join(" ")+'"/>'
+                 : '<circle'+a+' cx="'+x+'" cy="'+y+'" r="'+r+'"/>'; }
+    if(at && n.t!=="skill") lbl += '<text class="lvb" data-b="'+i+'" x="'+x+'" y="'+(y+2.8)+'">'+at.lv+'</text>';
+    if(at && n.t==="skill") lbl += '<text class="lvb sk2" data-b="'+i+'" x="'+(x+15)+'" y="'+(y-13)+'">'+at.lv+'</text>';
+  });
+  var b = S.t.bounds||[-650,-820,1300,1640];
+  return {svg:'<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Skill tree"><g id="stz">'+e+g+lbl+'</g></svg>', box:[b[0]-50,b[1]-50,b[2]+100,b[3]+100]};
+}
+function stMapHtml(){
+  var S = stModel(), V = stSvg(S); stMapHtml.last = {S:S, box:V.box};
+  var legend = [["--pn-rare","Skill"],["--pn-magic","Modifier"],["--pn-leg","Variant"],["--pn-gate","Cluster / branch"]]
+    .map(function(l){return '<span><i style="background:var('+l[0]+')"></i>'+l[1]+'</span>';}).join("");
+  var notes = arr(D._skill_plan_notes);
+  return '<div class="pmap stmap" id="stmap">'+
+    '<div class="ptools"><button class="btn" type="button" data-pz="in" aria-label="Zoom in">＋</button><button class="btn" type="button" data-pz="out" aria-label="Zoom out">－</button>'+
+    '<button class="btn" type="button" data-pz="fit">Fit</button><button class="btn" type="button" data-pz="build">Build</button><button class="btn" type="button" data-pz="only" aria-pressed="false">Taken only</button>'+
+    '<span class="spacer"></span><span class="pcount" id="stcount"></span><button class="btn" type="button" data-pz="full" aria-label="Full screen">⛶</button></div>'+V.svg+'</div>'+
+    '<div class="plevel"><label for="stlv">Character level</label>'+
+      '<input type="range" id="stlv" min="1" max="'+S.max+'" value="'+S.max+'" step="1">'+
+      '<input type="number" id="stlvn" min="1" max="'+S.max+'" value="'+S.max+'" inputmode="numeric" aria-label="Character level">'+
+      '<button class="btn" type="button" id="stend">Endgame ('+S.max+')</button>'+
+      '<span class="pnext" id="stnext"></span></div>'+
+    '<div class="stnow" id="stnow"></div>'+
+    '<div class="plegend">'+legend+'<span>Number on a node = level it is taken · dashed = later levels · faded = level too low</span></div>'+
+    '<p class="phelp">Move the slider or type your level: every point up to that level lights up, the points for that exact level glow, and the next point is named below. Scroll or pinch to zoom, drag to pan, hover or tap a node for its tooltip.</p>'+
+    (notes.length?'<div class="callout"><strong>Planner notes.</strong> '+notes.map(esc).join(" · ")+'</div>':"")+
+    '<details class="stplan" id="stplan"><summary>Every point, level by level ('+S.plan.length+' points)</summary>'+
+      table(["Level","Skill","Point"], S.plan.map(function(p){ return [esc(p.level), named("s",p.skill), fmt(p.pick||"")]; }))+'</details>'+
+    '<p class="phelp">'+esc((S.t.points||{}).note||"")+' Tree layout: Diablo IV game data, patch '+esc(S.t.patch||"")+'.</p>';
+}
+function stPanZoom(wrap, box, focusBox){
+  var svg = wrap.querySelector("svg"), gz = svg.querySelector("g"), st = {k:1,x:0,y:0};
+  function apply(){ gz.setAttribute("transform","translate("+st.x.toFixed(1)+","+st.y.toFixed(1)+") scale("+st.k.toFixed(4)+")"); }
+  function fitTo(b){ var w = svg.clientWidth||600, h = svg.clientHeight||400, pad = 44;
+    st.k = Math.min((w-16)/b[2], (h-pad-10)/b[3]); st.x = (w-b[2]*st.k)/2 - b[0]*st.k; st.y = pad+(h-pad-b[3]*st.k)/2 - b[1]*st.k; apply(); }
+  function zoomAt(f,px,py){ var k = Math.max(0.05,Math.min(8,st.k*f)); f = k/st.k; st.x = px-(px-st.x)*f; st.y = py-(py-st.y)*f; st.k = k; apply(); }
+  var pts = {}, moved = 0, last = null, pinch = null;
+  svg.addEventListener("wheel",function(e){ e.preventDefault(); var r = svg.getBoundingClientRect(); zoomAt(Math.exp(-e.deltaY*(e.deltaMode?0.05:0.0016)),e.clientX-r.left,e.clientY-r.top); hideTip(); },{passive:false});
+  svg.addEventListener("pointerdown",function(e){ if(e.pointerType==="mouse") e.preventDefault(); pts[e.pointerId] = {x:e.clientX,y:e.clientY}; moved = 0; last = {x:e.clientX,y:e.clientY};
+    if(Object.keys(pts).length===2){ var p = Object.keys(pts).map(function(k){return pts[k];}); pinch = Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y); } });
+  svg.addEventListener("pointermove",function(e){ if(!pts[e.pointerId]) return; pts[e.pointerId] = {x:e.clientX,y:e.clientY};
+    var ids = Object.keys(pts);
+    if(ids.length===2 && pinch){ var p = ids.map(function(k){return pts[k];}), d = Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y), r = svg.getBoundingClientRect();
+      zoomAt(d/pinch,(p[0].x+p[1].x)/2-r.left,(p[0].y+p[1].y)/2-r.top); pinch = d; moved += 10; return; }
+    var dx = e.clientX-last.x, dy = e.clientY-last.y; last = {x:e.clientX,y:e.clientY}; moved += Math.abs(dx)+Math.abs(dy);
+    if(moved>4){ if(!wrap.classList.contains("dragging")){ wrap.classList.add("dragging"); try{svg.setPointerCapture(e.pointerId);}catch(_){} hideTip(); } st.x += dx; st.y += dy; apply(); } });
+  function up(e){ delete pts[e.pointerId]; if(Object.keys(pts).length<2) pinch = null; if(!Object.keys(pts).length) wrap.classList.remove("dragging"); }
+  svg.addEventListener("pointerup",up); svg.addEventListener("pointercancel",up);
+  svg.addEventListener("click",function(e){ if(moved>4){ e.stopPropagation(); e.preventDefault(); } },true);
+  wrap.querySelector(".ptools").addEventListener("click",function(e){ var b = e.target.closest("[data-pz]"); if(!b) return; var a = b.getAttribute("data-pz"), w = svg.clientWidth, h = svg.clientHeight;
+    if(a==="in") zoomAt(1.35,w/2,h/2); else if(a==="out") zoomAt(1/1.35,w/2,h/2); else if(a==="fit") fitTo(box); else if(a==="build") fitTo(focusBox());
+    else if(a==="only"){ var on = wrap.classList.toggle("only"); b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); }
+    else if(a==="full"){ var f = wrap.classList.toggle("full"); b.classList.toggle("on",f); document.body.style.overflow = f?"hidden":""; setTimeout(function(){ fitTo(box); },30); } });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape" && wrap.classList.contains("full")) wrap.querySelector('[data-pz="full"]').click(); });
+  window.addEventListener("resize",function(){ if(document.body.contains(svg)) fitTo(box); });
+  return {fitTo:fitTo};
+}
+function initStMap(){
+  var wrap = document.getElementById("stmap"); if(!wrap || !stMapHtml.last) return;
+  var S = stMapHtml.last.S, N = S.N, svg = wrap.querySelector("svg");
+  var els = {}; Array.prototype.forEach.call(svg.querySelectorAll("[data-n]"),function(el){ els[el.getAttribute("data-n")] = el; });
+  var labels = {}; Array.prototype.forEach.call(svg.querySelectorAll("[data-l]"),function(el){ labels[el.getAttribute("data-l")] = el; });
+  var badges = {}; Array.prototype.forEach.call(svg.querySelectorAll("[data-b]"),function(el){ badges[el.getAttribute("data-b")] = el; });
+  var edges = Array.prototype.slice.call(svg.querySelectorAll("[data-e]"));
+  function focusBox(){ var xs = [], ys = []; Object.keys(S.at).forEach(function(i){ xs.push(N[i].x); ys.push(N[i].y); });
+    if(!xs.length) return stMapHtml.last.box; var x0 = Math.min.apply(0,xs)-60, y0 = Math.min.apply(0,ys)-60;
+    return [x0, y0, Math.max.apply(0,xs)+60-x0, Math.max.apply(0,ys)+60-y0]; }
+  var pz = stPanZoom(wrap, stMapHtml.last.box, focusBox);
+  pz.fitTo(focusBox());
+  var lv = document.getElementById("stlv"), lvn = document.getElementById("stlvn"), nx = document.getElementById("stnext"), now = document.getElementById("stnow"), cnt = document.getElementById("stcount");
+  var rows = Array.prototype.slice.call(document.querySelectorAll("#stplan tbody tr")), key = "sb-stlv:"+(M.slug||M.build_name||"");
+  var rule = S.t.points||{}, first = +rule.first_level||2, per = +rule.per_level||1;
+  function lit(v){ // taken by level v, then hubs and branches that lead to something taken
+    var on = {}, ever = {};
+    Object.keys(S.at).forEach(function(i){ ever[i] = 1; if(S.at[i].lv<=v) on[i] = 1; });
+    [on, ever].forEach(function(set){ Object.keys(set).forEach(function(i){ var p = N[i].p; while(p!=null && !set[p]){ set[p] = 1; p = N[p].p; } }); });
+    return {on:on, ever:ever};
+  }
+  function setLv(v){
+    v = Math.max(1, Math.min(S.max, Math.round(+v||1))); lv.value = v; lvn.value = v;
+    var L = lit(v), spent = 0;
+    N.forEach(function(n,i){ var el = els[i]; if(!el) return; var at = S.at[i], on = !!L.on[i], fut = !on && !!L.ever[i];
+      el.classList.toggle("on", on); el.classList.toggle("off", !on && !fut); el.classList.toggle("fut", fut);
+      el.classList.toggle("new", !!(at && at.lv===v)); el.classList.toggle("lock", !on && (n.req||0) > v);
+      if(labels[i]){ labels[i].classList.toggle("off", !on && !fut); }
+      if(badges[i]) badges[i].style.display = on ? "" : "none"; });
+    edges.forEach(function(el){ var ab = el.getAttribute("data-e").split(","), on = L.on[ab[0]] && L.on[ab[1]], fut = !on && L.ever[ab[0]] && L.ever[ab[1]];
+      el.classList.toggle("on", !!on); el.classList.toggle("fut", !!fut); el.classList.toggle("off", !on && !fut); });
+    S.plan.forEach(function(p){ if(p.level<=v) spent++; });
+    var have = Math.max(0, (v-first+1)*per), cap = arr(S.t.rank_cap)[v-1];
+    cnt.textContent = spent+" / "+S.plan.length+" points";
+    var here = S.plan.filter(function(p){return p.level===v;}), next = S.plan.filter(function(p){return p.level>v;})[0];
+    now.innerHTML = '<h4>Level '+v+' · '+spent+' of '+have+' skill point'+(have===1?"":"s")+' spent'+(cap?' · skill rank cap '+cap:"")+'</h4>'+
+      (here.length?'<ul>'+here.map(function(p){ return '<li><strong>'+named("s",p.skill)+'</strong> · '+fmt(p.pick||"")+(p.note?' <span class="muted">· '+fmt(p.note)+'</span>':"")+'</li>'; }).join("")+'</ul>'
+        : '<p class="muted">'+(v<first?"Skill points start at level "+first+".":spent>=S.plan.length?"Build complete: "+(have-spent)+" spare point"+(have-spent===1?"":"s")+" for extra skills or respecs.":"No new point for this build at this level (the next node is still level-gated).")+'</p>');
+    nx.innerHTML = next ? 'Next point: level <b>'+next.level+'</b> · '+esc(next.skill)+' · '+esc(String(next.pick||"").replace(/\{[a-z]:([^}]+)\}/g,"$1")) : "Skill tree complete at level "+S.done;
+    rows.forEach(function(r,k){ var p = S.plan[k]; if(!p) return; r.classList.toggle("cur", p.level===v); r.classList.toggle("fut", p.level>v); });
+    try{ localStorage.setItem(key, v); }catch(_){}
+  }
+  lv.addEventListener("input",function(){ setLv(lv.value); });
+  lvn.addEventListener("change",function(){ setLv(lvn.value); });
+  document.getElementById("stend").addEventListener("click",function(){ setLv(S.max); });
+  var saved = null; try{ saved = localStorage.getItem(key); }catch(_){}
+  setLv(saved!=null ? saved : (M.purpose==="Leveling" ? S.done : S.max));
+}
+page.after = page.after||{}; page.after.skills = function(){ if(stHas()) initStMap(); else initSkillTree(); };
 
 page("progression","Leveling & Progression",function(){return has(D.progression);},function(){
   return card("Progression Path",'<div class="timeline">'+arr(D.progression).map(function(p){
