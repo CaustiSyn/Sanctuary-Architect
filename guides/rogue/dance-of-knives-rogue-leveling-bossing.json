@@ -137,14 +137,14 @@
         "order": 6,
         "skill": "Poison Imbuement",
         "points": "15",
-        "modifiers": "Vulnerable (18) / Energy (21) / Variant: Toxic Touch (23)",
+        "modifiers": "Energy (18) / Cooldown (21) / Variant: Toxic Touch (23)",
         "note": "Imbuement tier unlocks at 13. Shadow Imbuement (Endemic) is the d4guides alternative for packs."
       },
       {
         "order": 7,
         "skill": "Shadow Clone",
         "points": "1",
-        "modifiers": "Weaken and Vulnerable / Variant: Relentless",
+        "modifiers": "Weaken & Vulnerable / Variant: Relentless",
         "note": "Replaces Blade Shift on the bar once the Ultimate tier is open and Inner Sight covers Energy."
       }
     ],
@@ -244,7 +244,7 @@
           "dir": "N"
         },
         "rotation": 0,
-        "note": "Vulnerable damage; Poison Imbuement: Vulnerable keeps it active.",
+        "note": "Vulnerable damage; Shadow Clone: Weaken & Vulnerable keeps it active.",
         "allocated": [
           ".....................",
           ".....................",
@@ -655,7 +655,7 @@
         "Level 15: finish True Potential, pick Combo Points",
         "Level 16: Dash variant Echo (placeholder)",
         "Level 17: Concealment: Ferocity, Dark Shroud: Healing",
-        "Level 18: Poison Imbuement: Vulnerable",
+        "Level 18: Poison Imbuement: Energy",
         "Level 20: swap to Inner Sight, refund Blade Shift into Dark Shroud, take Calculation and Overflow"
       ]
     },
@@ -664,7 +664,7 @@
       "level_range": "21-34",
       "focus": "Push ranks into the main skills.",
       "changes": [
-        "Level 21: Poison Imbuement: Energy",
+        "Level 21: Poison Imbuement: Cooldown (the Flurry boss build keeps it)",
         "Level 23: Poison Imbuement variant Toxic Touch",
         "Add {s:Shadow Clone} when the Ultimate tier opens",
         "Level 34: Dash variant Primer replaces Echo"
