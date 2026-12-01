@@ -20,6 +20,12 @@ You need a Claude Pro (or Max) account. Pick your system: Windows, Mac or Linux 
    `python --version`
    `claude --version`
 
+**If `claude` is "not recognized":** Claude Code is installed but not on your PATH.
+Check with `Test-Path "$env:USERPROFILE\.local\bin\claude.exe"`.
+- `True`: add it to your PATH, then close PowerShell and open a new one:
+  `[Environment]::SetEnvironmentVariable("Path", [Environment]::GetEnvironmentVariable("Path","User") + ";$env:USERPROFILE\.local\bin", "User")`
+- `False`: the install did not finish. Run step 4 again and read its output for errors.
+
 Then follow Parts 2 to 4 below.
 
 ## Mac
