@@ -302,6 +302,19 @@ tr:hover td{background:var(--accent-soft)}
 .pnodes{list-style:none;padding:0;margin:6px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:4px 16px;font-size:14px}
 .pnodes li i{display:inline-block;width:9px;height:9px;transform:rotate(45deg);margin-right:8px}
 
+/* gear stages: Starter / Mid / Final tabs */
+.gstages{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.gstab{font-family:var(--font-head);font-size:13px;letter-spacing:.06em;padding:7px 12px;cursor:pointer;color:var(--muted);background:var(--panel2);border:1px solid var(--border);display:flex;align-items:center;gap:8px}
+.gstab b{font-size:14px}
+.gstab:hover{border-color:var(--gold);color:var(--gold-bright)}
+.gstab[aria-selected="true"]{border-color:var(--gold);color:var(--gold-bright);box-shadow:inset 0 -3px 0 var(--gold)}
+.gsinfo{margin:0 0 12px;padding:10px 12px;border-left:3px solid var(--gold);background:var(--panel2)}
+.gsinfo .gw{font-family:var(--font-head);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.gsinfo p{margin:6px 0}
+.gsinfo ol{margin:4px 0 0;padding-left:20px}
+.gsinfo .gm{font-size:13px;color:var(--muted)}
+.gsinfo .ih{font-family:var(--font-head);font-size:10.5px;letter-spacing:.1em;color:var(--gold);text-transform:uppercase}
+
 /* gear: paper doll + compact */
 .gtoggle{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-family:var(--font-head);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .switch{position:relative;width:46px;height:24px;border:1px solid var(--border-strong);background:var(--panel2);cursor:pointer;padding:0;border-radius:12px}
@@ -554,6 +567,8 @@ page("overview","Overview",function(){return true;},function(){
   if(has(T)){
     var rows = [["speedfarming","Speedfarming"],["bossing","Bossing"],["pushing","Endgame Push"],["overall","Overall"]].filter(function(t){return T[t[0]];}).map(function(t){
       var v=T[t[0]]; return ['<strong>'+t[1]+'</strong>', esc(typeof v==="string"?v:v.grade), fmt(typeof v==="object"?(v.reason||v.note):"")];});
+    if(GSTAGES.length) rows.push(['<strong>Gear stages</strong>', GSTAGES.map(function(st){return esc(st.name)+" "+esc(st.grade||"–");}).join(" · "),
+      fmt("Overall is gear-aware: the weighted blend of the stage grades ("+(/^level/i.test(M.purpose||"")?"Starter 30%, Legendary 40%, Transition 30%":"Starter 20%, Mid Game 30%, Endgame Final 50%")+"), so a build that needs its Mythic or several Uniques before it works ranks lower. See Gear, Aspects & Uniques.")]);
     out += card("Content Ratings", table(["Vector","Grade","Why"],rows));
   }
   return out;
@@ -771,6 +786,28 @@ page("paragon","Paragon Board",function(){return has(D.paragon);},function(){
 });
 page.after = page.after||{}; page.after.paragon = initParagon;
 
+/* ---------- Gear stages: tabs the reader flips between (Starter / Mid Game / Endgame Final,
+   or Starter / Legendary / Transition for leveling). Each stage carries its own slots. ---------- */
+var GSTAGES = arr(D._gear_stages);
+var GSTAGE = (function(){ var d = /^level/i.test(M.purpose||"") ? 0 : GSTAGES.length-1;
+  try{ var v = localStorage.getItem("sb-gstage-"+(M.slug||M.build_name)); if(v!==null && GSTAGES[+v]) return +v; }catch(e){}
+  return Math.max(0,d); })();
+function curSlots(){ return GSTAGES.length ? arr((GSTAGES[GSTAGE]||{}).slots) : arr((D.gear||{}).slots); }
+function gradeChip(g){ var l = String(g||"").charAt(0); return '<b style="color:var(--tier-'+("SABCD".indexOf(l)>-1?l:"D")+')">'+esc(g||"–")+'</b>'; }
+function stageTabs(){
+  if(!GSTAGES.length) return "";
+  return '<div class="gstages" role="tablist" aria-label="Gear stage">'+GSTAGES.map(function(st,i){
+    return '<button type="button" class="gstab" role="tab" data-gstage="'+i+'" aria-selected="'+(i===GSTAGE)+'">'+esc(st.name||st.key)+gradeChip(st.grade)+'</button>'; }).join("")+'</div>';
+}
+function stageInfo(){
+  var st = GSTAGES[GSTAGE]; if(!st) return "";
+  var acq = arr(st.acquire);
+  return '<div class="gsinfo">'+(st.when?'<div class="gw">'+esc(st.when)+'</div>':"")+para(st.summary)+
+    '<div class="gm">Overall with this gear: '+gradeChip(st.grade)+(typeof st.power==="number"&&st.power<1?' · the model puts it at '+Math.round(st.power*100)+'% of the full gear\'s score':"")+'</div>'+
+    (acq.length?'<div class="ih" style="margin-top:8px">Order to get it</div><ol>'+acq.map(function(a){ return '<li><strong>'+fmt(typeof a==="string"?a:(a.item||""))+'</strong>'+(a.how?' · <span class="muted">'+fmt(a.how)+'</span>':"")+'</li>'; }).join("")+'</ol>':"")+
+    (has(st.notes)?list(st.notes):"")+'</div>';
+}
+
 /* ---------- Gear: paper doll with hover cards + compact list ---------- */
 var GEAR_LEFT = /helm|head|chest|body|armou?r|glove|hand|pant|leg|boot|feet/i;
 function gearRec(s){ return arr(s.affixes); }
@@ -781,19 +818,20 @@ function slotKey(n){ n = String(n||"").toLowerCase();
 /* Mini inventory: every slot of this build in a fixed character-sheet layout, the given one highlighted. */
 var INVPOS = {talisman:[1,1],helm:[2,1],amulet:[3,1],gloves:[1,2],chest:[2,2],quiver:[3,2],weapon:[1,3],dualwield:[1,3],weapon2h:[1,3],pants:[2,3],focus:[3,3],shield:[3,3],totem:[3,3],ring:[1,4],boots:[2,4],gems:[3,5]};
 function invLayout(){
-  if(invLayout.c) return invLayout.c;
+  invLayout.c = invLayout.c||{};
+  if(invLayout.c[GSTAGE]) return invLayout.c[GSTAGE];
   var taken = {}, out = [];
-  arr((D.gear||{}).slots).forEach(function(s,i){ var k = slotKey(s.slot), p = (INVPOS[k]||[1,5]).slice();
+  curSlots().forEach(function(s,i){ var k = slotKey(s.slot), p = (INVPOS[k]||[1,5]).slice();
     while(taken[p[0]+","+p[1]]){ p = p[1]===4&&p[0]<3?[p[0]+2,4]:p[1]===3&&p[0]===1?[3,3]:p[0]<3?[p[0]+1,p[1]]:[1,p[1]+1]; if(p[1]>7) break; }
     taken[p[0]+","+p[1]] = 1; out.push({i:i,k:k,c:p[0],r:p[1]}); });
-  return invLayout.c = out;
+  return invLayout.c[GSTAGE] = out;
 }
 function invMini(idx){
   if(!IC.slots) return "";
   return '<div class="inv" aria-hidden="true">'+invLayout().map(function(x){ return '<b'+(x.i===idx?' class="cur"':'')+' style="grid-column:'+x.c+';grid-row:'+x.r+'">'+ico(IC.slots[x.k])+'</b>'; }).join("")+'</div>';
 }
 function itemCard(s){
-  var rc = rarityCls(s.rarity), ga = arr(s.greater_affixes), idx = arr((D.gear||{}).slots).indexOf(s);
+  var rc = rarityCls(s.rarity), ga = arr(s.greater_affixes), idx = curSlots().indexOf(s);
   return '<div class="icard r-'+(rc||"none")+'"><div class="itop"><div><div class="ik">'+esc(s.slot)+(s.rarity?" · "+esc(s.rarity):"")+'</div><div class="in">'+esc(s.item||"—")+'</div></div>'+invMini(idx)+'</div>'+
     (s.power?'<div class="ip">'+fmtPlain(s.power)+'</div>':"")+
     (has(s.affixes)?'<div class="ih">Recommended stats (in priority order)</div><ol>'+arr(s.affixes).map(function(a){return '<li'+(ga.indexOf(a)>-1?' class="ga" title="Greater Affix target"':"")+'>'+fmtPlain(a)+'</li>';}).join("")+'</ol>':"")+
@@ -810,7 +848,7 @@ function gearTile(s,i){
 }
 function gearView(){ try{ return localStorage.getItem("sb-gearview")==="compact"?"compact":"visual"; }catch(e){ return "visual"; } }
 function gearBody(mode){
-  var slots = arr((D.gear||{}).slots);
+  var slots = curSlots();
   if(mode==="compact"){
     return '<div class="tbl-wrap"><table class="gcompact"><tbody>'+slots.map(function(s){ var rc = rarityCls(s.rarity), ga = arr(s.greater_affixes);
       return '<tr class="r-'+(rc||"none")+'"><td class="s">'+esc(s.slot)+'</td><td class="n">'+esc(s.item||"—")+'</td><td>'+
@@ -825,16 +863,22 @@ function gearBody(mode){
 }
 function gearSection(){
   var mode = gearView();
-  return '<div class="gtoggle"><span class="lab'+(mode==="visual"?" cur":"")+'">Visual</span><button type="button" class="switch" id="gswitch" role="switch" aria-checked="'+(mode==="compact")+'" aria-label="Compact view: item names and recommended stats only"></button><span class="lab'+(mode==="compact"?" cur":"")+'">Name + stats only</span></div><div id="gbody">'+gearBody(mode)+'</div>';
+  return stageTabs()+'<div id="gsinfo">'+stageInfo()+'</div><div class="gtoggle"><span class="lab'+(mode==="visual"?" cur":"")+'">Visual</span><button type="button" class="switch" id="gswitch" role="switch" aria-checked="'+(mode==="compact")+'" aria-label="Compact view: item names and recommended stats only"></button><span class="lab'+(mode==="compact"?" cur":"")+'">Name + stats only</span></div><div id="gbody">'+gearBody(mode)+'</div>';
 }
 function initGear(){
   var sw = document.getElementById("gswitch"); if(!sw) return;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-gstage]"),function(b){ b.onclick = function(){
+    GSTAGE = +b.getAttribute("data-gstage");
+    try{localStorage.setItem("sb-gstage-"+(M.slug||M.build_name),GSTAGE);}catch(e){}
+    Array.prototype.forEach.call(document.querySelectorAll("[data-gstage]"),function(x){ x.setAttribute("aria-selected", x===b); });
+    document.getElementById("gsinfo").innerHTML = stageInfo();
+    document.getElementById("gbody").innerHTML = gearBody(sw.getAttribute("aria-checked")==="true"?"compact":"visual"); hideTip(); }; });
   sw.onclick = function(){ var c = sw.getAttribute("aria-checked")!=="true"; sw.setAttribute("aria-checked",c);
     try{localStorage.setItem("sb-gearview",c?"compact":"visual");}catch(e){}
     var labs = sw.parentNode.querySelectorAll(".lab"); labs[0].classList.toggle("cur",!c); labs[1].classList.toggle("cur",c);
     document.getElementById("gbody").innerHTML = gearBody(c?"compact":"visual"); hideTip(); };
   document.getElementById("gbody").addEventListener("click",function(e){ var t = e.target.closest("[data-gear]"); if(!t) return;
-    var s = arr((D.gear||{}).slots)[+t.getAttribute("data-gear")], det = document.getElementById("gdetail"); if(!s||!det) return;
+    var s = curSlots()[+t.getAttribute("data-gear")], det = document.getElementById("gdetail"); if(!s||!det) return;
     var was = t.classList.contains("sel");
     Array.prototype.forEach.call(document.querySelectorAll(".gtile.sel"),function(x){x.classList.remove("sel");});
     Array.prototype.forEach.call(document.querySelectorAll(".gdetail.inline"),function(x){x.remove();});
@@ -846,7 +890,7 @@ function initGear(){
 
 page("gear","Gear, Aspects & Uniques",function(){return has(D.gear);},function(){
   var g = D.gear||{}, out = "";
-  if(has(g.slots)) out += card("Gear by Slot", gearSection());
+  if(has(g.slots)||GSTAGES.length) out += card(GSTAGES.length?"Gear by Stage":"Gear by Slot", gearSection());
   if(has(g.aspects)) out += card("Legendary Aspects", (function(){ var typed = arr(g.aspects).some(function(a){return (IC.aspects||{})[a.name];});
     return table(["Aspect"].concat(typed?["Type"]:[],["Slot","Why"]),arr(g.aspects).map(function(a){ var t=(IC.aspects||{})[a.name];
       return [named('l',a.name)].concat(typed?['<span class="atype">'+(t?esc(t):"")+'</span>']:[],[esc(a.slot||""),fmt(a.why||"")]);})); })());
@@ -1240,7 +1284,7 @@ var box = document.createElement("div"); box.id="tipbox"; box.setAttribute("role
 var tipEl = null;
 function showTip(el){
   var h = "";
-  if(el.hasAttribute("data-gear")){ var gs = arr((D.gear||{}).slots)[+el.getAttribute("data-gear")]; if(gs) h = itemCard(gs); }
+  if(el.hasAttribute("data-gear")){ var gs = curSlots()[+el.getAttribute("data-gear")]; if(gs) h = itemCard(gs); }
   else if(el.hasAttribute("data-tt")){ h = '<span class="tk">'+esc(el.getAttribute("data-tk")||"")+'</span><span class="tt">'+esc(el.getAttribute("data-tt"))+'</span>'+fmtPlain(el.getAttribute("data-tx")||""); }
   else {
     var name = el.getAttribute("data-tip"), t = tipFor(name); if(!t) return;
