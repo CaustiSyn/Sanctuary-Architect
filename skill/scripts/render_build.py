@@ -20,6 +20,10 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import lineage  # noqa: E402  (near-duplicate detection and version history)
+import submitters  # noqa: E402  (who submitted each build)
+
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = ROOT / "assets" / "template.html"
 CLASSES = ROOT / "assets" / "classes.json"
@@ -134,6 +138,22 @@ def validate(d):
             warnings.append("ai_crafted guide does not cite the game data source (DiabloTools/d4data)")
     elif not any(site in srcs for site in ("maxroll.gg", "mobalytics.gg", "d4builds.gg")):
         warnings.append("sources cite none of maxroll.gg, mobalytics.gg or d4builds.gg; cross-check against at least one")
+
+    if not meta.get("submitted_by"):
+        warnings.append("meta.submitted_by missing: set it to the requester's GitHub login (or \"Claude\" when no person asked)")
+    for k in ("submitted_by", "updated_by"):
+        if meta.get(k) and not submitters.valid(meta[k]):
+            errors.append(f"meta.{k} '{meta[k]}' is not a GitHub login or \"Claude\"")
+    nu = meta.get("nuances")
+    if nu is not None and not (isinstance(nu, list) and all(isinstance(x, str) and x.strip() for x in nu)):
+        errors.append("meta.nuances must be a list of non-empty strings")
+
+    sup = meta.get("superseded_by")
+    if sup and not re.fullmatch(r"[a-z0-9-]+/[a-z0-9-]+", str(sup)):
+        errors.append(f"meta.superseded_by '{sup}' must be a guide id like rogue/some-build-overall")
+    for i, e in enumerate(d.get("changelog") or []):
+        if not isinstance(e, dict) or not (e.get("from") or e.get("summary")):
+            errors.append(f"changelog[{i}] needs at least `from` and `summary`")
 
     glossary = {k.lower() for k in load_json(GLOSSARY) if not k.startswith("_")}
     tips = {k.lower() for k in (d.get("tooltips") or {})}
@@ -263,6 +283,8 @@ def render(data):
             payload_obj["_skill_plan"] = plan
             # Unmatched rows like "Other single points" are commentary, not tree picks.
             payload_obj["_skill_plan_notes"] = [n for n in notes if not n.startswith("skill '")]
+    logins = [data["meta"].get("submitted_by"), data["meta"].get("updated_by")] + [e.get("by") for e in data.get("changelog") or []]
+    payload_obj["_names"] = {submitters.key(x): submitters.display(x) for x in logins if submitters.key(x)}
     payload_obj["_glossary"] = {k: v for k, v in load_json(GLOSSARY).items() if not k.startswith("_")}
     payload = json.dumps(payload_obj, ensure_ascii=False).replace("</", "<\\/")
     meta = data["meta"]
@@ -308,24 +330,80 @@ def index_entry(data, gid):
         "transition_to": (t.get("to") or {}).get("guide"),
         "demo": bool(meta.get("demo")),
         "ai_crafted": bool(meta.get("ai_crafted")),
+        "version": lineage.version_label(meta),
+        **submitter_fields(meta),
     }
 
 
+def submitter_fields(meta):
+    sub, upd = submitters.of(meta)
+    out = {}
+    if sub:
+        out["submitter"] = sub
+        out["submitted_by"] = submitters.display(sub)
+    if upd and upd != sub:
+        out["updated_by"] = submitters.display(upd)
+        out["updater"] = upd
+    if meta.get("nuances"):
+        out["nuances"] = [TOKEN_RE.sub(lambda m: m.group(2), n) for n in meta["nuances"]]
+    return out
+
+
 def rebuild_index(repo):
+    """guides: the current builds (one card each). history: older versions merged into a
+    current build (meta.superseded_by), kept so the app can still open them from the change
+    log. merge_candidates: current builds that look like older versions of another one."""
     repo = Path(repo)
-    entries = []
-    for src in sorted((repo / "guides").glob("*/*.json")):
+    guides = lineage.all_guides(repo)
+    entries, history = [], []
+    for gid, (src, data) in guides.items():
         try:
-            data = load_json(src)
-            gid = f"{src.parent.name}/{src.stem}"
-            entries.append(index_entry(data, gid))
-        except Exception as e:  # keep the index buildable when one file is broken
-            print(f"WARN : skipped {src}: {e}")
+            e = index_entry(data, gid)
+        except Exception as ex:  # keep the index buildable when one file is broken
+            print(f"WARN : skipped {src}: {ex}")
+            continue
+        if (data.get("meta") or {}).get("superseded_by"):
+            e["superseded_by"] = lineage.resolve_root(gid, guides)
+            history.append(e)
+        else:
+            entries.append(e)
+    by_root = {}
+    for h in history:
+        by_root.setdefault(h["superseded_by"], []).append(h)
+    for e in entries:
+        olds = sorted(by_root.get(e["id"], []), key=lambda h: lineage.version_key(guides[h["id"]][1]["meta"]), reverse=True)
+        log = guides[e["id"]][1].get("changelog") or []
+        if olds:
+            e["versions"] = [{k: h.get(k) for k in ("id", "build_name", "version", "season_number", "updated", "submitted_by") if h.get(k) is not None} for h in olds]
+        # who started this build and who submitted its latest version
+        firsts = [h for h in olds if h.get("submitter")]
+        if firsts and firsts[-1]["submitter"] != e.get("submitter"):
+            e["first_submitted_by"] = firsts[-1]["submitted_by"]
+        if olds:
+            e["contributors"] = list(dict.fromkeys(
+                [x for x in [e.get("updated_by"), e.get("submitted_by")] + [h.get("submitted_by") for h in olds] if x]))
+        if log:
+            e["changelog_count"] = len(log)
+            e["last_change"] = log[0].get("summary", "")
+    cands = lineage.find_candidates(guides)
+    for c in cands:
+        print(f"NOTE : {c['older']} looks like an older version of {c['newer']} (similarity {c['score']:.2f}). "
+              f"Merge: python skill/scripts/lineage.py merge {c['older']} {c['newer']}")
     season_file = repo / "data" / "season.json"
     season = load_json(season_file) if season_file.exists() else {}
     out = {"current_season": season, "count": len(entries), "guides": entries}
+    subs = {}
+    for e in entries:
+        if e.get("submitter"):
+            subs.setdefault(e["submitter"], {"login": e["submitter"], "name": e["submitted_by"], "builds": 0})["builds"] += 1
+    if subs:
+        out["submitters"] = sorted(subs.values(), key=lambda x: (-x["builds"], x["name"].lower()))
+    if history:
+        out["history"] = history
+    if cands:
+        out["merge_candidates"] = [{k: c[k] for k in ("older", "newer", "score", "same_version")} for c in cands]
     (repo / "guides" / "index.json").write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"OK   : index.json rebuilt ({len(entries)} guide(s))")
+    print(f"OK   : index.json rebuilt ({len(entries)} guide(s)" + (f", {len(history)} older version(s)" if history else "") + ")")
 
 
 def main():

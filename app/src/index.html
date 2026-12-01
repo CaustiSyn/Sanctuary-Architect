@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="styles.css?v=10">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0a0807">
 <link rel="icon" href="icon-192.png?v=4">
@@ -28,15 +28,19 @@
   <div class="searchrow">
     <input id="q" type="search" placeholder="Search builds, skills, uniques…" autocomplete="off" aria-label="Search builds">
     <select id="sort" aria-label="Sort">
+      <option value="best">Sort: Recommended</option>
       <option value="tier">Sort: Tier</option>
-      <option value="updated">Sort: Newest</option>
+      <option value="season">Sort: Season (newest)</option>
+      <option value="updated">Sort: Recently updated</option>
       <option value="class">Sort: Class</option>
+      <option value="by">Sort: Submitted by</option>
       <option value="name">Sort: Name</option>
     </select>
   </div>
   <div class="frow"><span class="flabel">Class</span><div class="chips" id="fClass"></div></div>
   <div class="frow"><span class="flabel">Type</span><div class="chips" id="fType"></div></div>
   <div class="frow"><span class="flabel">Source</span><div class="chips" id="fOrigin"></div></div>
+  <div class="frow" hidden><span class="flabel" title="Submitted by">By</span><div class="chips" id="fBy"></div></div>
   <div class="frow"><span class="flabel">Tier</span><div class="chips" id="fTier"></div>
     <select id="tierFor" aria-label="Tier applies to">
       <option value="focus">for the build's focus</option>
@@ -48,6 +52,7 @@
   </div>
   <div class="frow small">
     <label><input type="checkbox" id="curOnly"> Current season only</label>
+    <label title="Older guides that were merged into a newer version of the same build"><input type="checkbox" id="showOld"> Show older versions</label>
     <span class="muted" id="count"></span>
     <button class="linkbtn" id="clearBtn">Clear filters</button>
   </div>
@@ -132,6 +137,6 @@
 </dialog>
 
 <!-- Bump ?v= with every app change so browsers never pair a new page with an old script. -->
-<script src="app.js?v=8"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>

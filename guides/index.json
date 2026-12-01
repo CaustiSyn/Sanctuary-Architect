@@ -69,7 +69,10 @@
       ],
       "transition_to": null,
       "demo": false,
-      "ai_crafted": false
+      "ai_crafted": false,
+      "version": "Season 16 · 3.3.0 (pre-launch) · 2026-11-30",
+      "submitter": "syncrosys",
+      "submitted_by": "Syncrosys"
     },
     {
       "id": "barbarian/whirlwind-barbarian-ai-leveling",
@@ -110,7 +113,10 @@
       ],
       "transition_to": "barbarian/whirlwind-barbarian-ai-overall",
       "demo": false,
-      "ai_crafted": true
+      "ai_crafted": true,
+      "version": "Season 16 · 3.3.0 · 2026-11-30",
+      "submitter": "syncrosys",
+      "submitted_by": "Syncrosys"
     },
     {
       "id": "barbarian/whirlwind-barbarian-ai-overall",
@@ -153,7 +159,10 @@
       ],
       "transition_to": null,
       "demo": false,
-      "ai_crafted": true
+      "ai_crafted": true,
+      "version": "Season 16 · 3.3.0 · 2026-11-30",
+      "submitter": "syncrosys",
+      "submitted_by": "Syncrosys"
     },
     {
       "id": "rogue/dance-of-knives-rogue-leveling",
@@ -194,7 +203,10 @@
       ],
       "transition_to": "rogue/dance-of-knives-rogue-overall",
       "demo": false,
-      "ai_crafted": false
+      "ai_crafted": false,
+      "version": "Season 16 · 3.3.0 (pre-launch) · 2026-11-30",
+      "submitter": "syncrosys",
+      "submitted_by": "Syncrosys"
     },
     {
       "id": "rogue/dance-of-knives-rogue-overall",
@@ -239,7 +251,10 @@
       ],
       "transition_to": null,
       "demo": false,
-      "ai_crafted": false
+      "ai_crafted": false,
+      "version": "Season 16 · 3.3.0 (pre-launch) · 2026-11-30",
+      "submitter": "syncrosys",
+      "submitted_by": "Syncrosys"
     },
     {
       "id": "rogue/penetrating-shot-rogue-ai-overall",
@@ -285,7 +300,10 @@
       ],
       "transition_to": null,
       "demo": false,
-      "ai_crafted": true
+      "ai_crafted": true,
+      "version": "Season 16 · 3.3.0 · 2026-11-30",
+      "submitter": "syncrosys",
+      "submitted_by": "Syncrosys"
     },
     {
       "id": "sorcerer/ball-lightning-sorcerer-overall",
@@ -330,7 +348,10 @@
       ],
       "transition_to": null,
       "demo": false,
-      "ai_crafted": false
+      "ai_crafted": false,
+      "version": "Season 16 · 3.3.0 (pre-launch) · 2026-11-29",
+      "submitter": "syncrosys",
+      "submitted_by": "Syncrosys"
     },
     {
       "id": "sorcerer/incinerate-sorcerer-ai-push",
@@ -371,7 +392,10 @@
       ],
       "transition_to": null,
       "demo": false,
-      "ai_crafted": true
+      "ai_crafted": true,
+      "version": "Season 16 · 3.3.0 · 2026-11-30",
+      "submitter": "syncrosys",
+      "submitted_by": "Syncrosys"
     },
     {
       "id": "warlock/demo-layout-preview-endgame",
@@ -400,7 +424,10 @@
       "keywords": [],
       "transition_to": null,
       "demo": true,
-      "ai_crafted": false
+      "ai_crafted": false,
+      "version": "Season 16 · 3.3.0 · 2026-11-29",
+      "submitter": "syncrosys",
+      "submitted_by": "Syncrosys"
     },
     {
       "id": "warlock/demo-layout-preview-leveling",
@@ -433,7 +460,17 @@
       ],
       "transition_to": null,
       "demo": true,
-      "ai_crafted": false
+      "ai_crafted": false,
+      "version": "Season 16 · 3.3.0 · 2026-11-29",
+      "submitter": "syncrosys",
+      "submitted_by": "Syncrosys"
+    }
+  ],
+  "submitters": [
+    {
+      "login": "syncrosys",
+      "name": "Syncrosys",
+      "builds": 10
     }
   ]
 }

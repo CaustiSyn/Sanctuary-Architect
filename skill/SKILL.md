@@ -116,6 +116,12 @@ Guidance that makes the output feel like a real guide:
 - **Gear.** List each slot's `affixes` in priority order (they render as "Recommended
   stats"), and mark Greater Affix targets in `greater_affixes`.
 - Set `meta.slug` only to avoid a collision; the default is `<build-name>-<purpose>`.
+- **Submitter.** Set `meta.submitted_by` to the GitHub login of the person who asked for
+  the build (the requester's login from the session or PR attribution), or `Claude` when no
+  person asked (e.g. a scheduled run). When updating someone else's guide in place, keep
+  `submitted_by` and set `meta.updated_by` to the new submitter. Put any preferences the
+  user specified for this build ("keep Shadow Step", "no Mythics") in `meta.nuances`; that
+  keeps it a separate build from another person's near-identical one.
 
 ### Step 4: Render and save to the repo
 
@@ -141,6 +147,13 @@ python /path/to/skill/scripts/render_build.py /home/claude/build.json /mnt/user-
 
 The script validates the JSON and prints warnings. Fix every ERROR. Treat WARNs as a
 checklist: fill the gap if research supports it, otherwise leave it and note why.
+
+**Updating a build for a new season or patch.** Write the new version as its own guide
+(new `slug`, e.g. ending `-s17`, or the same slug if you are revising in place), render it,
+then check `python skill/scripts/lineage.py candidates`. If it lists the old version, fold
+it in with `lineage.py merge OLD_ID NEW_ID --note "what changed and why"` so the app shows
+one card with a Change Log page instead of two near-identical builds. Nothing is deleted;
+`unmerge` undoes it. See "Versions and change log" in `references/build-schema.md`.
 
 **Art.** Banner colours and the crest per class come from `assets/classes.json` and
 `assets/crests.json` (original art). Icons (class emblem, skills, gear slots, aspect types,

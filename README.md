@@ -174,6 +174,37 @@ hides them. Grades are relative to the builds the engine searched and the class'
 in the app; the guide's Sources & Notes page lists the model's assumptions and blind spots.
 How it works: `skill/references/theorycraft-mode.md`.
 
+**New season, same build: versions and change log**
+
+When a build is updated for a new season or patch, keep one card for it. Render the new
+version, then:
+
+```bash
+python skill/scripts/lineage.py candidates                       # near-duplicates of older versions
+python skill/scripts/lineage.py merge OLD_ID NEW_ID --note "why"  # fold the old one in
+```
+
+The old guide is kept (marked as an older version and hidden from the main list), and the
+current guide gains a **Change Log** page: skills, uniques, aspects, glyphs, grades and stat
+priority that changed, your notes, and a link to open each older version. In the app the
+card shows **📜 N older versions** (opens the Change Log), **Show older versions** brings them
+back into the list, and an unmerged near-duplicate gets a **Newer version** tag.
+`lineage.py unmerge OLD_ID` undoes a merge. Sorting: **Recommended** (default) puts current,
+real builds first, then tier for the chosen content, then how well the build does on the
+other three vectors, then the newest research; **Season** and **Class** group the list under
+headings.
+
+**Who submitted each build**
+
+Every card shows who submitted it (**Submitted by Syncrosys**, **Real-Caustic**, or
+**Claude** when no person asked), from `meta.submitted_by` (a GitHub login). Merged versions
+show **Latest update by …** with the first submitter beside it, the **By** filter row and
+**Sort: Submitted by** list builds per person, and the guide shows it in its header and on
+each Change Log entry. A build whose submitter wrote down `meta.nuances` (their preferences
+for it) stays a separate card from someone else's near-identical build. Display names live
+in `skill/assets/submitters.json`; `python tools/backfill_submitters.py` fills older guides
+from git history.
+
 Leveling guides must include a `transition` block (hand-off into a recommended endgame
 build). After editing the template or glossary, re-render everything with
 `python skill/scripts/render_build.py --all .`.
