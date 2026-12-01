@@ -142,6 +142,13 @@ python /path/to/skill/scripts/render_build.py /home/claude/build.json /mnt/user-
 The script validates the JSON and prints warnings. Fix every ERROR. Treat WARNs as a
 checklist: fill the gap if research supports it, otherwise leave it and note why.
 
+**Updating a build for a new season or patch.** Write the new version as its own guide
+(new `slug`, e.g. ending `-s17`, or the same slug if you are revising in place), render it,
+then check `python skill/scripts/lineage.py candidates`. If it lists the old version, fold
+it in with `lineage.py merge OLD_ID NEW_ID --note "what changed and why"` so the app shows
+one card with a Change Log page instead of two near-identical builds. Nothing is deleted;
+`unmerge` undoes it. See "Versions and change log" in `references/build-schema.md`.
+
 **Art.** Banner colours and the crest per class come from `assets/classes.json` and
 `assets/crests.json` (original art). Icons (class emblem, skills, gear slots, aspect types,
 runes) come from `assets/icons/icons.json` and are embedded automatically; they are

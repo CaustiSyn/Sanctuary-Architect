@@ -1,6 +1,6 @@
 /* Caches the app shell so the web app opens offline. Guides are cached by app.js (IndexedDB). */
-var V = "sa-shell-10";
-var SHELL = ["./", "index.html", "app.js?v=8", "styles.css?v=8", "d4-logo.png", "icons/barbarian.png", "icons/druid.png", "icons/necromancer.png", "icons/paladin.png", "icons/rogue.png", "icons/sorcerer.png", "icons/spiritborn.png", "icons/warlock.png", "manifest.webmanifest", "icon-192.png?v=4", "icon-512.png?v=4"];
+var V = "sa-shell-11";
+var SHELL = ["./", "index.html", "app.js?v=9", "styles.css?v=9", "d4-logo.png", "icons/barbarian.png", "icons/druid.png", "icons/necromancer.png", "icons/paladin.png", "icons/rogue.png", "icons/sorcerer.png", "icons/spiritborn.png", "icons/warlock.png", "manifest.webmanifest", "icon-192.png?v=4", "icon-512.png?v=4"];
 self.addEventListener("install", function (e) { e.waitUntil(caches.open(V).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener("activate", function (e) {
   e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k !== V; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); }));

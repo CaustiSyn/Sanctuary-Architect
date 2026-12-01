@@ -172,6 +172,26 @@ hides them. Grades are relative to the builds the engine searched and the class'
 in the app; the guide's Sources & Notes page lists the model's assumptions and blind spots.
 How it works: `skill/references/theorycraft-mode.md`.
 
+**New season, same build: versions and change log**
+
+When a build is updated for a new season or patch, keep one card for it. Render the new
+version, then:
+
+```bash
+python skill/scripts/lineage.py candidates                       # near-duplicates of older versions
+python skill/scripts/lineage.py merge OLD_ID NEW_ID --note "why"  # fold the old one in
+```
+
+The old guide is kept (marked as an older version and hidden from the main list), and the
+current guide gains a **Change Log** page: skills, uniques, aspects, glyphs, grades and stat
+priority that changed, your notes, and a link to open each older version. In the app the
+card shows **📜 N older versions** (opens the Change Log), **Show older versions** brings them
+back into the list, and an unmerged near-duplicate gets a **Newer version** tag.
+`lineage.py unmerge OLD_ID` undoes a merge. Sorting: **Recommended** (default) puts current,
+real builds first, then tier for the chosen content, then how well the build does on the
+other three vectors, then the newest research; **Season** and **Class** group the list under
+headings.
+
 Leveling guides must include a `transition` block (hand-off into a recommended endgame
 build). After editing the template or glossary, re-render everything with
 `python skill/scripts/render_build.py --all .`.
