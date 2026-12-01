@@ -1,0 +1,16 @@
+{
+  "name": "sanctuary-architect",
+  "version": "1.0.24",
+  "description": "Diablo 4 build architect: researches the current season and writes Maxroll-style build guides into the Sanctuary Architect app.",
+  "author": {
+    "name": "CaustiSyn"
+  },
+  "homepage": "https://github.com/CaustiSyn/Sanctuary-Architect",
+  "repository": "https://github.com/CaustiSyn/Sanctuary-Architect",
+  "license": "UNLICENSED",
+  "keywords": [
+    "diablo-4",
+    "build-guide",
+    "theorycraft"
+  ]
+}

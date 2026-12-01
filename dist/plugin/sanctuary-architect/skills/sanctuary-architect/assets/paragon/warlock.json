@@ -1,0 +1,1081 @@
+{
+ "class": "Warlock",
+ "patch": "3.2.4.74043",
+ "season_number": 15,
+ "verified": "2026-11-29",
+ "source": "Diablo IV game data via DiabloTools/d4data (https://github.com/DiabloTools/d4data)",
+ "copyright": "Board layouts, node names and descriptions are game data (c) Blizzard Entertainment, Inc. Not covered by the Sanctuary Architect licence.",
+ "values_note": "'#' marks a value the game computes from a server-side power budget that is not in the game files.",
+ "boards": {
+  "Starting Board": {
+   "cells": [
+    "..........E..........",
+    ".........SSW.........",
+    ".........D.I.........",
+    "........ab.cd........",
+    ".......Iae.fdD.......",
+    "......SWbb.ccIW......",
+    ".....WWWSDGIIWSS.....",
+    "......SWIWWDWSS......",
+    ".......WIWISWD.......",
+    "........WS.WW........",
+    "........gW.Ig........",
+    ".......hig.gjb.......",
+    "........h...b........",
+    "........ISWWW........",
+    ".........WOS.........",
+    ".....................",
+    ".....................",
+    ".....................",
+    ".....................",
+    ".....................",
+    "....................."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+7 Intelligence",
+     "x": "+7 Intelligence"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Damage",
+     "x": "+#% Damage"
+    },
+    "c": {
+     "t": "magic",
+     "n": "+#% Damage to Elites",
+     "x": "+#% Damage to Elites"
+    },
+    "d": {
+     "t": "magic",
+     "n": "+7 Strength",
+     "x": "+7 Strength"
+    },
+    "e": {
+     "t": "rare",
+     "n": "Warped",
+     "x": "+10 Willpower; bonus +#% Damage with 210 Intelligence (+75 per board after the first)"
+    },
+    "f": {
+     "t": "rare",
+     "n": "Domination",
+     "x": "+10 Willpower; bonus +#% Damage to Elites with 190 Strength (+75 per board after the first)"
+    },
+    "g": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "h": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "i": {
+     "t": "rare",
+     "n": "Resilience",
+     "x": "+#% Maximum Life; bonus +#% Resistance to All Elements with 210 Strength (+75 per board after the first)"
+    },
+    "j": {
+     "t": "rare",
+     "n": "Prime",
+     "x": "+#% Maximum Life; bonus +#% Damage with 190 Intelligence (+75 per board after the first)"
+    }
+   },
+   "d4data_id": "Paragon_Warlock_00"
+  },
+  "Fathomless": {
+   "cells": [
+    "..........E....W.....",
+    "..........SWIIabI....",
+    "..........WIIWbcaW...",
+    "..........W..SSbI.S..",
+    "..........IWWDWW.WdI.",
+    ".......WWSSWIIWGIefeW",
+    "......gWSDW.IW.SDWed.",
+    ".SWWghi.....W.SWISSW.",
+    ".WWS.igWIW.jkDWWS.II.",
+    ".IS...SWISklj..WI.SW.",
+    "ED......S..j..SSDWWWE",
+    ".S....SWWW.DW.SW.....",
+    ".WW...IW.DIIW.WW.....",
+    ".IS..IS.IS.WW.WW.....",
+    ".DS..WWISW.Seme......",
+    ".SW.InSW....mo.......",
+    "..WSSW.......e.......",
+    "..bjI.......WI.......",
+    ".jpbDWWIS..SID.......",
+    "..b..SSWWWSDIS.......",
+    "..........E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+7 Strength",
+     "x": "+7 Strength"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Damage",
+     "x": "+#% Damage"
+    },
+    "c": {
+     "t": "rare",
+     "n": "Pact Sign",
+     "x": "+10 Willpower; bonus +#% Damage with 230 Strength (+75 per board after the first)"
+    },
+    "d": {
+     "t": "magic",
+     "n": "+7 Intelligence",
+     "x": "+7 Intelligence"
+    },
+    "e": {
+     "t": "magic",
+     "n": "+#% Elemental Damage",
+     "x": "+#% Elemental Damage"
+    },
+    "f": {
+     "t": "rare",
+     "n": "Chaining",
+     "x": "+10 Willpower; bonus +#% Elemental Damage with 210 Intelligence (+75 per board after the first)"
+    },
+    "g": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "h": {
+     "t": "rare",
+     "n": "Recovery Seal",
+     "x": "+#% Healing Received; bonus +#% Maximum Life with 700 Willpower (+455 per board after the first) and 190 Intelligence (+70 per board after the first)"
+    },
+    "i": {
+     "t": "magic",
+     "n": "+#% Healing Received",
+     "x": "+#% Healing Received"
+    },
+    "j": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "k": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "l": {
+     "t": "rare",
+     "n": "Shielding Sigil",
+     "x": "+#% Resistance to All Elements; bonus +#% Total Armor with 190 Intelligence (+75 per board after the first)"
+    },
+    "m": {
+     "t": "magic",
+     "n": "+#% Critical Strike Damage",
+     "x": "+#% Critical Strike Damage"
+    },
+    "n": {
+     "t": "legendary",
+     "n": "Fathomless",
+     "x": "Each demon you've summoned in the last 20 seconds increases your damage by ×15% up to ×105%."
+    },
+    "o": {
+     "t": "rare",
+     "n": "Binding",
+     "x": "+#% Critical Strike Damage; bonus +#% Elemental Damage with 760 Willpower (+455 per board after the first)"
+    },
+    "p": {
+     "t": "rare",
+     "n": "Flesh Guard",
+     "x": "+#% Total Armor; bonus +#% Damage with 760 Willpower (+455 per board after the first)"
+    }
+   },
+   "d4data_id": "Paragon_Warlock_01"
+  },
+  "Demonic Spicules": {
+   "cells": [
+    "..........E..........",
+    "..........SW.........",
+    "........SDWII.a......",
+    "........I.WDWbcb.....",
+    "......bII...Wba......",
+    "....bdeWW...II.......",
+    "....be.WSDWIIW.......",
+    "....ISS.I...W........",
+    "..WSSWIWIW.fgD.......",
+    "..S...S.Ih.gifW......",
+    "EDSW..W...WIgWS.DWWWE",
+    ".SWW..S.jkSDWSSWIS.W.",
+    "..WSSWIWklkIGDWWS.II.",
+    "...bbIS.IjWWW.WWIISW.",
+    "..mnm....WWSID.S.W...",
+    "...b.......DISWWIo...",
+    "..........ISWW.Sop...",
+    "..........WW.ISopq...",
+    "..........W.ID.......",
+    "..........SDIS.......",
+    "..........E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+#% Healing Received",
+     "x": "+#% Healing Received"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "c": {
+     "t": "rare",
+     "n": "Hellish Recovery",
+     "x": "+#% Healing Received; bonus +#% Maximum Life with 630 Willpower (+455 per board after the first)"
+    },
+    "d": {
+     "t": "rare",
+     "n": "Demon Wall",
+     "x": "+#% Maximum Life; bonus +#% Critical Strike Chance with 700 Willpower (+455 per board after the first) and 190 Intelligence (+70 per board after the first)"
+    },
+    "e": {
+     "t": "magic",
+     "n": "+1% Critical Strike Chance",
+     "x": "+1% Critical Strike Chance"
+    },
+    "f": {
+     "t": "magic",
+     "n": "+7 Strength",
+     "x": "+7 Strength"
+    },
+    "g": {
+     "t": "magic",
+     "n": "+# Maximum Elemental",
+     "x": "+# Maximum Elemental"
+    },
+    "h": {
+     "t": "legendary",
+     "n": "Demonic Spicules",
+     "x": "Damaging enemies with Demonology Skills shreds their soul, permanently increasing all damage you deal to them by #% and gaining +2% per hit, up to ×120%."
+    },
+    "i": {
+     "t": "rare",
+     "n": "Advantage",
+     "x": "+10 Willpower; bonus +# Maximum Elemental with 210 Strength (+75 per board after the first)"
+    },
+    "j": {
+     "t": "magic",
+     "n": "+7 Intelligence",
+     "x": "+7 Intelligence"
+    },
+    "k": {
+     "t": "magic",
+     "n": "+#% Damage",
+     "x": "+#% Damage"
+    },
+    "l": {
+     "t": "rare",
+     "n": "Spined",
+     "x": "+10 Willpower; bonus +#% Damage with 210 Intelligence (+75 per board after the first)"
+    },
+    "m": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "n": {
+     "t": "rare",
+     "n": "Blood Ward",
+     "x": "+#% Resistance to All Elements; bonus +#% Maximum Life with 190 Intelligence (+75 per board after the first)"
+    },
+    "o": {
+     "t": "magic",
+     "n": "+#% Cooldown Reduction",
+     "x": "+#% Cooldown Reduction"
+    },
+    "p": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "q": {
+     "t": "rare",
+     "n": "Void Amplifier",
+     "x": "+#% Total Armor; bonus +#% Cooldown Reduction with 190 Strength (+70 per board after the first) and 185 Intelligence (+70 per board after the first)"
+    }
+   },
+   "d4data_id": "Paragon_Warlock_02"
+  },
+  "Dynamism": {
+   "cells": [
+    "..........E..........",
+    "..........SWIIW......",
+    "..........W.IWab.....",
+    "..........W...ac.....",
+    "..........ISWDab.....",
+    "..........S..IW......",
+    "....deaWSDWIIWS......",
+    "....aeSWI.fgWSS......",
+    "..WSa.IW.WhgW.WW.....",
+    ".ISWI..W.fgWIIWWSISW.",
+    "ED....iIS..IGWSSDW.WE",
+    ".SWWI..W.jkDWSSWISSW.",
+    "..WSl.IW.DmkW.WW.....",
+    "....leSWI.jkWIW......",
+    "....nelISWWSIDS......",
+    "..........S..SW......",
+    "..........IIWWop.....",
+    "..........W...oq.....",
+    "..........W.IDop.....",
+    "..........SDISW......",
+    "..........E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Healing Received",
+     "x": "+#% Healing Received"
+    },
+    "c": {
+     "t": "rare",
+     "n": "Fiendish Renewal",
+     "x": "+#% Healing Received; bonus +#% Maximum Life with 210 Intelligence (+75 per board after the first)"
+    },
+    "d": {
+     "t": "rare",
+     "n": "Tortured",
+     "x": "+#% Resistance to All Elements; bonus +#% Maximum Life with 760 Willpower (+455 per board after the first)"
+    },
+    "e": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "f": {
+     "t": "magic",
+     "n": "+7 Intelligence",
+     "x": "+7 Intelligence"
+    },
+    "g": {
+     "t": "magic",
+     "n": "+#% Damage",
+     "x": "+#% Damage"
+    },
+    "h": {
+     "t": "rare",
+     "n": "Bolster",
+     "x": "+10 Willpower; bonus +#% Damage with 210 Intelligence (+75 per board after the first)"
+    },
+    "i": {
+     "t": "legendary",
+     "n": "Dynamism",
+     "x": "While in Demonform, your Demonology Skill damage is increased by ×2.5% for every point of Dominance you currently have. While not in Demonform, your Summon Skills deal ×85% increased damage and you gain 2% of your Maximum Dominance every second."
+    },
+    "j": {
+     "t": "magic",
+     "n": "+7 Strength",
+     "x": "+7 Strength"
+    },
+    "k": {
+     "t": "magic",
+     "n": "+# Maximum Elemental",
+     "x": "+# Maximum Elemental"
+    },
+    "l": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "m": {
+     "t": "rare",
+     "n": "Augmented",
+     "x": "+10 Willpower; bonus +# Maximum Elemental with 210 Strength (+75 per board after the first)"
+    },
+    "n": {
+     "t": "rare",
+     "n": "Demonskin",
+     "x": "+#% Resistance to All Elements; bonus +#% Total Armor with 760 Willpower (+455 per board after the first)"
+    },
+    "o": {
+     "t": "magic",
+     "n": "+#% Demonform Damage Bonus",
+     "x": "+#% Demonform Damage Bonus"
+    },
+    "p": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "q": {
+     "t": "rare",
+     "n": "Eldrich Carapace",
+     "x": "+#% Total Armor; bonus +#% Demonform Damage Bonus with 700 Willpower (+455 per board after the first) and 190 Intelligence (+70 per board after the first)"
+    }
+   },
+   "d4data_id": "Paragon_Warlock_03"
+  },
+  "Pyrosis": {
+   "cells": [
+    "..........E..........",
+    ".........SSW.........",
+    ".........DWI.........",
+    ".........WWD.........",
+    ".........W.S.........",
+    "........WSSWI........",
+    ".......WSDWIIW.......",
+    "......SaI.W.WbS......",
+    ".....WcdcWGSefeW.....",
+    "....IIac.SSW.ebWI....",
+    "EDSWDWWISWWIIWSSDWWWE",
+    ".SWW.....WSD.....SSW.",
+    "..WSgWIWID.IWDWWgWI..",
+    "...hgISWISWWWIWWgi...",
+    "..hjg..ISWWSID..gki..",
+    "......i.W.l.I.m......",
+    ".....mniI...Wmoe.....",
+    "......mmI...Wee......",
+    ".......ISW.SID.......",
+    ".......WWWSDIS.......",
+    "..........E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+7 Strength",
+     "x": "+7 Strength"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+7 Intelligence",
+     "x": "+7 Intelligence"
+    },
+    "c": {
+     "t": "magic",
+     "n": "+#% Elemental Damage",
+     "x": "+#% Elemental Damage"
+    },
+    "d": {
+     "t": "rare",
+     "n": "Burn",
+     "x": "+10 Willpower; bonus +#% Elemental Damage with 210 Strength (+75 per board after the first)"
+    },
+    "e": {
+     "t": "magic",
+     "n": "+#% Damage",
+     "x": "+#% Damage"
+    },
+    "f": {
+     "t": "rare",
+     "n": "Blaze",
+     "x": "+10 Willpower; bonus +#% Damage with 210 Intelligence (+75 per board after the first)"
+    },
+    "g": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "h": {
+     "t": "magic",
+     "n": "+#% Healing Received",
+     "x": "+#% Healing Received"
+    },
+    "i": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "j": {
+     "t": "rare",
+     "n": "Flames Devour",
+     "x": "+#% Healing Received; bonus +#% Maximum Life with 190 Intelligence (+75 per board after the first)"
+    },
+    "k": {
+     "t": "rare",
+     "n": "Charred Flesh",
+     "x": "+#% Total Armor; bonus +#% Maximum Life with 190 Strength (+75 per board after the first)"
+    },
+    "l": {
+     "t": "legendary",
+     "n": "Pyrosis",
+     "x": "Hellfire Skills deal ×450% increased damage to Healthy enemies."
+    },
+    "m": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "n": {
+     "t": "rare",
+     "n": "Infernal Ward",
+     "x": "+#% Total Armor; bonus +#% Resistance to All Elements with 230 Intelligence (+75 per board after the first)"
+    },
+    "o": {
+     "t": "rare",
+     "n": "Heat Shield",
+     "x": "+#% Resistance to All Elements; bonus +#% Damage with 760 Willpower (+455 per board after the first)"
+    }
+   },
+   "d4data_id": "Paragon_Warlock_04"
+  },
+  "Overmind": {
+   "cells": [
+    "..........E..........",
+    ".........SSWII.......",
+    ".........DW.IWS......",
+    ".........WW.WSS.Ia...",
+    ".........WI.WDbcSW...",
+    "........WSS..Icdb....",
+    ".......efDW.IWS.bWW..",
+    ".....Sffg.W.WSS.ISSW.",
+    "....SWIg..ISWDW.SWII.",
+    "....IISW..ghI......W.",
+    "EDSWDWW..higIWSSDWWWE",
+    ".SWWI...WWh...SWISSW.",
+    "...SSWIWID...hjW.....",
+    "..SWIISWW..Wjhk......",
+    ".lmWD.WIS.WSIj.......",
+    "Iln.IG.WW.SDIS.......",
+    ".WlmSWIWIDIIW........",
+    "..SWc.SWISW..........",
+    "...WcocI.WW..........",
+    "....Ipp..WS..........",
+    ".....W....E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "legendary",
+     "n": "Overmind",
+     "x": "Abyss Skills deal ×45% increased damage to Crowd Controlled enemies and ×65% increased damage to Elites."
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Damage while in Shadowform",
+     "x": "+#% Damage while in Shadowform"
+    },
+    "c": {
+     "t": "magic",
+     "n": "+#% Vulnerable Damage",
+     "x": "+#% Vulnerable Damage"
+    },
+    "d": {
+     "t": "rare",
+     "n": "Coercion",
+     "x": "+#% Vulnerable Damage; bonus +#% Damage while in Shadowform with 210 Strength (+75 per board after the first)"
+    },
+    "e": {
+     "t": "rare",
+     "n": "Manipulation",
+     "x": "+#% Resistance to All Elements; bonus +#% Total Armor with 700 Willpower (+455 per board after the first) and 190 Strength (+70 per board after the first)"
+    },
+    "f": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "g": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "h": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "i": {
+     "t": "rare",
+     "n": "Mental Barrier",
+     "x": "+#% Resistance to All Elements; bonus +#% Maximum Life with 700 Willpower (+455 per board after the first) and 190 Intelligence (+70 per board after the first)"
+    },
+    "j": {
+     "t": "magic",
+     "n": "+#% Damage to Injured Enemies",
+     "x": "+#% Damage to Injured Enemies"
+    },
+    "k": {
+     "t": "rare",
+     "n": "Influence",
+     "x": "+#% Maximum Life; bonus +#% Damage to Injured Enemies with 700 Willpower (+455 per board after the first) and 190 Intelligence (+70 per board after the first)"
+    },
+    "l": {
+     "t": "magic",
+     "n": "+#% Damage",
+     "x": "+#% Damage"
+    },
+    "m": {
+     "t": "magic",
+     "n": "+7 Intelligence",
+     "x": "+7 Intelligence"
+    },
+    "n": {
+     "t": "rare",
+     "n": "Cycle",
+     "x": "+10 Willpower; bonus +#% Damage with 210 Intelligence (+75 per board after the first)"
+    },
+    "o": {
+     "t": "rare",
+     "n": "Voodoo",
+     "x": "+10 Willpower; bonus +#% Vulnerable Damage with 210 Strength (+75 per board after the first)"
+    },
+    "p": {
+     "t": "magic",
+     "n": "+7 Strength",
+     "x": "+7 Strength"
+    }
+   },
+   "d4data_id": "Paragon_Warlock_05"
+  },
+  "Greater Hex": {
+   "cells": [
+    "..........E..........",
+    "......SWWSSWIIW......",
+    ".....abWSD.IIWcd.....",
+    ".....eb.......cf.....",
+    "....SabI.....DcdS....",
+    "...WIISWWS.WIIWWII...",
+    "...W...WSDgIIW...W...",
+    "...hij...WWD...kil...",
+    "..WSihiWI...WDiliWI..",
+    ".ISW.ISWISSWSIWW.ISW.",
+    "EDSWDW.ISW.IIW.SDWWWE",
+    "...WISSmcWSDnoSWIS...",
+    "....SWcp.DGI.qnWS....",
+    "......mcISWWWno......",
+    ".......ISW.SID.......",
+    "........WWSDI........",
+    ".........D.I.........",
+    ".........SWW.........",
+    ".........WWS.........",
+    ".........WSD.........",
+    "..........E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Elemental Effect",
+     "x": "+#% Elemental Effect"
+    },
+    "c": {
+     "t": "magic",
+     "n": "+#% Damage",
+     "x": "+#% Damage"
+    },
+    "d": {
+     "t": "magic",
+     "n": "+#% Vulnerable Damage",
+     "x": "+#% Vulnerable Damage"
+    },
+    "e": {
+     "t": "rare",
+     "n": "Resist",
+     "x": "+#% Resistance to All Elements; bonus +#% Elemental Effect with 190 Strength (+70 per board after the first) and 185 Intelligence (+70 per board after the first)"
+    },
+    "f": {
+     "t": "rare",
+     "n": "Death Mark",
+     "x": "+#% Vulnerable Damage; bonus +#% Damage with 700 Willpower (+455 per board after the first) and 190 Intelligence (+70 per board after the first)"
+    },
+    "g": {
+     "t": "legendary",
+     "n": "Greater Hex",
+     "x": "Applying Hex, Vulnerable, or Weakened to enemies permanently reduces the damage they deal to you by 25% and they take ×75% increased damage from you."
+    },
+    "h": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "i": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "j": {
+     "t": "rare",
+     "n": "Hexguard",
+     "x": "+#% Total Armor; bonus +#% Maximum Life with 760 Willpower (+455 per board after the first)"
+    },
+    "k": {
+     "t": "rare",
+     "n": "Mending Ward",
+     "x": "+#% Healing Received; bonus +#% Maximum Life with 190 Intelligence (+75 per board after the first)"
+    },
+    "l": {
+     "t": "magic",
+     "n": "+#% Healing Received",
+     "x": "+#% Healing Received"
+    },
+    "m": {
+     "t": "magic",
+     "n": "+7 Strength",
+     "x": "+7 Strength"
+    },
+    "n": {
+     "t": "magic",
+     "n": "+#% Elemental Damage",
+     "x": "+#% Elemental Damage"
+    },
+    "o": {
+     "t": "magic",
+     "n": "+7 Intelligence",
+     "x": "+7 Intelligence"
+    },
+    "p": {
+     "t": "rare",
+     "n": "Perilous Depths",
+     "x": "+10 Willpower; bonus +#% Damage with 210 Strength (+75 per board after the first)"
+    },
+    "q": {
+     "t": "rare",
+     "n": "Forbidden Contact",
+     "x": "+10 Willpower; bonus +#% Elemental Damage with 210 Intelligence (+75 per board after the first)"
+    }
+   },
+   "d4data_id": "Paragon_Warlock_06"
+  },
+  "Ritualism": {
+   "cells": [
+    "..........E..........",
+    ".........SSW.........",
+    ".........DWI.........",
+    ".........WWD.........",
+    "........IWISa........",
+    ".......WWS.bb........",
+    "....cbcbSD.ad........",
+    "...WIbe.IWWb.........",
+    "...SS.....I...fgh....",
+    "...WI.....S..hghIISW.",
+    "EDSW.W..SWWIIW..DWWWE",
+    ".SWWISW.WWS..SSWISSW.",
+    "..WSSWI.iDI..DWWS....",
+    "...WIISW......cW.....",
+    ".jk.DW.ISW...lc......",
+    "IkmWIGSWWWS..nn......",
+    ".Wjk.WIWID.IWWc......",
+    "..SWoI.WISWWWI.......",
+    "...Wpqo.SWW..........",
+    "....Iop..WS..........",
+    ".....W....E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+#% Damage",
+     "x": "+#% Damage"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "c": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "d": {
+     "t": "rare",
+     "n": "Descent",
+     "x": "+#% Maximum Life; bonus +#% Damage with 210 Strength (+75 per board after the first)"
+    },
+    "e": {
+     "t": "rare",
+     "n": "Dark Sign",
+     "x": "+#% Total Armor; bonus +#% Maximum Life with 210 Intelligence (+75 per board after the first)"
+    },
+    "f": {
+     "t": "rare",
+     "n": "Patient Violence",
+     "x": "+#% Critical Strike Damage; bonus +#% Elemental Effect with 210 Intelligence (+75 per board after the first)"
+    },
+    "g": {
+     "t": "magic",
+     "n": "+#% Critical Strike Damage",
+     "x": "+#% Critical Strike Damage"
+    },
+    "h": {
+     "t": "magic",
+     "n": "+#% Elemental Effect",
+     "x": "+#% Elemental Effect"
+    },
+    "i": {
+     "t": "legendary",
+     "n": "Ritualism",
+     "x": "You gain ×90% increased damage for 20 seconds after Casting a Sigil Skill. Greater Demons now count as 10 kills when dying within Sigils."
+    },
+    "j": {
+     "t": "magic",
+     "n": "+7 Strength",
+     "x": "+7 Strength"
+    },
+    "k": {
+     "t": "magic",
+     "n": "+#% Volatility Damage Bonus",
+     "x": "+#% Volatility Damage Bonus"
+    },
+    "l": {
+     "t": "rare",
+     "n": "Gethsemane",
+     "x": "+#% Resistance to All Elements; bonus +#% Total Armor with 760 Willpower (+455 per board after the first)"
+    },
+    "m": {
+     "t": "rare",
+     "n": "Emergence",
+     "x": "+10 Willpower; bonus +#% Volatility Damage Bonus with 210 Strength (+75 per board after the first)"
+    },
+    "n": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "o": {
+     "t": "magic",
+     "n": "+#% Damage Per Overpower Stack",
+     "x": "+#% Damage Per Overpower Stack"
+    },
+    "p": {
+     "t": "magic",
+     "n": "+7 Intelligence",
+     "x": "+7 Intelligence"
+    },
+    "q": {
+     "t": "rare",
+     "n": "Vicious Cycle",
+     "x": "+10 Willpower; bonus +#% Damage Per Overpower Stack with 210 Intelligence (+75 per board after the first)"
+    }
+   },
+   "d4data_id": "Paragon_Warlock_07"
+  },
+  "Chaos": {
+   "cells": [
+    ".....W....E..........",
+    "....IWSWWSSW.........",
+    "...SDWa...WI.........",
+    "..W.ISbca.WD.........",
+    ".WWS.WIbb..S.........",
+    "WWSWIGSWWSWWI........",
+    ".DdeDW.WSD..f........",
+    ".S.geSS.IW.hi........",
+    ".W.deWIW.W.ffiWWSWII.",
+    ".I...ISWISSW..WWI.SW.",
+    "EDSW.W...W.II...j.WWE",
+    ".SWWIS.klWS.W..mf.SW.",
+    ".....Wlnl.IIWDfjjWII.",
+    "........n...W..W.....",
+    "........SW..j.SSD....",
+    "........WW.opSW.IS...",
+    "........IDpjp.WSSW...",
+    "........I...W..WIq...",
+    "........SWWSI........",
+    "........WWSDI........",
+    "..........E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+7 Intelligence",
+     "x": "+7 Intelligence"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Damage Per Overpower Stack",
+     "x": "+#% Damage Per Overpower Stack"
+    },
+    "c": {
+     "t": "rare",
+     "n": "Overload",
+     "x": "+10 Willpower; bonus +#% Damage Per Overpower Stack with 210 Intelligence (+75 per board after the first)"
+    },
+    "d": {
+     "t": "magic",
+     "n": "+7 Strength",
+     "x": "+7 Strength"
+    },
+    "e": {
+     "t": "magic",
+     "n": "+#% Elemental Effect",
+     "x": "+#% Elemental Effect"
+    },
+    "f": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "g": {
+     "t": "rare",
+     "n": "Fractal Beam",
+     "x": "+10 Willpower; bonus +#% Elemental Effect with 210 Strength (+75 per board after the first)"
+    },
+    "h": {
+     "t": "rare",
+     "n": "Control",
+     "x": "+# Maximum Elemental; bonus +#% Maximum Life with 630 Willpower (+455 per board after the first)"
+    },
+    "i": {
+     "t": "magic",
+     "n": "+# Maximum Elemental",
+     "x": "+# Maximum Elemental"
+    },
+    "j": {
+     "t": "magic",
+     "n": "+#% Critical Strike Damage",
+     "x": "+#% Critical Strike Damage"
+    },
+    "k": {
+     "t": "rare",
+     "n": "Mutation",
+     "x": "+#% Resistance to All Elements; bonus +#% Total Armor with 190 Intelligence (+75 per board after the first)"
+    },
+    "l": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "m": {
+     "t": "rare",
+     "n": "Distortion Wave",
+     "x": "+#% Maximum Life; bonus +#% Critical Strike Damage with 700 Willpower (+455 per board after the first) and 190 Strength (+70 per board after the first)"
+    },
+    "n": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "o": {
+     "t": "rare",
+     "n": "Entropy Collapse",
+     "x": "+#% Critical Strike Damage; bonus +#% Lucky Hit Chance with 190 Strength (+70 per board after the first) and 185 Intelligence (+70 per board after the first)"
+    },
+    "p": {
+     "t": "magic",
+     "n": "+#% Lucky Hit Chance",
+     "x": "+#% Lucky Hit Chance"
+    },
+    "q": {
+     "t": "legendary",
+     "n": "Chaos",
+     "x": "Your Occult Skills deal ×100% increased damage while you have Overpower, but when you lose a stack you either gain 2 stacks or lose 1 additional stack."
+    }
+   },
+   "d4data_id": "Paragon_Warlock_08"
+  },
+  "Dominion": {
+   "cells": [
+    "..........E..........",
+    ".......WWSSWII.......",
+    ".......W..W..W.......",
+    ".......WIW.DWS.......",
+    ".......aaWISbb.......",
+    "......ScdSSWefe......",
+    ".....WadSDGIIebS.....",
+    "......SWIWWDWSS......",
+    ".WWSSWIWI...SDWWSWII.",
+    ".IS.gh.WI.S.WI.ig.SW.",
+    "EDS.jh..SWWII..ik.WWE",
+    ".SW.ghSWWWSDWSSig.SW.",
+    ".WWSSWIWI.I.WDWWSWII.",
+    "........I.l.W........",
+    "......mnS.W.Ihm......",
+    "......moWWSDIpm......",
+    "......mnIDIIWhm......",
+    "........I...W........",
+    "........SW.SI........",
+    "........WWSDI........",
+    "..........E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+#% Elemental Damage",
+     "x": "+#% Elemental Damage"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Vulnerable Damage",
+     "x": "+#% Vulnerable Damage"
+    },
+    "c": {
+     "t": "rare",
+     "n": "Rune Charged",
+     "x": "+10 Willpower; bonus +#% Elemental Damage with 210 Intelligence (+75 per board after the first)"
+    },
+    "d": {
+     "t": "magic",
+     "n": "+7 Intelligence",
+     "x": "+7 Intelligence"
+    },
+    "e": {
+     "t": "magic",
+     "n": "+7 Strength",
+     "x": "+7 Strength"
+    },
+    "f": {
+     "t": "rare",
+     "n": "Jagged Claws",
+     "x": "+10 Willpower; bonus +#% Vulnerable Damage with 210 Strength (+75 per board after the first)"
+    },
+    "g": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "h": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "i": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "j": {
+     "t": "rare",
+     "n": "Auxiliary Flesh",
+     "x": "+#% Resistance to All Elements; bonus +#% Maximum Life with 210 Strength (+75 per board after the first)"
+    },
+    "k": {
+     "t": "rare",
+     "n": "Mortal Lock",
+     "x": "+#% Resistance to All Elements; bonus +#% Total Armor with 760 Willpower (+455 per board after the first)"
+    },
+    "l": {
+     "t": "legendary",
+     "n": "Dominion",
+     "x": "Spending Dominance to Summon a demon reduces the Wrath cost of your Demonology Skills by 50% and increases all of your damage by ×80% for 20 seconds."
+    },
+    "m": {
+     "t": "magic",
+     "n": "+# Maximum Elemental",
+     "x": "+# Maximum Elemental"
+    },
+    "n": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "o": {
+     "t": "rare",
+     "n": "Armored Summons",
+     "x": "+#% Total Armor; bonus +# Maximum Elemental with 760 Willpower (+455 per board after the first)"
+    },
+    "p": {
+     "t": "rare",
+     "n": "Eye of Newt",
+     "x": "+#% Maximum Life; bonus +# Maximum Elemental with 210 Intelligence (+75 per board after the first)"
+    }
+   },
+   "d4data_id": "Paragon_Warlock_10"
+  }
+ }
+}

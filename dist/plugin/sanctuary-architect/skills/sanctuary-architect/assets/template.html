@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>__TITLE__</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ---------- Theme tokens (light = parchment, dark = Sanctuary) ---------- */
+:root{
+  --bg:#ece2cc; --bg2:#e3d6b9; --panel:#f6efdf; --panel2:#efe5cf; --border:#c4ad83; --border-strong:#9c7f4f;
+  --text:#2a1d14; --muted:#6c5842; --accent:#8e1b14; --accent-soft:rgba(142,27,20,.10); --gold:#8a6420; --gold-bright:#a57a26;
+  --ember:rgba(178,60,20,.10); --shadow:0 2px 10px rgba(60,40,20,.15);
+  --r-leg:#b35d0a; --r-uni:#8a6a2a; --r-myth:#6d3fc4; --r-rare:#8a7a00; --r-skill:#2e6a93; --r-rune:#3d7a36; --r-glyph:#a2492a;
+  --tier-S:#8e1b14; --tier-A:#b35d0a; --tier-B:#8a7a00; --tier-C:#4f6a7a; --tier-D:#6c5842;
+  --font-head:"Cinzel","Trajan Pro","Palatino Linotype",Palatino,Georgia,serif;
+  --font-body:"Alegreya Sans","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0a0807; --bg2:#120d0b; --panel:#17110e; --panel2:#1f1612; --border:#3b2a21; --border-strong:#6b4a2c;
+    --text:#ddd0ba; --muted:#9b8a74; --accent:#c9302a; --accent-soft:rgba(201,48,42,.12); --gold:#c9a15a; --gold-bright:#e6c07a;
+    --ember:rgba(201,60,20,.16); --shadow:0 4px 18px rgba(0,0,0,.55);
+    --r-leg:#f08a2b; --r-uni:#d4b574; --r-myth:#b995ff; --r-rare:#e8d84e; --r-skill:#86bde0; --r-rune:#9fd39a; --r-glyph:#e8957a;
+    --tier-S:#d6392f; --tier-A:#f08a2b; --tier-B:#d8c63f; --tier-C:#7fa6ba; --tier-D:#8a7a66;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --h1-shadow:0 2px 0 rgba(0,0,0,.6),0 0 24px rgba(201,48,42,.25);
+  --bg:#0a0807; --bg2:#120d0b; --panel:#17110e; --panel2:#1f1612; --border:#3b2a21; --border-strong:#6b4a2c;
+  --text:#ddd0ba; --muted:#9b8a74; --accent:#c9302a; --accent-soft:rgba(201,48,42,.12); --gold:#c9a15a; --gold-bright:#e6c07a;
+  --ember:rgba(201,60,20,.16); --shadow:0 4px 18px rgba(0,0,0,.55);
+  --r-leg:#f08a2b; --r-uni:#d4b574; --r-myth:#b995ff; --r-rare:#e8d84e; --r-skill:#86bde0; --r-rune:#9fd39a; --r-glyph:#e8957a;
+  --tier-S:#d6392f; --tier-A:#f08a2b; --tier-B:#d8c63f; --tier-C:#7fa6ba; --tier-D:#8a7a66;
+  color-scheme:dark;
+}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:17px;line-height:1.55;
+  background-image:radial-gradient(ellipse at 50% -10%,var(--ember),transparent 60%);background-attachment:fixed}
+a{color:var(--gold-bright)}
+img{max-width:100%}
+h1,h2,h3,h4{font-family:var(--font-head);letter-spacing:.04em;margin:0 0 .5em;line-height:1.2}
+b,strong{color:var(--gold-bright);font-weight:700}
+.muted{color:var(--muted)}
+
+/* ---------- Top bar ---------- */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;display:flex;align-items:center;gap:12px;padding:10px 18px;
+  background:linear-gradient(180deg,var(--bg2),var(--bg));border-bottom:1px solid var(--border-strong);box-shadow:var(--shadow)}
+.brand{font-family:var(--font-head);font-weight:900;letter-spacing:.16em;font-size:15px;color:var(--gold);text-transform:uppercase;white-space:nowrap}
+.brand span{color:var(--accent)}
+.d4logo{width:34px;height:34px;object-fit:contain;flex:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.topbar .spacer{flex:1}
+.pill{font-family:var(--font-head);font-size:12px;letter-spacing:.08em;padding:4px 10px;border:1px solid var(--border-strong);border-radius:2px;color:var(--gold);background:var(--panel);white-space:nowrap}
+.btn{font-family:var(--font-head);font-size:12px;letter-spacing:.08em;padding:6px 12px;cursor:pointer;color:var(--text);
+  background:var(--panel2);border:1px solid var(--border-strong);border-radius:2px}
+.btn:hover{border-color:var(--gold);color:var(--gold-bright)}
+#menuBtn{display:none}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;padding:34px 22px 26px;border-bottom:1px solid var(--border);overflow:hidden;
+  background:radial-gradient(ellipse at 20% 0%,var(--ember),transparent 55%),linear-gradient(180deg,var(--bg2),var(--bg))}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),var(--gold),var(--accent),transparent)}
+.hero-inner{max-width:1240px;margin:0 auto}
+.eyebrow{font-family:var(--font-head);color:var(--accent);letter-spacing:.2em;font-size:13px;text-transform:uppercase;overflow-wrap:anywhere}
+.hero h1{font-size:clamp(28px,5vw,48px);font-weight:900;color:var(--gold-bright);text-shadow:var(--h1-shadow,none);margin:.15em 0 .25em}
+.hero .sub{color:var(--muted);max-width:820px}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 20px}.meta-row .pill{white-space:normal;max-width:100%}
+.pill.ai{color:#9fd8ff;border-color:#4b8fbf;background:rgba(40,90,130,.22)}
+.pill.by{color:var(--text,#e8dcc4);letter-spacing:.04em}.pill.by b{color:var(--gold)}
+.nuances{margin:-6px 0 18px;padding:10px 14px;border-left:3px solid var(--gold);background:var(--panel);font-size:14px}
+.nuances .k{font-family:var(--font-head);font-size:12px;letter-spacing:.08em;color:var(--gold);text-transform:uppercase}
+.nuances ul{margin:6px 0 0;padding-left:18px}
+.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:860px}
+.tier{background:var(--panel);border:1px solid var(--border);outline:1px solid var(--border);outline-offset:-5px;padding:12px 12px 10px;text-align:center}
+.tier .lbl{font-family:var(--font-head);font-size:12px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.tier .grade{font-family:var(--font-head);font-weight:900;font-size:36px;line-height:1.1}
+.tier .note{font-size:13px;color:var(--muted)}
+.tier.focus{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.tier.focus .lbl::after{content:" ◆";color:var(--gold)}
+
+/* ---------- Class banner (colour-coded per class) ---------- */
+.hero.banner{background:
+  radial-gradient(ellipse at 85% 30%,color-mix(in srgb,var(--cls) 38%,transparent),transparent 60%),
+  linear-gradient(115deg,color-mix(in srgb,var(--cls2) 85%,var(--bg)) 0%,var(--bg2) 55%,var(--bg) 100%);
+  border-bottom:1px solid var(--cls)}
+.hero.banner::after{background:linear-gradient(90deg,transparent,var(--cls),var(--gold),var(--cls),transparent)}
+.hero.banner .eyebrow{color:var(--cls)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:center}
+.portrait{width:200px;height:200px;position:relative;flex:none}
+.portrait .frame{position:absolute;inset:15%;border:2px solid var(--cls);outline:1px solid var(--gold);outline-offset:-8px;transform:rotate(45deg);
+  background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--cls) 35%,transparent),var(--panel2));box-shadow:0 0 30px color-mix(in srgb,var(--cls) 40%,transparent);overflow:hidden}
+.portrait img{position:absolute;inset:-22%;width:144%;height:144%;object-fit:cover;transform:rotate(-45deg)}
+.portrait svg{position:absolute;left:30%;top:30%;width:40%;height:40%;color:var(--cls);filter:drop-shadow(0 0 8px color-mix(in srgb,var(--cls) 70%,transparent))}
+.class-chip{display:inline-block;width:10px;height:10px;background:var(--cls);transform:rotate(45deg);margin-right:8px;vertical-align:1px}
+@media (max-width:640px){.hero-grid{grid-template-columns:minmax(0,1fr)}.hero-grid>*{min-width:0}.portrait{width:130px;height:130px;order:-1;margin:0}}
+
+/* ---------- Tooltips ---------- */
+.tip{cursor:help;text-decoration:underline dotted color-mix(in srgb,currentColor 55%,transparent);text-underline-offset:3px}
+#tipbox{position:fixed;z-index:100;max-width:320px;padding:10px 12px;background:var(--panel);color:var(--text);border:1px solid var(--border-strong);
+  outline:1px solid var(--border);outline-offset:-4px;box-shadow:0 8px 28px rgba(0,0,0,.5);font-size:14px;line-height:1.4;pointer-events:none;opacity:0;transition:opacity .08s}
+#tipbox.on{opacity:1}
+#tipbox .tt{font-family:var(--font-head);font-weight:700;font-size:14px;margin-bottom:4px;display:block}
+#tipbox .tk{font-family:var(--font-head);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px}
+
+/* transition card */
+.handoff{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;margin:6px 0 12px}
+.handoff .end{background:var(--panel2);border:1px solid var(--border-strong);padding:12px 14px}
+.handoff .end .k{font-family:var(--font-head);font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;display:block}
+.handoff .end .v{font-family:var(--font-head);color:var(--gold-bright);font-size:16px}
+.handoff .arrow{font-family:var(--font-head);color:var(--cls,var(--accent));font-size:26px}
+@media (max-width:640px){.handoff{grid-template-columns:1fr}.handoff .arrow{transform:rotate(90deg);justify-self:center}}
+.btn.go{display:inline-block;text-decoration:none;margin-top:6px;border-color:var(--cls,var(--gold))}
+
+/* ---------- Layout ---------- */
+.layout{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:26px;padding:24px 18px 60px}
+html.embedded .topbar{display:none}
+html.embedded{scroll-padding-top:12px}
+html.embedded .sidebar{top:12px}
+.sidebar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 66px);align-self:start;max-height:calc(100vh - 90px);overflow:auto;
+  background:var(--panel);border:1px solid var(--border);padding:14px 0}
+.sidebar h3{font-size:13px;color:var(--gold);letter-spacing:.18em;padding:0 16px;margin-bottom:8px}
+.toc{list-style:none;margin:0;padding:0}
+.toc>li>a{display:flex;gap:10px;align-items:baseline;padding:8px 16px;text-decoration:none;color:var(--text);font-family:var(--font-head);font-size:14px;letter-spacing:.04em;border-left:3px solid transparent}
+.toc>li>a .num{color:var(--accent);font-weight:700;min-width:22px}
+.toc>li>a:hover{background:var(--accent-soft)}
+.toc>li.active>a{border-left-color:var(--accent);background:var(--accent-soft);color:var(--gold-bright)}
+.subtoc{list-style:none;margin:0 0 6px;padding:0 0 0 48px}
+.subtoc a{display:block;padding:3px 10px 3px 0;font-size:14px;color:var(--muted);text-decoration:none}
+.subtoc a:hover{color:var(--gold-bright)}
+
+main{min-width:0}
+.page-title{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--border-strong);padding-bottom:10px;margin-bottom:18px}
+.page-title .num{font-family:var(--font-head);font-weight:900;color:var(--accent);font-size:28px}
+.page-title h2{font-size:clamp(22px,3.2vw,30px);margin:0;color:var(--gold-bright)}
+
+.card{background:var(--panel);border:1px solid var(--border);padding:18px 20px;margin-bottom:18px;box-shadow:var(--shadow);position:relative}
+.card::before{content:"";position:absolute;inset:4px;border:1px solid var(--border);pointer-events:none;opacity:.6}
+.card>h3{font-size:18px;color:var(--gold);display:flex;align-items:center;gap:10px}
+.card>h3::before{content:"";width:9px;height:9px;background:var(--accent);transform:rotate(45deg);flex:none}
+.card p{margin:.4em 0 .8em}
+.callout{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 14px;margin:10px 0}
+.callout.gold{border-left-color:var(--gold)}
+.callout.old{border-left-color:var(--tier-C)}
+/* change log */
+.chg{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:baseline;margin:4px 0}
+.chg .k{font-family:var(--font-head);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);min-width:92px}
+.chg .add,.chg .rem,.chg .swp{font-size:14px;padding:1px 7px;border:1px solid var(--border);background:var(--panel2)}
+.chg .add{border-color:#3f8f4f}.chg .add::before{content:"+ ";color:#4fb862;font-weight:700}
+.chg .rem{border-color:#8f3f3f;text-decoration:line-through;text-decoration-color:rgba(200,80,80,.7)}.chg .rem::before{content:"\2212 ";color:#d06060;font-weight:700;display:inline-block;text-decoration:none}
+.tl .ver{font-size:13px;color:var(--muted);font-family:var(--font-head);letter-spacing:.06em}
+.tl.now h4{color:var(--accent)}
+
+/* tags / tokens */
+.t-leg{color:var(--r-leg);font-weight:700}.t-uni{color:var(--r-uni);font-weight:700}.t-myth{color:var(--r-myth);font-weight:700}
+.t-rare{color:var(--r-rare);font-weight:700}.t-skill{color:var(--r-skill);font-weight:700}.t-rune{color:var(--r-rune);font-weight:700}.t-glyph{color:var(--r-glyph);font-weight:700}
+.tag{display:inline-block;font-size:12px;font-family:var(--font-head);letter-spacing:.06em;padding:2px 7px;margin:2px 4px 2px 0;border:1px solid var(--border-strong);background:var(--panel2);color:var(--muted)}
+.tag.ga{border-color:var(--gold);color:var(--gold-bright)}
+
+/* tables */
+.tbl-wrap{overflow-x:auto;margin:6px 0 4px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{font-family:var(--font-head);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);text-align:left;padding:8px 10px;border-bottom:1px solid var(--border-strong);background:var(--panel2)}
+td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+tr:hover td{background:var(--accent-soft)}
+
+/* skill bar */
+.skillbar{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0 4px}
+.slot{width:118px;text-align:center;overflow-wrap:break-word}
+.slot .icon{width:60px;height:60px;margin:14px auto 20px;display:grid;place-items:center;font-family:var(--font-head);font-weight:900;font-size:22px;color:var(--gold-bright);
+  background:radial-gradient(circle at 50% 35%,var(--accent-soft),var(--panel2));border:2px solid var(--border-strong);outline:1px solid var(--gold);outline-offset:-6px;transform:rotate(45deg)}
+.slot .icon span{transform:rotate(-45deg)}
+.slot .key{font-family:var(--font-head);font-size:11px;color:var(--accent);letter-spacing:.1em}
+.slot .nm{font-size:13px;line-height:1.25}
+
+/* rotation */
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:8px 0 8px 46px;border-bottom:1px dashed var(--border)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:7px;width:30px;height:30px;display:grid;place-items:center;font-family:var(--font-head);font-weight:700;
+  color:var(--bg);background:var(--accent);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+
+/* paragon */
+.boards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.board{background:var(--panel2);border:1px solid var(--border-strong);padding:14px;position:relative}
+.board .ord{position:absolute;top:-1px;right:-1px;background:var(--accent);color:#fff;font-family:var(--font-head);font-weight:700;padding:2px 9px;font-size:13px}
+.board h4{font-size:15px;color:var(--gold-bright);margin-bottom:8px;padding-right:30px}
+.board .row{font-size:14px;margin:3px 0}
+.board .row .k{color:var(--muted);font-family:var(--font-head);font-size:11px;letter-spacing:.08em;text-transform:uppercase;display:block}
+
+/* gear */
+.gear{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.gslot{background:var(--panel2);border:1px solid var(--border);border-top:3px solid var(--border-strong);padding:12px 14px}
+.gslot.leg{border-top-color:var(--r-leg)}.gslot.uni{border-top-color:var(--r-uni)}.gslot.myth{border-top-color:var(--r-myth)}.gslot.rare{border-top-color:var(--r-rare)}
+.gslot .sl{font-family:var(--font-head);font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.gslot .it{font-family:var(--font-head);font-weight:700;font-size:16px;margin:2px 0 6px}
+.gslot .pw{font-size:14px;margin-bottom:8px}
+.gslot .sub{font-family:var(--font-head);font-size:11px;letter-spacing:.08em;color:var(--gold);margin-top:6px;text-transform:uppercase}
+.gslot ul{margin:2px 0;padding-left:18px;font-size:14px}
+
+/* paragon map (zoom / pan) */
+:root{--pn-normal:#7d7468;--pn-magic:#3f7fc8;--pn-rare:#b8961c;--pn-leg:#c8661a;--pn-glyph:#b02a22;--pn-gate:#8a6420;--pn-board:#e3d6b9;--pn-link:#8a6420}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--pn-normal:#a59a8a;--pn-magic:#6aa8f0;--pn-rare:#e8cf52;--pn-leg:#f08a2b;--pn-glyph:#e0483d;--pn-gate:#c9a15a;--pn-board:#120d0b;--pn-link:#e6c07a}}
+:root[data-theme="dark"]{--pn-normal:#a59a8a;--pn-magic:#6aa8f0;--pn-rare:#e8cf52;--pn-leg:#f08a2b;--pn-glyph:#e0483d;--pn-gate:#c9a15a;--pn-board:#120d0b;--pn-link:#e6c07a}
+.pmap{position:relative;border:1px solid var(--border-strong);background:radial-gradient(ellipse at 50% 40%,var(--ember),transparent 70%),var(--bg2);height:min(72vh,660px);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.pmap svg{width:100%;height:100%;display:block;cursor:grab}
+.pmap.dragging svg{cursor:grabbing}
+.pmap.full{position:fixed;inset:0;height:auto;z-index:60;border:0}
+.ptools{position:absolute;top:8px;left:8px;right:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;pointer-events:none;z-index:2}
+.ptools>*{pointer-events:auto}
+.ptools .btn{padding:5px 10px;min-width:34px;background:var(--panel)}
+.ptools .btn.on{border-color:var(--gold);color:var(--gold-bright)}
+.ptools .spacer{flex:1;pointer-events:none}
+.pcount{font-family:var(--font-head);font-size:12px;letter-spacing:.06em;color:var(--muted);background:var(--panel);border:1px solid var(--border);padding:5px 9px}
+.pboards{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.pboards button{font-family:var(--font-head);font-size:12px;letter-spacing:.04em;padding:5px 10px;cursor:pointer;background:var(--panel2);color:var(--text);border:1px solid var(--border)}
+.pboards button:hover,.pboards button.on{border-color:var(--gold);color:var(--gold-bright)}
+.pboards button b{color:var(--accent);margin-right:6px}
+.plegend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-top:8px}
+.plegend i{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.3)}
+.phelp{font-size:13px;color:var(--muted);margin:6px 0 0}
+.pn{stroke:rgba(0,0,0,.45);stroke-width:.6}
+.pn.off{opacity:.3}
+.pn.on{stroke:#fff7dc;stroke-width:1.1}
+.pmap.only .pn.off,.pmap.only .pl.off{display:none}
+.pn.on.fut{opacity:.55;stroke:var(--gold);stroke-width:.6;stroke-dasharray:1.2 1}
+.pl.fut{opacity:.25}
+.pmap.only .pn.fut,.pmap.only .pl.fut{display:none}
+.plevel{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0 2px;padding:10px 12px;background:var(--panel2);border:1px solid var(--border)}
+.plevel label{font-family:var(--font-head);font-size:12px;letter-spacing:.08em;color:var(--gold);text-transform:uppercase}
+.plevel input[type=range]{flex:1;min-width:160px;accent-color:var(--gold)}
+.plevel input[type=number]{width:72px;background:var(--bg);color:var(--text);border:1px solid var(--border-strong);padding:4px 6px;font:inherit}
+.pnext{flex-basis:100%;font-size:13px;color:var(--muted)}
+.stree{display:grid;gap:14px;margin-top:12px}
+.scat h4{margin:0 0 8px;font-family:var(--font-head);font-size:13px;letter-spacing:.1em;color:var(--gold);text-transform:uppercase}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.snode{background:var(--panel2);border:1px solid var(--border-strong);border-left:3px solid var(--cls,var(--gold));padding:8px 10px;transition:opacity .15s,box-shadow .15s}
+.snode.none{opacity:.45;border-left-color:var(--border)}
+.snode.fresh{box-shadow:0 0 0 1px var(--gold),0 0 14px color-mix(in srgb,var(--gold) 40%,transparent)}
+.sname{font-weight:700;margin-bottom:6px}
+.spips{display:flex;gap:4px;flex-wrap:wrap}
+.spips i{width:12px;height:12px;transform:rotate(45deg);border:1px solid var(--border-strong);background:var(--bg)}
+.spips i.on{background:var(--cls,var(--gold));border-color:var(--gold)}
+.spips i.new{background:var(--gold-bright);box-shadow:0 0 6px var(--gold)}
+.spicks{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.spicks .chip{font-size:11px;padding:2px 6px;border:1px solid var(--border-strong);background:var(--bg)}
+.spicks .chip.new{border-color:var(--gold);color:var(--gold-bright)}
+
+/* skill tree map (the class's in-game tree, zoom / pan, level slider) */
+.stmap{height:min(76vh,720px)}
+.stmap .sl{stroke:var(--border-strong);stroke-width:1.4;fill:none}
+.stmap .sl.on{stroke:var(--pn-link);stroke-width:2.6}
+.stmap .sl.fut{stroke:var(--pn-link);stroke-width:1.6;stroke-dasharray:4 3;opacity:.5}
+.stmap .sn{stroke:rgba(0,0,0,.5);stroke-width:1;fill:var(--panel2);cursor:pointer}
+.stmap .sn.hub{fill:var(--bg);stroke:var(--pn-gate);stroke-width:2}
+.stmap .sn.gate{fill:var(--border-strong);stroke:none}
+.stmap .sn.skill{fill:var(--panel2);stroke:var(--border-strong);stroke-width:2}
+.stmap .sn.lock{opacity:.35}
+.stmap .sn.on.skill{fill:var(--pn-rare);stroke:#fff7dc;stroke-width:2.4}
+.stmap .sn.on.mod{fill:var(--pn-magic);stroke:#fff7dc;stroke-width:1.6}
+.stmap .sn.on.var{fill:var(--pn-leg)}
+.stmap .sn.on.gate,.stmap .sn.on.hub{fill:var(--pn-gate)}
+.stmap .sn.fut{stroke:var(--gold);stroke-width:1.6;stroke-dasharray:3 2}
+.stmap .sn.new{filter:drop-shadow(0 0 6px var(--gold-bright))}
+.stmap text{font-family:var(--font-head);fill:var(--text);pointer-events:none;text-anchor:middle}
+.stmap .hl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;fill:var(--gold-bright);paint-order:stroke;stroke:var(--bg2);stroke-width:3px}
+.stmap .sn.on.hub~.hl{fill:#1a120c}
+.stmap .hs{font-size:9px;fill:var(--muted)}
+.stmap .sk{font-size:9.5px;font-weight:700;paint-order:stroke;stroke:var(--bg2);stroke-width:3px}
+.stmap .sk.off{opacity:.55}
+.stmap .lvb{font-size:7.5px;font-weight:700;fill:#1a120c}
+.stmap .lvb.sk2{font-size:9px;fill:var(--gold-bright);paint-order:stroke;stroke:var(--bg2);stroke-width:3px}
+.stmap .ini{font-size:10px;font-weight:700;fill:var(--muted)}
+.stmap image{pointer-events:none}
+.stmap.only .sn.off,.stmap.only .sl.off,.stmap.only .lbl.off{display:none}
+.stmap.only .sn.fut,.stmap.only .sl.fut{display:none}
+.stnow{margin-top:10px}
+.stnow h4{margin:0 0 6px;font-family:var(--font-head);font-size:14px;color:var(--gold-bright)}
+.stnow ul{margin:0;padding-left:18px}
+.stplan{margin-top:10px}
+.stplan summary{cursor:pointer;font-family:var(--font-head);font-size:13px;letter-spacing:.06em;color:var(--gold);text-transform:uppercase}
+.stplan td:first-child{white-space:nowrap}
+.stplan tr.cur td{background:var(--accent-soft)}
+.stplan tr.fut td{opacity:.55}
+.plevel .btn{padding:4px 10px}
+.snow{margin-top:12px;padding:10px 12px;border:1px dashed var(--border-strong)}
+.snow h4{margin:0 0 6px;font-family:var(--font-head);color:var(--gold-bright)}
+.snow ul{margin:0;padding-left:18px}
+.pnext b{color:var(--gold-bright)}
+.pn:hover{opacity:1;stroke:#fff;stroke-width:1.6}
+.pl{stroke:var(--pn-link);stroke-width:2.2;stroke-linecap:round;opacity:.85}
+.pframe{fill:var(--pn-board);stroke:var(--border-strong);stroke-width:1.5}
+.pframe.focus{stroke:var(--gold);stroke-width:3}
+.plabel{font-family:var(--font-head);font-size:9px;fill:var(--gold-bright);letter-spacing:.06em}
+.plabel.sub{font-size:6.5px;fill:var(--muted)}
+.pnodes{list-style:none;padding:0;margin:6px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:4px 16px;font-size:14px}
+.pnodes li i{display:inline-block;width:9px;height:9px;transform:rotate(45deg);margin-right:8px}
+
+/* gear: paper doll + compact */
+.gtoggle{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-family:var(--font-head);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.switch{position:relative;width:46px;height:24px;border:1px solid var(--border-strong);background:var(--panel2);cursor:pointer;padding:0;border-radius:12px}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--gold);transition:left .15s}
+.switch[aria-checked="true"]::after{left:25px;background:var(--accent)}
+.gtoggle .lab.cur{color:var(--gold-bright)}
+.doll{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,1.1fr) minmax(0,1fr);gap:12px;align-items:start}
+.dcol{display:flex;flex-direction:column;gap:10px}
+.dcenter{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.dfig{aspect-ratio:3/4;max-height:300px;display:grid;place-items:center;border:1px solid var(--border);background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--cls,var(--accent)) 30%,transparent),transparent 65%),var(--bg2);position:relative}
+.dfig svg{width:46%;color:var(--cls,var(--gold));opacity:.85;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--cls,var(--gold)) 60%,transparent))}
+.dfig .dn{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-family:var(--font-head);font-size:12px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.gtile{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;align-items:center;padding:8px 10px;background:linear-gradient(90deg,color-mix(in srgb,var(--rc) 16%,var(--panel2)),var(--panel2) 70%);border:1px solid var(--border);border-left:3px solid var(--rc);cursor:pointer;text-align:left;color:var(--text);font:inherit;width:100%}
+.gtile:hover,.gtile.sel{border-color:var(--rc);box-shadow:0 0 0 1px var(--rc),0 0 14px color-mix(in srgb,var(--rc) 35%,transparent)}
+.gtile .gi{width:44px;height:44px;display:grid;place-items:center;font-family:var(--font-head);font-weight:900;font-size:15px;color:var(--rc);background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--rc) 25%,transparent),var(--bg2));border:1px solid var(--rc)}
+.gtile .gs{font-family:var(--font-head);font-size:10px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;display:block}
+.gtile .gn{font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--rc);display:block;line-height:1.2;overflow-wrap:anywhere}
+.gtile .gq{font-size:12px;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r-leg{--rc:var(--r-leg)}.r-uni{--rc:var(--r-uni)}.r-myth{--rc:var(--r-myth)}.r-rare{--rc:var(--r-rare)}.r-none{--rc:var(--border-strong)}
+.gextra{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:12px}
+.gdetail{background:var(--panel2);border:1px solid var(--rc);border-top:3px solid var(--rc);padding:12px 14px}
+.icard .ik{font-family:var(--font-head);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.icard .in{font-family:var(--font-head);font-weight:700;font-size:16px;color:var(--rc);margin:1px 0 6px}
+.icard .ip{font-size:14px;margin:0 0 8px;padding:6px 8px;border-left:2px solid var(--rc);background:color-mix(in srgb,var(--rc) 9%,transparent)}
+.icard .ih{font-family:var(--font-head);font-size:10.5px;letter-spacing:.1em;color:var(--gold);text-transform:uppercase;margin:8px 0 3px}
+.icard ol{margin:0;padding-left:20px;font-size:14px}
+.icard ol li{margin:2px 0}
+.icard .ga{color:var(--gold-bright);font-weight:700}
+.icard .ga::after{content:" ★";color:var(--gold-bright)}
+.icard .iv{font-size:14px}
+#tipbox.wide{max-width:360px}
+.ico{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.22em;margin-right:.3em;background:var(--ic,currentColor);-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat;flex:none}
+.aico{display:inline-block;width:1.3em;height:1.3em;vertical-align:-.3em;margin-right:.35em;border-radius:50%;box-shadow:0 0 6px rgba(60,90,220,.45)}
+.atype{white-space:nowrap;font-family:var(--font-head);font-size:12px;letter-spacing:.06em}
+.slot .icon .ico{width:34px;height:34px;margin:0;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--ic) 55%,transparent))}
+.gtile .gi .ico{width:30px;height:30px;margin:0;--ic:var(--rc)}
+.icard .itop{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
+.inv{display:grid;grid-template-columns:repeat(3,26px);grid-auto-rows:26px;gap:3px;padding:5px;background:var(--bg2);border:1px solid var(--border);flex:none}
+.inv b{display:grid;place-items:center;border:1px solid var(--border);background:var(--panel2);opacity:.4}
+.inv b.cur{opacity:1;border-color:var(--rc);box-shadow:0 0 0 1px var(--rc),0 0 10px color-mix(in srgb,var(--rc) 55%,transparent)}
+.inv .ico{width:18px;height:18px;margin:0;--ic:var(--muted)}.inv b.cur .ico{--ic:var(--rc)}
+.portrait .clsico{position:absolute;left:25%;top:25%;width:50%;height:50%;background:var(--cls,var(--gold));-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--cls,var(--gold)) 60%,transparent))}
+.dfig .clsico{width:50%;aspect-ratio:1;background:var(--cls,var(--gold));opacity:.9;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
+.gtile.tip{text-decoration:none}
+.gdetail.inline{margin:-4px 0 4px}
+@media (max-width:760px){#gdetail{display:none}}
+#tipbox .icard{--rc:var(--gold)}
+.gcompact{width:100%;border-collapse:collapse}
+.gcompact td{padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+.gcompact td.s{font-family:var(--font-head);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap;width:1%}
+.gcompact td.n{font-family:var(--font-head);font-weight:700;color:var(--rc);width:28%}
+.gcompact .chip{display:inline-block;font-size:13px;padding:1px 7px;margin:2px 4px 2px 0;border:1px solid var(--border);background:var(--panel2)}
+.gcompact .chip.ga{border-color:var(--gold);color:var(--gold-bright)}
+.gcompact .chip b{color:var(--accent);margin-right:4px;font-family:var(--font-head)}
+@media (max-width:760px){.doll{grid-template-columns:1fr 1fr}.dcenter{grid-column:1/-1;order:-1}.dfig{display:none}.gcompact td.n{width:auto}}
+@media (max-width:420px){.doll{grid-template-columns:1fr}}
+
+/* priority list */
+.prio{counter-reset:p;list-style:none;padding:0;margin:0}
+.prio li{counter-increment:p;display:grid;grid-template-columns:40px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)}
+.prio li::before{content:counter(p);font-family:var(--font-head);font-weight:900;font-size:22px;color:var(--accent);text-align:center}
+
+/* timeline */
+.timeline{position:relative;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--gold))}
+.tl{position:relative;margin-bottom:16px}
+.tl::before{content:"";position:absolute;left:-23px;top:8px;width:12px;height:12px;background:var(--gold);transform:rotate(45deg);border:2px solid var(--bg)}
+.tl h4{color:var(--gold-bright);font-size:16px;margin-bottom:2px}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pros li::marker{content:"✦  ";color:var(--gold)}
+.cons li::marker{content:"✖  ";color:var(--accent)}
+
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:26px;border-top:1px solid var(--border-strong);padding-top:16px}
+.pager a{flex:1;text-decoration:none;background:var(--panel);border:1px solid var(--border);padding:12px 14px;color:var(--text)}
+.pager a:hover{border-color:var(--gold)}
+.pager a .d{font-family:var(--font-head);font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;display:block}
+.pager a .n{font-family:var(--font-head);color:var(--gold-bright)}
+.pager a.next{text-align:right}
+
+footer{max-width:1240px;margin:0 auto;padding:18px;color:var(--muted);font-size:13px;border-top:1px solid var(--border);text-align:center}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  #menuBtn{display:inline-block}
+  .sidebar{position:fixed;left:0;top:0;bottom:0;width:min(86vw,320px);max-height:none;z-index:50;transform:translateX(-105%);transition:transform .2s;
+    padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 14px)}
+  body.menu-open .sidebar{transform:none}
+  .scrim{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40}
+  body.menu-open .scrim{display:block}
+  .tiers{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .two{grid-template-columns:1fr}
+  .topbar .pill.hide-sm{display:none}
+  .topbar{gap:8px;padding:10px 12px}
+  .brand{font-size:13px;letter-spacing:.08em;min-width:0;overflow:hidden;text-overflow:ellipsis}
+}
+/* Loot filters */
+.lf-code{display:block;width:100%;min-height:84px;resize:vertical;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.4;
+  color:var(--text);background:var(--panel2);border:1px solid var(--border-strong);border-radius:2px;padding:8px;word-break:break-all;box-sizing:border-box}
+.lf-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0 14px}
+.lf-swatch{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:6px;border:1px solid rgba(0,0,0,.45)}
+tr.lf-off td{opacity:.55}
+.lf-quick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-8px 0 18px}
+.lf-quick .btn{border-color:var(--cls,var(--gold))}
+.lf-quick .lf-how{font-size:13px;color:var(--gold)}
+.lf-top-msg{font-size:13px}
+.lf-act{white-space:nowrap}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <button class="btn" id="menuBtn" aria-label="Open index">☰ Index</button>
+  <img class="d4logo" src="__D4_LOGO__" alt="Diablo IV" title="Diablo IV">
+  <div class="brand">Sanctuary<span>Architect</span></div>
+  <div class="spacer"></div>
+  <span class="pill hide-sm" id="seasonPill"></span>
+  <button class="btn" id="themeBtn" aria-label="Toggle theme">Theme</button>
+</header>
+
+<section class="hero"><div class="hero-inner" id="hero"></div></section>
+
+<div class="scrim" id="scrim"></div>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Guide index"><h3>INDEX</h3><ul class="toc" id="toc"></ul></nav>
+  <main id="page"></main>
+</div>
+<footer id="foot"></footer>
+
+<script id="build-data" type="application/json">__BUILD_DATA__</script>
+<script>
+(function(){
+"use strict";
+var D = {};
+try { D = JSON.parse(document.getElementById("build-data").textContent); } catch(e){ document.getElementById("page").textContent = "Build data could not be parsed."; return; }
+
+/* ---------- helpers ---------- */
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+var TOK = {u:"t-uni",l:"t-leg",m:"t-myth",r:"t-rune",s:"t-skill",g:"t-glyph",y:"t-rare"};
+var KIND = {u:"Unique",l:"Legendary",m:"Mythic Unique",r:"Rune",s:"Skill",g:"Glyph",y:"Rare"};
+/* Tooltips: build-specific map first, then the shared glossary injected by the renderer. */
+var TIPS = {}, GLOSS = D._glossary||{};
+Object.keys(D.tooltips||{}).forEach(function(k){ TIPS[k.toLowerCase()] = D.tooltips[k]; });
+Object.keys(GLOSS).forEach(function(k){ if(k.charAt(0)!=="_" && !TIPS[k.toLowerCase()]) TIPS[k.toLowerCase()] = GLOSS[k]; });
+function tipFor(name){ var t = TIPS[String(name).toLowerCase()]; return t==null?null:(typeof t==="string"?{text:t}:t); }
+function tok(k,v){ /* v is already escaped */
+  var raw = v.replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"');
+  var t = tipFor(raw);
+  var pre = k==="s"?skillIco(raw):k==="l"?aspectIco(raw):k==="r"&&(IC.runes||{})[raw]?ico(IC.runes[raw],"var(--r-rune,var(--gold))"):"";
+  return '<span class="'+TOK[k]+(t?' tip':'')+'"'+(t?' data-tip="'+esc(raw)+'" data-kind="'+KIND[k]+'" tabindex="0"':'')+'>'+pre+v+'</span>';
+}
+/* Glossary terms in running text get a tooltip automatically (longest terms first). */
+var GTERMS = Object.keys(GLOSS).filter(function(k){return k.charAt(0)!=="_";}).sort(function(a,b){return b.length-a.length;});
+var GRE = GTERMS.length ? new RegExp("\\b("+GTERMS.map(function(t){return t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}).join("|")+")(s|es)?\\b","g") : null;
+function glossify(h){
+  if(!GRE) return h;
+  /* only touch text outside tags */
+  return h.split(/(<[^>]+>)/).map(function(part,i,all){
+    if(part.charAt(0)==="<") return part;
+    var prev = all[i-1]||""; if(/class="[^"]*\btip\b/.test(prev)) return part; /* already a tooltip token */
+    return part.replace(GRE,function(m,term){ return '<span class="tip" data-tip="'+esc(term)+'" data-kind="Mechanic" tabindex="0">'+m+'</span>'; });
+  }).join("");
+}
+var IC = D._icons||{};
+function ico(u,c,cls){ return u?'<i class="ico'+(cls?" "+cls:"")+'" aria-hidden="true" style="--ico:url(\''+u+'\')'+(c?';--ic:'+c:"")+'"></i>':""; }
+function skillIco(n){ var v = (IC.skills||{})[n]; return v?ico(v.u,v.c||"var(--cls,var(--gold))"):""; }
+function aspectIco(n){ var t = (IC.aspects||{})[n], u = t&&(IC.aspect_types||{})[t]; return u?'<img class="aico" src="'+u+'" alt="" title="'+esc(t)+' aspect">':""; }
+function clsIco(cls){ return IC["class"]?'<i class="clsico'+(cls?" "+cls:"")+'" aria-hidden="true" style="--ico:url(\''+IC["class"]+'\')"></i>':null; }
+function named(k,name){ if(!k) return esc(name); return tok(k,esc(name)); }
+function fmt(s){
+  if(s==null) return "";
+  var h = esc(s);
+  h = h.replace(/\{([ulmrsgy]):([^{}]+)\}/g,function(_,k,v){ return tok(k,v); });
+  h = glossify(h);
+  h = h.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>");
+  h = h.replace(/\n\n+/g,"</p><p>").replace(/\n/g,"<br>");
+  return h;
+}
+function arr(x){ return Array.isArray(x)?x:(x?[x]:[]); }
+function has(x){ if(x==null) return false; if(Array.isArray(x)) return x.length>0; if(typeof x==="object") return Object.keys(x).some(function(k){return has(x[k]);}); return String(x).trim()!==""; }
+function slug(s){ return String(s).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""); }
+function card(title, inner){ var id = slug(title); return '<section class="card" id="'+id+'" data-toc="'+esc(title)+'"><h3>'+esc(title)+'</h3>'+inner+'</section>'; }
+function table(heads, rows){
+  if(!rows.length) return "";
+  return '<div class="tbl-wrap"><table><thead><tr>'+heads.map(function(h){return "<th>"+esc(h)+"</th>";}).join("")+'</tr></thead><tbody>'+
+    rows.map(function(r){ return "<tr>"+r.map(function(c){return "<td>"+c+"</td>";}).join("")+"</tr>"; }).join("")+'</tbody></table></div>';
+}
+function list(items, cls){ items = arr(items); if(!items.length) return ""; return '<ul class="'+(cls||"")+'">'+items.map(function(i){return "<li>"+fmt(i)+"</li>";}).join("")+"</ul>"; }
+function para(t){ return has(t)?"<p>"+fmt(t)+"</p>":""; }
+function rarityCls(r){ r=String(r||"").toLowerCase(); return r.indexOf("myth")===0?"myth":r.indexOf("uni")===0?"uni":r.indexOf("leg")===0?"leg":r.indexOf("rare")===0?"rare":""; }
+function initials(n){ return String(n||"?").split(/\s+/).filter(function(w){return w && !/^(of|the|a|an)$/i.test(w);}).slice(0,2).map(function(w){return w[0];}).join("").toUpperCase(); }
+
+/* Original crest art per class (no Blizzard assets embedded). */
+var CRESTS = D._crests||{};
+function crest(k){ return '<svg viewBox="0 0 64 64" fill="currentColor">'+(CRESTS[k]||CRESTS.diamond||"")+'</svg>'; }
+
+var M = D.meta||{}, T = D.tiers||{};
+
+/* ---------- hero ---------- */
+(function(){
+  var purpose = String(M.purpose||"").toLowerCase();
+  var tierDefs = [["speedfarming","Speedfarming"],["bossing","Bossing"],["pushing","Endgame Push"],["overall","Overall"]];
+  var focusKey = /farm|speed|helltide|nightmare/.test(purpose)?"speedfarming":/boss/.test(purpose)?"bossing":/push|pit/.test(purpose)?"pushing":"overall";
+  var tiers = tierDefs.map(function(t){
+    var v = T[t[0]]||{}; var g = typeof v==="string"?v:(v.grade||"–"); var note = typeof v==="object"?v.note:"";
+    var letter = String(g).charAt(0).toUpperCase();
+    return '<div class="tier'+(t[0]===focusKey?" focus":"")+'"><div class="lbl">'+t[1]+'</div><div class="grade" style="color:var(--tier-'+(("SABCD".indexOf(letter)>-1)?letter:"D")+')">'+esc(g)+'</div>'+(note?'<div class="note">'+fmt(note)+'</div>':"")+'</div>';
+  }).join("");
+  var pills = [M.purpose&&("Focus: "+M.purpose), M.season&&M.season, M.patch&&("Patch "+M.patch), M.difficulty&&("Difficulty: "+M.difficulty), M.budget&&("Budget: "+M.budget), M.updated&&("Updated "+M.updated)]
+    .filter(Boolean).map(function(p){return '<span class="pill">'+esc(p)+'</span>';}).join("");
+  var NM = D._names||{}, who = function(x){ x=String(x||"").toLowerCase(); return NM[x]||x; };
+  var by = '';
+  if (M.submitted_by) by += '<span class="pill by" title="Who submitted this build">Submitted by <b>'+esc(who(M.submitted_by))+'</b></span>';
+  if (M.updated_by && who(M.updated_by)!==who(M.submitted_by)) by += '<span class="pill by" title="Who submitted the latest update">Updated by <b>'+esc(who(M.updated_by))+'</b></span>';
+  pills = by + pills;
+  if (M.ai_crafted) pills = '<span class="pill ai" title="Derived by the Sanctuary Architect theorycraft engine from game data, not copied from a meta guide. See Sources &amp; Notes for its assumptions.">AI-crafted · Off-meta</span>' + pills;
+  var C = D._class||{}, hero = document.getElementById("hero").parentNode;
+  hero.classList.add("banner");
+  hero.style.setProperty("--cls", C.color||"#c9a15a");
+  hero.style.setProperty("--cls2", C.color2||"#3b2a21");
+  document.documentElement.style.setProperty("--cls", C.color||"#c9a15a");
+  var portrait = '<div class="portrait" aria-hidden="true"><div class="frame">'+
+    (C.portrait_url?'<img src="'+esc(C.portrait_url)+'" alt="" referrerpolicy="no-referrer" onerror="this.remove()">':"")+
+    '</div>'+(C.portrait_url?"":(clsIco()||crest(C.crest)))+'</div>';
+  document.getElementById("hero").innerHTML = '<div class="hero-grid"><div>'+
+    '<div class="eyebrow"><span class="class-chip"></span>'+esc(M["class"]||"")+(M.archetype?" · "+esc(M.archetype):"")+'</div>'+
+    '<h1>'+esc(M.build_name||"Build Guide")+'</h1>'+
+    (M.tagline?'<div class="sub">'+fmt(M.tagline)+'</div>':"")+
+    '<div class="meta-row">'+pills+'</div>'+
+    (has(D._loot_filters)?'<div class="lf-quick">'+arr(D._loot_filters).map(function(f,i){
+        return '<button class="btn lf-top" type="button" data-lf="'+i+'" title="'+esc(f.name)+': copies the in-game import code">Copy '+esc(String(f.label).replace(/\s*\(.*\)$/,""))+' loot filter</button>';
+      }).join("")+'<span class="muted lf-top-msg" role="status" aria-live="polite"></span><a class="lf-how" href="#/lootfilter">How to import</a></div>':"")+
+    (has(M.nuances)?'<div class="nuances"><span class="k">'+esc(M.submitted_by?who(M.submitted_by)+"\u2019s preferences":"Build preferences")+'</span><ul>'+arr(M.nuances).map(function(n){return '<li>'+fmt(n)+'</li>';}).join("")+'</ul></div>':"")+
+    '<div class="tiers">'+tiers+'</div></div>'+portrait+'</div>';
+  document.getElementById("seasonPill").textContent = M.season||"";
+  document.getElementById("foot").innerHTML = "Sanctuary Architect guide"+(M.updated?" · researched "+esc(M.updated):"")+" · © 2026 Kevin Webb and Sylvain Duval. All rights reserved. Guide text, layout and original art may not be copied or republished without permission. Diablo IV is a trademark of Blizzard Entertainment; unofficial fan guide, not affiliated with Blizzard. Skill tree, Paragon board and theorycraft game data is Diablo IV game data © Blizzard Entertainment, via DiabloTools/d4data. Diablo IV logo and UI icons © Blizzard Entertainment; icon art by Fernando Forero. Verify numbers in-game.";
+})();
+
+/* ---------- pages ---------- */
+var P = [];
+function page(id,title,test,render){ P.push({id:id,title:title,test:test,render:render}); }
+
+page("overview","Overview",function(){return true;},function(){
+  var o = D.overview||{}, s = D.skills||{}, out = "";
+  if(M.superseded_by) out += '<div class="callout old"><strong>Older version.</strong> This guide was merged into a newer version of the same build and is kept for reference. '+guideLink(M.superseded_by,"Open the current guide")+'</div>';
+  out += card("Build Summary", para(o.summary) + (o.core_mechanic?'<div class="callout gold"><strong>Core loop:</strong> '+fmt(o.core_mechanic)+'</div>':""));
+  if(has(s.bar)) out += card("Skill Bar at a Glance", skillbar(s.bar));
+  if(has(o.key_items)) out += card("Key Items", list(o.key_items));
+  if(has(o.strengths)||has(o.weaknesses)) out += card("Strengths & Weaknesses",'<div class="two"><div><h4>Strengths</h4>'+list(o.strengths,"pros")+'</div><div><h4>Weaknesses</h4>'+list(o.weaknesses,"cons")+'</div></div>');
+  if(has(o.playstyle)) out += card("Playstyle", para(o.playstyle));
+  if(has(T)){
+    var rows = [["speedfarming","Speedfarming"],["bossing","Bossing"],["pushing","Endgame Push"],["overall","Overall"]].filter(function(t){return T[t[0]];}).map(function(t){
+      var v=T[t[0]]; return ['<strong>'+t[1]+'</strong>', esc(typeof v==="string"?v:v.grade), fmt(typeof v==="object"?(v.reason||v.note):"")];});
+    out += card("Content Ratings", table(["Vector","Grade","Why"],rows));
+  }
+  return out;
+});
+
+function skillbar(bar){
+  return '<div class="skillbar">'+arr(bar).map(function(b){
+    return '<div class="slot"><div class="icon"><span>'+(function(v){return v?ico(v.u,v.c||"var(--cls,var(--gold))"):esc(initials(b.name));})((IC.skills||{})[b.name])+'</span></div><div class="key">'+esc(b.slot||"")+'</div><div class="nm">'+named('s',b.name)+'</div>'+(b.note?'<div class="nm muted">'+fmt(b.note)+'</div>':"")+'</div>';
+  }).join("")+'</div>';
+}
+
+page("skills","Skills & Rotation",function(){return has(D.skills);},function(){
+  var s = D.skills||{}, out = "";
+  if(stHas()) out += card("Skill Tree", stMapHtml());
+  else if(has(s.level_plan)) out += card("Skill Tree by Level", skillTreeByLevel(s));
+  if(has(s.bar)) out += card("Skill Bar", skillbar(s.bar));
+  if(has(s.allocation)) out += card("Skill Allocation", table(["#","Skill","Pts","Modifiers / Variant","Notes"],
+    arr(s.allocation).map(function(a,i){ return [esc(a.order||i+1),''+named('s',a.skill)+'',esc(a.points||""),fmt(a.modifiers||a.upgrades||""),fmt(a.note||"")]; })));
+  if(has(s.class_mechanic)){ var c=s.class_mechanic; out += card(c.name||"Class Mechanic", para(c.summary)+ (has(c.choices)?table(["Choice","Why"],arr(c.choices).map(function(x){return ['<strong>'+esc(x.name)+'</strong>',fmt(x.why||x.note||"")];})):"")); }
+  if(has(s.rotation)) out += card("Rotation", '<ol class="steps">'+arr(s.rotation).map(function(r){return "<li><strong>"+fmt(r.action||r)+"</strong>"+(r.detail?"<br>"+fmt(r.detail):"")+"</li>";}).join("")+"</ol>");
+  if(has(s.rotation_boss)) out += card("Boss Rotation", '<ol class="steps">'+arr(s.rotation_boss).map(function(r){return "<li><strong>"+fmt(r.action||r)+"</strong>"+(r.detail?"<br>"+fmt(r.detail):"")+"</li>";}).join("")+"</ol>");
+  if(has(s.notes)) out += card("Skill Notes", para(s.notes));
+  return out;
+});
+
+/* ---------- Paragon: zoomable / pannable board map ---------- */
+var PN_BASE = {
+  S:{t:"normal",n:"Strength",x:"+5 Strength"}, D:{t:"normal",n:"Dexterity",x:"+5 Dexterity"},
+  I:{t:"normal",n:"Intelligence",x:"+5 Intelligence"}, W:{t:"normal",n:"Willpower",x:"+5 Willpower"},
+  O:{t:"start",n:"Starting Node"}, E:{t:"gate",n:"Board Gate",x:"Connects to the next board."},
+  G:{t:"glyph",n:"Glyph Socket"}, L:{t:"legendary",n:"Legendary Node"}
+};
+var PN_LABEL = {normal:"Normal Node",magic:"Magic Node",rare:"Rare Node",legendary:"Legendary Node",glyph:"Glyph Socket",gate:"Gate",start:"Start"};
+var PN_ORDER = {legendary:0,glyph:1,rare:2,magic:3,normal:4,gate:5,start:6};
+function parLayout(b){ return b.layout || (D._paragon_layouts||{})[b.board] || null; }
+function parModel(){
+  var boards = arr((D.paragon||{}).boards), placed = {}, out = [], CELL = 10;
+  boards.forEach(function(b,i){
+    var L = parLayout(b), rows = L ? arr(L.cells) : [], n = rows.length || 21;
+    var legend = {}; Object.keys(PN_BASE).forEach(function(k){legend[k]=PN_BASE[k];});
+    if(L && L.legend) Object.keys(L.legend).forEach(function(k){ var v=L.legend[k]; legend[k] = typeof v==="string"?{t:"magic",n:v}:v; });
+    var alloc = arr(b.allocated), rot = ((+b.rotation||0)%360+360)%360;
+    function rc(r,c){ return rot===90?[c,n-1-r]:rot===180?[n-1-r,n-1-c]:rot===270?[n-1-c,r]:[r,c]; }
+    var ord = b.order||i+1, at = b.attach||{}, parent = placed[at.to!=null?at.to:(i?(boards[i-1].order||i):null)];
+    var dir = String(at.dir||at.direction||"N").toUpperCase().charAt(0), ox = 0, oy = 0;
+    if(i && parent){ var step = (n+3)*CELL; ox = parent.x+(dir==="E"?step:dir==="W"?-step:0); oy = parent.y+(dir==="S"?step:dir==="N"?-step:0); }
+    else if(i){ oy = -i*(n+3)*CELL; }
+    var nodes = [], grid = {};
+    rows.forEach(function(row,r){ String(row).split("").forEach(function(ch,c){
+      if(ch==="."||ch===" "||ch==="-") return;
+      var def = legend[ch] || {t:"normal",n:"Node "+ch}, on = !!(alloc[r] && " .-".indexOf(alloc[r].charAt(c))<0 && alloc[r].charAt(c)!=="");
+      var p = rc(r,c), nd = {r:p[0],c:p[1],t:def.t||"normal",n:def.n||"",x:def.x||"",on:on||def.t==="start"&&b.order===1};
+      if(nd.t==="glyph" && b.glyph){ nd.n = "Glyph: "+b.glyph+(b.glyph_level?" (lvl "+b.glyph_level+")":""); nd.on = nd.on || true; nd.x = nd.x || (tipFor(b.glyph)||{}).text || ""; }
+      if(nd.t==="legendary" && b.legendary_node && b.legendary_node!=="—"){ nd.n = b.legendary_node; nd.x = nd.x || (tipFor(b.legendary_node)||{}).text || ""; }
+      nodes.push(nd); grid[p[0]+","+p[1]] = nd;
+    }); });
+    var me = {i:i,ord:ord,b:b,n:n,x:ox,y:oy,nodes:nodes,grid:grid,hasLayout:!!L,points:nodes.filter(function(x){return x.on && x.t!=="start" && x.t!=="glyph";}).length};
+    placed[ord] = me; out.push(me);
+  });
+  parOrder(out);
+  return out;
+}
+/* Point order for the level slider: boards in guide order; inside a board, a breadth-first walk
+   of the taken nodes from its entry (the start node, or the taken gate nearest the parent board).
+   Start nodes and glyph sockets cost nothing and light up with the node that reaches them. */
+function parOrder(model){
+  var count = 0, CELL = 10;
+  model.forEach(function(m){
+    var on = m.nodes.filter(function(n){return n.on;}); if(!on.length) return;
+    var seeds = on.filter(function(n){return n.t==="start";});
+    if(!seeds.length){
+      var gates = on.filter(function(n){return n.t==="gate";}), par = m.i ? model.filter(function(p){ return p.ord===((m.b.attach||{}).to); })[0] || model[m.i-1] : null;
+      if(gates.length && par){ var px = par.x+par.n*CELL/2, py = par.y+par.n*CELL/2;
+        gates.sort(function(a,b){ return Math.hypot(m.x+a.c*CELL-px,m.y+a.r*CELL-py)-Math.hypot(m.x+b.c*CELL-px,m.y+b.r*CELL-py); }); seeds = [gates[0]]; }
+      else seeds = [on[0]];
+    }
+    var seen = {}, q = seeds.slice();
+    seeds.forEach(function(s){ seen[s.r+","+s.c] = 1; });
+    while(q.length){
+      var nd = q.shift(), free = nd.t==="start" || nd.t==="glyph";
+      if(!free) count++;
+      nd.s = count; m.last = count;
+      [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){ var k = (nd.r+d[0])+","+(nd.c+d[1]), o = m.grid[k];
+        if(o && o.on && !seen[k]){ seen[k] = 1; q.push(o); } });
+    }
+    on.forEach(function(n){ if(n.s==null){ count++; n.s = count; } });
+  });
+  model.total = count;
+}
+function parSvg(model){
+  var CELL = 10, g = "", minX=1e9,minY=1e9,maxX=-1e9,maxY=-1e9;
+  model.forEach(function(m){
+    var W = m.n*CELL; minX=Math.min(minX,m.x-6); minY=Math.min(minY,m.y-26); maxX=Math.max(maxX,m.x+W+6); maxY=Math.max(maxY,m.y+W+6);
+    g += '<g class="pboard" data-b="'+m.i+'"><rect class="pframe" data-fb="'+m.i+'" x="'+(m.x-4)+'" y="'+(m.y-4)+'" width="'+(W+8)+'" height="'+(W+8)+'" rx="3"/>'+
+      '<text class="plabel" x="'+m.x+'" y="'+(m.y-15)+'">'+esc(m.ord+" · "+m.b.board)+'</text>'+
+      '<text class="plabel sub" x="'+m.x+'" y="'+(m.y-7)+'">'+esc([m.b.glyph?"Glyph: "+m.b.glyph:"", m.b.rotation?"Rotated "+m.b.rotation+"°":"", m.points+" pts"].filter(Boolean).join(" · "))+'</text>';
+    if(!m.hasLayout) g += '<text class="plabel sub" x="'+(m.x+W/2)+'" y="'+(m.y+W/2)+'" text-anchor="middle">Layout not in data yet</text>';
+    var links = "";
+    m.nodes.forEach(function(nd){ [[0,1],[1,0]].forEach(function(d){ var o = m.grid[(nd.r+d[0])+","+(nd.c+d[1])]; if(o){
+      links += '<line class="pl'+(nd.on&&o.on?"":" off")+'"'+(nd.on&&o.on?' data-s="'+Math.max(nd.s||0,o.s||0)+'"':"")+' x1="'+(m.x+nd.c*CELL+5)+'" y1="'+(m.y+nd.r*CELL+5)+'" x2="'+(m.x+o.c*CELL+5)+'" y2="'+(m.y+o.r*CELL+5)+'"'+(nd.on&&o.on?"":' style="stroke:var(--border-strong);stroke-width:.8"')+'/>'; } }); });
+    g += links;
+    m.nodes.forEach(function(nd,j){
+      var cx = m.x+nd.c*CELL+5, cy = m.y+nd.r*CELL+5, cls = 'pn tip '+(nd.on?"on":"off"), col = {normal:"--pn-normal",magic:"--pn-magic",rare:"--pn-rare",legendary:"--pn-leg",glyph:"--pn-glyph",gate:"--pn-gate",start:"--pn-gate"}[nd.t]||"--pn-normal";
+      var attrs = ' class="'+cls+'" style="fill:var('+col+')" tabindex="-1" data-tt="'+esc(nd.n||PN_LABEL[nd.t])+'" data-tk="'+esc(PN_LABEL[nd.t]+" · "+(nd.on?"Allocated":"Not taken")+" · Board "+m.ord)+'" data-tx="'+esc(nd.x)+'"'+(nd.on&&nd.s!=null?' data-s="'+nd.s+'"':"");
+      if(nd.t==="normal") g += '<rect'+attrs+' x="'+(cx-2.6)+'" y="'+(cy-2.6)+'" width="5.2" height="5.2" rx=".6"/>';
+      else if(nd.t==="magic") g += '<rect'+attrs+' x="'+(cx-3.4)+'" y="'+(cy-3.4)+'" width="6.8" height="6.8" rx="1"/>';
+      else if(nd.t==="rare") g += '<polygon'+attrs+' points="'+cx+','+(cy-4.8)+' '+(cx+4.8)+','+cy+' '+cx+','+(cy+4.8)+' '+(cx-4.8)+','+cy+'"/>';
+      else if(nd.t==="legendary") g += '<polygon'+attrs+' points="'+[0,1,2,3,4,5,6,7].map(function(k){var a=Math.PI/4*k+Math.PI/8,r=5.2;return (cx+r*Math.cos(a)).toFixed(2)+","+(cy+r*Math.sin(a)).toFixed(2);}).join(" ")+'"/>';
+      else if(nd.t==="glyph") g += '<circle'+attrs+' cx="'+cx+'" cy="'+cy+'" r="4.8"/>';
+      else if(nd.t==="gate") g += '<polygon'+attrs+' points="'+cx+','+(cy-4.5)+' '+(cx+4.5)+','+(cy+3.5)+' '+(cx-4.5)+','+(cy+3.5)+'"/>';
+      else g += '<circle'+attrs+' cx="'+cx+'" cy="'+cy+'" r="4"/>';
+    });
+    g += '</g>';
+  });
+  if(minX>maxX){minX=0;minY=0;maxX=100;maxY=100;}
+  return {svg:'<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Paragon boards"><g id="pz">'+g+'</g></svg>', box:[minX,minY,maxX-minX,maxY-minY]};
+}
+function paragonMap(){
+  var model = parModel(); if(!model.length) return "";
+  var S = parSvg(model); parSvg.last = {model:model, box:S.box};
+  var total = model.reduce(function(a,m){return a+m.points;},0);
+  var chips = model.map(function(m){return '<button type="button" data-fb="'+m.i+'"><b>'+esc(m.ord)+'</b>'+esc(m.b.board)+'</button>';}).join("");
+  var legend = [["--pn-normal","Normal (stats)"],["--pn-magic","Magic"],["--pn-rare","Rare"],["--pn-leg","Legendary"],["--pn-glyph","Glyph socket"],["--pn-gate","Gate"]]
+    .map(function(l){return '<span><i style="background:var('+l[0]+')"></i>'+l[1]+'</span>';}).join("");
+  var missing = model.filter(function(m){return !m.hasLayout;}).length;
+  return '<div class="pmap" id="pmap">'+
+    '<div class="ptools"><button class="btn" type="button" data-pz="in" aria-label="Zoom in">＋</button><button class="btn" type="button" data-pz="out" aria-label="Zoom out">－</button>'+
+    '<button class="btn" type="button" data-pz="fit">Fit</button><button class="btn" type="button" data-pz="only" aria-pressed="false">Taken only</button>'+
+    '<span class="spacer"></span><span class="pcount">'+total+' points</span><button class="btn" type="button" data-pz="full" aria-label="Full screen">⛶</button></div>'+S.svg+'</div>'+
+    (total?'<div class="plevel"><label for="plv">Paragon points spent</label>'+
+      '<input type="range" id="plv" min="0" max="'+total+'" value="'+total+'" step="1">'+
+      '<input type="number" id="plvn" min="0" max="'+total+'" value="'+total+'" inputmode="numeric" aria-label="Paragon points spent">'+
+      '<span class="pnext" id="pnext"></span></div>':"")+
+    '<div class="pboards">'+chips+'</div><div class="plegend">'+legend+'<span>Bright = allocated · faded = not taken · dim gold = later points</span></div>'+
+    '<p class="phelp">Scroll or pinch to zoom, drag to pan, hover or tap any node to identify it. Tap a board name to jump to it.</p>'+
+    (missing?'<div class="callout">'+missing+' board layout(s) are not in the data yet, so they show as empty frames. The board order below is still accurate.</div>':"");
+}
+function paragonNodeList(){
+  var m = parSvg.last && parSvg.last.model; if(!m) return "";
+  var items = [];
+  m.forEach(function(b){ b.nodes.filter(function(n){return n.on && /rare|legendary|glyph/.test(n.t);}).sort(function(a,c){return PN_ORDER[a.t]-PN_ORDER[c.t];}).forEach(function(n){
+    var col = {rare:"--pn-rare",legendary:"--pn-leg",glyph:"--pn-glyph"}[n.t];
+    items.push('<li><i style="background:var('+col+')"></i><strong>'+esc(n.n)+'</strong> <span class="muted">· '+esc(PN_LABEL[n.t])+' · Board '+esc(b.ord)+'</span></li>');
+  }); });
+  return items.length?'<ul class="pnodes">'+items.join("")+'</ul>':"";
+}
+function initParagon(){
+  var wrap = document.getElementById("pmap"); if(!wrap || !parSvg.last) return;
+  var svg = wrap.querySelector("svg"), gz = svg.querySelector("#pz"), st = {k:1,x:0,y:0}, box = parSvg.last.box, model = parSvg.last.model;
+  function apply(){ gz.setAttribute("transform","translate("+st.x.toFixed(1)+","+st.y.toFixed(1)+") scale("+st.k.toFixed(4)+")"); }
+  function fitTo(b){ var w = svg.clientWidth||600, h = svg.clientHeight||400, pad = 44;
+    st.k = Math.min((w-16)/b[2], (h-pad-10)/b[3]); st.x = (w-b[2]*st.k)/2 - b[0]*st.k; st.y = pad+(h-pad-b[3]*st.k)/2 - b[1]*st.k; apply(); }
+  function fit(){ fitTo(box); setFocus(-1); }
+  function zoomAt(f,px,py){ var k = Math.max(0.15,Math.min(12,st.k*f)); f = k/st.k; st.x = px-(px-st.x)*f; st.y = py-(py-st.y)*f; st.k = k; apply(); }
+  function setFocus(i){ Array.prototype.forEach.call(wrap.parentNode.querySelectorAll("[data-fb]"),function(el){ el.classList.toggle(el.tagName==="rect"?"focus":"on", +el.getAttribute("data-fb")===i); }); }
+  function focusBoard(i){ var m = model[i]; if(!m) return; var W = m.n*10; fitTo([m.x-8,m.y-26,W+16,W+34]); setFocus(i); }
+  fit();
+  var pts = {}, moved = 0, last = null, pinch = null;
+  svg.addEventListener("wheel",function(e){ e.preventDefault(); var r = svg.getBoundingClientRect(); zoomAt(Math.exp(-e.deltaY*(e.deltaMode?0.05:0.0016)),e.clientX-r.left,e.clientY-r.top); hideTip(); },{passive:false});
+  svg.addEventListener("pointerdown",function(e){ if(e.pointerType==="mouse") e.preventDefault(); pts[e.pointerId] = {x:e.clientX,y:e.clientY}; moved = 0; last = {x:e.clientX,y:e.clientY};
+    if(Object.keys(pts).length===2){ var p = Object.keys(pts).map(function(k){return pts[k];}); pinch = Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y); } });
+  svg.addEventListener("pointermove",function(e){ if(!pts[e.pointerId]) return; pts[e.pointerId] = {x:e.clientX,y:e.clientY};
+    var ids = Object.keys(pts);
+    if(ids.length===2 && pinch){ var p = ids.map(function(k){return pts[k];}), d = Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y), r = svg.getBoundingClientRect();
+      zoomAt(d/pinch,(p[0].x+p[1].x)/2-r.left,(p[0].y+p[1].y)/2-r.top); pinch = d; moved += 10; return; }
+    var dx = e.clientX-last.x, dy = e.clientY-last.y; last = {x:e.clientX,y:e.clientY}; moved += Math.abs(dx)+Math.abs(dy);
+    if(moved>4){ if(!wrap.classList.contains("dragging")){ wrap.classList.add("dragging"); try{svg.setPointerCapture(e.pointerId);}catch(_){} hideTip(); } st.x += dx; st.y += dy; apply(); } });
+  function up(e){ delete pts[e.pointerId]; if(Object.keys(pts).length<2) pinch = null; if(!Object.keys(pts).length) wrap.classList.remove("dragging"); }
+  svg.addEventListener("pointerup",up); svg.addEventListener("pointercancel",up);
+  svg.addEventListener("click",function(e){ if(moved>4){ e.stopPropagation(); e.preventDefault(); } },true);
+  wrap.querySelector(".ptools").addEventListener("click",function(e){ var b = e.target.closest("[data-pz]"); if(!b) return; var a = b.getAttribute("data-pz"), w = svg.clientWidth, h = svg.clientHeight;
+    if(a==="in") zoomAt(1.35,w/2,h/2); else if(a==="out") zoomAt(1/1.35,w/2,h/2); else if(a==="fit") fit();
+    else if(a==="only"){ var on = wrap.classList.toggle("only"); b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); }
+    else if(a==="full"){ var f = wrap.classList.toggle("full"); b.classList.toggle("on",f); document.body.style.overflow = f?"hidden":""; setTimeout(fit,30); } });
+  wrap.parentNode.querySelector(".pboards").addEventListener("click",function(e){ var b = e.target.closest("[data-fb]"); if(b) focusBoard(+b.getAttribute("data-fb")); });
+  var lv = document.getElementById("plv"), lvn = document.getElementById("plvn"), nx = document.getElementById("pnext");
+  if(lv){
+    var steps = Array.prototype.slice.call(svg.querySelectorAll("[data-s]")), byStep = {};
+    model.forEach(function(m){ m.nodes.forEach(function(n){ if(n.on && n.s && n.t!=="start" && n.t!=="glyph" && !byStep[n.s]) byStep[n.s] = {n:n,m:m}; }); });
+    var setLv = function(v, focus){
+      v = Math.max(0, Math.min(+lv.max, Math.round(+v||0))); lv.value = v; lvn.value = v;
+      steps.forEach(function(el){ el.classList.toggle("fut", +el.getAttribute("data-s") > v); });
+      var nxt = byStep[v+1], cur = byStep[v];
+      nx.innerHTML = nxt ? 'Next point: <b>'+esc(nxt.n.n||PN_LABEL[nxt.n.t])+'</b> · '+esc(PN_LABEL[nxt.n.t])+' · Board '+esc(nxt.m.ord) : "All points placed";
+      try{ localStorage.setItem("sb-plv:"+(M.slug||M.build_name||""), v); }catch(_){}
+      if(focus && cur){ var bi = cur.m.i; if(bi!==setLv.board){ setLv.board = bi; focusBoard(bi); } }
+    };
+    lv.addEventListener("input",function(){ setLv(lv.value, true); });
+    lvn.addEventListener("change",function(){ setLv(lvn.value, true); });
+    var savedLv = null; try{ savedLv = localStorage.getItem("sb-plv:"+(M.slug||M.build_name||"")); }catch(_){}
+    setLv(savedLv!=null ? savedLv : lv.max, false);
+  }
+  document.addEventListener("keydown",function esc_(e){ if(e.key==="Escape" && wrap.classList.contains("full")){ wrap.querySelector('[data-pz="full"]').click(); } });
+  window.addEventListener("resize",function(){ if(document.body.contains(svg)) fit(); });
+}
+
+page("paragon","Paragon Board",function(){return has(D.paragon);},function(){
+  var p = D.paragon||{}, out = "";
+  if(has(p.summary)) out += card("Paragon Overview", para(p.summary));
+  if(has(p.boards)){
+    out += card("Paragon Map", paragonMap());
+    var key = paragonNodeList(); if(key) out += card("Key Nodes Taken", key);
+    out += card("Board Order", '<div class="boards">'+arr(p.boards).map(function(b,i){
+    return '<div class="board"><div class="ord">'+esc(b.order||i+1)+'</div><h4>'+esc(b.board)+'</h4>'+
+      (b.glyph?'<div class="row"><span class="k">Glyph</span>'+named('g',b.glyph)+''+(b.glyph_level?' <span class="muted">(lvl '+esc(b.glyph_level)+')</span>':"")+'</div>':"")+
+      (b.legendary_node?'<div class="row"><span class="k">Legendary Node</span>'+named('l',b.legendary_node)+'</div>':"")+
+      (b.attach && typeof b.attach!=="object"?'<div class="row"><span class="k">Attach / Rotation</span>'+fmt(b.attach)+'</div>':"")+
+      (b.attach && typeof b.attach==="object"?'<div class="row"><span class="k">Attach / Rotation</span>'+esc((b.attach.note?b.attach.note+" · ":"")+"Board "+(b.attach.to)+" "+({N:"top",E:"right",W:"left",S:"bottom"}[String(b.attach.dir||"N").toUpperCase().charAt(0)]||"")+" gate"+(b.rotation?", rotated "+b.rotation+"°":""))+'</div>':"")+
+      (b.note?'<div class="row muted">'+fmt(b.note)+'</div>':"")+'</div>';
+    }).join("")+'</div>');
+  }
+  if(has(p.glyph_priority)) out += card("Glyph Leveling Priority", '<ol class="prio">'+arr(p.glyph_priority).map(function(g){return "<li><div>"+fmt(g)+"</div></li>";}).join("")+"</ol>");
+  if(has(p.node_notes)) out += card("Node Pathing Notes", para(p.node_notes));
+  return out;
+});
+page.after = page.after||{}; page.after.paragon = initParagon;
+
+/* ---------- Gear: paper doll with hover cards + compact list ---------- */
+var GEAR_LEFT = /helm|head|chest|body|armou?r|glove|hand|pant|leg|boot|feet/i;
+function gearRec(s){ return arr(s.affixes); }
+function slotKey(n){ n = String(n||"").toLowerCase();
+  return /helm|head/.test(n)?"helm":/chest|body|armou?r|torso/.test(n)?"chest":/glove|gauntlet/.test(n)?"gloves":/pant|leg/.test(n)?"pants":/boot|feet/.test(n)?"boots":
+    /amulet|neck/.test(n)?"amulet":/ring/.test(n)?"ring":/talisman|charm/.test(n)?"talisman":/shield/.test(n)?"shield":/totem/.test(n)?"totem":/quiver/.test(n)?"quiver":
+    /focus|off.?hand/.test(n)?"focus":/dual/.test(n)?"dualwield":/two.?hand|2h/.test(n)?"weapon2h":/gem|socket/.test(n)?"gems":"weapon"; }
+/* Mini inventory: every slot of this build in a fixed character-sheet layout, the given one highlighted. */
+var INVPOS = {talisman:[1,1],helm:[2,1],amulet:[3,1],gloves:[1,2],chest:[2,2],quiver:[3,2],weapon:[1,3],dualwield:[1,3],weapon2h:[1,3],pants:[2,3],focus:[3,3],shield:[3,3],totem:[3,3],ring:[1,4],boots:[2,4],gems:[3,5]};
+function invLayout(){
+  if(invLayout.c) return invLayout.c;
+  var taken = {}, out = [];
+  arr((D.gear||{}).slots).forEach(function(s,i){ var k = slotKey(s.slot), p = (INVPOS[k]||[1,5]).slice();
+    while(taken[p[0]+","+p[1]]){ p = p[1]===4&&p[0]<3?[p[0]+2,4]:p[1]===3&&p[0]===1?[3,3]:p[0]<3?[p[0]+1,p[1]]:[1,p[1]+1]; if(p[1]>7) break; }
+    taken[p[0]+","+p[1]] = 1; out.push({i:i,k:k,c:p[0],r:p[1]}); });
+  return invLayout.c = out;
+}
+function invMini(idx){
+  if(!IC.slots) return "";
+  return '<div class="inv" aria-hidden="true">'+invLayout().map(function(x){ return '<b'+(x.i===idx?' class="cur"':'')+' style="grid-column:'+x.c+';grid-row:'+x.r+'">'+ico(IC.slots[x.k])+'</b>'; }).join("")+'</div>';
+}
+function itemCard(s){
+  var rc = rarityCls(s.rarity), ga = arr(s.greater_affixes), idx = arr((D.gear||{}).slots).indexOf(s);
+  return '<div class="icard r-'+(rc||"none")+'"><div class="itop"><div><div class="ik">'+esc(s.slot)+(s.rarity?" · "+esc(s.rarity):"")+'</div><div class="in">'+esc(s.item||"—")+'</div></div>'+invMini(idx)+'</div>'+
+    (s.power?'<div class="ip">'+fmtPlain(s.power)+'</div>':"")+
+    (has(s.affixes)?'<div class="ih">Recommended stats (in priority order)</div><ol>'+arr(s.affixes).map(function(a){return '<li'+(ga.indexOf(a)>-1?' class="ga" title="Greater Affix target"':"")+'>'+fmtPlain(a)+'</li>';}).join("")+'</ol>':"")+
+    (has(s.temper)?'<div class="ih">Temper</div><div class="iv">'+arr(s.temper).map(esc).join("<br>")+'</div>':"")+
+    (s.masterwork?'<div class="ih">Masterwork</div><div class="iv">'+fmtPlain(s.masterwork)+'</div>':"")+
+    (s.socket?'<div class="ih">Socket</div><div class="iv">'+fmtPlain(s.socket)+'</div>':"")+
+    (ga.length?'<div class="ih" style="color:var(--muted)">★ = Greater Affix target</div>':"")+'</div>';
+}
+function gearTile(s,i){
+  var rc = rarityCls(s.rarity);
+  return '<button type="button" class="gtile tip r-'+(rc||"none")+'" data-gear="'+i+'" aria-label="'+esc(s.slot+": "+(s.item||""))+'">'+
+    '<span class="gi">'+(IC.slots&&IC.slots[slotKey(s.slot)]?ico(IC.slots[slotKey(s.slot)]):esc(initials(s.item||s.slot)))+'</span><span><span class="gs">'+esc(s.slot)+'</span><span class="gn">'+esc(s.item||"—")+'</span>'+
+    (has(s.affixes)?'<span class="gq">'+esc(arr(s.affixes).slice(0,3).join(" · "))+'</span>':"")+'</span></button>';
+}
+function gearView(){ try{ return localStorage.getItem("sb-gearview")==="compact"?"compact":"visual"; }catch(e){ return "visual"; } }
+function gearBody(mode){
+  var slots = arr((D.gear||{}).slots);
+  if(mode==="compact"){
+    return '<div class="tbl-wrap"><table class="gcompact"><tbody>'+slots.map(function(s){ var rc = rarityCls(s.rarity), ga = arr(s.greater_affixes);
+      return '<tr class="r-'+(rc||"none")+'"><td class="s">'+esc(s.slot)+'</td><td class="n">'+esc(s.item||"—")+'</td><td>'+
+        arr(s.affixes).map(function(a,j){return '<span class="chip'+(ga.indexOf(a)>-1?" ga":"")+'"><b>'+(j+1)+'</b>'+esc(a)+(ga.indexOf(a)>-1?" ★":"")+'</span>';}).join("")+'</td></tr>'; }).join("")+'</tbody></table></div>'+
+      '<p class="phelp">★ = Greater Affix target. Numbers show stat priority on that item.</p>';
+  }
+  var L = [], R = [];
+  slots.forEach(function(s,i){ (GEAR_LEFT.test(s.slot)?L:R).push(gearTile(s,i)); });
+  var C = D._class||{};
+  return '<div class="doll"><div class="dcol">'+L.join("")+'</div><div class="dcenter"><div class="dfig">'+(clsIco()||crest(C.crest))+'<span class="dn">'+esc(M["class"]||"")+'</span></div>'+
+    '<div class="gdetail icard-host" id="gdetail"><p class="muted" style="margin:0">Hover an item for its recommended stats, or tap one to pin it here.</p></div></div><div class="dcol">'+R.join("")+'</div></div>';
+}
+function gearSection(){
+  var mode = gearView();
+  return '<div class="gtoggle"><span class="lab'+(mode==="visual"?" cur":"")+'">Visual</span><button type="button" class="switch" id="gswitch" role="switch" aria-checked="'+(mode==="compact")+'" aria-label="Compact view: item names and recommended stats only"></button><span class="lab'+(mode==="compact"?" cur":"")+'">Name + stats only</span></div><div id="gbody">'+gearBody(mode)+'</div>';
+}
+function initGear(){
+  var sw = document.getElementById("gswitch"); if(!sw) return;
+  sw.onclick = function(){ var c = sw.getAttribute("aria-checked")!=="true"; sw.setAttribute("aria-checked",c);
+    try{localStorage.setItem("sb-gearview",c?"compact":"visual");}catch(e){}
+    var labs = sw.parentNode.querySelectorAll(".lab"); labs[0].classList.toggle("cur",!c); labs[1].classList.toggle("cur",c);
+    document.getElementById("gbody").innerHTML = gearBody(c?"compact":"visual"); hideTip(); };
+  document.getElementById("gbody").addEventListener("click",function(e){ var t = e.target.closest("[data-gear]"); if(!t) return;
+    var s = arr((D.gear||{}).slots)[+t.getAttribute("data-gear")], det = document.getElementById("gdetail"); if(!s||!det) return;
+    var was = t.classList.contains("sel");
+    Array.prototype.forEach.call(document.querySelectorAll(".gtile.sel"),function(x){x.classList.remove("sel");});
+    Array.prototype.forEach.call(document.querySelectorAll(".gdetail.inline"),function(x){x.remove();});
+    if(window.innerWidth<=760){ /* phones: open the card right under the tapped item */
+      hideTip(); if(was) return; t.classList.add("sel");
+      var d = document.createElement("div"); d.className = "gdetail inline r-"+(rarityCls(s.rarity)||"none"); d.innerHTML = itemCard(s); t.insertAdjacentElement("afterend",d); return; }
+    t.classList.add("sel"); det.className = "gdetail r-"+(rarityCls(s.rarity)||"none"); det.innerHTML = itemCard(s); });
+}
+
+page("gear","Gear, Aspects & Uniques",function(){return has(D.gear);},function(){
+  var g = D.gear||{}, out = "";
+  if(has(g.slots)) out += card("Gear by Slot", gearSection());
+  if(has(g.aspects)) out += card("Legendary Aspects", (function(){ var typed = arr(g.aspects).some(function(a){return (IC.aspects||{})[a.name];});
+    return table(["Aspect"].concat(typed?["Type"]:[],["Slot","Why"]),arr(g.aspects).map(function(a){ var t=(IC.aspects||{})[a.name];
+      return [named('l',a.name)].concat(typed?['<span class="atype">'+(t?esc(t):"")+'</span>']:[],[esc(a.slot||""),fmt(a.why||"")]);})); })());
+  if(has(g.uniques)) out += card("Uniques & Mythics", table(["Item","Slot","Priority","Why"],arr(g.uniques).map(function(u){var rc=/myth/i.test(u.priority||u.rarity||"")?"t-myth":"t-uni";return [''+named(rc==="t-myth"?"m":"u",u.name)+'',esc(u.slot||""),esc(u.priority||""),fmt(u.why||"")];})));
+  if(has(g.extra_slots)) out += card("Talisman, Charms & Other Slots", table(["Slot","Item / Effect","Notes"],arr(g.extra_slots).map(function(x){return ['<strong>'+esc(x.slot)+'</strong>',fmt(x.item||""),fmt(x.note||"")];})));
+  return out;
+});
+page.after.gear = initGear;
+
+page("stats","Stats, Tempering & Gems",function(){return has(D.stats);},function(){
+  var s = D.stats||{}, out = "";
+  if(has(s.priority)) out += card("Stat Priority", '<ol class="prio">'+arr(s.priority).map(function(p){return "<li><div><strong>"+fmt(p.stat||p)+"</strong>"+(p.why?'<br><span class="muted">'+fmt(p.why)+"</span>":"")+"</div></li>";}).join("")+"</ol>");
+  if(has(s.breakpoints)) out += card("Breakpoints & Targets", table(["Stat","Target","Note"],arr(s.breakpoints).map(function(b){return ["<strong>"+esc(b.stat)+"</strong>",esc(b.target||""),fmt(b.note||"")];})));
+  if(has(s.tempering)) out += card("Tempering", table(["Slot","Manual","Affix"],arr(s.tempering).map(function(t){return [esc(t.slot),esc(t.manual||""),fmt(t.affix||"")];})));
+  if(has(s.masterworking)) out += card("Masterworking", para(s.masterworking));
+  if(has(s.gems)) out += card("Gems & Sockets", table(["Slot","Gem / Socketable","Why"],arr(s.gems).map(function(x){return [esc(x.slot),fmt(x.gem||""),fmt(x.why||"")];})));
+  return out;
+});
+
+page("season","Seasonal Mechanics",function(){return has(D.seasonal);},function(){
+  var s = D.seasonal||{}, out = "";
+  out += card(s.system_name||"Season System", para(s.summary));
+  arr(s.sections).forEach(function(sec){
+    out += card(sec.title, para(sec.intro) + (has(sec.items)?table(["Choice","Effect / Why"],arr(sec.items).map(function(i){return ['<strong>'+fmt(i.name)+'</strong>',fmt(i.detail||"")];})):""));
+  });
+  return out;
+});
+
+page("systems","Runes, Mercenaries & Systems",function(){return has(D.systems);},function(){
+  var s = D.systems||{}, out = "";
+  if(has(s.runes)) out += card("Runes & Runewords", table(["Runeword / Rune","Recipe","Placement / Why"],arr(s.runes).map(function(r){return [''+named('r',r.name)+'',fmt(r.recipe||""),fmt(r.note||"")];})));
+  if(has(s.mercenary)){ var m=s.mercenary; out += card("Mercenaries", (m.hired?'<p><strong>Hired:</strong> '+fmt(m.hired)+'</p>':"")+(m.reinforcement?'<p><strong>Reinforcement:</strong> '+fmt(m.reinforcement)+'</p>':"")+para(m.notes)); }
+  if(has(s.consumables)) out += card("Elixirs & Consumables", list(s.consumables));
+  arr(s.other).forEach(function(o){ out += card(o.title, para(o.detail) + list(o.items)); });
+  return out;
+});
+
+/* Leveling: a level slider over the whole skill tree. skills.level_plan lists each point
+   ({level, skill, points, pick, note, category}); skills.tree (optional) lists every skill of the
+   class by category so untaken skills show too. */
+function skillTreeModel(s){
+  var plan = arr(s.level_plan).map(function(p){ return {level:+p.level||1, skill:p.skill, points:p.points==null?1:+p.points, pick:p.pick||"", note:p.note||"", category:p.category||""}; })
+    .sort(function(a,b){ return a.level-b.level; });
+  var cats = [], byName = {};
+  function add(cat, name, max){ if(byName[name]) return byName[name]; var c = cats.filter(function(x){return x.name===cat;})[0]; if(!c){ c = {name:cat, skills:[]}; cats.push(c); }
+    var sk = {name:name, max:max||5, cat:cat}; c.skills.push(sk); byName[name] = sk; return sk; }
+  arr(s.tree).forEach(function(c){ arr(c.skills).forEach(function(k){ add(c.category||c.name||"Skills", typeof k==="string"?k:k.name, typeof k==="string"?5:k.max); }); });
+  plan.forEach(function(p){ add(p.category||"Skills", p.skill, 5); });
+  return {plan:plan, cats:cats, byName:byName, maxLevel:Math.max(1, plan.reduce(function(a,p){return Math.max(a,p.level);},1))};
+}
+function skillTreeByLevel(s){
+  var T = skillTreeModel(s);
+  return '<div class="stl" id="stl" data-max="'+T.maxLevel+'"><div class="plevel"><label for="slv">Character level</label>'+
+    '<input type="range" id="slv" min="1" max="'+T.maxLevel+'" value="'+T.maxLevel+'" step="1">'+
+    '<input type="number" id="slvn" min="1" max="'+T.maxLevel+'" value="'+T.maxLevel+'" inputmode="numeric" aria-label="Character level">'+
+    '<span class="pnext" id="snext"></span></div><div class="stree" id="stree"></div><div class="snow" id="snow"></div></div>'+
+    '<p class="phelp">Move the slider (or type your level) to see every point placed up to that level. Points added at the selected level glow; grey skills are not taken yet.</p>';
+}
+function initSkillTree(){
+  var box = document.getElementById("stl"); if(!box) return;
+  var T = skillTreeModel(D.skills||{}), lv = document.getElementById("slv"), lvn = document.getElementById("slvn"), tree = document.getElementById("stree"), now = document.getElementById("snow"), nx = document.getElementById("snext");
+  var key = "sb-slv:"+(M.slug||M.build_name||"");
+  function render(v){
+    v = Math.max(1, Math.min(T.maxLevel, Math.round(+v||1))); lv.value = v; lvn.value = v;
+    var pts = {}, fresh = {}, picks = {}, spent = 0;
+    T.plan.forEach(function(p){ if(p.level>v) return; pts[p.skill] = (pts[p.skill]||0)+p.points; spent += p.points;
+      if(p.level===v) fresh[p.skill] = (fresh[p.skill]||0)+p.points; if(p.pick) (picks[p.skill] = picks[p.skill]||[]).push({t:p.pick, n:p.level===v}); });
+    tree.innerHTML = T.cats.map(function(c){
+      return '<div class="scat"><h4>'+esc(c.name)+'</h4><div class="sgrid">'+c.skills.map(function(k){
+        var have = pts[k.name]||0, nw = fresh[k.name]||0, pips = "";
+        for(var i=0;i<Math.max(k.max,have);i++) pips += '<i class="'+(i<have-nw?"on":i<have?"on new":"")+'"></i>';
+        return '<div class="snode'+(have?"":" none")+(nw?" fresh":"")+'"><div class="sname">'+named("s",k.name)+'</div><div class="spips" aria-label="'+have+' of '+k.max+' points">'+pips+'</div>'+
+          (picks[k.name]?'<div class="spicks">'+picks[k.name].map(function(x){return '<span class="chip'+(x.n?" new":"")+'">'+fmt(x.t)+'</span>';}).join("")+'</div>':"")+'</div>';
+      }).join("")+'</div></div>';
+    }).join("");
+    var here = T.plan.filter(function(p){return p.level===v;}), next = T.plan.filter(function(p){return p.level>v;})[0];
+    now.innerHTML = '<h4>Level '+v+' · '+spent+' skill point'+(spent===1?"":"s")+' placed</h4>'+(here.length?'<ul>'+here.map(function(p){
+      return '<li><strong>'+(p.points?"+"+p.points+" ":"")+named("s",p.skill)+'</strong>'+(p.pick?' · '+fmt(p.pick):"")+(p.note?' <span class="muted">· '+fmt(p.note)+'</span>':"")+'</li>'; }).join("")+'</ul>':'<p class="muted">No new point at this level.</p>');
+    nx.innerHTML = next ? 'Next: level <b>'+next.level+'</b> · '+esc(next.skill)+(next.pick?" · "+esc(String(next.pick).replace(/\{[a-z]:([^}]+)\}/g,"$1")):"") : "Skill tree complete";
+    try{ localStorage.setItem(key, v); }catch(_){}
+  }
+  lv.addEventListener("input",function(){ render(lv.value); });
+  lvn.addEventListener("change",function(){ render(lvn.value); });
+  var saved = null; try{ saved = localStorage.getItem(key); }catch(_){}
+  render(saved!=null ? saved : T.maxLevel);
+}
+/* ---------- Skill tree: the class's in-game tree with this guide's points, level by level ----------
+   D._skill_tree is the class layout (assets/skilltree/<class>.json, from game data); D._skill_plan is
+   one entry per skill point ({level, node, skill, pick}), worked out at render time from the guide's
+   allocation (skill/scripts/skilltree_plan.py) or taken from skills.tree_plan. */
+function stHas(){ return !!(D._skill_tree && arr(D._skill_plan).length); }
+function stModel(){
+  var t = D._skill_tree, plan = arr(D._skill_plan), N = t.nodes, at = {}, kids = {};
+  plan.forEach(function(p,k){ if(at[p.node]==null) at[p.node] = {lv:p.level, k:k+1, p:p}; });
+  N.forEach(function(n,i){ if(n.p!=null) (kids[n.p] = kids[n.p]||[]).push(i); });
+  return {t:t, N:N, plan:plan, at:at, kids:kids, max:t.max_level||70, done:plan.length?plan[plan.length-1].level:1};
+}
+function stSvg(S){
+  var N = S.N, g = "", e = "", lbl = "";
+  arr(S.t.edges).concat(arr(S.t.hub_edges)).forEach(function(ab){ var a = N[ab[0]], b = N[ab[1]];
+    e += '<line class="sl off" data-e="'+ab[0]+','+ab[1]+'" x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'"/>'; });
+  N.forEach(function(n,i){
+    var x = n.x, y = n.y, at = S.at[i], kind = n.t==="mod"&&n.var?"mod var":n.t;
+    var tk = n.t==="hub" ? "Cluster · opens at level "+(n.req||0)
+      : n.t==="gate" ? "Branch of "+(n.skill||"a skill")+" · opens at level "+n.req+(n.choice==="variant"?" · pick one variant":" · pick one of two")
+      : (n.t==="skill" ? (n.cat||"Skill")+" skill" : (n.var?"Variant":"Modifier")+" of "+(n.skill||"")) + " · requires level "+n.req + (at?" · taken at level "+at.lv:" · not taken");
+    var a = ' class="sn tip off '+kind+'" data-n="'+i+'" tabindex="-1" data-tt="'+esc(n.n||(n.t==="gate"?"Branch":""))+'" data-tk="'+esc(tk)+'" data-tx="'+esc(n.d||"")+'"';
+    if(n.t==="hub"){ g += '<circle'+a+' cx="'+x+'" cy="'+y+'" r="30"/>';
+      lbl += '<text class="hl" x="'+x+'" y="'+(y+2)+'">'+esc(n.n||"")+'</text><text class="hs" x="'+x+'" y="'+(y+14)+'">Level '+(n.req||1)+'+</text>'; }
+    else if(n.t==="gate") g += '<polygon'+a+' points="'+x+','+(y-6)+' '+(x+6)+','+y+' '+x+','+(y+6)+' '+(x-6)+','+y+'"/>';
+    else if(n.t==="skill"){
+      var icv = (IC.skills||{})[n.n];
+      g += '<circle'+a+' cx="'+x+'" cy="'+y+'" r="19"/>'+(icv&&icv.u?'<image href="'+icv.u+'" x="'+(x-13)+'" y="'+(y-13)+'" width="26" height="26"/>':'<text class="ini" x="'+x+'" y="'+(y+3.5)+'">'+esc(initials(n.n))+'</text>');
+      lbl += '<text class="sk lbl off" data-l="'+i+'" x="'+x+'" y="'+(y+31)+'">'+esc(n.n)+'</text>'; }
+    else { var r = n.var?11:9;
+      g += n.var ? '<polygon'+a+' points="'+[0,1,2,3,4,5].map(function(k){var q=Math.PI/3*k+Math.PI/6;return (x+r*Math.cos(q)).toFixed(1)+","+(y+r*Math.sin(q)).toFixed(1);}).join(" ")+'"/>'
+                 : '<circle'+a+' cx="'+x+'" cy="'+y+'" r="'+r+'"/>'; }
+    if(at && n.t!=="skill") lbl += '<text class="lvb" data-b="'+i+'" x="'+x+'" y="'+(y+2.8)+'">'+at.lv+'</text>';
+    if(at && n.t==="skill") lbl += '<text class="lvb sk2" data-b="'+i+'" x="'+(x+15)+'" y="'+(y-13)+'">'+at.lv+'</text>';
+  });
+  var b = S.t.bounds||[-650,-820,1300,1640];
+  return {svg:'<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Skill tree"><g id="stz">'+e+g+lbl+'</g></svg>', box:[b[0]-50,b[1]-50,b[2]+100,b[3]+100]};
+}
+function stMapHtml(){
+  var S = stModel(), V = stSvg(S); stMapHtml.last = {S:S, box:V.box};
+  var legend = [["--pn-rare","Skill"],["--pn-magic","Modifier"],["--pn-leg","Variant"],["--pn-gate","Cluster / branch"]]
+    .map(function(l){return '<span><i style="background:var('+l[0]+')"></i>'+l[1]+'</span>';}).join("");
+  var notes = arr(D._skill_plan_notes);
+  return '<div class="pmap stmap" id="stmap">'+
+    '<div class="ptools"><button class="btn" type="button" data-pz="in" aria-label="Zoom in">＋</button><button class="btn" type="button" data-pz="out" aria-label="Zoom out">－</button>'+
+    '<button class="btn" type="button" data-pz="fit">Fit</button><button class="btn" type="button" data-pz="build">Build</button><button class="btn" type="button" data-pz="only" aria-pressed="false">Taken only</button>'+
+    '<span class="spacer"></span><span class="pcount" id="stcount"></span><button class="btn" type="button" data-pz="full" aria-label="Full screen">⛶</button></div>'+V.svg+'</div>'+
+    '<div class="plevel"><label for="stlv">Character level</label>'+
+      '<input type="range" id="stlv" min="1" max="'+S.max+'" value="'+S.max+'" step="1">'+
+      '<input type="number" id="stlvn" min="1" max="'+S.max+'" value="'+S.max+'" inputmode="numeric" aria-label="Character level">'+
+      '<button class="btn" type="button" id="stend">Endgame ('+S.max+')</button>'+
+      '<span class="pnext" id="stnext"></span></div>'+
+    '<div class="stnow" id="stnow"></div>'+
+    '<div class="plegend">'+legend+'<span>Number on a node = level it is taken · dashed = later levels · faded = level too low</span></div>'+
+    '<p class="phelp">Move the slider or type your level: every point up to that level lights up, the points for that exact level glow, and the next point is named below. Scroll or pinch to zoom, drag to pan, hover or tap a node for its tooltip.</p>'+
+    (notes.length?'<div class="callout"><strong>Planner notes.</strong> '+notes.map(esc).join(" · ")+'</div>':"")+
+    '<details class="stplan" id="stplan"><summary>Every point, level by level ('+S.plan.length+' points)</summary>'+
+      table(["Level","Skill","Point"], S.plan.map(function(p){ return [esc(p.level), named("s",p.skill), fmt(p.pick||"")]; }))+'</details>'+
+    '<p class="phelp">'+esc((S.t.points||{}).note||"")+' Tree layout: Diablo IV game data, patch '+esc(S.t.patch||"")+'.</p>';
+}
+function stPanZoom(wrap, box, focusBox){
+  var svg = wrap.querySelector("svg"), gz = svg.querySelector("g"), st = {k:1,x:0,y:0};
+  function apply(){ gz.setAttribute("transform","translate("+st.x.toFixed(1)+","+st.y.toFixed(1)+") scale("+st.k.toFixed(4)+")"); }
+  function fitTo(b){ var w = svg.clientWidth||600, h = svg.clientHeight||400, pad = 44;
+    st.k = Math.min((w-16)/b[2], (h-pad-10)/b[3]); st.x = (w-b[2]*st.k)/2 - b[0]*st.k; st.y = pad+(h-pad-b[3]*st.k)/2 - b[1]*st.k; apply(); }
+  function zoomAt(f,px,py){ var k = Math.max(0.05,Math.min(8,st.k*f)); f = k/st.k; st.x = px-(px-st.x)*f; st.y = py-(py-st.y)*f; st.k = k; apply(); }
+  var pts = {}, moved = 0, last = null, pinch = null;
+  svg.addEventListener("wheel",function(e){ e.preventDefault(); var r = svg.getBoundingClientRect(); zoomAt(Math.exp(-e.deltaY*(e.deltaMode?0.05:0.0016)),e.clientX-r.left,e.clientY-r.top); hideTip(); },{passive:false});
+  svg.addEventListener("pointerdown",function(e){ if(e.pointerType==="mouse") e.preventDefault(); pts[e.pointerId] = {x:e.clientX,y:e.clientY}; moved = 0; last = {x:e.clientX,y:e.clientY};
+    if(Object.keys(pts).length===2){ var p = Object.keys(pts).map(function(k){return pts[k];}); pinch = Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y); } });
+  svg.addEventListener("pointermove",function(e){ if(!pts[e.pointerId]) return; pts[e.pointerId] = {x:e.clientX,y:e.clientY};
+    var ids = Object.keys(pts);
+    if(ids.length===2 && pinch){ var p = ids.map(function(k){return pts[k];}), d = Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y), r = svg.getBoundingClientRect();
+      zoomAt(d/pinch,(p[0].x+p[1].x)/2-r.left,(p[0].y+p[1].y)/2-r.top); pinch = d; moved += 10; return; }
+    var dx = e.clientX-last.x, dy = e.clientY-last.y; last = {x:e.clientX,y:e.clientY}; moved += Math.abs(dx)+Math.abs(dy);
+    if(moved>4){ if(!wrap.classList.contains("dragging")){ wrap.classList.add("dragging"); try{svg.setPointerCapture(e.pointerId);}catch(_){} hideTip(); } st.x += dx; st.y += dy; apply(); } });
+  function up(e){ delete pts[e.pointerId]; if(Object.keys(pts).length<2) pinch = null; if(!Object.keys(pts).length) wrap.classList.remove("dragging"); }
+  svg.addEventListener("pointerup",up); svg.addEventListener("pointercancel",up);
+  svg.addEventListener("click",function(e){ if(moved>4){ e.stopPropagation(); e.preventDefault(); } },true);
+  wrap.querySelector(".ptools").addEventListener("click",function(e){ var b = e.target.closest("[data-pz]"); if(!b) return; var a = b.getAttribute("data-pz"), w = svg.clientWidth, h = svg.clientHeight;
+    if(a==="in") zoomAt(1.35,w/2,h/2); else if(a==="out") zoomAt(1/1.35,w/2,h/2); else if(a==="fit") fitTo(box); else if(a==="build") fitTo(focusBox());
+    else if(a==="only"){ var on = wrap.classList.toggle("only"); b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); }
+    else if(a==="full"){ var f = wrap.classList.toggle("full"); b.classList.toggle("on",f); document.body.style.overflow = f?"hidden":""; setTimeout(function(){ fitTo(box); },30); } });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape" && wrap.classList.contains("full")) wrap.querySelector('[data-pz="full"]').click(); });
+  window.addEventListener("resize",function(){ if(document.body.contains(svg)) fitTo(box); });
+  return {fitTo:fitTo};
+}
+function initStMap(){
+  var wrap = document.getElementById("stmap"); if(!wrap || !stMapHtml.last) return;
+  var S = stMapHtml.last.S, N = S.N, svg = wrap.querySelector("svg");
+  var els = {}; Array.prototype.forEach.call(svg.querySelectorAll("[data-n]"),function(el){ els[el.getAttribute("data-n")] = el; });
+  var labels = {}; Array.prototype.forEach.call(svg.querySelectorAll("[data-l]"),function(el){ labels[el.getAttribute("data-l")] = el; });
+  var badges = {}; Array.prototype.forEach.call(svg.querySelectorAll("[data-b]"),function(el){ badges[el.getAttribute("data-b")] = el; });
+  var edges = Array.prototype.slice.call(svg.querySelectorAll("[data-e]"));
+  function focusBox(){ var xs = [], ys = []; Object.keys(S.at).forEach(function(i){ xs.push(N[i].x); ys.push(N[i].y); });
+    if(!xs.length) return stMapHtml.last.box; var x0 = Math.min.apply(0,xs)-60, y0 = Math.min.apply(0,ys)-60;
+    return [x0, y0, Math.max.apply(0,xs)+60-x0, Math.max.apply(0,ys)+60-y0]; }
+  var pz = stPanZoom(wrap, stMapHtml.last.box, focusBox);
+  pz.fitTo(focusBox());
+  var lv = document.getElementById("stlv"), lvn = document.getElementById("stlvn"), nx = document.getElementById("stnext"), now = document.getElementById("stnow"), cnt = document.getElementById("stcount");
+  var rows = Array.prototype.slice.call(document.querySelectorAll("#stplan tbody tr")), key = "sb-stlv:"+(M.slug||M.build_name||"");
+  var rule = S.t.points||{}, first = +rule.first_level||2, per = +rule.per_level||1;
+  function lit(v){ // taken by level v, then hubs and branches that lead to something taken
+    var on = {}, ever = {};
+    Object.keys(S.at).forEach(function(i){ ever[i] = 1; if(S.at[i].lv<=v) on[i] = 1; });
+    [on, ever].forEach(function(set){ Object.keys(set).forEach(function(i){ var p = N[i].p; while(p!=null && !set[p]){ set[p] = 1; p = N[p].p; } }); });
+    return {on:on, ever:ever};
+  }
+  function setLv(v){
+    v = Math.max(1, Math.min(S.max, Math.round(+v||1))); lv.value = v; lvn.value = v;
+    var L = lit(v), spent = 0;
+    N.forEach(function(n,i){ var el = els[i]; if(!el) return; var at = S.at[i], on = !!L.on[i], fut = !on && !!L.ever[i];
+      el.classList.toggle("on", on); el.classList.toggle("off", !on && !fut); el.classList.toggle("fut", fut);
+      el.classList.toggle("new", !!(at && at.lv===v)); el.classList.toggle("lock", !on && (n.req||0) > v);
+      if(labels[i]){ labels[i].classList.toggle("off", !on && !fut); }
+      if(badges[i]) badges[i].style.display = on ? "" : "none"; });
+    edges.forEach(function(el){ var ab = el.getAttribute("data-e").split(","), on = L.on[ab[0]] && L.on[ab[1]], fut = !on && L.ever[ab[0]] && L.ever[ab[1]];
+      el.classList.toggle("on", !!on); el.classList.toggle("fut", !!fut); el.classList.toggle("off", !on && !fut); });
+    S.plan.forEach(function(p){ if(p.level<=v) spent++; });
+    var have = Math.max(0, (v-first+1)*per), cap = arr(S.t.rank_cap)[v-1], bonus = +rule.season_rank_bonus||0;
+    cnt.textContent = spent+" / "+S.plan.length+" points";
+    var here = S.plan.filter(function(p){return p.level===v;}), next = S.plan.filter(function(p){return p.level>v;})[0];
+    now.innerHTML = '<h4>Level '+v+' · '+spent+' of '+have+' skill point'+(have===1?"":"s")+' spent'+(bonus?' (+ up to '+bonus+' from Season Rank)':"")+(cap?' · skill rank cap '+cap:"")+'</h4>'+
+      (here.length?'<ul>'+here.map(function(p){ return '<li><strong>'+named("s",p.skill)+'</strong> · '+fmt(p.pick||"")+(p.note?' <span class="muted">· '+fmt(p.note)+'</span>':"")+'</li>'; }).join("")+'</ul>'
+        : '<p class="muted">'+(v<first?"Skill points start at level "+first+".":spent>=S.plan.length?"Build complete: "+(have-spent)+" spare point"+(have-spent===1?"":"s")+" for extra skills or respecs.":"No new point for this build at this level (the next node is still level-gated).")+'</p>');
+    nx.innerHTML = next ? 'Next point: level <b>'+next.level+'</b> · '+esc(next.skill)+' · '+esc(String(next.pick||"").replace(/\{[a-z]:([^}]+)\}/g,"$1")) : "Skill tree complete at level "+S.done;
+    rows.forEach(function(r,k){ var p = S.plan[k]; if(!p) return; r.classList.toggle("cur", p.level===v); r.classList.toggle("fut", p.level>v); });
+    try{ localStorage.setItem(key, v); }catch(_){}
+  }
+  lv.addEventListener("input",function(){ setLv(lv.value); });
+  lvn.addEventListener("change",function(){ setLv(lvn.value); });
+  document.getElementById("stend").addEventListener("click",function(){ setLv(S.max); });
+  var saved = null; try{ saved = localStorage.getItem(key); }catch(_){}
+  setLv(saved!=null ? saved : (M.purpose==="Leveling" ? S.done : S.max));
+}
+page.after = page.after||{}; page.after.skills = function(){ if(stHas()) initStMap(); else initSkillTree(); };
+
+page("progression","Leveling & Progression",function(){return has(D.progression);},function(){
+  return card("Progression Path",'<div class="timeline">'+arr(D.progression).map(function(p){
+    return '<div class="tl"><h4>'+esc(p.stage)+(p.level_range?' <span class="muted">· '+esc(p.level_range)+'</span>':"")+'</h4>'+para(p.focus)+list(p.changes)+'</div>';
+  }).join("")+'</div>');
+});
+
+/* Leveling hand-off into an endgame build. */
+function guideLink(g, label){
+  if(!g) return "";
+  var href = "../"+String(g).replace(/^\/+/,"")+".html";
+  return '<a class="btn go" data-guide="'+esc(g)+'" href="'+esc(href)+'">'+esc(label||"Open guide")+' ▶</a>';
+}
+page("transition","Endgame Transition",function(){return has(D.transition);},function(){
+  var t = D.transition||{}, to = t.to||{}, out = "";
+  out += card("Hand-off", '<div class="handoff"><div class="end"><span class="k">From</span><span class="v">'+esc(t.from||M.build_name||"Leveling build")+'</span></div>'+
+    '<div class="arrow">➜</div><div class="end"><span class="k">Into · '+esc(to.purpose||"Endgame")+'</span><span class="v">'+esc(to.build_name||"Recommended endgame build")+'</span>'+
+    (to.guide?'<div>'+guideLink(to.guide,"Open endgame guide")+'</div>':"")+'</div></div>'+
+    (t.when?'<div class="callout gold"><strong>Swap when:</strong> '+fmt(t.when)+'</div>':"")+para(t.summary));
+  if(has(t.steps)) out += card("Respec Steps", '<ol class="steps">'+arr(t.steps).map(function(r){return "<li><strong>"+fmt(r.action||r)+"</strong>"+(r.detail?"<br>"+fmt(r.detail):"")+"</li>";}).join("")+"</ol>");
+  if(has(t.keep)) out += card("Keep from Leveling", list(t.keep));
+  if(has(t.alternatives)) out += card("Other Endgame Paths", table(["Build","Focus","Why"],arr(t.alternatives).map(function(a){
+    return ['<strong>'+esc(a.build_name)+'</strong>'+(a.guide?'<br>'+guideLink(a.guide,"Open"):""),esc(a.purpose||""),fmt(a.why||"")];})));
+  return out;
+});
+
+page("variants","Variants & Swaps",function(){return has(D.variants);},function(){
+  return arr(D.variants).map(function(v){ return card(v.name, (v.purpose?'<p class="muted"><strong>Use for:</strong> '+fmt(v.purpose)+'</p>':"")+list(v.swaps)); }).join("");
+});
+
+/* Change log: older versions merged into this guide (skill/scripts/lineage.py merge). */
+function chgRow(label, c, k){
+  if(!c) return "";
+  var bits = arr(c.added).map(function(x){return '<span class="add">'+named(k,x)+'</span>';}).concat(arr(c.removed).map(function(x){return '<span class="rem">'+named(k,x)+'</span>';}));
+  return bits.length ? '<div class="chg"><span class="k">'+esc(label)+'</span>'+bits.join("")+'</div>' : "";
+}
+function versionLabel(m){ return [m.season_number?"Season "+m.season_number:(m.season||""), m.patch||"", m.updated||""].filter(Boolean).join(" · "); }
+page("changelog","Change Log",function(){return has(D.changelog);},function(){
+  var GR = {speedfarming:"Speedfarming",bossing:"Bossing",pushing:"Endgame Push",overall:"Overall"};
+  var cur = M.updated_by||M.submitted_by;
+  var out = '<div class="tl now"><h4>Current: '+esc(M.build_name||"")+'</h4><div class="ver">'+esc(versionLabel(M))+(cur?' · submitted by <b>'+esc((D._names||{})[String(cur).toLowerCase()]||cur)+'</b>':"")+'</div></div>';
+  out += arr(D.changelog).map(function(e){
+    var c = e.changes||{}, body = "";
+    body += chgRow("Skills", c.skills, "s") + chgRow("Uniques", c.uniques, "u") + chgRow("Aspects", c.aspects, "l");
+    if(c.paragon){
+      body += chgRow("Boards", {added:c.paragon.added, removed:c.paragon.removed}, "");
+      if(has(c.paragon.glyphs)) body += '<div class="chg"><span class="k">Glyphs</span>'+arr(c.paragon.glyphs).map(function(g){
+        return '<span class="swp">'+esc(g.board)+': '+(g.from?named("g",g.from):"–")+' ➜ '+(g.to?named("g",g.to):"–")+'</span>';}).join("")+'</div>';
+    }
+    if(c.grades) body += '<div class="chg"><span class="k">Grades</span>'+Object.keys(c.grades).map(function(k){
+      var v = c.grades[k]; return '<span class="swp">'+esc(GR[k]||k)+': '+esc(v[0]||"–")+' ➜ <b>'+esc(v[1]||"–")+'</b></span>';}).join("")+'</div>';
+    if(c.stats) body += '<div class="chg"><span class="k">Stat priority</span><span class="swp">'+arr(c.stats.to).map(esc).join(" › ")+'</span><span class="muted"> (was '+arr(c.stats.from).map(esc).join(" › ")+')</span></div>';
+    if(c.meta) body += Object.keys(c.meta).map(function(k){ var v=c.meta[k]; return '<div class="chg"><span class="k">'+esc(k.replace("_"," "))+'</span><span class="swp">'+esc(v[0]||"–")+' ➜ '+esc(v[1]||"–")+'</span></div>'; }).join("");
+    return '<div class="tl"><h4>'+esc(e.from||"Older version")+(e.to?' <span class="muted">➜ '+esc(e.to)+'</span>':"")+'</h4>'+
+      (e.by?'<div class="ver">submitted by <b>'+esc((D._names||{})[String(e.by).toLowerCase()]||e.by)+'</b></div>':"")+
+      (e.build_name && e.build_name!==M.build_name?'<div class="ver">was “'+esc(e.build_name)+'”</div>':"")+
+      para(e.summary)+body+list(e.notes)+(e.guide?'<div>'+guideLink(e.guide,"Open this version")+'</div>':"")+'</div>';
+  }).join("");
+  return card("Version History", '<p class="muted">Older guides for this build were folded in here instead of staying as separate builds. Each entry lists what changed on the way to the version above it.</p><div class="timeline">'+out+'</div>');
+});
+
+/* Loot filters: built by skill/scripts/lootfilter.py from this guide's gear and stat priorities. */
+page("lootfilter","Loot Filters",function(){return has(D._loot_filters);},function(){
+  var out = card("How to Import",
+    '<ol><li>In game: <strong>Options › Gameplay › Open Loot Filter</strong>.</li>'+
+    '<li><strong>New Filter › Import Loot Filter</strong>, paste the code and confirm.</li>'+
+    '<li>Rules run top to bottom; the first one that matches decides. Untick a rule in game to switch it off.</li></ol>'+
+    '<p class="muted">Generated from this guide\'s gear slots and stat priorities. Unique items and Charms are always shown; rename or recolour freely after importing.</p>');
+  arr(D._loot_filters).forEach(function(f,i){
+    var rows = arr(f.rules).map(function(r,n){
+      var act = r.action==="recolor" ? '<span class="lf-swatch" style="background:'+esc(r.color||"#fff")+'"></span>Recolor' : (r.action==="hide"?"Hide":"Show");
+      return {cls:r.enabled?"":"lf-off", cells:[String(n+1), esc(r.name||"(unnamed)"), '<span class="lf-act">'+act+'</span>', esc(r.when), r.enabled?"On":"Off (tick in game)"]};
+    });
+    var tbl = '<div class="tbl-wrap"><table><thead><tr><th>#</th><th>Rule</th><th>Action</th><th>Matches</th><th>Default</th></tr></thead><tbody>'+
+      rows.map(function(r){ return '<tr class="'+r.cls+'">'+r.cells.map(function(c){return "<td>"+c+"</td>";}).join("")+'</tr>'; }).join("")+'</tbody></table></div>';
+    var from = f.from_build ? '<p class="muted">Built from the endgame guide this build hands off to: '+(f.from_guide?guideLink(f.from_guide, f.from_build):esc(f.from_build))+'.</p>' : "";
+    var miss = has(f.unmatched) ? '<p class="muted">Not in the filter (no matching drop affix in the game data): '+arr(f.unmatched).map(esc).join("; ")+'.</p>' : "";
+    out += card(f.label+" Filter",
+      '<p><strong>'+esc(f.name)+'</strong></p>'+from+
+      '<textarea class="lf-code" readonly id="lf-code-'+i+'" aria-label="'+esc(f.label)+' filter import code">'+esc(f.code)+'</textarea>'+
+      '<div class="lf-bar"><button class="btn lf-copy" type="button" data-lf="'+i+'">Copy import code</button><span class="muted lf-msg" id="lf-msg-'+i+'"></span></div>'+
+      tbl+miss);
+  });
+  return out;
+});
+
+page("sources","Sources & Notes",function(){return has(D.sources)||has(D.confidence_notes);},function(){
+  var out = "";
+  if(has(D.confidence_notes)) out += card("Verification Notes",'<div class="callout">'+list(D.confidence_notes)+'</div>');
+  if(has(D.sources)) out += card("Sources", '<ul>'+arr(D.sources).map(function(s){return '<li>'+(s.url?'<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.title||s.url)+'</a>':esc(s.title))+(s.accessed?' <span class="muted">· '+esc(s.accessed)+'</span>':"")+(s.note?' <span class="muted">· '+fmt(s.note)+'</span>':"")+'</li>';}).join("")+'</ul>');
+  return out;
+});
+
+P = P.filter(function(p){ return p.test(); });
+
+/* ---------- router ---------- */
+var toc = document.getElementById("toc"), main = document.getElementById("page");
+function current(){ var h = (location.hash||"").replace(/^#\/?/,"").split("/")[0]; return P.some(function(p){return p.id===h;})?h:P[0].id; }
+function roman(n){ return ["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV"][n]||String(n+1); }
+function renderToc(active){
+  toc.innerHTML = P.map(function(p,i){
+    return '<li class="'+(p.id===active?"active":"")+'"><a href="#/'+p.id+'"><span class="num">'+roman(i)+'</span>'+esc(p.title)+'</a>'+(p.id===active?'<ul class="subtoc" id="subtoc"></ul>':"")+'</li>';
+  }).join("");
+}
+function go(){
+  var id = current(), idx = P.findIndex(function(p){return p.id===id;}), pg = P[idx];
+  renderToc(id);
+  var prev = P[idx-1], next = P[idx+1];
+  main.innerHTML = '<div class="page-title"><span class="num">'+roman(idx)+'</span><h2>'+esc(pg.title)+'</h2></div>' + pg.render() +
+    '<nav class="pager">'+(prev?'<a href="#/'+prev.id+'"><span class="d">◀ Previous</span><span class="n">'+esc(prev.title)+'</span></a>':'<span></span>')+
+    (next?'<a class="next" href="#/'+next.id+'"><span class="d">Next ▶</span><span class="n">'+esc(next.title)+'</span></a>':'<span></span>')+'</nav>';
+  if(page.after && page.after[id]) page.after[id]();
+  var sub = document.getElementById("subtoc");
+  if(sub){ sub.innerHTML = Array.prototype.map.call(main.querySelectorAll("[data-toc]"),function(el){ return '<li><a href="#/'+id+'/'+el.id+'" data-target="'+el.id+'">'+esc(el.getAttribute("data-toc"))+'</a></li>'; }).join(""); }
+  var anchor = (location.hash||"").split("/")[2];
+  var el = anchor && document.getElementById(anchor);
+  if(el) el.scrollIntoView();
+  else if(idx>0 && go.started) main.scrollIntoView();
+  else window.scrollTo(0,0);
+  go.started = true;
+  document.body.classList.remove("menu-open");
+  document.title = pg.title+" · "+(M.build_name||"Build Guide");
+}
+window.addEventListener("hashchange",go);
+function lfCopy(text, done){
+  function fallback(){
+    var ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly","");
+    ta.style.position = "fixed"; ta.style.top = "-1000px"; document.body.appendChild(ta); ta.select();
+    var ok = false; try{ ok = document.execCommand("copy"); }catch(err){}
+    document.body.removeChild(ta); done(ok);
+  }
+  try{ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(function(){done(true);}, fallback); return; } }catch(err){}
+  fallback();
+}
+document.addEventListener("click",function(e){
+  var b = e.target.closest && e.target.closest(".lf-copy, .lf-top"); if(!b) return;
+  var i = +b.getAttribute("data-lf"), f = arr(D._loot_filters)[i]; if(!f) return;
+  var top = b.classList.contains("lf-top");
+  var msg = top ? document.querySelector(".lf-top-msg") : document.getElementById("lf-msg-"+i);
+  lfCopy(f.code, function(ok){
+    if(msg) msg.textContent = ok ? (top ? f.label.replace(/\s*\(.*\)$/,"")+" filter copied. In game: Loot Filter › New Filter › Import." : "Copied. Paste it in game.")
+                                 : "Couldn\u2019t copy automatically: open Loot Filters and copy the code there.";
+    if(!ok && top) location.hash = "#/lootfilter";
+  });
+});
+document.getElementById("menuBtn").onclick=function(){document.body.classList.toggle("menu-open");};
+document.getElementById("scrim").onclick=function(){document.body.classList.remove("menu-open");};
+/* Inside the app viewer the app's navigation bar replaces this top bar: it sends commands here. */
+var EMBEDDED = window.parent && window.parent !== window;
+if(EMBEDDED){
+  document.documentElement.classList.add("embedded");
+  window.addEventListener("message",function(e){
+    var d = e.data || {};
+    if(d.type!=="sb-cmd") return;
+    if(d.cmd==="index") document.body.classList.toggle("menu-open");
+    else if(d.cmd==="theme" && (d.theme==="light"||d.theme==="dark")) document.documentElement.setAttribute("data-theme",d.theme);
+    else if(d.cmd==="home") location.hash = "#/"+P[0].id;
+    else if(d.cmd==="goto" && P.some(function(p){return p.id===d.page;})) location.hash = "#/"+d.page;
+  });
+  try{ window.parent.postMessage({type:"sb-guide-ready", season:M.season||"", patch:M.patch||""},"*"); }catch(e){}
+}
+document.getElementById("themeBtn").onclick=function(){
+  var r=document.documentElement, cur=r.getAttribute("data-theme");
+  var nextT = cur==="light" ? "dark" : "light";
+  r.setAttribute("data-theme",nextT); try{localStorage.setItem("sb-theme",nextT);}catch(e){}
+};
+try{ var saved=localStorage.getItem("sb-theme"); if(saved && !EMBEDDED) document.documentElement.setAttribute("data-theme",saved); }catch(e){}
+/* ---------- tooltips (hover on desktop, tap on touch) ---------- */
+var box = document.createElement("div"); box.id="tipbox"; box.setAttribute("role","tooltip"); document.body.appendChild(box);
+var tipEl = null;
+function showTip(el){
+  var h = "";
+  if(el.hasAttribute("data-gear")){ var gs = arr((D.gear||{}).slots)[+el.getAttribute("data-gear")]; if(gs) h = itemCard(gs); }
+  else if(el.hasAttribute("data-tt")){ h = '<span class="tk">'+esc(el.getAttribute("data-tk")||"")+'</span><span class="tt">'+esc(el.getAttribute("data-tt"))+'</span>'+fmtPlain(el.getAttribute("data-tx")||""); }
+  else {
+    var name = el.getAttribute("data-tip"), t = tipFor(name); if(!t) return;
+    var cls = Array.prototype.filter.call(el.classList,function(c){return c.indexOf("t-")===0;})[0]||"";
+    h = '<span class="tk">'+esc(t.kind||el.getAttribute("data-kind")||"")+'</span><span class="tt '+cls+'">'+esc(t.title||name)+'</span>'+fmtPlain(t.text||"");
+  }
+  if(!h) return;
+  tipEl = el;
+  box.classList.toggle("wide", el.hasAttribute("data-gear"));
+  box.innerHTML = h;
+  box.classList.add("on");
+  var r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+  var x = Math.min(Math.max(8, r.left + r.width/2 - bw/2), window.innerWidth - bw - 8);
+  var y = r.top - bh - 8; if(y < 8) y = r.bottom + 8;
+  if(y + bh > window.innerHeight - 8) y = Math.max(8, window.innerHeight - bh - 8);
+  box.style.left = x+"px"; box.style.top = y+"px";
+}
+function hideTip(){ tipEl = null; box.classList.remove("on"); }
+function fmtPlain(s){ return esc(s).replace(/\{([ulmrsgy]):([^{}]+)\}/g,function(_,k,v){return '<span class="'+TOK[k]+'">'+v+'</span>';}).replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>"); }
+document.addEventListener("mouseover",function(e){ var el = e.target.closest && e.target.closest(".tip"); if(el && el!==tipEl) showTip(el); else if(!el && tipEl) hideTip(); });
+document.addEventListener("focusin",function(e){ var el = e.target.closest && e.target.closest(".tip"); if(el) showTip(el); });
+document.addEventListener("focusout",hideTip);
+document.addEventListener("click",function(e){
+  var el = e.target.closest && e.target.closest(".tip");
+  if(el){ if(el.hasAttribute("data-gear") && window.innerWidth<=760){ hideTip(); return; } if(el===tipEl) hideTip(); else showTip(el); return; }
+  if(tipEl) hideTip();
+  /* In-page links: handled here so they also work when the app shows the guide in a srcdoc
+     frame, where a bare "#/..." href resolves against the app's URL and blanks the frame. */
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if(a && !a.hasAttribute("data-guide")){ e.preventDefault(); var h = a.getAttribute("href"); if(location.hash === h) go(); else location.hash = h; return; }
+  var g = e.target.closest && e.target.closest("[data-guide]");
+  if(g && window.parent && window.parent!==window){ e.preventDefault(); window.parent.postMessage({type:"sb-open-guide", id:g.getAttribute("data-guide")},"*"); }
+});
+window.addEventListener("scroll",hideTip,{passive:true});
+
+go();
+})();
+</script>
+</body>
+</html>

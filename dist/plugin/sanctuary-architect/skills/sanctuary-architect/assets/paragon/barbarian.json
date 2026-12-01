@@ -1,0 +1,1116 @@
+{
+ "class": "Barbarian",
+ "patch": "3.2.4.74043",
+ "season_number": 15,
+ "verified": "2026-11-29",
+ "source": "Diablo IV game data via DiabloTools/d4data (https://github.com/DiabloTools/d4data)",
+ "copyright": "Board layouts, node names and descriptions are game data (c) Blizzard Entertainment, Inc. Not covered by the Sanctuary Architect licence.",
+ "values_note": "'#' marks a value the game computes from a server-side power budget that is not in the game files.",
+ "boards": {
+  "Starting Board": {
+   "cells": [
+    "..........E..........",
+    ".........WWS.........",
+    ".........I.D.........",
+    "........ab.cd........",
+    ".......Dae.fdI.......",
+    "......WSbb.ccDS......",
+    ".....SSSWIGDDSWW.....",
+    "......WSDSSISWW......",
+    ".......SDSDWSI.......",
+    "........SW.SS........",
+    "........gS.Dg........",
+    ".......hig.gjb.......",
+    "........h...b........",
+    "........DWSSS........",
+    ".........SOW.........",
+    ".....................",
+    ".....................",
+    ".....................",
+    ".....................",
+    ".....................",
+    "....................."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+7 Dexterity",
+     "x": "+7 Dexterity"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Damage",
+     "x": "+#% Damage"
+    },
+    "c": {
+     "t": "magic",
+     "n": "+#% Damage to Elites",
+     "x": "+#% Damage to Elites"
+    },
+    "d": {
+     "t": "magic",
+     "n": "+7 Willpower",
+     "x": "+7 Willpower"
+    },
+    "e": {
+     "t": "rare",
+     "n": "Raw Power",
+     "x": "+10 Strength; bonus +#% Damage with 190 Dexterity (+75 per board after the first)"
+    },
+    "f": {
+     "t": "rare",
+     "n": "Iron Strength",
+     "x": "+10 Strength; bonus +#% Damage to Elites with 190 Willpower (+75 per board after the first)"
+    },
+    "g": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "h": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "i": {
+     "t": "rare",
+     "n": "Tenacity",
+     "x": "+#% Total Armor; bonus +#% Maximum Life with 630 Strength (+455 per board after the first)"
+    },
+    "j": {
+     "t": "rare",
+     "n": "Brawn",
+     "x": "+#% Maximum Life; bonus +#% Damage with 630 Strength (+455 per board after the first)"
+    }
+   },
+   "d4data_id": "Paragon_Barb_00"
+  },
+  "Hemorrhage": {
+   "cells": [
+    "..........E....S.....",
+    "..........WSDDabD....",
+    "..........SDDSbcaS...",
+    "..........S..WWbD.W..",
+    "..........DSSISS.SdD.",
+    ".......SSWWSDDSGDefeS",
+    "......gSWIS.DS.WISed.",
+    ".WSSghi.....S.WSDWWS.",
+    ".SSW.igSDS.jkISSW.DD.",
+    ".DW...WSDWklj..SD.WS.",
+    "EI......W..j..WWISSSE",
+    ".W....WSSS.IS.WS.....",
+    ".SS...DS.IDDS.SS.....",
+    ".DW..DW.DW.SS.SS.....",
+    ".IW..SSDWS.Wmnm......",
+    ".WS.DoWS....np.......",
+    "..SWWS.......m.......",
+    "..beD.......SD.......",
+    ".eqbISSDW..WDI.......",
+    "..b..WWSSSWIDW.......",
+    "..........E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+7 Dexterity",
+     "x": "+7 Dexterity"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Damage Over Time",
+     "x": "+#% Damage Over Time"
+    },
+    "c": {
+     "t": "rare",
+     "n": "Butcher",
+     "x": "+10 Strength; bonus +#% Damage Over Time with 230 Dexterity (+75 per board after the first)"
+    },
+    "d": {
+     "t": "magic",
+     "n": "+7 Willpower",
+     "x": "+7 Willpower"
+    },
+    "e": {
+     "t": "magic",
+     "n": "+#% Vulnerable Damage",
+     "x": "+#% Vulnerable Damage"
+    },
+    "f": {
+     "t": "rare",
+     "n": "Flayer",
+     "x": "+10 Strength; bonus +#% Vulnerable Damage with 210 Willpower (+75 per board after the first)"
+    },
+    "g": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "h": {
+     "t": "rare",
+     "n": "Blood Clotting",
+     "x": "+#% Total Armor; bonus +#% Resistance to All Elements with 210 Willpower (+75 per board after the first)"
+    },
+    "i": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "j": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "k": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "l": {
+     "t": "rare",
+     "n": "Bloodbathed",
+     "x": "+#% Resistance to All Elements; bonus +#% Total Armor with 230 Willpower (+75 per board after the first)"
+    },
+    "m": {
+     "t": "magic",
+     "n": "+#% Impairment Reduction",
+     "x": "+#% Impairment Reduction"
+    },
+    "n": {
+     "t": "magic",
+     "n": "+#% Dodge Chance",
+     "x": "+#% Dodge Chance"
+    },
+    "o": {
+     "t": "legendary",
+     "n": "Hemorrhage",
+     "x": "Applying a Damage Over Time effect to a Vulnerable enemy deals ×60% increased damage."
+    },
+    "p": {
+     "t": "rare",
+     "n": "Fleeting",
+     "x": "+#% Dodge Chance; bonus +#% Impairment Reduction with 190 Dexterity (+75 per board after the first)"
+    },
+    "q": {
+     "t": "rare",
+     "n": "Lacerator",
+     "x": "+#% Vulnerable Damage; bonus +#% Damage Over Time with 890 Strength (+455 per board after the first)"
+    }
+   },
+   "d4data_id": "Paragon_Barb_01"
+  },
+  "Blood Rage": {
+   "cells": [
+    "..........E..........",
+    "..........WS.........",
+    "........WISDD.a......",
+    "........D.SISbcb.....",
+    "......dDD...Sba......",
+    "....deaSS...DD.......",
+    "....da.SWISDDS.......",
+    "....DWW.D...S........",
+    "..SWWSDSDS.fgI.......",
+    "..W...W.Dh.gifS......",
+    "EIWS..S...SjgSW.ISSSE",
+    ".WSS..W.jkWISWWSDW.S.",
+    "..SWWSDSklkDGISSW.DD.",
+    "...mmDW.DjSSS.SSDDWS.",
+    "..non....SSWDI.W.S...",
+    "...m.......IDWSSDk...",
+    "..........DWSS.Wkg...",
+    "..........SS.DWkgp...",
+    "..........S.DI.......",
+    "..........WIDW.......",
+    "..........E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+#% Healing Received",
+     "x": "+#% Healing Received"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "c": {
+     "t": "rare",
+     "n": "Restorative",
+     "x": "+#% Healing Received; bonus +#% Maximum Life with 210 Willpower (+75 per board after the first)"
+    },
+    "d": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "e": {
+     "t": "rare",
+     "n": "Grit",
+     "x": "+#% Healing Received; bonus +#% Total Armor with 230 Willpower (+75 per board after the first)"
+    },
+    "f": {
+     "t": "magic",
+     "n": "+7 Willpower",
+     "x": "+7 Willpower"
+    },
+    "g": {
+     "t": "magic",
+     "n": "+#% Damage while Elemental is Active",
+     "x": "+#% Damage while Elemental is Active"
+    },
+    "h": {
+     "t": "legendary",
+     "n": "Blood Rage",
+     "x": "Killing an enemy affected by a Damage Over Time effect has #% chance to grant Berserking for 5 seconds. Your damage is increased by ×45% while Berserking."
+    },
+    "i": {
+     "t": "rare",
+     "n": "Wrath",
+     "x": "+10 Strength; bonus +#% Damage while Elemental is Active with 210 Willpower (+75 per board after the first)"
+    },
+    "j": {
+     "t": "magic",
+     "n": "+7 Dexterity",
+     "x": "+7 Dexterity"
+    },
+    "k": {
+     "t": "magic",
+     "n": "+#% Damage to Physical Enemies",
+     "x": "+#% Damage to Physical Enemies"
+    },
+    "l": {
+     "t": "rare",
+     "n": "Revel",
+     "x": "+10 Strength; bonus +#% Damage to Physical Enemies with 230 Dexterity (+75 per board after the first)"
+    },
+    "m": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "n": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "o": {
+     "t": "rare",
+     "n": "Bloodless",
+     "x": "+#% Total Armor; bonus +#% Resistance to All Elements with 190 Dexterity (+75 per board after the first)"
+    },
+    "p": {
+     "t": "rare",
+     "n": "Craving",
+     "x": "+#% Damage while Elemental is Active; bonus +#% Damage to Physical Enemies with 210 Dexterity (+75 per board after the first)"
+    }
+   },
+   "d4data_id": "Paragon_Barb_02"
+  },
+  "Carnage": {
+   "cells": [
+    "..........E..........",
+    "..........WSDDS......",
+    "..........S.DSab.....",
+    "..........S...ac.....",
+    "..........DWSIab.....",
+    "..........W..DS......",
+    "....defSWISDDSW......",
+    "....feWSD.ghSWW......",
+    "..SWf.DS.SihS.SS.....",
+    ".DWSD..S.ghSDDSSWDWS.",
+    "EI....jDW..DGSWWIS.SE",
+    ".WSSD..S.klISWWSDWWS.",
+    "..SWm.DS.InlS.SS.....",
+    "....moWSD.klSDS......",
+    "....pomDWSSWDIW......",
+    "..........W..WS......",
+    "..........DDSSlq.....",
+    "..........S...lr.....",
+    "..........S.DIlq.....",
+    "..........WIDWS......",
+    "..........E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "c": {
+     "t": "rare",
+     "n": "Tenacity",
+     "x": "+#% Total Armor; bonus +#% Resistance to All Elements with 190 Willpower (+75 per board after the first)"
+    },
+    "d": {
+     "t": "rare",
+     "n": "Brash",
+     "x": "+#% Resistance to All Elements; bonus +#% Total Armor with 190 Willpower (+75 per board after the first)"
+    },
+    "e": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "f": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "g": {
+     "t": "magic",
+     "n": "+7 Dexterity",
+     "x": "+7 Dexterity"
+    },
+    "h": {
+     "t": "magic",
+     "n": "+#% Critical Strike Damage",
+     "x": "+#% Critical Strike Damage"
+    },
+    "i": {
+     "t": "rare",
+     "n": "Fierce",
+     "x": "+10 Strength; bonus +#% Critical Strike Damage with 230 Dexterity (+75 per board after the first)"
+    },
+    "j": {
+     "t": "legendary",
+     "n": "Carnage",
+     "x": "Berserking now additionally grants +15% Attack Speed. You deal ×45% increased Fire and Physical damage."
+    },
+    "k": {
+     "t": "magic",
+     "n": "+7 Willpower",
+     "x": "+7 Willpower"
+    },
+    "l": {
+     "t": "magic",
+     "n": "+#% Damage while Elemental is Active",
+     "x": "+#% Damage while Elemental is Active"
+    },
+    "m": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "n": {
+     "t": "rare",
+     "n": "Berserker",
+     "x": "+10 Strength; bonus +#% Damage while Elemental is Active with 230 Willpower (+75 per board after the first)"
+    },
+    "o": {
+     "t": "magic",
+     "n": "+0.12 Life per 5 Seconds",
+     "x": "+0.12 Life per 5 Seconds"
+    },
+    "p": {
+     "t": "rare",
+     "n": "Recuperate",
+     "x": "+0.25 Life per 5 Seconds; bonus +#% Maximum Life with 230 Willpower (+75 per board after the first)"
+    },
+    "q": {
+     "t": "magic",
+     "n": "+1% Critical Strike Chance",
+     "x": "+1% Critical Strike Chance"
+    },
+    "r": {
+     "t": "rare",
+     "n": "Enraged",
+     "x": "+#% Critical Strike Chance; bonus +#% Damage while Elemental is Active with 700 Strength (+455 per board after the first) and 190 Willpower (+70 per board after the first)"
+    }
+   },
+   "d4data_id": "Paragon_Barb_03"
+  },
+  "Decimator": {
+   "cells": [
+    "..........E..........",
+    ".........WWS.........",
+    ".........ISD.........",
+    ".........SSI.........",
+    ".........S.W.........",
+    "........SWWSD........",
+    ".......SWISDDS.......",
+    "......WaD.S.SbW......",
+    ".....ScdcSGWefeS.....",
+    "....DDac.WWS.ebSD....",
+    "EIWSISSDWSSDDSWWISSSE",
+    "..SS.....SWI.....WW..",
+    "..SWgSDSDI.DSISShSD..",
+    "...igDWSDWSSSDSShc...",
+    "..ijg..DWSSWDI..hkc..",
+    "......l.S.m.D.l......",
+    ".....nolD...Slpi.....",
+    "......nnD...Sii......",
+    ".......DWS.WDI.......",
+    ".......SSSWIDW.......",
+    "..........E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+7 Dexterity",
+     "x": "+7 Dexterity"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+7 Willpower",
+     "x": "+7 Willpower"
+    },
+    "c": {
+     "t": "magic",
+     "n": "+#% Vulnerable Damage",
+     "x": "+#% Vulnerable Damage"
+    },
+    "d": {
+     "t": "rare",
+     "n": "Demolish",
+     "x": "+10 Strength; bonus +#% Vulnerable Damage with 230 Dexterity (+75 per board after the first)"
+    },
+    "e": {
+     "t": "magic",
+     "n": "+#% Damage Per Overpower Stack",
+     "x": "+#% Damage Per Overpower Stack"
+    },
+    "f": {
+     "t": "rare",
+     "n": "Destroyer",
+     "x": "+10 Strength; bonus +#% Damage Per Overpower Stack with 210 Willpower (+75 per board after the first)"
+    },
+    "g": {
+     "t": "magic",
+     "n": "+#% Physical Damage",
+     "x": "+#% Physical Damage"
+    },
+    "h": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "i": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "j": {
+     "t": "rare",
+     "n": "Brawn",
+     "x": "+#% Maximum Life; bonus +#% Damage with 630 Strength (+455 per board after the first)"
+    },
+    "k": {
+     "t": "rare",
+     "n": "Pillage",
+     "x": "+#% Vulnerable Damage; bonus +#% Total Armor with 700 Strength (+455 per board after the first) and 190 Willpower (+70 per board after the first)"
+    },
+    "l": {
+     "t": "magic",
+     "n": "+#% Healing Received",
+     "x": "+#% Healing Received"
+    },
+    "m": {
+     "t": "legendary",
+     "n": "Decimator",
+     "x": "You deal #% increased damage to Vulnerable enemies. You deal #% increased damage while you have Overpower charges."
+    },
+    "n": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "o": {
+     "t": "rare",
+     "n": "Arrogance",
+     "x": "+#% Healing Received; bonus +#% Total Armor with 210 Willpower (+75 per board after the first)"
+    },
+    "p": {
+     "t": "rare",
+     "n": "Restorative",
+     "x": "+#% Healing Received; bonus +#% Maximum Life with 210 Willpower (+75 per board after the first)"
+    }
+   },
+   "d4data_id": "Paragon_Barb_04"
+  },
+  "Bone Breaker": {
+   "cells": [
+    "..........E..........",
+    ".........WWSDD.......",
+    ".........IS.DSW......",
+    ".........SS.SWW.Da...",
+    ".........SD.SIbcWS...",
+    "........SWW..Dcdb....",
+    ".......efIS.DSW.bSS..",
+    ".....Wgfg.S.SWW.DWWS.",
+    "....WSDf..DWSIS.WSDD.",
+    "....DDWS..bhD......S.",
+    "EIWSISS..hibDSWWISSSE",
+    ".WSSD...SSb...WSDWWS.",
+    "...WWSDSDI...jkS.....",
+    "..WSDDWSS..Skkl......",
+    ".mnSI.SDW.SWDj.......",
+    "Dno.DG.SS.WIDW.......",
+    ".SmnWSDSDIDDS........",
+    "..WSp.WSDWS..........",
+    "...SqrpD.SS..........",
+    "....Dpq..SW..........",
+    ".....S....E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "legendary",
+     "n": "Bone Breaker",
+     "x": "Every 12 seconds, gain a charge of Overpower. Whenever you attack while having an Overpower charge, your Ultimate Skills deal ×10% increased damage for 10 seconds, up to #%."
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Damage while Fortified",
+     "x": "+#% Damage while Fortified"
+    },
+    "c": {
+     "t": "magic",
+     "n": "+#% Fortify Generation",
+     "x": "+#% Fortify Generation"
+    },
+    "d": {
+     "t": "rare",
+     "n": "Bulwark",
+     "x": "+#% Fortify Generation; bonus +#% Damage while Fortified with 700 Strength (+455 per board after the first) and 190 Willpower (+70 per board after the first)"
+    },
+    "e": {
+     "t": "rare",
+     "n": "Tenacity",
+     "x": "+#% Total Armor; bonus +#% Maximum Life with 630 Strength (+455 per board after the first)"
+    },
+    "f": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "g": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "h": {
+     "t": "magic",
+     "n": "+#% Damage while Healthy",
+     "x": "+#% Damage while Healthy"
+    },
+    "i": {
+     "t": "rare",
+     "n": "Inner Strength",
+     "x": "+#% Damage while Healthy; bonus +#% Damage while Fortified with 210 Willpower (+75 per board after the first)"
+    },
+    "j": {
+     "t": "magic",
+     "n": "+#% Healing Received",
+     "x": "+#% Healing Received"
+    },
+    "k": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "l": {
+     "t": "rare",
+     "n": "Vigor",
+     "x": "+#% Healing Received; bonus +#% Total Armor with 190 Dexterity (+75 per board after the first)"
+    },
+    "m": {
+     "t": "magic",
+     "n": "+7 Willpower",
+     "x": "+7 Willpower"
+    },
+    "n": {
+     "t": "magic",
+     "n": "+#% Damage Per Overpower Stack",
+     "x": "+#% Damage Per Overpower Stack"
+    },
+    "o": {
+     "t": "rare",
+     "n": "Brutality",
+     "x": "+10 Strength; bonus +#% Damage Per Overpower Stack with 210 Willpower (+75 per board after the first)"
+    },
+    "p": {
+     "t": "magic",
+     "n": "+#% Damage",
+     "x": "+#% Damage"
+    },
+    "q": {
+     "t": "magic",
+     "n": "+7 Dexterity",
+     "x": "+7 Dexterity"
+    },
+    "r": {
+     "t": "rare",
+     "n": "Bludgeoner",
+     "x": "+10 Strength; bonus +#% Damage with 210 Dexterity (+75 per board after the first)"
+    }
+   },
+   "d4data_id": "Paragon_Barb_05"
+  },
+  "Flawless Technique": {
+   "cells": [
+    "..........E..........",
+    "......WSSWWSDDS......",
+    ".....abSWI.DDScd.....",
+    ".....eb.......cf.....",
+    "....WabD.....IcdW....",
+    "...SDDWSSW.SDDSSDD...",
+    "...S...SWIgDDS...S...",
+    "...hij...SSI...kla...",
+    "..SWihiSD...SIlalSD..",
+    ".DWS.DWSDWWSWDSS.DWS.",
+    "EIWSIS.DWS.DDS.WISSSE",
+    "...SDWWmnSWIhoWSDW...",
+    "....WSnp.IGD.qhSW....",
+    "......mnDWSSSho......",
+    ".......DWS.WDI.......",
+    "........SSWID........",
+    ".........I.D.........",
+    ".........WSS.........",
+    ".........SSW.........",
+    ".........SWI.........",
+    "..........E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "c": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "d": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "e": {
+     "t": "rare",
+     "n": "Defensive Stance",
+     "x": "+#% Maximum Life; bonus +#% Resistance to All Elements with 190 Willpower (+75 per board after the first)"
+    },
+    "f": {
+     "t": "rare",
+     "n": "Brash",
+     "x": "+#% Resistance to All Elements; bonus +#% Total Armor with 190 Willpower (+75 per board after the first)"
+    },
+    "g": {
+     "t": "legendary",
+     "n": "Flawless Technique",
+     "x": "Consecutive attacking with the same weapon increases your Critical Strike chance by +5% and Critical Strike Damage by ×45% for 4 seconds."
+    },
+    "h": {
+     "t": "magic",
+     "n": "+#% Damage",
+     "x": "+#% Damage"
+    },
+    "i": {
+     "t": "magic",
+     "n": "+#% Attack Speed",
+     "x": "+#% Attack Speed"
+    },
+    "j": {
+     "t": "rare",
+     "n": "Nimble",
+     "x": "+#% Damage; bonus +#% Attack Speed with 230 Dexterity (+75 per board after the first)"
+    },
+    "k": {
+     "t": "rare",
+     "n": "Slayer",
+     "x": "+#% Maximum Life; bonus +#% Total Armor with 700 Strength (+455 per board after the first) and 190 Willpower (+70 per board after the first)"
+    },
+    "l": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "m": {
+     "t": "magic",
+     "n": "+7 Dexterity",
+     "x": "+7 Dexterity"
+    },
+    "n": {
+     "t": "magic",
+     "n": "+#% Critical Strike Damage",
+     "x": "+#% Critical Strike Damage"
+    },
+    "o": {
+     "t": "magic",
+     "n": "+7 Willpower",
+     "x": "+7 Willpower"
+    },
+    "p": {
+     "t": "rare",
+     "n": "Heavy Blows",
+     "x": "+10 Strength; bonus +#% Critical Strike Damage with 230 Dexterity (+75 per board after the first)"
+    },
+    "q": {
+     "t": "rare",
+     "n": "Wild Force",
+     "x": "+10 Strength; bonus +#% Damage with 230 Willpower (+75 per board after the first)"
+    }
+   },
+   "d4data_id": "Paragon_Barb_06"
+  },
+  "Warbringer": {
+   "cells": [
+    "..........E..........",
+    ".........WWS.........",
+    ".........ISD.........",
+    ".........SSI.........",
+    "........DSDWa........",
+    ".......SSW.ab........",
+    "....cdcdWI.ae........",
+    "...SDdf.DSSb.........",
+    "...WW.....D...ghi....",
+    "...SD.....W..hiiDDWS.",
+    "EIWS.S..WSSDDS..ISSSE",
+    ".WSSDWS.SSW..WWSDWWS.",
+    "..SWWSD.jID..ISSW....",
+    "...SDDWS......dS.....",
+    ".kl.IS.DWS...mb......",
+    "DlnSDGWSSSW..dd......",
+    ".Skl.SDSDI.DSSb......",
+    "..WSoD.SDWSSSD.......",
+    "...Spqo.WSS..........",
+    "....Dop..SW..........",
+    ".....S....E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "c": {
+     "t": "magic",
+     "n": "+# Fire On Kill",
+     "x": "+# Fire On Kill"
+    },
+    "d": {
+     "t": "magic",
+     "n": "+# Maximum Fire",
+     "x": "+# Maximum Fire"
+    },
+    "e": {
+     "t": "rare",
+     "n": "Fire Resilience",
+     "x": "+#% Maximum Life; bonus +#% Resistance to All Elements with 210 Willpower (+75 per board after the first)"
+    },
+    "f": {
+     "t": "rare",
+     "n": "Hungering Fury",
+     "x": "+# Fire On Kill; bonus +# Maximum Fire with 210 Willpower (+75 per board after the first)"
+    },
+    "g": {
+     "t": "rare",
+     "n": "Conditioned",
+     "x": "+#% Healing Received; bonus +#% Resistance to All Elements with 210 Willpower (+75 per board after the first)"
+    },
+    "h": {
+     "t": "magic",
+     "n": "+#% Healing Received",
+     "x": "+#% Healing Received"
+    },
+    "i": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "j": {
+     "t": "legendary",
+     "n": "Warbringer",
+     "x": "For every 300 Fury you spend, gain 2% of your Maximum Life (#) as Fortify. Deal ×45% increased damage while Fortified."
+    },
+    "k": {
+     "t": "magic",
+     "n": "+7 Dexterity",
+     "x": "+7 Dexterity"
+    },
+    "l": {
+     "t": "magic",
+     "n": "+#% Damage",
+     "x": "+#% Damage"
+    },
+    "m": {
+     "t": "rare",
+     "n": "Core Reserve",
+     "x": "+#% Maximum Life; bonus +# Maximum Fire with 230 Willpower (+75 per board after the first)"
+    },
+    "n": {
+     "t": "rare",
+     "n": "Raw Power",
+     "x": "+10 Strength; bonus +#% Damage with 190 Dexterity (+75 per board after the first)"
+    },
+    "o": {
+     "t": "magic",
+     "n": "+#% Damage while Fortified",
+     "x": "+#% Damage while Fortified"
+    },
+    "p": {
+     "t": "magic",
+     "n": "+7 Willpower",
+     "x": "+7 Willpower"
+    },
+    "q": {
+     "t": "rare",
+     "n": "Brute Force",
+     "x": "+10 Strength; bonus +#% Damage while Fortified with 230 Willpower (+75 per board after the first)"
+    }
+   },
+   "d4data_id": "Paragon_Barb_07"
+  },
+  "Weapons Master": {
+   "cells": [
+    ".....S....E..........",
+    "....DSWSSWWS.........",
+    "...WISa...SD.........",
+    "..S.DWbca.SI.........",
+    ".SSW.SDbb..W.........",
+    "SSWSDGWSSWSSD........",
+    ".IdeIS.SWI..f........",
+    ".W.geWW.DS.hi........",
+    ".S.deSDS.S.ffiSSWSDD.",
+    ".D...DWSDWWS..SSD.WS.",
+    "EIWS.S...S.DD...j.SSE",
+    ".WSSDW.klSW.S..mn.WS.",
+    ".....Slbl.DDSInjjWDD.",
+    "........b...S..S.....",
+    "........WS..o.WWI....",
+    "........SS.pqWS.DW...",
+    "........DIqoq.SWWS...",
+    "........D...S..SDr...",
+    "........WSSWD........",
+    "........SSWID........",
+    "..........E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+7 Dexterity",
+     "x": "+7 Dexterity"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Damage",
+     "x": "+#% Damage"
+    },
+    "c": {
+     "t": "rare",
+     "n": "Raw Power",
+     "x": "+10 Strength; bonus +#% Damage with 190 Dexterity (+75 per board after the first)"
+    },
+    "d": {
+     "t": "magic",
+     "n": "+7 Willpower",
+     "x": "+7 Willpower"
+    },
+    "e": {
+     "t": "magic",
+     "n": "+# Maximum Fire",
+     "x": "+# Maximum Fire"
+    },
+    "f": {
+     "t": "magic",
+     "n": "+# Fire On Kill",
+     "x": "+# Fire On Kill"
+    },
+    "g": {
+     "t": "rare",
+     "n": "Iron Strength",
+     "x": "+10 Strength; bonus +# Maximum Fire with 190 Willpower (+75 per board after the first)"
+    },
+    "h": {
+     "t": "rare",
+     "n": "Hunter Killer",
+     "x": "Movement Bonus On Elite Kill; Movement Bonus On Elite Kill Duration; bonus +# Fire On Kill with 210 Dexterity (+75 per board after the first)"
+    },
+    "i": {
+     "t": "magic",
+     "n": "Movement Bonus On Elite Kill",
+     "x": "Movement Bonus On Elite Kill; Movement Bonus On Elite Kill Duration"
+    },
+    "j": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "k": {
+     "t": "rare",
+     "n": "Nimble",
+     "x": "+#% Damage; bonus +#% Attack Speed with 230 Dexterity (+75 per board after the first)"
+    },
+    "l": {
+     "t": "magic",
+     "n": "+#% Attack Speed",
+     "x": "+#% Attack Speed"
+    },
+    "m": {
+     "t": "rare",
+     "n": "Denial",
+     "x": "+#% Total Armor; bonus +#% Resistance to All Elements with 190 Dexterity (+75 per board after the first)"
+    },
+    "n": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "o": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "p": {
+     "t": "rare",
+     "n": "Deflection",
+     "x": "+#% Total Armor; bonus +#% Resistance to All Elements with 190 Dexterity (+75 per board after the first)"
+    },
+    "q": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "r": {
+     "t": "legendary",
+     "n": "Weapons Master",
+     "x": "Swapping weapons grants you 4 Fury. You deal ×75% increased damage to Injured and Healthy enemies."
+    }
+   },
+   "d4data_id": "Paragon_Barb_08"
+  },
+  "Force of Nature": {
+   "cells": [
+    "..........E..........",
+    ".......SSWWSDD.......",
+    ".......S..S..S.......",
+    ".......SDS.ISW.......",
+    ".......abSDWcd.......",
+    "......WebWWScfS......",
+    ".....SabWIGDScdW.....",
+    "......WSDSSISWW......",
+    ".SSWWSDSD...WISSWSDD.",
+    ".DW.gh.SD.W.SD.ii.WS.",
+    "EIW.jg..WSSDD..kl.SSE",
+    ".WS.ghWSSSWISWWki.WS.",
+    ".SSWWSDSD.D.SISSWSDD.",
+    "........D.m.S........",
+    "......nkW.S.Doo......",
+    "......npSSWIDqo......",
+    "......knDIDDSrr......",
+    "........D...S........",
+    "........WS.WD........",
+    "........SSWID........",
+    "..........E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+7 Dexterity",
+     "x": "+7 Dexterity"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Elemental Damage",
+     "x": "+#% Elemental Damage"
+    },
+    "c": {
+     "t": "magic",
+     "n": "+#% Damage to Close Enemies",
+     "x": "+#% Damage to Close Enemies"
+    },
+    "d": {
+     "t": "magic",
+     "n": "+7 Willpower",
+     "x": "+7 Willpower"
+    },
+    "e": {
+     "t": "rare",
+     "n": "Squall",
+     "x": "+10 Strength; bonus +#% Elemental Damage with 210 Dexterity (+75 per board after the first)"
+    },
+    "f": {
+     "t": "rare",
+     "n": "Raw Might",
+     "x": "+10 Strength; bonus +#% Damage to Close Enemies with 210 Willpower (+75 per board after the first)"
+    },
+    "g": {
+     "t": "magic",
+     "n": "+#% Elemental Duration",
+     "x": "+#% Elemental Duration"
+    },
+    "h": {
+     "t": "magic",
+     "n": "+#% Elemental Size",
+     "x": "+#% Elemental Size"
+    },
+    "i": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "j": {
+     "t": "rare",
+     "n": "Alloyed",
+     "x": "+#% Elemental Size; bonus +#% Elemental Duration with 230 Willpower (+75 per board after the first)"
+    },
+    "k": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "l": {
+     "t": "rare",
+     "n": "Denial",
+     "x": "+#% Total Armor; bonus +#% Resistance to All Elements with 190 Dexterity (+75 per board after the first)"
+    },
+    "m": {
+     "t": "legendary",
+     "n": "Force of Nature",
+     "x": "Skills that cast Earthquakes and Dust Devils deal ×45% increased damage."
+    },
+    "n": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "o": {
+     "t": "magic",
+     "n": "+#% Elemental Damage",
+     "x": "+#% Elemental Damage"
+    },
+    "p": {
+     "t": "rare",
+     "n": "Tenacity",
+     "x": "+#% Total Armor; bonus +#% Maximum Life with 630 Strength (+455 per board after the first)"
+    },
+    "q": {
+     "t": "rare",
+     "n": "Catalyst",
+     "x": "+#% Physical Damage; bonus +#% Elemental Damage with 190 Willpower (+75 per board after the first)"
+    },
+    "r": {
+     "t": "magic",
+     "n": "+#% Physical Damage",
+     "x": "+#% Physical Damage"
+    }
+   },
+   "d4data_id": "Paragon_Barb_10"
+  }
+ }
+}

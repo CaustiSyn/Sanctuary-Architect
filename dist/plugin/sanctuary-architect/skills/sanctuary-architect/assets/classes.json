@@ -1,0 +1,12 @@
+{
+  "_note": "Banner colours and crests are original SanctuaryArchitect art. portrait_url is optional: set it to an officially hosted Blizzard image URL to hotlink (never commit copies of Blizzard art to the repo). Leave null to show the crest.",
+  "Barbarian":   {"color": "#c0392b", "color2": "#5a1410", "crest": "axe",     "portrait_url": null},
+  "Druid":       {"color": "#6a9a3a", "color2": "#24381a", "crest": "claw",    "portrait_url": null},
+  "Necromancer": {"color": "#5fbfa8", "color2": "#173a33", "crest": "skull",   "portrait_url": null},
+  "Rogue":       {"color": "#8b63d1", "color2": "#2c1d4a", "crest": "daggers", "portrait_url": null},
+  "Sorcerer":    {"color": "#3e8fe0", "color2": "#122d4d", "crest": "orb",     "portrait_url": null},
+  "Spiritborn":  {"color": "#e0a640", "color2": "#4d3410", "crest": "feather", "portrait_url": null},
+  "Paladin":     {"color": "#e9d58a", "color2": "#4d4120", "crest": "shield",  "portrait_url": null},
+  "Warlock":     {"color": "#c23a7a", "color2": "#40102a", "crest": "horns",   "portrait_url": null},
+  "_default":    {"color": "#c9a15a", "color2": "#3b2a21", "crest": "diamond", "portrait_url": null}
+}

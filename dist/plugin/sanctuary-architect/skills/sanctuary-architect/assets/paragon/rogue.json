@@ -1,0 +1,1121 @@
+{
+ "class": "Rogue",
+ "patch": "3.2.4.74043",
+ "season_number": 15,
+ "verified": "2026-11-29",
+ "source": "Diablo IV game data via DiabloTools/d4data (https://github.com/DiabloTools/d4data)",
+ "copyright": "Board layouts, node names and descriptions are game data (c) Blizzard Entertainment, Inc. Not covered by the Sanctuary Architect licence.",
+ "values_note": "'#' marks a value the game computes from a server-side power budget that is not in the game files.",
+ "boards": {
+  "Starting Board": {
+   "cells": [
+    "..........E..........",
+    ".........SSD.........",
+    ".........W.I.........",
+    "........ab.cd........",
+    ".......Iae.fdW.......",
+    "......SDbb.ccID......",
+    ".....DDDSWGIIDSS.....",
+    "......SDIDDWDSS......",
+    ".......DIDISDW.......",
+    "........DS.DD........",
+    "........gD.Ig........",
+    ".......hig.gjb.......",
+    "........h...b........",
+    "........ISDDD........",
+    ".........DOS.........",
+    ".....................",
+    ".....................",
+    ".....................",
+    ".....................",
+    ".....................",
+    "....................."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+7 Intelligence",
+     "x": "+7 Intelligence"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Damage",
+     "x": "+#% Damage"
+    },
+    "c": {
+     "t": "magic",
+     "n": "+#% Damage to Elites",
+     "x": "+#% Damage to Elites"
+    },
+    "d": {
+     "t": "magic",
+     "n": "+7 Strength",
+     "x": "+7 Strength"
+    },
+    "e": {
+     "t": "rare",
+     "n": "Skillful",
+     "x": "+10 Dexterity; bonus +#% Damage with 210 Intelligence (+75 per board after the first)"
+    },
+    "f": {
+     "t": "rare",
+     "n": "Outlaw",
+     "x": "+10 Dexterity; bonus +#% Damage to Elites with 190 Strength (+75 per board after the first)"
+    },
+    "g": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "h": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "i": {
+     "t": "rare",
+     "n": "Resilience",
+     "x": "+#% Maximum Life; bonus +#% Resistance to All Elements with 210 Strength (+75 per board after the first)"
+    },
+    "j": {
+     "t": "rare",
+     "n": "Prime",
+     "x": "+#% Maximum Life; bonus +#% Damage with 190 Intelligence (+75 per board after the first)"
+    }
+   },
+   "d4data_id": "Paragon_Rogue_00"
+  },
+  "Eldritch Bounty": {
+   "cells": [
+    "..........E....D.....",
+    "..........SDIIabI....",
+    "..........DIIDbcaD...",
+    "..........D..SSbI.S..",
+    "..........IDDWDD.DdI.",
+    ".......DDSSDIIDGIefeD",
+    "......gDSWD.ID.SWDed.",
+    ".SDDghi.....D.SDISSD.",
+    ".DDS.igDID.ejWDDS.II.",
+    ".IS...SDISjke..DI.SD.",
+    "EW......S..e..SSWDDDE",
+    ".S....SDDD.WD.SD.....",
+    ".DD...ID.WIID.DD.....",
+    ".IS..IS.IS.DD.DD.....",
+    ".WS..DDISD.Slml......",
+    ".SD.InSD....mo.......",
+    "..DSSD.......l.......",
+    "..ipI.......DI.......",
+    ".pqiWDDIS..SIW.......",
+    "..i..SSDDDSWIS.......",
+    "..........E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+7 Strength",
+     "x": "+7 Strength"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Imbued Damage",
+     "x": "+#% Imbued Damage"
+    },
+    "c": {
+     "t": "rare",
+     "n": "Potent",
+     "x": "+10 Dexterity; bonus +#% Imbued Damage with 230 Strength (+75 per board after the first)"
+    },
+    "d": {
+     "t": "magic",
+     "n": "+7 Intelligence",
+     "x": "+7 Intelligence"
+    },
+    "e": {
+     "t": "magic",
+     "n": "+#% Non-Physical Damage",
+     "x": "+#% Non-Physical Damage"
+    },
+    "f": {
+     "t": "rare",
+     "n": "Concoction",
+     "x": "+10 Dexterity; bonus +#% Non-Physical Damage with 190 Intelligence (+75 per board after the first)"
+    },
+    "g": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "h": {
+     "t": "rare",
+     "n": "Suffused Resilience",
+     "x": "+#% Total Armor; bonus +#% Resistance to All Elements with 190 Intelligence (+75 per board after the first)"
+    },
+    "i": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "j": {
+     "t": "magic",
+     "n": "+#% Elemental Cooldown Reduction",
+     "x": "+#% Elemental Cooldown Reduction"
+    },
+    "k": {
+     "t": "rare",
+     "n": "Ready Supply",
+     "x": "+#% Elemental Cooldown Reduction; bonus +#% Non-Physical Damage with 890 Dexterity (+455 per board after the first)"
+    },
+    "l": {
+     "t": "magic",
+     "n": "+#% Healing Received",
+     "x": "+#% Healing Received"
+    },
+    "m": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "n": {
+     "t": "legendary",
+     "n": "Eldritch Bounty",
+     "x": "You gain ×25% Resistance to All Elements. You gain ×60% increased Poison, Shadow, and Cold damage."
+    },
+    "o": {
+     "t": "rare",
+     "n": "Restorative",
+     "x": "+#% Healing Received; bonus +#% Maximum Life with 210 Intelligence (+75 per board after the first)"
+    },
+    "p": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "q": {
+     "t": "rare",
+     "n": "Imbuer",
+     "x": "+#% Total Armor; bonus +#% Resistance to All Elements with 700 Dexterity (+455 per board after the first) and 190 Strength (+70 per board after the first)"
+    }
+   },
+   "d4data_id": "Paragon_Rogue_01"
+  },
+  "Tricks of the Trade": {
+   "cells": [
+    "..........E..........",
+    "..........SD.........",
+    "........SWDII.a......",
+    "........I.DWDbcb.....",
+    "......dII...Dba......",
+    "....defDD...II.......",
+    "....df.DSWDIID.......",
+    "....ISS.I...D........",
+    "..DSSDIDID.ghW.......",
+    "..S...S.Ii.hjgD......",
+    "EWSD..D...DIhDS.WDDDE",
+    ".SDD..S.klSWDSSDIS.D.",
+    "..DSSDIDlmlIGWDDS.II.",
+    "...nnIS.IkDDD.DDIISD.",
+    "..opo....DDSIW.S.D...",
+    "...n.......WISDDIq...",
+    "..........ISDD.Sqr...",
+    "..........DD.ISqrs...",
+    "..........D.IW.......",
+    "..........SWIS.......",
+    "..........E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Damage to Close Enemies",
+     "x": "+#% Damage to Close Enemies"
+    },
+    "c": {
+     "t": "rare",
+     "n": "Brawler",
+     "x": "+#% Damage to Close Enemies; bonus +#% Total Armor with 700 Dexterity (+455 per board after the first) and 190 Strength (+70 per board after the first)"
+    },
+    "d": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "e": {
+     "t": "rare",
+     "n": "Shrouded",
+     "x": "+#% Maximum Life; bonus +#% Resistance to All Elements with 190 Intelligence (+75 per board after the first)"
+    },
+    "f": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "g": {
+     "t": "magic",
+     "n": "+7 Strength",
+     "x": "+7 Strength"
+    },
+    "h": {
+     "t": "magic",
+     "n": "+#% Elemental Damage",
+     "x": "+#% Elemental Damage"
+    },
+    "i": {
+     "t": "legendary",
+     "n": "Tricks of the Trade",
+     "x": "Enemies damaged by your Marksman, Cutthroat, Mobility, or Trap Skills take ×20% increased damage each while in combat."
+    },
+    "j": {
+     "t": "rare",
+     "n": "Surgical",
+     "x": "+10 Dexterity; bonus +#% Damage with 210 Strength (+75 per board after the first)"
+    },
+    "k": {
+     "t": "magic",
+     "n": "+7 Intelligence",
+     "x": "+7 Intelligence"
+    },
+    "l": {
+     "t": "magic",
+     "n": "+#% Elemental Damage",
+     "x": "+#% Elemental Damage"
+    },
+    "m": {
+     "t": "rare",
+     "n": "Focused",
+     "x": "+10 Dexterity; bonus +#% Damage to Elites with 230 Intelligence (+75 per board after the first)"
+    },
+    "n": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "o": {
+     "t": "magic",
+     "n": "+#% Damage to Distant Enemies",
+     "x": "+#% Damage to Distant Enemies"
+    },
+    "p": {
+     "t": "rare",
+     "n": "Ranger",
+     "x": "+#% Damage to Distant Enemies; bonus +#% Total Armor with 700 Dexterity (+455 per board after the first) and 190 Intelligence (+70 per board after the first)"
+    },
+    "q": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "r": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "s": {
+     "t": "rare",
+     "n": "Haven",
+     "x": "+#% Total Armor; bonus +#% Maximum Life with 230 Intelligence (+75 per board after the first)"
+    }
+   },
+   "d4data_id": "Paragon_Rogue_02"
+  },
+  "Cheap Shot": {
+   "cells": [
+    "..........E..........",
+    "..........SDIID......",
+    "..........D.IDab.....",
+    "..........D...ac.....",
+    "..........ISDWab.....",
+    "..........S..ID......",
+    "....defDSWDIIDS......",
+    "....feSDI.gaDSS......",
+    "..DSf.ID.DhaD.DD.....",
+    ".ISDI..D.gaDIIDDSISD.",
+    "EW....iIS..IGDSSWD.DE",
+    ".SDDI..D.jkWDSSDISSD.",
+    "..DSl.ID.WmkD.DD.....",
+    "....lbSDI.jkDID......",
+    "....nblISDDSIWS......",
+    "..........S..SD......",
+    "..........IIDDoe.....",
+    "..........D...op.....",
+    "..........D.IWoe.....",
+    "..........SWISD......",
+    "..........E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+#% Damage to Crowd Controlled Enemies",
+     "x": "+#% Damage to Crowd Controlled Enemies"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "c": {
+     "t": "rare",
+     "n": "Calculated",
+     "x": "+#% Total Armor; bonus +#% Damage to Crowd Controlled Enemies with 210 Intelligence (+75 per board after the first)"
+    },
+    "d": {
+     "t": "rare",
+     "n": "Deviant",
+     "x": "+#% Maximum Life; bonus +#% Resistance to All Elements with 230 Intelligence (+75 per board after the first)"
+    },
+    "e": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "f": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "g": {
+     "t": "magic",
+     "n": "+7 Intelligence",
+     "x": "+7 Intelligence"
+    },
+    "h": {
+     "t": "rare",
+     "n": "Devious",
+     "x": "+10 Dexterity; bonus +#% Damage to Crowd Controlled Enemies with 230 Intelligence (+75 per board after the first)"
+    },
+    "i": {
+     "t": "legendary",
+     "n": "Cheap Shot",
+     "x": "You deal ×50% increased damage, doubled against Crowd Controlled enemies."
+    },
+    "j": {
+     "t": "magic",
+     "n": "+7 Strength",
+     "x": "+7 Strength"
+    },
+    "k": {
+     "t": "magic",
+     "n": "+#% Damage",
+     "x": "+#% Damage"
+    },
+    "l": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "m": {
+     "t": "rare",
+     "n": "Artifice",
+     "x": "+10 Dexterity; bonus +#% Damage with 230 Strength (+75 per board after the first)"
+    },
+    "n": {
+     "t": "rare",
+     "n": "Safeguard",
+     "x": "+#% Maximum Life; bonus +#% Total Armor with 760 Dexterity (+455 per board after the first)"
+    },
+    "o": {
+     "t": "magic",
+     "n": "Damage Bonus To High Health",
+     "x": "Damage Bonus To High Health"
+    },
+    "p": {
+     "t": "rare",
+     "n": "Spearhead",
+     "x": "+#% Maximum Life; bonus Damage Bonus To High Health with 190 Intelligence (+75 per board after the first)"
+    }
+   },
+   "d4data_id": "Paragon_Rogue_03"
+  },
+  "Deadly Ambush": {
+   "cells": [
+    "..........E..........",
+    ".........SSD.........",
+    ".........WDI.........",
+    ".........DDW.........",
+    ".........D.S.........",
+    "........DSSDI........",
+    ".......DSWDIID.......",
+    "......SaI.D.DbS......",
+    ".....DcdcDGSefeD.....",
+    "....IIac.SSD.ebDI....",
+    "EWSDWDDISDDIIDSSWDDDE",
+    "..DD.....DSW.....SS..",
+    "..DSgDIDIW.IDWDDhDI..",
+    "...igISDISDDDIDDhj...",
+    "..ikg..ISDDSIW..hlj..",
+    "......m.D.n.I.o......",
+    ".....hpmI...Doqr.....",
+    "......hhI...Drr......",
+    ".......ISD.SIW.......",
+    ".......DDDSWIS.......",
+    "..........E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+7 Intelligence",
+     "x": "+7 Intelligence"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+7 Strength",
+     "x": "+7 Strength"
+    },
+    "c": {
+     "t": "magic",
+     "n": "+#% Damage to Enemies Affected by Elemental Skills",
+     "x": "+#% Damage to Enemies Affected by Elemental Skills"
+    },
+    "d": {
+     "t": "rare",
+     "n": "Engineering",
+     "x": "+10 Dexterity; bonus +#% Damage to Enemies Affected by Elemental Skills with 230 Intelligence (+75 per board after the first)"
+    },
+    "e": {
+     "t": "magic",
+     "n": "+#% Critical Strike Damage",
+     "x": "+#% Critical Strike Damage"
+    },
+    "f": {
+     "t": "rare",
+     "n": "Ensnarement",
+     "x": "+10 Dexterity; bonus +#% Critical Strike Damage with 210 Strength (+75 per board after the first)"
+    },
+    "g": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "h": {
+     "t": "magic",
+     "n": "+#% Elemental Damage",
+     "x": "+#% Elemental Damage"
+    },
+    "i": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "j": {
+     "t": "magic",
+     "n": "+#% Elemental Cooldown Reduction",
+     "x": "+#% Elemental Cooldown Reduction"
+    },
+    "k": {
+     "t": "rare",
+     "n": "Immunization",
+     "x": "+#% Total Armor; bonus +#% Resistance to All Elements with 190 Strength (+75 per board after the first)"
+    },
+    "l": {
+     "t": "rare",
+     "n": "Spring-loaded",
+     "x": "Traps Arm 0.5 |4Second:Seconds; Faster; bonus +#% Elemental Cooldown Reduction with 210 Intelligence (+75 per board after the first)"
+    },
+    "m": {
+     "t": "magic",
+     "n": "+1% Critical Strike Chance",
+     "x": "+1% Critical Strike Chance"
+    },
+    "n": {
+     "t": "legendary",
+     "n": "Deadly Ambush",
+     "x": "You deal ×60% increased Critical Strike Damage and Damage Over Time to enemies affected by your Trap Skills."
+    },
+    "o": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "p": {
+     "t": "rare",
+     "n": "Trapper",
+     "x": "+#% Critical Strike Chance; bonus +#% Elemental Damage with 700 Dexterity (+455 per board after the first) and 190 Intelligence (+70 per board after the first)"
+    },
+    "q": {
+     "t": "rare",
+     "n": "Cunning",
+     "x": "+#% Resistance to All Elements; bonus +#% Total Armor with 210 Strength (+75 per board after the first)"
+    },
+    "r": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    }
+   },
+   "d4data_id": "Paragon_Rogue_04"
+  },
+  "Leyrana's Instinct": {
+   "cells": [
+    "..........E..........",
+    ".........SSDII.......",
+    ".........WD.IDS......",
+    ".........DD.DSS.Ia...",
+    ".........DI.DWbcSD...",
+    "........DSS..Icdb....",
+    ".......efWD.IDS.bDD..",
+    ".....Sgfg.D.DSS.ISSD.",
+    "....SDIf..ISDWD.SDII.",
+    "....IISD..hiI......D.",
+    "EWSDWDD..ijhIDSSWDDDE",
+    ".SDDI...DDh...SDISSD.",
+    "...SSDIDIW...klD.....",
+    "..SDIISDD..Dllm......",
+    ".noDW.DIS.DSIk.......",
+    "Iop.IG.DD.SWIS.......",
+    ".DnoSDIDIWIID........",
+    "..SDi.SDISD..........",
+    "...DqriI.DD..........",
+    "....Iiq..DS..........",
+    ".....D....E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "legendary",
+     "n": "Leyrana's Instinct",
+     "x": "Your Core Skills deal ×60% increased damage. When Inner Sight's gauge becomes full, you gain +100% Dodge Chance for # seconds."
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "c": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "d": {
+     "t": "rare",
+     "n": "Suffused Resilience",
+     "x": "+#% Total Armor; bonus +#% Resistance to All Elements with 190 Intelligence (+75 per board after the first)"
+    },
+    "e": {
+     "t": "rare",
+     "n": "Immunization",
+     "x": "+#% Total Armor; bonus +#% Resistance to All Elements with 190 Strength (+75 per board after the first)"
+    },
+    "f": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "g": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "h": {
+     "t": "magic",
+     "n": "+#% Attack Speed",
+     "x": "+#% Attack Speed"
+    },
+    "i": {
+     "t": "magic",
+     "n": "+#% Damage",
+     "x": "+#% Damage"
+    },
+    "j": {
+     "t": "rare",
+     "n": "Nimble",
+     "x": "+#% Damage; bonus +#% Attack Speed with 890 Dexterity (+455 per board after the first)"
+    },
+    "k": {
+     "t": "magic",
+     "n": "+#% Healing Received",
+     "x": "+#% Healing Received"
+    },
+    "l": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "m": {
+     "t": "rare",
+     "n": "Restorative",
+     "x": "+#% Healing Received; bonus +#% Maximum Life with 210 Intelligence (+75 per board after the first)"
+    },
+    "n": {
+     "t": "magic",
+     "n": "+7 Intelligence",
+     "x": "+7 Intelligence"
+    },
+    "o": {
+     "t": "magic",
+     "n": "+#% Elemental Damage",
+     "x": "+#% Elemental Damage"
+    },
+    "p": {
+     "t": "rare",
+     "n": "Essential",
+     "x": "+10 Dexterity; bonus +#% Elemental Damage with 230 Intelligence (+75 per board after the first)"
+    },
+    "q": {
+     "t": "magic",
+     "n": "+7 Strength",
+     "x": "+7 Strength"
+    },
+    "r": {
+     "t": "rare",
+     "n": "Punishment",
+     "x": "+10 Dexterity; bonus +#% Damage with 190 Strength (+75 per board after the first)"
+    }
+   },
+   "d4data_id": "Paragon_Rogue_05"
+  },
+  "No Witnesses": {
+   "cells": [
+    "..........E..........",
+    "......SDDSSDIID......",
+    ".....abDSW.IIDcd.....",
+    ".....eb.......cf.....",
+    "....SabI.....WcdS....",
+    "...DIISDDS.DIIDDII...",
+    "...D...DSWgIID...D...",
+    "...hbi...DDW...jkl...",
+    "..DSbhbDI...DWklkDI..",
+    ".ISD.ISDISSDSIDD.ISD.",
+    "EWSDWD.ISD.IID.SWDDDE",
+    "...DISSmnDSWcoSDIS...",
+    "....SDnp.WGI.qcDS....",
+    "......mnISDDDco......",
+    ".......ISD.SIW.......",
+    "........DDSWI........",
+    ".........W.I.........",
+    ".........SDD.........",
+    ".........DDS.........",
+    ".........DSW.........",
+    "..........E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+0.12 Life per 5 Seconds",
+     "x": "+0.12 Life per 5 Seconds"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "c": {
+     "t": "magic",
+     "n": "+#% Elemental Damage",
+     "x": "+#% Elemental Damage"
+    },
+    "d": {
+     "t": "magic",
+     "n": "+#% Attack Speed",
+     "x": "+#% Attack Speed"
+    },
+    "e": {
+     "t": "rare",
+     "n": "Recuperate",
+     "x": "+0.25 Life per 5 Seconds; bonus +#% Maximum Life with 230 Strength (+75 per board after the first)"
+    },
+    "f": {
+     "t": "rare",
+     "n": "Culler",
+     "x": "+#% Non-Physical Damage; bonus +#% Attack Speed with 230 Strength (+75 per board after the first)"
+    },
+    "g": {
+     "t": "legendary",
+     "n": "No Witnesses",
+     "x": "Your Ultimate Skills gain an additional ×30% damage from your Damage with Ultimate bonus and grant this bonus to all other Skills for 10 seconds when cast."
+    },
+    "h": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "i": {
+     "t": "rare",
+     "n": "Training",
+     "x": "+#% Resistance to All Elements; bonus +#% Maximum Life with 210 Strength (+75 per board after the first)"
+    },
+    "j": {
+     "t": "rare",
+     "n": "Fleeting",
+     "x": "+#% Dodge Chance; bonus +#% Impairment Reduction with 210 Strength (+75 per board after the first)"
+    },
+    "k": {
+     "t": "magic",
+     "n": "+#% Impairment Reduction",
+     "x": "+#% Impairment Reduction"
+    },
+    "l": {
+     "t": "magic",
+     "n": "+#% Dodge Chance",
+     "x": "+#% Dodge Chance"
+    },
+    "m": {
+     "t": "magic",
+     "n": "+7 Intelligence",
+     "x": "+7 Intelligence"
+    },
+    "n": {
+     "t": "magic",
+     "n": "+#% Damage",
+     "x": "+#% Damage"
+    },
+    "o": {
+     "t": "magic",
+     "n": "+7 Strength",
+     "x": "+7 Strength"
+    },
+    "p": {
+     "t": "rare",
+     "n": "Skillful",
+     "x": "+10 Dexterity; bonus +#% Damage with 210 Intelligence (+75 per board after the first)"
+    },
+    "q": {
+     "t": "rare",
+     "n": "Deliverance",
+     "x": "+10 Dexterity; bonus +#% Elemental Damage with 210 Strength (+75 per board after the first)"
+    }
+   },
+   "d4data_id": "Paragon_Rogue_06"
+  },
+  "Exploit Weakness": {
+   "cells": [
+    "..........E..........",
+    ".........SSD.........",
+    ".........WDI.........",
+    ".........DDW.........",
+    "........IDISa........",
+    ".......DDS.ab........",
+    "....cdcdSW.ae........",
+    "...DIdf.IDDb.........",
+    "...SS.....I...gdh....",
+    "...DI.....S..dhhIISD.",
+    "EWSD.D..SDDIID..WDDDE",
+    ".SDDISD.DDS..SSDISSD.",
+    "..DSSDI.iWI..WDDS....",
+    "...DIISD......jD.....",
+    ".kj.WD.ISD...lm......",
+    "IjnDIGSDDDS..jj......",
+    ".Dkj.DIDIW.IDDm......",
+    "..SDoI.DISDDDI.......",
+    "...Dpqo.SDD..........",
+    "....Iop..DS..........",
+    ".....D....E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "c": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "d": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "e": {
+     "t": "rare",
+     "n": "Defensive Stance",
+     "x": "+#% Maximum Life; bonus +#% Resistance to All Elements with 210 Intelligence (+75 per board after the first)"
+    },
+    "f": {
+     "t": "rare",
+     "n": "Toughened",
+     "x": "+#% Maximum Life; bonus +#% Total Armor with 210 Intelligence (+75 per board after the first)"
+    },
+    "g": {
+     "t": "rare",
+     "n": "Unassailable",
+     "x": "+#% Vulnerable Damage; bonus +#% Total Armor with 190 Intelligence (+70 per board after the first) and 185 Strength (+70 per board after the first)"
+    },
+    "h": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "i": {
+     "t": "legendary",
+     "n": "Exploit Weakness",
+     "x": "You deal ×60% increased Vulnerable damage. The first time you hit a Vulnerable enemy, their damage is reduced by ×20% for 6 seconds."
+    },
+    "j": {
+     "t": "magic",
+     "n": "+#% Vulnerable Damage",
+     "x": "+#% Vulnerable Damage"
+    },
+    "k": {
+     "t": "magic",
+     "n": "+7 Strength",
+     "x": "+7 Strength"
+    },
+    "l": {
+     "t": "rare",
+     "n": "Exploit",
+     "x": "+#% Lucky Hit Chance; bonus +#% Vulnerable Damage with 700 Dexterity (+455 per board after the first) and 190 Intelligence (+70 per board after the first)"
+    },
+    "m": {
+     "t": "magic",
+     "n": "+#% Lucky Hit Chance",
+     "x": "+#% Lucky Hit Chance"
+    },
+    "n": {
+     "t": "rare",
+     "n": "Artifice",
+     "x": "+10 Dexterity; bonus +#% Damage with 230 Strength (+75 per board after the first)"
+    },
+    "o": {
+     "t": "magic",
+     "n": "+#% Damage to Elites",
+     "x": "+#% Damage to Elites"
+    },
+    "p": {
+     "t": "magic",
+     "n": "+7 Intelligence",
+     "x": "+7 Intelligence"
+    },
+    "q": {
+     "t": "rare",
+     "n": "Misery",
+     "x": "+10 Dexterity; bonus +#% Damage to Elites with 190 Intelligence (+75 per board after the first)"
+    }
+   },
+   "d4data_id": "Paragon_Rogue_07"
+  },
+  "Cunning Stratagem": {
+   "cells": [
+    ".....D....E..........",
+    "....IDSDDSSD.........",
+    "...SWDa...DI.........",
+    "..D.ISbca.DW.........",
+    ".DDS.DIbb..S.........",
+    "DDSDIGSDDSDDI........",
+    ".WdeWD.DSW..b........",
+    ".S.feSS.ID.gh........",
+    ".D.deDID.D.bbhDDSDII.",
+    ".I...ISDISSD..DDI.SD.",
+    "EWSD.D...D.II...i.DDE",
+    ".SDDIS.jkDS.D..lm.SD.",
+    ".....Dkmk.IIDWmiiSII.",
+    "........m...D..D.....",
+    "........SD..k.SSW....",
+    "........DD.nmSD.IS...",
+    "........IWmkm.DSSD...",
+    "........I...D..DIo...",
+    "........SDDSI........",
+    "........DDSWI........",
+    "..........E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+7 Intelligence",
+     "x": "+7 Intelligence"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Elemental Damage",
+     "x": "+#% Elemental Damage"
+    },
+    "c": {
+     "t": "rare",
+     "n": "Finisher",
+     "x": "+10 Dexterity; bonus +#% Elemental Damage with 230 Intelligence (+75 per board after the first)"
+    },
+    "d": {
+     "t": "magic",
+     "n": "+7 Strength",
+     "x": "+7 Strength"
+    },
+    "e": {
+     "t": "magic",
+     "n": "+#% Damage",
+     "x": "+#% Damage"
+    },
+    "f": {
+     "t": "rare",
+     "n": "Fundamentals",
+     "x": "+10 Dexterity; bonus +#% Damage with 190 Strength (+75 per board after the first)"
+    },
+    "g": {
+     "t": "rare",
+     "n": "Dominant",
+     "x": "+#% Elemental Attack Speed; bonus +#% Elemental Damage with 190 Intelligence (+70 per board after the first) and 185 Strength (+70 per board after the first)"
+    },
+    "h": {
+     "t": "magic",
+     "n": "+#% Elemental Attack Speed",
+     "x": "+#% Elemental Attack Speed"
+    },
+    "i": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "j": {
+     "t": "rare",
+     "n": "Haven",
+     "x": "+#% Total Armor; bonus +#% Maximum Life with 230 Intelligence (+75 per board after the first)"
+    },
+    "k": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "l": {
+     "t": "rare",
+     "n": "Denial",
+     "x": "+#% Total Armor; bonus +#% Resistance to All Elements with 190 Strength (+75 per board after the first)"
+    },
+    "m": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "n": {
+     "t": "rare",
+     "n": "Slayer",
+     "x": "+#% Maximum Life; bonus +#% Total Armor with 210 Strength (+75 per board after the first)"
+    },
+    "o": {
+     "t": "legendary",
+     "n": "Cunning Stratagem",
+     "x": "Your Combo Point bonuses are increased by ×60%."
+    }
+   },
+   "d4data_id": "Paragon_Rogue_08"
+  },
+  "Danse Macabre": {
+   "cells": [
+    "..........E..........",
+    ".......DDSSDII.......",
+    ".......D..D..D.......",
+    ".......DID.WDS.......",
+    ".......abDIScd.......",
+    "......SebSSDcfD......",
+    ".....DabSWGIIcdS.....",
+    "......SDIDDWDSS......",
+    ".DDSSDIDI...SWDDSDII.",
+    ".IS.gh.DI.S.DI.ii.SD.",
+    "EWS.jh..SDDII..kl.DDE",
+    ".SD.ghSDDDSWDSSik.SD.",
+    ".DDSSDISI.I.DIDDSDII.",
+    "........I.m.D........",
+    "......noS.D.Ipp......",
+    "......nqDDSWIrp......",
+    "......onIWIIDss......",
+    "........I...D........",
+    "........SD.SI........",
+    "........DDSWI........",
+    "..........E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+7 Intelligence",
+     "x": "+7 Intelligence"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Damage to Elites",
+     "x": "+#% Damage to Elites"
+    },
+    "c": {
+     "t": "magic",
+     "n": "Damage Bonus To High Health",
+     "x": "Damage Bonus To High Health"
+    },
+    "d": {
+     "t": "magic",
+     "n": "+7 Strength",
+     "x": "+7 Strength"
+    },
+    "e": {
+     "t": "rare",
+     "n": "Giant Killer",
+     "x": "+10 Dexterity; bonus +#% Damage to Elites with 210 Intelligence (+75 per board after the first)"
+    },
+    "f": {
+     "t": "rare",
+     "n": "Assassin",
+     "x": "+10 Dexterity; bonus Damage Bonus To High Health with 210 Strength (+75 per board after the first)"
+    },
+    "g": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "h": {
+     "t": "magic",
+     "n": "+#% Damage to Distant Enemies",
+     "x": "+#% Damage to Distant Enemies"
+    },
+    "i": {
+     "t": "magic",
+     "n": "+#% Damage to Close Enemies",
+     "x": "+#% Damage to Close Enemies"
+    },
+    "j": {
+     "t": "rare",
+     "n": "Ranger",
+     "x": "+#% Damage to Distant Enemies; bonus +#% Total Armor with 700 Dexterity (+455 per board after the first) and 190 Intelligence (+70 per board after the first)"
+    },
+    "k": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "l": {
+     "t": "rare",
+     "n": "Brawler",
+     "x": "+#% Damage to Close Enemies; bonus +#% Total Armor with 700 Dexterity (+455 per board after the first) and 190 Strength (+70 per board after the first)"
+    },
+    "m": {
+     "t": "legendary",
+     "n": "Danse Macabre",
+     "x": "Casting a Mobility or Subterfuge Skill increases your damage by ×60% for 10 seconds."
+    },
+    "n": {
+     "t": "magic",
+     "n": "+#% Elemental Cooldown Reduction",
+     "x": "+#% Elemental Cooldown Reduction"
+    },
+    "o": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "p": {
+     "t": "magic",
+     "n": "+#% Elemental Cooldown Reduction",
+     "x": "+#% Elemental Cooldown Reduction"
+    },
+    "q": {
+     "t": "rare",
+     "n": "Acrobat",
+     "x": "+#% Maximum Life; bonus +#% Elemental Cooldown Reduction with 190 Strength (+75 per board after the first)"
+    },
+    "r": {
+     "t": "rare",
+     "n": "Skulker",
+     "x": "+#% Resistance to All Elements; bonus +#% Elemental Cooldown Reduction with 230 Intelligence (+75 per board after the first)"
+    },
+    "s": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    }
+   },
+   "d4data_id": "Paragon_Rogue_10"
+  }
+ }
+}

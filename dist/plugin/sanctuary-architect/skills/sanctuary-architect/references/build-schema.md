@@ -1,0 +1,345 @@
+# Build JSON Schema
+
+The renderer (`scripts/render_build.py`) turns one JSON object into the multi-page guide.
+Every page except Overview is hidden automatically when its section is empty, so omit
+what does not apply rather than padding it. Fill what does apply fully.
+
+## Text formatting inside any string
+
+- `**bold**` for emphasis
+- Blank line = new paragraph, single newline = line break
+- Highlight tokens (rendered in D4 rarity colours, like Maxroll's inline item links):
+  - `{s:Blazing Scream}` skill
+  - `{l:Sadistic Aspect}` legendary aspect / legendary item
+  - `{u:Temerity}` unique
+  - `{m:Ring of Starless Skies}` mythic unique
+  - `{r:Jah}` rune / runeword
+  - `{g:Control}` paragon glyph
+  - `{y:Rare Amulet}` rare item
+
+Use tokens liberally in summaries, rotation steps and "why" text; it is what makes the
+page read like a real guide.
+
+## Top-level shape
+
+```json
+{
+  "meta": {
+    "class": "Warlock",                      // required
+    "build_name": "Blazing Scream Warlock",  // required
+    "archetype": "Hellfire / Demonology",
+    "purpose": "Endgame Push",               // required: Leveling | Overall | Endgame Push | Speedfarming | Bossing
+    "season": "Season 15: Hell's Legacy",    // required
+    "patch": "3.x.x",
+    "updated": "2026-09-22",                 // required: date the research was done
+    "difficulty": "Medium",
+    "budget": "Mid (no Mythics required)",
+    "tagline": "One or two sentences selling the build.",
+    "season_number": 16,                     // integer; the app flags guides older than the live season
+    "also_good_for": ["Bossing"],            // optional extra content types for the app's type filter
+    "slug": "optional-url-slug",
+    "submitted_by": "syncrosys",             // GitHub login of who asked for / submitted the build; "Claude" if no person did
+    "updated_by": "real-caustic",            // optional: who submitted the latest in-place update, when someone else
+    "nuances": ["Keep Shadow Step for mobility"]  // optional: preferences the submitter asked for while building it
+  },
+
+  "tiers": {                                 // grade all four vectors, S+ to D
+    "speedfarming": {"grade": "S", "note": "Short card note", "reason": "Longer why for ratings table"},
+    "bossing":      {"grade": "A", "note": "...", "reason": "..."},
+    "pushing":      {"grade": "A", "note": "...", "reason": "..."},
+    "overall":      {"grade": "S", "note": "...", "reason": "..."}
+  },
+
+  "overview": {
+    "summary": "What the build does and why it works. 2-4 short paragraphs.",
+    "core_mechanic": "One-line damage/sustain loop.",
+    "playstyle": "How it feels, positioning, what to watch for.",
+    "key_items": ["{u:Temerity} for ...", "{l:Sadistic Aspect} for ..."],
+    "strengths": ["..."],
+    "weaknesses": ["..."]
+  },
+
+  "skills": {
+    "bar": [ {"slot": "LMB", "name": "Command Fallen", "note": "Generator"} ],   // 6 entries: LMB, RMB, 1-4 (or Q W E R)
+    "allocation": [
+      {"order": 1, "skill": "Blazing Scream", "points": "5", "modifiers": "Modifier A / Modifier B / Variant: Orbital Scream", "note": "..."}
+    ],
+    "class_mechanic": {
+      "name": "Class mechanic name (e.g. Book of the Dead, Spirit Hall, Specialization)",
+      "summary": "...",
+      "choices": [ {"name": "...", "why": "..."} ]
+    },
+    "rotation":      [ {"action": "Cast {s:Dark Prison} on the pack", "detail": "Why / timing"} ],
+    "rotation_boss": [ {"action": "...", "detail": "..."} ],
+    "notes": "Optional extra skill discussion.",
+    "tree": [ {"category": "Core", "skills": [{"name": "Blazing Scream", "max": 5}]} ],      // optional: every class skill, so untaken ones show
+    "level_plan": [ {"level": 2, "skill": "Blazing Scream", "points": 1, "pick": "Modifier: ...", "note": "..."} ], // Leveling: one entry per point
+    "tree_plan": [ {"level": 2, "skill": "Blazing Scream", "pick": "Unlock"}, {"level": 7, "skill": "Blazing Scream", "pick": "Modifier: ..."} ] // optional override
+  },
+  // Skill Tree card: every guide gets the class's real in-game tree (skill/assets/skilltree/<class>.json)
+  // with a level slider. The renderer places each point from `allocation` (skill order, then the
+  // modifier and variant names exactly as the game spells them, separated by " / "), plus
+  // `level_plan` picks. Names that are not on the tree, or two picks from the same pick-one
+  // choice, show as "Planner notes" under the map; fix them in `allocation`. Use `tree_plan`
+  // only when the point order matters more than the automatic one (it is used as written).
+
+  "paragon": {
+    "summary": "Board philosophy, which stats the nodes chase.",
+    "boards": [
+      {"order": 1, "board": "Starting Board", "glyph": "Control", "glyph_level": "46+",
+       "legendary_node": "—",
+       "attach": {"to": 1, "dir": "N", "note": "optional text"},   // board 1 omits attach; dir = side of the parent it sits on (N/E/S/W)
+       "rotation": 0,                                              // 0 | 90 | 180 | 270, clockwise, as shown in the planner
+       "allocated": ["...21 strings of 21 chars..."],              // '#' (any non-space, non '.') = node taken; same grid as the layout
+       "layout": {"cells": ["..."], "legend": {}},                 // optional: only if the board is not in assets/paragon/<class>.json
+       "note": "..."}
+    ],
+    "glyph_priority": ["{g:Control} to 46 first for the radius bonus", "..."],
+    "node_notes": "Pathing tips, which rares to grab, stat thresholds."
+  },
+
+  "gear": {
+    "slots": [
+      {"slot": "Helm", "item": "Leoric's Crown", "rarity": "Unique",   // Legendary | Unique | Mythic | Rare
+       "power": "Unique power or aspect effect in one line",
+       "affixes": ["Maximum Life", "Cooldown Reduction", "Armor"],
+       "greater_affixes": ["Maximum Life"],                               // subset of affixes to badge as GA
+       "temper": ["Defensive: Max Life %", "Utility: Cooldown"],
+       "masterwork": "Crit Maximum Life",
+       "socket": "Royal Sapphire / Splinter of Hellfire"}
+    ],
+    "aspects":  [ {"name": "Sadistic Aspect", "slot": "Amulet", "why": "..."} ],
+    "uniques":  [ {"name": "Temerity", "slot": "Pants", "priority": "BiS", "why": "..."} ],  // priority: BiS | Alt | Mythic | Leveling
+    "extra_slots": [ {"slot": "Talisman", "item": "...", "note": "..."}, {"slot": "Charm 1", "item": "...", "note": "..."} ]
+  },
+
+  "stats": {
+    "priority":     [ {"stat": "Maximum Life", "why": "..."} ],       // ordered, most important first
+    "breakpoints":  [ {"stat": "Cooldown Reduction", "target": "~50%", "note": "..."} ],
+    "tempering":    [ {"slot": "Weapon", "manual": "Manual name", "affix": "..."} ],
+    "masterworking":"Which affix to crit on each slot and why.",
+    "gems":         [ {"slot": "Weapon", "gem": "Royal Emerald", "why": "..."} ]
+  },
+
+  "seasonal": {
+    "system_name": "Season mechanic name",
+    "summary": "What the system is and how this build uses it.",
+    "sections": [
+      {"title": "Recommended Powers", "intro": "optional", "items": [ {"name": "...", "detail": "..."} ]}
+    ]
+  },
+
+  "systems": {
+    "runes":       [ {"name": "Enigma", "recipe": "Jah + Ith + Ber", "note": "Where it goes and why"} ],
+    "mercenary":   {"hired": "Name + key skill picks", "reinforcement": "Name + trigger", "notes": "..."},
+    "consumables": ["Elixir / incense recommendations"],
+    "other":       [ {"title": "Horadric Cube Recipes", "detail": "...", "items": ["..."]} ]
+  },
+
+  "progression": [
+    {"stage": "Campaign / Early", "level_range": "1-15", "focus": "What to do", "changes": ["Swap X for Y at level 15"]}
+  ],
+
+  "variants": [
+    {"name": "Speedfarm Variant", "purpose": "Helltides, Nightmare Dungeons", "swaps": ["Replace ... with ...", "..."]}
+  ],
+
+  "transition": {                            // REQUIRED for Leveling guides
+    "from": "Build name (defaults to this guide)",
+    "to": {"build_name": "Endgame build", "purpose": "Overall", "guide": "warlock/some-endgame-slug"},   // guide = repo id if it exists
+    "when": "Level 60, Torment I unlocked, ...",
+    "summary": "Why this endgame build and what changes.",
+    "steps": [ {"action": "Respec ...", "detail": "..."} ],
+    "keep": ["Gear/aspects that carry over"],
+    "alternatives": [ {"build_name": "...", "purpose": "Speedfarming", "guide": "optional id", "why": "..."} ]
+  },
+
+  "tooltips": {                              // hover/tap text for highlighted names; glossary covers shared mechanics
+    "Temerity": {"kind": "Unique · Pants", "text": "One or two sentences on what it does in this build."},
+    "Blazing Scream": "A plain string also works."
+  },
+
+  "sources": [ {"title": "Maxroll: Blazing Scream Warlock Guide", "url": "https://...", "accessed": "2026-09-22", "note": "optional"} ],
+  "confidence_notes": ["Paragon order is inferred from two sources that disagree; verify in-game."]
+}
+```
+
+## Page map (what the reader sees)
+
+| # | Page | Driven by |
+|---|------|-----------|
+| I | Overview | `overview`, `tiers`, `skills.bar` |
+| II | Skills & Rotation | `skills` |
+| III | Paragon Board | `paragon` |
+| IV | Gear, Aspects & Uniques | `gear` |
+| V | Stats, Tempering & Gems | `stats` |
+| VI | Seasonal Mechanics | `seasonal` |
+| VII | Runes, Mercenaries & Systems | `systems` |
+| VIII | Leveling & Progression | `progression` |
+| IX | Endgame Transition | `transition` |
+| X | Variants & Swaps | `variants` |
+| XI | Change Log | `changelog` (written by `scripts/lineage.py merge`) |
+| XII | Loot Filters | generated from `gear.slots` and `stats.priority` (see below); `loot_filters` |
+| XIII | Sources & Notes | `sources`, `confidence_notes` |
+
+Each card title becomes a clickable sub-entry in the sidebar index for its page.
+
+## Versions and change log
+
+One build should be one card in the app. When a guide is an older version of another
+(same class, same purpose, same origin: meta or AI-crafted; mostly the same skills, items
+and paragon; older season, patch or research date), fold it in instead of keeping two
+cards or deleting the old one:
+
+```bash
+python skill/scripts/lineage.py candidates                 # pairs scoring >= 0.70 (--all: >= 0.50)
+python skill/scripts/lineage.py diff OLD_ID NEW_ID         # preview what changed
+python skill/scripts/lineage.py merge OLD_ID NEW_ID --note "Why it changed"   # --note may repeat
+python skill/scripts/lineage.py unmerge OLD_ID             # undo
+```
+
+`merge` never deletes anything. It sets `meta.superseded_by` on the old guide (it still
+renders, shows an "Older version" banner and opens from the change log) and adds an entry
+to the current guide's `changelog`, newest first. The old guide's own change log is carried
+over, and anything that pointed at the old guide now points at the current one.
+
+```json
+"changelog": [{
+  "guide": "rogue/dance-of-knives-rogue-overall-s15",
+  "from": "Season 15 · 2.5.0 · 2026-09-20",
+  "to": "Season 16 · 3.3.0 · 2026-11-30",
+  "season_number": 15, "patch": "2.5.0", "updated": "2026-09-20",
+  "build_name": "Dance of Knives Rogue",
+  "summary": "Season 15 → 16; 2 skill changes; glyph swaps; Overall A → S ▲",
+  "changes": {
+    "skills":  {"added": ["Shadow Clone"], "removed": ["Shadow Step"]},
+    "uniques": {"added": [], "removed": []},
+    "aspects": {"added": [], "removed": []},
+    "paragon": {"added": [], "removed": [], "glyphs": [{"board": "Exploit Weakness", "from": "Exploit", "to": "Tracker"}]},
+    "grades":  {"overall": ["A", "S"]},
+    "stats":   {"from": ["..."], "to": ["..."]},
+    "meta":    {"budget": ["old", "new"]}
+  },
+  "notes": ["Hand-written: why it changed."],
+  "similarity": 0.82
+}]
+```
+
+Similarity is a weighted overlap (Jaccard) of the skill bar (40%), uniques (20%), aspects
+(15%), name and archetype words (15%) and paragon legendary nodes and glyphs (10%); a
+feature neither guide lists is left out of the average. Class, purpose and meta/AI origin
+must match, demo guides never match, and a Leveling guide is never a duplicate of the
+endgame build it hands off to. `render_build.py` prints a NOTE for every candidate and
+lists them in `index.json` as `merge_candidates`; the app tags the older card with a link
+to the newer one until it is merged. Merged guides move from `guides` to `history` in
+`index.json`, and their current guide gets `versions`, `changelog_count` and `last_change`.
+
+
+### Submitters
+
+`meta.submitted_by` is the submitter's GitHub login, or `Claude` when no person asked for the
+build. The app and guide show a display name from `skill/assets/submitters.json` (a login not
+listed there is capitalised per hyphen part: `real-caustic` → `Real-Caustic`). When someone
+else updates a guide in place, set `meta.updated_by`. `index.json` carries `submitter` and
+`submitted_by` per guide, `updated_by`/`updater` when set, and a top-level `submitters` list
+for the app's **By** filter.
+
+Near-identical guides from different submitters are versions of one build: merge them and
+the card shows who submitted the latest version (`first_submitted_by` and `contributors`
+keep the rest; each changelog entry has `by`). When either submitter wrote down `nuances`,
+the guides stay separate builds: `lineage.py candidates` skips the pair and `merge` refuses
+it without `--force`. `tools/backfill_submitters.py` fills `submitted_by` for older guides
+from git history and their pull requests.
+
+## Paragon map data
+
+The Paragon page draws every board as a zoomable, pannable map: every node is shown and
+identified on hover/tap, and the nodes in `allocated` are lit. Two pieces of data drive it:
+
+**1. Board layouts** (shared by every guide of a class, entered once per season):
+`skill/assets/paragon/<class>.json`
+
+```json
+{
+  "season_number": 16, "patch": "3.3.0", "verified": "2026-12-02",
+  "sources": ["https://maxroll.gg/d4/planner/..."],
+  "boards": {
+    "Starting Board": {
+      "cells": ["..........E..........", "... 21 rows of 21 chars ..."],
+      "legend": {
+        "a": {"t": "magic", "n": "Damage", "x": "+7.5% Damage"},
+        "b": {"t": "rare",  "n": "Brute",  "x": "+10% Damage, +5% Armor; bonus +10% Damage with 280 Strength"}
+      }
+    }
+  }
+}
+```
+
+Cell codes, in the board's **unrotated** orientation (as the planner shows it at 0°):
+
+| Code | Node |
+|---|---|
+| `.` | no node |
+| `S` `D` `I` `W` | normal node: +5 Strength / Dexterity / Intelligence / Willpower |
+| `G` | glyph socket (name filled from the board's `glyph`) |
+| `L` | legendary node (name filled from the board's `legendary_node`) |
+| `E` | gate · `O` the start node on the Starting Board |
+| any other character | defined in `legend`: `t` = normal / magic / rare / legendary, `n` = name, `x` = exact stat text |
+
+A guide can carry a board inline as `layout` instead (used by the demo guide).
+
+**2. Allocation per guide:** `allocated` is the same 21 x 21 grid; mark taken nodes with
+`#` and everything else with `.`. The renderer checks sizes, unknown codes and marks on
+empty cells. Board placement: board 1 at the origin, each next board on the `dir` side of
+board `attach.to`; `rotation` turns the layout clockwise.
+
+Layouts for every class come from the game data (`tools/paragon_from_d4data.py`, see
+`skill/assets/paragon/README.md`); never draw a board from memory. Fill `allocated` with
+`tools/paragon_autopath.py` (a computed route) and hand-edit it when the build's exact path
+is known. If a layout is missing the map shows an empty frame and the renderer warns.
+
+## Gear page
+
+`gear.slots` drives a paper-doll view (armour left, jewellery and weapons right) with
+item cards on hover/tap, plus a "Name + stats only" switch for a compact list. List
+`affixes` **in priority order**: the card numbers them as the recommended stats, and any
+affix also in `greater_affixes` gets a ★.
+
+## Loot filters
+
+Every guide gets two in-game loot filter import codes, generated at render time by
+`skill/scripts/lootfilter.py`; nothing extra goes in the JSON:
+
+- **Leveling (1-70):** Mythic, Unique, Codex upgrade and Greater Affix highlights, a gold
+  "Build stats" rule (Rare or Legendary with at least 2 of the first `stats.priority` stats),
+  shows Charms/Seals, Legendaries and Rares, hides Common and Magic.
+- **Endgame (Torment):** one gold rule per gear slot type (Legendary of that type with at
+  least 3 of the slot's `affixes`; Ring 1/Ring 2 and weapon slots merge by item type; Unique
+  and Mythic slots are skipped), 2+ Greater Affixes, Codex upgrade, Uniques, Charms/Seals,
+  an optional Ancestral rule (off by default), then **hide everything else**. A Leveling
+  guide's endgame filter comes from the guide its `transition.to.guide` points at.
+
+Affix names are matched to the game's live drop affixes in `skill/assets/lootfilter/ids.json`
+(aliases cover "Vulnerable Damage Multiplier", "+ to Dance of Knives", "Energy Cost
+Reduction", "Maximum Life / Armor", "Armor and Resistance to All Elements" and similar).
+Stats that are not drop affixes (tempers such as Imbuement Potency, "+ Weapon Damage", stats
+removed in Lord of Hatred) are listed under the filter as not included. Write affixes as they
+appear on items so they match. To turn the filters off for a guide: `"loot_filters": {"enabled": false}`.
+
+Check a code: `python skill/scripts/lootfilter.py decode CODE` prints its rules;
+`python skill/scripts/lootfilter.py guide guides/<class>/<slug>.json` prints a guide's filters.
+Regenerate the IDs each season with `tools/lootfilter_from_d4data.py` (see its docstring).
+
+## Icons
+
+The renderer embeds icons from `skill/assets/icons/icons.json` for whatever the guide
+names, so nothing extra goes in the JSON:
+- **Skills**: any `{s:Name}` or skill-bar entry whose name matches `icons.json` →
+  `skills.<class>` gets that icon, tinted with its element colour.
+- **Aspects**: the type (Offensive, Defensive, Utility, Resource, Mobility) comes from
+  `skill/assets/aspect-types.json` (game data). Matching aspects get the type icon and a
+  Type column.
+- **Gear**: each slot's icon is picked from its `slot` name, and the item card shows a
+  mini inventory with that slot highlighted.
+- **Runes**: `{r:Name}` gets an icon once `icons.json` → `runes` maps the name to a glyph
+  in `icons/rune/`.

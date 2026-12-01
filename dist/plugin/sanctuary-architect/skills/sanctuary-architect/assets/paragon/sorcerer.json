@@ -1,0 +1,1111 @@
+{
+ "class": "Sorcerer",
+ "patch": "3.2.4.74043",
+ "season_number": 15,
+ "verified": "2026-11-29",
+ "source": "Diablo IV game data via DiabloTools/d4data (https://github.com/DiabloTools/d4data)",
+ "copyright": "Board layouts, node names and descriptions are game data (c) Blizzard Entertainment, Inc. Not covered by the Sanctuary Architect licence.",
+ "values_note": "'#' marks a value the game computes from a server-side power budget that is not in the game files.",
+ "boards": {
+  "Starting Board": {
+   "cells": [
+    "..........E..........",
+    ".........WWI.........",
+    ".........S.D.........",
+    "........ab.cd........",
+    ".......Dae.fdS.......",
+    "......WIbb.ccDI......",
+    ".....IIIWSGDDIWW.....",
+    "......WIDIISIWW......",
+    ".......IDIDWIS.......",
+    "........IW.II........",
+    "........gI.Dg........",
+    ".......hig.gjb.......",
+    "........h...b........",
+    "........DWIII........",
+    ".........IOW.........",
+    ".....................",
+    ".....................",
+    ".....................",
+    ".....................",
+    ".....................",
+    "....................."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+7 Dexterity",
+     "x": "+7 Dexterity"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Non-Physical Damage",
+     "x": "+#% Non-Physical Damage"
+    },
+    "c": {
+     "t": "magic",
+     "n": "+#% Damage to Elites",
+     "x": "+#% Damage to Elites"
+    },
+    "d": {
+     "t": "magic",
+     "n": "+7 Willpower",
+     "x": "+7 Willpower"
+    },
+    "e": {
+     "t": "rare",
+     "n": "Elemental Balance",
+     "x": "+10 Intelligence; bonus +#% Non-Physical Damage with 210 Dexterity (+75 per board after the first)"
+    },
+    "f": {
+     "t": "rare",
+     "n": "Studied",
+     "x": "+10 Intelligence; bonus +#% Damage to Elites with 210 Willpower (+75 per board after the first)"
+    },
+    "g": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "h": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "i": {
+     "t": "rare",
+     "n": "Resilience",
+     "x": "+#% Maximum Life; bonus +#% Resistance to All Elements with 210 Dexterity (+75 per board after the first)"
+    },
+    "j": {
+     "t": "rare",
+     "n": "Elementalist",
+     "x": "+#% Maximum Life; bonus +#% Non-Physical Damage with 630 Intelligence (+455 per board after the first)"
+    }
+   },
+   "d4data_id": "Paragon_Sorc_00"
+  },
+  "Searing Heat": {
+   "cells": [
+    "..........E....I.....",
+    "..........WIDDabD....",
+    "..........IDDIbcaI...",
+    "..........I..WWbD.W..",
+    "..........DIISII.IdD.",
+    ".......IIWWIDDIGDefeI",
+    "......gIWSI.DI.WSIed.",
+    ".WIIghi.....I.WIDWWI.",
+    ".IIW.igIDI.beSIIW.DD.",
+    ".DW...WIDWejb..ID.WI.",
+    "ES......W..b..WWSIIIE",
+    ".W....WIII.SI.WI.....",
+    ".II...DI.SDDI.II.....",
+    ".DW..DW.DW.II.II.....",
+    ".SW..IIDWI.Wklk......",
+    ".WI.DmWI....ln.......",
+    "..IWWI.......k.......",
+    "..ioD.......ID.......",
+    ".opiSIIDW..WDS.......",
+    "..i..WWIIIWSDW.......",
+    "..........E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+7 Willpower",
+     "x": "+7 Willpower"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Fire Damage",
+     "x": "+#% Fire Damage"
+    },
+    "c": {
+     "t": "rare",
+     "n": "Flame-touched",
+     "x": "+10 Intelligence; bonus +#% Fire Damage with 210 Willpower (+75 per board after the first)"
+    },
+    "d": {
+     "t": "magic",
+     "n": "+7 Dexterity",
+     "x": "+7 Dexterity"
+    },
+    "e": {
+     "t": "magic",
+     "n": "+#% Critical Strike Damage",
+     "x": "+#% Critical Strike Damage"
+    },
+    "f": {
+     "t": "rare",
+     "n": "Explosive",
+     "x": "+10 Intelligence; bonus +#% Critical Strike Damage with 190 Dexterity (+75 per board after the first)"
+    },
+    "g": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "h": {
+     "t": "rare",
+     "n": "Keeper of Flames",
+     "x": "+#% Resistance to All Elements; bonus +#% Total Armor with 700 Intelligence (+455 per board after the first) and 190 Willpower (+70 per board after the first)"
+    },
+    "i": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "j": {
+     "t": "rare",
+     "n": "Combustion",
+     "x": "+#% Critical Strike Damage; bonus +#% Fire Damage with 700 Intelligence (+455 per board after the first) and 190 Dexterity (+70 per board after the first)"
+    },
+    "k": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "l": {
+     "t": "magic",
+     "n": "+0.12 Life per 5 Seconds",
+     "x": "+0.12 Life per 5 Seconds"
+    },
+    "m": {
+     "t": "legendary",
+     "n": "Searing Heat",
+     "x": "Pyromancy Skills have a +5% increased Critical Strike Chance and all of your Skills deal increased Direct damage equal to 10% of your Critical Strike Damage Bonus, up to ×70%."
+    },
+    "n": {
+     "t": "rare",
+     "n": "Recuperate",
+     "x": "+0.25 Life per 5 Seconds; bonus +#% Maximum Life with 230 Willpower (+75 per board after the first)"
+    },
+    "o": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "p": {
+     "t": "rare",
+     "n": "Ashes",
+     "x": "+#% Healing Received; bonus +#% Resistance to All Elements with 190 Dexterity (+75 per board after the first)"
+    }
+   },
+   "d4data_id": "Paragon_Sorc_01"
+  },
+  "Frigid Fate": {
+   "cells": [
+    "..........E..........",
+    "..........WI.........",
+    "........WSIDD.a......",
+    "........D.ISIbcb.....",
+    "......dDD...Iba......",
+    "....defII...DD.......",
+    "....df.IWSIDDI.......",
+    "....DWW.D...I........",
+    "..IWWIDIDI.ghS.......",
+    "..W...W.Di.hjgI......",
+    "ESWI..I...IDhIW.SIIIE",
+    ".WII..W.klWSIWWIDW.I.",
+    "..IWWIDIlmlDGSIIW.DD.",
+    "...nnDW.DkIII.IIDDWI.",
+    "..dod....IIWDS.W.I...",
+    "...n.......SDWIIDl...",
+    "..........DWII.Wln...",
+    "..........II.DWlnp...",
+    "..........I.DS.......",
+    "..........WSDW.......",
+    "..........E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+#% Healing Received",
+     "x": "+#% Healing Received"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "c": {
+     "t": "rare",
+     "n": "Restorative",
+     "x": "+#% Healing Received; bonus +#% Maximum Life with 210 Willpower (+75 per board after the first)"
+    },
+    "d": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "e": {
+     "t": "rare",
+     "n": "Advantage",
+     "x": "+#% Lucky Hit Chance; bonus +#% Resistance to All Elements with 630 Intelligence (+455 per board after the first)"
+    },
+    "f": {
+     "t": "magic",
+     "n": "+#% Lucky Hit Chance",
+     "x": "+#% Lucky Hit Chance"
+    },
+    "g": {
+     "t": "magic",
+     "n": "+7 Dexterity",
+     "x": "+7 Dexterity"
+    },
+    "h": {
+     "t": "magic",
+     "n": "+#% Non-Physical Damage",
+     "x": "+#% Non-Physical Damage"
+    },
+    "i": {
+     "t": "legendary",
+     "n": "Frigid Fate",
+     "x": "Deal ×60% increased damage to Vulnerable enemies."
+    },
+    "j": {
+     "t": "rare",
+     "n": "Elemental Favor",
+     "x": "+10 Intelligence; bonus +#% Non-Physical Damage with 230 Dexterity (+75 per board after the first)"
+    },
+    "k": {
+     "t": "magic",
+     "n": "+7 Willpower",
+     "x": "+7 Willpower"
+    },
+    "l": {
+     "t": "magic",
+     "n": "+#% Vulnerable Damage",
+     "x": "+#% Vulnerable Damage"
+    },
+    "m": {
+     "t": "rare",
+     "n": "Weakness",
+     "x": "+10 Intelligence; bonus +#% Vulnerable Damage with 190 Willpower (+75 per board after the first)"
+    },
+    "n": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "o": {
+     "t": "rare",
+     "n": "Guarded",
+     "x": "+#% Resistance to All Elements; bonus +#% Total Armor with 230 Dexterity (+75 per board after the first)"
+    },
+    "p": {
+     "t": "rare",
+     "n": "Oppressive",
+     "x": "+#% Total Armor; bonus +#% Vulnerable Damage with 210 Dexterity (+75 per board after the first)"
+    }
+   },
+   "d4data_id": "Paragon_Sorc_02"
+  },
+  "Static Surge": {
+   "cells": [
+    "..........E..........",
+    "..........WIDDI......",
+    "..........I.DIab.....",
+    "..........I...ac.....",
+    "..........DWISab.....",
+    "..........W..DI......",
+    "....defIWSIDDIW......",
+    "....feWID.ghIWW......",
+    "..IWf.DI.IihI.II.....",
+    ".DWID..I.ghIDDIIWDWI.",
+    "ES....jDW..DGIWWSI.IE",
+    ".WIID..I.klSIWWIDWWI.",
+    "..IWe.DI.SmlI.II.....",
+    "....enWID.klIDI......",
+    "....oneDWIIWDSW......",
+    "..........W..WI......",
+    "..........DDIIpq.....",
+    "..........I...pr.....",
+    "..........I.DSpq.....",
+    "..........WSDWI......",
+    "..........E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "c": {
+     "t": "rare",
+     "n": "Insulated",
+     "x": "+#% Maximum Life; bonus +#% Resistance to All Elements with 190 Willpower (+75 per board after the first)"
+    },
+    "d": {
+     "t": "rare",
+     "n": "Blessing",
+     "x": "+#% Maximum Life; bonus +#% Resistance to All Elements with 210 Willpower (+75 per board after the first)"
+    },
+    "e": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "f": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "g": {
+     "t": "magic",
+     "n": "+7 Dexterity",
+     "x": "+7 Dexterity"
+    },
+    "h": {
+     "t": "magic",
+     "n": "+#% Lightning Damage",
+     "x": "+#% Lightning Damage"
+    },
+    "i": {
+     "t": "rare",
+     "n": "Incapacitate",
+     "x": "+10 Intelligence; bonus +#% Lightning Damage with 230 Dexterity (+75 per board after the first)"
+    },
+    "j": {
+     "t": "legendary",
+     "n": "Static Surge",
+     "x": "Hitting enemies at least 8 times in a second with Shock Skills grants 30 Mana Regeneration and increases your damage by ×50% for 2 seconds."
+    },
+    "k": {
+     "t": "magic",
+     "n": "+7 Willpower",
+     "x": "+7 Willpower"
+    },
+    "l": {
+     "t": "magic",
+     "n": "+#% Critical Strike Damage",
+     "x": "+#% Critical Strike Damage"
+    },
+    "m": {
+     "t": "rare",
+     "n": "Electro",
+     "x": "+10 Intelligence; bonus +#% Critical Strike Damage with 190 Willpower (+75 per board after the first)"
+    },
+    "n": {
+     "t": "magic",
+     "n": "+0.12 Life per 5 Seconds",
+     "x": "+0.12 Life per 5 Seconds"
+    },
+    "o": {
+     "t": "rare",
+     "n": "Restorative",
+     "x": "+#% Healing Received; bonus +#% Maximum Life with 210 Willpower (+75 per board after the first)"
+    },
+    "p": {
+     "t": "magic",
+     "n": "+#% Damage to Lightning Enemies",
+     "x": "+#% Damage to Lightning Enemies"
+    },
+    "q": {
+     "t": "magic",
+     "n": "+#% Resource Cost Reduction",
+     "x": "+#% Resource Cost Reduction"
+    },
+    "r": {
+     "t": "rare",
+     "n": "Paralyzing",
+     "x": "+#% Resource Cost Reduction; bonus +#% Damage to Lightning Enemies with 760 Intelligence (+455 per board after the first)"
+    }
+   },
+   "d4data_id": "Paragon_Sorc_03"
+  },
+  "Elemental Summoner": {
+   "cells": [
+    "..........E..........",
+    ".........WWI.........",
+    ".........SID.........",
+    ".........IIS.........",
+    ".........I.W.........",
+    "........IWWID........",
+    ".......IWSIDDI.......",
+    "......WaD.I.IbW......",
+    ".....IcdcIGWefeI.....",
+    "....DDac.WWI.ebID....",
+    "ESWISIIDWIIDDIWWSIIIE",
+    "..II.....IWS.....WW..",
+    "..IWgIDIDS.DISIIhID..",
+    "...igDWIDWIIIDIIhj...",
+    "..ikg..DWIIWDS..hlj..",
+    "......c.I.m.D.n......",
+    ".....opcD...Inqr.....",
+    "......ooD...Irr......",
+    ".......DWI.WDS.......",
+    ".......IIIWSDW.......",
+    "..........E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+7 Dexterity",
+     "x": "+7 Dexterity"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+7 Willpower",
+     "x": "+7 Willpower"
+    },
+    "c": {
+     "t": "magic",
+     "n": "+#% Elemental Damage",
+     "x": "+#% Elemental Damage"
+    },
+    "d": {
+     "t": "rare",
+     "n": "Conjurer",
+     "x": "+10 Intelligence; bonus +#% Elemental Damage with 210 Dexterity (+75 per board after the first)"
+    },
+    "e": {
+     "t": "magic",
+     "n": "+#% Non-Physical Damage",
+     "x": "+#% Non-Physical Damage"
+    },
+    "f": {
+     "t": "rare",
+     "n": "Keeper of Elements",
+     "x": "+10 Intelligence; bonus +#% Non-Physical Damage with 210 Willpower (+75 per board after the first)"
+    },
+    "g": {
+     "t": "magic",
+     "n": "+#% Elemental Cooldown Reduction",
+     "x": "+#% Elemental Cooldown Reduction"
+    },
+    "h": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "i": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "j": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "k": {
+     "t": "rare",
+     "n": "Reservoir",
+     "x": "+#% Maximum Life; bonus +#% Elemental Cooldown Reduction with 190 Willpower (+75 per board after the first)"
+    },
+    "l": {
+     "t": "rare",
+     "n": "Resistant",
+     "x": "+#% Total Armor; bonus +#% Resistance to All Elements with 210 Willpower (+75 per board after the first)"
+    },
+    "m": {
+     "t": "legendary",
+     "n": "Elemental Summoner",
+     "x": "Your Conjuration Skills have a ×20% reduced Cooldown or Mana cost. Casting a Conjuration Skill increases your damage with their element by ×60% for 6 seconds."
+    },
+    "n": {
+     "t": "magic",
+     "n": "+#% Dodge Chance",
+     "x": "+#% Dodge Chance"
+    },
+    "o": {
+     "t": "magic",
+     "n": "+#% Attack Speed",
+     "x": "+#% Attack Speed"
+    },
+    "p": {
+     "t": "rare",
+     "n": "Swift Conjurer",
+     "x": "+#% Elemental Damage; bonus +#% Attack Speed with 230 Dexterity (+75 per board after the first)"
+    },
+    "q": {
+     "t": "rare",
+     "n": "Fleeting",
+     "x": "+#% Dodge Chance; bonus +#% Impairment Reduction with 190 Willpower (+70 per board after the first) and 185 Dexterity (+70 per board after the first)"
+    },
+    "r": {
+     "t": "magic",
+     "n": "+#% Impairment Reduction",
+     "x": "+#% Impairment Reduction"
+    }
+   },
+   "d4data_id": "Paragon_Sorc_04"
+  },
+  "Burning Instinct": {
+   "cells": [
+    "..........E..........",
+    ".........WWIDD.......",
+    ".........SI.DIW......",
+    ".........II.IWW.Da...",
+    ".........ID.ISbcWI...",
+    "........IWW..Dcdb....",
+    ".......efSI.DIW.bII..",
+    ".....Wgfg.I.IWW.DWWI.",
+    "....WIDf..DWISI.WIDD.",
+    "....DDWI..hiD......I.",
+    "ESWISII..ijhDIWWSIIIE",
+    ".WIID...IIh...WIDWWI.",
+    "...WWIDIDS...kbI.....",
+    "..WIDDWII..Ibbl......",
+    ".mhIS.IDW.IWDk.......",
+    "Dhn.DG.II.WSDW.......",
+    ".ImhWIDIDSDDI........",
+    "..WIi.WIDWI..........",
+    "...IopiD.II..........",
+    "....Dio..IW..........",
+    ".....I....E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "legendary",
+     "n": "Burning Instinct",
+     "x": "Deal ×90% increased Burning damage."
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "c": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "d": {
+     "t": "rare",
+     "n": "Keeper of Flames",
+     "x": "+#% Resistance to All Elements; bonus +#% Total Armor with 700 Intelligence (+455 per board after the first) and 190 Willpower (+70 per board after the first)"
+    },
+    "e": {
+     "t": "rare",
+     "n": "Safeguard",
+     "x": "+#% Maximum Life; bonus +#% Total Armor with 760 Intelligence (+455 per board after the first)"
+    },
+    "f": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "g": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "h": {
+     "t": "magic",
+     "n": "+#% Damage to Fire Enemies",
+     "x": "+#% Damage to Fire Enemies"
+    },
+    "i": {
+     "t": "magic",
+     "n": "+#% Critical Strike Damage",
+     "x": "+#% Critical Strike Damage"
+    },
+    "j": {
+     "t": "rare",
+     "n": "Kindling",
+     "x": "+#% Critical Strike Damage; bonus +#% Damage to Fire Enemies with 230 Willpower (+75 per board after the first)"
+    },
+    "k": {
+     "t": "magic",
+     "n": "+#% Healing Received",
+     "x": "+#% Healing Received"
+    },
+    "l": {
+     "t": "rare",
+     "n": "Smoldering Embers",
+     "x": "+#% Healing Received; bonus +#% Total Armor with 190 Dexterity (+75 per board after the first)"
+    },
+    "m": {
+     "t": "magic",
+     "n": "+7 Willpower",
+     "x": "+7 Willpower"
+    },
+    "n": {
+     "t": "rare",
+     "n": "Cinders",
+     "x": "+10 Intelligence; bonus +#% Damage to Fire Enemies with 230 Willpower (+75 per board after the first)"
+    },
+    "o": {
+     "t": "magic",
+     "n": "+7 Dexterity",
+     "x": "+7 Dexterity"
+    },
+    "p": {
+     "t": "rare",
+     "n": "Explosive",
+     "x": "+10 Intelligence; bonus +#% Critical Strike Damage with 190 Dexterity (+75 per board after the first)"
+    }
+   },
+   "d4data_id": "Paragon_Sorc_05"
+  },
+  "Icefall": {
+   "cells": [
+    "..........E..........",
+    "......WIIWWIDDI......",
+    ".....abIWS.DDIbc.....",
+    ".....db.......be.....",
+    "....WabD.....SbcW....",
+    "...IDDWIIW.IDDIIDD...",
+    "...I...IWSfDDI...I...",
+    "...ghi...IIS...jck...",
+    "..IWhghID...ISckcID..",
+    ".DWI.DWIDWWIWDII.DWI.",
+    "ESWISI.DWI.DDI.WSIIIE",
+    "...IDWWlmIWSnoWIDW...",
+    "....WImp.SGD.qnIW....",
+    "......lmDWIIIno......",
+    ".......DWI.WDS.......",
+    "........IIWSD........",
+    ".........S.D.........",
+    ".........WII.........",
+    ".........IIW.........",
+    ".........IWS.........",
+    "..........E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "c": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "d": {
+     "t": "rare",
+     "n": "Keeper of Winter",
+     "x": "+#% Resistance to All Elements; bonus +#% Total Armor with 230 Dexterity (+75 per board after the first)"
+    },
+    "e": {
+     "t": "rare",
+     "n": "Frigid",
+     "x": "+#% Maximum Life; bonus +#% Total Armor with 210 Dexterity (+75 per board after the first)"
+    },
+    "f": {
+     "t": "legendary",
+     "n": "Icefall",
+     "x": "Your Frost Skills deal ×60% increased damage. All Skills deal an extra ×15% increased damage if the enemy is Frozen or a Boss."
+    },
+    "g": {
+     "t": "magic",
+     "n": "+#% Lucky Hit Chance",
+     "x": "+#% Lucky Hit Chance"
+    },
+    "h": {
+     "t": "magic",
+     "n": "+#% Non-Physical Damage",
+     "x": "+#% Non-Physical Damage"
+    },
+    "i": {
+     "t": "rare",
+     "n": "Polar Rime",
+     "x": "+#% Lucky Hit Chance; bonus +#% Non-Physical Damage with 210 Willpower (+75 per board after the first)"
+    },
+    "j": {
+     "t": "rare",
+     "n": "Recuperate",
+     "x": "+0.25 Life per 5 Seconds; bonus +#% Maximum Life with 230 Willpower (+75 per board after the first)"
+    },
+    "k": {
+     "t": "magic",
+     "n": "+0.12 Life per 5 Seconds",
+     "x": "+0.12 Life per 5 Seconds"
+    },
+    "l": {
+     "t": "magic",
+     "n": "+7 Willpower",
+     "x": "+7 Willpower"
+    },
+    "m": {
+     "t": "magic",
+     "n": "+#% Vulnerable Damage",
+     "x": "+#% Vulnerable Damage"
+    },
+    "n": {
+     "t": "magic",
+     "n": "+#% Cold Damage",
+     "x": "+#% Cold Damage"
+    },
+    "o": {
+     "t": "magic",
+     "n": "+7 Dexterity",
+     "x": "+7 Dexterity"
+    },
+    "p": {
+     "t": "rare",
+     "n": "Frosts",
+     "x": "+10 Intelligence; bonus +#% Vulnerable Damage with 190 Willpower (+75 per board after the first)"
+    },
+    "q": {
+     "t": "rare",
+     "n": "Cryomancy",
+     "x": "+10 Intelligence; bonus +#% Cold Damage with 210 Dexterity (+75 per board after the first)"
+    }
+   },
+   "d4data_id": "Paragon_Sorc_06"
+  },
+  "Ceaseless Conduit": {
+   "cells": [
+    "..........E..........",
+    ".........WWI.........",
+    ".........SID.........",
+    ".........IIS.........",
+    "........DIDWa........",
+    ".......IIW.ab........",
+    "....cdcdWS.ae........",
+    "...IDdf.DIIb.........",
+    "...WW.....D...ghi....",
+    "...ID.....W..hiiDDWI.",
+    "ESWI.I..WIIDDI..SIIIE",
+    ".WIIDWI.IIW..WWIDWWI.",
+    "..IWWID.jSD..SIIW....",
+    "...IDDWI......kI.....",
+    ".lc.SI.DWI...mn......",
+    "DcoIDGWIIIW..kk......",
+    ".Ilc.IDIDS.DIIn......",
+    "..WIpD.IDWIIID.......",
+    "...Iqrp.WII..........",
+    "....Dpq..IW..........",
+    ".....I....E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "c": {
+     "t": "magic",
+     "n": "+#% Lightning Damage",
+     "x": "+#% Lightning Damage"
+    },
+    "d": {
+     "t": "magic",
+     "n": "+1% Critical Strike Chance",
+     "x": "+1% Critical Strike Chance"
+    },
+    "e": {
+     "t": "rare",
+     "n": "Suffused Resilience",
+     "x": "+#% Total Armor; bonus +#% Resistance to All Elements with 700 Intelligence (+455 per board after the first) and 190 Willpower (+70 per board after the first)"
+    },
+    "f": {
+     "t": "rare",
+     "n": "Conduit",
+     "x": "+#% Lightning Damage; bonus +#% Critical Strike Chance with 230 Dexterity (+75 per board after the first)"
+    },
+    "g": {
+     "t": "rare",
+     "n": "Insulated",
+     "x": "+#% Maximum Life; bonus +#% Resistance to All Elements with 190 Willpower (+75 per board after the first)"
+    },
+    "h": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "i": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "j": {
+     "t": "legendary",
+     "n": "Ceaseless Conduit",
+     "x": "While you have Crackling Energy charges, you deal ×45% increased damage. When you reach full charges, your Crackling Energy damage is increased by 4 times this amount until you run out of charges."
+    },
+    "k": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "l": {
+     "t": "magic",
+     "n": "+7 Dexterity",
+     "x": "+7 Dexterity"
+    },
+    "m": {
+     "t": "rare",
+     "n": "Shelter",
+     "x": "+#% Total Armor; bonus +#% Maximum Life with 700 Intelligence (+455 per board after the first) and 190 Dexterity (+70 per board after the first)"
+    },
+    "n": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "o": {
+     "t": "rare",
+     "n": "Galvanic Catalyst",
+     "x": "+10 Intelligence; bonus +#% Lightning Damage with 230 Dexterity (+75 per board after the first)"
+    },
+    "p": {
+     "t": "magic",
+     "n": "+#% Elemental Damage",
+     "x": "+#% Elemental Damage"
+    },
+    "q": {
+     "t": "magic",
+     "n": "+7 Willpower",
+     "x": "+7 Willpower"
+    },
+    "r": {
+     "t": "rare",
+     "n": "Devastate",
+     "x": "+10 Intelligence; bonus +#% Elemental Damage with 230 Willpower (+75 per board after the first)"
+    }
+   },
+   "d4data_id": "Paragon_Sorc_07"
+  },
+  "Enchantment Master": {
+   "cells": [
+    ".....I....E..........",
+    "....DIWIIWWI.........",
+    "...WSIa...ID.........",
+    "..I.DWbca.IS.........",
+    ".IIW.IDbb..W.........",
+    "IIWIDGWIIWIID........",
+    ".SdeSI.IWS..f........",
+    ".W.geWW.DI.hi........",
+    ".I.deIDI.I.ffiIIWIDD.",
+    ".D...DWIDWWI..IID.WI.",
+    "ESWI.I...I.DD...j.IIE",
+    ".WIIDW.kbIW.I..lm.WI.",
+    ".....Ibnb.DDISmjjWDD.",
+    "........n...I..I.....",
+    "........WI..i.WWS....",
+    "........II.omWI.DW...",
+    "........DSmim.IWWI...",
+    "........D...I..IDp...",
+    "........WIIWD........",
+    "........IIWSD........",
+    "..........E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+7 Dexterity",
+     "x": "+7 Dexterity"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Non-Physical Damage",
+     "x": "+#% Non-Physical Damage"
+    },
+    "c": {
+     "t": "rare",
+     "n": "Elemental Balance",
+     "x": "+10 Intelligence; bonus +#% Non-Physical Damage with 210 Dexterity (+75 per board after the first)"
+    },
+    "d": {
+     "t": "magic",
+     "n": "+7 Willpower",
+     "x": "+7 Willpower"
+    },
+    "e": {
+     "t": "magic",
+     "n": "+#% Damage to Elites",
+     "x": "+#% Damage to Elites"
+    },
+    "f": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "g": {
+     "t": "rare",
+     "n": "Tactical",
+     "x": "+10 Intelligence; bonus +#% Damage to Elites with 210 Willpower (+75 per board after the first)"
+    },
+    "h": {
+     "t": "rare",
+     "n": "Toughened",
+     "x": "+#% Maximum Life; bonus +#% Total Armor with 210 Willpower (+75 per board after the first)"
+    },
+    "i": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "j": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "k": {
+     "t": "rare",
+     "n": "Ruinous",
+     "x": "+#% Attack Speed; bonus +#% Non-Physical Damage with 190 Willpower (+75 per board after the first)"
+    },
+    "l": {
+     "t": "rare",
+     "n": "Suffused Resilience",
+     "x": "+#% Total Armor; bonus +#% Resistance to All Elements with 700 Intelligence (+455 per board after the first) and 190 Willpower (+70 per board after the first)"
+    },
+    "m": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "n": {
+     "t": "magic",
+     "n": "+#% Attack Speed",
+     "x": "+#% Attack Speed"
+    },
+    "o": {
+     "t": "rare",
+     "n": "Blessing",
+     "x": "+#% Maximum Life; bonus +#% Resistance to All Elements with 210 Willpower (+75 per board after the first)"
+    },
+    "p": {
+     "t": "legendary",
+     "n": "Enchantment Master",
+     "x": "Increases your Enchantment Potency by #%. \n\nIf your equipped Enchantments are different elements, deal ×60% increased damage with their elements. If they are the same, they deal ×75% increased damage."
+    }
+   },
+   "d4data_id": "Paragon_Sorc_08"
+  },
+  "Fundamental Release": {
+   "cells": [
+    "..........E..........",
+    ".......IIWWIDD.......",
+    ".......I..I..I.......",
+    ".......IDI.SIW.......",
+    ".......abIDWcd.......",
+    "......WebWWIcfI......",
+    ".....IabWSGDDcdW.....",
+    "......WIDIISIWW......",
+    ".IIWWIDID...WSIIWIDD.",
+    ".DW.gh.ID.W.ID.ij.WI.",
+    "ESW.kg..WIIDD..jl.IIE",
+    ".WI.ghWIIIWSIWWij.WI.",
+    ".IIWWIDID.D.ISIIWIDD.",
+    "........D.m.I........",
+    "......noW.I.Dpq......",
+    "......orIIWSDsp......",
+    "......noDSDDIpq......",
+    "........D...I........",
+    "........WI.WD........",
+    "........IIWSD........",
+    "..........E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+7 Willpower",
+     "x": "+7 Willpower"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Vulnerable Damage",
+     "x": "+#% Vulnerable Damage"
+    },
+    "c": {
+     "t": "magic",
+     "n": "+#% Non-Physical Damage",
+     "x": "+#% Non-Physical Damage"
+    },
+    "d": {
+     "t": "magic",
+     "n": "+7 Dexterity",
+     "x": "+7 Dexterity"
+    },
+    "e": {
+     "t": "rare",
+     "n": "Lightning Cutter",
+     "x": "+10 Intelligence; bonus +#% Vulnerable Damage with 210 Willpower (+75 per board after the first)"
+    },
+    "f": {
+     "t": "rare",
+     "n": "Elemental Balance",
+     "x": "+10 Intelligence; bonus +#% Non-Physical Damage with 210 Dexterity (+75 per board after the first)"
+    },
+    "g": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "h": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "i": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "j": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "k": {
+     "t": "rare",
+     "n": "Overdrive",
+     "x": "+#% Maximum Life; bonus +#% Total Armor with 630 Intelligence (+455 per board after the first)"
+    },
+    "l": {
+     "t": "rare",
+     "n": "Electromagnetism",
+     "x": "+#% Maximum Life; bonus +#% Total Armor with 190 Willpower (+75 per board after the first)"
+    },
+    "m": {
+     "t": "legendary",
+     "n": "Fundamental Release",
+     "x": "Casting a Pyromancy, Shock, or Frost Skill increases your Burning, Shocking, or Frostbite damage by ×30% for 8 seconds. Each element only stacks once, maxing at ×90%, with each element active."
+    },
+    "n": {
+     "t": "magic",
+     "n": "+#% Critical Strike Damage",
+     "x": "+#% Critical Strike Damage"
+    },
+    "o": {
+     "t": "magic",
+     "n": "+#% Damage to Fire Enemies",
+     "x": "+#% Damage to Fire Enemies"
+    },
+    "p": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "q": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "r": {
+     "t": "rare",
+     "n": "Kindling",
+     "x": "+#% Critical Strike Damage; bonus +#% Damage to Fire Enemies with 230 Willpower (+75 per board after the first)"
+    },
+    "s": {
+     "t": "rare",
+     "n": "Suffused Resilience",
+     "x": "+#% Total Armor; bonus +#% Resistance to All Elements with 700 Intelligence (+455 per board after the first) and 190 Willpower (+70 per board after the first)"
+    }
+   },
+   "d4data_id": "Paragon_Sorc_10"
+  }
+ }
+}

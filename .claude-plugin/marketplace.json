@@ -1,0 +1,19 @@
+{
+  "name": "sanctuary-architect",
+  "owner": {
+    "name": "CaustiSyn"
+  },
+  "metadata": {
+    "description": "Sanctuary Architect: Diablo 4 build guides with Claude.",
+    "version": "1.0.24"
+  },
+  "plugins": [
+    {
+      "name": "sanctuary-architect",
+      "source": "./dist/plugin/sanctuary-architect",
+      "description": "Diablo 4 build architect: researches the current season and writes Maxroll-style build guides into the Sanctuary Architect app.",
+      "version": "1.0.24",
+      "category": "productivity"
+    }
+  ]
+}

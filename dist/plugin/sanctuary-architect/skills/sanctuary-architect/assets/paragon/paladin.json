@@ -1,0 +1,1041 @@
+{
+ "class": "Paladin",
+ "patch": "3.2.4.74043",
+ "season_number": 15,
+ "verified": "2026-11-29",
+ "source": "Diablo IV game data via DiabloTools/d4data (https://github.com/DiabloTools/d4data)",
+ "copyright": "Board layouts, node names and descriptions are game data (c) Blizzard Entertainment, Inc. Not covered by the Sanctuary Architect licence.",
+ "values_note": "'#' marks a value the game computes from a server-side power budget that is not in the game files.",
+ "boards": {
+  "Starting Board": {
+   "cells": [
+    "..........E..........",
+    ".........IIS.........",
+    ".........D.W.........",
+    "........ab.bc........",
+    ".......Wad.ecD.......",
+    "......ISff.ffWS......",
+    ".....SSSIDGWWSII.....",
+    "......ISWSSDSII......",
+    ".......SWSWISD.......",
+    "........SI.SS........",
+    "........gS.Wg........",
+    ".......hig.gjf.......",
+    "........h...f........",
+    "........WISSS........",
+    ".........SOI.........",
+    ".....................",
+    ".....................",
+    ".....................",
+    ".....................",
+    ".....................",
+    "....................."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+7 Willpower",
+     "x": "+7 Willpower"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Damage to Elites",
+     "x": "+#% Damage to Elites"
+    },
+    "c": {
+     "t": "magic",
+     "n": "+7 Intelligence",
+     "x": "+7 Intelligence"
+    },
+    "d": {
+     "t": "rare",
+     "n": "Raw Power",
+     "x": "+10 Strength; bonus +#% Damage with 210 Intelligence (+75 per board after the first)"
+    },
+    "e": {
+     "t": "rare",
+     "n": "Iron Strength",
+     "x": "+10 Strength; bonus +#% Damage to Elites with 190 Willpower (+75 per board after the first)"
+    },
+    "f": {
+     "t": "magic",
+     "n": "+#% Damage",
+     "x": "+#% Damage"
+    },
+    "g": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "h": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "i": {
+     "t": "rare",
+     "n": "Tenacity",
+     "x": "+#% Total Armor; bonus +#% Maximum Life with 630 Strength (+455 per board after the first)"
+    },
+    "j": {
+     "t": "rare",
+     "n": "Brawn",
+     "x": "+#% Maximum Life; bonus +#% Damage with 630 Strength (+455 per board after the first)"
+    }
+   },
+   "d4data_id": "Paragon_Paladin_00"
+  },
+  "Castle": {
+   "cells": [
+    "..........E....S.....",
+    "..........ISWWaaW....",
+    "..........SWWSbcaS...",
+    "..........S..IIbW.I..",
+    "..........WSSDSS.SdW.",
+    ".......SSIISWWSGWdefS",
+    "......gSIDS.WS.IDShh.",
+    ".ISSijg.....S.ISWIIS.",
+    ".SSI.igSWS.kkDSSI.WW.",
+    ".WI...ISWIlmk..SW.IS.",
+    "ED......I..l..IIDSSSE",
+    ".I....ISSS.DS.IS.....",
+    ".SS...WS.DWWS.SS.....",
+    ".WI..WI.WI.SS.SS.....",
+    ".DI..SSWIS.Iaag......",
+    ".IS.WnIS....ao.......",
+    "..SIIS.......g.......",
+    "..ipW.......SW.......",
+    ".iqpDSSWI..IWD.......",
+    "..p..IISSSIDWI.......",
+    "..........E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+#% Physical Damage",
+     "x": "+#% Physical Damage"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+7 Intelligence",
+     "x": "+7 Intelligence"
+    },
+    "c": {
+     "t": "rare",
+     "n": "Knight",
+     "x": "+10 Strength; bonus +#% Physical Damage with 700 Strength (+455 per board after the first) and 190 Willpower (+70 per board after the first)"
+    },
+    "d": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "e": {
+     "t": "rare",
+     "n": "Ironclad",
+     "x": "+10 Strength; bonus +#% Total Armor with 190 Intelligence (+75 per board after the first)"
+    },
+    "f": {
+     "t": "magic",
+     "n": "+7 Strength",
+     "x": "+7 Strength"
+    },
+    "g": {
+     "t": "magic",
+     "n": "+#% Damage to Crowd Controlled Enemies",
+     "x": "+#% Damage to Crowd Controlled Enemies"
+    },
+    "h": {
+     "t": "magic",
+     "n": "+7 Willpower",
+     "x": "+7 Willpower"
+    },
+    "i": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "j": {
+     "t": "rare",
+     "n": "Insulate",
+     "x": "+#% Resistance to All Elements; bonus +#% Damage to Crowd Controlled Enemies with 700 Strength (+455 per board after the first) and 190 Willpower (+70 per board after the first)"
+    },
+    "k": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "l": {
+     "t": "magic",
+     "n": "+#% Block Chance",
+     "x": "+#% Block Chance"
+    },
+    "m": {
+     "t": "rare",
+     "n": "Stalwart",
+     "x": "+#% Blocked Damage Reduction; bonus +#% Block Chance with 230 Willpower (+75 per board after the first)"
+    },
+    "n": {
+     "t": "legendary",
+     "n": "Castle",
+     "x": "You deal increased damage equal to 125% of your Damage Reduction granted from Armor."
+    },
+    "o": {
+     "t": "rare",
+     "n": "Grappler",
+     "x": "+#% Damage to Crowd Controlled Enemies; bonus +#% Physical Damage with 190 Intelligence (+75 per board after the first)"
+    },
+    "p": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "q": {
+     "t": "rare",
+     "n": "Defiance",
+     "x": "+#% Resistance to All Elements; bonus +#% Total Armor with 890 Strength (+455 per board after the first)"
+    }
+   },
+   "d4data_id": "Paragon_Paladin_01"
+  },
+  "Shield Bearer": {
+   "cells": [
+    "..........E..........",
+    "..........IS.........",
+    "........IDSWW.a......",
+    "........W.SDSabc.....",
+    "......cWW...Scc......",
+    "....decSS...WW.......",
+    "....dd.SIDSWWS.......",
+    "....WII.W...S........",
+    "..SIISWSWS.ddD.......",
+    "..I...I.Wf.dghS......",
+    "EDIS..S...SWiSI.DSSSE",
+    ".ISS..I.jjIDSIISWI.S.",
+    "..SIISWSjkhWGDSSI.WW.",
+    "...llWI.WiSSS.SSWWIS.",
+    "..mnl....SSIWD.I.S...",
+    "...m.......DWISSWa...",
+    "..........WISS.Iaj...",
+    "..........SS.WIjjo...",
+    "..........S.WD.......",
+    "..........IDWI.......",
+    "..........E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "b": {
+     "t": "rare",
+     "n": "Stalwart",
+     "x": "+#% Blocked Damage Reduction; bonus +#% Block Chance with 230 Willpower (+75 per board after the first)"
+    },
+    "c": {
+     "t": "magic",
+     "n": "+#% Block Chance",
+     "x": "+#% Block Chance"
+    },
+    "d": {
+     "t": "magic",
+     "n": "+#% Physical Damage",
+     "x": "+#% Physical Damage"
+    },
+    "e": {
+     "t": "rare",
+     "n": "Bodyguard",
+     "x": "+#% Block Chance; bonus +#% Physical Damage with 700 Strength (+455 per board after the first) and 190 Intelligence (+70 per board after the first)"
+    },
+    "f": {
+     "t": "legendary",
+     "n": "Phalanx",
+     "x": "You deal increased damage equal to 110% of your Block chance."
+    },
+    "g": {
+     "t": "rare",
+     "n": "Knight",
+     "x": "+10 Strength; bonus +#% Physical Damage with 700 Strength (+455 per board after the first) and 190 Willpower (+70 per board after the first)"
+    },
+    "h": {
+     "t": "magic",
+     "n": "+7 Intelligence",
+     "x": "+7 Intelligence"
+    },
+    "i": {
+     "t": "magic",
+     "n": "+7 Willpower",
+     "x": "+7 Willpower"
+    },
+    "j": {
+     "t": "magic",
+     "n": "+# Thorns",
+     "x": "+# Thorns"
+    },
+    "k": {
+     "t": "rare",
+     "n": "Constrict",
+     "x": "+10 Strength; bonus +# Thorns with 230 Willpower (+75 per board after the first)"
+    },
+    "l": {
+     "t": "magic",
+     "n": "+#% Damage to Crowd Controlled Enemies",
+     "x": "+#% Damage to Crowd Controlled Enemies"
+    },
+    "m": {
+     "t": "magic",
+     "n": "+#% Damage",
+     "x": "+#% Damage"
+    },
+    "n": {
+     "t": "rare",
+     "n": "Bludgeoning",
+     "x": "+#% Damage to Crowd Controlled Enemies; bonus +#% Damage with 890 Strength (+455 per board after the first)"
+    },
+    "o": {
+     "t": "rare",
+     "n": "Growth",
+     "x": "+#% Maximum Life; bonus +# Thorns with 760 Strength (+455 per board after the first)"
+    }
+   },
+   "d4data_id": "Paragon_Paladin_02"
+  },
+  "Fervent": {
+   "cells": [
+    "..........E..........",
+    "..........ISWWS......",
+    "..........S.WSab.....",
+    "..........S...ac.....",
+    "..........WISDbb.....",
+    "..........I..WS......",
+    "....deeSIDSWWSI......",
+    "....aeISW.ffSII......",
+    "..SIa.WS.SgfS.SS.....",
+    ".WISW..S.hhSWWSSIWIS.",
+    "ED....iWI..WGSIIDS.SE",
+    ".ISSW..S.jjDSIISWIIS.",
+    "..SIk.WS.DlkS.SS.....",
+    "....kmISW.kkSWS......",
+    "....nmmWISSIWDI......",
+    "..........I..IS......",
+    "..........WWSSfe.....",
+    "..........S...fo.....",
+    "..........S.WDfe.....",
+    "..........IDWIS......",
+    "..........E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "c": {
+     "t": "rare",
+     "n": "Constitution",
+     "x": "+#% Maximum Life; bonus +#% Resistance to All Elements with 630 Strength (+455 per board after the first)"
+    },
+    "d": {
+     "t": "rare",
+     "n": "Sturdy",
+     "x": "+#% Maximum Life; bonus +#% Total Armor with 190 Intelligence (+75 per board after the first)"
+    },
+    "e": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "f": {
+     "t": "magic",
+     "n": "+#% Physical Damage",
+     "x": "+#% Physical Damage"
+    },
+    "g": {
+     "t": "rare",
+     "n": "Knight",
+     "x": "+10 Strength; bonus +#% Physical Damage with 700 Strength (+455 per board after the first) and 190 Willpower (+70 per board after the first)"
+    },
+    "h": {
+     "t": "magic",
+     "n": "+7 Willpower",
+     "x": "+7 Willpower"
+    },
+    "i": {
+     "t": "legendary",
+     "n": "Fervent",
+     "x": "You gain ×35% increased Critical Strike damage and +3% Critical Strike chance for each stack of Fervor you have."
+    },
+    "j": {
+     "t": "magic",
+     "n": "+7 Intelligence",
+     "x": "+7 Intelligence"
+    },
+    "k": {
+     "t": "magic",
+     "n": "+#% Critical Strike Damage",
+     "x": "+#% Critical Strike Damage"
+    },
+    "l": {
+     "t": "rare",
+     "n": "Fencing",
+     "x": "+10 Strength; bonus +#% Critical Strike Damage with 700 Strength (+455 per board after the first) and 190 Intelligence (+70 per board after the first)"
+    },
+    "m": {
+     "t": "magic",
+     "n": "+# Maximum Elemental",
+     "x": "+# Maximum Elemental"
+    },
+    "n": {
+     "t": "rare",
+     "n": "Surgical",
+     "x": "+#% Critical Strike Damage; bonus +# Maximum Elemental with 890 Strength (+455 per board after the first)"
+    },
+    "o": {
+     "t": "rare",
+     "n": "Skirmish",
+     "x": "+#% Total Armor; bonus +#% Physical Damage with 700 Strength (+455 per board after the first) and 190 Willpower (+70 per board after the first)"
+    }
+   },
+   "d4data_id": "Paragon_Paladin_03"
+  },
+  "Preacher": {
+   "cells": [
+    "..........E..........",
+    ".........IIS.........",
+    ".........DSW.........",
+    ".........SSD.........",
+    ".........S.I.........",
+    "........SIISW........",
+    ".......SIDSWWS.......",
+    "......IaW.S.SbI......",
+    ".....ScdeSGIbfbS.....",
+    "....WWcc.IIS.aeSW....",
+    "EDISDSSWISSWWSIIDSSSE",
+    ".ISS.....SID.....IIS.",
+    "..SIcSWSWD.WSDSSgSW..",
+    "...hcWISWISSSWSSgg...",
+    "..hih..WISSIWD..cjc..",
+    "......k.S.l.W.m......",
+    ".....knoW...Smpm.....",
+    "......koW...Sbb......",
+    ".......WIS.IWD.......",
+    ".......SSSIDWI.......",
+    "..........E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+7 Willpower",
+     "x": "+7 Willpower"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Attack Speed",
+     "x": "+#% Attack Speed"
+    },
+    "c": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "d": {
+     "t": "rare",
+     "n": "Hearty",
+     "x": "+10 Strength; bonus +#% Maximum Life with 190 Willpower (+75 per board after the first)"
+    },
+    "e": {
+     "t": "magic",
+     "n": "+7 Intelligence",
+     "x": "+7 Intelligence"
+    },
+    "f": {
+     "t": "rare",
+     "n": "Whale",
+     "x": "+10 Strength; bonus +#% Attack Speed with 190 Intelligence (+75 per board after the first)"
+    },
+    "g": {
+     "t": "magic",
+     "n": "+#% Fortify Generation",
+     "x": "+#% Fortify Generation"
+    },
+    "h": {
+     "t": "magic",
+     "n": "+#% Healing Received",
+     "x": "+#% Healing Received"
+    },
+    "i": {
+     "t": "rare",
+     "n": "Recovery",
+     "x": "+#% Maximum Life; bonus +#% Healing Received with 890 Strength (+455 per board after the first)"
+    },
+    "j": {
+     "t": "rare",
+     "n": "Bolster",
+     "x": "+#% Maximum Life; bonus +#% Fortify Generation with 630 Strength (+455 per board after the first)"
+    },
+    "k": {
+     "t": "magic",
+     "n": "+#% Damage while Fortified",
+     "x": "+#% Damage while Fortified"
+    },
+    "l": {
+     "t": "legendary",
+     "n": "Fervent",
+     "x": "Your Zealot skills gain +15% increased Attack Speed. \nYou deal increased damage equal to 65% of your Bonus Attack Speed."
+    },
+    "m": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "n": {
+     "t": "rare",
+     "n": "Inner Strength",
+     "x": "+#% Damage while Healthy; bonus +#% Damage while Fortified with 210 Willpower (+75 per board after the first)"
+    },
+    "o": {
+     "t": "magic",
+     "n": "+#% Damage while Healthy",
+     "x": "+#% Damage while Healthy"
+    },
+    "p": {
+     "t": "rare",
+     "n": "Friction",
+     "x": "+#% Attack Speed; bonus +#% Resistance to All Elements with 760 Strength (+455 per board after the first)"
+    }
+   },
+   "d4data_id": "Paragon_Paladin_04"
+  },
+  "Divinity": {
+   "cells": [
+    "..........E..........",
+    ".........IISWW.......",
+    ".........DS.WSI......",
+    ".........SS.SII.Wa...",
+    ".........SW.SDbbIS...",
+    "........SII..Wbcd....",
+    ".......ebDS.WSI.dSS..",
+    ".....Ibbf.S.SII.WIIS.",
+    "....ISWf..WISDS.ISWW.",
+    "....WWIS..ggW......S.",
+    "EDISDSS..higWSIIDSSSE",
+    ".ISSW...SSh...ISWIIS.",
+    "...IISWSWD...jjS.....",
+    "..ISWWISS..Sjfk......",
+    ".ggSD.SWI.SIWf.......",
+    "Wgl.WG.SS.IDWI.......",
+    ".SmmISWSWDWWS........",
+    "..ISj.ISWIS..........",
+    "...SjnoW.SS..........",
+    "....Wjo..SI..........",
+    ".....S....E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "legendary",
+     "n": "Divinity",
+     "x": "While in Arbiter you deal #% increased damage to Vulnerable enemies."
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "c": {
+     "t": "rare",
+     "n": "Sturdy",
+     "x": "+#% Maximum Life; bonus +#% Total Armor with 190 Intelligence (+75 per board after the first)"
+    },
+    "d": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "e": {
+     "t": "rare",
+     "n": "Defiance",
+     "x": "+#% Resistance to All Elements; bonus +#% Total Armor with 890 Strength (+455 per board after the first)"
+    },
+    "f": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "g": {
+     "t": "magic",
+     "n": "+#% Vulnerable Damage",
+     "x": "+#% Vulnerable Damage"
+    },
+    "h": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "i": {
+     "t": "rare",
+     "n": "Oppressive",
+     "x": "+#% Total Armor; bonus +#% Vulnerable Damage with 210 Intelligence (+75 per board after the first)"
+    },
+    "j": {
+     "t": "magic",
+     "n": "+#% Damage",
+     "x": "+#% Damage"
+    },
+    "k": {
+     "t": "rare",
+     "n": "Cautious Fighter",
+     "x": "+#% Resistance to All Elements; bonus +#% Damage with 630 Strength (+455 per board after the first)"
+    },
+    "l": {
+     "t": "rare",
+     "n": "Flayer",
+     "x": "+10 Strength; bonus +#% Vulnerable Damage with 210 Willpower (+75 per board after the first)"
+    },
+    "m": {
+     "t": "magic",
+     "n": "+7 Intelligence",
+     "x": "+7 Intelligence"
+    },
+    "n": {
+     "t": "rare",
+     "n": "Champion",
+     "x": "+10 Strength; bonus +#% Damage with 190 Willpower (+75 per board after the first)"
+    },
+    "o": {
+     "t": "magic",
+     "n": "+7 Willpower",
+     "x": "+7 Willpower"
+    }
+   },
+   "d4data_id": "Paragon_Paladin_05"
+  },
+  "Relentless": {
+   "cells": [
+    "..........E..........",
+    "......ISSIISWWS......",
+    ".....aaSID.WWSbb.....",
+    ".....cb.......de.....",
+    "....IbbW.....DddI....",
+    "...SWWISSI.SWWSSWW...",
+    "...S...SIDfWWS...S...",
+    "...ggh...SSD...iaa...",
+    "..SIgaaSW...SDaaaSW..",
+    ".WIS.WISWIISIWSS.WIS.",
+    "EDISDS.WIS.WWS.IDSSSE",
+    "...SWIIjkSIDkjISWI...",
+    "....ISlm.DGW.ngSI....",
+    "......llWISSSgg......",
+    ".......WIS.IWD.......",
+    "........SSIDW........",
+    ".........D.W.........",
+    ".........ISS.........",
+    ".........SSI.........",
+    ".........SID.........",
+    "..........E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Movement Speed",
+     "x": "+#% Movement Speed"
+    },
+    "c": {
+     "t": "rare",
+     "n": "Battering Ram",
+     "x": "+#% Total Armor; bonus +#% Movement Speed with 700 Strength (+455 per board after the first) and 190 Intelligence (+70 per board after the first)"
+    },
+    "d": {
+     "t": "magic",
+     "n": "+#% Vulnerable Damage",
+     "x": "+#% Vulnerable Damage"
+    },
+    "e": {
+     "t": "rare",
+     "n": "Cull",
+     "x": "+#% Movement Speed; bonus +#% Vulnerable Damage with 700 Strength (+455 per board after the first) and 190 Willpower (+70 per board after the first)"
+    },
+    "f": {
+     "t": "legendary",
+     "n": "Relentless",
+     "x": "While moving and for 2 seconds after, you deal ×80% increased damage and have #% Cooldown Reduction."
+    },
+    "g": {
+     "t": "magic",
+     "n": "+#% Cooldown Reduction",
+     "x": "+#% Cooldown Reduction"
+    },
+    "h": {
+     "t": "rare",
+     "n": "Inured",
+     "x": "+#% Total Armor; bonus +#% Cooldown Reduction with 190 Intelligence (+75 per board after the first)"
+    },
+    "i": {
+     "t": "rare",
+     "n": "Defiance",
+     "x": "+#% Resistance to All Elements; bonus +#% Total Armor with 890 Strength (+455 per board after the first)"
+    },
+    "j": {
+     "t": "magic",
+     "n": "+7 Willpower",
+     "x": "+7 Willpower"
+    },
+    "k": {
+     "t": "magic",
+     "n": "+7 Intelligence",
+     "x": "+7 Intelligence"
+    },
+    "l": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "m": {
+     "t": "rare",
+     "n": "Endure",
+     "x": "+10 Strength; bonus +#% Resistance to All Elements with 230 Willpower (+75 per board after the first)"
+    },
+    "n": {
+     "t": "rare",
+     "n": "Dervish",
+     "x": "+10 Strength; bonus +#% Cooldown Reduction with 230 Intelligence (+75 per board after the first)"
+    }
+   },
+   "d4data_id": "Paragon_Paladin_06"
+  },
+  "Sentencing": {
+   "cells": [
+    "..........E..........",
+    ".........IIS.........",
+    ".........DSW.........",
+    ".........SSD.........",
+    "........WSWIa........",
+    ".......SSI.ba........",
+    "....aaccID.bd........",
+    "...SWce.WSSb.........",
+    "...II.....W...fgc....",
+    "...SW.....I..cggWWIS.",
+    "EDIS.S..ISSWWS..DSSSE",
+    ".ISSWIS.SSI..IISWIIS.",
+    "..SIISW.hDW..DSSI....",
+    "...SWWIS......iS.....",
+    ".jj.DS.WIS...kl......",
+    "WjmSWGISSSI..ii......",
+    ".Snn.SWSWD.WSSl......",
+    "..ISoW.SWISSSW.......",
+    "...Sopo.ISS..........",
+    "....Wqq..SI..........",
+    ".....S....E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+#% Healing Received",
+     "x": "+#% Healing Received"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Elemental Damage",
+     "x": "+#% Elemental Damage"
+    },
+    "c": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "d": {
+     "t": "rare",
+     "n": "Benediction",
+     "x": "+#% Healing Received; bonus +#% Elemental Damage with 890 Strength (+455 per board after the first)"
+    },
+    "e": {
+     "t": "rare",
+     "n": "Restorative",
+     "x": "+#% Healing Received; bonus +#% Maximum Life with 210 Willpower (+75 per board after the first)"
+    },
+    "f": {
+     "t": "rare",
+     "n": "Sturdy",
+     "x": "+#% Maximum Life; bonus +#% Total Armor with 190 Intelligence (+75 per board after the first)"
+    },
+    "g": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "h": {
+     "t": "legendary",
+     "n": "Sentencing",
+     "x": "Judging an enemy causes them to take ×90% more damage from you until they die."
+    },
+    "i": {
+     "t": "magic",
+     "n": "+#% Damage",
+     "x": "+#% Damage"
+    },
+    "j": {
+     "t": "magic",
+     "n": "+#% Lucky Hit Chance",
+     "x": "+#% Lucky Hit Chance"
+    },
+    "k": {
+     "t": "rare",
+     "n": "Luminous",
+     "x": "+#% Attack Speed; bonus +#% Elemental Damage with 190 Intelligence (+75 per board after the first)"
+    },
+    "l": {
+     "t": "magic",
+     "n": "+#% Attack Speed",
+     "x": "+#% Attack Speed"
+    },
+    "m": {
+     "t": "rare",
+     "n": "Grace",
+     "x": "+10 Strength; bonus +#% Lucky Hit Chance with 190 Willpower (+75 per board after the first)"
+    },
+    "n": {
+     "t": "magic",
+     "n": "+7 Willpower",
+     "x": "+7 Willpower"
+    },
+    "o": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "p": {
+     "t": "rare",
+     "n": "Endure",
+     "x": "+10 Strength; bonus +#% Resistance to All Elements with 230 Willpower (+75 per board after the first)"
+    },
+    "q": {
+     "t": "magic",
+     "n": "+7 Intelligence",
+     "x": "+7 Intelligence"
+    }
+   },
+   "d4data_id": "Paragon_Paladin_07"
+  },
+  "Endure": {
+   "cells": [
+    ".....S....E..........",
+    "....WSISSIIS.........",
+    "...IDSa...SW.........",
+    "..S.WIaba.SD.........",
+    ".SSI.SWcd..I.........",
+    "SSISWGISSISSW........",
+    ".DdeDS.SID..f........",
+    ".I.geII.WS.hf........",
+    ".S.ceSWS.S.fiiSSISWW.",
+    ".W...WISWIIS..SSW.IS.",
+    "EDIS.S...S.WW...e.SSE",
+    ".ISSWI.jiSI.S..kl.IS.",
+    ".....Seii.WWSDellSWW.",
+    "........e...S..S.....",
+    "........IS..i.IID....",
+    "........SS.hiIS.WI...",
+    "........WDfff.SIIS...",
+    "........W...S..SWm...",
+    "........ISSIW........",
+    "........SSIDW........",
+    "..........E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+#% Lucky Hit Chance",
+     "x": "+#% Lucky Hit Chance"
+    },
+    "b": {
+     "t": "rare",
+     "n": "Grace",
+     "x": "+10 Strength; bonus +#% Lucky Hit Chance with 190 Willpower (+75 per board after the first)"
+    },
+    "c": {
+     "t": "magic",
+     "n": "+7 Intelligence",
+     "x": "+7 Intelligence"
+    },
+    "d": {
+     "t": "magic",
+     "n": "+7 Willpower",
+     "x": "+7 Willpower"
+    },
+    "e": {
+     "t": "magic",
+     "n": "+#% Damage",
+     "x": "+#% Damage"
+    },
+    "f": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "g": {
+     "t": "rare",
+     "n": "Wrathful",
+     "x": "+10 Strength; bonus +#% Elemental Damage with 210 Willpower (+75 per board after the first)"
+    },
+    "h": {
+     "t": "rare",
+     "n": "Restorative",
+     "x": "+#% Healing Received; bonus +#% Maximum Life with 210 Willpower (+75 per board after the first)"
+    },
+    "i": {
+     "t": "magic",
+     "n": "+#% Healing Received",
+     "x": "+#% Healing Received"
+    },
+    "j": {
+     "t": "rare",
+     "n": "Anointed",
+     "x": "+#% Elemental Damage; bonus +#% Healing Received with 190 Willpower (+75 per board after the first)"
+    },
+    "k": {
+     "t": "rare",
+     "n": "Radiance",
+     "x": "+0.25 Life per 5 Seconds; bonus +#% Elemental Damage with 890 Strength (+455 per board after the first)"
+    },
+    "l": {
+     "t": "magic",
+     "n": "+0.12 Life per 5 Seconds",
+     "x": "+0.12 Life per 5 Seconds"
+    },
+    "m": {
+     "t": "legendary",
+     "n": "Endure",
+     "x": "You deal ×90% increased damage while Fortified."
+    }
+   },
+   "d4data_id": "Paragon_Paladin_08"
+  },
+  "Beacon": {
+   "cells": [
+    "..........E..........",
+    ".......SSIISWW.......",
+    ".......S..S..S.......",
+    ".......SWS.DSI.......",
+    ".......abSWIcd.......",
+    "......IebIIScfS......",
+    ".....SbaIDGWWdcI.....",
+    "......ISWSSDSII......",
+    ".SSIISWSW...IDSSISWW.",
+    ".WI.gh.SW.I.SW.ij.IS.",
+    "EDI.kg..ISSWW..jl.SSE",
+    ".IS.ghISSSIDSIIij.IS.",
+    ".SSIISWSW.W.SDSSISWW.",
+    "........W.m.S........",
+    "......nbI.S.Wop......",
+    "......bqSSIDWro......",
+    "......nnWDWWSop......",
+    "........W...S........",
+    "........IS.IW........",
+    "........SSIDW........",
+    "..........E.........."
+   ],
+   "legend": {
+    "a": {
+     "t": "magic",
+     "n": "+7 Willpower",
+     "x": "+7 Willpower"
+    },
+    "b": {
+     "t": "magic",
+     "n": "+#% Damage",
+     "x": "+#% Damage"
+    },
+    "c": {
+     "t": "magic",
+     "n": "+# Maximum Elemental",
+     "x": "+# Maximum Elemental"
+    },
+    "d": {
+     "t": "magic",
+     "n": "+7 Intelligence",
+     "x": "+7 Intelligence"
+    },
+    "e": {
+     "t": "rare",
+     "n": "Champion",
+     "x": "+10 Strength; bonus +#% Damage with 190 Willpower (+75 per board after the first)"
+    },
+    "f": {
+     "t": "rare",
+     "n": "Fortitude",
+     "x": "+10 Strength; bonus +# Maximum Elemental with 190 Intelligence (+75 per board after the first)"
+    },
+    "g": {
+     "t": "magic",
+     "n": "+#% Resistance to All Elements",
+     "x": "+#% Resistance to All Elements"
+    },
+    "h": {
+     "t": "magic",
+     "n": "+#% Maximum Life",
+     "x": "+#% Maximum Life"
+    },
+    "i": {
+     "t": "magic",
+     "n": "+#% Attack Speed",
+     "x": "+#% Attack Speed"
+    },
+    "j": {
+     "t": "magic",
+     "n": "+#% Critical Strike Damage",
+     "x": "+#% Critical Strike Damage"
+    },
+    "k": {
+     "t": "rare",
+     "n": "Constitution",
+     "x": "+#% Maximum Life; bonus +#% Resistance to All Elements with 630 Strength (+455 per board after the first)"
+    },
+    "l": {
+     "t": "rare",
+     "n": "Blurring",
+     "x": "+#% Attack Speed; bonus +#% Critical Strike Damage with 630 Strength (+455 per board after the first)"
+    },
+    "m": {
+     "t": "legendary",
+     "n": "Beacon",
+     "x": "While at least one ally or mercenary is within one of your Auras you deal ×90% increased damage."
+    },
+    "n": {
+     "t": "magic",
+     "n": "+#% Block Chance",
+     "x": "+#% Block Chance"
+    },
+    "o": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "p": {
+     "t": "magic",
+     "n": "+#% Total Armor",
+     "x": "+#% Total Armor"
+    },
+    "q": {
+     "t": "rare",
+     "n": "Spiked Shield",
+     "x": "+#% Damage; bonus +#% Block Chance with 190 Willpower (+75 per board after the first)"
+    },
+    "r": {
+     "t": "rare",
+     "n": "Sturdy",
+     "x": "+#% Maximum Life; bonus +#% Total Armor with 190 Intelligence (+75 per board after the first)"
+    }
+   },
+   "d4data_id": "Paragon_Paladin_09"
+  }
+ }
+}
