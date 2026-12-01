@@ -93,6 +93,7 @@ Guidance that makes the output feel like a real guide:
 - Every `why` should state the mechanical reason (multiplier, resource, breakpoint,
   uptime), not a vague "good damage".
 - Fill all gear slots the class uses, including Talisman/Charms or any newer slot types
+- Only list gear the class can equip (Rogues: daggers, swords, bows, crossbows; no two-handed swords). `render_build.py` rejects a unique or weapon type the class cannot use, using game data in `data/gamedata`.
   in `gear.extra_slots`.
 - Add 2-3 `variants` that pivot the build to the other purposes.
 - For Leveling, `progression` is the centrepiece: level bands, respec points, which

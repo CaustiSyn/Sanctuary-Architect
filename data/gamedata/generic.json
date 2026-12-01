@@ -1276,6 +1276,13 @@
    "name": "The Butcher's Cleaver",
    "slot": "Weapon",
    "item_type": "Axe",
+   "classes": [
+    "Druid",
+    "Barbarian",
+    "Necromancer",
+    "Paladin",
+    "Warlock"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -1290,6 +1297,13 @@
    "name": "Thousand-Eye Reaver",
    "slot": "Weapon",
    "item_type": "Axe",
+   "classes": [
+    "Druid",
+    "Barbarian",
+    "Necromancer",
+    "Paladin",
+    "Warlock"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -1316,6 +1330,13 @@
    "name": "Rustbitten Dirk",
    "slot": "Weapon",
    "item_type": "Dagger",
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Rogue",
+    "Necromancer",
+    "Warlock"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [],
@@ -1342,6 +1363,11 @@
    "name": "Henri's Perquisition",
    "slot": "Offhand",
    "item_type": "Focus",
+   "classes": [
+    "Sorcerer",
+    "Necromancer",
+    "Warlock"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -1355,6 +1381,15 @@
    "name": "Doombringer",
    "slot": "Weapon",
    "item_type": "Sword",
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Paladin",
+    "Warlock"
+   ],
    "mythic": true,
    "charm": true,
    "tags": [
@@ -1386,6 +1421,15 @@
    "name": "El'Druin, Sword of Justice",
    "slot": "Weapon",
    "item_type": "Sword",
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Paladin",
+    "Warlock"
+   ],
    "mythic": true,
    "charm": true,
    "tags": [
@@ -1399,6 +1443,15 @@
    "name": "Azurewrath",
    "slot": "Weapon",
    "item_type": "Sword",
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Paladin",
+    "Warlock"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -1428,6 +1481,15 @@
    "name": "In-Geom",
    "slot": "Weapon",
    "item_type": "Sword",
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Paladin",
+    "Warlock"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -1441,6 +1503,13 @@
    "name": "Messerschmidt's Reaver",
    "slot": "Weapon (2H)",
    "item_type": "Axe2H",
+   "classes": [
+    "Druid",
+    "Barbarian",
+    "Necromancer",
+    "Paladin",
+    "Warlock"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -1452,6 +1521,13 @@
    "name": "The Furnace",
    "slot": "Weapon (2H)",
    "item_type": "Mace2H",
+   "classes": [
+    "Druid",
+    "Barbarian",
+    "Necromancer",
+    "Paladin",
+    "Warlock"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [],
@@ -1478,6 +1554,11 @@
    "name": "Shattered Vow",
    "slot": "Weapon (2H)",
    "item_type": "Polearm",
+   "classes": [
+    "Druid",
+    "Barbarian",
+    "Spiritborn"
+   ],
    "mythic": true,
    "charm": true,
    "tags": [
@@ -1491,6 +1572,10 @@
    "name": "Ahavarion, Spear of Lycander",
    "slot": "Weapon (2H)",
    "item_type": "Staff",
+   "classes": [
+    "Sorcerer",
+    "Druid"
+   ],
    "mythic": true,
    "charm": false,
    "tags": [
@@ -1504,6 +1589,12 @@
    "name": "The Grandfather",
    "slot": "Weapon (2H)",
    "item_type": "Sword2H",
+   "classes": [
+    "Barbarian",
+    "Necromancer",
+    "Paladin",
+    "Warlock"
+   ],
    "mythic": true,
    "charm": true,
    "tags": [
@@ -1530,6 +1621,16 @@
    "name": "Melted Heart of Selig",
    "slot": "Amulet",
    "item_type": "Amulet",
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ],
    "mythic": true,
    "charm": true,
    "tags": [
@@ -1557,6 +1658,13 @@
    "name": "Banished Lord's Talisman",
    "slot": "Amulet",
    "item_type": "Amulet",
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -1585,6 +1693,16 @@
    "name": "Blood-Mad Idol",
    "slot": "Amulet",
    "item_type": "Amulet",
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -1627,6 +1745,16 @@
    "name": "Penitent Greaves",
    "slot": "Boots",
    "item_type": "Boots",
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -1658,6 +1786,16 @@
    "name": "Flickerstep",
    "slot": "Boots",
    "item_type": "Boots",
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -1671,6 +1809,16 @@
    "name": "Yen's Blessing",
    "slot": "Boots",
    "item_type": "Boots",
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [],
@@ -1682,6 +1830,16 @@
    "name": "Razorplate",
    "slot": "Chest",
    "item_type": "ChestArmor",
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -1713,6 +1871,16 @@
    "name": "Soulbrand",
    "slot": "Chest",
    "item_type": "ChestArmor",
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -1756,6 +1924,16 @@
    "name": "Shroud of False Death",
    "slot": "Chest",
    "item_type": "ChestArmor",
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ],
    "mythic": true,
    "charm": true,
    "tags": [
@@ -1785,6 +1963,16 @@
    "name": "Squirt's Blouse",
    "slot": "Chest",
    "item_type": "ChestArmor",
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [],
@@ -1809,6 +1997,16 @@
    "name": "Tyrael's Might",
    "slot": "Chest",
    "item_type": "ChestArmor",
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ],
    "mythic": true,
    "charm": true,
    "tags": [],
@@ -1833,6 +2031,16 @@
    "name": "Fists of Fate",
    "slot": "Gloves",
    "item_type": "Gloves",
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -1859,6 +2067,16 @@
    "name": "Frostburn",
    "slot": "Gloves",
    "item_type": "Gloves",
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -1888,6 +2106,16 @@
    "name": "Paingorger's Gauntlets",
    "slot": "Gloves",
    "item_type": "Gloves",
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -1916,6 +2144,16 @@
    "name": "Wyrdskin",
    "slot": "Gloves",
    "item_type": "Gloves",
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -1945,6 +2183,16 @@
    "name": "Nemesis Bracers",
    "slot": "Gloves",
    "item_type": "Gloves",
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [],
@@ -1956,6 +2204,16 @@
    "name": "Andariel's Visage",
    "slot": "Helm",
    "item_type": "Helm",
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ],
    "mythic": true,
    "charm": true,
    "tags": [
@@ -1986,6 +2244,16 @@
    "name": "Harlequin Crest",
    "slot": "Helm",
    "item_type": "Helm",
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ],
    "mythic": true,
    "charm": true,
    "tags": [
@@ -1999,6 +2267,16 @@
    "name": "Godslayer Crown",
    "slot": "Helm",
    "item_type": "Helm",
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -2030,6 +2308,16 @@
    "name": "Heir of Perdition",
    "slot": "Helm",
    "item_type": "Helm",
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ],
    "mythic": true,
    "charm": true,
    "tags": [
@@ -2068,6 +2356,16 @@
    "name": "Leoric's Crown",
    "slot": "Helm",
    "item_type": "Helm",
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -2081,6 +2379,16 @@
    "name": "Bell of the Bovine",
    "slot": "Amulet",
    "item_type": "Amulet",
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -2107,6 +2415,16 @@
    "name": "Temerity",
    "slot": "Pants",
    "item_type": "Legs",
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -2150,6 +2468,16 @@
    "name": "Tassets of the Dawning Sky",
    "slot": "Pants",
    "item_type": "Legs",
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -2178,6 +2506,16 @@
    "name": "Tibault's Will",
    "slot": "Pants",
    "item_type": "Legs",
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -2212,6 +2550,16 @@
    "name": "Mother's Embrace",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -2240,6 +2588,16 @@
    "name": "Ring of Starless Skies",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ],
    "mythic": true,
    "charm": true,
    "tags": [
@@ -2267,6 +2625,15 @@
    "name": "X'Fal's Corroded Signet",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Warlock"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -2290,6 +2657,16 @@
    "name": "Wendigo Brand",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [],
@@ -2330,6 +2707,11 @@
    "name": "Thundergod's Blessing",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Spiritborn"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [],
@@ -2358,6 +2740,16 @@
    "name": "Signet of Pelghain",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -2388,6 +2780,16 @@
    "name": "Sliver of Hate",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -2401,6 +2803,16 @@
    "name": "Stone of Jordan",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [],
@@ -2425,11 +2837,165 @@
    "name": "[PH] Thorn Pulse",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
    "text": "You continually pulse Thorns damage every 5 seconds. The frequency increases up to 1s for 10 enemies.",
    "effects": []
   }
- ]
+ ],
+ "weapon_types": {
+  "Axe": [
+   "Druid",
+   "Barbarian",
+   "Necromancer",
+   "Paladin",
+   "Warlock"
+  ],
+  "Axe2H": [
+   "Druid",
+   "Barbarian",
+   "Necromancer",
+   "Paladin",
+   "Warlock"
+  ],
+  "Axe_Berserker_Axe": [
+   "Druid",
+   "Barbarian",
+   "Necromancer",
+   "Paladin",
+   "Warlock"
+  ],
+  "Bow": [
+   "Rogue"
+  ],
+  "Crossbow": [
+   "Rogue"
+  ],
+  "Crossbow2H": [
+   "Rogue"
+  ],
+  "Dagger": [
+   "Sorcerer",
+   "Druid",
+   "Rogue",
+   "Necromancer",
+   "Warlock"
+  ],
+  "DaggerOffHand": [
+   "Sorcerer",
+   "Druid",
+   "Barbarian",
+   "Rogue",
+   "Necromancer",
+   "Paladin",
+   "Warlock"
+  ],
+  "Flail": [
+   "Druid",
+   "Barbarian",
+   "Necromancer",
+   "Paladin",
+   "Warlock"
+  ],
+  "Focus": [
+   "Sorcerer",
+   "Necromancer",
+   "Warlock"
+  ],
+  "FocusBookOffHand": [
+   "Sorcerer",
+   "Necromancer"
+  ],
+  "Glaive": [
+   "Spiritborn"
+  ],
+  "Mace": [
+   "Sorcerer",
+   "Druid",
+   "Barbarian",
+   "Necromancer",
+   "Paladin",
+   "Warlock"
+  ],
+  "Mace2H": [
+   "Druid",
+   "Barbarian",
+   "Necromancer",
+   "Paladin",
+   "Warlock"
+  ],
+  "OffHandTotem": [
+   "Druid"
+  ],
+  "Polearm": [
+   "Druid",
+   "Barbarian",
+   "Spiritborn"
+  ],
+  "Quarterstaff": [
+   "Spiritborn"
+  ],
+  "Scythe": [
+   "Necromancer"
+  ],
+  "Scythe2H": [
+   "Necromancer"
+  ],
+  "Shield": [
+   "Necromancer",
+   "Paladin"
+  ],
+  "ShieldHTH": [
+   "Necromancer"
+  ],
+  "Staff": [
+   "Sorcerer",
+   "Druid"
+  ],
+  "StaffDruid": [
+   "Druid"
+  ],
+  "StaffSorcerer": [
+   "Sorcerer"
+  ],
+  "Sword": [
+   "Sorcerer",
+   "Druid",
+   "Barbarian",
+   "Rogue",
+   "Necromancer",
+   "Paladin",
+   "Warlock"
+  ],
+  "Sword2H": [
+   "Barbarian",
+   "Necromancer",
+   "Paladin",
+   "Warlock"
+  ],
+  "Sword_Phase_Blade": [
+   "Sorcerer",
+   "Druid",
+   "Barbarian",
+   "Rogue",
+   "Necromancer",
+   "Paladin",
+   "Warlock"
+  ],
+  "Wand": [
+   "Sorcerer",
+   "Necromancer"
+  ]
+ }
 }

@@ -24,6 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lineage  # noqa: E402  (near-duplicate detection and version history)
 import lootfilter  # noqa: E402  (in-game loot filter import codes)
 import submitters  # noqa: E402  (who submitted each build)
+import equip_rules  # noqa: E402  (which uniques and weapon types each class can equip)
 
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = ROOT / "assets" / "template.html"
@@ -114,6 +115,7 @@ def validate(d):
     warnings += warnings_p
     if not (d.get("gear") or {}).get("slots"):
         warnings.append("gear.slots is empty")
+    errors += equip_rules.guide_problems(d)
     if not (d.get("stats") or {}).get("priority"):
         warnings.append("stats.priority is empty")
     if not d.get("seasonal"):

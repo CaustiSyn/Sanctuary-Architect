@@ -4589,6 +4589,9 @@
    "name": "Litany of Sable",
    "slot": "Weapon",
    "item_type": "Dagger",
+   "classes": [
+    "Warlock"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -4617,6 +4620,9 @@
    "name": "Scourge of Duriel",
    "slot": "Weapon",
    "item_type": "Flail",
+   "classes": [
+    "Warlock"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -4643,6 +4649,9 @@
    "name": "Infernal Homunculus",
    "slot": "Offhand",
    "item_type": "Focus",
+   "classes": [
+    "Warlock"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [],
@@ -4685,6 +4694,9 @@
    "name": "Eye of Baal",
    "slot": "Offhand",
    "item_type": "Focus",
+   "classes": [
+    "Warlock"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [],
@@ -4721,6 +4733,9 @@
    "name": "Spine of Tathamet",
    "slot": "Weapon",
    "item_type": "Mace",
+   "classes": [
+    "Warlock"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -4747,6 +4762,9 @@
    "name": "Elegy",
    "slot": "Weapon",
    "item_type": "Sword",
+   "classes": [
+    "Warlock"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -4775,6 +4793,9 @@
    "name": "The Blade of Sight Aflame",
    "slot": "Weapon",
    "item_type": "Sword",
+   "classes": [
+    "Warlock"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -4801,6 +4822,9 @@
    "name": "Dirge of Odium",
    "slot": "Weapon (2H)",
    "item_type": "Axe2H",
+   "classes": [
+    "Warlock"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [],
@@ -4843,6 +4867,9 @@
    "name": "Scepter of the Three",
    "slot": "Weapon (2H)",
    "item_type": "Mace2H",
+   "classes": [
+    "Warlock"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [],
@@ -4869,6 +4896,9 @@
    "name": "Anathema of the Primes",
    "slot": "Weapon (2H)",
    "item_type": "Sword2H",
+   "classes": [
+    "Warlock"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [],
@@ -4895,6 +4925,9 @@
    "name": "Seed of Horazon",
    "slot": "Amulet",
    "item_type": "Amulet",
+   "classes": [
+    "Warlock"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [],
@@ -4937,6 +4970,9 @@
    "name": "Moloch's Beating Flame",
    "slot": "Amulet",
    "item_type": "Amulet",
+   "classes": [
+    "Warlock"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -4965,6 +5001,9 @@
    "name": "Night Terror",
    "slot": "Amulet",
    "item_type": "Amulet",
+   "classes": [
+    "Warlock"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -4994,6 +5033,9 @@
    "name": "The Hemat Stone",
    "slot": "Amulet",
    "item_type": "Amulet",
+   "classes": [
+    "Warlock"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [],
@@ -5020,6 +5062,9 @@
    "name": "Footfalls of the Waning World",
    "slot": "Boots",
    "item_type": "Boots",
+   "classes": [
+    "Warlock"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5033,6 +5078,9 @@
    "name": "Hellhound's Sabatons",
    "slot": "Boots",
    "item_type": "Boots",
+   "classes": [
+    "Warlock"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [],
@@ -5075,6 +5123,9 @@
    "name": "Fleshwrit Carapace",
    "slot": "Chest",
    "item_type": "ChestArmor",
+   "classes": [
+    "Warlock"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [],
@@ -5101,6 +5152,9 @@
    "name": "Ae'grom's Schism",
    "slot": "Chest",
    "item_type": "ChestArmor",
+   "classes": [
+    "Warlock"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [],
@@ -5125,6 +5179,9 @@
    "name": "Gauntlets of Sheol",
    "slot": "Gloves",
    "item_type": "Gloves",
+   "classes": [
+    "Warlock"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -5155,6 +5212,9 @@
    "name": "Hand of Apotheosis",
    "slot": "Gloves",
    "item_type": "Gloves",
+   "classes": [
+    "Warlock"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -5168,6 +5228,9 @@
    "name": "Thrice-Woven Nightmare",
    "slot": "Gloves",
    "item_type": "Gloves",
+   "classes": [
+    "Warlock"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -5194,6 +5257,9 @@
    "name": "Hands of the Worldbreaker",
    "slot": "Gloves",
    "item_type": "Gloves",
+   "classes": [
+    "Warlock"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -5224,6 +5290,9 @@
    "name": "Nails of the Gore-Crowned",
    "slot": "Helm",
    "item_type": "Helm",
+   "classes": [
+    "Warlock"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5252,6 +5321,9 @@
    "name": "Cowl of Malefic Torment",
    "slot": "Helm",
    "item_type": "Helm",
+   "classes": [
+    "Warlock"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5294,6 +5366,9 @@
    "name": "Cage of Madness",
    "slot": "Helm",
    "item_type": "Helm",
+   "classes": [
+    "Warlock"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -5353,6 +5428,9 @@
    "name": "Rictus of Terror",
    "slot": "Helm",
    "item_type": "Helm",
+   "classes": [
+    "Warlock"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -5400,6 +5478,9 @@
    "name": "Bridle of Tor'Baalos",
    "slot": "Helm",
    "item_type": "Helm",
+   "classes": [
+    "Warlock"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5428,6 +5509,9 @@
    "name": "Kabraxis' Will",
    "slot": "Pants",
    "item_type": "Legs",
+   "classes": [
+    "Warlock"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -5456,6 +5540,9 @@
    "name": "Sashes of the Wretched",
    "slot": "Pants",
    "item_type": "Legs",
+   "classes": [
+    "Warlock"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -5510,6 +5597,9 @@
    "name": "Bindings of Attrition",
    "slot": "Pants",
    "item_type": "Legs",
+   "classes": [
+    "Warlock"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -5550,6 +5640,9 @@
    "name": "Morlu Fleshward",
    "slot": "Pants",
    "item_type": "Legs",
+   "classes": [
+    "Warlock"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [],
@@ -5590,6 +5683,9 @@
    "name": "Lurid Pact",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Warlock"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -5632,6 +5728,9 @@
    "name": "Sire of Sin",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Warlock"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -5658,6 +5757,9 @@
    "name": "Hecaton Chasm",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Warlock"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -5684,6 +5786,9 @@
    "name": "Seal of the Ophanim",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Warlock"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -5710,6 +5815,9 @@
    "name": "The Fecund Seal",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Warlock"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -5740,6 +5848,9 @@
    "name": "Hellbrand Signet",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Warlock"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -5766,6 +5877,9 @@
    "name": "The Eightfold Idol",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Warlock"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],

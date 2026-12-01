@@ -4987,6 +4987,9 @@
    "name": "Ramaladni's Magnum Opus",
    "slot": "Weapon",
    "item_type": "Sword",
+   "classes": [
+    "Barbarian"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -5014,6 +5017,9 @@
    "name": "Sabre of Tsasgal",
    "slot": "Weapon",
    "item_type": "Sword",
+   "classes": [
+    "Barbarian"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [],
@@ -5038,6 +5044,9 @@
    "name": "Ancients' Oath",
    "slot": "Weapon (2H)",
    "item_type": "Axe2H",
+   "classes": [
+    "Barbarian"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5066,6 +5075,9 @@
    "name": "Hellhammer",
    "slot": "Weapon (2H)",
    "item_type": "Mace2H",
+   "classes": [
+    "Barbarian"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5095,6 +5107,9 @@
    "name": "Overkill",
    "slot": "Weapon (2H)",
    "item_type": "Mace2H",
+   "classes": [
+    "Barbarian"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5123,6 +5138,9 @@
    "name": "Fields of Crimson",
    "slot": "Weapon (2H)",
    "item_type": "Sword2H",
+   "classes": [
+    "Barbarian"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5153,6 +5171,9 @@
    "name": "Battle Trance",
    "slot": "Amulet",
    "item_type": "Amulet",
+   "classes": [
+    "Barbarian"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5192,6 +5213,9 @@
    "name": "Unbroken Chain",
    "slot": "Amulet",
    "item_type": "Amulet",
+   "classes": [
+    "Barbarian"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -5218,6 +5242,9 @@
    "name": "Emblem of Staalbreak",
    "slot": "Amulet",
    "item_type": "Amulet",
+   "classes": [
+    "Barbarian"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -5246,6 +5273,9 @@
    "name": "Dark Stalker's Medallion",
    "slot": "Amulet",
    "item_type": "Amulet",
+   "classes": [
+    "Barbarian"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -5279,6 +5309,9 @@
    "name": "Nomad's Longing Heart",
    "slot": "Amulet",
    "item_type": "Amulet",
+   "classes": [
+    "Barbarian"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -5325,6 +5358,9 @@
    "name": "The Open Eye of Gorgorra",
    "slot": "Amulet",
    "item_type": "Amulet",
+   "classes": [
+    "Barbarian"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -5355,6 +5391,9 @@
    "name": "100,000 Steps",
    "slot": "Boots",
    "item_type": "Boots",
+   "classes": [
+    "Barbarian"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5383,6 +5422,9 @@
    "name": "Hooves of the Mountain God",
    "slot": "Boots",
    "item_type": "Boots",
+   "classes": [
+    "Barbarian"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -5411,6 +5453,9 @@
    "name": "Rage of Harrogath",
    "slot": "Chest",
    "item_type": "ChestArmor",
+   "classes": [
+    "Barbarian"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -5425,6 +5470,9 @@
    "name": "Mantle of Mountain's Fury",
    "slot": "Chest",
    "item_type": "ChestArmor",
+   "classes": [
+    "Barbarian"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5458,6 +5506,9 @@
    "name": "The Relentless Heart",
    "slot": "Chest",
    "item_type": "ChestArmor",
+   "classes": [
+    "Barbarian"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5489,6 +5540,9 @@
    "name": "Gohr's Devastating Grips",
    "slot": "Gloves",
    "item_type": "Gloves",
+   "classes": [
+    "Barbarian"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5519,6 +5573,9 @@
    "name": "Twin Strikes",
    "slot": "Gloves",
    "item_type": "Gloves",
+   "classes": [
+    "Barbarian"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -5559,6 +5616,9 @@
    "name": "Bane of Ahjad-Den",
    "slot": "Gloves",
    "item_type": "Gloves",
+   "classes": [
+    "Barbarian"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5591,6 +5651,9 @@
    "name": "Might of Qual-Kehk",
    "slot": "Gloves",
    "item_type": "Gloves",
+   "classes": [
+    "Barbarian"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5618,6 +5681,9 @@
    "name": "Tuskhelm of Joritz the Mighty",
    "slot": "Helm",
    "item_type": "Helm",
+   "classes": [
+    "Barbarian"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -5657,6 +5723,9 @@
    "name": "Ugly Bastard Helm",
    "slot": "Helm",
    "item_type": "Helm",
+   "classes": [
+    "Barbarian"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5690,6 +5759,9 @@
    "name": "Arreat's Bearing",
    "slot": "Pants",
    "item_type": "Legs",
+   "classes": [
+    "Barbarian"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [],
@@ -5716,6 +5788,9 @@
    "name": "Chainscourged Mail",
    "slot": "Pants",
    "item_type": "Legs",
+   "classes": [
+    "Barbarian"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [],
@@ -5742,6 +5817,9 @@
    "name": "Ring of Red Furor",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Barbarian"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -5776,6 +5854,9 @@
    "name": "Ring of the Ravenous",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Barbarian"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [

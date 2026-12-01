@@ -5216,6 +5216,9 @@
    "name": "Fang of the Vipermagi",
    "slot": "Weapon",
    "item_type": "Dagger",
+   "classes": [
+    "Sorcerer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5244,6 +5247,9 @@
    "name": "Strike of Stormhorn",
    "slot": "Offhand",
    "item_type": "FocusBookOffHand",
+   "classes": [
+    "Sorcerer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -5288,6 +5294,9 @@
    "name": "Okun's Catalyst",
    "slot": "Offhand",
    "item_type": "FocusBookOffHand",
+   "classes": [
+    "Sorcerer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5301,6 +5310,9 @@
    "name": "Shanar's Resonance",
    "slot": "Offhand",
    "item_type": "FocusBookOffHand",
+   "classes": [
+    "Sorcerer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -5327,6 +5339,9 @@
    "name": "Onyx Soul",
    "slot": "Offhand",
    "item_type": "FocusBookOffHand",
+   "classes": [
+    "Sorcerer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -5353,6 +5368,9 @@
    "name": "Orsivane",
    "slot": "Weapon",
    "item_type": "Mace",
+   "classes": [
+    "Sorcerer"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -5382,6 +5400,9 @@
    "name": "Flamescar",
    "slot": "Weapon",
    "item_type": "Wand",
+   "classes": [
+    "Sorcerer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5410,6 +5431,9 @@
    "name": "The Oculus",
    "slot": "Weapon",
    "item_type": "Wand",
+   "classes": [
+    "Sorcerer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5439,6 +5463,9 @@
    "name": "Staff of Endless Rage",
    "slot": "Weapon (2H)",
    "item_type": "Staff",
+   "classes": [
+    "Sorcerer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5467,6 +5494,9 @@
    "name": "Staff of Lam Esen",
    "slot": "Weapon (2H)",
    "item_type": "Staff",
+   "classes": [
+    "Sorcerer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5511,6 +5541,9 @@
    "name": "Staff of Zerae",
    "slot": "Weapon (2H)",
    "item_type": "Staff",
+   "classes": [
+    "Sorcerer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5558,6 +5591,9 @@
    "name": "Esadora's Overflowing Cameo",
    "slot": "Amulet",
    "item_type": "Amulet",
+   "classes": [
+    "Sorcerer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5587,6 +5623,9 @@
    "name": "Fractured Winterglass",
    "slot": "Amulet",
    "item_type": "Amulet",
+   "classes": [
+    "Sorcerer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -5611,6 +5650,9 @@
    "name": "Ophidian Iris",
    "slot": "Amulet",
    "item_type": "Amulet",
+   "classes": [
+    "Sorcerer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -5640,6 +5682,9 @@
    "name": "Emberfury",
    "slot": "Amulet",
    "item_type": "Amulet",
+   "classes": [
+    "Sorcerer"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -5686,6 +5731,9 @@
    "name": "Esu's Heirloom",
    "slot": "Boots",
    "item_type": "Boots",
+   "classes": [
+    "Sorcerer"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -5713,6 +5761,9 @@
    "name": "Gift of Frost",
    "slot": "Boots",
    "item_type": "Boots",
+   "classes": [
+    "Sorcerer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5741,6 +5792,9 @@
    "name": "Bucrani's Tread",
    "slot": "Boots",
    "item_type": "Boots",
+   "classes": [
+    "Sorcerer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5768,6 +5822,9 @@
    "name": "Raiment of the Infinite",
    "slot": "Chest",
    "item_type": "ChestArmor",
+   "classes": [
+    "Sorcerer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5798,6 +5855,9 @@
    "name": "Raiment of the Sea",
    "slot": "Chest",
    "item_type": "ChestArmor",
+   "classes": [
+    "Sorcerer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -5809,6 +5869,9 @@
    "name": "Bucrani's Will",
    "slot": "Chest",
    "item_type": "ChestArmor",
+   "classes": [
+    "Sorcerer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5839,6 +5902,9 @@
    "name": "Gloves of the Illuminator",
    "slot": "Gloves",
    "item_type": "Gloves",
+   "classes": [
+    "Sorcerer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5867,6 +5933,9 @@
    "name": "Flameweaver",
    "slot": "Gloves",
    "item_type": "Gloves",
+   "classes": [
+    "Sorcerer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -5896,6 +5965,9 @@
    "name": "Levin Grasp",
    "slot": "Gloves",
    "item_type": "Gloves",
+   "classes": [
+    "Sorcerer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -5922,6 +5994,9 @@
    "name": "Rimeblood",
    "slot": "Gloves",
    "item_type": "Gloves",
+   "classes": [
+    "Sorcerer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5954,6 +6029,9 @@
    "name": "Bucrani's Grip",
    "slot": "Gloves",
    "item_type": "Gloves",
+   "classes": [
+    "Sorcerer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -5983,6 +6061,9 @@
    "name": "Starfall Coronet",
    "slot": "Helm",
    "item_type": "Helm",
+   "classes": [
+    "Sorcerer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -6011,6 +6092,9 @@
    "name": "Hail of Verglas",
    "slot": "Helm",
    "item_type": "Helm",
+   "classes": [
+    "Sorcerer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -6037,6 +6121,9 @@
    "name": "Vision of the Firestorm",
    "slot": "Helm",
    "item_type": "Helm",
+   "classes": [
+    "Sorcerer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -6077,6 +6164,9 @@
    "name": "Iceheart Brais",
    "slot": "Pants",
    "item_type": "Legs",
+   "classes": [
+    "Sorcerer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -6108,6 +6198,9 @@
    "name": "Axial Conduit",
    "slot": "Pants",
    "item_type": "Legs",
+   "classes": [
+    "Sorcerer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -6123,6 +6216,9 @@
    "name": "Bucrani's Resolve",
    "slot": "Pants",
    "item_type": "Legs",
+   "classes": [
+    "Sorcerer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -6138,6 +6234,9 @@
    "name": "[ph_Hope's Respite]",
    "slot": "Pants",
    "item_type": "Legs",
+   "classes": [
+    "Sorcerer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -6153,6 +6252,9 @@
    "name": "Blue Rose",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Sorcerer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -6200,6 +6302,9 @@
    "name": "Tal Rasha's Iridescent Loop",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Sorcerer"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -6230,6 +6335,9 @@
    "name": "Galvanic Azurite",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Sorcerer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -6261,6 +6369,9 @@
    "name": "Molten Band",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Sorcerer"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -6311,6 +6422,9 @@
    "name": "Drognan's Anguish",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Sorcerer"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [],

@@ -4696,6 +4696,9 @@
    "name": "Gospel of the Devotee",
    "slot": "Offhand",
    "item_type": "FocusBookOffHand",
+   "classes": [
+    "Necromancer"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [],
@@ -4722,6 +4725,9 @@
    "name": "Mace of King Leoric",
    "slot": "Weapon",
    "item_type": "Mace",
+   "classes": [
+    "Necromancer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -4751,6 +4757,9 @@
    "name": "Black River",
    "slot": "Weapon",
    "item_type": "Scythe",
+   "classes": [
+    "Necromancer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -4798,6 +4807,9 @@
    "name": "Lidless Wall",
    "slot": "Offhand",
    "item_type": "Shield",
+   "classes": [
+    "Necromancer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -4828,6 +4840,9 @@
    "name": "The Gloom Ward",
    "slot": "Offhand",
    "item_type": "Shield",
+   "classes": [
+    "Necromancer"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -4856,6 +4871,9 @@
    "name": "Bloodless Scream",
    "slot": "Weapon (2H)",
    "item_type": "Scythe2H",
+   "classes": [
+    "Necromancer"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -4890,6 +4908,9 @@
    "name": "Sanguivor, Blade of Zir",
    "slot": "Weapon (2H)",
    "item_type": "Sword2H",
+   "classes": [
+    "Necromancer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -4924,6 +4945,9 @@
    "name": "Deathspeaker's Pendant",
    "slot": "Amulet",
    "item_type": "Amulet",
+   "classes": [
+    "Necromancer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -4951,6 +4975,9 @@
    "name": "Red Blessing",
    "slot": "Amulet",
    "item_type": "Amulet",
+   "classes": [
+    "Necromancer"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -4982,6 +5009,9 @@
    "name": "Ebonpiercer",
    "slot": "Amulet",
    "item_type": "Amulet",
+   "classes": [
+    "Necromancer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5011,6 +5041,9 @@
    "name": "Will of Rathma",
    "slot": "Amulet",
    "item_type": "Amulet",
+   "classes": [
+    "Necromancer"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -5041,6 +5074,9 @@
    "name": "Greaves of the Empty Tomb",
    "slot": "Boots",
    "item_type": "Boots",
+   "classes": [
+    "Necromancer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5054,6 +5090,9 @@
    "name": "Path of Trag'Oul",
    "slot": "Boots",
    "item_type": "Boots",
+   "classes": [
+    "Necromancer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5069,6 +5108,9 @@
    "name": "Blood Wake",
    "slot": "Boots",
    "item_type": "Boots",
+   "classes": [
+    "Necromancer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5102,6 +5144,9 @@
    "name": "Mutilator Plate",
    "slot": "Chest",
    "item_type": "ChestArmor",
+   "classes": [
+    "Necromancer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5148,6 +5193,9 @@
    "name": "Blood Artisan's Cuirass",
    "slot": "Chest",
    "item_type": "ChestArmor",
+   "classes": [
+    "Necromancer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5163,6 +5211,9 @@
    "name": "Vengeful Sinew",
    "slot": "Chest",
    "item_type": "ChestArmor",
+   "classes": [
+    "Necromancer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5211,6 +5262,9 @@
    "name": "Howl from Below",
    "slot": "Gloves",
    "item_type": "Gloves",
+   "classes": [
+    "Necromancer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5241,6 +5295,9 @@
    "name": "Cruor's Embrace",
    "slot": "Gloves",
    "item_type": "Gloves",
+   "classes": [
+    "Necromancer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5271,6 +5328,9 @@
    "name": "The Hand of Naz",
    "slot": "Gloves",
    "item_type": "Gloves",
+   "classes": [
+    "Necromancer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -5295,6 +5355,9 @@
    "name": "Hangman's Hand",
    "slot": "Gloves",
    "item_type": "Gloves",
+   "classes": [
+    "Necromancer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -5321,6 +5384,9 @@
    "name": "Deathgrip",
    "slot": "Gloves",
    "item_type": "Gloves",
+   "classes": [
+    "Necromancer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -5361,6 +5427,9 @@
    "name": "Gravewalker's Hand",
    "slot": "Gloves",
    "item_type": "Gloves",
+   "classes": [
+    "Necromancer"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [],
@@ -5401,6 +5470,9 @@
    "name": "Deathless Visage",
    "slot": "Helm",
    "item_type": "Helm",
+   "classes": [
+    "Necromancer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5447,6 +5519,9 @@
    "name": "The Undercrown",
    "slot": "Helm",
    "item_type": "Helm",
+   "classes": [
+    "Necromancer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5475,6 +5550,9 @@
    "name": "The Unmaker",
    "slot": "Helm",
    "item_type": "Helm",
+   "classes": [
+    "Necromancer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -5502,6 +5580,9 @@
    "name": "[PH]",
    "slot": "Helm",
    "item_type": "Helm",
+   "classes": [
+    "Necromancer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5517,6 +5598,9 @@
    "name": "[PH] Unique Necro 98",
    "slot": "Helm",
    "item_type": "Helm",
+   "classes": [
+    "Necromancer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5532,6 +5616,9 @@
    "name": "Blood Moon Breeches",
    "slot": "Pants",
    "item_type": "Legs",
+   "classes": [
+    "Necromancer"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -5560,6 +5647,9 @@
    "name": "Kessime's Legacy",
    "slot": "Pants",
    "item_type": "Legs",
+   "classes": [
+    "Necromancer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -5571,6 +5661,9 @@
    "name": "Indira's Memory",
    "slot": "Pants",
    "item_type": "Legs",
+   "classes": [
+    "Necromancer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5625,6 +5718,9 @@
    "name": "Ring of Mendeln",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Necromancer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5638,6 +5734,9 @@
    "name": "Pact of Bone",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Necromancer"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -5682,6 +5781,9 @@
    "name": "Ring of the Sacrilegious Soul",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Necromancer"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5698,6 +5800,9 @@
    "name": "Omen of Pain",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Necromancer"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [

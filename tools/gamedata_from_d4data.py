@@ -10,7 +10,7 @@ Usage:
     python tools/gamedata_from_d4data.py /path/to/d4data [--out data/gamedata] [--season 16]
 
 Sparse checkout it needs (see data/gamedata/README.md for the exact command):
-    json/base/meta/{SkillKit,Affix,Item,ParagonGlyph,ParagonGlyphAffix,ParagonThreshold}
+    json/base/meta/{SkillKit,Affix,Item,ItemType,ParagonGlyph,ParagonGlyphAffix,ParagonThreshold}
     json/base/meta/Power/{<Class>_*,ParagonGlyph_*}
     json/enUS_Text/meta/StringList/{Power_*,Affix_*,Item_*,ParagonGlyph*}
 """
@@ -37,6 +37,8 @@ CLASSES = {
     "Spiritborn": ("Spiritborn", "Spiritborn_", "spiritborn"),
     "Warlock": ("Warlock", "Warlock_", "warlock"),
 }
+# Order of fUsableByClass in Item / ItemType definitions (the game's eClass enum).
+USABLE_ORDER = ["Sorcerer", "Druid", "Barbarian", "Rogue", "Necromancer", "Spiritborn", "Paladin", "Warlock"]
 DAMAGE_TYPES = {0: "Physical", 1: "Fire", 2: "Lightning", 3: "Cold", 4: "Poison", 5: "Shadow", 6: "Holy"}
 SLOTS = {
     "Helm": "Helm", "ChestArmor": "Chest", "Gloves": "Gloves", "Legs": "Pants", "Boots": "Boots",
@@ -182,7 +184,7 @@ def skills_for(d4, cls):
     vocab |= {"Core", "Basic", "Ultimate", "Mastery", "Defensive", "Fire", "Cold", "Lightning",
               "Poison", "Shadow", "Physical", "Holy", "Frost", "Shock", "Pyromancy", "Burning",
               "Bleeding", "Damage Over Time", "Non-Physical", "Elemental"}
-    vocab = sorted(vocab, key=len, reverse=True)
+    vocab = sorted(vocab, key=lambda v: (-len(v), v))
     out = []
     for n, lvl in entries:
         e = skill_entry(d4, n, lvl, names, vocab)
@@ -287,6 +289,31 @@ def aspects_for(d4, code, skill_names, vocab, codex_names):
     return out
 
 
+def usable_by(d4, item, itype):
+    """Classes that can equip an item: the item's own fUsableByClass, else its ItemType's."""
+    flags = item.get("fUsableByClass")
+    if not flags or not any(flags):
+        flags = (d4.json("ItemType", itype, "itt") or {}).get("fUsableByClass") or []
+    if not flags or not any(flags):
+        return list(USABLE_ORDER)
+    return [c for c, f in zip(USABLE_ORDER, flags) if f]
+
+
+def weapon_types(d4):
+    """Equippable weapon/offhand ItemTypes -> classes that can use them (for guide validation)."""
+    out = {}
+    for f in sorted((d4.meta / "ItemType").glob("*.itt.json")):
+        d = load(f)
+        flags = d.get("fUsableByClass") or []
+        if not d.get("eWeaponClass") or not any(flags) or all(flags):
+            continue
+        name = f.name[:-len(".itt.json")]
+        if name.startswith(("Amazon_", "Mace2HDruid")):
+            continue  # unused / internal types
+        out[name] = [c for c, fl in zip(USABLE_ORDER, flags) if fl]
+    return out
+
+
 def uniques_for(d4, code, skill_names, vocab):
     """Uniques for one class code ('sorc', ..., or 'generic')."""
     out, seen = [], {}
@@ -319,6 +346,7 @@ def uniques_for(d4, code, skill_names, vocab):
         slot = SLOTS.get(itype) or ("Weapon (2H)" if TWO_HANDED.search(itype) else "Weapon")
         entry = {
             "id": stem, "name": name, "slot": slot, "item_type": itype,
+            "classes": usable_by(d4, it, itype),
             "mythic": it.get("eMagicType") == 4, "charm": stem in charms,
             "tags": [t["name"] for t in aff.get("arAffixSkillTags") or [] if t],
             "text": txt, "effects": parse_effects(txt, vals, skill_names, vocab),
@@ -472,11 +500,12 @@ def main():
         p.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
         print(f"OK   : {p} ({len(skills)} skills, {len(doc['aspects'])} aspects, {len(doc['uniques'])} uniques, "
               f"{len(doc['tempers'])} tempers, {len(doc['glyphs'])} glyphs)")
-    vocab = sorted(all_vocab, key=len, reverse=True)
+    vocab = sorted(all_vocab, key=lambda v: (-len(v), v))
     doc = dict(header, **{
         "class": "Generic",
         "aspects": aspects_for(d4, "generic", all_names, vocab, codex),
         "uniques": uniques_for(d4, "generic", all_names, vocab),
+        "weapon_types": weapon_types(d4),
     })
     p = out / "generic.json"
     p.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

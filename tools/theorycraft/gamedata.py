@@ -60,6 +60,12 @@ def legendary_nodes(cls, skill_names, tags):
     return out
 
 
+def can_equip(cls, item):
+    """True if `cls` can equip this unique. Items without `classes` (old game data) pass."""
+    classes = item.get("classes")
+    return classes is None or cls in classes
+
+
 @lru_cache(maxsize=16)
 def load_class(cls):
     """Everything the engine needs for one class, with generic aspects/uniques merged in."""
@@ -70,6 +76,8 @@ def load_class(cls):
     vocab = d.get("tag_vocabulary") or []
     aspects = [dict(a, source=cls) for a in d["aspects"]] + [dict(a, source="Generic") for a in g.get("aspects", [])]
     uniques = [dict(u, source=cls) for u in d["uniques"]] + [dict(u, source="Generic") for u in g.get("uniques", [])]
+    # only uniques this class can equip (game data's fUsableByClass): no 2H swords on a Rogue
+    uniques = [u for u in uniques if can_equip(cls, u)]
     # generic items were parsed against every class's skill names; keep only this class's
     for item in aspects + uniques:
         for e in item["effects"]:

@@ -5341,6 +5341,9 @@
    "name": "Condemnation",
    "slot": "Weapon",
    "item_type": "Dagger",
+   "classes": [
+    "Rogue"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -5369,6 +5372,9 @@
    "name": "Asheara's Khanjar",
    "slot": "Weapon",
    "item_type": "Dagger",
+   "classes": [
+    "Rogue"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5407,6 +5413,9 @@
    "name": "Etna's Lost Dagger",
    "slot": "Weapon",
    "item_type": "Dagger",
+   "classes": [
+    "Rogue"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [],
@@ -5451,6 +5460,9 @@
    "name": "The Maestro",
    "slot": "Weapon",
    "item_type": "Dagger",
+   "classes": [
+    "Rogue"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -5477,6 +5489,9 @@
    "name": "Misericorde",
    "slot": "Weapon",
    "item_type": "Sword",
+   "classes": [
+    "Rogue"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [],
@@ -5517,6 +5532,9 @@
    "name": "Skyhunter",
    "slot": "Weapon (2H)",
    "item_type": "Bow",
+   "classes": [
+    "Rogue"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5547,6 +5565,9 @@
    "name": "Cassia's Grace",
    "slot": "Weapon (2H)",
    "item_type": "Bow",
+   "classes": [
+    "Rogue"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5573,6 +5594,9 @@
    "name": "Windforce",
    "slot": "Weapon (2H)",
    "item_type": "Bow",
+   "classes": [
+    "Rogue"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5586,6 +5610,9 @@
    "name": "Eaglehorn",
    "slot": "Weapon (2H)",
    "item_type": "Bow",
+   "classes": [
+    "Rogue"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5615,6 +5642,9 @@
    "name": "Orphan Maker",
    "slot": "Weapon (2H)",
    "item_type": "Crossbow2H",
+   "classes": [
+    "Rogue"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5658,6 +5688,9 @@
    "name": "Word of Hakan",
    "slot": "Amulet",
    "item_type": "Amulet",
+   "classes": [
+    "Rogue"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5690,6 +5723,9 @@
    "name": "Desperate March",
    "slot": "Boots",
    "item_type": "Boots",
+   "classes": [
+    "Rogue"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -5730,6 +5766,9 @@
    "name": "Beastfall Boots",
    "slot": "Boots",
    "item_type": "Boots",
+   "classes": [
+    "Rogue"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -5761,6 +5800,9 @@
    "name": "Assassin's Stride",
    "slot": "Boots",
    "item_type": "Boots",
+   "classes": [
+    "Rogue"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [],
@@ -5795,6 +5837,9 @@
    "name": "Scoundrel's Leathers",
    "slot": "Chest",
    "item_type": "ChestArmor",
+   "classes": [
+    "Rogue"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -5823,6 +5868,9 @@
    "name": "Shroud of Khanduras",
    "slot": "Chest",
    "item_type": "ChestArmor",
+   "classes": [
+    "Rogue"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5836,6 +5884,9 @@
    "name": "Fist of the Iron Rose",
    "slot": "Gloves",
    "item_type": "Gloves",
+   "classes": [
+    "Rogue"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -5884,6 +5935,9 @@
    "name": "Sea Lord's Fine Gloves",
    "slot": "Gloves",
    "item_type": "Gloves",
+   "classes": [
+    "Rogue"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -5912,6 +5966,9 @@
    "name": "Grasp of Shadow",
    "slot": "Gloves",
    "item_type": "Gloves",
+   "classes": [
+    "Rogue"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -5925,6 +5982,16 @@
    "name": "Wilted Potential",
    "slot": "Gloves",
    "item_type": "Gloves",
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -5936,6 +6003,9 @@
    "name": "Bands of Ichorous Rose",
    "slot": "Gloves",
    "item_type": "Gloves",
+   "classes": [
+    "Rogue"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -5969,6 +6039,9 @@
    "name": "Gladiator's Triumph",
    "slot": "Gloves",
    "item_type": "Gloves",
+   "classes": [
+    "Rogue"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -6000,6 +6073,9 @@
    "name": "Cowl of the Nameless",
    "slot": "Helm",
    "item_type": "Helm",
+   "classes": [
+    "Rogue"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -6050,6 +6126,9 @@
    "name": "Deathmask of Nirmitruq",
    "slot": "Helm",
    "item_type": "Helm",
+   "classes": [
+    "Rogue"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -6093,6 +6172,9 @@
    "name": "Shrouded Gift",
    "slot": "Pants",
    "item_type": "Legs",
+   "classes": [
+    "Rogue"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -6119,6 +6201,9 @@
    "name": "Eyes in the Dark",
    "slot": "Pants",
    "item_type": "Legs",
+   "classes": [
+    "Rogue"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -6149,6 +6234,9 @@
    "name": "Death's Pavane",
    "slot": "Pants",
    "item_type": "Legs",
+   "classes": [
+    "Rogue"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -6175,6 +6263,9 @@
    "name": "Writhing Band of Trickery",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Rogue"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -6192,6 +6283,9 @@
    "name": "Scoundrel's Kiss",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Rogue"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -6220,6 +6314,9 @@
    "name": "Saboteur's Signet",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Rogue"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
