@@ -16,7 +16,9 @@ on:
 permissions:
   contents: write
 
-concurrency: { group: package-skill-${{ github.ref }}, cancel-in-progress: false }
+concurrency:
+  group: package-skill-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   package:
