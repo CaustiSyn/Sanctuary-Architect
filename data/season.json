@@ -7,10 +7,11 @@
   "previous": {"season_number": 15, "season_name": "Hell's Legacy"},
   "mechanics": ["Tyrael's Boons (seasonal War Plans tree)", "Horadric Items (Talisman-set Legendaries)", "War Plans Tactics"],
   "removed": ["Runewords inactive this season (per d4guides.gg; verify at launch)"],
-  "verified": "2026-11-29",
+  "verified": "2026-12-01",
   "sources": [
     "https://d4guides.gg/en/news/diablo-4-season-of-tyrael-s-gambit-season-16-starts-december-1",
-    "https://www.duskforge.gg/d4/guides/seasons/next-season"
+    "https://www.duskforge.gg/d4/guides/seasons/next-season",
+    "https://www.purediablo.com/diablo-4-3-3-0-patch-notes-for-season-16"
   ],
   "cross_check": ["https://maxroll.gg/d4", "https://mobalytics.gg/diablo-4"]
 }

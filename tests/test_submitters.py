@@ -93,6 +93,9 @@ class LineageSubmitterTest(unittest.TestCase):
         self.assertEqual(len(lineage.find_candidates(lineage.all_guides(self.tmp))), 1)
 
     def test_index_lists_submitters_and_updater(self):
+        # Live guides are copied in, so count real-caustic's existing builds as the baseline.
+        live = sum(1 for _, d in lineage.all_guides(self.tmp).values()
+                   if str(d["meta"].get("submitted_by", "")).lower() == "real-caustic")
         self.cur["meta"]["updated_by"] = "real-caustic"
         self.write()
         with contextlib.redirect_stdout(io.StringIO()):
@@ -101,7 +104,7 @@ class LineageSubmitterTest(unittest.TestCase):
         cur = next(g for g in idx["guides"] if g["id"] == CUR)
         self.assertEqual((cur["submitted_by"], cur["updated_by"], cur["updater"]), ("Syncrosys", "Real-Caustic", "real-caustic"))
         names = {s["name"]: s["builds"] for s in idx["submitters"]}
-        self.assertEqual(names["Real-Caustic"], 1)
+        self.assertEqual(names["Real-Caustic"], live + 1)
 
 
 if __name__ == "__main__":

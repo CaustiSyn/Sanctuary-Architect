@@ -1,0 +1,1010 @@
+{
+  "meta": {
+    "class": "Rogue",
+    "build_name": "Poison Flurry Rogue",
+    "archetype": "Poison Imbuement / Spellbound Steel + Sightless",
+    "purpose": "Bossing",
+    "season": "Season 16: Season of Tyrael's Gambit",
+    "season_number": 16,
+    "patch": "3.3.0",
+    "updated": "2026-12-01",
+    "difficulty": "Medium",
+    "budget": "Mid-High (Godslayer Crown, Fist of the Iron Rose, Etna's Lost Dagger; no Mythics)",
+    "also_good_for": [
+      "Endgame Push"
+    ],
+    "slug": "poison-flurry-rogue-bossing",
+    "submitted_by": "real-caustic",
+    "nuances": [
+      "Endgame handoff from the Dance of Knives leveling (bossing route) guide"
+    ],
+    "tagline": "{s:Dance of Knives} still does the damage; {s:Flurry} stacks Poison up close and {s:Shadow Clone} Sentries copy your {s:Poison Imbuement}. Spellbound Steel 5 + Sightless 3 through Horadric jewelry."
+  },
+  "tiers": {
+    "bossing": {
+      "grade": "A+",
+      "note": "Strongest melee Rogue boss option",
+      "reason": "d4guides rates this Season 16 build S-tier endgame and calls Poison Flurry the strongest melee alternative at launch; Icy Veins' Season 16 Boss Killer list has Flurry Rogue at A. Graded between the two."
+    },
+    "pushing": {
+      "grade": "A",
+      "note": "Pit / Tower candidate",
+      "reason": "Leprestore lists Poison Flurry + Dance of Knives as an S candidate for Pit, Tower and bossing, but warns the poison and clone interactions need optimized gear."
+    },
+    "speedfarming": {
+      "grade": "A",
+      "note": "Fast, but plain DoK is faster",
+      "reason": "Same spin as Dance of Knives; giving up Dash for Flurry costs movement, so the Overall DoK guide is better for Helltides."
+    },
+    "overall": {
+      "grade": "A",
+      "note": "Boss specialist with good clear",
+      "reason": "Reasoned from the mechanics: full Dance of Knives clear plus single-target Poison stacking; loses mobility and needs three uniques."
+    }
+  },
+  "overview": {
+    "summary": "Poison Flurry is the Season 16 Dance of Knives Rogue rebuilt for bosses. {s:Dance of Knives} stays the main damage, but {s:Flurry} with Encircling Blades joins the bar to stack Poison on whatever is next to you, and {s:Shadow Clone}'s Sentry variant places clones that copy your Imbuements.\n\nNothing here crits: Poison damage over time cannot crit, so the build drops Critical Strike stats entirely and stacks **Vulnerable** and **Damage over Time** multipliers, Imbuement Potency and ranks to Poison Imbuement.\n\nSeason 16's Horadric jewelry is what makes it work: the amulet and a ring each add a {l:Spellbound Steel} piece and the other ring adds a Sightless piece, so the Talisman runs Spellbound Steel 5 and Legacy of the Sightless 3 at once.",
+    "core_mechanic": "{s:Shadow Clone} (Sentry) → {s:Poison Imbuement} (Toxic Touch, copied by clones) → hold {s:Dance of Knives} on the boss → weave {s:Flurry} to stack Poison → {s:Concealment} after every clone.",
+    "playstyle": "Stand on the boss and spin. Clones first, Imbuement second, then channel. Flurry is a weave, not a main button. Keep Dark Shroud up; you give up Dash, so dodge with positioning and Concealment's Unstoppable.",
+    "key_items": [
+      "{u:Godslayer Crown} with ranks to Poison Imbuement as the Greater Affix",
+      "{u:Fist of the Iron Rose}, tempered for Imbuement Potency",
+      "{u:Etna's Lost Dagger} and {u:Asheara's Khanjar}; 3.3.0 fixed Etna's bonuses on Shadow Clones",
+      "{l:Aspect of Corruption}, {l:Aspect of Imitated Imbuement} and {l:Aspect of Malice} on Horadric jewelry"
+    ],
+    "strengths": [
+      "Clones copy Poison Imbuement (Toxic Touch on clones fixed in 3.3.0)",
+      "No Crit stats needed: gear rolls are easier to judge",
+      "Keeps the Dance of Knives clear speed",
+      "Direct upgrade from the DoK leveling and Overall guides"
+    ],
+    "weaknesses": [
+      "No Dash: less mobility than plain Dance of Knives",
+      "Needs Godslayer Crown, Fist of the Iron Rose and Etna's",
+      "Melee range on bosses with dangerous ground effects",
+      "Poison and clone interactions are new this season; numbers may shift"
+    ]
+  },
+  "skills": {
+    "bar": [
+      {
+        "slot": "LMB",
+        "name": "Flurry",
+        "note": "Poison stacks, area"
+      },
+      {
+        "slot": "RMB",
+        "name": "Dance of Knives",
+        "note": "Main damage (channel)"
+      },
+      {
+        "slot": "1",
+        "name": "Shadow Clone",
+        "note": "Sentry clones, Vulnerable"
+      },
+      {
+        "slot": "2",
+        "name": "Poison Imbuement",
+        "note": "Toxic Touch"
+      },
+      {
+        "slot": "3",
+        "name": "Concealment",
+        "note": "Stealth, Fortify, Unstoppable"
+      },
+      {
+        "slot": "4",
+        "name": "Dark Shroud",
+        "note": "Damage Reduction"
+      }
+    ],
+    "allocation": [
+      {
+        "order": 1,
+        "skill": "Dance of Knives",
+        "points": "15",
+        "modifiers": "Fan of Knives / Energy Cost Reduction / Lucky Hit",
+        "note": "Main damage; Lucky Hit feeds Spellbound Steel's Inner Sight procs."
+      },
+      {
+        "order": 2,
+        "skill": "Flurry",
+        "points": "15",
+        "modifiers": "Encircling Blades / Cast Speed / Damage Increase",
+        "note": "Encircling Blades turns the cone into a circle around you, so every hit lands on a boss you are standing on."
+      },
+      {
+        "order": 3,
+        "skill": "Poison Imbuement",
+        "points": "15",
+        "modifiers": "Variant: Toxic Touch / Cooldown / Duration",
+        "note": "Toxic Touch empowers every Poisoning."
+      },
+      {
+        "order": 4,
+        "skill": "Concealment",
+        "points": "15",
+        "modifiers": "Recuperate / Ferocity / Energy",
+        "note": "Fortify and Ferocity; cast after each clone."
+      },
+      {
+        "order": 5,
+        "skill": "Dark Shroud",
+        "points": "4",
+        "modifiers": "Shadow Dancer / Movement Speed / Consume Chance",
+        "note": "Main Damage Reduction layer."
+      },
+      {
+        "order": 6,
+        "skill": "Shadow Clone",
+        "points": "1",
+        "modifiers": "Variant: Sentry / Cooldown / Weaken & Vulnerable",
+        "note": "Up to three Sentries that copy Imbuements; 3.3.0 made Sentry a Trap skill."
+      }
+    ],
+    "class_mechanic": {
+      "name": "Specialization",
+      "summary": "Preparation: spending Energy lowers {s:Shadow Clone}'s cooldown, and casting Shadow Clone resets your other cooldowns, including {s:Poison Imbuement} and {s:Concealment}.",
+      "choices": [
+        {
+          "name": "Preparation",
+          "why": "Channeling Dance of Knives spends Energy nonstop, so Sentries come back fast and refresh the whole rotation."
+        },
+        {
+          "name": "Inner Sight (before Spellbound Steel 5)",
+          "why": "Until the set's 5-piece is on, Inner Sight still solves Energy; the 2-piece already procs Inner Sight through Lucky Hits."
+        }
+      ]
+    },
+    "rotation": [
+      {
+        "action": "Cast {s:Shadow Clone}",
+        "detail": "Sentry places up to three clones that copy your Imbuements, so clone first."
+      },
+      {
+        "action": "Activate {s:Poison Imbuement}",
+        "detail": "Toxic Touch empowers every Poisoning from you and the clones."
+      },
+      {
+        "action": "Hold {s:Dance of Knives} and move through the pack",
+        "detail": "Main damage; Energy spend feeds Preparation."
+      },
+      {
+        "action": "Weave {s:Flurry} when the pack is dense",
+        "detail": "Encircling Blades hits everything around you with Poison stacks."
+      },
+      {
+        "action": "Cast {s:Concealment} after each Shadow Clone",
+        "detail": "Preparation's reset makes it ready again."
+      }
+    ],
+    "rotation_boss": [
+      {
+        "action": "Pre-cast {s:Dark Shroud}",
+        "detail": "Damage Reduction before you step into melee."
+      },
+      {
+        "action": "{s:Shadow Clone} on the boss, then {s:Poison Imbuement}",
+        "detail": "Sentries make the boss Vulnerable and copy the Imbuement; order matters."
+      },
+      {
+        "action": "{s:Concealment} for Unstoppable",
+        "detail": "Then stay on the boss."
+      },
+      {
+        "action": "Alternate {s:Dance of Knives} and {s:Flurry} on top of the boss",
+        "detail": "Standing inside the boss lets every Star Shard and every Encircling Blade hit; Flurry keeps Poison stacks rising."
+      },
+      {
+        "action": "Recast the clone the moment it is back",
+        "detail": "Preparation resets Imbuement and Concealment with it; repeat."
+      }
+    ],
+    "notes": "d4guides lists Dark Shroud at rank 4 and Shadow Clone at rank 1; the Spellbound Steel 5-piece grants all Imbuement upgrades, so Poison Imbuement and Concealment upgrade picks matter mainly before the set is complete."
+  },
+  "paragon": {
+    "summary": "Five boards built around Poison and Vulnerable: Starting Board, Exploit Weakness (Vulnerable), Eldritch Bounty (Imbuements), Cheap Shot and Leyrana's Instinct. Glyphs follow d4guides' Season 16 Flurry setup.",
+    "boards": [
+      {
+        "order": 1,
+        "board": "Starting Board",
+        "glyph": "Assassin",
+        "glyph_level": "after Bane and Tracker",
+        "legendary_node": "—",
+        "rotation": 0,
+        "note": "Assassin: more damage to Elites. Needs 25 Strength in radius.",
+        "allocated": [
+          "..........#..........",
+          ".........##..........",
+          ".........#...........",
+          ".........#...........",
+          ".........#.#.........",
+          ".........#.#.........",
+          ".........####........",
+          "............#........",
+          "............#........",
+          "............#........",
+          "............#........",
+          "............#........",
+          "............#........",
+          "..........###........",
+          "..........#..........",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          "....................."
+        ]
+      },
+      {
+        "order": 2,
+        "board": "Exploit Weakness",
+        "glyph": "Tracker",
+        "glyph_level": "first (with Bane)",
+        "legendary_node": "Exploit Weakness",
+        "attach": {
+          "to": 1,
+          "dir": "N"
+        },
+        "rotation": 0,
+        "note": "Tracker: more damage to Poisoned enemies, Poisonings last longer. Needs 25 Intelligence.",
+        "allocated": [
+          "..........#..........",
+          "..........##.........",
+          "...........#.........",
+          "...........#.........",
+          "...........#.........",
+          "...........#.........",
+          "...........#.........",
+          "..........##.........",
+          "..........#..........",
+          "..........#..........",
+          "####......####..#####",
+          "...##.....#..####....",
+          "....#...###...#......",
+          "....#.........#......",
+          "....#........##......",
+          "..########...#.......",
+          ".....#...#.###.......",
+          ".....#...###.........",
+          ".....#....#..........",
+          "..........#..........",
+          "..........#.........."
+        ]
+      },
+      {
+        "order": 3,
+        "board": "Eldritch Bounty",
+        "glyph": "Bane",
+        "glyph_level": "first (with Tracker)",
+        "legendary_node": "Eldritch Bounty",
+        "attach": {
+          "to": 2,
+          "dir": "E"
+        },
+        "rotation": 0,
+        "note": "Bane: more Poison damage and a chance for double Poisoning damage. Needs 25 Strength.",
+        "allocated": [
+          ".....................",
+          ".....................",
+          "...............#.....",
+          "...............#.....",
+          "...............#.....",
+          ".......############..",
+          "......##.............",
+          ".######..............",
+          ".#...................",
+          ".#...................",
+          "##...................",
+          ".#...................",
+          ".#...................",
+          ".#...................",
+          ".#...................",
+          ".##.##...............",
+          "..###................",
+          ".....................",
+          ".....................",
+          ".....................",
+          "....................."
+        ]
+      },
+      {
+        "order": 4,
+        "board": "Cheap Shot",
+        "glyph": "Efficacy",
+        "legendary_node": "Cheap Shot",
+        "attach": {
+          "to": 2,
+          "dir": "W"
+        },
+        "rotation": 0,
+        "note": "Efficacy boosts Rare nodes and Imbuement potency. Needs 25 Intelligence.",
+        "allocated": [
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          "......##....######.##",
+          ".......#....#....###.",
+          ".......#....#........",
+          ".......##...#........",
+          "........#####........",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          "....................."
+        ]
+      },
+      {
+        "order": 5,
+        "board": "Leyrana's Instinct",
+        "glyph": "Versatility",
+        "legendary_node": "Leyrana's Instinct",
+        "attach": {
+          "to": 2,
+          "dir": "N"
+        },
+        "rotation": 0,
+        "note": "Versatility: Non-Basic, Non-Core skills deal more damage; boosts Magic nodes. Needs 40 Dexterity.",
+        "allocated": [
+          ".....................",
+          ".....................",
+          ".....................",
+          "................##...",
+          ".............####....",
+          ".............#.......",
+          "............##.......",
+          "............#........",
+          "..........###........",
+          "..........#..........",
+          ".........##..........",
+          "........##...........",
+          "........#............",
+          "........#............",
+          "........#............",
+          ".....#..#............",
+          ".....######..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#.........."
+        ]
+      }
+    ],
+    "glyph_priority": [
+      "{g:Bane} and {g:Tracker} first: both scale Poison directly",
+      "{g:Efficacy} next for Imbuement potency",
+      "{g:Versatility} and {g:Assassin} last",
+      "Radius grows at glyph levels 25 and 50; glyphs become Legendary at 51"
+    ],
+    "node_notes": "Rush each Legendary node, then glyph sockets, then the stat requirements each glyph needs in radius (25 Strength for Assassin and Bane, 25 Intelligence for Efficacy and Tracker, 40 Dexterity for Versatility). Board order and attachment here are a computed layout; compare with the d4guides planner before a full respec."
+  },
+  "gear": {
+    "slots": [
+      {
+        "slot": "Helm",
+        "item": "Godslayer Crown",
+        "rarity": "Unique",
+        "power": "Core unique; carries ranks to Poison Imbuement.",
+        "affixes": [
+          "Ranks to Poison Imbuement",
+          "Maximum Life"
+        ],
+        "greater_affixes": [
+          "Ranks to Poison Imbuement"
+        ],
+        "temper": [
+          "Maximum Life"
+        ],
+        "masterwork": "Ranks to Poison Imbuement",
+        "socket": "2x Grand Emerald"
+      },
+      {
+        "slot": "Chest",
+        "item": "Aspect of Debilitating Toxins",
+        "rarity": "Legendary",
+        "power": "Poison-focused defensive/offensive aspect from the Codex.",
+        "affixes": [
+          "Dexterity",
+          "Maximum Life",
+          "Armor",
+          "Resistance to All Elements"
+        ],
+        "greater_affixes": [
+          "Dexterity"
+        ],
+        "temper": [
+          "Maximum Life"
+        ],
+        "masterwork": "Dexterity",
+        "socket": "Zan + Que (midgame)"
+      },
+      {
+        "slot": "Gloves",
+        "item": "Fist of the Iron Rose",
+        "rarity": "Unique",
+        "power": "Core unique; Sentry casts activate it (Maxroll's Season 16 DoK rotation).",
+        "affixes": [
+          "Vulnerable Damage Multiplier",
+          "Damage over Time Multiplier"
+        ],
+        "greater_affixes": [
+          "Vulnerable Damage Multiplier"
+        ],
+        "temper": [
+          "Imbuement Potency"
+        ],
+        "masterwork": "Vulnerable Damage Multiplier"
+      },
+      {
+        "slot": "Pants",
+        "item": "Aspect of Disobedience",
+        "rarity": "Legendary",
+        "power": "Stacking Armor while you deal damage.",
+        "affixes": [
+          "Maximum Life",
+          "Dexterity",
+          "Armor",
+          "Resistance to All Elements"
+        ],
+        "greater_affixes": [
+          "Maximum Life"
+        ],
+        "temper": [
+          "Maximum Life"
+        ],
+        "masterwork": "Maximum Life",
+        "socket": "Poc + Mot (midgame)"
+      },
+      {
+        "slot": "Boots",
+        "item": "Aspect of Siphoning Strikes",
+        "rarity": "Legendary",
+        "power": "Healing from your hits; sustain in melee.",
+        "affixes": [
+          "Dexterity",
+          "Maximum Life",
+          "Movement Speed",
+          "Resistance to All Elements"
+        ],
+        "greater_affixes": [
+          "Dexterity"
+        ],
+        "temper": [
+          "Movement Speed"
+        ],
+        "masterwork": "Dexterity"
+      },
+      {
+        "slot": "Amulet",
+        "item": "Aspect of Corruption (Horadric)",
+        "rarity": "Legendary",
+        "power": "Imbuement potency; 3.3.0 extends it to Shadow Clones and Imitated Imbuement Shades. Horadric: +1 Spellbound Steel piece.",
+        "affixes": [
+          "Vulnerable Damage Multiplier",
+          "Damage over Time Multiplier",
+          "Ranks to All Skills",
+          "Dexterity"
+        ],
+        "greater_affixes": [
+          "Vulnerable Damage Multiplier"
+        ],
+        "temper": [
+          "Imbuement Potency"
+        ],
+        "masterwork": "Vulnerable Damage Multiplier",
+        "socket": "Grand Ruby"
+      },
+      {
+        "slot": "Ring 1",
+        "item": "Aspect of Imitated Imbuement (Horadric)",
+        "rarity": "Legendary",
+        "power": "Shadow Clones copy your Imbuements. Horadric: +1 Spellbound Steel piece.",
+        "affixes": [
+          "Vulnerable Damage Multiplier",
+          "Damage over Time Multiplier",
+          "Attack Speed",
+          "Dexterity"
+        ],
+        "greater_affixes": [
+          "Vulnerable Damage Multiplier"
+        ],
+        "temper": [
+          "Imbuement Potency"
+        ],
+        "masterwork": "Vulnerable Damage Multiplier",
+        "socket": "Grand Emerald"
+      },
+      {
+        "slot": "Ring 2",
+        "item": "Aspect of Malice (Horadric)",
+        "rarity": "Legendary",
+        "power": "Damage-over-time aspect. Horadric: +1 Sightless piece.",
+        "affixes": [
+          "Vulnerable Damage Multiplier",
+          "Damage over Time Multiplier",
+          "Attack Speed",
+          "Dexterity"
+        ],
+        "greater_affixes": [
+          "Vulnerable Damage Multiplier"
+        ],
+        "temper": [
+          "Imbuement Potency"
+        ],
+        "masterwork": "Vulnerable Damage Multiplier",
+        "socket": "Grand Diamond"
+      },
+      {
+        "slot": "Main Hand",
+        "item": "Etna's Lost Dagger",
+        "rarity": "Unique",
+        "power": "Core unique; 3.3.0 fixed its bonuses missing on Shadow Clones.",
+        "affixes": [
+          "Damage over Time Multiplier",
+          "Dexterity"
+        ],
+        "greater_affixes": [
+          "Damage over Time Multiplier"
+        ],
+        "temper": [
+          "Damage over Time"
+        ],
+        "masterwork": "Damage over Time Multiplier",
+        "socket": "Grand Emerald"
+      },
+      {
+        "slot": "Off-Hand",
+        "item": "Asheara's Khanjar",
+        "rarity": "Unique",
+        "power": "Off-hand unique in d4guides' setup.",
+        "affixes": [
+          "Damage over Time Multiplier",
+          "Dexterity"
+        ],
+        "greater_affixes": [
+          "Damage over Time Multiplier"
+        ],
+        "temper": [
+          "Damage over Time"
+        ],
+        "masterwork": "Damage over Time Multiplier",
+        "socket": "Grand Emerald"
+      },
+      {
+        "slot": "Ranged",
+        "item": "Writhing Aspect",
+        "rarity": "Legendary",
+        "power": "Crossbow aspect for Poison damage.",
+        "affixes": [
+          "Damage over Time Multiplier",
+          "Dexterity",
+          "Poison Damage Multiplier",
+          "Maximum Life"
+        ],
+        "greater_affixes": [
+          "Damage over Time Multiplier"
+        ],
+        "temper": [
+          "Imbuement Potency"
+        ],
+        "masterwork": "Damage over Time Multiplier",
+        "socket": "2x Grand Emerald"
+      }
+    ],
+    "aspects": [
+      {
+        "name": "Aspect of Imitated Imbuement",
+        "slot": "Ring 1",
+        "why": "Clones copy Poison Imbuement; the core of the clone damage."
+      },
+      {
+        "name": "Aspect of Corruption",
+        "slot": "Amulet",
+        "why": "Imbuement potency, now also on clones (3.3.0)."
+      },
+      {
+        "name": "Aspect of Malice",
+        "slot": "Ring 2",
+        "why": "Damage over time; carries the Sightless piece."
+      },
+      {
+        "name": "Aspect of Debilitating Toxins",
+        "slot": "Chest",
+        "why": "Poison-focused aspect kept from leveling."
+      },
+      {
+        "name": "Aspect of Disobedience",
+        "slot": "Pants",
+        "why": "Armor stacking for melee range."
+      },
+      {
+        "name": "Aspect of Siphoning Strikes",
+        "slot": "Boots",
+        "why": "Sustain while standing on the boss."
+      },
+      {
+        "name": "Writhing Aspect",
+        "slot": "Ranged",
+        "why": "Poison damage on the crossbow slot."
+      }
+    ],
+    "uniques": [
+      {
+        "name": "Godslayer Crown",
+        "slot": "Helm",
+        "priority": "BiS",
+        "why": "Ranks to Poison Imbuement as a Greater Affix."
+      },
+      {
+        "name": "Fist of the Iron Rose",
+        "slot": "Gloves",
+        "priority": "BiS",
+        "why": "Triggered by Sentry casts; Imbuement Potency temper."
+      },
+      {
+        "name": "Etna's Lost Dagger",
+        "slot": "Main Hand",
+        "priority": "BiS",
+        "why": "Now works with Shadow Clones (3.3.0 fix)."
+      },
+      {
+        "name": "Asheara's Khanjar",
+        "slot": "Off-Hand",
+        "priority": "BiS",
+        "why": "Off-hand in the d4guides setup."
+      }
+    ],
+    "extra_slots": [
+      {
+        "slot": "Talisman",
+        "item": "Ancestral Horadric Seal (6 slots)",
+        "note": "Three Spellbound Steel charms, two Sightless charms and Blood-Mad Idol."
+      },
+      {
+        "slot": "Set result",
+        "item": "Spellbound Steel 5 + Legacy of the Sightless 3",
+        "note": "Horadric amulet and Ring 1 add Spellbound Steel; Ring 2 adds Sightless."
+      },
+      {
+        "slot": "Endgame seal",
+        "item": "Seal of the Diamond Mind + Hellfire Torch",
+        "note": "d4guides' endgame variant for two full 5-piece bonuses."
+      }
+    ]
+  },
+  "stats": {
+    "priority": [
+      {
+        "stat": "Vulnerable Damage Multiplier",
+        "why": "Sentries keep the boss Vulnerable; the biggest multiplier on jewelry and gloves."
+      },
+      {
+        "stat": "Damage over Time Multiplier",
+        "why": "All Poison damage is damage over time."
+      },
+      {
+        "stat": "Poison Damage Multiplier",
+        "why": "Direct Poison scaling on the crossbow."
+      },
+      {
+        "stat": "Ranks to Poison Imbuement",
+        "why": "Godslayer Crown Greater Affix and masterwork target."
+      },
+      {
+        "stat": "Dexterity",
+        "why": "Main stat."
+      },
+      {
+        "stat": "Maximum Life / Armor / Resistance to All Elements",
+        "why": "Melee range on bosses needs a real defensive base."
+      }
+    ],
+    "breakpoints": [
+      {
+        "stat": "Critical Strike Chance",
+        "target": "0",
+        "note": "Poison damage over time cannot crit; do not roll or temper Crit."
+      },
+      {
+        "stat": "Glyph radius requirements",
+        "target": "25 Str / 25 Int / 40 Dex",
+        "note": "Assassin and Bane need Strength; Efficacy and Tracker need Intelligence; Versatility needs Dexterity."
+      }
+    ],
+    "tempering": [
+      {
+        "slot": "Armor",
+        "manual": "Defensive",
+        "affix": "Maximum Life"
+      },
+      {
+        "slot": "Gloves, jewelry, crossbow",
+        "manual": "Utility",
+        "affix": "Imbuement Potency"
+      },
+      {
+        "slot": "Weapons",
+        "manual": "Offensive",
+        "affix": "Damage over Time"
+      },
+      {
+        "slot": "Boots",
+        "manual": "Mobility",
+        "affix": "Movement Speed"
+      }
+    ],
+    "masterworking": "Crit the Vulnerable Damage Multiplier on gloves and jewelry, Damage over Time Multiplier on all three weapons, Ranks to Poison Imbuement on the helm, Dexterity on chest and boots, Maximum Life on pants.",
+    "gems": [
+      {
+        "slot": "Helm / weapons / Ring 1",
+        "gem": "Grand Emerald",
+        "why": "Dexterity-side scaling (d4guides' sockets)."
+      },
+      {
+        "slot": "Amulet",
+        "gem": "Grand Ruby",
+        "why": "Life."
+      },
+      {
+        "slot": "Ring 2",
+        "gem": "Grand Diamond",
+        "why": "Resistances."
+      }
+    ]
+  },
+  "seasonal": {
+    "system_name": "Season of Tyrael's Gambit",
+    "summary": "Horadric Items are the reason this build exists: Horadric jewelry adds set pieces, so you run {l:Spellbound Steel} 5 and Legacy of the Sightless 3 together.",
+    "sections": [
+      {
+        "title": "Talisman sets",
+        "items": [
+          {
+            "name": "Spellbound Steel (5)",
+            "detail": "2-piece: Lucky Hits trigger Inner Sight. 3-piece (3.3.0): +40% Maximum Life and heal 10% of Maximum Life per second. 5-piece: all Imbuement upgrades, more potency and Lucky Hit Chance; 3.3.0 made its potency apply to Shadow Clones."
+          },
+          {
+            "name": "Legacy of the Sightless (3)",
+            "detail": "2-piece: Stealth lowers your Ultimate's cooldown. 3-piece: your Ultimate resets Concealment."
+          },
+          {
+            "name": "Blood-Mad Idol",
+            "detail": "Sixth charm: keeps you Berserking and adds damage while Burning (d4guides' description is inconsistent; check the tooltip)."
+          }
+        ]
+      },
+      {
+        "title": "Horadric jewelry order",
+        "items": [
+          {
+            "name": "Amulet: Aspect of Corruption",
+            "detail": "+1 Spellbound Steel"
+          },
+          {
+            "name": "Ring 1: Aspect of Imitated Imbuement",
+            "detail": "+1 Spellbound Steel"
+          },
+          {
+            "name": "Ring 2: Aspect of Malice",
+            "detail": "+1 Sightless"
+          },
+          {
+            "name": "Horadric Transmutation",
+            "detail": "3.3.0 adds a recipe that turns a Legendary into a Horadric item for 5 Set Charms: the way to fix a good-but-not-Horadric ring."
+          }
+        ]
+      }
+    ]
+  },
+  "systems": {
+    "runes": [
+      {
+        "name": "Zan + Que",
+        "recipe": "Ritual: Zan / Invocation: Que",
+        "note": "Chest, midgame: Shadow Clone casts build Offering, Que turns it into a Barrier."
+      },
+      {
+        "name": "Poc + Mot",
+        "recipe": "Ritual: Poc / Invocation: Mot",
+        "note": "Pants, midgame: Energy spend builds Offering, Mot turns it into absorbing Shadows."
+      }
+    ],
+    "mercenary": {
+      "hired": "Raheir (tank)",
+      "reinforcement": "Raheir or Subo",
+      "notes": "d4guides lists Raheir as primary and reinforcement in its gear section but Subo (Molotov, Scorched Earth, Explosive Charge, Thrillseeker) in its text. Raheir is the safer bossing pick."
+    },
+    "consumables": [
+      "Elixir with Maximum Life or Armor for Uber bosses",
+      "Incense with Maximum Life"
+    ]
+  },
+  "variants": [
+    {
+      "name": "Cold/Shadow Transporter Flurry (Maxroll)",
+      "purpose": "Bossing / Speedfarming",
+      "swaps": [
+        "Maxroll's Season 16 Flurry guide: Flurry as the main skill with the Transporter variant (Mobility tag) and Cold Imbuement",
+        "{l:Aspect of Frozen Memories} and {l:Aspect of Imitated Imbuement} are its key aspects",
+        "Maxroll swaps {u:Godslayer Crown} for Rustbitten Dirk when bossing",
+        "Almost none of the Poison gear carries over"
+      ]
+    },
+    {
+      "name": "Back to Dance of Knives (farming)",
+      "purpose": "Speedfarming",
+      "swaps": [
+        "Replace {s:Flurry} with {s:Dash}",
+        "Follow the Dance of Knives Rogue (Overall) guide"
+      ]
+    },
+    {
+      "name": "Endgame Talisman",
+      "purpose": "Endgame Push",
+      "swaps": [
+        "Seal of the Diamond Mind + Hellfire Torch for two 5-piece bonuses (d4guides)"
+      ]
+    }
+  ],
+  "tooltips": {
+    "Flurry": {
+      "kind": "Core skill",
+      "text": "Rapid close-range stabs; with Encircling Blades it hits all around you and stacks Poison."
+    },
+    "Dance of Knives": {
+      "kind": "Core skill (channel)",
+      "text": "Main damage: hold to spin knives at nearby enemies while moving."
+    },
+    "Shadow Clone": {
+      "kind": "Ultimate",
+      "text": "Sentry variant places up to three clones that copy your Imbuements and make enemies Vulnerable."
+    },
+    "Poison Imbuement": {
+      "kind": "Imbuement",
+      "text": "Toxic Touch variant empowers every Poisoning; clones copy it through Imitated Imbuement."
+    },
+    "Concealment": {
+      "kind": "Subterfuge",
+      "text": "Stealth, Fortify and Unstoppable; cast after each clone."
+    },
+    "Dark Shroud": {
+      "kind": "Subterfuge",
+      "text": "Shadow layers that reduce damage taken."
+    },
+    "Dash": {
+      "kind": "Agility",
+      "text": "Not on this bar; return to it for farming."
+    },
+    "Godslayer Crown": {
+      "kind": "Unique · Helm",
+      "text": "Core helm; roll ranks to Poison Imbuement as the Greater Affix."
+    },
+    "Fist of the Iron Rose": {
+      "kind": "Unique · Gloves",
+      "text": "Activated by Sentry casts; temper Imbuement Potency."
+    },
+    "Etna's Lost Dagger": {
+      "kind": "Unique · Main Hand",
+      "text": "Core dagger; its bonuses now apply to Shadow Clones (3.3.0)."
+    },
+    "Asheara's Khanjar": {
+      "kind": "Unique · Off-Hand",
+      "text": "Off-hand in this setup; roll Damage over Time Multiplier."
+    },
+    "Aspect of Corruption": {
+      "kind": "Aspect · Amulet",
+      "text": "Imbuement potency; also on clones and Shades since 3.3.0."
+    },
+    "Aspect of Imitated Imbuement": {
+      "kind": "Aspect · Ring",
+      "text": "Clones copy your Imbuements: the core of clone damage."
+    },
+    "Aspect of Malice": {
+      "kind": "Aspect · Ring",
+      "text": "Damage over time aspect on the Sightless ring."
+    },
+    "Aspect of Debilitating Toxins": {
+      "kind": "Aspect · Chest",
+      "text": "Poison aspect carried over from leveling."
+    },
+    "Aspect of Disobedience": {
+      "kind": "Aspect · Pants",
+      "text": "Armor that stacks as you deal damage."
+    },
+    "Aspect of Siphoning Strikes": {
+      "kind": "Aspect · Boots",
+      "text": "Healing from hits for melee sustain."
+    },
+    "Writhing Aspect": {
+      "kind": "Aspect · Crossbow",
+      "text": "Poison damage aspect on the ranged slot."
+    },
+    "Aspect of Frozen Memories": {
+      "kind": "Aspect (variant)",
+      "text": "Cold damage aspect used by Maxroll's Cold Flurry, not this build."
+    },
+    "Spellbound Steel": {
+      "kind": "Talisman set",
+      "text": "5-piece grants all Imbuement upgrades and potency; 3-piece +40% Maximum Life and 10% Life per second."
+    },
+    "Assassin": "Glyph: more damage to Elites.",
+    "Tracker": "Glyph: more damage to Poisoned enemies; Poisonings last longer.",
+    "Bane": "Glyph: more Poison damage, chance for double Poisoning damage.",
+    "Efficacy": "Glyph: boosts Rare nodes and Imbuement potency.",
+    "Versatility": "Glyph: Non-Basic, Non-Core skills deal more damage; boosts Magic nodes.",
+    "Zan": "Ritual rune: builds Offering on Shadow Clone casts.",
+    "Que": "Invocation rune: turns Offering into a Barrier.",
+    "Poc": "Ritual rune: builds Offering on Energy spend.",
+    "Mot": "Invocation rune: turns Offering into absorbing Shadows."
+  },
+  "sources": [
+    {
+      "title": "d4guides: Flurry Rogue Build (Season 16, S-tier, updated Nov 29)",
+      "url": "https://d4guides.gg/en/build/rogue-flurry",
+      "accessed": "2026-12-01",
+      "note": "Primary source: skills, gear, Talisman, glyphs, tempering, sockets"
+    },
+    {
+      "title": "d4guides: Rogue Guide Season 16 (Poison Flurry strongest melee alternative)",
+      "url": "https://d4guides.gg/en/guides/guide-rogue/rogue-guide-playstyle-specialization-and-builds",
+      "accessed": "2026-12-01"
+    },
+    {
+      "title": "d4guides: Season 16 Rogue builds",
+      "url": "https://d4guides.gg/en/builds/rogue",
+      "accessed": "2026-12-01"
+    },
+    {
+      "title": "Maxroll: Dance of Knives Rogue Endgame (Season 16)",
+      "url": "https://maxroll.gg/d4/build-guides/dance-of-knives-rogue-guide",
+      "accessed": "2026-12-01",
+      "note": "Search snippets: Sentry + Fist of the Iron Rose + Poison Imbuement rotation"
+    },
+    {
+      "title": "Maxroll: Flurry Rogue Endgame (Season 16)",
+      "url": "https://maxroll.gg/d4/build-guides/flurry-rogue-guide",
+      "accessed": "2026-12-01",
+      "note": "Cold/Shadow Transporter variant; search snippets only"
+    },
+    {
+      "title": "Mobalytics: Season 16 Rogue builds",
+      "url": "https://mobalytics.gg/diablo-4/rogue-builds",
+      "accessed": "2026-12-01",
+      "note": "Shows the DoK Poison Imbuement skill core; no Season 16 Poison Flurry page"
+    },
+    {
+      "title": "Icy Veins: Boss Killer Tier List (Season 16)",
+      "url": "https://www.icy-veins.com/d4/guides/boss-killer-tier-list/",
+      "accessed": "2026-12-01"
+    },
+    {
+      "title": "Leprestore: Season 16 Rogue builds tier list",
+      "url": "https://leprestore.com/guides/diablo-4/season-realm-rogue-best-build/",
+      "accessed": "2026-12-01"
+    },
+    {
+      "title": "PureDiablo: Diablo 4 3.3.0 patch notes (live)",
+      "url": "https://www.purediablo.com/diablo-4-3-3-0-patch-notes-for-season-16",
+      "accessed": "2026-12-01"
+    }
+  ],
+  "confidence_notes": [
+    "**Single main source.** The skills, gear, Talisman and glyphs come from d4guides' Season 16 Flurry build (updated November 29). Maxroll and Mobalytics have no Season 16 Poison Flurry guide: Maxroll's Season 16 Flurry guide is a Cold/Shadow Transporter build (listed as a variant). Maxroll's Season 16 Dance of Knives guide backs the shared core: Sentry, Fist of the Iron Rose, Poison Imbuement.",
+    "Grades are anchored to d4guides (S endgame), Icy Veins' Season 16 boss list (Flurry A) and Leprestore (S candidate for Pit/bossing); no source grades this exact build for bossing alone.",
+    "Aspect powers are described from how the build uses them, not from their tooltips.",
+    "d4guides lists midgame runes (Zan + Que, Poc + Mot) but also says Runewords are removed from this version; treat the runes as optional.",
+    "Mercenary and Blood-Mad Idol descriptions are inconsistent on d4guides; check in-game.",
+    "Paragon routes are computed (shortest connection to each legendary node, glyph socket and the rare nodes in glyph range), not copied from a creator's planner. Board layouts are Blizzard game data via d4data; board placement is a computed layout.",
+    "Paragon routes are computed (shortest connection to each legendary node, glyph socket and the rare nodes in glyph range), not copied from a creator's planner. Board layouts are Blizzard game data via d4data."
+  ]
+}
