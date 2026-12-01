@@ -22,6 +22,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lineage  # noqa: E402  (near-duplicate detection and version history)
+import lootfilter  # noqa: E402  (in-game loot filter import codes)
 import submitters  # noqa: E402  (who submitted each build)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -265,7 +266,12 @@ def icon_payload(data):
     return out
 
 
-def render(data):
+def repo_guides(repo):
+    """id -> guide data for every guide in a repo checkout (loot filters follow transitions)."""
+    return {f"{p.parent.name}/{p.stem}": load_json(p) for p in sorted((Path(repo) / "guides").glob("*/*.json"))}
+
+
+def render(data, guides=None):
     classes = load_json(CLASSES)
     cls = classes.get(data["meta"]["class"]) or classes.get("_default")
     payload_obj = dict(data)
@@ -286,6 +292,7 @@ def render(data):
     logins = [data["meta"].get("submitted_by"), data["meta"].get("updated_by")] + [e.get("by") for e in data.get("changelog") or []]
     payload_obj["_names"] = {submitters.key(x): submitters.display(x) for x in logins if submitters.key(x)}
     payload_obj["_glossary"] = {k: v for k, v in load_json(GLOSSARY).items() if not k.startswith("_")}
+    payload_obj["_loot_filters"] = lootfilter.for_guide(data, guides)
     payload = json.dumps(payload_obj, ensure_ascii=False).replace("</", "<\\/")
     meta = data["meta"]
     title = f"{meta['build_name']} · {meta['class']} · {meta['season']}"
@@ -414,6 +421,7 @@ def main():
     if len(args) == 2 and args[0] == "--all":
         # Re-render every guide from its JSON source (after a template change).
         repo, failed = Path(args[1]), 0
+        guides = repo_guides(repo)
         for src in sorted((repo / "guides").glob("*/*.json")):
             data = load_json(src)
             errors, _ = validate(data)
@@ -421,7 +429,7 @@ def main():
                 failed += 1
                 print(f"ERROR: {src}: " + "; ".join(errors))
                 continue
-            src.with_suffix(".html").write_text(render(data), encoding="utf-8")
+            src.with_suffix(".html").write_text(render(data, guides), encoding="utf-8")
             print(f"OK   : {src.with_suffix('.html')}")
         rebuild_index(repo)
         sys.exit(1 if failed else 0)
@@ -440,7 +448,7 @@ def main():
         for e in errors:
             print("ERROR:", e)
         sys.exit(1)
-    page = render(data)
+    page = render(data, repo_guides(repo) if repo else None)
     if repo:
         gid = guide_id(data)
         out = repo / "guides" / f"{gid}.html"

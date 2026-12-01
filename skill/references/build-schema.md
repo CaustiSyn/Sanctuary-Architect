@@ -179,7 +179,8 @@ page read like a real guide.
 | IX | Endgame Transition | `transition` |
 | X | Variants & Swaps | `variants` |
 | XI | Change Log | `changelog` (written by `scripts/lineage.py merge`) |
-| XII | Sources & Notes | `sources`, `confidence_notes` |
+| XII | Loot Filters | generated from `gear.slots` and `stats.priority` (see below); `loot_filters` |
+| XIII | Sources & Notes | `sources`, `confidence_notes` |
 
 Each card title becomes a clickable sub-entry in the sidebar index for its page.
 
@@ -303,6 +304,31 @@ is known. If a layout is missing the map shows an empty frame and the renderer w
 item cards on hover/tap, plus a "Name + stats only" switch for a compact list. List
 `affixes` **in priority order**: the card numbers them as the recommended stats, and any
 affix also in `greater_affixes` gets a ★.
+
+## Loot filters
+
+Every guide gets two in-game loot filter import codes, generated at render time by
+`skill/scripts/lootfilter.py`; nothing extra goes in the JSON:
+
+- **Leveling (1-70):** Mythic, Unique, Codex upgrade and Greater Affix highlights, a gold
+  "Build stats" rule (Rare or Legendary with at least 2 of the first `stats.priority` stats),
+  shows Charms/Seals, Legendaries and Rares, hides Common and Magic.
+- **Endgame (Torment):** one gold rule per gear slot type (Legendary of that type with at
+  least 3 of the slot's `affixes`; Ring 1/Ring 2 and weapon slots merge by item type; Unique
+  and Mythic slots are skipped), 2+ Greater Affixes, Codex upgrade, Uniques, Charms/Seals,
+  an optional Ancestral rule (off by default), then **hide everything else**. A Leveling
+  guide's endgame filter comes from the guide its `transition.to.guide` points at.
+
+Affix names are matched to the game's live drop affixes in `skill/assets/lootfilter/ids.json`
+(aliases cover "Vulnerable Damage Multiplier", "+ to Dance of Knives", "Energy Cost
+Reduction", "Maximum Life / Armor", "Armor and Resistance to All Elements" and similar).
+Stats that are not drop affixes (tempers such as Imbuement Potency, "+ Weapon Damage", stats
+removed in Lord of Hatred) are listed under the filter as not included. Write affixes as they
+appear on items so they match. To turn the filters off for a guide: `"loot_filters": {"enabled": false}`.
+
+Check a code: `python skill/scripts/lootfilter.py decode CODE` prints its rules;
+`python skill/scripts/lootfilter.py guide guides/<class>/<slug>.json` prints a guide's filters.
+Regenerate the IDs each season with `tools/lootfilter_from_d4data.py` (see its docstring).
 
 ## Icons
 
