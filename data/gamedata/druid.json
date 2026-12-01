@@ -6298,6 +6298,9 @@
    "name": "Waxing Gibbous",
    "slot": "Weapon",
    "item_type": "Axe",
+   "classes": [
+    "Druid"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -6333,6 +6336,9 @@
    "name": "Fleshrender",
    "slot": "Weapon",
    "item_type": "Mace",
+   "classes": [
+    "Druid"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -6361,6 +6367,9 @@
    "name": "Ifeh's Dire Totem",
    "slot": "Offhand",
    "item_type": "OffHandTotem",
+   "classes": [
+    "Druid"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -6430,6 +6439,9 @@
    "name": "Rotting Lightbringer",
    "slot": "Weapon (2H)",
    "item_type": "Mace2H",
+   "classes": [
+    "Druid"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -6475,6 +6487,9 @@
    "name": "Purified Lightbringer",
    "slot": "Weapon (2H)",
    "item_type": "Mace2H",
+   "classes": [
+    "Druid"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -6520,6 +6535,9 @@
    "name": "Greatstaff of the Crone",
    "slot": "Weapon (2H)",
    "item_type": "Staff",
+   "classes": [
+    "Druid"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -6549,6 +6567,9 @@
    "name": "Dolmen Stone",
    "slot": "Amulet",
    "item_type": "Amulet",
+   "classes": [
+    "Druid"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -6579,6 +6600,9 @@
    "name": "Malefic Crescent",
    "slot": "Amulet",
    "item_type": "Amulet",
+   "classes": [
+    "Druid"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -6605,6 +6629,9 @@
    "name": "Greenwalker's Oath",
    "slot": "Boots",
    "item_type": "Boots",
+   "classes": [
+    "Druid"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -6638,6 +6665,9 @@
    "name": "Wildheart Hunger",
    "slot": "Boots",
    "item_type": "Boots",
+   "classes": [
+    "Druid"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -6678,6 +6708,9 @@
    "name": "Khamsin Steppewalkers",
    "slot": "Boots",
    "item_type": "Boots",
+   "classes": [
+    "Druid"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -6709,6 +6742,9 @@
    "name": "[PH]",
    "slot": "Boots",
    "item_type": "Boots",
+   "classes": [
+    "Druid"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -6741,6 +6777,9 @@
    "name": "Mad Wolf's Glee",
    "slot": "Chest",
    "item_type": "ChestArmor",
+   "classes": [
+    "Druid"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -6772,6 +6811,9 @@
    "name": "Insatiable Fury",
    "slot": "Chest",
    "item_type": "ChestArmor",
+   "classes": [
+    "Druid"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -6802,6 +6844,9 @@
    "name": "Heart of Azgar",
    "slot": "Chest",
    "item_type": "ChestArmor",
+   "classes": [
+    "Druid"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -6851,6 +6896,9 @@
    "name": "Dark Howl",
    "slot": "Gloves",
    "item_type": "Gloves",
+   "classes": [
+    "Druid"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -6887,6 +6935,9 @@
    "name": "Unsung Ascetic's Wraps",
    "slot": "Gloves",
    "item_type": "Gloves",
+   "classes": [
+    "Druid"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -6919,6 +6970,9 @@
    "name": "New Item [PH]",
    "slot": "Gloves",
    "item_type": "Gloves",
+   "classes": [
+    "Druid"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -6951,6 +7005,9 @@
    "name": "[PH] Gloves Unique Druid 98",
    "slot": "Gloves",
    "item_type": "Gloves",
+   "classes": [
+    "Druid"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -6977,6 +7034,9 @@
    "name": "Tempest Roar",
    "slot": "Helm",
    "item_type": "Helm",
+   "classes": [
+    "Druid"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -6991,6 +7051,9 @@
    "name": "Will of Stone",
    "slot": "Helm",
    "item_type": "Helm",
+   "classes": [
+    "Druid"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -7005,6 +7068,9 @@
    "name": "Vasily's Prayer",
    "slot": "Helm",
    "item_type": "Helm",
+   "classes": [
+    "Druid"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -7020,6 +7086,9 @@
    "name": "Autumnal Crown",
    "slot": "Helm",
    "item_type": "Helm",
+   "classes": [
+    "Druid"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -7062,6 +7131,9 @@
    "name": "Gathlen's Birthright",
    "slot": "Helm",
    "item_type": "Helm",
+   "classes": [
+    "Druid"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -7094,6 +7166,9 @@
    "name": "[PH] Helm Unique Druid 98",
    "slot": "Helm",
    "item_type": "Helm",
+   "classes": [
+    "Druid"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -7108,6 +7183,9 @@
    "name": "Storm's Companion",
    "slot": "Pants",
    "item_type": "Legs",
+   "classes": [
+    "Druid"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -7139,6 +7217,9 @@
    "name": "Kilt of Blackwing",
    "slot": "Pants",
    "item_type": "Legs",
+   "classes": [
+    "Druid"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -7168,6 +7249,9 @@
    "name": "[PH] Pants Unique Druid 97",
    "slot": "Pants",
    "item_type": "Legs",
+   "classes": [
+    "Druid"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -7200,6 +7284,9 @@
    "name": "Hunter's Zenith",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Druid"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -7230,6 +7317,9 @@
    "name": "Dirge of Airidah",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Druid"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -7261,6 +7351,9 @@
    "name": "Greenwalker's Signet",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Druid"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -7291,6 +7384,9 @@
    "name": "Fractured Runestone",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Druid"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -7326,6 +7422,9 @@
    "name": "Accord of the Wilds",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Druid"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -7357,6 +7456,9 @@
    "name": "Mark of the Old Wolf",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Druid"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -7447,6 +7549,9 @@
    "name": "Fury of the Wilds",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Druid"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -7478,6 +7583,9 @@
    "name": "Might of the Ursine",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Druid"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -7510,6 +7618,9 @@
    "name": "Airidah's Inexorable Will",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Druid"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -7538,6 +7649,9 @@
    "name": "Earthbreaker",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Druid"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -7549,6 +7663,9 @@
    "name": "Mjölnic Ryng",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Druid"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],

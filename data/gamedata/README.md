@@ -12,7 +12,7 @@ rendered at max legendary rank / top unique roll and parsed into `effects`.
 git clone --depth 1 --filter=blob:none --sparse https://github.com/DiabloTools/d4data
 cd d4data && git sparse-checkout set --no-cone /buildVersion.txt \
   '/json/base/meta/SkillKit/*' '/json/base/meta/Affix/*egendary_*' '/json/base/meta/Affix/*_Unique_*' \
-  '/json/base/meta/Affix/Tempered_*' '/json/base/meta/Item/*_Unique_*' \
+  '/json/base/meta/Affix/Tempered_*' '/json/base/meta/Item/*_Unique_*' '/json/base/meta/ItemType/*' \
   '/json/base/meta/ParagonGlyph/*' '/json/base/meta/ParagonGlyphAffix/*' '/json/base/meta/ParagonThreshold/*' \
   '/json/base/meta/Power/Barbarian_*' '/json/base/meta/Power/Druid_*' '/json/base/meta/Power/Necro*' \
   '/json/base/meta/Power/Rogue_*' '/json/base/meta/Power/Sorcerer_*' '/json/base/meta/Power/Spiritborn_*' \
@@ -22,6 +22,12 @@ cd d4data && git sparse-checkout set --no-cone /buildVersion.txt \
 python tools/gamedata_from_d4data.py /path/to/d4data --season <N>
 python -m unittest discover -s tests
 ```
+
+**Equip rules.** Every unique carries `classes`, the classes that can equip it (the item's
+`fUsableByClass`, falling back to its ItemType's), and `generic.json` carries `weapon_types`
+(weapon ItemType -> classes). The engine only offers a class the uniques it can equip, and
+`skill/scripts/equip_rules.py` makes `render_build.py` reject a guide that gives a class an
+item it cannot use (e.g. The Grandfather, a two-handed sword, on a Rogue).
 
 Re-run it when d4data publishes a new patch (each season), then re-run the tests.
 `#` in a tooltip is a value the game computes server-side; the engine uses the defaults in

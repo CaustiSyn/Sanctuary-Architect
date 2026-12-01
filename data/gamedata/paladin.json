@@ -4423,6 +4423,9 @@
    "name": "Light's Rebuke",
    "slot": "Weapon",
    "item_type": "Flail",
+   "classes": [
+    "Paladin"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -4453,6 +4456,9 @@
    "name": "Sunbrand",
    "slot": "Weapon",
    "item_type": "Flail",
+   "classes": [
+    "Paladin"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -4481,6 +4487,9 @@
    "name": "Herald's Morningstar",
    "slot": "Weapon",
    "item_type": "Mace",
+   "classes": [
+    "Paladin"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -4525,6 +4534,9 @@
    "name": "Gate of the Red Dawn",
    "slot": "Offhand",
    "item_type": "Shield",
+   "classes": [
+    "Paladin"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -4555,6 +4567,9 @@
    "name": "Bastion of Sir Matthias",
    "slot": "Offhand",
    "item_type": "Shield",
+   "classes": [
+    "Paladin"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -4584,6 +4599,9 @@
    "name": "Ward of the White Dove",
    "slot": "Offhand",
    "item_type": "Shield",
+   "classes": [
+    "Paladin"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -4612,6 +4630,9 @@
    "name": "Herald of Zakarum",
    "slot": "Offhand",
    "item_type": "Shield",
+   "classes": [
+    "Paladin"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -4641,6 +4662,9 @@
    "name": "Cathedral's Song",
    "slot": "Offhand",
    "item_type": "Shield",
+   "classes": [
+    "Paladin"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -4655,6 +4679,9 @@
    "name": "Supplication",
    "slot": "Weapon",
    "item_type": "Sword",
+   "classes": [
+    "Paladin"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -4683,6 +4710,9 @@
    "name": "Griswold's Opus",
    "slot": "Weapon",
    "item_type": "Sword",
+   "classes": [
+    "Paladin"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [],
@@ -4723,6 +4753,9 @@
    "name": "Sundered Night",
    "slot": "Weapon (2H)",
    "item_type": "Axe2H",
+   "classes": [
+    "Paladin"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [],
@@ -4734,6 +4767,9 @@
    "name": "Red Sermon",
    "slot": "Weapon (2H)",
    "item_type": "Sword2H",
+   "classes": [
+    "Paladin"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -4762,6 +4798,9 @@
    "name": "Sanctis of Kethamar",
    "slot": "Amulet",
    "item_type": "Amulet",
+   "classes": [
+    "Paladin"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -4793,6 +4832,9 @@
    "name": "Judgment of Auriel",
    "slot": "Amulet",
    "item_type": "Amulet",
+   "classes": [
+    "Paladin"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -4824,6 +4866,9 @@
    "name": "March of the Stalwart Soul",
    "slot": "Boots",
    "item_type": "Boots",
+   "classes": [
+    "Paladin"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -4850,6 +4895,9 @@
    "name": "Mantle of the Grey",
    "slot": "Chest",
    "item_type": "ChestArmor",
+   "classes": [
+    "Paladin"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -4878,6 +4926,9 @@
    "name": "Dawnfire",
    "slot": "Gloves",
    "item_type": "Gloves",
+   "classes": [
+    "Paladin"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [
@@ -4905,6 +4956,9 @@
    "name": "Judicant's Glaivehelm",
    "slot": "Helm",
    "item_type": "Helm",
+   "classes": [
+    "Paladin"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -4919,6 +4973,9 @@
    "name": "Arcadia",
    "slot": "Pants",
    "item_type": "Legs",
+   "classes": [
+    "Paladin"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -4961,6 +5018,9 @@
    "name": "Argent Veil",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Paladin"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -4992,6 +5052,9 @@
    "name": "Seal of the Second Trumpet",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Paladin"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -5021,6 +5084,9 @@
    "name": "Wreath of Auric Laurel",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Paladin"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [

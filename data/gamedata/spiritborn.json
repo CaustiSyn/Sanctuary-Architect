@@ -4719,6 +4719,9 @@
    "name": "Sunbird's Gorget",
    "slot": "Amulet",
    "item_type": "Amulet",
+   "classes": [
+    "Spiritborn"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -4745,6 +4748,9 @@
    "name": "Echo of Kwatli",
    "slot": "Amulet",
    "item_type": "Amulet",
+   "classes": [
+    "Spiritborn"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -4785,6 +4791,9 @@
    "name": "Protean Heart",
    "slot": "Amulet",
    "item_type": "Amulet",
+   "classes": [
+    "Spiritborn"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [],
@@ -4809,6 +4818,9 @@
    "name": "Widow's Web",
    "slot": "Amulet",
    "item_type": "Amulet",
+   "classes": [
+    "Spiritborn"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -4823,6 +4835,9 @@
    "name": "Path of the Emissary",
    "slot": "Boots",
    "item_type": "Boots",
+   "classes": [
+    "Spiritborn"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -4834,6 +4849,9 @@
    "name": "Scorn of the Earth",
    "slot": "Boots",
    "item_type": "Boots",
+   "classes": [
+    "Spiritborn"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -4861,6 +4879,9 @@
    "name": "Jacinth Shell",
    "slot": "Chest",
    "item_type": "ChestArmor",
+   "classes": [
+    "Spiritborn"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [],
@@ -4897,6 +4918,9 @@
    "name": "Wushe Nak Pa",
    "slot": "Weapon (2H)",
    "item_type": "Glaive",
+   "classes": [
+    "Spiritborn"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [],
@@ -4908,6 +4932,9 @@
    "name": "Nesekem, the Herald",
    "slot": "Weapon (2H)",
    "item_type": "Glaive",
+   "classes": [
+    "Spiritborn"
+   ],
    "mythic": true,
    "charm": true,
    "tags": [
@@ -4921,6 +4948,9 @@
    "name": "Craze of the Dead God",
    "slot": "Gloves",
    "item_type": "Gloves",
+   "classes": [
+    "Spiritborn"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -4951,6 +4981,9 @@
    "name": "Hesha e Kesungi",
    "slot": "Gloves",
    "item_type": "Gloves",
+   "classes": [
+    "Spiritborn"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],
@@ -4977,6 +5010,9 @@
    "name": "Harmony of Ebewaka",
    "slot": "Helm",
    "item_type": "Helm",
+   "classes": [
+    "Spiritborn"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [],
@@ -5001,6 +5037,9 @@
    "name": "Loyalty's Mantle",
    "slot": "Helm",
    "item_type": "Helm",
+   "classes": [
+    "Spiritborn"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [],
@@ -5025,6 +5064,9 @@
    "name": "Protection of the Prime",
    "slot": "Pants",
    "item_type": "Legs",
+   "classes": [
+    "Spiritborn"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -5038,6 +5080,9 @@
    "name": "Balazan's Maxtlatl",
    "slot": "Pants",
    "item_type": "Legs",
+   "classes": [
+    "Spiritborn"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [],
@@ -5099,6 +5144,9 @@
    "name": "Sunstained War-Crozier",
    "slot": "Weapon (2H)",
    "item_type": "Quarterstaff",
+   "classes": [
+    "Spiritborn"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [],
@@ -5126,6 +5174,9 @@
    "name": "Sepazontec",
    "slot": "Weapon (2H)",
    "item_type": "Quarterstaff",
+   "classes": [
+    "Spiritborn"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [],
@@ -5152,6 +5203,9 @@
    "name": "Rod of Kepeleke",
    "slot": "Weapon (2H)",
    "item_type": "Quarterstaff",
+   "classes": [
+    "Spiritborn"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [],
@@ -5180,6 +5234,9 @@
    "name": "Wound Drinker",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Spiritborn"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [],
@@ -5191,6 +5248,9 @@
    "name": "Ring of Writhing Moon",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Spiritborn"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -5205,6 +5265,9 @@
    "name": "Band of First Breath",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Spiritborn"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -5231,6 +5294,9 @@
    "name": "Peacemonger's Signet",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Spiritborn"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -5270,6 +5336,9 @@
    "name": "Ring of the Midday Hunt",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Spiritborn"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [
@@ -5283,6 +5352,9 @@
    "name": "Ring of the Midnight Sun",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Spiritborn"
+   ],
    "mythic": false,
    "charm": true,
    "tags": [],
@@ -5294,6 +5366,9 @@
    "name": "(PH) Template Unique",
    "slot": "Ring",
    "item_type": "Ring",
+   "classes": [
+    "Spiritborn"
+   ],
    "mythic": false,
    "charm": false,
    "tags": [],

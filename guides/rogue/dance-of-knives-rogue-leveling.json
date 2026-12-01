@@ -9,7 +9,7 @@
     "patch": "3.3.0",
     "updated": "2026-12-01",
     "difficulty": "Theorycraft",
-    "budget": "Mythic: The Grandfather",
+    "budget": "Mythic: Heir of Perdition",
     "tagline": "Off-meta Dance of Knives from the theorycraft engine: A for Speedfarming, B+ for bossing and pushing, about 0.7x the engine's best Flurry build.",
     "also_good_for": [],
     "ai_crafted": true,
@@ -20,27 +20,27 @@
       "objective": "overall",
       "scores": {
         "speedfarming": {
-          "ratio": 0.7272,
-          "vs_meta": 0.7272,
-          "vs_meta_guide": 3.735,
+          "ratio": 0.7384,
+          "vs_meta": 0.7384,
+          "vs_meta_guide": 3.2778,
           "grade": "A"
         },
         "bossing": {
-          "ratio": 0.7077,
-          "vs_meta": 0.7077,
-          "vs_meta_guide": 15.2746,
+          "ratio": 0.7192,
+          "vs_meta": 0.7192,
+          "vs_meta_guide": 12.3888,
           "grade": "B+"
         },
         "pushing": {
-          "ratio": 0.6921,
-          "vs_meta": 0.6921,
-          "vs_meta_guide": 3.0003,
+          "ratio": 0.6987,
+          "vs_meta": 0.6987,
+          "vs_meta_guide": 2.6526,
           "grade": "B+"
         },
         "overall": {
-          "ratio": 0.7072,
-          "vs_meta": 0.7072,
-          "vs_meta_guide": 5.2209,
+          "ratio": 0.7166,
+          "vs_meta": 0.7166,
+          "vs_meta_guide": 4.488,
           "grade": "B+"
         }
       },
@@ -86,18 +86,18 @@
         ],
         "uniques": [
           "Fist of the Iron Rose",
-          "The Grandfather",
           "Rustbitten Dirk",
           "Condemnation",
+          "Heir of Perdition",
           "Stone of Jordan"
         ],
         "tempers": [
           "Damage Generic LuckHit Vulnerable",
           "Damage Generic LuckHit Vulnerable BarbRogue",
           "Damage Generic to Vulnerable",
-          "CritChance Rogue Tag Cutthroat",
-          "Generic CritChance",
-          "Generic CritChance BarbRogue"
+          "CritDamage Generic All",
+          "CritDamage Rogue Tag Cutthroat",
+          "Damage BarbRogue WithDualWield"
         ],
         "paragon_boards": [
           "Leyrana's Instinct",
@@ -118,36 +118,36 @@
   "tiers": {
     "speedfarming": {
       "grade": "A",
-      "note": "73% of the best build found",
-      "reason": "Model score 0.73x the reference (meta skill optimised: Flurry). Against the meta skill (Flurry) optimised the same way: 0.73x. Hits ~7 enemies per cast, 1.63 casts/s, toughness index 90k, mobility 1.62."
+      "note": "74% of the best build found",
+      "reason": "Model score 0.74x the reference (meta skill optimised: Flurry). Against the meta skill (Flurry) optimised the same way: 0.74x. Hits ~7 enemies per cast, 1.63 casts/s, toughness index 90k, mobility 1.62."
     },
     "bossing": {
       "grade": "B+",
-      "note": "71% of the best build found",
-      "reason": "Model score 0.71x the reference (meta skill optimised: Flurry). Against the meta skill (Flurry) optimised the same way: 0.71x. Hits ~1 enemies per cast, 1.64 casts/s, toughness index 90k, mobility 1.62."
+      "note": "72% of the best build found",
+      "reason": "Model score 0.72x the reference (meta skill optimised: Flurry). Against the meta skill (Flurry) optimised the same way: 0.72x. Hits ~1 enemies per cast, 1.64 casts/s, toughness index 90k, mobility 1.62."
     },
     "pushing": {
       "grade": "B+",
-      "note": "69% of the best build found",
-      "reason": "Model score 0.69x the reference (meta skill optimised: Flurry). Against the meta skill (Flurry) optimised the same way: 0.69x. Hits ~6 enemies per cast, 1.64 casts/s, toughness index 90k, mobility 1.62."
+      "note": "70% of the best build found",
+      "reason": "Model score 0.70x the reference (meta skill optimised: Flurry). Against the meta skill (Flurry) optimised the same way: 0.70x. Hits ~6 enemies per cast, 1.64 casts/s, toughness index 90k, mobility 1.62."
     },
     "overall": {
       "grade": "B+",
-      "note": "71% of the best build found",
-      "reason": "Model score 0.71x the reference (meta skill optimised: Flurry). Against the meta skill (Flurry) optimised the same way: 0.71x."
+      "note": "72% of the best build found",
+      "reason": "Model score 0.72x the reference (meta skill optimised: Flurry). Against the meta skill (Flurry) optimised the same way: 0.72x."
     }
   },
   "overview": {
-    "summary": "**AI-crafted, off-meta.** The theorycraft engine searched Rogue skills, modifiers, aspects, uniques, Paragon nodes and tempers, and this {s:Dance of Knives} build is its best Dance of Knives result.\n\nIts multiplier stack reaches about x62.3 on 350% additive damage with 53% Critical Strike Chance in the model. It scores 0.69x to 0.73x of the engine's best Flurry setup, so treat it as a fun alternative, not a meta replacement.\n\nVerify in game before spending Masterworking materials.",
+    "summary": "**AI-crafted, off-meta.** The theorycraft engine searched Rogue skills, modifiers, aspects, uniques, Paragon nodes and tempers, and this {s:Dance of Knives} build is its best Dance of Knives result.\n\nIts multiplier stack reaches about x71.6 on 385% additive damage with 43% Critical Strike Chance in the model. It scores 0.70x to 0.74x of the engine's best Flurry setup, so treat it as a fun alternative, not a meta replacement.\n\nVerify in game before spending Masterworking materials.",
     "core_mechanic": "{s:Dance of Knives} with {l:Aspect of Channeling}, {l:Aspect of Encircling Blades}",
     "playstyle": "Hold {s:Dance of Knives} on packs, {s:Dash} between groups, and use {s:Rain of Arrows} as your ultimate. Boss fights are single target, where this build is weakest.",
     "key_items": [
       "{l:Aspect of Channeling}: +45% Overall score",
       "{s:Pierce and Size}: +44% Overall score",
-      "{m:The Grandfather}: +41% Overall score",
       "{g:Leyrana's Instinct}: +34% Overall score",
       "{u:Fist of the Iron Rose}: +33% Overall score",
-      "{l:Aspect of Encircling Blades}: +31% Overall score"
+      "{l:Aspect of Encircling Blades}: +31% Overall score",
+      "{l:Breakneck Bandit's Aspect}: +31% Overall score"
     ],
     "strengths": [
       "Speedfarming is the best vector (A): about 7 targets per cast.",
@@ -468,12 +468,6 @@
         "power": "Damaging a Close enemy with Marksman or Cutthroat Skills each grant a +15% Attack Speed bonus for 8 seconds.\n\nWhile both Attack Speed bonuses are active, you deal \u00d760% increased damage to Close enemie"
       },
       {
-        "slot": "Weapon (2H)",
-        "item": "The Grandfather",
-        "rarity": "Mythic",
-        "power": "Increases your Critical Strike Damage by \u00d7120%."
-      },
-      {
         "slot": "Weapon",
         "item": "Rustbitten Dirk",
         "rarity": "Unique",
@@ -486,37 +480,43 @@
         "power": "Your Core Skills deal \u00d760% increased damage for # seconds when Consuming 3 Combo Points. Casting Basic Skills always generates 3 Combo Points.\n\nGenerating Combo Points allows you to generate the same "
       },
       {
+        "slot": "Helm",
+        "item": "Heir of Perdition",
+        "rarity": "Mythic",
+        "power": "Succumb to hatred and earn Mother's Favor. Slaughtering enemies briefly steals +15% Critical Strike Chance from surrounding allies with Mother's Favor.\nMother's Favor always grants you \u00d715% increased "
+      },
+      {
         "slot": "Ring",
         "item": "Stone of Jordan",
         "rarity": "Unique",
         "power": "Your Resistances are each equal to your highest, and you deal # more damage of that Element."
       },
       {
-        "slot": "Helm",
+        "slot": "Chest",
         "item": "Aspect of Channeling",
         "rarity": "Legendary",
         "power": "While channeling a Skill, all damage is increased by \u00d770%."
       },
       {
-        "slot": "Chest",
+        "slot": "Pants",
         "item": "Aspect of Encircling Blades",
         "rarity": "Legendary",
         "power": "Cutthroat Skills deal \u00d755% increased damage. This bonus increases to \u00d770% against Injured enemies."
       },
       {
-        "slot": "Pants",
+        "slot": "Boots",
         "item": "Breakneck Bandit's Aspect",
         "rarity": "Legendary",
         "power": "Lucky Hit: Cutthroat Skills have up to a 50% chance to Execute enemies.\n\nCutthroat Skills deal \u00d755% increased damage."
       },
       {
-        "slot": "Boots",
+        "slot": "Amulet",
         "item": "Aspect of Stolen Vigor",
         "rarity": "Legendary",
         "power": "Weakening or Crowd Controlling enemies increases your Cutthroat Skill damage by \u00d760% for 6 seconds."
       },
       {
-        "slot": "Amulet",
+        "slot": "Weapon (2H)",
         "item": "Exploiter's Aspect",
         "rarity": "Legendary",
         "power": "You have +50% increased Crowd Control Duration. While enemies are Unstoppable, you deal \u00d750% increased damage to them."
@@ -562,12 +562,6 @@
         "why": "Damaging a Close enemy with Marksman or Cutthroat Skills each grant a +15% Attack Speed bonus for 8 seconds.\n\nWhile both Attack Speed bonuses are active, you deal \u00d760% increased damage to Close enemies. Model gain: +33% Overall."
       },
       {
-        "name": "The Grandfather",
-        "slot": "Weapon (2H)",
-        "priority": "Mythic",
-        "why": "Increases your Critical Strike Damage by \u00d7120%. Model gain: +41% Overall."
-      },
-      {
         "name": "Rustbitten Dirk",
         "slot": "Weapon",
         "priority": "BiS",
@@ -578,6 +572,12 @@
         "slot": "Weapon",
         "priority": "BiS",
         "why": "Your Core Skills deal \u00d760% increased damage for # seconds when Consuming 3 Combo Points. Casting Basic Skills always generates 3 Combo Points.\n\nGenerating Combo Points allows you to generate the same amount of Combo Points for # |4second:seconds; when you spend them. Model gain: +20% Overall."
+      },
+      {
+        "name": "Heir of Perdition",
+        "slot": "Helm",
+        "priority": "Mythic",
+        "why": "Succumb to hatred and earn Mother's Favor. Slaughtering enemies briefly steals +15% Critical Strike Chance from surrounding allies with Mother's Favor.\nMother's Favor always grants you \u00d715% increased damage. Model gain: +17% Overall."
       },
       {
         "name": "Stone of Jordan",
@@ -594,6 +594,10 @@
         "why": "+6% Overall score per typical roll in the model."
       },
       {
+        "stat": "Critical Strike Damage",
+        "why": "+4% Overall score per typical roll in the model."
+      },
+      {
         "stat": "Damage (additive)",
         "why": "+4% Overall score per typical roll in the model."
       },
@@ -608,10 +612,6 @@
       {
         "stat": "Attack Speed",
         "why": "+4% Overall score per typical roll in the model."
-      },
-      {
-        "stat": "Critical Strike Damage",
-        "why": "+3% Overall score per typical roll in the model."
       },
       {
         "stat": "Damage Reduction",
@@ -640,18 +640,18 @@
       },
       {
         "slot": "Weapon / Gloves / Rings",
-        "manual": "CritChance Rogue Tag Cutthroat",
-        "affix": "CritChance Rogue Tag Cutthroat"
+        "manual": "CritDamage Generic All",
+        "affix": "CritDamage Generic All"
       },
       {
         "slot": "Weapon / Gloves / Rings",
-        "manual": "Generic CritChance",
-        "affix": "Generic CritChance"
+        "manual": "CritDamage Rogue Tag Cutthroat",
+        "affix": "CritDamage Rogue Tag Cutthroat"
       },
       {
         "slot": "Weapon / Gloves / Rings",
-        "manual": "Generic CritChance BarbRogue",
-        "affix": "Generic CritChance BarbRogue"
+        "manual": "Damage BarbRogue WithDualWield",
+        "affix": "Damage BarbRogue WithDualWield"
       }
     ],
     "masterworking": "Crit the affix at the top of Stat Priority on each piece first; the model ranks them by marginal gain."
@@ -689,8 +689,8 @@
       "swaps": [
         "Swap {l:Aspect of Debilitating Toxins} for {l:Aspect of Malice}",
         "Add {l:Frostbitten Aspect}",
-        "Swap {u:The Grandfather} for {u:Cassia's Grace}",
-        "Swap {u:Rustbitten Dirk} for {u:Heir of Perdition}",
+        "Add {l:Aspect of Inner Calm}",
+        "Drop {u:Rustbitten Dirk}",
         "Drop {u:Stone of Jordan}"
       ]
     },
@@ -698,9 +698,7 @@
       "name": "Bossing pivot",
       "purpose": "Bossing",
       "swaps": [
-        "Drop {l:Aspect of Debilitating Toxins}",
-        "Swap {u:The Grandfather} for {u:Cassia's Grace}",
-        "Add {u:Heir of Perdition}"
+        "Swap {l:Aspect of Debilitating Toxins} for {l:Accelerating Aspect}"
       ]
     },
     {
@@ -709,8 +707,7 @@
       "swaps": [
         "Swap {l:Exploiter's Aspect} for {l:Cheat's Aspect}",
         "Add {l:Aspect of Malice}",
-        "Swap {u:The Grandfather} for {u:Cassia's Grace}",
-        "Swap {u:Rustbitten Dirk} for {u:Shroud of False Death}",
+        "Swap {u:Heir of Perdition} for {u:Shroud of False Death}",
         "Drop {u:Stone of Jordan}"
       ]
     }
@@ -768,10 +765,6 @@
       "kind": "Unique \u00b7 Gloves",
       "text": "Damaging a Close enemy with Marksman or Cutthroat Skills each grant a +15% Attack Speed bonus for 8 seconds.  While both Attack Speed bonuses are active, you deal \u00d760% increased damage to Close enemies."
     },
-    "The Grandfather": {
-      "kind": "Mythic \u00b7 Weapon (2H)",
-      "text": "Increases your Critical Strike Damage by \u00d7120%."
-    },
     "Rustbitten Dirk": {
       "kind": "Unique \u00b7 Weapon",
       "text": "Deal \u00d7120% increased damage to isolated enemies."
@@ -779,6 +772,10 @@
     "Condemnation": {
       "kind": "Unique \u00b7 Weapon",
       "text": "Your Core Skills deal \u00d760% increased damage for # seconds when Consuming 3 Combo Points. Casting Basic Skills always generates 3 Combo Points.  Generating Combo Points allows you to generate the same amount of Combo Points for # |4second:seconds; when you spend them."
+    },
+    "Heir of Perdition": {
+      "kind": "Mythic \u00b7 Helm",
+      "text": "Succumb to hatred and earn Mother's Favor. Slaughtering enemies briefly steals +15% Critical Strike Chance from surrounding allies with Mother's Favor. Mother's Favor always grants you \u00d715% increased damage."
     },
     "Stone of Jordan": {
       "kind": "Unique \u00b7 Ring",
@@ -812,13 +809,13 @@
       "kind": "Variant pick",
       "text": "Enemies hit by your Stun Grenades have a chance equal to your Critical Strike Chance to be Frozen for 2 seconds. \n\nYou deal \u00d775% increased Critical Strike Damage against Frozen or Stunned enemies."
     },
-    "Cassia's Grace": {
+    "Aspect of Inner Calm": {
       "kind": "Variant pick",
-      "text": "Your Arrow Storms last 2 seconds shorter, deal \u00d790% increased damage, and, when created, have a 50% chance to create an additional Arrow Storm on a nearby target."
+      "text": "While standing still, deal up to \u00d775% increased damage."
     },
-    "Heir of Perdition": {
+    "Accelerating Aspect": {
       "kind": "Variant pick",
-      "text": "Succumb to hatred and earn Mother's Favor. Slaughtering enemies briefly steals +15% Critical Strike Chance from surrounding allies with Mother's Favor.\nMother's Favor always grants you \u00d715% increased damage."
+      "text": "Critical Strikes with Core Skills increase your Attack Speed by +50% for 5 seconds."
     },
     "Cheat's Aspect": {
       "kind": "Variant pick",
@@ -856,6 +853,7 @@
     }
   ],
   "confidence_notes": [
+    "Corrected 2026-12-01: an earlier version put The Grandfather (a two-handed sword) in the ranged weapon slot. Rogues cannot equip two-handed swords; the engine now only considers uniques the class can equip, so Heir of Perdition is the Mythic (Helm) and the bow or crossbow carries an aspect.",
     "Engine game data is patch 3.2.4, not the 3.3.0 launch build; Spellbound Steel, Horadric and clone changes in 3.3.0 are not in the numbers.",
     "Seasonal powers are hand-recommended and unscored.",
     "Star Shards AoE value is not modelled.",
@@ -864,7 +862,7 @@
     "Conditional bonuses (while Healthy, against Elites, after casting...) use the uptimes in data/theorycraft/assumptions.json; real uptime depends on play.",
     "Values the game computes server-side (shown as # in tooltips, e.g. glyph powers and temper rolls) use typical defaults.",
     "The skill tree modifiers, seasonal powers and class mechanic choices beyond the main skill are not fully modelled; check them in game.",
-    "Against the meta main skill optimised by the same engine, this build scores 0.69x to 0.73x across the four vectors. That is within the model's margin of error.",
+    "Against the meta main skill optimised by the same engine, this build scores 0.70x to 0.74x across the four vectors. That is within the model's margin of error.",
     "Novelty: 67% of the main skill, aspects and uniques are not used by any meta guide for this class in the app.",
     "Paragon routes are computed (shortest connection to each legendary node, glyph socket and the rare nodes in glyph range), not copied from a creator's planner. Board layouts are Blizzard game data via d4data."
   ],
