@@ -1,5 +1,5 @@
 ---
-name: sanctuary-builder
+name: sanctuary-architect
 description: Generate a Maxroll-style, Diablo 4 themed, multi-page HTML build guide, saved to the Sanctuary Architect repo and app (clickable index, tier grades, skills, paragon, gear, stats, seasonal mechanics, rotation) for any Diablo 4 class, researched against the current season, or derived from game data by the AI theorycraft engine for off-meta builds and leveling paths. Use this skill whenever the user names a Diablo 4 / D4 class (Barbarian, Druid, Necromancer, Rogue, Sorcerer, Spiritborn, Paladin, Warlock, or any newer class) or asks for a D4 build, build guide, leveling build, Pit push build, speedfarm build, bossing build or an AI-made / off-meta build, even if they only type the class name.
 ---
 
@@ -16,6 +16,21 @@ is its own page with sub-section links), and Diablo 4 styling (Cinzel headings, 
 red and gold on near-black, rarity-coloured item names, parchment light mode).
 
 ## Workflow
+
+### Before anything: version check (every run)
+
+If this skill folder has a `version.json` (an installed package, not a repo checkout), run
+`python <this skill's folder>/scripts/check_update.py` first and act on its `STATUS:` line:
+
+- `DEV`, `UP_TO_DATE`, `OFFLINE`: carry on with this copy without mentioning the check.
+- `UPDATED`: this folder was updated in place. Re-read `SKILL.md` from `SKILL_DIR` and follow
+  the new version, then tell the user in one line "Updated the skill from INSTALLED to LATEST."
+- `STAGED`: the installed copy can't be changed from here (claude.ai upload or plugin cache).
+  For this run, read every file and run every script from `SKILL_DIR` (re-read its `SKILL.md`
+  first). If you can run shell commands and `PERMANENT` names `claude plugin` commands, run
+  them; otherwise tell the user in one line how to make it permanent (the `PERMANENT` text).
+
+Keep the check to one command; never let it block the build.
 
 ### Step 0: Get the repo (it holds the renderer, template and saved guides)
 
@@ -200,5 +215,6 @@ already verify.
 - `references/build-schema.md`: full JSON shape, highlight tokens, page map.
 - `references/research-protocol.md`: sources, search plan, current-season landmarks,
   per-purpose emphasis.
+- `scripts/check_update.py`: compares this installed copy with the published `dist/latest.json` and updates it.
 - `references/theorycraft-mode.md`: AI theorycraft (off-meta) mode: the engine in
   `tools/theorycraft/`, game data in `data/gamedata/`, assumptions, workflow and limits.

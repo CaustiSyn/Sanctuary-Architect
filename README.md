@@ -136,7 +136,7 @@ Full illustrated guide: [How to create a build](https://caustisyn.github.io/Sanc
 
 **With Claude (recommended)**
 
-1. Open Claude in the *Diablo 4 Seasonal Builder* project (the `sanctuary-builder` skill, with access to this repo).
+1. Open Claude in the *Diablo 4 Seasonal Builder* project (the `sanctuary-architect` skill, with access to this repo).
 2. Type a class, e.g. `Necromancer`, or describe the build.
 3. Answer three questions: **Leveling or Endgame**; **Overall, Pit Push, Speedfarming or Bossing** (for Leveling: which endgame build it hands off to); **meta pick, off-meta, AI theorycraft, or a skill you have in mind**.
 4. Claude confirms the live season and patch on maxroll.gg/d4 and mobalytics.gg/diablo-4 (updating `data/season.json` if needed).

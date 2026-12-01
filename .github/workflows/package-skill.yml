@@ -1,0 +1,48 @@
+name: Package skill
+
+# Whenever the skill (skill/) or the app version changes on the default branch, rebuild the
+# packaged skill and Claude Code plugin and commit them to dist/ (plus the plugin marketplace
+# manifest). The installed skill's update check reads dist/latest.json. On pull requests the
+# package is only built and validated, nothing is committed.
+
+on:
+  push:
+    branches: [Sanctuary-Architect]
+    paths: ["skill/**", "tools/package_skill.py", "app/package.json", ".github/workflows/package-skill.yml"]
+  pull_request:
+    paths: ["skill/**", "tools/package_skill.py", "app/package.json", ".github/workflows/package-skill.yml", "tests/test_packaging.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: { group: package-skill-${{ github.ref }}, cancel-in-progress: false }
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - name: Build and validate (no files written)
+        run: python tools/package_skill.py --check
+      - name: Packaging and update-check tests
+        run: python -m unittest tests.test_packaging -v
+      - name: Build dist/ and commit it
+        if: github.event_name != 'pull_request'
+        run: |
+          python tools/package_skill.py
+          git add -A dist .claude-plugin
+          if git diff --cached --quiet; then echo "Package already current."; exit 0; fi
+          VERSION=$(python -c "import json;print(json.load(open('dist/latest.json'))['version'])")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Package sanctuary-architect skill v${VERSION} [skip ci]"
+          for i in 1 2 3 4; do
+            git push origin HEAD:${{ github.ref_name }} && exit 0
+            sleep $((i * 5))
+            git pull --rebase origin ${{ github.ref_name }}
+          done
+          exit 1
