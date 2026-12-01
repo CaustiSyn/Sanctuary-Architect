@@ -11,6 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with: { fetch-depth: 0 }  # tests/test_packaging.py versions the skill from git history
       - uses: actions/setup-python@v6
         with: { python-version: "3.12" }
       - name: Every guide re-renders cleanly and index.json is current
