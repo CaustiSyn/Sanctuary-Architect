@@ -123,6 +123,12 @@ Guidance that makes the output feel like a real guide:
   user specified for this build ("keep Shadow Step", "no Mythics") in `meta.nuances`; that
   keeps it a separate build from another person's near-identical one.
 
+- **Loot filters.** The renderer adds a Leveling and an Endgame in-game loot filter to every guide
+  from `gear.slots[].affixes` and `stats.priority`, so write affixes the way they appear on items
+  ("Maximum Life", "Vulnerable Damage Multiplier", "Ranks to Poison Imbuement"). Check what was left
+  out with `python skill/scripts/lootfilter.py guide <guide.json>`. In the summary, tell the user the
+  filters are on the Loot Filters page.
+
 ### Step 4: Render and save to the repo
 
 The app reads guides from the **Sanctuary Architect** GitHub repo

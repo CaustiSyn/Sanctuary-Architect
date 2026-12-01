@@ -398,6 +398,13 @@ footer{max-width:1240px;margin:0 auto;padding:18px;color:var(--muted);font-size:
   .topbar{gap:8px;padding:10px 12px}
   .brand{font-size:13px;letter-spacing:.08em;min-width:0;overflow:hidden;text-overflow:ellipsis}
 }
+/* Loot filters */
+.lf-code{display:block;width:100%;min-height:84px;resize:vertical;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.4;
+  color:var(--text);background:var(--panel2);border:1px solid var(--border-strong);border-radius:2px;padding:8px;word-break:break-all;box-sizing:border-box}
+.lf-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0 14px}
+.lf-swatch{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:6px;border:1px solid rgba(0,0,0,.45)}
+tr.lf-off td{opacity:.55}
+.lf-act{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1115,6 +1122,31 @@ page("changelog","Change Log",function(){return has(D.changelog);},function(){
   return card("Version History", '<p class="muted">Older guides for this build were folded in here instead of staying as separate builds. Each entry lists what changed on the way to the version above it.</p><div class="timeline">'+out+'</div>');
 });
 
+/* Loot filters: built by skill/scripts/lootfilter.py from this guide's gear and stat priorities. */
+page("lootfilter","Loot Filters",function(){return has(D._loot_filters);},function(){
+  var out = card("How to Import",
+    '<ol><li>In game: <strong>Options › Gameplay › Open Loot Filter</strong>.</li>'+
+    '<li><strong>New Filter › Import Loot Filter</strong>, paste the code and confirm.</li>'+
+    '<li>Rules run top to bottom; the first one that matches decides. Untick a rule in game to switch it off.</li></ol>'+
+    '<p class="muted">Generated from this guide\'s gear slots and stat priorities. Unique items and Charms are always shown; rename or recolour freely after importing.</p>');
+  arr(D._loot_filters).forEach(function(f,i){
+    var rows = arr(f.rules).map(function(r,n){
+      var act = r.action==="recolor" ? '<span class="lf-swatch" style="background:'+esc(r.color||"#fff")+'"></span>Recolor' : (r.action==="hide"?"Hide":"Show");
+      return {cls:r.enabled?"":"lf-off", cells:[String(n+1), esc(r.name||"(unnamed)"), '<span class="lf-act">'+act+'</span>', esc(r.when), r.enabled?"On":"Off (tick in game)"]};
+    });
+    var tbl = '<div class="tbl-wrap"><table><thead><tr><th>#</th><th>Rule</th><th>Action</th><th>Matches</th><th>Default</th></tr></thead><tbody>'+
+      rows.map(function(r){ return '<tr class="'+r.cls+'">'+r.cells.map(function(c){return "<td>"+c+"</td>";}).join("")+'</tr>'; }).join("")+'</tbody></table></div>';
+    var from = f.from_build ? '<p class="muted">Built from the endgame guide this build hands off to: '+(f.from_guide?guideLink(f.from_guide, f.from_build):esc(f.from_build))+'.</p>' : "";
+    var miss = has(f.unmatched) ? '<p class="muted">Not in the filter (no matching drop affix in the game data): '+arr(f.unmatched).map(esc).join("; ")+'.</p>' : "";
+    out += card(f.label+" Filter",
+      '<p><strong>'+esc(f.name)+'</strong></p>'+from+
+      '<textarea class="lf-code" readonly id="lf-code-'+i+'" aria-label="'+esc(f.label)+' filter import code">'+esc(f.code)+'</textarea>'+
+      '<div class="lf-bar"><button class="btn lf-copy" type="button" data-lf="'+i+'">Copy import code</button><span class="muted lf-msg" id="lf-msg-'+i+'"></span></div>'+
+      tbl+miss);
+  });
+  return out;
+});
+
 page("sources","Sources & Notes",function(){return has(D.sources)||has(D.confidence_notes);},function(){
   var out = "";
   if(has(D.confidence_notes)) out += card("Verification Notes",'<div class="callout">'+list(D.confidence_notes)+'</div>');
@@ -1127,7 +1159,7 @@ P = P.filter(function(p){ return p.test(); });
 /* ---------- router ---------- */
 var toc = document.getElementById("toc"), main = document.getElementById("page");
 function current(){ var h = (location.hash||"").replace(/^#\/?/,"").split("/")[0]; return P.some(function(p){return p.id===h;})?h:P[0].id; }
-function roman(n){ return ["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"][n]||String(n+1); }
+function roman(n){ return ["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV"][n]||String(n+1); }
 function renderToc(active){
   toc.innerHTML = P.map(function(p,i){
     return '<li class="'+(p.id===active?"active":"")+'"><a href="#/'+p.id+'"><span class="num">'+roman(i)+'</span>'+esc(p.title)+'</a>'+(p.id===active?'<ul class="subtoc" id="subtoc"></ul>':"")+'</li>';
@@ -1153,6 +1185,14 @@ function go(){
   document.title = pg.title+" · "+(M.build_name||"Build Guide");
 }
 window.addEventListener("hashchange",go);
+document.addEventListener("click",function(e){
+  var b = e.target.closest && e.target.closest(".lf-copy"); if(!b) return;
+  var i = b.getAttribute("data-lf"), ta = document.getElementById("lf-code-"+i), msg = document.getElementById("lf-msg-"+i);
+  function done(ok){ if(msg) msg.textContent = ok ? "Copied. Paste it in game." : "Select the code and copy it."; }
+  ta.focus(); ta.select();
+  try{ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(ta.value).then(function(){done(true);},function(){ done(document.execCommand && document.execCommand("copy")); }); return; } }catch(err){}
+  try{ done(document.execCommand("copy")); }catch(err){ done(false); }
+});
 document.getElementById("menuBtn").onclick=function(){document.body.classList.toggle("menu-open");};
 document.getElementById("scrim").onclick=function(){document.body.classList.remove("menu-open");};
 /* Inside the app viewer the app's navigation bar replaces this top bar: it sends commands here. */

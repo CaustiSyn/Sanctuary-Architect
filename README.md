@@ -5,8 +5,8 @@ Created by **Kevin Webb** ([kevinpwebb@gmail.com](mailto:kevinpwebb@gmail.com)) 
 **Sylvain Duval** ([syncrosys@gmail.com](mailto:syncrosys@gmail.com)).
 
 Unofficial fan project. Diablo IV and its art are trademarks and copyright of Blizzard
-Entertainment. Paragon board layouts in `skill/assets/paragon/` and skill tree layouts in
-`skill/assets/skilltree/` are Diablo IV game data
+Entertainment. Paragon board layouts in `skill/assets/paragon/`, skill tree layouts in
+`skill/assets/skilltree/` and loot filter IDs in `skill/assets/lootfilter/` are Diablo IV game data
 © Blizzard Entertainment, read via [DiabloTools/d4data](https://github.com/DiabloTools/d4data)
 and not covered by our licence. The Diablo IV logo and the UI icons in `skill/assets/icons/`
 and `app/src/icons/` are © Blizzard Entertainment, cut from Fernando Forero's Diablo IV icon
@@ -115,6 +115,7 @@ pull request before merging and block force pushes. Then nothing can overwrite h
 | `guides/<class>/<slug>.html` | Generated guides (self-contained HTML). `<slug>.json` is the source. |
 | `skill/assets/paragon/<class>.json` | Paragon board layouts per class (entered once per season from a planner); guides mark which nodes are taken. |
 | `skill/assets/skilltree/<class>.json` | The in-game skill tree per class (layout, level gates, modifiers, from game data via `tools/skilltree_from_d4data.py`). Every guide gets a level-by-level tree from its skill allocation (`skill/scripts/skilltree_plan.py`). |
+| `skill/assets/lootfilter/ids.json` | Affix and item type IDs for in-game loot filter import codes (game data via `tools/lootfilter_from_d4data.py`). Every guide gets a Leveling and an Endgame filter (`skill/scripts/lootfilter.py`). |
 | `guides/index.json` | Search/filter index the app reads. Rebuilt by the renderer. |
 | `data/season.json` | The live season/patch; guides older than this are flagged in the app. |
 | `data/gamedata/<class>.json` | Skills, aspects, uniques, tempers and glyphs from the game data (via DiabloTools/d4data), for the theorycraft engine. |
@@ -241,7 +242,7 @@ republished or reused without written permission from both. Full terms in [LICEN
 Diablo® and Diablo IV are trademarks of Blizzard Entertainment, Inc. Sanctuary Architect is
 not affiliated with or endorsed by Blizzard Entertainment; game names referenced in guides
 belong to Blizzard and are used for identification and commentary only. The Paragon
-board data under `skill/assets/paragon/`, the skill trees under `skill/assets/skilltree/` and the game data under `data/gamedata/` are Blizzard's (via DiabloTools/d4data)
+board data under `skill/assets/paragon/`, the skill trees under `skill/assets/skilltree/`, the loot filter IDs under `skill/assets/lootfilter/` and the game data under `data/gamedata/` are Blizzard's (via DiabloTools/d4data)
 and is excluded from the creators' copyright claim, as are the Diablo IV logo and the UI
 icons (© Blizzard Entertainment; icon art by Fernando Forero).
 
