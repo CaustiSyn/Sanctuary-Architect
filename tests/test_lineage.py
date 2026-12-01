@@ -22,9 +22,9 @@ def older_version(data):
     m.update(season="Season 15: Hell's Legacy", season_number=15, patch="2.5.0", updated="2026-09-20",
              slug="dance-of-knives-rogue-overall-s15", build_name="Dance of Knives Rogue (Season 15)")
     d["skills"]["bar"][-1] = {"slot": "R", "name": "Shadow Step", "note": "old mobility"}
-    d["gear"]["uniques"] = [u for u in d["gear"]["uniques"] if u["name"] != "Cowl of the Nameless"]
+    d["gear"]["uniques"] = d["gear"]["uniques"][1:]
     d["paragon"]["boards"][1]["glyph"] = "Exploit"
-    d["tiers"]["overall"] = {"grade": "A", "reason": "weaker last season"}
+    d["tiers"]["overall"] = {"grade": "S", "reason": "stronger last season"}
     return d
 
 
@@ -67,12 +67,12 @@ class LineageTest(unittest.TestCase):
         old, new = g[OLD][1], g[CUR][1]
         ch = lineage.diff(old, new)
         self.assertIn("Shadow Step", ch["skills"]["removed"])
-        self.assertEqual(ch["uniques"]["added"], ["Cowl of the Nameless"])
+        self.assertEqual(ch["uniques"]["added"], [self.cur["gear"]["uniques"][0]["name"]])
         self.assertEqual(ch["paragon"]["glyphs"][0]["from"], "Exploit")
-        self.assertEqual(ch["grades"]["overall"], ["A", "S"])
+        self.assertEqual(ch["grades"]["overall"], ["S", self.cur["tiers"]["overall"]["grade"]])
         s = lineage.summarise(old, new, ch)
         self.assertIn("Season 15 → 16", s)
-        self.assertIn("Overall A → S ▲", s)
+        self.assertIn("Overall S → B+ ▼", s)
 
     def test_merge_and_unmerge(self):
         with open(self.tmp / "out.log", "w") as log:

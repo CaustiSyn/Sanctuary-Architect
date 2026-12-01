@@ -1,228 +1,212 @@
 {
   "meta": {
     "class": "Rogue",
-    "build_name": "Dance of Knives Rogue",
-    "archetype": "Poison Imbuement / Spellbound Steel",
+    "build_name": "Dance of Knives Rogue (AI theorycraft)",
+    "archetype": "AI-crafted \u00b7 Dance of Knives",
     "purpose": "Overall",
     "season": "Season 16: Season of Tyrael's Gambit",
     "season_number": 16,
-    "patch": "3.3.0 (pre-launch)",
-    "updated": "2026-11-30",
-    "difficulty": "Easy",
-    "budget": "Mid (Etna's Lost Dagger + full Spellbound Steel set; no Mythics required)",
-    "also_good_for": [
-      "Speedfarming",
-      "Endgame Push"
-    ],
-    "slug": "dance-of-knives-rogue-overall",
-    "tagline": "Hold {s:Dance of Knives}, weave {s:Poison Imbuement}, and let the {l:Spellbound Steel} set fire every Imbuement at once. Season 16 Horadric Items add {l:Phoba of the Sightless} for a permanent extra clone. **Pre-launch guide:** Season 16 starts December 1; re-verify after launch.",
-    "submitted_by": "syncrosys"
+    "patch": "3.3.0",
+    "updated": "2026-12-01",
+    "difficulty": "Theorycraft",
+    "budget": "Mythic: The Grandfather",
+    "tagline": "Off-meta Dance of Knives from the theorycraft engine: A for Speedfarming, B+ for bossing and pushing, about 0.7x the engine's best Flurry build.",
+    "also_good_for": [],
+    "ai_crafted": true,
+    "theorycraft": {
+      "engine": "1.0",
+      "assumptions": "2026.11.30",
+      "gamedata_patch": "3.2.4.74043",
+      "objective": "overall",
+      "scores": {
+        "speedfarming": {
+          "ratio": 0.7272,
+          "vs_meta": 0.7272,
+          "vs_meta_guide": 3.735,
+          "grade": "A"
+        },
+        "bossing": {
+          "ratio": 0.7077,
+          "vs_meta": 0.7077,
+          "vs_meta_guide": 15.2746,
+          "grade": "B+"
+        },
+        "pushing": {
+          "ratio": 0.6921,
+          "vs_meta": 0.6921,
+          "vs_meta_guide": 3.0003,
+          "grade": "B+"
+        },
+        "overall": {
+          "ratio": 0.7072,
+          "vs_meta": 0.7072,
+          "vs_meta_guide": 5.2209,
+          "grade": "B+"
+        }
+      },
+      "reference": {
+        "speedfarming": "meta skill optimised: Flurry",
+        "bossing": "meta skill optimised: Flurry",
+        "pushing": "meta skill optimised: Flurry",
+        "overall": "meta skill optimised: Flurry"
+      },
+      "meta_reference": {
+        "speedfarming": "rogue/poison-flurry-rogue-bossing",
+        "bossing": "rogue/poison-flurry-rogue-bossing",
+        "pushing": "rogue/poison-flurry-rogue-bossing",
+        "overall": "rogue/poison-flurry-rogue-bossing"
+      },
+      "meta_skill": {
+        "speedfarming": "Flurry",
+        "bossing": "Flurry",
+        "pushing": "Flurry",
+        "overall": "Flurry"
+      },
+      "novelty": 0.667,
+      "picks": {
+        "class": "Rogue",
+        "main_skill": "Dance of Knives",
+        "bar": [
+          "Dance of Knives",
+          "Dash",
+          "Rain of Arrows"
+        ],
+        "mods": [
+          "Star Shards",
+          "Lucky Hit",
+          "Pierce and Size"
+        ],
+        "aspects": [
+          "Aspect of Channeling",
+          "Aspect of Encircling Blades",
+          "Breakneck Bandit's Aspect",
+          "Aspect of Stolen Vigor",
+          "Exploiter's Aspect",
+          "Aspect of Debilitating Toxins"
+        ],
+        "uniques": [
+          "Fist of the Iron Rose",
+          "The Grandfather",
+          "Rustbitten Dirk",
+          "Condemnation",
+          "Stone of Jordan"
+        ],
+        "tempers": [
+          "Damage Generic LuckHit Vulnerable",
+          "Damage Generic LuckHit Vulnerable BarbRogue",
+          "Damage Generic to Vulnerable",
+          "CritChance Rogue Tag Cutthroat",
+          "Generic CritChance",
+          "Generic CritChance BarbRogue"
+        ],
+        "paragon_boards": [
+          "Leyrana's Instinct",
+          "Cheap Shot",
+          "Tricks of the Trade",
+          "Eldritch Bounty"
+        ],
+        "glyphs": [
+          "Headhunter"
+        ],
+        "stage": "endgame",
+        "level": 60
+      }
+    },
+    "submitted_by": "Claude",
+    "slug": "dance-of-knives-rogue-overall"
   },
   "tiers": {
     "speedfarming": {
-      "grade": "S",
-      "note": "Spin through screens, Dash between packs",
-      "reason": "{s:Dance of Knives} with Star Shards and Pierce and Size covers the screen while you move at full speed; {s:Dash} with Primer and Dark Shroud: Movement Speed keep you between packs. Mobalytics and Maxroll both tag it as a speed farm build."
+      "grade": "A",
+      "note": "73% of the best build found",
+      "reason": "Model score 0.73x the reference (meta skill optimised: Flurry). Against the meta skill (Flurry) optimised the same way: 0.73x. Hits ~7 enemies per cast, 1.63 casts/s, toughness index 90k, mobility 1.62."
     },
     "bossing": {
       "grade": "B+",
-      "note": "Fine damage, channel uptime matters",
-      "reason": "Single target relies on {s:Poison Imbuement} refreshes and {s:Shadow Clone} windows. Mobalytics lists bossing as a weakness ('a bit clunky'); it kills Torment bosses, but dedicated boss builds do it faster."
+      "note": "71% of the best build found",
+      "reason": "Model score 0.71x the reference (meta skill optimised: Flurry). Against the meta skill (Flurry) optimised the same way: 0.71x. Hits ~1 enemies per cast, 1.64 casts/s, toughness index 90k, mobility 1.62."
     },
     "pushing": {
-      "grade": "A",
-      "note": "Pit 120 range with the finished set",
-      "reason": "Season 15 versions reached Pit 120 with complete gear, and Season 16 adds a second 5-piece set via Horadric Items. The Shadow variant cleared 120s in about a minute on the PTR (d4builds). Toughness is the limit at the top, not damage."
+      "grade": "B+",
+      "note": "69% of the best build found",
+      "reason": "Model score 0.69x the reference (meta skill optimised: Flurry). Against the meta skill (Flurry) optimised the same way: 0.69x. Hits ~6 enemies per cast, 1.64 casts/s, toughness index 90k, mobility 1.62."
     },
     "overall": {
-      "grade": "S",
-      "note": "Best Rogue all-rounder, untouched by 3.3.0 nerfs",
-      "reason": "S-tier on d4guides for Season 16 and on every pre-launch tier list we found; Dance of Knives received no nerfs in 3.3.0 and Spellbound Steel's 3-piece got a defensive buff. Same skill bar from leveling to Torment XII."
+      "grade": "B+",
+      "note": "71% of the best build found",
+      "reason": "Model score 0.71x the reference (meta skill optimised: Flurry). Against the meta skill (Flurry) optimised the same way: 0.71x."
     }
   },
   "overview": {
-    "summary": "{s:Dance of Knives} is a channeled Core skill: hold it and the Rogue spins, throwing knives at everything around her while she moves. The **Star Shards** upgrade and **Pierce and Size** turn every knife into area damage, and each knife carries whatever Imbuement is active.\n\nThe damage comes from Imbuements. You cast {s:Poison Imbuement} yourself while spinning, and the 5-piece **{l:Spellbound Steel}** Talisman set grants every Imbuement upgrade at +200% potency, so Cold and Shadow effects (Weaken, Vulnerable, {s:Cold Imbuement}'s Buffered Battery barrier) come along for free. {u:Etna's Lost Dagger} and {u:Cowl of the Nameless} multiply that Imbuement damage further.\n\nSeason 16's **Horadric Items** let jewelry add an extra set piece, so the finished build runs Spellbound Steel 5 plus {l:Phoba of the Sightless} for a permanent extra {s:Shadow Clone} that copies your Imbuements through {l:Aspect of Imitated Imbuement}.",
-    "core_mechanic": "Spin {s:Dance of Knives} → each knife applies the active Imbuements → {l:Spellbound Steel} keeps all three Imbuements potent → clones copy them.",
-    "playstyle": "Hold the channel button almost all the time. Weave {s:Poison Imbuement} on cooldown while spinning, keep {s:Dark Shroud} and {s:Concealment} up, and {s:Dash} into the next pack. Channels can be stopped and restarted freely (no snapshot penalty since Season 15), so you can break off to Dash without losing damage. Loot and doors can be opened with Interact without stopping the spin.",
+    "summary": "**AI-crafted, off-meta.** The theorycraft engine searched Rogue skills, modifiers, aspects, uniques, Paragon nodes and tempers, and this {s:Dance of Knives} build is its best Dance of Knives result.\n\nIts multiplier stack reaches about x62.3 on 350% additive damage with 53% Critical Strike Chance in the model. It scores 0.69x to 0.73x of the engine's best Flurry setup, so treat it as a fun alternative, not a meta replacement.\n\nVerify in game before spending Masterworking materials.",
+    "core_mechanic": "{s:Dance of Knives} with {l:Aspect of Channeling}, {l:Aspect of Encircling Blades}",
+    "playstyle": "Hold {s:Dance of Knives} on packs, {s:Dash} between groups, and use {s:Rain of Arrows} as your ultimate. Boss fights are single target, where this build is weakest.",
     "key_items": [
-      "{l:Spellbound Steel} (5-piece Talisman set): all Imbuement upgrades, +200% Imbuement potency, Inner Sight procs and the 3-piece +40% Life",
-      "{u:Etna's Lost Dagger}: Imbuement potency and Non-Physical damage once you deal two elemental types, which the set guarantees",
-      "{u:Cowl of the Nameless}: Imbued hits trigger extra explosions, the build's best AoE multiplier on the helm",
-      "{l:Aspect of Imitated Imbuement}: clones copy your Imbuements, doubling up with {l:Phoba of the Sightless}",
-      "{l:Aspect of Channeling}: a flat multiplier while spinning, which is always"
+      "{l:Aspect of Channeling}: +45% Overall score",
+      "{s:Pierce and Size}: +44% Overall score",
+      "{m:The Grandfather}: +41% Overall score",
+      "{g:Leyrana's Instinct}: +34% Overall score",
+      "{u:Fist of the Iron Rose}: +33% Overall score",
+      "{l:Aspect of Encircling Blades}: +31% Overall score"
     ],
     "strengths": [
-      "Fastest Rogue farmer; huge auto-aimed area with Star Shards",
-      "Same skill bar from level 3 to endgame, so no awkward respec",
-      "No Mythics required; core uniques drop from target-farmable bosses",
-      "Untouched by 3.3.0 nerfs; Spellbound Steel 3-piece buffed (+40% Maximum Life)"
+      "Speedfarming is the best vector (A): about 7 targets per cast.",
+      "Fast cast rate, about 1.6 casts per second in the model."
     ],
     "weaknesses": [
-      "Single target is merely good; bosses take longer than dedicated boss builds",
-      "Needs the full Spellbound Steel set (and Horadric jewelry) to feel complete",
-      "Energy-hungry before Inner Sight procs and Resource Cost Reduction come online",
-      "Squishy at high Pit tiers if Dark Shroud lapses"
+      "Pit push and bossing are only B+ in the model.",
+      "Toughness index is low (about 90k); add defensive swaps from Variants for high tiers.",
+      "Star Shards shows +0.0% in the engine though it should help AoE, so the model undersells it."
     ]
   },
   "skills": {
     "bar": [
       {
         "slot": "LMB",
-        "name": "Dash",
-        "note": "Mobility, Primer, Weaken"
+        "name": "Dance of Knives",
+        "note": "Main damage"
       },
       {
         "slot": "RMB",
-        "name": "Dance of Knives",
-        "note": "Main damage (channel)"
+        "name": "Dash",
+        "note": "Agility"
       },
       {
         "slot": "1",
-        "name": "Concealment",
-        "note": "Stealth, Energy, crit"
-      },
-      {
-        "slot": "2",
-        "name": "Dark Shroud",
-        "note": "Damage Reduction, speed"
-      },
-      {
-        "slot": "3",
-        "name": "Poison Imbuement",
-        "note": "Weave while spinning"
-      },
-      {
-        "slot": "4",
-        "name": "Shadow Clone",
-        "note": "Ultimate, Weaken + Vulnerable"
+        "name": "Rain of Arrows",
+        "note": "Ultimate"
       }
     ],
     "allocation": [
       {
         "order": 1,
         "skill": "Dance of Knives",
-        "points": "15",
-        "modifiers": "Pierce and Size / Slow and Movement Speed / Variant: Star Shards",
-        "note": "Star Shards gives the screen-wide area; Pierce and Size lets every knife hit several enemies. Swap Slow and Movement Speed for Energy Cost Reduction if Energy runs dry before Inner Sight."
-      },
-      {
-        "order": 2,
-        "skill": "Poison Imbuement",
-        "points": "15",
-        "modifiers": "Cooldown / Energy / Variant: Toxic Touch",
-        "note": "The Cooldown upgrade lets it reset itself while you spin. 3.3.0 fixed Shadow Clone not benefiting from Toxic Touch, so the clone now poisons too."
-      },
-      {
-        "order": 3,
-        "skill": "Dark Shroud",
-        "points": "15",
-        "modifiers": "Movement Speed / Overflow / Variant: Shadow Dancer",
-        "note": "Main defensive layer. Shadow Dancer keeps shadows up while you move through packs."
-      },
-      {
-        "order": 4,
-        "skill": "Concealment",
-        "points": "15",
-        "modifiers": "Energy / Ferocity / Variant: Recuperate",
-        "note": "Stealth refills Energy and feeds {u:Shrouded Gift}. Ranks raise its value; 14-15 points are standard."
-      },
-      {
-        "order": 5,
-        "skill": "Dash",
-        "points": "5",
-        "modifiers": "Charges and Cooldown Reduction / Weaken / Variant: Primer",
-        "note": "Gap closer between packs. Weaken lowers incoming damage; Primer buffs the next hit."
-      },
-      {
-        "order": 6,
-        "skill": "Shadow Clone",
-        "points": "1",
-        "modifiers": "Cooldown / Weaken and Vulnerable / Variant: Relentless",
-        "note": "One point is enough: the clone copies your Imbuements through {l:Aspect of Imitated Imbuement}, and Preparation resets it."
-      },
-      {
-        "order": 7,
-        "skill": "Remaining points",
-        "points": "rest",
-        "modifiers": "Modifier nodes on the skills above",
-        "note": "Seasonal Ranks give up to 11 extra Skill Points in Season 16. Finish the remaining modifier nodes; exact spend is in the planners linked under Sources."
+        "points": "max",
+        "modifiers": "Star Shards / Lucky Hit / Pierce and Size",
+        "note": "Modifiers chosen by the engine for this objective."
       }
     ],
-    "class_mechanic": {
-      "name": "Specialization",
-      "summary": "Preparation is the endgame pick: spending Energy (which a channel does constantly) cuts {s:Shadow Clone}'s cooldown, and casting the Ultimate resets your other cooldowns. Until you own the 5-piece {l:Spellbound Steel} set, Inner Sight is better because it solves Energy.",
-      "choices": [
-        {
-          "name": "Preparation (endgame)",
-          "why": "Channeling spends Energy nonstop, so Shadow Clone comes back very often and refreshes Poison Imbuement, Dash and Dark Shroud with it."
-        },
-        {
-          "name": "Inner Sight (until Spellbound Steel 5)",
-          "why": "Full gauge = free skills for 4 seconds plus Crit Chance and Crit Damage. Fixes Energy while you lack Resource Cost Reduction; the set later provides Inner Sight procs itself."
-        }
-      ]
-    },
     "rotation": [
       {
-        "action": "Cast {s:Dark Shroud} and {s:Concealment}",
-        "detail": "Damage Reduction stacks first; Concealment's stealth refills Energy and triggers {u:Shrouded Gift}."
+        "action": "Use {s:Dash} to reposition between packs",
+        "detail": "Mobility skills raise the Speedfarming score."
       },
       {
-        "action": "Cast {s:Shadow Clone} on any elite pack",
-        "detail": "With Preparation it resets your other cooldowns; the clone mimics your Imbuements."
-      },
-      {
-        "action": "Hold {s:Dance of Knives} and walk through the pack",
-        "detail": "Spin in circles inside the pack so Star Shards and the {u:Cowl of the Nameless} explosions overlap."
-      },
-      {
-        "action": "Press {s:Poison Imbuement} while spinning",
-        "detail": "It refunds itself through its Cooldown upgrade. Recast on cooldown; never let it lapse on elites."
-      },
-      {
-        "action": "{s:Dash} to the next pack",
-        "detail": "Primer buffs the next hit and Weaken softens the pack. Restart the spin immediately; there is no snapshot to lose."
-      },
-      {
-        "action": "Recast Concealment and Dark Shroud on cooldown",
-        "detail": "Keep Stealth cycling for Energy and Shrouded Gift; Dark Shroud is your main survival layer."
+        "action": "Spam {s:Dance of Knives}",
+        "detail": "Main damage: 6 targets per cast in Pit packs."
       }
-    ],
-    "rotation_boss": [
-      {
-        "action": "Open with {s:Dark Shroud}, then {s:Poison Imbuement}",
-        "detail": "Imbue before the first knife so every hit carries Poison and the set's Cold/Shadow effects."
-      },
-      {
-        "action": "Cast {s:Shadow Clone} once the boss can take damage",
-        "detail": "Hold it through immune phases; the clone plus the {l:Phoba of the Sightless} clone doubles your Imbuement output."
-      },
-      {
-        "action": "Spin close to and behind the boss",
-        "detail": "Most knives miss a single target at range; staying on top keeps Pierce and Star Shards hits landing."
-      },
-      {
-        "action": "Refresh Poison Imbuement every time it is up",
-        "detail": "Uptime of the Imbuement is your single-target damage."
-      },
-      {
-        "action": "Use Dash and Concealment only to dodge",
-        "detail": "Each break costs uptime; recast Shadow Clone the moment Preparation brings it back."
-      }
-    ],
-    "notes": "Attack Speed does not make Dance of Knives throw knives faster; it raises the skill's damage. Since Season 15 the channel can be stopped and restarted freely and buffs can be recast mid-spin, so older 'Concealment before spinning' snapshot rules no longer apply."
+    ]
   },
   "paragon": {
-    "summary": "Five boards: Starting Board, then Exploit Weakness (Vulnerable damage), Eldritch Bounty (Imbuements), Cheap Shot and Danse Macabre. Under Paragon ~130, ignore glyphs and rares and rush each Legendary node; then socket and level glyphs, then pick up Maximum Life and Dexterity.",
+    "summary": "Legendary nodes and glyphs ranked by marginal score for this build.",
     "boards": [
       {
         "order": 1,
         "board": "Starting Board",
-        "glyph": "Versatility",
-        "glyph_level": "first to 25",
-        "legendary_node": "—",
+        "glyph": "Headhunter",
+        "glyph_level": "46",
+        "legendary_node": "\u2014",
         "rotation": 0,
-        "note": "Versatility is the top glyph on Mobalytics' and Maxroll's Rogue lists for Season 16.",
         "allocated": [
           "..........#..........",
           ".........##..........",
@@ -249,871 +233,558 @@
       },
       {
         "order": 2,
-        "board": "Exploit Weakness",
-        "glyph": "Tracker",
-        "legendary_node": "Exploit Weakness",
+        "board": "Leyrana's Instinct",
+        "glyph": "",
+        "glyph_level": "46",
+        "legendary_node": "Leyrana's Instinct",
         "attach": {
           "to": 1,
           "dir": "N"
         },
         "rotation": 0,
-        "note": "Damage to Vulnerable enemies; Shadow Clone and the set keep enemies Vulnerable.",
+        "note": "Your Core Skills deal \u00d760% increased damage. When Inner Sight's gauge becomes full, you gain +100% Dodge Chance for # seconds.",
         "allocated": [
           "..........#..........",
-          "..........##.........",
-          "...........#.........",
-          "...........#.........",
-          "...........#.........",
-          "...........#.........",
-          "...........#.........",
-          "..........##.........",
+          "..........###........",
+          "..........#.#........",
+          "..........#.#...##...",
+          "..........#.#####....",
           "..........#..........",
           "..........#..........",
-          "####......####..#####",
-          "...##.....#..####....",
-          "....#...###...#......",
-          "....#.........#......",
-          "....#........##......",
-          "..########...#.......",
-          ".....#...#.###.......",
-          ".....#...###.........",
-          ".....#....#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          ".........##..........",
+          "........##...........",
+          "........#............",
+          "........#............",
+          "........#............",
+          ".....#..#............",
+          ".....######..........",
+          "..........#..........",
+          "..........#..........",
           "..........#..........",
           "..........#.........."
         ]
       },
       {
         "order": 3,
-        "board": "Eldritch Bounty",
-        "glyph": "Canny",
-        "legendary_node": "Eldritch Bounty",
-        "attach": {
-          "to": 2,
-          "dir": "E"
-        },
-        "rotation": 0,
-        "note": "Imbuement board: casting Imbuements and the Imbuer rare.",
-        "allocated": [
-          ".....................",
-          ".....................",
-          "...............#.....",
-          "...............#.....",
-          "...............#.....",
-          ".......############..",
-          "......##.............",
-          ".######..............",
-          ".#...................",
-          ".#...................",
-          "##...................",
-          ".#...................",
-          ".#...................",
-          ".#...................",
-          ".#...................",
-          ".##.##...............",
-          "..###................",
-          ".....................",
-          ".....................",
-          ".....................",
-          "....................."
-        ]
-      },
-      {
-        "order": 4,
         "board": "Cheap Shot",
-        "glyph": "Efficacy",
+        "glyph": "",
+        "glyph_level": "46",
         "legendary_node": "Cheap Shot",
-        "attach": {
-          "to": 2,
-          "dir": "W"
-        },
-        "rotation": 0,
-        "note": "Damage per Crowd Control effect; Weaken, Slow and Chill from the set all count.",
-        "allocated": [
-          ".....................",
-          ".....................",
-          ".....................",
-          ".....................",
-          ".....................",
-          ".....................",
-          ".....................",
-          ".....................",
-          ".....................",
-          ".....................",
-          "......##....######.##",
-          ".......#....#....###.",
-          ".......#....#........",
-          ".......##...#........",
-          "........#####........",
-          ".....................",
-          ".....................",
-          ".....................",
-          ".....................",
-          ".....................",
-          "....................."
-        ]
-      },
-      {
-        "order": 5,
-        "board": "Danse Macabre",
-        "glyph": "Bane",
-        "legendary_node": "Danse Macabre",
         "attach": {
           "to": 2,
           "dir": "N"
         },
         "rotation": 0,
-        "note": "Last board; Bane boosts Poison damage.",
+        "note": "You deal \u00d750% increased damage, doubled against Crowd Controlled enemies.",
+        "allocated": [
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........##.........",
+          "...........#.........",
+          "...........#.........",
+          "...........#.........",
+          "......##...##........",
+          ".......#..##.........",
+          ".......#..#..........",
+          ".......##.#..........",
+          "........###..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#.........."
+        ]
+      },
+      {
+        "order": 4,
+        "board": "Tricks of the Trade",
+        "glyph": "",
+        "glyph_level": "46",
+        "legendary_node": "Tricks of the Trade",
+        "attach": {
+          "to": 3,
+          "dir": "N"
+        },
+        "rotation": 0,
+        "note": "Enemies damaged by your Marksman, Cutthroat, Mobility, or Trap Skills take \u00d720% increased damage each while in combat.",
+        "allocated": [
+          "..........#..........",
+          "..........##.........",
+          "...........##........",
+          "............#........",
+          "............#........",
+          "............#........",
+          "........#####........",
+          "........#...#........",
+          "........#...#........",
+          "........##..#........",
+          "............#........",
+          "............#........",
+          ".........####........",
+          "...........#.........",
+          "...........#.........",
+          "...........#.........",
+          "..........##.........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#.........."
+        ]
+      },
+      {
+        "order": 5,
+        "board": "Eldritch Bounty",
+        "glyph": "",
+        "glyph_level": "46",
+        "legendary_node": "Eldritch Bounty",
+        "attach": {
+          "to": 4,
+          "dir": "N"
+        },
+        "rotation": 0,
+        "note": "You gain \u00d725% Resistance to All Elements. You gain \u00d760% increased Poison, Shadow, and Cold damage.",
         "allocated": [
           ".....................",
           ".....................",
-          ".....................",
-          ".....................",
-          ".....................",
-          ".....................",
-          "..........###........",
-          "............#........",
-          "............#........",
-          "............#........",
-          "..........###........",
-          "..........#..........",
-          "..........#..........",
-          "..........#..........",
-          "..........#..........",
-          "..........###........",
-          "............#........",
-          "............#........",
-          "...........##........",
-          "..........##.........",
+          "...............#.....",
+          "...............#.....",
+          "...............#.....",
+          "...............####..",
+          "...............#.....",
+          "...............#.....",
+          "...............#.....",
+          "...............#.....",
+          "..............##.....",
+          "..............#......",
+          "..............#......",
+          "..............#......",
+          ".............##......",
+          "....##.......#.......",
+          "....#........#.......",
+          "....#.......##.......",
+          "....#####..##........",
+          "........####.........",
           "..........#.........."
         ]
       }
     ],
     "glyph_priority": [
-      "{g:Versatility} first (Mobalytics' Season 16 order)",
-      "{g:Bane} second for Poison damage",
-      "{g:Efficacy} third for Imbuement scaling",
-      "{g:Canny} then {g:Tracker}",
-      "Radius grows at glyph levels 25 and 50; glyphs become Legendary at 51"
-    ],
-    "node_notes": "Priority per Mobalytics: unlock every Legendary node, then every glyph socket, then Maximum Life, then Dexterity and damage rares inside glyph radius. Board rotation and attachment here are a computed layout; compare with the linked planners before spending a full respec."
+      "{g:Headhunter}"
+    ]
   },
   "gear": {
     "slots": [
       {
-        "slot": "Helm",
-        "item": "Cowl of the Nameless",
-        "rarity": "Unique",
-        "power": "Imbued hits trigger large extra explosions.",
-        "affixes": [
-          "Ranks to Imbuement Skills",
-          "Maximum Life",
-          "Cooldown Reduction",
-          "Dexterity"
-        ],
-        "greater_affixes": [
-          "Ranks to Imbuement Skills"
-        ],
-        "temper": [
-          "Defensive: Maximum Life"
-        ],
-        "masterwork": "Ranks to Imbuement Skills",
-        "socket": "Grand Emerald"
-      },
-      {
-        "slot": "Chest",
-        "item": "Aspect of Debilitating Toxins",
-        "rarity": "Legendary",
-        "power": "Poisoned enemies deal less damage to you (20-30% Damage Reduction).",
-        "affixes": [
-          "Maximum Life",
-          "Dexterity",
-          "Armor",
-          "Resource Cost Reduction"
-        ],
-        "greater_affixes": [
-          "Maximum Life"
-        ],
-        "temper": [
-          "Defensive: Maximum Life"
-        ],
-        "masterwork": "Maximum Life",
-        "socket": "Runes: Igni + Vex"
-      },
-      {
         "slot": "Gloves",
         "item": "Fist of the Iron Rose",
         "rarity": "Unique",
-        "power": "Imbuement-focused unique gloves (Mobalytics and d4builds pick). Alt: {l:Aspect of Imitated Imbuement} if the rings carry other aspects.",
-        "affixes": [
-          "Critical Strike Chance",
-          "Attack Speed",
-          "Ranks to Dance of Knives",
-          "Vulnerable Damage Multiplier"
-        ],
-        "greater_affixes": [
-          "Critical Strike Chance"
-        ],
-        "temper": [
-          "Offensive: Damage over Time"
-        ],
-        "masterwork": "Critical Strike Chance"
+        "power": "Damaging a Close enemy with Marksman or Cutthroat Skills each grant a +15% Attack Speed bonus for 8 seconds.\n\nWhile both Attack Speed bonuses are active, you deal \u00d760% increased damage to Close enemie"
+      },
+      {
+        "slot": "Weapon (2H)",
+        "item": "The Grandfather",
+        "rarity": "Mythic",
+        "power": "Increases your Critical Strike Damage by \u00d7120%."
+      },
+      {
+        "slot": "Weapon",
+        "item": "Rustbitten Dirk",
+        "rarity": "Unique",
+        "power": "Deal \u00d7120% increased damage to isolated enemies."
+      },
+      {
+        "slot": "Weapon",
+        "item": "Condemnation",
+        "rarity": "Unique",
+        "power": "Your Core Skills deal \u00d760% increased damage for # seconds when Consuming 3 Combo Points. Casting Basic Skills always generates 3 Combo Points.\n\nGenerating Combo Points allows you to generate the same "
+      },
+      {
+        "slot": "Ring",
+        "item": "Stone of Jordan",
+        "rarity": "Unique",
+        "power": "Your Resistances are each equal to your highest, and you deal # more damage of that Element."
+      },
+      {
+        "slot": "Helm",
+        "item": "Aspect of Channeling",
+        "rarity": "Legendary",
+        "power": "While channeling a Skill, all damage is increased by \u00d770%."
+      },
+      {
+        "slot": "Chest",
+        "item": "Aspect of Encircling Blades",
+        "rarity": "Legendary",
+        "power": "Cutthroat Skills deal \u00d755% increased damage. This bonus increases to \u00d770% against Injured enemies."
       },
       {
         "slot": "Pants",
-        "item": "Shrouded Gift",
-        "rarity": "Unique",
-        "power": "Bonus while entering Stealth; Concealment and Dash: Primer keep it rolling.",
-        "affixes": [
-          "Dexterity",
-          "Maximum Life",
-          "Armor",
-          "Resistance to All Elements"
-        ],
-        "greater_affixes": [
-          "Dexterity"
-        ],
-        "temper": [
-          "Defensive: Maximum Life"
-        ],
-        "masterwork": "Dexterity",
-        "socket": "Runes: Bac + Que"
+        "item": "Breakneck Bandit's Aspect",
+        "rarity": "Legendary",
+        "power": "Lucky Hit: Cutthroat Skills have up to a 50% chance to Execute enemies.\n\nCutthroat Skills deal \u00d755% increased damage."
       },
       {
         "slot": "Boots",
-        "item": "Aspect of Disobedience",
+        "item": "Aspect of Stolen Vigor",
         "rarity": "Legendary",
-        "power": "Gain Armor when you deal damage, stacking up to a cap. Constant with a channel.",
-        "affixes": [
-          "Movement Speed",
-          "Maximum Life",
-          "Dexterity",
-          "Resistance to All Elements"
-        ],
-        "greater_affixes": [
-          "Movement Speed"
-        ],
-        "temper": [
-          "Mobility: Movement Speed"
-        ],
-        "masterwork": "Maximum Life"
+        "power": "Weakening or Crowd Controlling enemies increases your Cutthroat Skill damage by \u00d760% for 6 seconds."
       },
       {
         "slot": "Amulet",
-        "item": "Aspect of Corruption",
+        "item": "Exploiter's Aspect",
         "rarity": "Legendary",
-        "power": "Horadric amulet: Imbuement potency on top of Spellbound Steel. Also carries the extra set piece.",
-        "affixes": [
-          "Ranks to Core Skills",
-          "Vulnerable Damage Multiplier",
-          "Damage over Time Multiplier",
-          "Critical Strike Damage Multiplier"
-        ],
-        "greater_affixes": [
-          "Ranks to Core Skills"
-        ],
-        "temper": [
-          "Resource: Cooldown Reduction"
-        ],
-        "masterwork": "Ranks to Core Skills",
-        "socket": "Grand Diamond"
-      },
-      {
-        "slot": "Ring 1",
-        "item": "Aspect of Imitated Imbuement",
-        "rarity": "Legendary",
-        "power": "Shadow Clones mimic your Imbuements; casting an Imbuement adds Non-Physical damage for 9 seconds.",
-        "affixes": [
-          "Vulnerable Damage Multiplier",
-          "Damage over Time Multiplier",
-          "Critical Strike Chance",
-          "Attack Speed"
-        ],
-        "greater_affixes": [
-          "Vulnerable Damage Multiplier"
-        ],
-        "temper": [
-          "Offensive: Damage over Time"
-        ],
-        "masterwork": "Vulnerable Damage Multiplier",
-        "socket": "Grand Diamond"
-      },
-      {
-        "slot": "Ring 2",
-        "item": "Aspect of Malice",
-        "rarity": "Legendary",
-        "power": "Extra damage against Vulnerable enemies, which the set and Shadow Clone keep up.",
-        "affixes": [
-          "Vulnerable Damage Multiplier",
-          "Poison Damage Multiplier",
-          "Critical Strike Chance",
-          "Attack Speed"
-        ],
-        "greater_affixes": [
-          "Vulnerable Damage Multiplier"
-        ],
-        "temper": [
-          "Offensive: Damage over Time"
-        ],
-        "masterwork": "Vulnerable Damage Multiplier",
-        "socket": "Grand Diamond"
-      },
-      {
-        "slot": "Weapon 1",
-        "item": "Etna's Lost Dagger",
-        "rarity": "Unique",
-        "power": "After dealing two different elemental damage types: more Imbuement potency and Non-Physical damage.",
-        "affixes": [
-          "Damage over Time Multiplier",
-          "Dexterity",
-          "Weapon Damage",
-          "Maximum Life"
-        ],
-        "greater_affixes": [
-          "Damage over Time Multiplier"
-        ],
-        "temper": [
-          "Elemental Surge: Poison",
-          "Offensive: Damage over Time"
-        ],
-        "masterwork": "Damage over Time Multiplier",
-        "socket": "Grand Emerald"
-      },
-      {
-        "slot": "Weapon 2",
-        "item": "Asheara's Khanjar",
-        "rarity": "Unique",
-        "power": "Second unique dagger that stacks Imbuement damage with Etna's.",
-        "affixes": [
-          "Poison Damage Multiplier",
-          "Dexterity",
-          "Weapon Damage",
-          "Maximum Life"
-        ],
-        "greater_affixes": [
-          "Poison Damage Multiplier"
-        ],
-        "temper": [
-          "Offensive: Damage over Time"
-        ],
-        "masterwork": "Poison Damage Multiplier",
-        "socket": "Grand Emerald"
-      },
-      {
-        "slot": "Ranged",
-        "item": "Aspect of Channeling",
-        "rarity": "Legendary",
-        "power": "50-70% more damage while channeling. The crossbow never attacks, so its weapon damage does not matter.",
-        "affixes": [
-          "Critical Strike Damage Multiplier",
-          "Poison Damage Multiplier",
-          "Dexterity",
-          "Maximum Life"
-        ],
-        "greater_affixes": [
-          "Critical Strike Damage Multiplier"
-        ],
-        "temper": [
-          "Offensive: Damage over Time"
-        ],
-        "masterwork": "Critical Strike Damage Multiplier",
-        "socket": "2x Grand Emerald"
+        "power": "You have +50% increased Crowd Control Duration. While enemies are Unstoppable, you deal \u00d750% increased damage to them."
       }
     ],
     "aspects": [
       {
         "name": "Aspect of Channeling",
-        "slot": "Ranged Weapon",
-        "why": "Large multiplier that is active 100% of the time on a channel build."
+        "slot": "Amulet",
+        "why": "While channeling a Skill, all damage is increased by \u00d770%. Model gain: +45% Overall."
       },
       {
-        "name": "Aspect of Imitated Imbuement",
-        "slot": "Ring 1 (or Gloves)",
-        "why": "Makes both clones apply your Imbuements and adds Non-Physical damage after each Imbuement cast."
+        "name": "Aspect of Encircling Blades",
+        "slot": "Any",
+        "why": "Cutthroat Skills deal \u00d755% increased damage. This bonus increases to \u00d770% against Injured enemies. Model gain: +31% Overall."
       },
       {
-        "name": "Aspect of Corruption",
-        "slot": "Amulet (Horadric)",
-        "why": "Imbuement potency, multiplied again by Spellbound Steel's +200%."
+        "name": "Breakneck Bandit's Aspect",
+        "slot": "Any",
+        "why": "Lucky Hit: Cutthroat Skills have up to a 50% chance to Execute enemies.\n\nCutthroat Skills deal \u00d755% increased damage. Model gain: +31% Overall."
       },
       {
-        "name": "Aspect of Malice",
-        "slot": "Ring 2",
-        "why": "Vulnerable is permanent thanks to Shadow Clone and the set, so this is always active."
+        "name": "Aspect of Stolen Vigor",
+        "slot": "Any",
+        "why": "Weakening or Crowd Controlling enemies increases your Cutthroat Skill damage by \u00d760% for 6 seconds. Model gain: +20% Overall."
+      },
+      {
+        "name": "Exploiter's Aspect",
+        "slot": "Any",
+        "why": "You have +50% increased Crowd Control Duration. While enemies are Unstoppable, you deal \u00d750% increased damage to them. Model gain: +17% Overall."
       },
       {
         "name": "Aspect of Debilitating Toxins",
-        "slot": "Chest",
-        "why": "Up to 30% Damage Reduction while enemies are poisoned, which they always are."
-      },
-      {
-        "name": "Aspect of Disobedience",
-        "slot": "Boots",
-        "why": "Armor stacks from constant hits, solving the Armor cap without tempers."
+        "slot": "Any",
+        "why": "You gain 35% Damage Reduction, and Poisoned enemies deal 15% less damage to you. Model gain: +16% Overall."
       }
     ],
     "uniques": [
       {
-        "name": "Etna's Lost Dagger",
-        "slot": "Weapon 1",
-        "priority": "BiS",
-        "why": "The top unique for every Imbuement Rogue in Season 16. Farm from the Harbinger of Hatred."
-      },
-      {
-        "name": "Cowl of the Nameless",
-        "slot": "Helm",
-        "priority": "BiS",
-        "why": "Extra explosions on Imbued hits; the biggest AoE upgrade."
-      },
-      {
-        "name": "Asheara's Khanjar",
-        "slot": "Weapon 2",
-        "priority": "BiS",
-        "why": "Second dagger multiplier; farm from Astaroth."
-      },
-      {
-        "name": "Shrouded Gift",
-        "slot": "Pants",
-        "priority": "BiS",
-        "why": "Stealth-triggered bonus that Concealment keeps active."
-      },
-      {
         "name": "Fist of the Iron Rose",
         "slot": "Gloves",
-        "priority": "Alt",
-        "why": "Upgrade over an aspect on gloves once found; skip if it means losing Imitated Imbuement."
+        "priority": "BiS",
+        "why": "Damaging a Close enemy with Marksman or Cutthroat Skills each grant a +15% Attack Speed bonus for 8 seconds.\n\nWhile both Attack Speed bonuses are active, you deal \u00d760% increased damage to Close enemies. Model gain: +33% Overall."
       },
       {
-        "name": "Death's Pavane",
-        "slot": "Pants",
-        "priority": "Alt",
-        "why": "Direct Dance of Knives damage; swap in over Shrouded Gift for bossing."
-      },
-      {
-        "name": "Ring of Starless Skies",
-        "slot": "Ring",
+        "name": "The Grandfather",
+        "slot": "Weapon (2H)",
         "priority": "Mythic",
-        "why": "Resource Cost Reduction solves Energy for good; optional luxury."
-      }
-    ],
-    "extra_slots": [
-      {
-        "slot": "Talisman (Seal)",
-        "item": "Seal of the Diamond Mind (endgame) / Ancestral Horadric Seal (midgame)",
-        "note": "The seal holds the charms; Diamond Mind once both sets are complete."
+        "why": "Increases your Critical Strike Damage by \u00d7120%. Model gain: +41% Overall."
       },
       {
-        "slot": "Charms 1-5",
-        "item": "Berú, Fer, Linta, Mlor and Phoba of Spellbound Steel",
-        "note": "5-piece set: every Imbuement upgrade, +200% Imbuement potency, Inner Sight, +40% Maximum Life (3-piece). Rush it first."
+        "name": "Rustbitten Dirk",
+        "slot": "Weapon",
+        "priority": "BiS",
+        "why": "Deal \u00d7120% increased damage to isolated enemies. Model gain: +29% Overall."
       },
       {
-        "slot": "Charm 6 / Horadric",
-        "item": "Phoba of the Sightless",
-        "note": "Second set through Horadric jewelry: permanent extra Shadow Clone. Prioritize the Spellbound Steel 5-piece before this."
+        "name": "Condemnation",
+        "slot": "Weapon",
+        "priority": "BiS",
+        "why": "Your Core Skills deal \u00d760% increased damage for # seconds when Consuming 3 Combo Points. Casting Basic Skills always generates 3 Combo Points.\n\nGenerating Combo Points allows you to generate the same amount of Combo Points for # |4second:seconds; when you spend them. Model gain: +20% Overall."
       },
       {
-        "slot": "Charm affixes",
-        "item": "Ranks to Cutthroat / Imbuement skills",
-        "note": "Balance Imbuement ranks and Core (Dance of Knives) ranks; add a different resistance on each charm to cover all six."
+        "name": "Stone of Jordan",
+        "slot": "Ring",
+        "priority": "BiS",
+        "why": "Your Resistances are each equal to your highest, and you deal # more damage of that Element. Model gain: +15% Overall."
       }
     ]
   },
   "stats": {
     "priority": [
       {
-        "stat": "Vulnerable Damage Multiplier",
-        "why": "Mobalytics' top offensive stat: enemies are Vulnerable all the time through Shadow Clone and the set."
+        "stat": "Vulnerable Damage",
+        "why": "+6% Overall score per typical roll in the model."
       },
       {
-        "stat": "Damage over Time Multiplier",
-        "why": "Poison Imbuement damage is DoT; ties with Vulnerable."
+        "stat": "Damage (additive)",
+        "why": "+4% Overall score per typical roll in the model."
       },
       {
-        "stat": "Poison / All Damage Multiplier",
-        "why": "Direct multiplier on the main damage type."
-      },
-      {
-        "stat": "Skill Ranks (Imbuement and Core)",
-        "why": "Ranks raise both Dance of Knives and Poison Imbuement; keep them balanced."
-      },
-      {
-        "stat": "Attack Speed",
-        "why": "Raises Dance of Knives damage (not the knife rate)."
-      },
-      {
-        "stat": "Dexterity",
-        "why": "Main stat; additive damage and crit."
+        "stat": "Critical Strike Chance",
+        "why": "+4% Overall score per typical roll in the model."
       },
       {
         "stat": "Maximum Life",
-        "why": "Top defensive stat, then Armor, then All Resistances."
-      }
-    ],
-    "breakpoints": [
-      {
-        "stat": "Resistances",
-        "target": "70% (capped) in Torment",
-        "note": "Torment lowers resistances; cover each element across charms, gems and tempers."
+        "why": "+4% Overall score per typical roll in the model."
       },
       {
-        "stat": "Armor",
-        "target": "Capped",
-        "note": "{l:Aspect of Disobedience} stacks get you there in combat."
+        "stat": "Attack Speed",
+        "why": "+4% Overall score per typical roll in the model."
+      },
+      {
+        "stat": "Critical Strike Damage",
+        "why": "+3% Overall score per typical roll in the model."
+      },
+      {
+        "stat": "Damage Reduction",
+        "why": "+2% Overall score per typical roll in the model."
       },
       {
         "stat": "Movement Speed",
-        "target": "As high as boots allow",
-        "note": "Spinning is movement; speed is clear speed."
-      },
-      {
-        "stat": "Energy",
-        "target": "No starvation",
-        "note": "If you run dry, take Dance of Knives: Energy Cost Reduction or stay on Inner Sight."
+        "why": "+1% Overall score per typical roll in the model."
       }
     ],
     "tempering": [
       {
-        "slot": "Weapons",
-        "manual": "Elemental Surge / Offensive",
-        "affix": "Chance to deal Poison damage (guarantees Etna's second element), then Damage over Time"
+        "slot": "Weapon / Gloves / Rings",
+        "manual": "Damage Generic LuckHit Vulnerable",
+        "affix": "Damage Generic LuckHit Vulnerable"
       },
       {
-        "slot": "Ranged",
-        "manual": "Offensive",
-        "affix": "Damage over Time"
+        "slot": "Weapon / Gloves / Rings",
+        "manual": "Damage Generic LuckHit Vulnerable BarbRogue",
+        "affix": "Damage Generic LuckHit Vulnerable BarbRogue"
       },
       {
-        "slot": "Helm / Chest / Pants",
-        "manual": "Defensive",
-        "affix": "Maximum Life"
+        "slot": "Weapon / Gloves / Rings",
+        "manual": "Damage Generic to Vulnerable",
+        "affix": "Damage Generic to Vulnerable"
       },
       {
-        "slot": "Gloves / Rings",
-        "manual": "Offensive",
-        "affix": "Damage over Time"
+        "slot": "Weapon / Gloves / Rings",
+        "manual": "CritChance Rogue Tag Cutthroat",
+        "affix": "CritChance Rogue Tag Cutthroat"
       },
       {
-        "slot": "Boots",
-        "manual": "Mobility",
-        "affix": "Movement Speed"
+        "slot": "Weapon / Gloves / Rings",
+        "manual": "Generic CritChance",
+        "affix": "Generic CritChance"
       },
       {
-        "slot": "Amulet",
-        "manual": "Resource",
-        "affix": "Cooldown Reduction"
+        "slot": "Weapon / Gloves / Rings",
+        "manual": "Generic CritChance BarbRogue",
+        "affix": "Generic CritChance BarbRogue"
       }
     ],
-    "masterworking": "Crit the Imbuement-rank affix on the helm and the Damage over Time / Poison multipliers on weapons; Vulnerable Damage on rings; Maximum Life on chest and boots. Capstone bonuses unlock at 25% quality and can be rerolled.",
-    "gems": [
-      {
-        "slot": "Weapons",
-        "gem": "Grand Emerald",
-        "why": "Dexterity / crit damage scaling for a Dexterity class."
-      },
-      {
-        "slot": "Armor",
-        "gem": "Grand Emerald",
-        "why": "Dexterity."
-      },
-      {
-        "slot": "Jewelry",
-        "gem": "Grand Diamond",
-        "why": "Resistance to All Elements; swap one for a single resistance if a charm leaves a gap."
-      }
-    ]
+    "masterworking": "Crit the affix at the top of Stat Priority on each piece first; the model ranks them by marginal gain."
   },
   "seasonal": {
     "system_name": "Season of Tyrael's Gambit",
-    "summary": "Season 16 adds **Horadric Items** (legendaries that interact with Talisman sets), **Tyrael's Boons** (a 132-point seasonal War Plans tree) and **War Plans Tactics** (respec with Marks of Wisdom). For Dance of Knives the Horadric Items are the power spike: they let you run {l:Spellbound Steel} and {l:Phoba of the Sightless} at the same time.",
+    "summary": "The engine does not score seasonal powers, so this page is a recommendation, not a computed result. For {s:Dance of Knives}, favour Tyrael's Boons that add damage multipliers, Lucky Hit or Critical Strike value, and use Horadric items to fill Talisman charm slots while you farm the uniques below.",
     "sections": [
       {
-        "title": "Horadric Items",
-        "intro": "Horadric jewelry adds one set piece; Horadric armor and weapons bring a set bonus (d4guides).",
-        "items": [
-          {
-            "name": "Step 1: Spellbound Steel 5",
-            "detail": "Complete the five Spellbound Steel charms first. Maxroll is explicit: prioritize this 5-piece before anything else."
-          },
-          {
-            "name": "Step 2: Horadric jewelry",
-            "detail": "Midgame: make the amulet and both rings Horadric to free a charm slot and add {l:Phoba of the Sightless}."
-          },
-          {
-            "name": "Step 3: Endgame Horadric slots",
-            "detail": "Later move the Horadric rolls to chest, crossbow and jewelry (d4guides' endgame layout) and swap to Seal of the Diamond Mind for two full 5-piece bonuses."
-          }
-        ]
-      },
-      {
         "title": "Tyrael's Boons",
-        "intro": "Four paths of 33 points each; you pick one of two branches per path. Respec costs 5,000,000 Gold per point on the PTR, so plan ahead.",
+        "intro": "Four paths of 33 points. Hand-picked, unscored.",
         "items": [
           {
-            "name": "Scent of Gold (leveling)",
-            "detail": "Gold, experience and Legendary chance. Start here."
-          },
-          {
-            "name": "Curious Addition (early gearing)",
-            "detail": "Better Purveyor of Curiosities value; gamble for the Etna's / Asheara's slot types."
-          },
-          {
-            "name": "Merchant of Mystery (resource gearing)",
-            "detail": "Master Mercer sells Archetype Caches for Forgotten Souls on Torment."
-          },
-          {
-            "name": "Trash for Treasure (endgame crafting)",
-            "detail": "Cheaper transmutes, more Obducite and the Greater Temper recipe to push tempers to Greater Affixes."
+            "name": "Scent of Gold, then a damage path",
+            "detail": "Take experience and Legendary chance while leveling, then move points into damage or crit boons at endgame."
           }
         ]
       },
       {
-        "title": "Seasonal Ranks",
+        "title": "Horadric Items",
+        "intro": "Season 16 legendaries tied to Talisman sets.",
         "items": [
           {
-            "name": "Skill and Paragon points",
-            "detail": "Up to 11 Skill Points and 42 Paragon Points from Seasonal Ranks (Maxroll)."
+            "name": "Horadric Transmutation",
+            "detail": "Use it to fill charm slots with whatever set bonus does not conflict with your aspects. Check slot count in game."
           }
         ]
       }
-    ]
-  },
-  "systems": {
-    "runes": [
-      {
-        "name": "Igni + Vex",
-        "recipe": "Ritual: Igni / Invocation: Vex",
-        "note": "Maxroll's Season 16 pick: grants ranks to Dance of Knives and Poison Imbuement for a large damage bonus. Chest."
-      },
-      {
-        "name": "Bac + Que",
-        "recipe": "Ritual: Bac / Invocation: Que",
-        "note": "Defensive/utility pair from Maxroll's list. Pants."
-      }
-    ],
-    "mercenary": {
-      "hired": "Raheir (Ground Slam, Raheir's Aegis, Bastion, Inspiration)",
-      "reinforcement": "Subo (map reveal) or Aldkin (Field of Languish)",
-      "notes": "Raheir's Bastion covers you through Shadow Clone windows. Sources differ on reinforcement; Subo is the farming pick, Aldkin the pushing pick."
-    },
-    "consumables": [
-      "Elixir of Advantage / Fortitude for pushing",
-      "Incense with Maximum Life or Armor"
     ]
   },
   "variants": [
     {
-      "name": "Shadow Imbuement Speedfarm",
+      "name": "Speedfarming pivot",
       "purpose": "Speedfarming",
       "swaps": [
-        "{s:Shadow Imbuement} (Endemic, Vulnerable, Overpower) replaces {s:Poison Imbuement}; Endemic resets it on kills",
-        "{u:Assassin's Stride} boots and {u:Sea Lord's Fine Gloves} (d4guides / d4builds S16)",
-        "Way of the Blurring Blade set alongside Spellbound Steel",
-        "Glyphs: Infusion instead of Tracker, Assassin instead of Bane"
+        "Swap {l:Aspect of Debilitating Toxins} for {l:Aspect of Malice}",
+        "Add {l:Frostbitten Aspect}",
+        "Swap {u:The Grandfather} for {u:Cassia's Grace}",
+        "Swap {u:Rustbitten Dirk} for {u:Heir of Perdition}",
+        "Drop {u:Stone of Jordan}"
       ]
     },
     {
-      "name": "Pit Push",
-      "purpose": "Endgame Push",
-      "swaps": [
-        "Legacy of the Sightless as the second 5-piece for more toughness (d4guides)",
-        "{m:Ring of Starless Skies} for Resource Cost Reduction",
-        "Raheir + Aldkin mercenaries",
-        "Elixirs and Incense for Life and Armor"
-      ]
-    },
-    {
-      "name": "Boss Killer",
+      "name": "Bossing pivot",
       "purpose": "Bossing",
       "swaps": [
-        "{u:Death's Pavane} over {u:Shrouded Gift}",
-        "Dance of Knives: Energy Cost Reduction over Slow and Movement Speed",
-        "Hold Shadow Clone for damage windows"
+        "Drop {l:Aspect of Debilitating Toxins}",
+        "Swap {u:The Grandfather} for {u:Cassia's Grace}",
+        "Add {u:Heir of Perdition}"
+      ]
+    },
+    {
+      "name": "Pushing pivot",
+      "purpose": "Pushing",
+      "swaps": [
+        "Swap {l:Exploiter's Aspect} for {l:Cheat's Aspect}",
+        "Add {l:Aspect of Malice}",
+        "Swap {u:The Grandfather} for {u:Cassia's Grace}",
+        "Swap {u:Rustbitten Dirk} for {u:Shroud of False Death}",
+        "Drop {u:Stone of Jordan}"
       ]
     }
   ],
   "tooltips": {
     "Dance of Knives": {
-      "kind": "Skill · Core (Cutthroat)",
-      "text": "Channel to spin and throw knives at nearby enemies while moving. Every knife carries your active Imbuements."
-    },
-    "Poison Imbuement": {
-      "kind": "Skill · Imbuement",
-      "text": "Imbues your next attacks with Poison. The main Imbuement you cast yourself; its Cooldown upgrade lets it reset while spinning."
-    },
-    "Cold Imbuement": {
-      "kind": "Skill · Imbuement",
-      "text": "Granted by Spellbound Steel. Chills and Freezes; Buffered Battery adds a Barrier."
-    },
-    "Shadow Imbuement": {
-      "kind": "Skill · Imbuement",
-      "text": "Granted by Spellbound Steel (main skill in the Shadow variant). Imbued enemies explode for Shadow damage."
-    },
-    "Dark Shroud": {
-      "kind": "Skill · Subterfuge",
-      "text": "Shadows that each grant Damage Reduction; your main defensive layer."
-    },
-    "Concealment": {
-      "kind": "Skill · Subterfuge",
-      "text": "Enter Stealth. Refills Energy and triggers Shrouded Gift."
+      "kind": "Skill \u00b7 Core",
+      "text": "Channel to launch knives at surrounding enemies with each knife dealing # damage. Attack Speed increases damage done rather than number of knives thrown."
     },
     "Dash": {
-      "kind": "Skill · Agility",
-      "text": "Dash forward. Primer buffs the next hit, Weaken lowers enemy damage."
+      "kind": "Skill \u00b7 Agility",
+      "text": "Dash forward and slash enemies for # damage. Any enemies hit are Slowed by 30% for # seconds."
     },
-    "Shadow Clone": {
-      "kind": "Skill · Ultimate",
-      "text": "Summons a clone that mimics your attacks, including Imbuements with Aspect of Imitated Imbuement. Weakens and makes enemies Vulnerable."
+    "Rain of Arrows": {
+      "kind": "Skill \u00b7 Ultimate",
+      "text": "Arrows rain down over a large area dealing # damage and Immobilizing enemies for 3 seconds."
     },
-    "Spellbound Steel": {
-      "kind": "Talisman set (5)",
-      "text": "Grants every Imbuement upgrade at +200% potency plus Inner Sight procs. 3.3.0: 3-piece now gives +40% Maximum Life and 10% healing per second."
+    "Star Shards": {
+      "kind": "Modifier \u00b7 Dance of Knives",
+      "text": "Knives have a 50% chance to shatter into 6 shards of metal on hit, dealing # damage.  Dance of Knives becomes a Marksman Skill."
     },
-    "Phoba of the Sightless": {
-      "kind": "Charm · Legacy of the Sightless",
-      "text": "Through a Horadric item: a permanent extra Shadow Clone. Add after Spellbound Steel 5."
+    "Lucky Hit": {
+      "kind": "Modifier \u00b7 Dance of Knives",
+      "text": "Dance of Knives gains \u00d720% increased Lucky Hit Chance."
     },
-    "Etna's Lost Dagger": {
-      "kind": "Unique · Dagger",
-      "text": "Dealing two elemental damage types grants Imbuement potency and Non-Physical damage. Poison + Cold from the set triggers it."
-    },
-    "Asheara's Khanjar": {
-      "kind": "Unique · Dagger",
-      "text": "Second unique dagger; stacks Imbuement damage with Etna's. Drops from Astaroth."
-    },
-    "Cowl of the Nameless": {
-      "kind": "Unique · Helm",
-      "text": "Imbued hits trigger large extra explosions."
-    },
-    "Shrouded Gift": {
-      "kind": "Unique · Pants",
-      "text": "Grants a bonus when you enter Stealth; Concealment keeps it active."
-    },
-    "Fist of the Iron Rose": {
-      "kind": "Unique · Gloves",
-      "text": "Glove unique picked by Mobalytics and d4builds for Imbuement Dance of Knives. Verify its 3.3.0 roll in-game."
-    },
-    "Death's Pavane": {
-      "kind": "Unique · Pants",
-      "text": "Boosts Dance of Knives damage directly; the boss swap for Shrouded Gift."
-    },
-    "Assassin's Stride": {
-      "kind": "Unique · Boots",
-      "text": "Large damage multiplier for the Shadow Imbuement variant."
-    },
-    "Sea Lord's Fine Gloves": {
-      "kind": "Unique · Gloves",
-      "text": "Shadow variant gloves (d4guides Season 16)."
-    },
-    "Ring of Starless Skies": {
-      "kind": "Mythic · Ring",
-      "text": "Large Resource Cost Reduction; ends Energy problems."
+    "Pierce and Size": {
+      "kind": "Modifier \u00b7 Dance of Knives",
+      "text": "Dance of Knives' knives has a 33% chance to pierce and grenades' explosion area is increased by +25%."
     },
     "Aspect of Channeling": {
-      "kind": "Aspect · Offensive",
-      "text": "50-70% more damage while channeling."
+      "kind": "Aspect \u00b7 Offensive",
+      "text": "While channeling a Skill, all damage is increased by \u00d770%."
     },
-    "Aspect of Imitated Imbuement": {
-      "kind": "Aspect · Offensive",
-      "text": "Clones mimic your Imbuements; casting an Imbuement adds 40-60% Non-Physical damage for 9 seconds."
+    "Aspect of Encircling Blades": {
+      "kind": "Aspect \u00b7 Offensive",
+      "text": "Cutthroat Skills deal \u00d755% increased damage. This bonus increases to \u00d770% against Injured enemies."
     },
-    "Aspect of Corruption": {
-      "kind": "Aspect · Offensive",
-      "text": "Raises Imbuement potency, which Spellbound Steel multiplies."
+    "Breakneck Bandit's Aspect": {
+      "kind": "Aspect \u00b7 Offensive",
+      "text": "Lucky Hit: Cutthroat Skills have up to a 50% chance to Execute enemies.  Cutthroat Skills deal \u00d755% increased damage."
     },
-    "Aspect of Malice": {
-      "kind": "Aspect · Offensive",
-      "text": "Extra damage against Vulnerable enemies."
+    "Aspect of Stolen Vigor": {
+      "kind": "Aspect \u00b7 Offensive",
+      "text": "Weakening or Crowd Controlling enemies increases your Cutthroat Skill damage by \u00d760% for 6 seconds."
+    },
+    "Exploiter's Aspect": {
+      "kind": "Aspect \u00b7 Utility",
+      "text": "You have +50% increased Crowd Control Duration. While enemies are Unstoppable, you deal \u00d750% increased damage to them."
     },
     "Aspect of Debilitating Toxins": {
-      "kind": "Aspect · Defensive",
-      "text": "Poisoned enemies deal 20-30% less damage to you."
+      "kind": "Aspect \u00b7 Defensive",
+      "text": "You gain 35% Damage Reduction, and Poisoned enemies deal 15% less damage to you."
     },
-    "Aspect of Disobedience": {
-      "kind": "Aspect · Defensive",
-      "text": "Gain Armor on each hit, stacking to a cap."
+    "Fist of the Iron Rose": {
+      "kind": "Unique \u00b7 Gloves",
+      "text": "Damaging a Close enemy with Marksman or Cutthroat Skills each grant a +15% Attack Speed bonus for 8 seconds.  While both Attack Speed bonuses are active, you deal \u00d760% increased damage to Close enemies."
     },
-    "Versatility": {
+    "The Grandfather": {
+      "kind": "Mythic \u00b7 Weapon (2H)",
+      "text": "Increases your Critical Strike Damage by \u00d7120%."
+    },
+    "Rustbitten Dirk": {
+      "kind": "Unique \u00b7 Weapon",
+      "text": "Deal \u00d7120% increased damage to isolated enemies."
+    },
+    "Condemnation": {
+      "kind": "Unique \u00b7 Weapon",
+      "text": "Your Core Skills deal \u00d760% increased damage for # seconds when Consuming 3 Combo Points. Casting Basic Skills always generates 3 Combo Points.  Generating Combo Points allows you to generate the same amount of Combo Points for # |4second:seconds; when you spend them."
+    },
+    "Stone of Jordan": {
+      "kind": "Unique \u00b7 Ring",
+      "text": "Your Resistances are each equal to your highest, and you deal # more damage of that Element."
+    },
+    "Leyrana's Instinct": {
+      "kind": "Paragon legendary node",
+      "text": "Your Core Skills deal \u00d760% increased damage. When Inner Sight's gauge becomes full, you gain +100% Dodge Chance for # seconds."
+    },
+    "Cheap Shot": {
+      "kind": "Paragon legendary node",
+      "text": "You deal \u00d750% increased damage, doubled against Crowd Controlled enemies."
+    },
+    "Tricks of the Trade": {
+      "kind": "Paragon legendary node",
+      "text": "Enemies damaged by your Marksman, Cutthroat, Mobility, or Trap Skills take \u00d720% increased damage each while in combat."
+    },
+    "Eldritch Bounty": {
+      "kind": "Paragon legendary node",
+      "text": "You gain \u00d725% Resistance to All Elements. You gain \u00d760% increased Poison, Shadow, and Cold damage."
+    },
+    "Headhunter": {
       "kind": "Glyph",
-      "text": "Top Season 16 Rogue glyph; level first."
+      "text": "You deal \u00d718% increased damage to Elites."
     },
-    "Bane": {
-      "kind": "Glyph",
-      "text": "Boosts Poison damage."
+    "Aspect of Malice": {
+      "kind": "Variant pick",
+      "text": "You deal \u00d755% increased damage to Vulnerable enemies, and \u00d720% increased damage to Knocked Down enemies."
     },
-    "Efficacy": {
-      "kind": "Glyph",
-      "text": "Scales Imbuement damage."
+    "Frostbitten Aspect": {
+      "kind": "Variant pick",
+      "text": "Enemies hit by your Stun Grenades have a chance equal to your Critical Strike Chance to be Frozen for 2 seconds. \n\nYou deal \u00d775% increased Critical Strike Damage against Frozen or Stunned enemies."
     },
-    "Canny": {
-      "kind": "Glyph",
-      "text": "Dexterity-scaling damage glyph."
+    "Cassia's Grace": {
+      "kind": "Variant pick",
+      "text": "Your Arrow Storms last 2 seconds shorter, deal \u00d790% increased damage, and, when created, have a 50% chance to create an additional Arrow Storm on a nearby target."
     },
-    "Tracker": {
-      "kind": "Glyph",
-      "text": "Damage over Time glyph for Poison."
+    "Heir of Perdition": {
+      "kind": "Variant pick",
+      "text": "Succumb to hatred and earn Mother's Favor. Slaughtering enemies briefly steals +15% Critical Strike Chance from surrounding allies with Mother's Favor.\nMother's Favor always grants you \u00d715% increased damage."
     },
-    "Igni": {
-      "kind": "Rune · Ritual",
-      "text": "Pairs with Vex for skill ranks to Dance of Knives and Poison Imbuement (Maxroll)."
+    "Cheat's Aspect": {
+      "kind": "Variant pick",
+      "text": "You gain +20% Damage Reduction and +10% increased Movement Speed. \nThese bonuses are doubled while below 50% Maximum Life."
     },
-    "Vex": {
-      "kind": "Rune · Invocation",
-      "text": "Invocation half of the Igni + Vex pair."
+    "Shroud of False Death": {
+      "kind": "Variant pick",
+      "text": "When you would be dealt fatal damage, instead you Heal to full Life, gain a Barrier for 100% of your Maximum Life for 3 seconds, and Knock Back Close enemies. This power is disabled once used until you return to town."
     }
   },
   "sources": [
     {
-      "title": "Maxroll: Dance of Knives Rogue Endgame Guide (Season 16)",
-      "url": "https://maxroll.gg/d4/build-guides/dance-of-knives-rogue-guide",
-      "accessed": "2026-11-30",
-      "note": "Search snippets only; page could not be fetched"
+      "title": "DiabloTools/d4data (Diablo IV game data)",
+      "url": "https://github.com/DiabloTools/d4data",
+      "accessed": "2026-12-01",
+      "note": "Skills, aspects, uniques, tempers, glyphs, Paragon nodes"
     },
     {
-      "title": "Mobalytics: Dance of Knives Rogue Endgame Build Guide (M1PY)",
-      "url": "https://mobalytics.gg/diablo-4/builds/rogue-dance-of-knives",
-      "accessed": "2026-11-30",
-      "note": "Affix and glyph priority from Season 16 snippets"
+      "title": "Sanctuary Architect theorycraft engine",
+      "url": "https://github.com/CaustiSyn/Sanctuary-Architect/tree/Sanctuary-Architect/tools/theorycraft",
+      "accessed": "2026-12-01",
+      "note": "Damage model and build search"
     },
     {
-      "title": "d4guides: Dance of Knives Endgame Rogue Build (Season 16)",
-      "url": "https://d4guides.gg/en/build/rogue-dance-of-knives",
-      "accessed": "2026-11-30"
+      "title": "https://d4guides.gg/en/news/diablo-4-season-of-tyrael-s-gambit-season-16-starts-december-1",
+      "url": "https://d4guides.gg/en/news/diablo-4-season-of-tyrael-s-gambit-season-16-starts-december-1",
+      "accessed": "2026-12-01"
     },
     {
-      "title": "Odealo: [S16] Dance of Knives Rogue Build",
-      "url": "https://odealo.com/articles/dance-of-knives-rogue-build-for-diablo-4",
-      "accessed": "2026-11-30"
-    },
-    {
-      "title": "d4builds: Dance of Knives Rogue Endgame (S16 variants)",
-      "url": "https://d4builds.gg/builds/dance-of-knives-rogue-endgame/",
-      "accessed": "2026-11-30"
-    },
-    {
-      "title": "Icy Veins: Dance of Knives Rogue Build (Season 15)",
-      "url": "https://icy-veins.com/d4/guides/dance-of-knives-rogue-build",
-      "accessed": "2026-11-30",
-      "note": "Aspect values and channel behaviour"
-    },
-    {
-      "title": "d4guides: Season 16 PTR systems and class changes",
-      "url": "https://d4guides.gg/en/news/diablo-4-season-16-ptr-tyrael-s-boons-horadric-items-and-class-changes",
-      "accessed": "2026-11-30"
-    },
-    {
-      "title": "MMOSO: Tyrael's Boons path guide",
-      "url": "https://www.mmoso.com/news/diablo-4-tyraels-boons-guide",
-      "accessed": "2026-11-30"
+      "title": "https://www.duskforge.gg/d4/guides/seasons/next-season",
+      "url": "https://www.duskforge.gg/d4/guides/seasons/next-season",
+      "accessed": "2026-12-01"
     }
   ],
   "confidence_notes": [
-    "**Pre-launch.** Season 16 starts December 1, 2026. Built from Season 16 guide pages updated 0-1 days ago plus 3.3.0 PTR notes; re-verify after launch.",
-    "Maxroll and Mobalytics were only readable through search snippets. They back the core (Poison Imbuement, Star Shards + Pierce and Size, Spellbound Steel 5 first, Phoba of the Sightless, Etna's, Asheara's, Cowl, Shrouded Gift, Igni + Vex, glyph and affix priority). Per-slot aspects for chest, boots and Ring 2 come from d4guides, Odealo and d4builds, which differ from each other.",
-    "d4guides' Season 16 S-tier version runs Shadow Imbuement instead of Poison; it is listed as a variant here.",
-    "Fist of the Iron Rose and Asheara's Khanjar powers are described from how guides use them, not from their tooltips.",
-    "Spellbound Steel's 3-piece Season 16 bonus is reported both as '+40% Life when drinking a potion' (PTR notes) and as a permanent +40% Life with healing (d4guides). Check in-game.",
-    "Skill modifier picks come from Odealo and d4guides; the exact point-by-point spend beyond ranks is in the planners.",
-    "Paragon routes are computed (shortest connection to each legendary node, glyph socket and the rare nodes in glyph range), not copied from a creator's planner. Board layouts are Blizzard game data via d4data.",
-    "Glyph-to-board assignment follows the Season 15 layout (allthings.how); Season 16 sources agree on the five glyphs and the leveling order but not on which board each sits on."
+    "Engine game data is patch 3.2.4, not the 3.3.0 launch build; Spellbound Steel, Horadric and clone changes in 3.3.0 are not in the numbers.",
+    "Seasonal powers are hand-recommended and unscored.",
+    "Star Shards AoE value is not modelled.",
+    "AI-crafted: picks and grades come from the Sanctuary Architect theorycraft engine (engine 1.0, assumptions 2026.11.30), not from a published guide.",
+    "Grades compare this build with the best of every build the engine searched for this class and the class's meta guides in the app; they are relative, not in-game DPS.",
+    "Conditional bonuses (while Healthy, against Elites, after casting...) use the uptimes in data/theorycraft/assumptions.json; real uptime depends on play.",
+    "Values the game computes server-side (shown as # in tooltips, e.g. glyph powers and temper rolls) use typical defaults.",
+    "The skill tree modifiers, seasonal powers and class mechanic choices beyond the main skill are not fully modelled; check them in game.",
+    "Against the meta main skill optimised by the same engine, this build scores 0.69x to 0.73x across the four vectors. That is within the model's margin of error.",
+    "Novelty: 67% of the main skill, aspects and uniques are not used by any meta guide for this class in the app.",
+    "Paragon routes are computed (shortest connection to each legendary node, glyph socket and the rare nodes in glyph range), not copied from a creator's planner. Board layouts are Blizzard game data via d4data."
   ]
 }

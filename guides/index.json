@@ -218,95 +218,83 @@
       "id": "rogue/dance-of-knives-rogue-leveling",
       "path": "guides/rogue/dance-of-knives-rogue-leveling.html",
       "class": "Rogue",
-      "build_name": "Dance of Knives Rogue Leveling",
-      "archetype": "Spin-to-Win / Poison Imbuement",
+      "build_name": "Dance of Knives Rogue Leveling (AI theorycraft)",
+      "archetype": "AI-crafted · Dance of Knives",
       "purpose": "Leveling",
       "types": [
-        "Leveling",
-        "Speedfarming"
+        "Leveling"
       ],
-      "tier": "S",
+      "tier": "B+",
       "grades": {
-        "speedfarming": "S",
-        "bossing": "B",
-        "pushing": "B",
-        "overall": "S"
+        "speedfarming": "A",
+        "bossing": "B+",
+        "pushing": "B+",
+        "overall": "B+"
       },
       "season": "Season 16: Season of Tyrael's Gambit",
       "season_number": 16,
-      "patch": "3.3.0 (pre-launch)",
-      "updated": "2026-11-30",
-      "difficulty": "Easy",
-      "budget": "Starter (no uniques required; aspects as Legendaries drop)",
-      "tagline": "The Season 16 starter pick on every list: Dance of Knives from level 3, Star Shards at 15, Inner Sight at 20, and the same bar carries you straight into the endgame guide. **Pre-launch guide:** Season 16 starts December 1; re-verify after launch.",
+      "patch": "3.3.0",
+      "updated": "2026-12-01",
+      "difficulty": "Theorycraft",
+      "budget": "Mythic: The Grandfather",
+      "tagline": "Off-meta Dance of Knives from the theorycraft engine: A for Speedfarming, B+ for bossing and pushing, about 0.7x the engine's best Flurry build.",
       "keywords": [
-        "Blade Shift",
         "Dance of Knives",
         "Dash",
-        "Concealment",
-        "Dark Shroud",
-        "Poison Imbuement",
-        "Etna's Lost Dagger",
-        "Asheara's Khanjar",
-        "Death's Pavane",
-        "Penitent Greaves"
+        "Rain of Arrows",
+        "Fist of the Iron Rose",
+        "The Grandfather",
+        "Rustbitten Dirk",
+        "Condemnation",
+        "Stone of Jordan"
       ],
       "transition_to": "rogue/dance-of-knives-rogue-overall",
       "demo": false,
-      "ai_crafted": false,
-      "version": "Season 16 · 3.3.0 (pre-launch) · 2026-11-30",
-      "submitter": "syncrosys",
-      "submitted_by": "Syncrosys",
-      "updated_by": "Real-Caustic",
-      "updater": "real-caustic"
+      "ai_crafted": true,
+      "version": "Season 16 · 3.3.0 · 2026-12-01",
+      "submitter": "claude",
+      "submitted_by": "Claude"
     },
     {
       "id": "rogue/dance-of-knives-rogue-overall",
       "path": "guides/rogue/dance-of-knives-rogue-overall.html",
       "class": "Rogue",
-      "build_name": "Dance of Knives Rogue",
-      "archetype": "Poison Imbuement / Spellbound Steel",
+      "build_name": "Dance of Knives Rogue (AI theorycraft)",
+      "archetype": "AI-crafted · Dance of Knives",
       "purpose": "Overall",
       "types": [
-        "Overall",
-        "Speedfarming",
-        "Endgame Push"
+        "Overall"
       ],
-      "tier": "S",
+      "tier": "B+",
       "grades": {
-        "speedfarming": "S",
+        "speedfarming": "A",
         "bossing": "B+",
-        "pushing": "A",
-        "overall": "S"
+        "pushing": "B+",
+        "overall": "B+"
       },
       "season": "Season 16: Season of Tyrael's Gambit",
       "season_number": 16,
-      "patch": "3.3.0 (pre-launch)",
-      "updated": "2026-11-30",
-      "difficulty": "Easy",
-      "budget": "Mid (Etna's Lost Dagger + full Spellbound Steel set; no Mythics required)",
-      "tagline": "Hold Dance of Knives, weave Poison Imbuement, and let the Spellbound Steel set fire every Imbuement at once. Season 16 Horadric Items add Phoba of the Sightless for a permanent extra clone. **Pre-launch guide:** Season 16 starts December 1; re-verify after launch.",
+      "patch": "3.3.0",
+      "updated": "2026-12-01",
+      "difficulty": "Theorycraft",
+      "budget": "Mythic: The Grandfather",
+      "tagline": "Off-meta Dance of Knives from the theorycraft engine: A for Speedfarming, B+ for bossing and pushing, about 0.7x the engine's best Flurry build.",
       "keywords": [
-        "Dash",
         "Dance of Knives",
-        "Concealment",
-        "Dark Shroud",
-        "Poison Imbuement",
-        "Shadow Clone",
-        "Etna's Lost Dagger",
-        "Cowl of the Nameless",
-        "Asheara's Khanjar",
-        "Shrouded Gift",
+        "Dash",
+        "Rain of Arrows",
         "Fist of the Iron Rose",
-        "Death's Pavane",
-        "Ring of Starless Skies"
+        "The Grandfather",
+        "Rustbitten Dirk",
+        "Condemnation",
+        "Stone of Jordan"
       ],
       "transition_to": null,
       "demo": false,
-      "ai_crafted": false,
-      "version": "Season 16 · 3.3.0 (pre-launch) · 2026-11-30",
-      "submitter": "syncrosys",
-      "submitted_by": "Syncrosys"
+      "ai_crafted": true,
+      "version": "Season 16 · 3.3.0 · 2026-12-01",
+      "submitter": "claude",
+      "submitted_by": "Claude"
     },
     {
       "id": "rogue/penetrating-shot-rogue-ai-overall",
@@ -569,7 +557,12 @@
     {
       "login": "syncrosys",
       "name": "Syncrosys",
-      "builds": 10
+      "builds": 8
+    },
+    {
+      "login": "claude",
+      "name": "Claude",
+      "builds": 2
     },
     {
       "login": "real-caustic",
