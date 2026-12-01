@@ -127,8 +127,17 @@
     "bands": [[1, 10], [10, 20], [20, 30], [30, 40], [40, 50], [50, 60]],
     "aspects_by_level": {"1": 0, "10": 1, "20": 2, "30": 3, "40": 5, "50": 7, "60": 9},
     "uniques_from_level": 50,
-    "mythics_from_level": 60,
+    "mythics_from_level": null,
+    "_mythics_note": "Mythic Uniques are endgame-only (Torment drops / Resplendent Sparks): never used while leveling.",
     "skill_points": "level - 1"
+  },
+  "stages": {
+    "_note": "Gear stages (tools/theorycraft/stages.py). starter_items: Aspects/Uniques the engine gives an endgame Starter stage. typical_power: the share of full-gear score a typical build has at each stage (median of the guides in the repo); a stage grade compares a build's power with it.",
+    "starter_items": 4,
+    "typical_power": {
+      "endgame": {"starter": 0.3, "mid": 0.9, "final": 1.0},
+      "leveling": {"starter": 0.04, "legendary": 0.3, "transition": 1.0}
+    }
   },
   "grades": {
     "_note": "A build's vector score divided by the reference score (the best meta guide for the class in the repo, or the best searched build) maps to a grade.",

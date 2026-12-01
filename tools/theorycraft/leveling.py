@@ -3,7 +3,8 @@ point-by-point skill plan, ending in a hand-off to an endgame build.
 
 Each band is searched with the leveling character profile (low stats, few aspects, no
 Paragon), with only the skills and modifiers unlocked by that level, an aspect budget that
-grows as the Codex fills up, and uniques only from the level set in assumptions.json.
+grows as Legendaries drop, uniques only from the level set in assumptions.json, and never a
+Mythic Unique (those are endgame-only).
 Leveling is scored for speedfarming (clear speed with mobility) because that is what
 levels a character fastest.
 """
@@ -33,7 +34,7 @@ def best_at(data, level, A, prefer=None, stickiness=1.1):
         b.bar = choose_bar(b, data)
         b = gear_search(b, data, OBJECTIVE, A, beam=3, max_items=aspect_budget(level, A),
                         uniques=level >= A["leveling"]["uniques_from_level"],
-                        mythics=level >= A["leveling"]["mythics_from_level"])
+                        mythics=False)  # Mythic Uniques are endgame-only
         s = objective_score(b, OBJECTIVE, A)
         if prefer and main["name"] == prefer:
             s *= stickiness

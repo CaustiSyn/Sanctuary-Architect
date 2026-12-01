@@ -73,6 +73,17 @@
       "demo": false,
       "ai_crafted": false,
       "version": "Season 16 · 3.3.0 (pre-launch) · 2026-11-30",
+      "stage_grades": {
+        "starter": "B+",
+        "legendary": "A",
+        "transition": "A"
+      },
+      "stage_names": [
+        "Starter",
+        "Legendary",
+        "Transition"
+      ],
+      "gear_gate": 1,
       "submitter": "syncrosys",
       "submitted_by": "Syncrosys",
       "updated_by": "Real-Caustic",
@@ -100,7 +111,7 @@
       "patch": "3.3.0",
       "updated": "2026-11-30",
       "difficulty": "Theorycraft",
-      "budget": "Mythic: The Grandfather",
+      "budget": "Leveling: no Mythics",
       "tagline": "Death Blow to level 32, then Fire Whirlwind into the endgame build.",
       "keywords": [
         "Lunging Strike",
@@ -109,16 +120,27 @@
         "Rallying Cry",
         "Iron Skin",
         "Challenging Shout",
-        "Bane of Ahjad-Den",
-        "The Grandfather",
+        "Azurewrath",
+        "Overkill",
+        "Twin Strikes",
         "Tuskhelm of Joritz the Mighty",
-        "Stone of Jordan",
-        "Nomad's Longing Heart"
+        "Stone of Jordan"
       ],
       "transition_to": "barbarian/whirlwind-barbarian-ai-overall",
       "demo": false,
       "ai_crafted": true,
       "version": "Season 16 · 3.3.0 · 2026-11-30",
+      "stage_grades": {
+        "starter": "B",
+        "legendary": "B",
+        "transition": "B"
+      },
+      "stage_names": [
+        "Starter",
+        "Legendary",
+        "Transition"
+      ],
+      "gear_gate": 0,
       "submitter": "syncrosys",
       "submitted_by": "Syncrosys"
     },
@@ -165,6 +187,18 @@
       "demo": false,
       "ai_crafted": true,
       "version": "Season 16 · 3.3.0 · 2026-11-30",
+      "stage_grades": {
+        "starter": "B",
+        "mid": "B",
+        "final": "B"
+      },
+      "stage_names": [
+        "Starter",
+        "Mid Game",
+        "Endgame Final"
+      ],
+      "gear_gate": 0,
+      "mythic_final": true,
       "submitter": "syncrosys",
       "submitted_by": "Syncrosys"
     },
@@ -179,12 +213,12 @@
         "Leveling",
         "Speedfarming"
       ],
-      "tier": "S",
+      "tier": "A+",
       "grades": {
         "speedfarming": "S",
         "bossing": "B",
         "pushing": "B",
-        "overall": "S"
+        "overall": "A+"
       },
       "season": "Season 16: Season of Tyrael's Gambit",
       "season_number": 16,
@@ -209,6 +243,17 @@
       "demo": false,
       "ai_crafted": false,
       "version": "Season 16 · 3.3.0 · 2026-12-01",
+      "stage_grades": {
+        "starter": "A+",
+        "legendary": "S",
+        "transition": "A+"
+      },
+      "stage_names": [
+        "Starter",
+        "Legendary",
+        "Transition"
+      ],
+      "gear_gate": 0,
       "submitter": "real-caustic",
       "submitted_by": "Real-Caustic",
       "nuances": [
@@ -256,6 +301,17 @@
       "demo": false,
       "ai_crafted": false,
       "version": "Season 16 · 3.3.0 (build 74415, live) · 2026-12-01",
+      "stage_grades": {
+        "starter": "A+",
+        "legendary": "S",
+        "transition": "S"
+      },
+      "stage_names": [
+        "Starter",
+        "Legendary",
+        "Transition"
+      ],
+      "gear_gate": 1,
       "submitter": "syncrosys",
       "submitted_by": "Syncrosys",
       "updated_by": "Real-Caustic",
@@ -283,22 +339,32 @@
       "patch": "3.3.0",
       "updated": "2026-12-01",
       "difficulty": "Theorycraft",
-      "budget": "Mythic: Heir of Perdition",
+      "budget": "Leveling: no Mythics",
       "tagline": "Off-meta Dance of Knives from the theorycraft engine: A for Speedfarming, B+ for bossing and pushing, about 0.7x the engine's best Flurry build.",
       "keywords": [
         "Dance of Knives",
         "Dash",
         "Rain of Arrows",
-        "Fist of the Iron Rose",
-        "Rustbitten Dirk",
-        "Condemnation",
-        "Heir of Perdition",
-        "Stone of Jordan"
+        "Desperate March",
+        "Azurewrath",
+        "Cassia's Grace",
+        "Fists of Fate"
       ],
       "transition_to": "rogue/dance-of-knives-rogue-overall",
       "demo": false,
       "ai_crafted": true,
       "version": "Season 16 · 3.3.0 · 2026-12-01",
+      "stage_grades": {
+        "starter": "B+",
+        "legendary": "B+",
+        "transition": "B+"
+      },
+      "stage_names": [
+        "Starter",
+        "Legendary",
+        "Transition"
+      ],
+      "gear_gate": 0,
       "submitter": "claude",
       "submitted_by": "Claude"
     },
@@ -347,6 +413,18 @@
       "demo": false,
       "ai_crafted": false,
       "version": "Season 16 · 3.3.0 (build 74415, live) · 2026-12-01",
+      "stage_grades": {
+        "starter": "A+",
+        "mid": "S",
+        "final": "S"
+      },
+      "stage_names": [
+        "Starter",
+        "Mid Game",
+        "Endgame Final"
+      ],
+      "gear_gate": 1,
+      "mythic_final": true,
       "submitter": "syncrosys",
       "submitted_by": "Syncrosys",
       "updated_by": "Real-Caustic",
@@ -390,6 +468,18 @@
       "demo": false,
       "ai_crafted": true,
       "version": "Season 16 · 3.3.0 · 2026-12-01",
+      "stage_grades": {
+        "starter": "B+",
+        "mid": "B+",
+        "final": "B+"
+      },
+      "stage_names": [
+        "Starter",
+        "Mid Game",
+        "Endgame Final"
+      ],
+      "gear_gate": 0,
+      "mythic_final": true,
       "submitter": "claude",
       "submitted_by": "Claude"
     },
@@ -439,6 +529,18 @@
       "demo": false,
       "ai_crafted": true,
       "version": "Season 16 · 3.3.0 · 2026-11-30",
+      "stage_grades": {
+        "starter": "S",
+        "mid": "S",
+        "final": "S"
+      },
+      "stage_names": [
+        "Starter",
+        "Mid Game",
+        "Endgame Final"
+      ],
+      "gear_gate": 0,
+      "mythic_final": true,
       "submitter": "syncrosys",
       "submitted_by": "Syncrosys"
     },
@@ -483,6 +585,18 @@
       "demo": false,
       "ai_crafted": false,
       "version": "Season 16 · 3.3.0 · 2026-12-01",
+      "stage_grades": {
+        "starter": "B+",
+        "mid": "A",
+        "final": "A"
+      },
+      "stage_names": [
+        "Starter",
+        "Mid Game",
+        "Endgame Final"
+      ],
+      "gear_gate": 1,
+      "mythic_final": false,
       "submitter": "real-caustic",
       "submitted_by": "Real-Caustic",
       "nuances": [
@@ -534,6 +648,18 @@
       "demo": false,
       "ai_crafted": false,
       "version": "Season 16 · 3.3.0 (pre-launch) · 2026-11-29",
+      "stage_grades": {
+        "starter": "B",
+        "mid": "A",
+        "final": "A"
+      },
+      "stage_names": [
+        "Starter",
+        "Mid Game",
+        "Endgame Final"
+      ],
+      "gear_gate": 2,
+      "mythic_final": true,
       "submitter": "syncrosys",
       "submitted_by": "Syncrosys"
     },
@@ -578,6 +704,18 @@
       "demo": false,
       "ai_crafted": true,
       "version": "Season 16 · 3.3.0 · 2026-11-30",
+      "stage_grades": {
+        "starter": "S",
+        "mid": "S",
+        "final": "S"
+      },
+      "stage_names": [
+        "Starter",
+        "Mid Game",
+        "Endgame Final"
+      ],
+      "gear_gate": 0,
+      "mythic_final": false,
       "submitter": "syncrosys",
       "submitted_by": "Syncrosys"
     },
@@ -610,6 +748,18 @@
       "demo": true,
       "ai_crafted": false,
       "version": "Season 16 · 3.3.0 · 2026-11-29",
+      "stage_grades": {
+        "starter": "B",
+        "mid": "B",
+        "final": "B"
+      },
+      "stage_names": [
+        "Starter",
+        "Mid Game",
+        "Endgame Final"
+      ],
+      "gear_gate": 0,
+      "mythic_final": true,
       "submitter": "syncrosys",
       "submitted_by": "Syncrosys"
     },
@@ -646,6 +796,17 @@
       "demo": true,
       "ai_crafted": false,
       "version": "Season 16 · 3.3.0 · 2026-11-29",
+      "stage_grades": {
+        "starter": "B",
+        "legendary": "B",
+        "transition": "B"
+      },
+      "stage_names": [
+        "Starter",
+        "Legendary",
+        "Transition"
+      ],
+      "gear_gate": 0,
       "submitter": "syncrosys",
       "submitted_by": "Syncrosys"
     }

@@ -692,6 +692,399 @@
         "item": "Berserker's Crucible pieces",
         "note": "Swap to Crucible as soon as you own the pieces; it is the endgame set."
       }
+    ],
+    "stages": [
+      {
+        "key": "starter",
+        "name": "Starter",
+        "when": "Level 1-25",
+        "summary": "Yellow (Rare) gear only: these affixes, tempered as listed. No Aspects yet; since Lord of Hatred they only come on Legendary drops.",
+        "slots": [
+          {
+            "slot": "Helm",
+            "item": "Rare Helm",
+            "rarity": "Rare",
+            "power": "Any Rare with these affixes until a Legendary with the listed Aspect drops.",
+            "affixes": [
+              "Maximum Life",
+              "Cooldown Reduction",
+              "Strength",
+              "Armor"
+            ],
+            "temper": [
+              "Resistance to All Elements"
+            ]
+          },
+          {
+            "slot": "Chest",
+            "item": "Rare Chest",
+            "rarity": "Rare",
+            "power": "Any Rare with these affixes until a Legendary with the listed Aspect drops.",
+            "affixes": [
+              "Maximum Life",
+              "Strength",
+              "Armor",
+              "Resistance to All Elements"
+            ],
+            "temper": [
+              "Resistance to All Elements"
+            ]
+          },
+          {
+            "slot": "Gloves",
+            "item": "Rare Gloves",
+            "rarity": "Rare",
+            "power": "Any Rare with these affixes until a Legendary with the listed Aspect drops.",
+            "affixes": [
+              "Attack Speed",
+              "Critical Strike Chance",
+              "Strength",
+              "Ranks to Double Swing"
+            ],
+            "temper": [
+              "Critical Strike Damage"
+            ]
+          },
+          {
+            "slot": "Pants",
+            "item": "Rare Pants",
+            "rarity": "Rare",
+            "power": "Any Rare with these affixes until a Legendary with the listed Aspect drops.",
+            "affixes": [
+              "Maximum Life",
+              "Strength",
+              "Armor",
+              "Resistance to All Elements"
+            ],
+            "temper": [
+              "Resistance to All Elements"
+            ]
+          },
+          {
+            "slot": "Boots",
+            "item": "Rare Boots",
+            "rarity": "Rare",
+            "power": "Any Rare with these affixes until a Legendary with the listed Aspect drops.",
+            "affixes": [
+              "Movement Speed",
+              "Fury Regeneration",
+              "Maximum Life",
+              "Strength"
+            ],
+            "temper": [
+              "Movement Speed"
+            ]
+          },
+          {
+            "slot": "Amulet",
+            "item": "Rare Amulet",
+            "rarity": "Rare",
+            "power": "Any Rare with these affixes until a Legendary with the listed Aspect drops.",
+            "affixes": [
+              "Strength",
+              "Critical Strike Chance",
+              "Cooldown Reduction",
+              "Resource Generation"
+            ],
+            "temper": [
+              "Cooldown Reduction"
+            ]
+          },
+          {
+            "slot": "Ring 1",
+            "item": "Rare Ring",
+            "rarity": "Rare",
+            "power": "Any Rare with these affixes until a Legendary with the listed Aspect drops.",
+            "affixes": [
+              "Critical Strike Chance",
+              "Attack Speed",
+              "Maximum Life",
+              "Resource Cost Reduction"
+            ],
+            "temper": [
+              "Cooldown Reduction"
+            ]
+          },
+          {
+            "slot": "Ring 2",
+            "item": "Rare Ring",
+            "rarity": "Rare",
+            "power": "Any Rare with these affixes until a Legendary with the listed Aspect drops.",
+            "affixes": [
+              "Critical Strike Chance",
+              "Attack Speed",
+              "Maximum Life",
+              "Resource Cost Reduction"
+            ],
+            "temper": [
+              "Cooldown Reduction"
+            ]
+          },
+          {
+            "slot": "Dual-Wield 1",
+            "item": "Rare Dual-Wield",
+            "rarity": "Rare",
+            "power": "Any Rare with these affixes until a Legendary with the listed Aspect drops.",
+            "affixes": [
+              "Weapon Damage",
+              "Strength",
+              "Maximum Life",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Critical Strike Chance"
+            ]
+          },
+          {
+            "slot": "Dual-Wield 2",
+            "item": "Rare Dual-Wield",
+            "rarity": "Rare",
+            "power": "Any Rare with these affixes until a Legendary with the listed Aspect drops.",
+            "affixes": [
+              "Weapon Damage",
+              "Strength",
+              "Maximum Life",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Critical Strike Chance"
+            ]
+          },
+          {
+            "slot": "Two-Handed Slashing",
+            "item": "Rare Two-Handed Slashing",
+            "rarity": "Rare",
+            "power": "Any Rare with these affixes until a Legendary with the listed Aspect drops.",
+            "affixes": [
+              "Weapon Damage",
+              "Strength",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Critical Strike Chance"
+            ]
+          },
+          {
+            "slot": "Two-Handed Bludgeoning",
+            "item": "Rare Two-Handed Bludgeoning",
+            "rarity": "Rare",
+            "power": "Any Rare with these affixes until a Legendary with the listed Aspect drops.",
+            "affixes": [
+              "Weapon Damage",
+              "Strength",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Critical Strike Chance"
+            ]
+          }
+        ],
+        "grade": "B+"
+      },
+      {
+        "key": "legendary",
+        "name": "Legendary",
+        "when": "Level 25-60",
+        "summary": "Wear Legendaries as their Aspects drop, {l:Aspect of Limitless Rage} first. No Uniques are required and no Mythics are used while leveling.",
+        "grade": "A"
+      },
+      {
+        "key": "transition",
+        "name": "Transition",
+        "when": "Level 60-70, Torment I",
+        "summary": "The endgame Uniques slot in as they drop: {u:Twin Strikes} first, then {u:Tuskhelm of Joritz the Mighty}, {u:Tibault's Will}, {u:Ramaladni's Magnum Opus} and {u:Ring of Red Furor}.",
+        "slots": [
+          {
+            "slot": "Helm",
+            "item": "Tuskhelm of Joritz the Mighty",
+            "rarity": "Unique",
+            "power": "Endgame helm once your Fury pool can feed it.",
+            "affixes": [
+              "Maximum Life",
+              "Cooldown Reduction",
+              "Strength",
+              "Armor"
+            ],
+            "temper": [
+              "Resistance to All Elements"
+            ],
+            "socket": "Ruby"
+          },
+          {
+            "slot": "Chest",
+            "item": "Aspect of Coagulation",
+            "rarity": "Legendary",
+            "power": "High-priority defensive aspect in d4guides' leveling list.",
+            "affixes": [
+              "Maximum Life",
+              "Strength",
+              "Armor",
+              "Resistance to All Elements"
+            ],
+            "temper": [
+              "Resistance to All Elements"
+            ],
+            "socket": "Ruby / Runes: Cir + Xal"
+          },
+          {
+            "slot": "Gloves",
+            "item": "Twin Strikes",
+            "rarity": "Unique",
+            "power": "The build's main Vulnerable source; first endgame unique to get.",
+            "affixes": [
+              "Attack Speed",
+              "Critical Strike Chance",
+              "Strength",
+              "Ranks to Double Swing"
+            ],
+            "temper": [
+              "Critical Strike Damage"
+            ]
+          },
+          {
+            "slot": "Pants",
+            "item": "Tibault's Will",
+            "rarity": "Unique",
+            "power": "Needs Iron Skin's Unstoppable from the hand-off respec.",
+            "affixes": [
+              "Maximum Life",
+              "Strength",
+              "Armor",
+              "Resistance to All Elements"
+            ],
+            "temper": [
+              "Resistance to All Elements"
+            ],
+            "socket": "Ruby"
+          },
+          {
+            "slot": "Boots",
+            "item": "Aspect of Booming Voice",
+            "rarity": "Legendary",
+            "power": "Booming Voice (d4guides). Alt: Wildbolt Aspect, which pulls in distant enemies (Icy Veins).",
+            "affixes": [
+              "Movement Speed",
+              "Fury Regeneration",
+              "Maximum Life",
+              "Strength"
+            ],
+            "temper": [
+              "Movement Speed"
+            ]
+          },
+          {
+            "slot": "Amulet",
+            "item": "Crushing Aspect",
+            "rarity": "Legendary",
+            "power": "Bonus damage while Fortified; Double Swing keeps you Fortified.",
+            "affixes": [
+              "Strength",
+              "Critical Strike Chance",
+              "Cooldown Reduction",
+              "Resource Generation"
+            ],
+            "temper": [
+              "Cooldown Reduction"
+            ],
+            "socket": "Diamond"
+          },
+          {
+            "slot": "Ring 1",
+            "item": "Aspect of Furious Impulse",
+            "rarity": "Legendary",
+            "power": "Furious Impulse (d4guides).",
+            "affixes": [
+              "Critical Strike Chance",
+              "Attack Speed",
+              "Maximum Life",
+              "Resource Cost Reduction"
+            ],
+            "temper": [
+              "Cooldown Reduction"
+            ],
+            "socket": "Diamond"
+          },
+          {
+            "slot": "Ring 2",
+            "item": "Ring of Red Furor",
+            "rarity": "Unique",
+            "power": "Endgame Ring 2; {l:Aspect of Inner Calm} stands in until it drops.",
+            "affixes": [
+              "Critical Strike Chance",
+              "Attack Speed",
+              "Maximum Life",
+              "Resource Cost Reduction"
+            ],
+            "temper": [
+              "Cooldown Reduction"
+            ],
+            "socket": "Diamond"
+          },
+          {
+            "slot": "Dual-Wield 1",
+            "item": "Aspect of Limitless Rage",
+            "rarity": "Legendary",
+            "power": "Damage per Fury generated by Basic Skills; buffed to 0.5-0.75%[x] in 3.3.0 and kept in the endgame build.",
+            "affixes": [
+              "Weapon Damage",
+              "Strength",
+              "Maximum Life",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Critical Strike Chance"
+            ],
+            "socket": "Skull"
+          },
+          {
+            "slot": "Dual-Wield 2",
+            "item": "Ramaladni's Magnum Opus",
+            "rarity": "Unique",
+            "power": "Endgame off-hand; a one-hander, so it fits the Arsenal setup.",
+            "affixes": [
+              "Weapon Damage",
+              "Strength",
+              "Maximum Life",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Critical Strike Chance"
+            ],
+            "socket": "Skull"
+          },
+          {
+            "slot": "Two-Handed Slashing",
+            "item": "Aspect of Binding Morass",
+            "rarity": "Legendary",
+            "power": "Low-priority filler on the Lunging Strike weapon (d4guides).",
+            "affixes": [
+              "Weapon Damage",
+              "Strength",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Critical Strike Chance"
+            ],
+            "socket": "Skull"
+          },
+          {
+            "slot": "Two-Handed Bludgeoning",
+            "item": "Vehement Brawler's Aspect",
+            "rarity": "Legendary",
+            "power": "Damage boost after Ultimate skills; good with Wrath of the Berserker.",
+            "affixes": [
+              "Weapon Damage",
+              "Strength",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Critical Strike Chance"
+            ],
+            "socket": "Skull"
+          }
+        ],
+        "grade": "A"
+      }
     ]
   },
   "stats": {

@@ -8,9 +8,16 @@ rewrite the prose, check the picks, and keep every caveat in `confidence_notes`.
 import datetime as dt
 import json
 
-from .gamedata import ROOT, assumptions
+from .gamedata import ROOT, assumptions, load_class
 from .model import CONTENT, evaluate_all, grade
 from .optimizer import OBJECTIVES, explain, stat_priority
+from . import stages as gstages
+
+# Engine stat buckets -> the affix name as it rolls on items (for Rare targets and loot filters).
+ITEM_AFFIX = {"Critical Strike Chance": "Critical Strike Chance", "Critical Strike Damage": "Critical Strike Damage",
+              "Vulnerable Damage": "Vulnerable Damage", "Attack Speed": "Attack Speed",
+              "Cooldown Reduction": "Cooldown Reduction", "Resource Cost Reduction": "Resource Cost Reduction",
+              "Maximum Life": "Maximum Life", "Damage Reduction": "Damage Reduction", "Movement Speed": "Movement Speed"}
 
 ENGINE_VERSION = "1.0"
 PURPOSE = {"speedfarming": "Speedfarming", "bossing": "Bossing", "pushing": "Endgame Push", "overall": "Overall"}
@@ -112,14 +119,6 @@ def build_guide(result, leveling=None, variants=(), objective=None, A=None):
         g = gain_of.get(("unique", u["name"]), {})
         uniques.append({"name": u["name"], "slot": u["slot"], "priority": "Mythic" if u.get("mythic") else "BiS",
                         "why": f"{u['text']} Model gain: {_pct(g.get(objective, 0))} {VECTOR_LABEL[objective]}."})
-    slots = []
-    for u in b.uniques:
-        slots.append({"slot": u["slot"], "item": u["name"], "rarity": "Mythic" if u.get("mythic") else "Unique",
-                      "power": u["text"][:200]})
-    free = [s for s in A["gear"]["class_slots"].get(cls, A["gear"]["slots"]) if s not in {u["slot"] for u in b.uniques}]
-    for s, a in zip(free, sorted(b.aspects, key=lambda x: x is not (b.aspects[0] if b.aspects else None))):
-        slots.append({"slot": s, "item": a["name"], "rarity": "Legendary", "power": a["text"][:200]})
-
     sp = stat_priority(b, A)
     sp.sort(key=lambda r: -r[1].get(objective, 0))
     stats = {
@@ -129,6 +128,14 @@ def build_guide(result, leveling=None, variants=(), objective=None, A=None):
                        "manual": t["family"].replace("_", " "), "affix": t["label"]} for t in b.tempers],
         "masterworking": "Crit the affix at the top of Stat Priority on each piece first; the model ranks them by marginal gain.",
     }
+    data = load_class(cls)
+    item_affixes = [ITEM_AFFIX[n] for n, g in sp if n in ITEM_AFFIX and g.get(objective, 0) > 0][:4] + ["Maximum Life"]
+    item_affixes = list(dict.fromkeys(item_affixes))[:4]
+    temper = gstages.temper_names(b.tempers)
+    gains_obj = {r["name"]: r["gain"].get(objective, 0) for r in gains}
+    gear_stage_list, mid_build = gstages.make_endgame(b, data, objective, A, gains_obj, item_affixes, temper,
+                                                      final_ratio=card["overall"]["ratio"])
+    slots = gstages.gear_slots(b, A, item_affixes, temper)
     boards = [{"order": 1, "board": "Starting Board", "glyph": b.glyphs[0]["name"] if b.glyphs else "", "glyph_level": str(A["paragon"]["glyph_level"]),
                "legendary_node": "—", "rotation": 0}]
     for i, n in enumerate(b.boards, start=2):
@@ -234,7 +241,7 @@ def build_guide(result, leveling=None, variants=(), objective=None, A=None):
             "boards": boards,
             "glyph_priority": [f"{{g:{g['name']}}}" for g in b.glyphs],
         },
-        "gear": {"slots": slots, "aspects": aspects, "uniques": uniques},
+        "gear": {"slots": slots, "aspects": aspects, "uniques": uniques, "stages": gear_stage_list},
         "stats": stats,
         "seasonal": {
             "system_name": (season.get("mechanics") or ["Seasonal mechanic"])[0],
@@ -257,6 +264,21 @@ def build_guide(result, leveling=None, variants=(), objective=None, A=None):
                                  "focus": f"{{s:{band['build'].main['name']}}}", "changes": band["changes"]}
                                 for band in leveling["bands"]]
         guide["skills"]["level_plan"] = leveling["points"]
+        last = leveling["bands"][-1]["build"]
+        lev_stages = gstages.make_leveling(leveling["bands"], mid_build, A, item_affixes, temper,
+                                           final_ratio=card["overall"]["ratio"])
+        guide["gear"] = {
+            "slots": lev_stages[1]["slots"],
+            "aspects": [{"name": a["name"], "slot": "Any", "why": a["text"]} for a in last.aspects],
+            "uniques": [{"name": u["name"], "slot": u["slot"], "priority": "Leveling", "why": u["text"]}
+                        for u in last.uniques if not u.get("mythic")],
+            "stages": [dict(st, slots=st["slots"]) if st["key"] != "legendary" else {k: v for k, v in st.items() if k != "slots"}
+                       for st in lev_stages],
+        }
+        for it in last.aspects + last.uniques:
+            guide["tooltips"].setdefault(it["name"], _tip("Aspect" if it in last.aspects else "Unique", it.get("text")))
+        guide["meta"]["budget"] = "Leveling: no Mythics"
+        guide["overview"]["key_items"] = [k for k in guide["overview"]["key_items"] if not k.startswith("{m:")]
         end = leveling.get("endgame")
         if end:
             eb = end["build"]
@@ -271,4 +293,11 @@ def build_guide(result, leveling=None, variants=(), objective=None, A=None):
             for a in eb.aspects:
                 guide["tooltips"].setdefault(a["name"], _tip("Aspect", a.get("text")))
             guide["tooltips"].setdefault(eb.main["name"], _tip("Skill", eb.main.get("text")))
+    # Gear-aware Overall tier: the weighted blend of the stage grades (skill/scripts/gear_stages.py).
+    blended = gstages.gear_stages.blend(guide)
+    if blended:
+        guide["tiers"]["overall"]["reason"] += (f" Gear-aware Overall: {blended} from the stage grades "
+                                                + ", ".join(f"{st['name']} {st['grade']}" for st in guide["gear"]["stages"]) + ".")
+        guide["tiers"]["overall"]["grade"] = blended
+        guide["meta"]["theorycraft"]["stage_grades"] = {st["key"]: st["grade"] for st in guide["gear"]["stages"]}
     return guide

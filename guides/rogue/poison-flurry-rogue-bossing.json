@@ -680,6 +680,447 @@
         "item": "Seal of the Diamond Mind + Hellfire Torch",
         "note": "d4guides' endgame variant for two full 5-piece bonuses."
       }
+    ],
+    "stages": [
+      {
+        "key": "starter",
+        "name": "Starter",
+        "when": "Level 70, Torment I-IV",
+        "summary": "Start with {u:Etna's Lost Dagger} (now works with Shadow Clones) and the four core Legendaries: {l:Writhing Aspect} on the crossbow, {l:Aspect of Imitated Imbuement} and {l:Aspect of Malice} on the rings, {l:Aspect of Debilitating Toxins} on the chest. Rares elsewhere.",
+        "slots": [
+          {
+            "slot": "Helm",
+            "item": "Rare Helm",
+            "rarity": "Rare",
+            "power": "Any Rare with these affixes until a Legendary with the listed Aspect drops.",
+            "affixes": [
+              "Ranks to Poison Imbuement",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Maximum Life"
+            ]
+          },
+          {
+            "slot": "Chest",
+            "item": "Aspect of Debilitating Toxins",
+            "rarity": "Legendary",
+            "power": "Poison-focused aspect; carried over from leveling.",
+            "affixes": [
+              "Dexterity",
+              "Maximum Life",
+              "Armor",
+              "Resistance to All Elements"
+            ],
+            "greater_affixes": [
+              "Dexterity"
+            ],
+            "temper": [
+              "Maximum Life"
+            ],
+            "masterwork": "Dexterity",
+            "socket": "Zan + Que (midgame)"
+          },
+          {
+            "slot": "Gloves",
+            "item": "Rare Gloves",
+            "rarity": "Rare",
+            "power": "Any Rare with these affixes until a Legendary with the listed Aspect drops.",
+            "affixes": [
+              "Vulnerable Damage Multiplier",
+              "Damage over Time Multiplier"
+            ],
+            "temper": [
+              "Imbuement Potency"
+            ]
+          },
+          {
+            "slot": "Pants",
+            "item": "Rare Pants",
+            "rarity": "Rare",
+            "power": "Any Rare with these affixes until a Legendary with the listed Aspect drops.",
+            "affixes": [
+              "Maximum Life",
+              "Dexterity",
+              "Armor",
+              "Resistance to All Elements"
+            ],
+            "temper": [
+              "Maximum Life"
+            ]
+          },
+          {
+            "slot": "Boots",
+            "item": "Rare Boots",
+            "rarity": "Rare",
+            "power": "Any Rare with these affixes until a Legendary with the listed Aspect drops.",
+            "affixes": [
+              "Dexterity",
+              "Maximum Life",
+              "Movement Speed",
+              "Resistance to All Elements"
+            ],
+            "temper": [
+              "Movement Speed"
+            ]
+          },
+          {
+            "slot": "Amulet",
+            "item": "Rare Amulet",
+            "rarity": "Rare",
+            "power": "Any Rare with these affixes until a Legendary with the listed Aspect drops.",
+            "affixes": [
+              "Vulnerable Damage Multiplier",
+              "Damage over Time Multiplier",
+              "Ranks to All Skills",
+              "Dexterity"
+            ],
+            "temper": [
+              "Imbuement Potency"
+            ]
+          },
+          {
+            "slot": "Ring 1",
+            "item": "Aspect of Imitated Imbuement (Horadric)",
+            "rarity": "Legendary",
+            "power": "Shadow Clones copy your Imbuements. Horadric: +1 Spellbound Steel piece.",
+            "affixes": [
+              "Vulnerable Damage Multiplier",
+              "Damage over Time Multiplier",
+              "Attack Speed",
+              "Dexterity"
+            ],
+            "greater_affixes": [
+              "Vulnerable Damage Multiplier"
+            ],
+            "temper": [
+              "Imbuement Potency"
+            ],
+            "masterwork": "Vulnerable Damage Multiplier",
+            "socket": "Grand Emerald"
+          },
+          {
+            "slot": "Ring 2",
+            "item": "Aspect of Malice (Horadric)",
+            "rarity": "Legendary",
+            "power": "Damage-over-time aspect. Horadric: +1 Sightless piece.",
+            "affixes": [
+              "Vulnerable Damage Multiplier",
+              "Damage over Time Multiplier",
+              "Attack Speed",
+              "Dexterity"
+            ],
+            "greater_affixes": [
+              "Vulnerable Damage Multiplier"
+            ],
+            "temper": [
+              "Imbuement Potency"
+            ],
+            "masterwork": "Vulnerable Damage Multiplier",
+            "socket": "Grand Diamond"
+          },
+          {
+            "slot": "Main Hand",
+            "item": "Etna's Lost Dagger",
+            "rarity": "Unique",
+            "power": "Core unique; 3.3.0 fixed its bonuses missing on Shadow Clones.",
+            "affixes": [
+              "Damage over Time Multiplier",
+              "Dexterity"
+            ],
+            "greater_affixes": [
+              "Damage over Time Multiplier"
+            ],
+            "temper": [
+              "Damage over Time"
+            ],
+            "masterwork": "Damage over Time Multiplier",
+            "socket": "Grand Emerald"
+          },
+          {
+            "slot": "Off-Hand",
+            "item": "Rare Off-Hand",
+            "rarity": "Rare",
+            "power": "Any Rare with these affixes until a Legendary with the listed Aspect drops.",
+            "affixes": [
+              "Damage over Time Multiplier",
+              "Dexterity"
+            ],
+            "temper": [
+              "Damage over Time"
+            ]
+          },
+          {
+            "slot": "Ranged",
+            "item": "Writhing Aspect",
+            "rarity": "Legendary",
+            "power": "Crossbow aspect for Poison damage.",
+            "affixes": [
+              "Damage over Time Multiplier",
+              "Dexterity",
+              "Poison Damage Multiplier",
+              "Maximum Life"
+            ],
+            "greater_affixes": [
+              "Damage over Time Multiplier"
+            ],
+            "temper": [
+              "Imbuement Potency"
+            ],
+            "masterwork": "Damage over Time Multiplier",
+            "socket": "2x Grand Emerald"
+          }
+        ],
+        "grade": "B+"
+      },
+      {
+        "key": "mid",
+        "name": "Mid Game",
+        "when": "Torment V-VIII, Lair bosses",
+        "summary": "Every recommended Unique: {u:Godslayer Crown}, {u:Fist of the Iron Rose}, {u:Asheara's Khanjar}, plus the Horadric amulet. This is the complete build; it uses no Mythic.",
+        "slots": [
+          {
+            "slot": "Helm",
+            "item": "Godslayer Crown",
+            "rarity": "Unique",
+            "power": "Core unique; carries ranks to Poison Imbuement.",
+            "affixes": [
+              "Ranks to Poison Imbuement",
+              "Maximum Life"
+            ],
+            "greater_affixes": [
+              "Ranks to Poison Imbuement"
+            ],
+            "temper": [
+              "Maximum Life"
+            ],
+            "masterwork": "Ranks to Poison Imbuement",
+            "socket": "2x Grand Emerald"
+          },
+          {
+            "slot": "Chest",
+            "item": "Aspect of Debilitating Toxins",
+            "rarity": "Legendary",
+            "power": "Poison-focused aspect; carried over from leveling.",
+            "affixes": [
+              "Dexterity",
+              "Maximum Life",
+              "Armor",
+              "Resistance to All Elements"
+            ],
+            "greater_affixes": [
+              "Dexterity"
+            ],
+            "temper": [
+              "Maximum Life"
+            ],
+            "masterwork": "Dexterity",
+            "socket": "Zan + Que (midgame)"
+          },
+          {
+            "slot": "Gloves",
+            "item": "Fist of the Iron Rose",
+            "rarity": "Unique",
+            "power": "Core unique; Sentry casts activate it (Maxroll's Season 16 DoK rotation).",
+            "affixes": [
+              "Vulnerable Damage Multiplier",
+              "Damage over Time Multiplier"
+            ],
+            "greater_affixes": [
+              "Vulnerable Damage Multiplier"
+            ],
+            "temper": [
+              "Imbuement Potency"
+            ],
+            "masterwork": "Vulnerable Damage Multiplier"
+          },
+          {
+            "slot": "Pants",
+            "item": "Aspect of Disobedience",
+            "rarity": "Legendary",
+            "power": "Stacking Armor while you deal damage.",
+            "affixes": [
+              "Maximum Life",
+              "Dexterity",
+              "Armor",
+              "Resistance to All Elements"
+            ],
+            "greater_affixes": [
+              "Maximum Life"
+            ],
+            "temper": [
+              "Maximum Life"
+            ],
+            "masterwork": "Maximum Life",
+            "socket": "Poc + Mot (midgame)"
+          },
+          {
+            "slot": "Boots",
+            "item": "Aspect of Siphoning Strikes",
+            "rarity": "Legendary",
+            "power": "Healing from your hits; sustain in melee.",
+            "affixes": [
+              "Dexterity",
+              "Maximum Life",
+              "Movement Speed",
+              "Resistance to All Elements"
+            ],
+            "greater_affixes": [
+              "Dexterity"
+            ],
+            "temper": [
+              "Movement Speed"
+            ],
+            "masterwork": "Dexterity"
+          },
+          {
+            "slot": "Amulet",
+            "item": "Aspect of Corruption (Horadric)",
+            "rarity": "Legendary",
+            "power": "Imbuement potency; 3.3.0 extends it to Shadow Clones and Imitated Imbuement Shades. Horadric: +1 Spellbound Steel piece.",
+            "affixes": [
+              "Vulnerable Damage Multiplier",
+              "Damage over Time Multiplier",
+              "Ranks to All Skills",
+              "Dexterity"
+            ],
+            "greater_affixes": [
+              "Vulnerable Damage Multiplier"
+            ],
+            "temper": [
+              "Imbuement Potency"
+            ],
+            "masterwork": "Vulnerable Damage Multiplier",
+            "socket": "Grand Ruby"
+          },
+          {
+            "slot": "Ring 1",
+            "item": "Aspect of Imitated Imbuement (Horadric)",
+            "rarity": "Legendary",
+            "power": "Shadow Clones copy your Imbuements. Horadric: +1 Spellbound Steel piece.",
+            "affixes": [
+              "Vulnerable Damage Multiplier",
+              "Damage over Time Multiplier",
+              "Attack Speed",
+              "Dexterity"
+            ],
+            "greater_affixes": [
+              "Vulnerable Damage Multiplier"
+            ],
+            "temper": [
+              "Imbuement Potency"
+            ],
+            "masterwork": "Vulnerable Damage Multiplier",
+            "socket": "Grand Emerald"
+          },
+          {
+            "slot": "Ring 2",
+            "item": "Aspect of Malice (Horadric)",
+            "rarity": "Legendary",
+            "power": "Damage-over-time aspect. Horadric: +1 Sightless piece.",
+            "affixes": [
+              "Vulnerable Damage Multiplier",
+              "Damage over Time Multiplier",
+              "Attack Speed",
+              "Dexterity"
+            ],
+            "greater_affixes": [
+              "Vulnerable Damage Multiplier"
+            ],
+            "temper": [
+              "Imbuement Potency"
+            ],
+            "masterwork": "Vulnerable Damage Multiplier",
+            "socket": "Grand Diamond"
+          },
+          {
+            "slot": "Main Hand",
+            "item": "Etna's Lost Dagger",
+            "rarity": "Unique",
+            "power": "Core unique; 3.3.0 fixed its bonuses missing on Shadow Clones.",
+            "affixes": [
+              "Damage over Time Multiplier",
+              "Dexterity"
+            ],
+            "greater_affixes": [
+              "Damage over Time Multiplier"
+            ],
+            "temper": [
+              "Damage over Time"
+            ],
+            "masterwork": "Damage over Time Multiplier",
+            "socket": "Grand Emerald"
+          },
+          {
+            "slot": "Off-Hand",
+            "item": "Asheara's Khanjar",
+            "rarity": "Unique",
+            "power": "Off-hand unique in d4guides' setup.",
+            "affixes": [
+              "Damage over Time Multiplier",
+              "Dexterity"
+            ],
+            "greater_affixes": [
+              "Damage over Time Multiplier"
+            ],
+            "temper": [
+              "Damage over Time"
+            ],
+            "masterwork": "Damage over Time Multiplier",
+            "socket": "Grand Emerald"
+          },
+          {
+            "slot": "Ranged",
+            "item": "Writhing Aspect",
+            "rarity": "Legendary",
+            "power": "Crossbow aspect for Poison damage.",
+            "affixes": [
+              "Damage over Time Multiplier",
+              "Dexterity",
+              "Poison Damage Multiplier",
+              "Maximum Life"
+            ],
+            "greater_affixes": [
+              "Damage over Time Multiplier"
+            ],
+            "temper": [
+              "Imbuement Potency"
+            ],
+            "masterwork": "Damage over Time Multiplier",
+            "socket": "2x Grand Emerald"
+          }
+        ],
+        "grade": "A"
+      },
+      {
+        "key": "final",
+        "name": "Endgame Final",
+        "when": "Torment IX-XII, Uber bosses",
+        "summary": "Same items with Greater Affixes and Masterworking. No Mythic improves this build enough to replace a Unique.",
+        "acquire": [
+          {
+            "item": "Etna's Lost Dagger",
+            "how": "Harbinger of Hatred."
+          },
+          {
+            "item": "Fist of the Iron Rose",
+            "how": "Lair bosses (Lair / Greater Lair Keys) have a narrow Unique pool: target-farm the one that drops it. Triggered by Sentry casts."
+          },
+          {
+            "item": "Godslayer Crown",
+            "how": "Lair bosses (Lair / Greater Lair Keys) have a narrow Unique pool: target-farm the one that drops it. Look for Ranks to Poison Imbuement as a Greater Affix."
+          },
+          {
+            "item": "Asheara's Khanjar",
+            "how": "Astaroth."
+          },
+          {
+            "item": "Greater Affixes and Masterworking",
+            "how": "Damage over Time and Vulnerable Greater Affixes, Imbuement Potency tempers, then Masterwork."
+          }
+        ],
+        "grade": "A"
+      }
     ]
   },
   "stats": {

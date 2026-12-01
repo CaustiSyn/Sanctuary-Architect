@@ -206,6 +206,82 @@
         "priority": "Leveling",
         "why": "Shows the tooltip on a unique."
       }
+    ],
+    "slots": [
+      {
+        "slot": "Amulet",
+        "item": "Example Legendary Amulet",
+        "rarity": "Legendary",
+        "affixes": [
+          "Ranks of Core Skill",
+          "Cooldown Reduction"
+        ]
+      },
+      {
+        "slot": "Weapon",
+        "item": "Example Legendary Weapon",
+        "rarity": "Legendary",
+        "affixes": [
+          "Core Skill Damage",
+          "Vulnerable Damage"
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "key": "starter",
+        "name": "Starter",
+        "when": "Level 1-25 (example)",
+        "summary": "Example: Rares with these affixes.",
+        "slots": [
+          {
+            "slot": "Amulet",
+            "item": "Rare Amulet",
+            "rarity": "Rare",
+            "affixes": [
+              "Cooldown Reduction"
+            ],
+            "temper": [
+              "Utility: Cooldown"
+            ]
+          },
+          {
+            "slot": "Weapon",
+            "item": "Rare Weapon",
+            "rarity": "Rare",
+            "affixes": [
+              "Core Skill Damage"
+            ]
+          }
+        ],
+        "grade": "B"
+      },
+      {
+        "key": "legendary",
+        "name": "Legendary",
+        "when": "Level 25-60 (example)",
+        "summary": "Example: Legendaries with these Aspects.",
+        "grade": "B"
+      },
+      {
+        "key": "transition",
+        "name": "Transition",
+        "when": "Level 60-70 (example)",
+        "summary": "Example: the endgame build's Mid Game gear.",
+        "slots": [
+          {
+            "slot": "Amulet",
+            "item": "Example Unique",
+            "rarity": "Unique"
+          },
+          {
+            "slot": "Weapon",
+            "item": "Example Legendary Weapon",
+            "rarity": "Legendary"
+          }
+        ],
+        "grade": "B"
+      }
     ]
   },
   "progression": [
@@ -222,7 +298,7 @@
       "level_range": "50-60",
       "focus": "Placeholder: unlock Torment, start Paragon.",
       "changes": [
-        "Imprint aspects from the Codex of Power"
+        "Equip Legendaries as their Aspects drop"
       ]
     }
   ],

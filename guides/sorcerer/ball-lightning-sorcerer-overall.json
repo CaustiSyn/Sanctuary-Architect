@@ -652,6 +652,602 @@
         "item": "{u:Banished Lord's Talisman}",
         "note": "Spending Mana grants Overpower; consuming it raises Critical Strike Damage."
       }
+    ],
+    "stages": [
+      {
+        "key": "starter",
+        "name": "Starter",
+        "when": "Level 70, Torment I-IV",
+        "summary": "{u:Strike of Stormhorn} is mandatory: the build does not start without it. Add {l:Storm Splitter's Aspect}, {l:Lingering Aspect}, {l:Aspect of Elemental Acuity} and {l:Duelist's Aspect}; Rares elsewhere.",
+        "slots": [
+          {
+            "slot": "Helm",
+            "item": "Rare Helm",
+            "rarity": "Rare",
+            "power": "Any Rare with these affixes until a Legendary with the listed Aspect drops.",
+            "affixes": [
+              "Cooldown Reduction",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Maximum Life"
+            ]
+          },
+          {
+            "slot": "Chest Armor",
+            "item": "Rare Chest Armor",
+            "rarity": "Rare",
+            "power": "Any Rare with these affixes until a Legendary with the listed Aspect drops.",
+            "affixes": [
+              "Maximum Life",
+              "Armor",
+              "Resistance to All Elements"
+            ],
+            "temper": [
+              "Maximum Life"
+            ]
+          },
+          {
+            "slot": "Gloves",
+            "item": "Duelist's Aspect",
+            "rarity": "Legendary",
+            "power": "",
+            "affixes": [
+              "Vulnerable Damage Multiplier",
+              "Critical Strike Damage Multiplier",
+              "Lightning Damage Multiplier",
+              "Intelligence"
+            ],
+            "greater_affixes": [
+              "Vulnerable Damage Multiplier"
+            ],
+            "temper": [
+              "Critical Strike Damage"
+            ],
+            "masterwork": "Vulnerable Damage Multiplier",
+            "socket": ""
+          },
+          {
+            "slot": "Pants",
+            "item": "Rare Pants",
+            "rarity": "Rare",
+            "power": "Any Rare with these affixes until a Legendary with the listed Aspect drops.",
+            "affixes": [
+              "Armor",
+              "Resistance to All Elements"
+            ],
+            "temper": [
+              "Maximum Life"
+            ]
+          },
+          {
+            "slot": "Boots",
+            "item": "Rare Boots",
+            "rarity": "Rare",
+            "power": "Any Rare with these affixes until a Legendary with the listed Aspect drops.",
+            "affixes": [
+              "Movement Speed",
+              "Ranks to Ball Lightning",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Movement Speed"
+            ]
+          },
+          {
+            "slot": "Amulet",
+            "item": "Lingering Aspect",
+            "rarity": "Legendary",
+            "power": "Adds damage for every second a Mastery skill stays active.",
+            "affixes": [
+              "Vulnerable Damage Multiplier",
+              "Critical Strike Damage Multiplier",
+              "Ranks to All Skills",
+              "Lightning Damage Multiplier"
+            ],
+            "greater_affixes": [
+              "Vulnerable Damage Multiplier"
+            ],
+            "temper": [
+              "Cooldown Reduction"
+            ],
+            "masterwork": "Vulnerable Damage Multiplier",
+            "socket": "Greater Splinter of Anguish"
+          },
+          {
+            "slot": "Ring 1",
+            "item": "Rare Ring",
+            "rarity": "Rare",
+            "power": "Any Rare with these affixes until a Legendary with the listed Aspect drops.",
+            "affixes": [
+              "Vulnerable Damage Multiplier",
+              "Critical Strike Damage Multiplier"
+            ],
+            "temper": [
+              "Cooldown Reduction"
+            ]
+          },
+          {
+            "slot": "Ring 2",
+            "item": "Aspect of Elemental Acuity",
+            "rarity": "Legendary",
+            "power": "Mana Regeneration per element cast. Replace with Ring of Starless Skies first.",
+            "affixes": [
+              "Vulnerable Damage Multiplier",
+              "Critical Strike Damage Multiplier",
+              "Critical Strike Chance",
+              "Intelligence"
+            ],
+            "greater_affixes": [
+              "Vulnerable Damage Multiplier"
+            ],
+            "temper": [
+              "Cooldown Reduction"
+            ],
+            "masterwork": "Vulnerable Damage Multiplier",
+            "socket": "Greater Splinter of Pain"
+          },
+          {
+            "slot": "Weapon",
+            "item": "Storm Splitter's Aspect",
+            "rarity": "Legendary",
+            "power": "Key damage aspect.",
+            "affixes": [
+              "Critical Strike Damage Multiplier",
+              "All Damage Multiplier",
+              "Intelligence",
+              "Maximum Life"
+            ],
+            "greater_affixes": [
+              "Critical Strike Damage Multiplier"
+            ],
+            "temper": [],
+            "masterwork": "Critical Strike Damage Multiplier",
+            "socket": ""
+          },
+          {
+            "slot": "Focus",
+            "item": "Strike of Stormhorn",
+            "rarity": "Unique",
+            "power": "More Ball Lightning damage and an explosion when a ball dissipates. Mandatory.",
+            "affixes": [
+              "Critical Strike Damage Multiplier",
+              "Critical Strike Chance"
+            ],
+            "greater_affixes": [
+              "Critical Strike Damage Multiplier"
+            ],
+            "temper": [],
+            "masterwork": "Critical Strike Damage Multiplier",
+            "socket": ""
+          }
+        ],
+        "grade": "B"
+      },
+      {
+        "key": "mid",
+        "name": "Mid Game",
+        "when": "Torment V-VIII, Pit 60-90",
+        "summary": "Every recommended Unique and the Tal Rasha set: {u:Raiment of the Infinite}, {u:Esu's Heirloom}, {u:Galvanic Azurite}, {u:Tibault's Will}, {u:Godslayer Crown}.",
+        "slots": [
+          {
+            "slot": "Helm",
+            "item": "Godslayer Crown",
+            "rarity": "Unique",
+            "power": "Replaceable by a Legendary with the same affixes.",
+            "affixes": [
+              "Cooldown Reduction",
+              "Maximum Life"
+            ],
+            "greater_affixes": [
+              "Cooldown Reduction"
+            ],
+            "temper": [
+              "Maximum Life"
+            ],
+            "masterwork": "Cooldown Reduction",
+            "socket": "Igni + Jah runes"
+          },
+          {
+            "slot": "Chest Armor",
+            "item": "Raiment of the Infinite",
+            "rarity": "Unique",
+            "power": "Most toughness; best first Mythic craft.",
+            "affixes": [
+              "Maximum Life",
+              "Armor",
+              "Resistance to All Elements"
+            ],
+            "greater_affixes": [
+              "Maximum Life"
+            ],
+            "temper": [
+              "Maximum Life"
+            ],
+            "masterwork": "Maximum Life (temper)",
+            "socket": "Tam + Qua runes"
+          },
+          {
+            "slot": "Gloves",
+            "item": "Duelist's Aspect",
+            "rarity": "Legendary",
+            "power": "",
+            "affixes": [
+              "Vulnerable Damage Multiplier",
+              "Critical Strike Damage Multiplier",
+              "Lightning Damage Multiplier",
+              "Intelligence"
+            ],
+            "greater_affixes": [
+              "Vulnerable Damage Multiplier"
+            ],
+            "temper": [
+              "Critical Strike Damage"
+            ],
+            "masterwork": "Vulnerable Damage Multiplier",
+            "socket": ""
+          },
+          {
+            "slot": "Pants",
+            "item": "Tibault's Will",
+            "rarity": "Unique",
+            "power": "Damage bonus while Unstoppable.",
+            "affixes": [
+              "Armor",
+              "Resistance to All Elements"
+            ],
+            "greater_affixes": [
+              "Armor"
+            ],
+            "temper": [
+              "Maximum Life"
+            ],
+            "masterwork": "Maximum Life (temper)",
+            "socket": "2x Grand Topaz"
+          },
+          {
+            "slot": "Boots",
+            "item": "Esu's Heirloom",
+            "rarity": "Unique",
+            "power": "Critical Strike Chance scales with Movement Speed.",
+            "affixes": [
+              "Movement Speed",
+              "Ranks to Ball Lightning",
+              "Maximum Life"
+            ],
+            "greater_affixes": [
+              "Movement Speed"
+            ],
+            "temper": [
+              "Movement Speed"
+            ],
+            "masterwork": "Movement Speed (temper)",
+            "socket": ""
+          },
+          {
+            "slot": "Amulet",
+            "item": "Lingering Aspect",
+            "rarity": "Legendary",
+            "power": "Adds damage for every second a Mastery skill stays active.",
+            "affixes": [
+              "Vulnerable Damage Multiplier",
+              "Critical Strike Damage Multiplier",
+              "Ranks to All Skills",
+              "Lightning Damage Multiplier"
+            ],
+            "greater_affixes": [
+              "Vulnerable Damage Multiplier"
+            ],
+            "temper": [
+              "Cooldown Reduction"
+            ],
+            "masterwork": "Vulnerable Damage Multiplier",
+            "socket": "Greater Splinter of Anguish"
+          },
+          {
+            "slot": "Ring 1",
+            "item": "Galvanic Azurite",
+            "rarity": "Unique",
+            "power": "",
+            "affixes": [
+              "Vulnerable Damage Multiplier",
+              "Critical Strike Damage Multiplier"
+            ],
+            "greater_affixes": [
+              "Vulnerable Damage Multiplier"
+            ],
+            "temper": [
+              "Cooldown Reduction"
+            ],
+            "masterwork": "Vulnerable Damage Multiplier",
+            "socket": "Splinter of the Black Soulstone"
+          },
+          {
+            "slot": "Ring 2",
+            "item": "Aspect of Elemental Acuity",
+            "rarity": "Legendary",
+            "power": "Mana Regeneration per element cast. Replace with Ring of Starless Skies first.",
+            "affixes": [
+              "Vulnerable Damage Multiplier",
+              "Critical Strike Damage Multiplier",
+              "Critical Strike Chance",
+              "Intelligence"
+            ],
+            "greater_affixes": [
+              "Vulnerable Damage Multiplier"
+            ],
+            "temper": [
+              "Cooldown Reduction"
+            ],
+            "masterwork": "Vulnerable Damage Multiplier",
+            "socket": "Greater Splinter of Pain"
+          },
+          {
+            "slot": "Weapon",
+            "item": "Storm Splitter's Aspect",
+            "rarity": "Legendary",
+            "power": "Key damage aspect.",
+            "affixes": [
+              "Critical Strike Damage Multiplier",
+              "All Damage Multiplier",
+              "Intelligence",
+              "Maximum Life"
+            ],
+            "greater_affixes": [
+              "Critical Strike Damage Multiplier"
+            ],
+            "temper": [],
+            "masterwork": "Critical Strike Damage Multiplier",
+            "socket": ""
+          },
+          {
+            "slot": "Focus",
+            "item": "Strike of Stormhorn",
+            "rarity": "Unique",
+            "power": "More Ball Lightning damage and an explosion when a ball dissipates. Mandatory.",
+            "affixes": [
+              "Critical Strike Damage Multiplier",
+              "Critical Strike Chance"
+            ],
+            "greater_affixes": [
+              "Critical Strike Damage Multiplier"
+            ],
+            "temper": [],
+            "masterwork": "Critical Strike Damage Multiplier",
+            "socket": ""
+          }
+        ],
+        "grade": "A"
+      },
+      {
+        "key": "final",
+        "name": "Endgame Final",
+        "when": "Torment IX-XII, Pit 100+",
+        "summary": "{m:Ring of Starless Skies} replaces the {l:Aspect of Elemental Acuity} ring, then Greater Affixes and Masterworking.",
+        "acquire": [
+          {
+            "item": "Strike of Stormhorn",
+            "how": "Lair bosses (Lair / Greater Lair Keys) have a narrow Unique pool: target-farm the one that drops it. Required before anything else."
+          },
+          {
+            "item": "Raiment of the Infinite",
+            "how": "Lair bosses (Lair / Greater Lair Keys) have a narrow Unique pool: target-farm the one that drops it. Toughness."
+          },
+          {
+            "item": "Esu's Heirloom",
+            "how": "Crit Chance from Movement Speed."
+          },
+          {
+            "item": "Galvanic Azurite",
+            "how": "Lair bosses (Lair / Greater Lair Keys) have a narrow Unique pool: target-farm the one that drops it."
+          },
+          {
+            "item": "Tibault's Will",
+            "how": "Damage while Unstoppable."
+          },
+          {
+            "item": "Godslayer Crown",
+            "how": "Replaceable by a Legendary helm with the same affixes."
+          },
+          {
+            "item": "Ring of Starless Skies",
+            "how": "Mythic: drops in Torment (better odds at higher Torment and from Greater Lair bosses), or craft it at the Blacksmith for 2 Resplendent Sparks (Season Rank alone gives up to 14 Sparks). First endgame upgrade."
+          },
+          {
+            "item": "Greater Affixes and Masterworking",
+            "how": "Critical Strike Damage and Vulnerable Greater Affixes, then Masterwork."
+          }
+        ],
+        "slots": [
+          {
+            "slot": "Helm",
+            "item": "Godslayer Crown",
+            "rarity": "Unique",
+            "power": "Replaceable by a Legendary with the same affixes.",
+            "affixes": [
+              "Cooldown Reduction",
+              "Maximum Life"
+            ],
+            "greater_affixes": [
+              "Cooldown Reduction"
+            ],
+            "temper": [
+              "Maximum Life"
+            ],
+            "masterwork": "Cooldown Reduction",
+            "socket": "Igni + Jah runes"
+          },
+          {
+            "slot": "Chest Armor",
+            "item": "Raiment of the Infinite",
+            "rarity": "Unique",
+            "power": "Most toughness; best first Mythic craft.",
+            "affixes": [
+              "Maximum Life",
+              "Armor",
+              "Resistance to All Elements"
+            ],
+            "greater_affixes": [
+              "Maximum Life"
+            ],
+            "temper": [
+              "Maximum Life"
+            ],
+            "masterwork": "Maximum Life (temper)",
+            "socket": "Tam + Qua runes"
+          },
+          {
+            "slot": "Gloves",
+            "item": "Duelist's Aspect",
+            "rarity": "Legendary",
+            "power": "",
+            "affixes": [
+              "Vulnerable Damage Multiplier",
+              "Critical Strike Damage Multiplier",
+              "Lightning Damage Multiplier",
+              "Intelligence"
+            ],
+            "greater_affixes": [
+              "Vulnerable Damage Multiplier"
+            ],
+            "temper": [
+              "Critical Strike Damage"
+            ],
+            "masterwork": "Vulnerable Damage Multiplier",
+            "socket": ""
+          },
+          {
+            "slot": "Pants",
+            "item": "Tibault's Will",
+            "rarity": "Unique",
+            "power": "Damage bonus while Unstoppable.",
+            "affixes": [
+              "Armor",
+              "Resistance to All Elements"
+            ],
+            "greater_affixes": [
+              "Armor"
+            ],
+            "temper": [
+              "Maximum Life"
+            ],
+            "masterwork": "Maximum Life (temper)",
+            "socket": "2x Grand Topaz"
+          },
+          {
+            "slot": "Boots",
+            "item": "Esu's Heirloom",
+            "rarity": "Unique",
+            "power": "Critical Strike Chance scales with Movement Speed.",
+            "affixes": [
+              "Movement Speed",
+              "Ranks to Ball Lightning",
+              "Maximum Life"
+            ],
+            "greater_affixes": [
+              "Movement Speed"
+            ],
+            "temper": [
+              "Movement Speed"
+            ],
+            "masterwork": "Movement Speed (temper)",
+            "socket": ""
+          },
+          {
+            "slot": "Amulet",
+            "item": "Lingering Aspect",
+            "rarity": "Legendary",
+            "power": "Adds damage for every second a Mastery skill stays active.",
+            "affixes": [
+              "Vulnerable Damage Multiplier",
+              "Critical Strike Damage Multiplier",
+              "Ranks to All Skills",
+              "Lightning Damage Multiplier"
+            ],
+            "greater_affixes": [
+              "Vulnerable Damage Multiplier"
+            ],
+            "temper": [
+              "Cooldown Reduction"
+            ],
+            "masterwork": "Vulnerable Damage Multiplier",
+            "socket": "Greater Splinter of Anguish"
+          },
+          {
+            "slot": "Ring 1",
+            "item": "Galvanic Azurite",
+            "rarity": "Unique",
+            "power": "",
+            "affixes": [
+              "Vulnerable Damage Multiplier",
+              "Critical Strike Damage Multiplier"
+            ],
+            "greater_affixes": [
+              "Vulnerable Damage Multiplier"
+            ],
+            "temper": [
+              "Cooldown Reduction"
+            ],
+            "masterwork": "Vulnerable Damage Multiplier",
+            "socket": "Splinter of the Black Soulstone"
+          },
+          {
+            "slot": "Ring 2",
+            "item": "Ring of Starless Skies",
+            "rarity": "Mythic",
+            "power": "Resource Cost Reduction and more damage per Mana spent.",
+            "affixes": [
+              "Vulnerable Damage Multiplier",
+              "Critical Strike Damage Multiplier",
+              "Critical Strike Chance",
+              "Intelligence"
+            ],
+            "greater_affixes": [
+              "Vulnerable Damage Multiplier"
+            ],
+            "temper": [
+              "Cooldown Reduction"
+            ],
+            "masterwork": "Vulnerable Damage Multiplier",
+            "socket": "Greater Splinter of Pain"
+          },
+          {
+            "slot": "Weapon",
+            "item": "Storm Splitter's Aspect",
+            "rarity": "Legendary",
+            "power": "Key damage aspect.",
+            "affixes": [
+              "Critical Strike Damage Multiplier",
+              "All Damage Multiplier",
+              "Intelligence",
+              "Maximum Life"
+            ],
+            "greater_affixes": [
+              "Critical Strike Damage Multiplier"
+            ],
+            "temper": [],
+            "masterwork": "Critical Strike Damage Multiplier",
+            "socket": ""
+          },
+          {
+            "slot": "Focus",
+            "item": "Strike of Stormhorn",
+            "rarity": "Unique",
+            "power": "More Ball Lightning damage and an explosion when a ball dissipates. Mandatory.",
+            "affixes": [
+              "Critical Strike Damage Multiplier",
+              "Critical Strike Chance"
+            ],
+            "greater_affixes": [
+              "Critical Strike Damage Multiplier"
+            ],
+            "temper": [],
+            "masterwork": "Critical Strike Damage Multiplier",
+            "socket": ""
+          }
+        ],
+        "grade": "A"
+      }
     ]
   },
   "stats": {

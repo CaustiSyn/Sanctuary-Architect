@@ -118,6 +118,11 @@
         ],
         "stage": "endgame",
         "level": 60
+      },
+      "stage_grades": {
+        "starter": "S",
+        "mid": "S",
+        "final": "S"
       }
     },
     "slug": "incinerate-sorcerer-ai-push",
@@ -142,7 +147,7 @@
     "overall": {
       "grade": "S",
       "note": "100% of the best build found",
-      "reason": "Model score 1.00x the reference (searched: Incinerate). Against the meta skill (Ball Lightning) optimised the same way: 3.67x."
+      "reason": "Model score 1.00x the reference (searched: Incinerate). Against the meta skill (Ball Lightning) optimised the same way: 3.67x. Gear-aware Overall: S from the stage grades Starter S, Mid Game S, Endgame Final S (full gear: S)."
     }
   },
   "overview": {
@@ -434,61 +439,121 @@
         "slot": "Weapon",
         "item": "Flamescar",
         "rarity": "Unique",
-        "power": "Incinerate gains one final charge, irradiating the area around you and increasing damage dealt by ×300% but costing an additional 50 Mana per second."
+        "power": "Incinerate gains one final charge, irradiating the area around you and increasing damage dealt by ×300% but costing an additional 50 Mana per second.",
+        "affixes": [
+          "Vulnerable Damage",
+          "Maximum Life",
+          "Damage Reduction",
+          "Critical Strike Damage"
+        ]
       },
       {
         "slot": "Chest",
         "item": "Raiment of the Infinite",
         "rarity": "Unique",
-        "power": "Teleport pulls Close enemies to you and you gain 50% Damage Reduction for 8 seconds."
+        "power": "Teleport pulls Close enemies to you and you gain 50% Damage Reduction for 8 seconds.",
+        "affixes": [
+          "Vulnerable Damage",
+          "Maximum Life",
+          "Damage Reduction",
+          "Critical Strike Damage"
+        ]
       },
       {
         "slot": "Gloves",
         "item": "Fists of Fate",
         "rarity": "Unique",
-        "power": "Your attacks randomly deal 1% to 300% of their normal damage."
+        "power": "Your attacks randomly deal 1% to 300% of their normal damage.",
+        "affixes": [
+          "Vulnerable Damage",
+          "Maximum Life",
+          "Damage Reduction",
+          "Critical Strike Damage"
+        ]
       },
       {
         "slot": "Helm",
         "item": "Aspect of Channeling",
         "rarity": "Legendary",
-        "power": "While channeling a Skill, all damage is increased by ×70%."
+        "power": "While channeling a Skill, all damage is increased by ×70%.",
+        "affixes": [
+          "Vulnerable Damage",
+          "Maximum Life",
+          "Damage Reduction",
+          "Critical Strike Damage"
+        ]
       },
       {
         "slot": "Pants",
         "item": "Aspect of Conflagration",
         "rarity": "Legendary",
-        "power": "While channeling Incinerate, your Burning damage is increased by ×45%. \n\nEnemies damaged by Incinerate explode, Burning all surrounding enemies for 0 over 6 seconds. Can only occur once every 3 second"
+        "power": "While channeling Incinerate, your Burning damage is increased by ×45%. \n\nEnemies damaged by Incinerate explode, Burning all surrounding enemies for 0 over 6 seconds. Can only occur once every 3 second",
+        "affixes": [
+          "Vulnerable Damage",
+          "Maximum Life",
+          "Damage Reduction",
+          "Critical Strike Damage"
+        ]
       },
       {
         "slot": "Boots",
         "item": "Vanquishing Aspect",
         "rarity": "Legendary",
-        "power": "You deal ×90% more damage to Incapacitated enemies."
+        "power": "You deal ×90% more damage to Incapacitated enemies.",
+        "affixes": [
+          "Vulnerable Damage",
+          "Maximum Life",
+          "Damage Reduction",
+          "Critical Strike Damage"
+        ]
       },
       {
         "slot": "Amulet",
         "item": "Shattered Aspect",
         "rarity": "Legendary",
-        "power": "After Freeze expires, enemies explode for ×75% of the damage you dealt to them while Frozen."
+        "power": "After Freeze expires, enemies explode for ×75% of the damage you dealt to them while Frozen.",
+        "affixes": [
+          "Vulnerable Damage",
+          "Maximum Life",
+          "Damage Reduction",
+          "Critical Strike Damage"
+        ]
       },
       {
         "slot": "Ring",
         "item": "Shivering Aspect",
         "rarity": "Legendary",
-        "power": "Enemies take up to ×120% increased damage based on how Chilled or Staggered they have built up."
+        "power": "Enemies take up to ×120% increased damage based on how Chilled or Staggered they have built up.",
+        "affixes": [
+          "Vulnerable Damage",
+          "Maximum Life",
+          "Damage Reduction",
+          "Critical Strike Damage"
+        ]
       },
       {
         "slot": "Ring",
         "item": "Aspect of the Protector",
         "rarity": "Legendary",
-        "power": "Damaging an Elite enemy grants you a Barrier for 100% of your Maximum Life for 10 seconds. This effect can only happen once every 20 seconds."
+        "power": "Damaging an Elite enemy grants you a Barrier for 100% of your Maximum Life for 10 seconds. This effect can only happen once every 20 seconds.",
+        "affixes": [
+          "Vulnerable Damage",
+          "Maximum Life",
+          "Damage Reduction",
+          "Critical Strike Damage"
+        ]
       },
       {
         "slot": "Offhand",
         "item": "Elementalist's Aspect",
         "rarity": "Legendary",
-        "power": "Skill Casts at or above 100 Mana gain a +45% increased Critical Strike Chance."
+        "power": "Skill Casts at or above 100 Mana gain a +45% increased Critical Strike Chance.",
+        "affixes": [
+          "Vulnerable Damage",
+          "Maximum Life",
+          "Damage Reduction",
+          "Critical Strike Damage"
+        ]
       }
     ],
     "aspects": [
@@ -546,6 +611,348 @@
         "slot": "Gloves",
         "priority": "BiS",
         "why": "Your attacks randomly deal 1% to 300% of their normal damage. Model gain: +23% Pit push."
+      }
+    ],
+    "stages": [
+      {
+        "key": "starter",
+        "name": "Starter",
+        "grade": "S",
+        "power": 0.404,
+        "when": "Level 70, Torment I-IV: the minimum that makes the build work.",
+        "summary": "The Uniques and Aspects the build cannot run without; every other slot is a Rare with the Stat Priority affixes until a Legendary drops.",
+        "slots": [
+          {
+            "slot": "Weapon",
+            "item": "Flamescar",
+            "rarity": "Unique",
+            "power": "Incinerate gains one final charge, irradiating the area around you and increasing damage dealt by ×300% but costing an additional 50 Mana per second.",
+            "affixes": [
+              "Vulnerable Damage",
+              "Maximum Life",
+              "Damage Reduction",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Damage"
+            ]
+          },
+          {
+            "slot": "Chest",
+            "item": "Raiment of the Infinite",
+            "rarity": "Unique",
+            "power": "Teleport pulls Close enemies to you and you gain 50% Damage Reduction for 8 seconds.",
+            "affixes": [
+              "Vulnerable Damage",
+              "Maximum Life",
+              "Damage Reduction",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Defensive: Maximum Life"
+            ]
+          },
+          {
+            "slot": "Gloves",
+            "item": "Fists of Fate",
+            "rarity": "Unique",
+            "power": "Your attacks randomly deal 1% to 300% of their normal damage.",
+            "affixes": [
+              "Vulnerable Damage",
+              "Maximum Life",
+              "Damage Reduction",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Damage"
+            ]
+          },
+          {
+            "slot": "Helm",
+            "item": "Aspect of Channeling",
+            "rarity": "Legendary",
+            "power": "While channeling a Skill, all damage is increased by ×70%.",
+            "affixes": [
+              "Vulnerable Damage",
+              "Maximum Life",
+              "Damage Reduction",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Defensive: Maximum Life"
+            ]
+          },
+          {
+            "slot": "Pants",
+            "item": "Rare Pants",
+            "rarity": "Rare",
+            "affixes": [
+              "Vulnerable Damage",
+              "Maximum Life",
+              "Damage Reduction",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Defensive: Maximum Life"
+            ]
+          },
+          {
+            "slot": "Boots",
+            "item": "Rare Boots",
+            "rarity": "Rare",
+            "affixes": [
+              "Vulnerable Damage",
+              "Maximum Life",
+              "Damage Reduction",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Mobility: Movement Speed"
+            ]
+          },
+          {
+            "slot": "Amulet",
+            "item": "Rare Amulet",
+            "rarity": "Rare",
+            "affixes": [
+              "Vulnerable Damage",
+              "Maximum Life",
+              "Damage Reduction",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Damage"
+            ]
+          },
+          {
+            "slot": "Ring",
+            "item": "Rare Ring",
+            "rarity": "Rare",
+            "affixes": [
+              "Vulnerable Damage",
+              "Maximum Life",
+              "Damage Reduction",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Damage"
+            ]
+          },
+          {
+            "slot": "Ring",
+            "item": "Rare Ring",
+            "rarity": "Rare",
+            "affixes": [
+              "Vulnerable Damage",
+              "Maximum Life",
+              "Damage Reduction",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Damage"
+            ]
+          },
+          {
+            "slot": "Offhand",
+            "item": "Rare Offhand",
+            "rarity": "Rare",
+            "affixes": [
+              "Vulnerable Damage",
+              "Maximum Life",
+              "Damage Reduction",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Damage"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "mid",
+        "name": "Mid Game",
+        "grade": "S",
+        "power": 1.0,
+        "when": "Torment V-VIII, early Pit: every recommended Aspect and Unique, no Mythic.",
+        "summary": "The full build; it has no Mythic, so Endgame Final only adds Greater Affixes and Masterworking.",
+        "slots": [
+          {
+            "slot": "Weapon",
+            "item": "Flamescar",
+            "rarity": "Unique",
+            "power": "Incinerate gains one final charge, irradiating the area around you and increasing damage dealt by ×300% but costing an additional 50 Mana per second.",
+            "affixes": [
+              "Vulnerable Damage",
+              "Maximum Life",
+              "Damage Reduction",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Damage"
+            ]
+          },
+          {
+            "slot": "Chest",
+            "item": "Raiment of the Infinite",
+            "rarity": "Unique",
+            "power": "Teleport pulls Close enemies to you and you gain 50% Damage Reduction for 8 seconds.",
+            "affixes": [
+              "Vulnerable Damage",
+              "Maximum Life",
+              "Damage Reduction",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Defensive: Maximum Life"
+            ]
+          },
+          {
+            "slot": "Gloves",
+            "item": "Fists of Fate",
+            "rarity": "Unique",
+            "power": "Your attacks randomly deal 1% to 300% of their normal damage.",
+            "affixes": [
+              "Vulnerable Damage",
+              "Maximum Life",
+              "Damage Reduction",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Damage"
+            ]
+          },
+          {
+            "slot": "Helm",
+            "item": "Aspect of Channeling",
+            "rarity": "Legendary",
+            "power": "While channeling a Skill, all damage is increased by ×70%.",
+            "affixes": [
+              "Vulnerable Damage",
+              "Maximum Life",
+              "Damage Reduction",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Defensive: Maximum Life"
+            ]
+          },
+          {
+            "slot": "Pants",
+            "item": "Aspect of Conflagration",
+            "rarity": "Legendary",
+            "power": "While channeling Incinerate, your Burning damage is increased by ×45%. \n\nEnemies damaged by Incinerate explode, Burning all surrounding enemies for 0 over 6 seconds. Can only occur once every 3 second",
+            "affixes": [
+              "Vulnerable Damage",
+              "Maximum Life",
+              "Damage Reduction",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Defensive: Maximum Life"
+            ]
+          },
+          {
+            "slot": "Boots",
+            "item": "Vanquishing Aspect",
+            "rarity": "Legendary",
+            "power": "You deal ×90% more damage to Incapacitated enemies.",
+            "affixes": [
+              "Vulnerable Damage",
+              "Maximum Life",
+              "Damage Reduction",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Mobility: Movement Speed"
+            ]
+          },
+          {
+            "slot": "Amulet",
+            "item": "Shattered Aspect",
+            "rarity": "Legendary",
+            "power": "After Freeze expires, enemies explode for ×75% of the damage you dealt to them while Frozen.",
+            "affixes": [
+              "Vulnerable Damage",
+              "Maximum Life",
+              "Damage Reduction",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Damage"
+            ]
+          },
+          {
+            "slot": "Ring",
+            "item": "Shivering Aspect",
+            "rarity": "Legendary",
+            "power": "Enemies take up to ×120% increased damage based on how Chilled or Staggered they have built up.",
+            "affixes": [
+              "Vulnerable Damage",
+              "Maximum Life",
+              "Damage Reduction",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Damage"
+            ]
+          },
+          {
+            "slot": "Ring",
+            "item": "Aspect of the Protector",
+            "rarity": "Legendary",
+            "power": "Damaging an Elite enemy grants you a Barrier for 100% of your Maximum Life for 10 seconds. This effect can only happen once every 20 seconds.",
+            "affixes": [
+              "Vulnerable Damage",
+              "Maximum Life",
+              "Damage Reduction",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Damage"
+            ]
+          },
+          {
+            "slot": "Offhand",
+            "item": "Elementalist's Aspect",
+            "rarity": "Legendary",
+            "power": "Skill Casts at or above 100 Mana gain a +45% increased Critical Strike Chance.",
+            "affixes": [
+              "Vulnerable Damage",
+              "Maximum Life",
+              "Damage Reduction",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Damage"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "final",
+        "name": "Endgame Final",
+        "grade": "S",
+        "power": 1.0,
+        "when": "Torment IX+, high Pit tiers, Uber bosses.",
+        "summary": "Final gear: same items, Greater Affixes and Masterworking.",
+        "acquire": [
+          {
+            "item": "Greater Affixes and Masterworking",
+            "how": "Re-roll for Greater Affixes on the Stat Priority stats, then Masterwork the top stat on each piece."
+          }
+        ]
       }
     ]
   },

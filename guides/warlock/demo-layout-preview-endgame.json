@@ -567,6 +567,350 @@
         "masterwork": "Crit Core Skill Damage",
         "socket": "Example Gem"
       }
+    ],
+    "stages": [
+      {
+        "key": "starter",
+        "name": "Starter",
+        "when": "Level 70, Torment I (example)",
+        "summary": "Example: the minimum gear that runs the build.",
+        "slots": [
+          {
+            "slot": "Helm",
+            "item": "Example Unique Helm",
+            "rarity": "Unique",
+            "power": "Placeholder unique power.",
+            "affixes": [
+              "Cooldown Reduction",
+              "Maximum Life",
+              "Armor"
+            ],
+            "greater_affixes": [
+              "Cooldown Reduction"
+            ],
+            "temper": [
+              "Utility: Cooldown"
+            ],
+            "masterwork": "Crit Cooldown Reduction",
+            "socket": "Example Gem"
+          },
+          {
+            "slot": "Chest Armor",
+            "item": "Rare Chest Armor",
+            "rarity": "Rare",
+            "power": "Any Rare with these affixes until a Legendary with the listed Aspect drops.",
+            "affixes": [
+              "Maximum Life",
+              "Armor",
+              "Total Armor"
+            ],
+            "temper": [
+              "Defensive: Max Life"
+            ]
+          },
+          {
+            "slot": "Gloves",
+            "item": "Rare Gloves",
+            "rarity": "Rare",
+            "power": "Any Rare with these affixes until a Legendary with the listed Aspect drops.",
+            "affixes": [
+              "Attack Speed",
+              "Critical Strike Chance",
+              "Ranks of Core Skill"
+            ],
+            "temper": [
+              "Offensive: Crit Chance"
+            ]
+          },
+          {
+            "slot": "Pants",
+            "item": "Rare Pants",
+            "rarity": "Rare",
+            "power": "Any Rare with these affixes until a Legendary with the listed Aspect drops.",
+            "affixes": [
+              "Maximum Life",
+              "Damage Reduction",
+              "Armor"
+            ],
+            "temper": [
+              "Defensive: Damage Reduction"
+            ]
+          },
+          {
+            "slot": "Boots",
+            "item": "Rare Boots",
+            "rarity": "Rare",
+            "power": "Any Rare with these affixes until a Legendary with the listed Aspect drops.",
+            "affixes": [
+              "Movement Speed",
+              "Maximum Life",
+              "Evade Charges"
+            ],
+            "temper": [
+              "Mobility: Movement Speed"
+            ]
+          },
+          {
+            "slot": "Amulet",
+            "item": "Example Legendary Amulet",
+            "rarity": "Legendary",
+            "power": "Placeholder aspect.",
+            "affixes": [
+              "Ranks of Core Skill",
+              "Cooldown Reduction",
+              "Maximum Life"
+            ],
+            "greater_affixes": [
+              "Ranks of Core Skill"
+            ],
+            "temper": [
+              "Utility: Cooldown",
+              "Offensive: Damage"
+            ],
+            "masterwork": "Crit Ranks",
+            "socket": ""
+          },
+          {
+            "slot": "Ring 1",
+            "item": "Rare Ring",
+            "rarity": "Rare",
+            "power": "Any Rare with these affixes until a Legendary with the listed Aspect drops.",
+            "affixes": [
+              "Critical Strike Chance",
+              "Critical Strike Damage",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Offensive: Crit Damage"
+            ]
+          },
+          {
+            "slot": "Ring 2",
+            "item": "Rare Ring",
+            "rarity": "Rare",
+            "power": "Any Rare with these affixes until a Legendary with the listed Aspect drops.",
+            "affixes": [
+              "Critical Strike Chance",
+              "Resource Generation",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Resource: Generation"
+            ]
+          },
+          {
+            "slot": "Weapon",
+            "item": "Rare Weapon",
+            "rarity": "Rare",
+            "power": "Any Rare with these affixes until a Legendary with the listed Aspect drops.",
+            "affixes": [
+              "Core Skill Damage",
+              "Vulnerable Damage",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Offensive: Core Damage",
+              "Weapon: Vulnerable"
+            ]
+          }
+        ],
+        "grade": "B"
+      },
+      {
+        "key": "mid",
+        "name": "Mid Game",
+        "when": "Torment V-VIII (example)",
+        "summary": "Example: every Aspect and Unique, no Mythic.",
+        "slots": [
+          {
+            "slot": "Helm",
+            "item": "Example Unique Helm",
+            "rarity": "Unique",
+            "power": "Placeholder unique power.",
+            "affixes": [
+              "Cooldown Reduction",
+              "Maximum Life",
+              "Armor"
+            ],
+            "greater_affixes": [
+              "Cooldown Reduction"
+            ],
+            "temper": [
+              "Utility: Cooldown"
+            ],
+            "masterwork": "Crit Cooldown Reduction",
+            "socket": "Example Gem"
+          },
+          {
+            "slot": "Chest Armor",
+            "item": "Example Legendary Chest",
+            "rarity": "Legendary",
+            "power": "Placeholder aspect: damage reduction while channeling.",
+            "affixes": [
+              "Maximum Life",
+              "Armor",
+              "Total Armor"
+            ],
+            "greater_affixes": [
+              "Maximum Life"
+            ],
+            "temper": [
+              "Defensive: Max Life"
+            ],
+            "masterwork": "Crit Maximum Life",
+            "socket": "Example Gem"
+          },
+          {
+            "slot": "Gloves",
+            "item": "Example Legendary Gloves",
+            "rarity": "Legendary",
+            "power": "",
+            "affixes": [
+              "Attack Speed",
+              "Critical Strike Chance",
+              "Ranks of Core Skill"
+            ],
+            "greater_affixes": [
+              "Critical Strike Chance"
+            ],
+            "temper": [
+              "Offensive: Crit Chance"
+            ],
+            "masterwork": "Crit Attack Speed",
+            "socket": ""
+          },
+          {
+            "slot": "Pants",
+            "item": "Example Legendary Pants",
+            "rarity": "Legendary",
+            "power": "Placeholder mythic power.",
+            "affixes": [
+              "Maximum Life",
+              "Damage Reduction",
+              "Armor"
+            ],
+            "greater_affixes": [],
+            "temper": [
+              "Defensive: Damage Reduction"
+            ],
+            "masterwork": "Crit Maximum Life",
+            "socket": "Example Gem"
+          },
+          {
+            "slot": "Boots",
+            "item": "Example Legendary Boots",
+            "rarity": "Legendary",
+            "power": "Placeholder aspect: movement speed after evading.",
+            "affixes": [
+              "Movement Speed",
+              "Maximum Life",
+              "Evade Charges"
+            ],
+            "greater_affixes": [
+              "Movement Speed"
+            ],
+            "temper": [
+              "Mobility: Movement Speed"
+            ],
+            "masterwork": "Crit Movement Speed",
+            "socket": ""
+          },
+          {
+            "slot": "Amulet",
+            "item": "Example Legendary Amulet",
+            "rarity": "Legendary",
+            "power": "Placeholder aspect.",
+            "affixes": [
+              "Ranks of Core Skill",
+              "Cooldown Reduction",
+              "Maximum Life"
+            ],
+            "greater_affixes": [
+              "Ranks of Core Skill"
+            ],
+            "temper": [
+              "Utility: Cooldown",
+              "Offensive: Damage"
+            ],
+            "masterwork": "Crit Ranks",
+            "socket": ""
+          },
+          {
+            "slot": "Ring 1",
+            "item": "Example Unique Ring",
+            "rarity": "Unique",
+            "power": "Placeholder unique power.",
+            "affixes": [
+              "Critical Strike Chance",
+              "Critical Strike Damage",
+              "Maximum Life"
+            ],
+            "greater_affixes": [
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Offensive: Crit Damage"
+            ],
+            "masterwork": "Crit Critical Strike Damage",
+            "socket": "Example Gem"
+          },
+          {
+            "slot": "Ring 2",
+            "item": "Example Legendary Ring",
+            "rarity": "Legendary",
+            "power": "Placeholder aspect.",
+            "affixes": [
+              "Critical Strike Chance",
+              "Resource Generation",
+              "Maximum Life"
+            ],
+            "greater_affixes": [],
+            "temper": [
+              "Resource: Generation"
+            ],
+            "masterwork": "Crit Critical Strike Chance",
+            "socket": "Example Gem"
+          },
+          {
+            "slot": "Weapon",
+            "item": "Example Legendary Focus Weapon",
+            "rarity": "Legendary",
+            "power": "Placeholder aspect: bonus damage to vulnerable enemies.",
+            "affixes": [
+              "Core Skill Damage",
+              "Vulnerable Damage",
+              "Critical Strike Damage"
+            ],
+            "greater_affixes": [
+              "Core Skill Damage"
+            ],
+            "temper": [
+              "Offensive: Core Damage",
+              "Weapon: Vulnerable"
+            ],
+            "masterwork": "Crit Core Skill Damage",
+            "socket": "Example Gem"
+          }
+        ],
+        "grade": "B"
+      },
+      {
+        "key": "final",
+        "name": "Endgame Final",
+        "when": "Torment IX+ (example)",
+        "summary": "Example: the Mythic and Greater Affixes.",
+        "acquire": [
+          {
+            "item": "Example Unique Helm",
+            "how": "Example source."
+          },
+          {
+            "item": "Example Mythic Pants",
+            "how": "Mythic: drops in Torment (better odds at higher Torment and from Greater Lair bosses), or craft it at the Blacksmith for 2 Resplendent Sparks (Season Rank alone gives up to 14 Sparks)."
+          }
+        ],
+        "grade": "B"
+      }
     ]
   },
   "sources": [

@@ -110,7 +110,16 @@ page read like a real guide.
     ],
     "aspects":  [ {"name": "Sadistic Aspect", "slot": "Amulet", "why": "..."} ],
     "uniques":  [ {"name": "Temerity", "slot": "Pants", "priority": "BiS", "why": "..."} ],  // priority: BiS | Alt | Mythic | Leveling
-    "extra_slots": [ {"slot": "Talisman", "item": "...", "note": "..."}, {"slot": "Charm 1", "item": "...", "note": "..."} ]
+    "extra_slots": [ {"slot": "Talisman", "item": "...", "note": "..."}, {"slot": "Charm 1", "item": "...", "note": "..."} ],
+    "stages": [                              // REQUIRED: the three gear tabs (see "Gear stages" below)
+      {"key": "starter", "name": "Starter", "grade": "B+", "when": "Level 70, Torment I-IV",
+       "summary": "Minimum viable gear, incl. any Unique the build cannot start without.",
+       "slots": [ /* same shape as gear.slots */ ]},
+      {"key": "mid", "name": "Mid Game", "grade": "A", "when": "Torment V-VIII", "summary": "...", "slots": [ ]},
+      {"key": "final", "name": "Endgame Final", "grade": "S", "when": "Torment IX-XII, Pit 100+",
+       "summary": "...",                     // slots optional: defaults to gear.slots
+       "acquire": [ {"item": "Ring of Starless Skies", "how": "Where / how to get it"} ]}   // farm order, REQUIRED
+    ]
   },
 
   "stats": {
@@ -171,7 +180,7 @@ page read like a real guide.
 | I | Overview | `overview`, `tiers`, `skills.bar` |
 | II | Skills & Rotation | `skills` |
 | III | Paragon Board | `paragon` |
-| IV | Gear, Aspects & Uniques | `gear` |
+| IV | Gear, Aspects & Uniques | `gear` (stage tabs from `gear.stages`) |
 | V | Stats, Tempering & Gems | `stats` |
 | VI | Seasonal Mechanics | `seasonal` |
 | VII | Runes, Mercenaries & Systems | `systems` |
@@ -297,6 +306,50 @@ Layouts for every class come from the game data (`tools/paragon_from_d4data.py`,
 `skill/assets/paragon/README.md`); never draw a board from memory. Fill `allocated` with
 `tools/paragon_autopath.py` (a computed route) and hand-edit it when the build's exact path
 is known. If a layout is missing the map shows an empty frame and the renderer warns.
+
+## Gear stages
+
+Every guide shows its gear as three tabs the reader flips between. Each stage has its own
+`slots` (same shape as `gear.slots`), a `grade`, a `when` and a `summary`; the renderer
+refuses a guide without them, in the wrong order, or recommending an item that is not
+available yet at that stage (`skill/scripts/gear_stages.py`).
+
+| Guide | Stage keys (in order) | What goes in it | Allowed rarities |
+|---|---|---|---|
+| Leveling | `starter` | Yellow (Rare) gear with affix and temper targets | Rare (Magic) |
+| | `legendary` | Legendaries carrying the recommended Aspects, leveling Uniques. Defaults to `gear.slots` | Rare, Legendary, Unique |
+| | `transition` | Bridge into the endgame build (usually its Mid Game gear) | Rare, Legendary, Unique |
+| Endgame | `starter` | Where the build CAN start: the Uniques it cannot work without plus the core Aspects, Rares elsewhere | Rare, Legendary, Unique |
+| | `mid` | Torment level: every recommended Aspect and Unique, no Mythic | Legendary, Unique (Rare warns) |
+| | `final` | Final iteration with Mythics, plus `acquire`: the order to farm it. Defaults to `gear.slots` | Legendary, Unique, Mythic |
+
+Availability rules (Season 16, Lord of Hatred):
+- **Mythic Uniques are endgame-only** (Torment drops, Lair bosses, 2 Resplendent Sparks at the
+  Blacksmith). They may only appear in an endgame guide's `final` stage. A Leveling guide may
+  not name a Mythic anywhere (gear, stages, progression, transition, overview, variants,
+  skills, stats, systems); point to the endgame guide's Endgame Final tab instead. Mythics are
+  detected from game data (`mythic` in `data/gamedata`), so a Mythic mislabelled "Unique" is
+  still caught.
+- **Aspects only roll on Legendary items** since Lord of Hatred (no Codex of Power, no
+  imprinting onto Rares), so a Rare slot must not carry an aspect.
+
+**Gear-aware Overall tier.** Each stage's `grade` is the build's overall strength with that
+stage's gear (S+ to D). `tiers.overall` must equal the weighted blend of the stage grades,
+rounded to the nearest grade step: Leveling = Starter 30% + Legendary 40% + Transition 30%;
+Endgame = Starter 20% + Mid Game 30% + Endgame Final 50%. The renderer errors when they
+differ and prints the grade to use. Speedfarming, Bossing and Pushing stay graded on final
+gear. The last stage's grade is the build's full-gear grade (what `tiers.overall` used to be).
+
+Grading stages: research what the build does with each stage's gear. For a second opinion,
+`python -m tools.theorycraft stages guides/<class>/<slug>.json` scores each stage's Aspects and
+Uniques in the theorycraft engine (power = share of the full-gear score) and suggests grades;
+`--write` saves them and the blended Overall, `--keep` keeps grades already written. The engine
+only sees items in the game data, so check its suggestions on meta guides.
+
+`index.json` carries `stage_grades`, `stage_names`, `gear_gate` (grade steps between the first
+and last stage) and `mythic_final`. The app shows them as a "Gear B+ → A → S · Mythic" tag,
+can rank by "Tier with Starter gear", and its Recommended sort puts the build that is stronger
+on Starter gear first when two builds share a tier.
 
 ## Gear page
 
