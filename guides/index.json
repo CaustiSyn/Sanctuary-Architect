@@ -73,7 +73,9 @@
       "ai_crafted": false,
       "version": "Season 16 · 3.3.0 (pre-launch) · 2026-11-30",
       "submitter": "syncrosys",
-      "submitted_by": "Syncrosys"
+      "submitted_by": "Syncrosys",
+      "updated_by": "Real-Caustic",
+      "updater": "real-caustic"
     },
     {
       "id": "barbarian/whirlwind-barbarian-ai-leveling",
@@ -188,7 +190,7 @@
       "patch": "3.3.0",
       "updated": "2026-12-01",
       "difficulty": "Easy",
-      "budget": "Starter (no uniques required; Codex aspects from three dungeons)",
+      "budget": "Starter (no uniques required; aspects as Legendaries drop)",
       "tagline": "Level 1-70 on Dance of Knives with Poison Imbuement, then hand off to **Poison Flurry**, the Season 16 Rogue boss killer that keeps your spin, your Imbuement and your Spellbound Steel charms.",
       "keywords": [
         "Blade Shift",
@@ -235,7 +237,7 @@
       "patch": "3.3.0 (pre-launch)",
       "updated": "2026-11-30",
       "difficulty": "Easy",
-      "budget": "Starter (no uniques required; Codex aspects from three dungeons)",
+      "budget": "Starter (no uniques required; aspects as Legendaries drop)",
       "tagline": "The Season 16 starter pick on every list: Dance of Knives from level 3, Star Shards at 15, Inner Sight at 20, and the same bar carries you straight into the endgame guide. **Pre-launch guide:** Season 16 starts December 1; re-verify after launch.",
       "keywords": [
         "Blade Shift",
@@ -254,7 +256,9 @@
       "ai_crafted": false,
       "version": "Season 16 · 3.3.0 (pre-launch) · 2026-11-30",
       "submitter": "syncrosys",
-      "submitted_by": "Syncrosys"
+      "submitted_by": "Syncrosys",
+      "updated_by": "Real-Caustic",
+      "updater": "real-caustic"
     },
     {
       "id": "rogue/dance-of-knives-rogue-overall",

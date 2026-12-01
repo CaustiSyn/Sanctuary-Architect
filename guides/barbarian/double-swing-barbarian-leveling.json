@@ -15,7 +15,8 @@
     "also_good_for": [
       "Bossing"
     ],
-    "submitted_by": "syncrosys"
+    "submitted_by": "syncrosys",
+    "updated_by": "real-caustic"
   },
   "tiers": {
     "speedfarming": {
@@ -54,7 +55,7 @@
       "Double Swing damage doubled in patch 3.3.0, the biggest single Barbarian buff",
       "Strong single target and elite damage from level 3",
       "Same core skill, Arsenal and many aspects as the endgame build, so no awkward transition",
-      "Cheap: no uniques or Codex aspects needed (one Codex aspect is optional)",
+      "Cheap: no uniques needed, and the aspects are common Legendary drops",
       "Fortify and shouts make it forgiving on Hard/Expert"
     ],
     "weaknesses": [
@@ -443,7 +444,7 @@
         "slot": "Pants",
         "item": "Aspect of Tempering Blows",
         "rarity": "Legendary",
-        "power": "The only Codex aspect in the list: Defiled Catacomb, Fractured Peaks. Alt: Aspect of Might for damage reduction from Basic Skills.",
+        "power": "Drops on Legendary items (no dungeon unlock since Lord of Hatred). Alt: Aspect of Might for damage reduction from Basic Skills.",
         "affixes": [
           "Maximum Life",
           "Strength",
@@ -620,7 +621,7 @@
       {
         "name": "Aspect of Tempering Blows",
         "slot": "Pants",
-        "why": "The one aspect you can unlock from a dungeon (Defiled Catacomb, Fractured Peaks)."
+        "why": "Defensive pick; drops on Legendary items like every other aspect."
       },
       {
         "name": "Vehement Brawler's Aspect",
@@ -864,10 +865,10 @@
     ],
     "other": [
       {
-        "title": "Codex of Power",
-        "detail": "Only one aspect in this build is a dungeon unlock. Everything else comes from salvaging Legendaries that carry it, so salvage every Legendary you are not wearing.",
+        "title": "Finding aspects",
+        "detail": "Since Lord of Hatred no aspect is a dungeon unlock: every aspect comes from Legendaries that carry it, so keep or salvage every Legendary with a listed aspect.",
         "items": [
-          "Aspect of Tempering Blows: Defiled Catacomb, Fractured Peaks"
+          "Aspect of Tempering Blows: drops on Legendary items"
         ]
       },
       {
@@ -915,7 +916,7 @@
         "Level 22: Fury Generation on Wrath",
         "Level 24: Duration Bonus on Wrath",
         "Level 25: Deep Impact on Wrath (stand-in)",
-        "Run the Defiled Catacomb for {l:Aspect of Tempering Blows}",
+        "Equip {l:Aspect of Tempering Blows} when a Legendary with it drops",
         "Equip the Practiced Technique Charms for Attack Speed, Movement Speed and kill XP"
       ]
     },
@@ -1091,7 +1092,7 @@
     },
     "Aspect of Tempering Blows": {
       "kind": "Legendary Aspect · Pants",
-      "text": "Codex unlock from the Defiled Catacomb in Fractured Peaks."
+      "text": "Drops on Legendary items."
     },
     "Vehement Brawler's Aspect": {
       "kind": "Legendary Aspect · Weapon",
