@@ -17,17 +17,18 @@
     "removed": [
       "Runewords inactive this season (per d4guides.gg; verify at launch)"
     ],
-    "verified": "2026-11-29",
+    "verified": "2026-12-01",
     "sources": [
       "https://d4guides.gg/en/news/diablo-4-season-of-tyrael-s-gambit-season-16-starts-december-1",
-      "https://www.duskforge.gg/d4/guides/seasons/next-season"
+      "https://www.duskforge.gg/d4/guides/seasons/next-season",
+      "https://www.purediablo.com/diablo-4-3-3-0-patch-notes-for-season-16"
     ],
     "cross_check": [
       "https://maxroll.gg/d4",
       "https://mobalytics.gg/diablo-4"
     ]
   },
-  "count": 10,
+  "count": 12,
   "guides": [
     {
       "id": "barbarian/double-swing-barbarian-leveling",
@@ -163,6 +164,53 @@
       "version": "Season 16 · 3.3.0 · 2026-11-30",
       "submitter": "syncrosys",
       "submitted_by": "Syncrosys"
+    },
+    {
+      "id": "rogue/dance-of-knives-rogue-leveling-bossing",
+      "path": "guides/rogue/dance-of-knives-rogue-leveling-bossing.html",
+      "class": "Rogue",
+      "build_name": "Dance of Knives Rogue Leveling (Bossing route)",
+      "archetype": "Spin-to-Win / Poison Imbuement",
+      "purpose": "Leveling",
+      "types": [
+        "Leveling",
+        "Speedfarming"
+      ],
+      "tier": "S",
+      "grades": {
+        "speedfarming": "S",
+        "bossing": "B",
+        "pushing": "B",
+        "overall": "S"
+      },
+      "season": "Season 16: Season of Tyrael's Gambit",
+      "season_number": 16,
+      "patch": "3.3.0",
+      "updated": "2026-12-01",
+      "difficulty": "Easy",
+      "budget": "Starter (no uniques required; Codex aspects from three dungeons)",
+      "tagline": "Level 1-70 on Dance of Knives with Poison Imbuement, then hand off to **Poison Flurry**, the Season 16 Rogue boss killer that keeps your spin, your Imbuement and your Spellbound Steel charms.",
+      "keywords": [
+        "Blade Shift",
+        "Dance of Knives",
+        "Dash",
+        "Concealment",
+        "Dark Shroud",
+        "Poison Imbuement",
+        "Etna's Lost Dagger",
+        "Asheara's Khanjar",
+        "Death's Pavane",
+        "Penitent Greaves"
+      ],
+      "transition_to": "rogue/poison-flurry-rogue-bossing",
+      "demo": false,
+      "ai_crafted": false,
+      "version": "Season 16 · 3.3.0 · 2026-12-01",
+      "submitter": "real-caustic",
+      "submitted_by": "Real-Caustic",
+      "nuances": [
+        "Hand off to a bossing build (Uber bosses) instead of the Overall build"
+      ]
     },
     {
       "id": "rogue/dance-of-knives-rogue-leveling",
@@ -304,6 +352,53 @@
       "version": "Season 16 · 3.3.0 · 2026-11-30",
       "submitter": "syncrosys",
       "submitted_by": "Syncrosys"
+    },
+    {
+      "id": "rogue/poison-flurry-rogue-bossing",
+      "path": "guides/rogue/poison-flurry-rogue-bossing.html",
+      "class": "Rogue",
+      "build_name": "Poison Flurry Rogue",
+      "archetype": "Poison Imbuement / Spellbound Steel + Sightless",
+      "purpose": "Bossing",
+      "types": [
+        "Bossing",
+        "Endgame Push"
+      ],
+      "tier": "A+",
+      "grades": {
+        "speedfarming": "A",
+        "bossing": "A+",
+        "pushing": "A",
+        "overall": "A"
+      },
+      "season": "Season 16: Season of Tyrael's Gambit",
+      "season_number": 16,
+      "patch": "3.3.0",
+      "updated": "2026-12-01",
+      "difficulty": "Medium",
+      "budget": "Mid-High (Godslayer Crown, Fist of the Iron Rose, Etna's Lost Dagger; no Mythics)",
+      "tagline": "Dance of Knives still does the damage; Flurry stacks Poison up close and Shadow Clone Sentries copy your Poison Imbuement. Spellbound Steel 5 + Sightless 3 through Horadric jewelry.",
+      "keywords": [
+        "Flurry",
+        "Dance of Knives",
+        "Shadow Clone",
+        "Poison Imbuement",
+        "Concealment",
+        "Dark Shroud",
+        "Godslayer Crown",
+        "Fist of the Iron Rose",
+        "Etna's Lost Dagger",
+        "Asheara's Khanjar"
+      ],
+      "transition_to": null,
+      "demo": false,
+      "ai_crafted": false,
+      "version": "Season 16 · 3.3.0 · 2026-12-01",
+      "submitter": "real-caustic",
+      "submitted_by": "Real-Caustic",
+      "nuances": [
+        "Endgame handoff from the Dance of Knives leveling (bossing route) guide"
+      ]
     },
     {
       "id": "sorcerer/ball-lightning-sorcerer-overall",
@@ -471,6 +566,11 @@
       "login": "syncrosys",
       "name": "Syncrosys",
       "builds": 10
+    },
+    {
+      "login": "real-caustic",
+      "name": "Real-Caustic",
+      "builds": 2
     }
   ]
 }
