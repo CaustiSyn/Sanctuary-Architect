@@ -36,6 +36,10 @@ class PackagingTest(unittest.TestCase):
             names = z.namelist()
             self.assertIn(f"{NAME}/SKILL.md", names)
             self.assertIn(f"{NAME}/scripts/check_update.py", names)
+            howto = z.read(f"{NAME}/HOWTO.txt").decode()
+            self.assertIn("/plugin marketplace add CaustiSyn/Sanctuary-Architect", howto)
+            self.assertIn("Debian", howto)
+            self.assertNotIn("**", howto)
             self.assertFalse([n for n in names if "__pycache__" in n])
             info = json.loads(z.read(f"{NAME}/version.json"))
             self.assertEqual(info["version"], self.latest["version"])
@@ -47,6 +51,7 @@ class PackagingTest(unittest.TestCase):
         pj = json.loads((plugin / ".claude-plugin" / "plugin.json").read_text())
         self.assertEqual((pj["name"], pj["version"]), (NAME, self.latest["version"]))
         self.assertTrue((plugin / "skills" / NAME / "SKILL.md").is_file())
+        self.assertTrue((plugin / "HOWTO.txt").is_file())
         market = json.loads((self.out / ".claude-plugin" / "marketplace.json").read_text())
         entry = market["plugins"][0]
         self.assertEqual(entry["source"], f"./dist/plugin/{NAME}")

@@ -84,6 +84,8 @@ The landing page is deployed by `.github/workflows/pages.yml` (enable **Settings
 
 ## Install the Claude skill or plugin
 
+**Step by step for Windows, Mac and Linux (Debian/Ubuntu): [INSTALL.md](INSTALL.md)** (also inside each zip as `HOWTO.txt`).
+
 Every change to `skill/` (or the app version) on the default branch is packaged by the
 **Package skill** workflow and committed to `dist/`, with a version that goes up on every
 skill change (`dist/latest.json`).

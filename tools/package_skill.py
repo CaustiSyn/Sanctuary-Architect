@@ -10,6 +10,7 @@ Outputs (committed to the default branch by .github/workflows/package-skill.yml)
                                           or unzip into ~/.claude/skills/ for Claude Code
     dist/sanctuary-architect-plugin.zip   the same skill as a Claude Code plugin
     dist/plugin/sanctuary-architect/      the unpacked plugin, which the marketplace below points at
+    dist/<package>/HOWTO.txt              INSTALL.md as plain text, inside both zips
     dist/latest.json                      the published version; the skill's update check reads it
     .claude-plugin/marketplace.json       lets Claude Code install the plugin from this repo
 
@@ -40,7 +41,7 @@ BRANCH = "Sanctuary-Architect"
 RAW = f"https://raw.githubusercontent.com/{REPO}/{BRANCH}"
 DESCRIPTION = ("Diablo 4 build architect: researches the current season and writes Maxroll-style "
                "build guides into the Sanctuary Architect app.")
-VERSION_PATHS = ["skill", "tools/package_skill.py"]
+VERSION_PATHS = ["skill", "tools/package_skill.py", "INSTALL.md"]
 ZIP_TIME = (2020, 1, 1, 0, 0, 0)
 SKIP_PARTS = {"__pycache__", ".DS_Store"}
 
@@ -84,6 +85,14 @@ def skill_md(text: str) -> str:
     return re.sub(r"(?m)^name:\s*.*$", f"name: {NAME}", text, count=1)
 
 
+def howto_text() -> str:
+    """INSTALL.md as plain text (HOWTO.txt in each package), with Windows line endings."""
+    text = (ROOT / "INSTALL.md").read_text(encoding="utf-8")
+    text = re.sub(r"\*\*(.+?)\*\*", r"\1", text).replace("`", "")
+    text = re.sub(r"(?m)^(#+) (.*)$", lambda m: m.group(2).upper() if len(m.group(1)) < 3 else m.group(2), text)
+    return text.replace("\r\n", "\n").replace("\n", "\r\n")
+
+
 def write_skill(dest: Path, info: dict, package: str) -> None:
     for src in skill_files():
         rel = src.relative_to(SKILL_SRC)
@@ -95,6 +104,7 @@ def write_skill(dest: Path, info: dict, package: str) -> None:
             shutil.copyfile(src, out)
     (dest / "version.json").write_text(json.dumps({**info, "package": package}, indent=2) + "\n",
                                        encoding="utf-8", newline="\n")
+    (dest / "HOWTO.txt").write_bytes(howto_text().encode("utf-8"))
 
 
 def zip_dir(src: Path, arc_root: str) -> bytes:
@@ -133,6 +143,7 @@ def build(out_root: Path) -> dict:
         }
         (plugin_dir / ".claude-plugin" / "plugin.json").write_text(json.dumps(plugin_json, indent=2) + "\n",
                                                                      encoding="utf-8", newline="\n")
+        (plugin_dir / "HOWTO.txt").write_bytes(howto_text().encode("utf-8"))
         plugin_zip = zip_dir(plugin_dir, NAME)
 
         if dist.exists():
