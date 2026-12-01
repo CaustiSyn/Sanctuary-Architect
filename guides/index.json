@@ -28,7 +28,7 @@
       "https://mobalytics.gg/diablo-4"
     ]
   },
-  "count": 12,
+  "count": 14,
   "guides": [
     {
       "id": "barbarian/double-swing-barbarian-leveling",
@@ -215,6 +215,52 @@
       ]
     },
     {
+      "id": "rogue/dance-of-knives-rogue-leveling-meta",
+      "path": "guides/rogue/dance-of-knives-rogue-leveling-meta.html",
+      "class": "Rogue",
+      "build_name": "Dance of Knives Rogue Leveling",
+      "archetype": "Spin-to-Win / Poison Imbuement",
+      "purpose": "Leveling",
+      "types": [
+        "Leveling",
+        "Speedfarming"
+      ],
+      "tier": "S",
+      "grades": {
+        "speedfarming": "S",
+        "bossing": "B",
+        "pushing": "B",
+        "overall": "S"
+      },
+      "season": "Season 16: Season of Tyrael's Gambit",
+      "season_number": 16,
+      "patch": "3.3.0 (build 74415, live)",
+      "updated": "2026-12-01",
+      "difficulty": "Easy",
+      "budget": "Starter (no uniques required; aspects as Legendaries drop)",
+      "tagline": "The Season 16 starter pick on every list: Dance of Knives from level 3, Star Shards at 15, Inner Sight at 20, and the same bar carries you straight into the endgame guide. **Verified against the Season 16 launch patch notes (3.3.0, build 74415, December 1).**",
+      "keywords": [
+        "Blade Shift",
+        "Dance of Knives",
+        "Dash",
+        "Concealment",
+        "Dark Shroud",
+        "Poison Imbuement",
+        "Etna's Lost Dagger",
+        "Asheara's Khanjar",
+        "Death's Pavane",
+        "Penitent Greaves"
+      ],
+      "transition_to": "rogue/dance-of-knives-rogue-overall-meta",
+      "demo": false,
+      "ai_crafted": false,
+      "version": "Season 16 · 3.3.0 (build 74415, live) · 2026-12-01",
+      "submitter": "syncrosys",
+      "submitted_by": "Syncrosys",
+      "updated_by": "Real-Caustic",
+      "updater": "real-caustic"
+    },
+    {
       "id": "rogue/dance-of-knives-rogue-leveling",
       "path": "guides/rogue/dance-of-knives-rogue-leveling.html",
       "class": "Rogue",
@@ -254,6 +300,56 @@
       "version": "Season 16 · 3.3.0 · 2026-12-01",
       "submitter": "claude",
       "submitted_by": "Claude"
+    },
+    {
+      "id": "rogue/dance-of-knives-rogue-overall-meta",
+      "path": "guides/rogue/dance-of-knives-rogue-overall-meta.html",
+      "class": "Rogue",
+      "build_name": "Dance of Knives Rogue",
+      "archetype": "Poison Imbuement / Spellbound Steel",
+      "purpose": "Overall",
+      "types": [
+        "Overall",
+        "Speedfarming",
+        "Endgame Push"
+      ],
+      "tier": "S",
+      "grades": {
+        "speedfarming": "S",
+        "bossing": "B+",
+        "pushing": "A",
+        "overall": "S"
+      },
+      "season": "Season 16: Season of Tyrael's Gambit",
+      "season_number": 16,
+      "patch": "3.3.0 (build 74415, live)",
+      "updated": "2026-12-01",
+      "difficulty": "Easy",
+      "budget": "Mid (Etna's Lost Dagger + full Spellbound Steel set; no Mythics required)",
+      "tagline": "Hold Dance of Knives, weave Poison Imbuement, and let the Spellbound Steel set fire every Imbuement at once. Season 16 Horadric Items add Phoba of the Sightless for a permanent extra clone. **Verified against the Season 16 launch patch notes (3.3.0, build 74415, December 1).**",
+      "keywords": [
+        "Dash",
+        "Dance of Knives",
+        "Concealment",
+        "Dark Shroud",
+        "Poison Imbuement",
+        "Shadow Clone",
+        "Etna's Lost Dagger",
+        "Cowl of the Nameless",
+        "Asheara's Khanjar",
+        "Shrouded Gift",
+        "Fist of the Iron Rose",
+        "Death's Pavane",
+        "Ring of Starless Skies"
+      ],
+      "transition_to": null,
+      "demo": false,
+      "ai_crafted": false,
+      "version": "Season 16 · 3.3.0 (build 74415, live) · 2026-12-01",
+      "submitter": "syncrosys",
+      "submitted_by": "Syncrosys",
+      "updated_by": "Real-Caustic",
+      "updater": "real-caustic"
     },
     {
       "id": "rogue/dance-of-knives-rogue-overall",
@@ -557,7 +653,7 @@
     {
       "login": "syncrosys",
       "name": "Syncrosys",
-      "builds": 8
+      "builds": 10
     },
     {
       "login": "claude",
