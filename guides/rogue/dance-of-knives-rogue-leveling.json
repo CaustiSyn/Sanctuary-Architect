@@ -9,13 +9,14 @@
     "patch": "3.3.0 (pre-launch)",
     "updated": "2026-11-30",
     "difficulty": "Easy",
-    "budget": "Starter (no uniques required; Codex aspects from three dungeons)",
+    "budget": "Starter (no uniques required; aspects as Legendaries drop)",
     "also_good_for": [
       "Speedfarming"
     ],
     "slug": "dance-of-knives-rogue-leveling",
     "tagline": "The Season 16 starter pick on every list: {s:Dance of Knives} from level 3, Star Shards at 15, Inner Sight at 20, and the same bar carries you straight into the endgame guide. **Pre-launch guide:** Season 16 starts December 1; re-verify after launch.",
-    "submitted_by": "syncrosys"
+    "submitted_by": "syncrosys",
+    "updated_by": "real-caustic"
   },
   "tiers": {
     "speedfarming": {
@@ -40,20 +41,20 @@
     }
   },
   "overview": {
-    "summary": "Dance of Knives is the fastest way to level a Rogue in Season 16. You get {s:Dance of Knives} at level 3 and never stop using it: it is the same skill you spin with at Torment XII.\n\nEarly on, {s:Blade Shift} covers Energy. At 15 the Star Shards upgrade turns every knife into area damage and Combo Points boosts it; at 20 Inner Sight fixes Energy for good, Blade Shift leaves the bar and the build plays like the endgame version with leveling gear.\n\nThe Codex aspects come from three dungeons you can run on the way. Uniques are a bonus, not a requirement.",
+    "summary": "Dance of Knives is the fastest way to level a Rogue in Season 16. You get {s:Dance of Knives} at level 3 and never stop using it: it is the same skill you spin with at Torment XII.\n\nEarly on, {s:Blade Shift} covers Energy. At 15 the Star Shards upgrade turns every knife into area damage and Combo Points boosts it; at 20 Inner Sight fixes Energy for good, Blade Shift leaves the bar and the build plays like the endgame version with leveling gear.\n\nAspects drop on Legendary items as you go; there is no dungeon to farm for them. Uniques are a bonus, not a requirement.",
     "core_mechanic": "Spin {s:Dance of Knives} → Star Shards + Pierce and Size hit the whole pack → {s:Poison Imbuement} adds damage → {s:Dash} to the next pack.",
     "playstyle": "Hold the spin button and walk through packs. Before level 20, tap {s:Blade Shift} when Energy runs low; after Inner Sight, just keep spinning. Use {s:Concealment} on elites and {s:Dark Shroud} whenever it is down.",
     "key_items": [
-      "{l:Edgemaster's Aspect} (Oldstones dungeon): weapon damage boost while you have Energy",
-      "{l:Cheat's Aspect} (Luban's Rest dungeon): Damage Reduction and Movement Speed, doubled at low Life",
-      "{l:Aspect of the Protector} (Lost Archives dungeon): Barrier on elite engage",
+      "{l:Edgemaster's Aspect}: weapon damage boost while you have Energy",
+      "{l:Cheat's Aspect}: Damage Reduction and Movement Speed, doubled at low Life",
+      "{l:Aspect of the Protector}: Barrier on elite engage",
       "{l:Aspect of Imitated Imbuement} and {l:Aspect of Channeling} when they drop: both carry into the endgame"
     ],
     "strengths": [
       "Main skill at level 3, Star Shards at 15: no dead early levels",
       "Same skill bar as the endgame guide",
       "Very high movement; no aiming",
-      "Codex aspects are target-farmable from three dungeons"
+      "Every aspect works on any Legendary that drops: no farming route to follow"
     ],
     "weaknesses": [
       "Energy-starved from 3 to 20 without Blade Shift",
@@ -441,17 +442,17 @@
       {
         "name": "Edgemaster's Aspect",
         "slot": "Weapon",
-        "why": "Codex aspect from the Oldstones dungeon (Scosglen); best early damage."
+        "why": "Best early damage; drops on Legendary items (no dungeon unlock since Lord of Hatred)."
       },
       {
         "name": "Cheat's Aspect",
         "slot": "Chest",
-        "why": "Codex aspect from Luban's Rest (Scosglen); survival plus speed."
+        "why": "Survival plus speed; drops on Legendary items (no dungeon unlock since Lord of Hatred)."
       },
       {
         "name": "Aspect of the Protector",
         "slot": "Pants",
-        "why": "Codex aspect from Lost Archives (Fractured Peaks); Barrier on elites."
+        "why": "Barrier on elites; drops on Legendary items (no dungeon unlock since Lord of Hatred)."
       },
       {
         "name": "Aspect of Channeling",
@@ -640,7 +641,7 @@
         "Level 11: Dash: Charges and Cooldown Reduction",
         "Level 12: Concealment: Energy, Dark Shroud: Movement Speed",
         "Level 13: {s:Poison Imbuement}",
-        "Run Oldstones, Luban's Rest and Lost Archives for the Codex aspects"
+        "Aspects are world drops on Legendaries: wear or salvage every Legendary with a listed aspect (Helltides and Nightmare Dungeons drop the most)"
       ]
     },
     {
@@ -780,15 +781,15 @@
     },
     "Edgemaster's Aspect": {
       "kind": "Aspect · Offensive",
-      "text": "Damage scaling with current Energy. Codex: Oldstones (Scosglen)."
+      "text": "Damage scaling with current Energy. Drops on Legendary items."
     },
     "Cheat's Aspect": {
       "kind": "Aspect · Defensive",
-      "text": "15-20% Damage Reduction and 10% Movement Speed, doubled below 50% Life. Codex: Luban's Rest (Scosglen)."
+      "text": "15-20% Damage Reduction and 10% Movement Speed, doubled below 50% Life. Drops on Legendary items."
     },
     "Aspect of the Protector": {
       "kind": "Aspect · Defensive",
-      "text": "Barrier when damaging an elite. Codex: Lost Archives (Fractured Peaks)."
+      "text": "Barrier when damaging an elite. Drops on Legendary items."
     },
     "Aspect of Channeling": {
       "kind": "Aspect · Offensive",

@@ -17,6 +17,9 @@ Known landmarks as of the skill's creation (verify, do not assume they are still
 - Lord of Hatred expansion (April 2026) added **Paladin** and **Warlock**, removed skill-tree
   passives (many became aspects/uniques), and gave active skills modifier choices plus a
   skill variant. Talismans, Horadric Cube and class sets returned.
+  **Aspects are drop-only since Lord of Hatred:** dungeons no longer unlock aspects, so never
+  tell a reader to run a dungeon for one. Aspects come from Legendary items (monsters,
+  caches, War Plans).
 - Season 15 "Hell's Legacy" (Sept 15, 2026) brought back Diablo II runes and runewords,
   Leoric's Crown and Abyssal Splinters.
 - Classes: Barbarian, Druid, Necromancer, Rogue, Sorcerer, Spiritborn, Paladin, Warlock.
@@ -82,7 +85,7 @@ For each section of the schema, get specifics:
 
 | Purpose | Emphasise | Pages that must be rich |
 |---|---|---|
-| Leveling | Skill order by level, when to respec, early aspects, Codex of Power, which uniques to watch for, level-by-level swaps | Progression, Skills, Gear (leveling-friendly items) |
+| Leveling | Skill order by level, when to respec, early aspects (world drops, no dungeon unlocks), which uniques to watch for, level-by-level swaps | Progression, Skills, Gear (leveling-friendly items) |
 | Overall | Balanced setup that clears every activity; clear "upgrade to push/farm" swaps | All pages, Variants |
 | Endgame Push | Max scaling, breakpoints, GA targets, Mythics, Pit/endgame tech, survivability layering | Stats, Gear, Paragon, Rotation (boss + pack) |
 | Speedfarming | Movement speed, AoE, resource, zero-downtime rotation, routing tips | Skills, Rotation, Variants |
