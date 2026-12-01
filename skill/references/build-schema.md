@@ -70,8 +70,15 @@ page read like a real guide.
     "rotation_boss": [ {"action": "...", "detail": "..."} ],
     "notes": "Optional extra skill discussion.",
     "tree": [ {"category": "Core", "skills": [{"name": "Blazing Scream", "max": 5}]} ],      // optional: every class skill, so untaken ones show
-    "level_plan": [ {"level": 2, "skill": "Blazing Scream", "points": 1, "pick": "Modifier: ...", "note": "..."} ]  // Leveling: one entry per point; drives the level slider
+    "level_plan": [ {"level": 2, "skill": "Blazing Scream", "points": 1, "pick": "Modifier: ...", "note": "..."} ], // Leveling: one entry per point
+    "tree_plan": [ {"level": 2, "skill": "Blazing Scream", "pick": "Unlock"}, {"level": 7, "skill": "Blazing Scream", "pick": "Modifier: ..."} ] // optional override
   },
+  // Skill Tree card: every guide gets the class's real in-game tree (skill/assets/skilltree/<class>.json)
+  // with a level slider. The renderer places each point from `allocation` (skill order, then the
+  // modifier and variant names exactly as the game spells them, separated by " / "), plus
+  // `level_plan` picks. Names that are not on the tree, or two picks from the same pick-one
+  // choice, show as "Planner notes" under the map; fix them in `allocation`. Use `tree_plan`
+  // only when the point order matters more than the automatic one (it is used as written).
 
   "paragon": {
     "summary": "Board philosophy, which stats the nodes chase.",

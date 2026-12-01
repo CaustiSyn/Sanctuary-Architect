@@ -29,6 +29,8 @@ CRESTS = ROOT / "assets" / "crests.json"
 ICONS = ROOT / "assets" / "icons"  # cut from Fernando Forero's D4 UI sheets, (c) Blizzard; not ours to licence
 ASPECT_TYPES = ROOT / "assets" / "aspect-types.json"  # from Blizzard game data via d4data
 PARAGON_DIR = ROOT / "assets" / "paragon"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import skilltree_plan  # noqa: E402  (level-by-level skill points on the in-game tree)
 EMPTY_CELLS = set(" .-")
 
 REQUIRED_META = ["class", "build_name", "purpose", "season", "updated"]
@@ -253,6 +255,14 @@ def render(data):
     used = {b.get("board") for b in (data.get("paragon") or {}).get("boards") or [] if not b.get("layout")}
     payload_obj["_paragon_layouts"] = {k: v for k, v in lib.items() if k in used}
     payload_obj["_icons"] = icon_payload(data)
+    tree = skilltree_plan.load_tree(data["meta"]["class"])
+    if tree and (data.get("skills") or {}):
+        plan, notes = skilltree_plan.plan(data, tree)
+        if plan:
+            payload_obj["_skill_tree"] = tree
+            payload_obj["_skill_plan"] = plan
+            # Unmatched rows like "Other single points" are commentary, not tree picks.
+            payload_obj["_skill_plan_notes"] = [n for n in notes if not n.startswith("skill '")]
     payload_obj["_glossary"] = {k: v for k, v in load_json(GLOSSARY).items() if not k.startswith("_")}
     payload = json.dumps(payload_obj, ensure_ascii=False).replace("</", "<\\/")
     meta = data["meta"]
