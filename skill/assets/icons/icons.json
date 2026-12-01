@@ -392,6 +392,26 @@
     "icon": "skill/rogue-11.png",
     "element": "physical",
     "confidence": "confirmed"
+   },
+   "Dance of Knives": {
+    "icon": "skill/rogue-14.png",
+    "element": "physical",
+    "confidence": "likely"
+   },
+   "Concealment": {
+    "icon": "skill/rogue-t21.png",
+    "element": "physical",
+    "confidence": "likely"
+   },
+   "Dark Shroud": {
+    "icon": "skill/rogue-20.png",
+    "element": "shadow",
+    "confidence": "likely"
+   },
+   "Shadow Clone": {
+    "icon": "skill/rogue-17.png",
+    "element": "shadow",
+    "confidence": "likely"
    }
   },
   "sorcerer": {
@@ -469,6 +489,26 @@
     "icon": "skill/sorcerer-18.png",
     "element": "arcane",
     "confidence": "confirmed"
+   },
+   "Incinerate": {
+    "icon": "skill/sorcerer-14.png",
+    "element": "fire",
+    "confidence": "likely"
+   },
+   "Inferno": {
+    "icon": "skill/sorcerer-t21.png",
+    "element": "fire",
+    "confidence": "likely"
+   },
+   "Frost Nova": {
+    "icon": "skill/sorcerer-t06.png",
+    "element": "cold",
+    "confidence": "likely"
+   },
+   "Blizzard": {
+    "icon": "skill/sorcerer-t17.png",
+    "element": "cold",
+    "confidence": "likely"
    }
   }
  },
