@@ -192,6 +192,17 @@ real builds first, then tier for the chosen content, then how well the build doe
 other three vectors, then the newest research; **Season** and **Class** group the list under
 headings.
 
+**Who submitted each build**
+
+Every card shows who submitted it (**Submitted by Syncrosys**, **Real-Caustic**, or
+**Claude** when no person asked), from `meta.submitted_by` (a GitHub login). Merged versions
+show **Latest update by …** with the first submitter beside it, the **By** filter row and
+**Sort: Submitted by** list builds per person, and the guide shows it in its header and on
+each Change Log entry. A build whose submitter wrote down `meta.nuances` (their preferences
+for it) stays a separate card from someone else's near-identical build. Display names live
+in `skill/assets/submitters.json`; `python tools/backfill_submitters.py` fills older guides
+from git history.
+
 Leveling guides must include a `transition` block (hand-off into a recommended endgame
 build). After editing the template or glossary, re-render everything with
 `python skill/scripts/render_build.py --all .`.

@@ -116,6 +116,12 @@ Guidance that makes the output feel like a real guide:
 - **Gear.** List each slot's `affixes` in priority order (they render as "Recommended
   stats"), and mark Greater Affix targets in `greater_affixes`.
 - Set `meta.slug` only to avoid a collision; the default is `<build-name>-<purpose>`.
+- **Submitter.** Set `meta.submitted_by` to the GitHub login of the person who asked for
+  the build (the requester's login from the session or PR attribution), or `Claude` when no
+  person asked (e.g. a scheduled run). When updating someone else's guide in place, keep
+  `submitted_by` and set `meta.updated_by` to the new submitter. Put any preferences the
+  user specified for this build ("keep Shadow Step", "no Mythics") in `meta.nuances`; that
+  keeps it a separate build from another person's near-identical one.
 
 ### Step 4: Render and save to the repo
 

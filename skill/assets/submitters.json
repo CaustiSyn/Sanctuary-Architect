@@ -1,0 +1,6 @@
+{
+  "_note": "Who submitted builds. Keys are GitHub logins (lower case) or \"claude\"; values are the name the app and guides show. A login not listed is shown with each hyphen-separated part capitalised (real-caustic -> Real-Caustic).",
+  "syncrosys": "Syncrosys",
+  "real-caustic": "Real-Caustic",
+  "claude": "Claude"
+}

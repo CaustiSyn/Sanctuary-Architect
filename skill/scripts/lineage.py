@@ -10,15 +10,23 @@ then lists only the current guide, with its older versions and change log inside
 Usage (run from the repo root, or pass --repo):
     python skill/scripts/lineage.py candidates            # near-duplicates worth merging
     python skill/scripts/lineage.py diff OLD_ID NEW_ID    # what changed, without writing
-    python skill/scripts/lineage.py merge OLD_ID NEW_ID [--note "text"]...
+    python skill/scripts/lineage.py merge OLD_ID NEW_ID [--note "text"]... [--force]
     python skill/scripts/lineage.py unmerge OLD_ID        # undo a merge
 
 IDs are index ids such as rogue/dance-of-knives-rogue-overall.
+
+Submitters: two near-identical guides from different submitters are versions of one build,
+and the merged card shows who submitted the latest one. But when either submitter wrote down
+nuances (meta.nuances: preferences they asked for while building it), the guides stay as
+separate builds: `candidates` skips the pair and `merge` refuses it unless --force.
 """
 import json
 import re
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import submitters  # noqa: E402
 
 # Weighted feature overlap. Features missing on both sides drop out of the average, so a
 # thin guide is not punished for what neither side lists.
@@ -226,6 +234,13 @@ def resolve_root(gid, guides, seen=None):
     return gid
 
 
+def nuance_conflict(a, b):
+    """Different submitters and at least one wrote down nuances: keep them as separate builds."""
+    ma, mb = a.get("meta") or {}, b.get("meta") or {}
+    sa, sb = submitters.key(ma.get("submitted_by")), submitters.key(mb.get("submitted_by"))
+    return bool(sa and sb and sa != sb and (ma.get("nuances") or mb.get("nuances")))
+
+
 def find_candidates(guides, threshold=MERGE_THRESHOLD):
     """Pairs (older, newer) of current guides that look like versions of one build."""
     live = {k: v for k, v in guides.items() if not (v[1].get("meta") or {}).get("superseded_by")}
@@ -237,6 +252,8 @@ def find_candidates(guides, threshold=MERGE_THRESHOLD):
             links = {((da.get("transition") or {}).get("to") or {}).get("guide"),
                      ((db.get("transition") or {}).get("to") or {}).get("guide")}
             if a in links or b in links:
+                continue
+            if nuance_conflict(da, db):
                 continue
             score, parts = similarity(da, db)
             if score < threshold:
@@ -262,7 +279,7 @@ def _rerender(repo, ids, guides):
     rb.rebuild_index(repo)
 
 
-def merge(repo, old_id, new_id, notes=(), write=True):
+def merge(repo, old_id, new_id, notes=(), write=True, force=False):
     guides = all_guides(repo)
     for g in (old_id, new_id):
         if g not in guides:
@@ -272,6 +289,9 @@ def merge(repo, old_id, new_id, notes=(), write=True):
     if resolve_root(new_id, guides) == old_id:
         raise SystemExit(f"ERROR: {new_id} is already a version of {old_id}; merge the other way round")
     (osrc, old), (nsrc, new) = guides[old_id], guides[new_id]
+    if nuance_conflict(old, new) and not force:
+        raise SystemExit(f"ERROR: {old_id} and {new_id} come from different submitters and carry their own "
+                         "nuances (meta.nuances), so they stay separate builds. Pass --force to merge anyway.")
     if version_key(old["meta"]) > version_key(new["meta"]):
         print(f"WARN : {old_id} ({version_label(old['meta'])}) is newer than {new_id} "
               f"({version_label(new['meta'])}); merging anyway as you asked")
@@ -291,6 +311,9 @@ def merge(repo, old_id, new_id, notes=(), write=True):
         "changes": ch,
         "similarity": score,
     }
+    by = submitters.key((old.get("meta") or {}).get("updated_by") or (old.get("meta") or {}).get("submitted_by"))
+    if by:
+        entry["by"] = by
     if notes:
         entry["notes"] = list(notes)
     log = [e for e in new.get("changelog") or [] if e.get("guide") != old_id]
@@ -349,7 +372,8 @@ def main(argv):
         notes.append(argv[i + 1])
         del argv[i:i + 2]
     show_all = "--all" in argv
-    argv = [a for a in argv if a != "--all"]
+    force = "--force" in argv
+    argv = [a for a in argv if a not in ("--all", "--force")]
     if not argv:
         print(__doc__)
         return 2
@@ -374,7 +398,7 @@ def main(argv):
                          indent=2, ensure_ascii=False))
         return 0
     if cmd == "merge" and len(args) == 2:
-        merge(repo, args[0], args[1], notes)
+        merge(repo, args[0], args[1], notes, force=force)
         return 0
     if cmd == "unmerge" and len(args) == 1:
         unmerge(repo, args[0])
