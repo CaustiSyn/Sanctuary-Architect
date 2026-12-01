@@ -3,7 +3,7 @@
     "_note": "Single source of truth for the live season. Update on each season launch / major patch. Guides whose season_number is lower are flagged as outdated in the app.",
     "season_number": 16,
     "season_name": "Season of Tyrael's Gambit",
-    "patch": "3.3.0",
+    "patch": "3.3.0 (build 74415)",
     "starts": "2026-12-01T17:30:00Z",
     "previous": {
       "season_number": 15,
@@ -15,12 +15,14 @@
       "War Plans Tactics"
     ],
     "removed": [
-      "Runewords inactive this season (per d4guides.gg; verify at launch)"
+      "Runewords: Season 16 availability unconfirmed (3.3.0 notes change Que and Lac costs but list no runeword changes); verify in game"
     ],
-    "verified": "2026-11-29",
+    "verified": "2026-12-01",
     "sources": [
       "https://d4guides.gg/en/news/diablo-4-season-of-tyrael-s-gambit-season-16-starts-december-1",
-      "https://www.duskforge.gg/d4/guides/seasons/next-season"
+      "https://www.duskforge.gg/d4/guides/seasons/next-season",
+      "https://www.purediablo.com/diablo-4-3-3-0-patch-notes-for-season-16",
+      "https://d4guides.gg/en/season16"
     ],
     "cross_check": [
       "https://maxroll.gg/d4",
@@ -175,11 +177,11 @@
       },
       "season": "Season 16: Season of Tyrael's Gambit",
       "season_number": 16,
-      "patch": "3.3.0 (pre-launch)",
-      "updated": "2026-11-30",
+      "patch": "3.3.0 (build 74415, live)",
+      "updated": "2026-12-01",
       "difficulty": "Easy",
       "budget": "Starter (no uniques required; Codex aspects from three dungeons)",
-      "tagline": "The Season 16 starter pick on every list: Dance of Knives from level 3, Star Shards at 15, Inner Sight at 20, and the same bar carries you straight into the endgame guide. **Pre-launch guide:** Season 16 starts December 1; re-verify after launch.",
+      "tagline": "The Season 16 starter pick on every list: Dance of Knives from level 3, Star Shards at 15, Inner Sight at 20, and the same bar carries you straight into the endgame guide. **Verified against the Season 16 launch patch notes (3.3.0, build 74415, December 1).**",
       "keywords": [
         "Blade Shift",
         "Dance of Knives",
@@ -217,11 +219,11 @@
       },
       "season": "Season 16: Season of Tyrael's Gambit",
       "season_number": 16,
-      "patch": "3.3.0 (pre-launch)",
-      "updated": "2026-11-30",
+      "patch": "3.3.0 (build 74415, live)",
+      "updated": "2026-12-01",
       "difficulty": "Easy",
       "budget": "Mid (Etna's Lost Dagger + full Spellbound Steel set; no Mythics required)",
-      "tagline": "Hold Dance of Knives, weave Poison Imbuement, and let the Spellbound Steel set fire every Imbuement at once. Season 16 Horadric Items add Phoba of the Sightless for a permanent extra clone. **Pre-launch guide:** Season 16 starts December 1; re-verify after launch.",
+      "tagline": "Hold Dance of Knives, weave Poison Imbuement, and let the Spellbound Steel set fire every Imbuement at once. Season 16 Horadric Items add Phoba of the Sightless for a permanent extra clone. **Verified against the Season 16 launch patch notes (3.3.0, build 74415, December 1).**",
       "keywords": [
         "Dash",
         "Dance of Knives",

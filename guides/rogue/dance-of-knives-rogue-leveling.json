@@ -6,15 +6,15 @@
     "purpose": "Leveling",
     "season": "Season 16: Season of Tyrael's Gambit",
     "season_number": 16,
-    "patch": "3.3.0 (pre-launch)",
-    "updated": "2026-11-30",
+    "patch": "3.3.0 (build 74415, live)",
+    "updated": "2026-12-01",
     "difficulty": "Easy",
     "budget": "Starter (no uniques required; Codex aspects from three dungeons)",
     "also_good_for": [
       "Speedfarming"
     ],
     "slug": "dance-of-knives-rogue-leveling",
-    "tagline": "The Season 16 starter pick on every list: {s:Dance of Knives} from level 3, Star Shards at 15, Inner Sight at 20, and the same bar carries you straight into the endgame guide. **Pre-launch guide:** Season 16 starts December 1; re-verify after launch."
+    "tagline": "The Season 16 starter pick on every list: {s:Dance of Knives} from level 3, Star Shards at 15, Inner Sight at 20, and the same bar carries you straight into the endgame guide. **Verified against the Season 16 launch patch notes (3.3.0, build 74415, December 1).**"
   },
   "tiers": {
     "speedfarming": {
@@ -582,11 +582,15 @@
           },
           {
             "name": "Spellbound Steel charms",
-            "detail": "Equip pieces as they drop; the 3-piece gives +40% Maximum Life in 3.3.0."
+            "detail": "Equip pieces as they drop; the 3-piece gives +40% Maximum Life plus healing each second in 3.3.0."
           },
           {
             "name": "Horadric Items",
             "detail": "Keep any Horadric amulet or rings you find; the endgame guide needs them for the second set."
+          },
+          {
+            "name": "Horadric Transmutation",
+            "detail": "New in 3.3.0: turns a Legendary into a Horadric item for 5 Set Charms (not jewelry). Horadric drop rates also went up."
           }
         ]
       }
@@ -663,7 +667,8 @@
         "Level 21: Poison Imbuement: Energy",
         "Level 23: Poison Imbuement variant Toxic Touch",
         "Add {s:Shadow Clone} when the Ultimate tier opens",
-        "Level 34: Dash variant Primer replaces Echo"
+        "Level 34: Dash variant Primer replaces Echo",
+        "Once Overflow gives enough Energy sustain, switch Dance of Knives from Energy Cost Reduction to Slow and Movement Speed (Icy Veins, Season 16)"
       ]
     },
     {
@@ -743,7 +748,7 @@
   "tooltips": {
     "Dance of Knives": {
       "kind": "Skill · Core (Cutthroat)",
-      "text": "Channel to spin and throw knives while moving; carries your Imbuements."
+      "text": "Channel to spin and throw knives while moving; carries your Imbuements. 3.3.0 made no damage changes to it."
     },
     "Blade Shift": {
       "kind": "Skill · Basic",
@@ -894,15 +899,34 @@
       "title": "MMOSO: Tyrael's Boons path guide",
       "url": "https://www.mmoso.com/news/diablo-4-tyraels-boons-guide",
       "accessed": "2026-11-30"
+    },
+    {
+      "title": "PureDiablo: Diablo 4 3.3.0 Patch Notes for Season 16 (build 74415)",
+      "url": "https://www.purediablo.com/diablo-4-3-3-0-patch-notes-for-season-16",
+      "accessed": "2026-12-01",
+      "note": "Rogue section, Horadric and rune changes"
+    },
+    {
+      "title": "d4guides: Season of Tyrael's Gambit (Season 16) overview",
+      "url": "https://d4guides.gg/en/season16",
+      "accessed": "2026-12-01",
+      "note": "Launch time and patch"
+    },
+    {
+      "title": "Icy Veins: Dance of Knives Leveling (Season 16 listing, updated December 1)",
+      "url": "https://www.icy-veins.com/d4/guides/dance-of-knives-rogue-leveling-build/",
+      "accessed": "2026-12-01",
+      "note": "Search listing; full page fetched as the Season 15 copy"
     }
   ],
   "confidence_notes": [
-    "**Pre-launch.** Season 16 starts December 1, 2026; re-verify after launch.",
+    "**Season 16 is live (3.3.0, build 74415, December 1).** Level and modifier order is from d4guides and Maxroll pages dated before launch; the launch patch notes made no Dance of Knives damage changes.",
     "Skill unlock levels follow d4guides' Season 16 table; the Blade Shift opener, Combo Points at 15 and Inner Sight at 20 follow Maxroll's Season 16 leveling snippets. The two sources pick different openers (Puncture vs Blade Shift) and imbuements (Shadow vs Poison).",
     "Poison Imbuement upgrade levels (18, 21, 23) are placed on d4guides' Imbuement unlock levels; exact node names per level were not readable.",
     "The level at which Shadow Clone (Ultimate tier) unlocks was not confirmed; it is placed in the 21-34 band.",
     "Gear slot assignment for leveling aspects is a suggestion; d4builds' Season 16 leveling page places them differently.",
     "Paragon routes are computed, not copied from a creator's planner.",
-    "Paragon routes are computed (shortest connection to each legendary node, glyph socket and the rare nodes in glyph range), not copied from a creator's planner. Board layouts are Blizzard game data via d4data."
+    "Paragon routes are computed (shortest connection to each legendary node, glyph socket and the rare nodes in glyph range), not copied from a creator's planner. Board layouts are Blizzard game data via d4data.",
+    "Mobalytics and Icy Veins leveling pages returned their older copies when fetched, so their December 1 updates were not read in full."
   ]
 }

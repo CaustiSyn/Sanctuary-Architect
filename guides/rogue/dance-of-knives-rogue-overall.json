@@ -6,8 +6,8 @@
     "purpose": "Overall",
     "season": "Season 16: Season of Tyrael's Gambit",
     "season_number": 16,
-    "patch": "3.3.0 (pre-launch)",
-    "updated": "2026-11-30",
+    "patch": "3.3.0 (build 74415, live)",
+    "updated": "2026-12-01",
     "difficulty": "Easy",
     "budget": "Mid (Etna's Lost Dagger + full Spellbound Steel set; no Mythics required)",
     "also_good_for": [
@@ -15,7 +15,7 @@
       "Endgame Push"
     ],
     "slug": "dance-of-knives-rogue-overall",
-    "tagline": "Hold {s:Dance of Knives}, weave {s:Poison Imbuement}, and let the {l:Spellbound Steel} set fire every Imbuement at once. Season 16 Horadric Items add {l:Phoba of the Sightless} for a permanent extra clone. **Pre-launch guide:** Season 16 starts December 1; re-verify after launch."
+    "tagline": "Hold {s:Dance of Knives}, weave {s:Poison Imbuement}, and let the {l:Spellbound Steel} set fire every Imbuement at once. Season 16 Horadric Items add {l:Phoba of the Sightless} for a permanent extra clone. **Verified against the Season 16 launch patch notes (3.3.0, build 74415, December 1).**"
   },
   "tiers": {
     "speedfarming": {
@@ -44,7 +44,7 @@
     "core_mechanic": "Spin {s:Dance of Knives} → each knife applies the active Imbuements → {l:Spellbound Steel} keeps all three Imbuements potent → clones copy them.",
     "playstyle": "Hold the channel button almost all the time. Weave {s:Poison Imbuement} on cooldown while spinning, keep {s:Dark Shroud} and {s:Concealment} up, and {s:Dash} into the next pack. Channels can be stopped and restarted freely (no snapshot penalty since Season 15), so you can break off to Dash without losing damage. Loot and doors can be opened with Interact without stopping the spin.",
     "key_items": [
-      "{l:Spellbound Steel} (5-piece Talisman set): all Imbuement upgrades, +200% Imbuement potency, Inner Sight procs and the 3-piece +40% Life",
+      "{l:Spellbound Steel} (5-piece Talisman set): all Imbuement upgrades, +200% Imbuement potency, Inner Sight procs; the 3-piece gives +40% Maximum Life with healing each second",
       "{u:Etna's Lost Dagger}: Imbuement potency and Non-Physical damage once you deal two elemental types, which the set guarantees",
       "{u:Cowl of the Nameless}: Imbued hits trigger extra explosions, the build's best AoE multiplier on the helm",
       "{l:Aspect of Imitated Imbuement}: clones copy your Imbuements, doubling up with {l:Phoba of the Sightless}",
@@ -54,7 +54,7 @@
       "Fastest Rogue farmer; huge auto-aimed area with Star Shards",
       "Same skill bar from level 3 to endgame, so no awkward respec",
       "No Mythics required; core uniques drop from target-farmable bosses",
-      "Untouched by 3.3.0 nerfs; Spellbound Steel 3-piece buffed (+40% Maximum Life)"
+      "Untouched by 3.3.0 nerfs; Spellbound Steel's 3-piece buffed to +40% Maximum Life with healing, and its 5-piece potency and Etna's Lost Dagger now reach Shadow Clones"
     ],
     "weaknesses": [
       "Single target is merely good; bosses take longer than dedicated boss builds",
@@ -826,6 +826,27 @@
     "summary": "Season 16 adds **Horadric Items** (legendaries that interact with Talisman sets), **Tyrael's Boons** (a 132-point seasonal War Plans tree) and **War Plans Tactics** (respec with Marks of Wisdom). For Dance of Knives the Horadric Items are the power spike: they let you run {l:Spellbound Steel} and {l:Phoba of the Sightless} at the same time.",
     "sections": [
       {
+        "title": "Launch patch changes that touch this build (3.3.0)",
+        "items": [
+          {
+            "name": "Spellbound Steel",
+            "detail": "3-piece rose from 30% to 40% and now gives Maximum Life plus healing each second instead of free potions; 5-piece potency applies to Shadow Clones."
+          },
+          {
+            "name": "Shadow Clones",
+            "detail": "Etna's Lost Dagger bonuses and Aspect of Corruption now reach clones, and clones no longer get left behind and despawn when you move away."
+          },
+          {
+            "name": "Shadow Imbuement",
+            "detail": "Reapplications stack, which is why the Shadow variant below rates higher than before."
+          },
+          {
+            "name": "Dance of Knives",
+            "detail": "Only change: Artillery Shrine triggers at your location. No numeric nerfs."
+          }
+        ]
+      },
+      {
         "title": "Horadric Items",
         "intro": "Horadric jewelry adds one set piece; Horadric armor and weapons bring a set bonus (d4guides).",
         "items": [
@@ -840,6 +861,10 @@
           {
             "name": "Step 3: Endgame Horadric slots",
             "detail": "Later move the Horadric rolls to chest, crossbow and jewelry (d4guides' endgame layout) and swap to Seal of the Diamond Mind for two full 5-piece bonuses."
+          },
+          {
+            "name": "Get Horadric pieces faster",
+            "detail": "3.3.0 raised Horadric drop rates and added a Horadric Transmutation recipe that turns a Legendary into a Horadric item for 5 Set Charms (not for jewelry). Horadric 3-to-1 recipes now keep the Horadric property, and Horadric affixes are split into Armor and Weapon pools."
           }
         ]
       },
@@ -886,7 +911,7 @@
       {
         "name": "Bac + Que",
         "recipe": "Ritual: Bac / Invocation: Que",
-        "note": "Defensive/utility pair from Maxroll's list. Pants."
+        "note": "Defensive/utility pair from Maxroll's list. Pants. 3.3.0 raised Que's offering cost from 300 to 500."
       }
     ],
     "mercenary": {
@@ -907,7 +932,8 @@
         "{s:Shadow Imbuement} (Endemic, Vulnerable, Overpower) replaces {s:Poison Imbuement}; Endemic resets it on kills",
         "{u:Assassin's Stride} boots and {u:Sea Lord's Fine Gloves} (d4guides / d4builds S16)",
         "Way of the Blurring Blade set alongside Spellbound Steel",
-        "Glyphs: Infusion instead of Tracker, Assassin instead of Bane"
+        "Glyphs: Infusion instead of Tracker, Assassin instead of Bane",
+        "Reapplications now stack (3.3.0), and Assassin's Stride no longer needs a Mobility skill"
       ]
     },
     {
@@ -945,7 +971,7 @@
     },
     "Shadow Imbuement": {
       "kind": "Skill · Imbuement",
-      "text": "Granted by Spellbound Steel (main skill in the Shadow variant). Imbued enemies explode for Shadow damage."
+      "text": "Granted by Spellbound Steel (main skill in the Shadow variant). 3.3.0: reapplications now stack extra damage instead of refreshing, and Endemic explosions can stack."
     },
     "Dark Shroud": {
       "kind": "Skill · Subterfuge",
@@ -965,7 +991,7 @@
     },
     "Spellbound Steel": {
       "kind": "Talisman set (5)",
-      "text": "Grants every Imbuement upgrade at +200% potency plus Inner Sight procs. 3.3.0: 3-piece now gives +40% Maximum Life and 10% healing per second."
+      "text": "Grants every Imbuement upgrade at +200% potency plus Inner Sight procs. Live in 3.3.0: the 3-piece gives +40% Maximum Life with healing each second (it was free potions), and the 5-piece potency now also applies to Shadow Clones."
     },
     "Phoba of the Sightless": {
       "kind": "Charm · Legacy of the Sightless",
@@ -973,7 +999,7 @@
     },
     "Etna's Lost Dagger": {
       "kind": "Unique · Dagger",
-      "text": "Dealing two elemental damage types grants Imbuement potency and Non-Physical damage. Poison + Cold from the set triggers it."
+      "text": "Dealing two elemental damage types grants Imbuement potency and Non-Physical damage. Poison + Cold from the set triggers it. 3.3.0: its bonuses now apply to Shadow Clones and Holy damage can trigger it."
     },
     "Asheara's Khanjar": {
       "kind": "Unique · Dagger",
@@ -997,7 +1023,7 @@
     },
     "Assassin's Stride": {
       "kind": "Unique · Boots",
-      "text": "Large damage multiplier for the Shadow Imbuement variant."
+      "text": "Large Shadow Imbuement potency multiplier; since 3.3.0 it no longer needs a Mobility skill."
     },
     "Sea Lord's Fine Gloves": {
       "kind": "Unique · Gloves",
@@ -1017,7 +1043,7 @@
     },
     "Aspect of Corruption": {
       "kind": "Aspect · Offensive",
-      "text": "Raises Imbuement potency, which Spellbound Steel multiplies."
+      "text": "Raises Imbuement potency, which Spellbound Steel multiplies. 3.3.0: also applies to Shadow Clones and Shades made by Imitated Imbuement."
     },
     "Aspect of Malice": {
       "kind": "Aspect · Offensive",
@@ -1103,16 +1129,29 @@
       "title": "MMOSO: Tyrael's Boons path guide",
       "url": "https://www.mmoso.com/news/diablo-4-tyraels-boons-guide",
       "accessed": "2026-11-30"
+    },
+    {
+      "title": "PureDiablo: Diablo 4 3.3.0 Patch Notes for Season 16 (build 74415)",
+      "url": "https://www.purediablo.com/diablo-4-3-3-0-patch-notes-for-season-16",
+      "accessed": "2026-12-01",
+      "note": "Rogue section, Horadric and rune changes"
+    },
+    {
+      "title": "d4guides: Season of Tyrael's Gambit (Season 16) overview",
+      "url": "https://d4guides.gg/en/season16",
+      "accessed": "2026-12-01",
+      "note": "Launch time and patch"
     }
   ],
   "confidence_notes": [
-    "**Pre-launch.** Season 16 starts December 1, 2026. Built from Season 16 guide pages updated 0-1 days ago plus 3.3.0 PTR notes; re-verify after launch.",
-    "Maxroll and Mobalytics were only readable through search snippets. They back the core (Poison Imbuement, Star Shards + Pierce and Size, Spellbound Steel 5 first, Phoba of the Sightless, Etna's, Asheara's, Cowl, Shrouded Gift, Igni + Vex, glyph and affix priority). Per-slot aspects for chest, boots and Ring 2 come from d4guides, Odealo and d4builds, which differ from each other.",
-    "d4guides' Season 16 S-tier version runs Shadow Imbuement instead of Poison; it is listed as a variant here.",
+    "**Season 16 is live (3.3.0, build 74415, December 1).** Skills, aspects and sets are checked against the launch patch notes; per-slot gear and paragon come from guide pages dated before launch.",
+    "Maxroll could not be fetched, and Mobalytics and Icy Veins returned their Season 15 copies when fetched, even though their search listings show December 1 updates. Their Season 16 pages were not read in full; the core (Poison Imbuement, Star Shards + Pierce and Size, Spellbound Steel 5 first, Phoba of the Sightless, Etna's, Asheara's, Cowl, Shrouded Gift, Igni + Vex) rests on Maxroll search snippets. Per-slot aspects for chest, boots and Ring 2 come from d4guides, Odealo and d4builds, which differ from each other.",
+    "d4guides' Season 16 S-tier version runs Shadow Imbuement instead of Poison; it is listed as a variant here. Shadow Imbuement stacking is confirmed in the launch notes.",
     "Fist of the Iron Rose and Asheara's Khanjar powers are described from how guides use them, not from their tooltips.",
-    "Spellbound Steel's 3-piece Season 16 bonus is reported both as '+40% Life when drinking a potion' (PTR notes) and as a permanent +40% Life with healing (d4guides). Check in-game.",
+    "Spellbound Steel's 3-piece is confirmed by the launch notes as 40% Maximum Life plus healing each second (the earlier PTR wording about potions is outdated).",
     "Skill modifier picks come from Odealo and d4guides; the exact point-by-point spend beyond ranks is in the planners.",
     "Paragon routes are computed (shortest connection to each legendary node, glyph socket and the rare nodes in glyph range), not copied from a creator's planner. Board layouts are Blizzard game data via d4data.",
-    "Glyph-to-board assignment follows the Season 15 layout (allthings.how); Season 16 sources agree on the five glyphs and the leveling order but not on which board each sits on."
+    "Glyph-to-board assignment follows the Season 15 layout (allthings.how); Season 16 sources agree on the five glyphs and the leveling order but not on which board each sits on.",
+    "Runes remain in the game (3.3.0 changed Que and Lac costs); no runeword changes appear in the patch notes, but runeword availability in Season 16 was not confirmed."
   ]
 }
