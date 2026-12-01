@@ -9,7 +9,7 @@
     "patch": "3.3.0",
     "updated": "2026-11-30",
     "difficulty": "Theorycraft",
-    "budget": "Mythic: The Grandfather",
+    "budget": "Leveling: no Mythics",
     "tagline": "Death Blow to level 32, then Fire Whirlwind into the endgame build.",
     "also_good_for": [],
     "ai_crafted": true,
@@ -106,6 +106,11 @@
         ],
         "stage": "endgame",
         "level": 60
+      },
+      "stage_grades": {
+        "starter": "B",
+        "legendary": "B",
+        "transition": "B"
       }
     },
     "slug": "whirlwind-barbarian-ai-leveling",
@@ -130,7 +135,7 @@
     "overall": {
       "grade": "B",
       "note": "57% of the best build found",
-      "reason": "Model score 0.57x the reference (searched: Upheaval)."
+      "reason": "Model score 0.57x the reference (searched: Upheaval). Gear-aware Overall: B from the stage grades Starter B, Legendary B, Transition B (full gear: B)."
     }
   },
   "overview": {
@@ -139,7 +144,6 @@
     "playstyle": "Cast your shouts, pull the pack with Ground Stomp, then hold Whirlwind and steer through everything. Lunging Strike is only a Fury refill. Fluid and low-APM, with no cooldown juggling during the spin.",
     "key_items": [
       "{u:Bane of Ahjad-Den}: +49% Overall score",
-      "{m:The Grandfather}: +46% Overall score",
       "{l:Aspect of Channeling}: +39% Overall score",
       "{s:Cost Damage Bonus}: +23% Overall score",
       "{u:Tuskhelm of Joritz the Mighty}: +17% Overall score",
@@ -153,7 +157,7 @@
     "weaknesses": [
       "Bossing is weak (C): one target means fewer Fury refills and no pack-wide damage.",
       "Breaking the channel drops your biggest multipliers; stuns or getting body-blocked hurt.",
-      "Needs {m:The Grandfather} (Mythic) and {u:Bane of Ahjad-Den} to come online.",
+      "Comes online with {u:Bane of Ahjad-Den}; the Mythic upgrade belongs to the endgame guide's Endgame Final tab, not to leveling.",
       "Engine data is Season 15 (3.2.4); recheck the grades once 3.3.0 data publishes."
     ]
   },
@@ -531,133 +535,637 @@
   "gear": {
     "slots": [
       {
-        "slot": "Gloves",
-        "item": "Bane of Ahjad-Den",
+        "slot": "Weapon",
+        "item": "Azurewrath",
         "rarity": "Unique",
-        "power": "While channeling Whirlwind, you now periodically hurl out a Mighty Throw that deals ×90% increased damage."
+        "power": "After Freeze expires, enemies take 150% of the damage you dealt to them while Frozen.",
+        "affixes": [
+          "Vulnerable Damage",
+          "Critical Strike Chance",
+          "Attack Speed",
+          "Critical Strike Damage"
+        ],
+        "temper": [
+          "Offensive: Vulnerable Damage",
+          "Offensive: Critical Strike Chance"
+        ]
       },
       {
         "slot": "Weapon (2H)",
-        "item": "The Grandfather",
-        "rarity": "Mythic",
-        "power": "Increases your Critical Strike Damage by ×120%."
+        "item": "Overkill",
+        "rarity": "Unique",
+        "power": "Death Blow gains all Upgrades for free and deals ×75% increased damage.",
+        "affixes": [
+          "Vulnerable Damage",
+          "Critical Strike Chance",
+          "Attack Speed",
+          "Critical Strike Damage"
+        ],
+        "temper": [
+          "Offensive: Vulnerable Damage",
+          "Offensive: Critical Strike Chance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "item": "Twin Strikes",
+        "rarity": "Unique",
+        "power": "Double Swing's initial sweep deals ×60% increased damage and applies Vulnerable. Subsequent swings deals ×120% increased damage and grants Berserking for 3 seconds.",
+        "affixes": [
+          "Vulnerable Damage",
+          "Critical Strike Chance",
+          "Attack Speed",
+          "Critical Strike Damage"
+        ],
+        "temper": [
+          "Offensive: Vulnerable Damage",
+          "Offensive: Critical Strike Chance"
+        ]
       },
       {
         "slot": "Helm",
         "item": "Tuskhelm of Joritz the Mighty",
         "rarity": "Unique",
-        "power": "When you gain Berserking while already Berserk, you become more enraged granting ×50% increased damage, # Fury per second, and # Cooldown Reduction."
+        "power": "When you gain Berserking while already Berserk, you become more enraged granting ×50% increased damage, # Fury per second, and # Cooldown Reduction.",
+        "affixes": [
+          "Vulnerable Damage",
+          "Critical Strike Chance",
+          "Attack Speed",
+          "Critical Strike Damage"
+        ],
+        "temper": [
+          "Defensive: Maximum Life"
+        ]
       },
       {
         "slot": "Ring",
         "item": "Stone of Jordan",
         "rarity": "Unique",
-        "power": "Your Resistances are each equal to your highest, and you deal # more damage of that Element."
-      },
-      {
-        "slot": "Amulet",
-        "item": "Nomad's Longing Heart",
-        "rarity": "Unique",
-        "power": "Core Skills deal ×40% increased damage, but cost ×25% more Fury. The damage is doubled against Injured and Healthy enemies."
+        "power": "Your Resistances are each equal to your highest, and you deal # more damage of that Element.",
+        "affixes": [
+          "Vulnerable Damage",
+          "Critical Strike Chance",
+          "Attack Speed",
+          "Critical Strike Damage"
+        ],
+        "temper": [
+          "Offensive: Vulnerable Damage",
+          "Offensive: Critical Strike Chance"
+        ]
       },
       {
         "slot": "Chest",
-        "item": "Aspect of Channeling",
+        "item": "Aspect of Slaughter",
         "rarity": "Legendary",
-        "power": "While channeling a Skill, all damage is increased by ×70%."
+        "power": "You gain +45% increased Movement Speed. Taking damage from Close enemies Slows you by 30% for 2 seconds.",
+        "affixes": [
+          "Vulnerable Damage",
+          "Critical Strike Chance",
+          "Attack Speed",
+          "Critical Strike Damage"
+        ],
+        "temper": [
+          "Defensive: Maximum Life"
+        ]
       },
       {
         "slot": "Pants",
-        "item": "Aspect of the Iron Warrior",
+        "item": "Exploiter's Aspect",
         "rarity": "Legendary",
-        "power": "Iron Skin grants Unstoppable, and 40% Damage Reduction."
+        "power": "You have +50% increased Crowd Control Duration. While enemies are Unstoppable, you deal ×50% increased damage to them.",
+        "affixes": [
+          "Vulnerable Damage",
+          "Critical Strike Chance",
+          "Attack Speed",
+          "Critical Strike Damage"
+        ],
+        "temper": [
+          "Defensive: Maximum Life"
+        ]
       },
       {
         "slot": "Boots",
-        "item": "Accelerating Aspect",
+        "item": "Aspect of Inner Calm",
         "rarity": "Legendary",
-        "power": "Critical Strikes with Core Skills increase your Attack Speed by +50% for 5 seconds."
+        "power": "While standing still, deal up to ×75% increased damage.",
+        "affixes": [
+          "Vulnerable Damage",
+          "Critical Strike Chance",
+          "Attack Speed",
+          "Critical Strike Damage"
+        ],
+        "temper": [
+          "Mobility: Movement Speed"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "item": "Edgemaster's Aspect",
+        "rarity": "Legendary",
+        "power": "Skills deal up to ×60% increased damage based on your available Primary Resource when cast, receiving the maximum benefit while you have full Primary Resource.",
+        "affixes": [
+          "Vulnerable Damage",
+          "Critical Strike Chance",
+          "Attack Speed",
+          "Critical Strike Damage"
+        ],
+        "temper": [
+          "Offensive: Vulnerable Damage",
+          "Offensive: Critical Strike Chance"
+        ]
+      },
+      {
+        "slot": "Ring",
+        "item": "Rare Ring",
+        "rarity": "Rare",
+        "affixes": [
+          "Vulnerable Damage",
+          "Critical Strike Chance",
+          "Attack Speed",
+          "Critical Strike Damage"
+        ],
+        "temper": [
+          "Offensive: Vulnerable Damage",
+          "Offensive: Critical Strike Chance"
+        ]
       },
       {
         "slot": "Weapon",
-        "item": "Aspect of Elemental Fate",
-        "rarity": "Legendary",
-        "power": "Gain ×60% increased damage to a set of damage types for # seconds alternating randomly between 2 sets: \nFire, Lightning, Holy, and Physical. \nCold, Poison, and Shadow.\n\nFate can favor you granting the"
+        "item": "Rare Weapon",
+        "rarity": "Rare",
+        "affixes": [
+          "Vulnerable Damage",
+          "Critical Strike Chance",
+          "Attack Speed",
+          "Critical Strike Damage"
+        ],
+        "temper": [
+          "Offensive: Vulnerable Damage",
+          "Offensive: Critical Strike Chance"
+        ]
       },
       {
-        "slot": "Weapon",
-        "item": "Smiting Aspect",
-        "rarity": "Legendary",
-        "power": "You have +30% increased Critical Strike Chance against Injured enemies. While you are Healthy, you gain +60% increased Crowd Control Duration."
+        "slot": "Weapon (2H)",
+        "item": "Rare Weapon (2H)",
+        "rarity": "Rare",
+        "affixes": [
+          "Vulnerable Damage",
+          "Critical Strike Chance",
+          "Attack Speed",
+          "Critical Strike Damage"
+        ],
+        "temper": [
+          "Offensive: Vulnerable Damage",
+          "Offensive: Critical Strike Chance"
+        ]
       }
     ],
     "aspects": [
       {
-        "name": "Aspect of Channeling",
+        "name": "Aspect of Slaughter",
         "slot": "Any",
-        "why": "While channeling a Skill, all damage is increased by ×70%. Model gain: +39% Overall."
+        "why": "You gain +45% increased Movement Speed. Taking damage from Close enemies Slows you by 30% for 2 seconds."
       },
       {
-        "name": "Aspect of the Iron Warrior",
+        "name": "Exploiter's Aspect",
         "slot": "Any",
-        "why": "Iron Skin grants Unstoppable, and 40% Damage Reduction. Model gain: +14% Overall."
+        "why": "You have +50% increased Crowd Control Duration. While enemies are Unstoppable, you deal ×50% increased damage to them."
       },
       {
-        "name": "Accelerating Aspect",
+        "name": "Aspect of Inner Calm",
         "slot": "Any",
-        "why": "Critical Strikes with Core Skills increase your Attack Speed by +50% for 5 seconds. Model gain: +13% Overall."
-      },
-      {
-        "name": "Aspect of Elemental Fate",
-        "slot": "Any",
-        "why": "Gain ×60% increased damage to a set of damage types for # seconds alternating randomly between 2 sets: \nFire, Lightning, Holy, and Physical. \nCold, Poison, and Shadow.\n\nFate can favor you granting the same bonus more than once, stacking up to # times. At Maximum, it's your lucky day! Model gain: +12% Overall."
-      },
-      {
-        "name": "Smiting Aspect",
-        "slot": "Any",
-        "why": "You have +30% increased Critical Strike Chance against Injured enemies. While you are Healthy, you gain +60% increased Crowd Control Duration. Model gain: +10% Overall."
+        "why": "While standing still, deal up to ×75% increased damage."
       },
       {
         "name": "Edgemaster's Aspect",
         "slot": "Any",
-        "why": "Skills deal up to ×60% increased damage based on your available Primary Resource when cast, receiving the maximum benefit while you have full Primary Resource. Model gain: +12% Overall."
-      },
-      {
-        "name": "Irrepressible Aspect",
-        "slot": "Any",
-        "why": "Casting a Weapon Mastery Skill Fortifies you for 5% of your Maximum Life. Increase your Maximum Life by +45%. Model gain: +10% Overall."
+        "why": "Skills deal up to ×60% increased damage based on your available Primary Resource when cast, receiving the maximum benefit while you have full Primary Resource."
       }
     ],
     "uniques": [
       {
-        "name": "Bane of Ahjad-Den",
-        "slot": "Gloves",
-        "priority": "BiS",
-        "why": "While channeling Whirlwind, you now periodically hurl out a Mighty Throw that deals ×90% increased damage. Model gain: +49% Overall."
+        "name": "Azurewrath",
+        "slot": "Weapon",
+        "priority": "Leveling",
+        "why": "After Freeze expires, enemies take 150% of the damage you dealt to them while Frozen."
       },
       {
-        "name": "The Grandfather",
+        "name": "Overkill",
         "slot": "Weapon (2H)",
-        "priority": "Mythic",
-        "why": "Increases your Critical Strike Damage by ×120%. Model gain: +46% Overall."
+        "priority": "Leveling",
+        "why": "Death Blow gains all Upgrades for free and deals ×75% increased damage."
+      },
+      {
+        "name": "Twin Strikes",
+        "slot": "Gloves",
+        "priority": "Leveling",
+        "why": "Double Swing's initial sweep deals ×60% increased damage and applies Vulnerable. Subsequent swings deals ×120% increased damage and grants Berserking for 3 seconds."
       },
       {
         "name": "Tuskhelm of Joritz the Mighty",
         "slot": "Helm",
-        "priority": "BiS",
-        "why": "When you gain Berserking while already Berserk, you become more enraged granting ×50% increased damage, # Fury per second, and # Cooldown Reduction. Model gain: +17% Overall."
+        "priority": "Leveling",
+        "why": "When you gain Berserking while already Berserk, you become more enraged granting ×50% increased damage, # Fury per second, and # Cooldown Reduction."
       },
       {
         "name": "Stone of Jordan",
         "slot": "Ring",
-        "priority": "BiS",
-        "why": "Your Resistances are each equal to your highest, and you deal # more damage of that Element. Model gain: +15% Overall."
+        "priority": "Leveling",
+        "why": "Your Resistances are each equal to your highest, and you deal # more damage of that Element."
+      }
+    ],
+    "stages": [
+      {
+        "key": "starter",
+        "name": "Starter",
+        "grade": "B",
+        "power": 0.089,
+        "when": "Level 1-20: whatever Rares drop.",
+        "summary": "Yellow (Rare) gear only: pick pieces with the affixes below and temper them. No Aspects yet; since Lord of Hatred they only come on Legendary drops.",
+        "slots": [
+          {
+            "slot": "Helm",
+            "item": "Rare Helm",
+            "rarity": "Rare",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Chance",
+              "Attack Speed",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Defensive: Maximum Life"
+            ]
+          },
+          {
+            "slot": "Chest",
+            "item": "Rare Chest",
+            "rarity": "Rare",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Chance",
+              "Attack Speed",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Defensive: Maximum Life"
+            ]
+          },
+          {
+            "slot": "Gloves",
+            "item": "Rare Gloves",
+            "rarity": "Rare",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Chance",
+              "Attack Speed",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Chance"
+            ]
+          },
+          {
+            "slot": "Pants",
+            "item": "Rare Pants",
+            "rarity": "Rare",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Chance",
+              "Attack Speed",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Defensive: Maximum Life"
+            ]
+          },
+          {
+            "slot": "Boots",
+            "item": "Rare Boots",
+            "rarity": "Rare",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Chance",
+              "Attack Speed",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Mobility: Movement Speed"
+            ]
+          },
+          {
+            "slot": "Amulet",
+            "item": "Rare Amulet",
+            "rarity": "Rare",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Chance",
+              "Attack Speed",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Chance"
+            ]
+          },
+          {
+            "slot": "Ring",
+            "item": "Rare Ring",
+            "rarity": "Rare",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Chance",
+              "Attack Speed",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Chance"
+            ]
+          },
+          {
+            "slot": "Ring",
+            "item": "Rare Ring",
+            "rarity": "Rare",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Chance",
+              "Attack Speed",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Chance"
+            ]
+          },
+          {
+            "slot": "Weapon",
+            "item": "Rare Weapon",
+            "rarity": "Rare",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Chance",
+              "Attack Speed",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Chance"
+            ]
+          },
+          {
+            "slot": "Weapon",
+            "item": "Rare Weapon",
+            "rarity": "Rare",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Chance",
+              "Attack Speed",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Chance"
+            ]
+          },
+          {
+            "slot": "Weapon (2H)",
+            "item": "Rare Weapon (2H)",
+            "rarity": "Rare",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Chance",
+              "Attack Speed",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Chance"
+            ]
+          },
+          {
+            "slot": "Weapon (2H)",
+            "item": "Rare Weapon (2H)",
+            "rarity": "Rare",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Chance",
+              "Attack Speed",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Chance"
+            ]
+          }
+        ]
       },
       {
-        "name": "Nomad's Longing Heart",
-        "slot": "Amulet",
-        "priority": "BiS",
-        "why": "Core Skills deal ×40% increased damage, but cost ×25% more Fury. The damage is doubled against Injured and Healthy enemies. Model gain: +10% Overall."
+        "key": "legendary",
+        "name": "Legendary",
+        "grade": "B",
+        "power": 0.423,
+        "when": "Level 20-60: equip Legendaries as their Aspects drop.",
+        "summary": "Legendary items carrying these Aspects, plus the Uniques that drop while leveling. No Mythics."
+      },
+      {
+        "key": "transition",
+        "name": "Transition",
+        "grade": "B",
+        "power": 1.0,
+        "when": "Level 60-70, Torment I: bridge into the endgame build.",
+        "summary": "The endgame build's Mid Game gear (no Mythic): swap pieces in as they drop, then follow the endgame guide's Endgame Final tab for the Mythic.",
+        "slots": [
+          {
+            "slot": "Gloves",
+            "item": "Bane of Ahjad-Den",
+            "rarity": "Unique",
+            "power": "While channeling Whirlwind, you now periodically hurl out a Mighty Throw that deals ×90% increased damage.",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Chance",
+              "Attack Speed",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Chance"
+            ]
+          },
+          {
+            "slot": "Helm",
+            "item": "Tuskhelm of Joritz the Mighty",
+            "rarity": "Unique",
+            "power": "When you gain Berserking while already Berserk, you become more enraged granting ×50% increased damage, # Fury per second, and # Cooldown Reduction.",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Chance",
+              "Attack Speed",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Defensive: Maximum Life"
+            ]
+          },
+          {
+            "slot": "Ring",
+            "item": "Stone of Jordan",
+            "rarity": "Unique",
+            "power": "Your Resistances are each equal to your highest, and you deal # more damage of that Element.",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Chance",
+              "Attack Speed",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Chance"
+            ]
+          },
+          {
+            "slot": "Ring",
+            "item": "Ring of Red Furor",
+            "rarity": "Unique",
+            "power": "After spending 30 Fury within 5 seconds, your next non-Channeled Core or Weapon Mastery Skill Cast within 5 seconds is a guaranteed Critical Strike and deals ×60% bonus Critical Strike Damage. Excess ",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Chance",
+              "Attack Speed",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Chance"
+            ]
+          },
+          {
+            "slot": "Amulet",
+            "item": "Nomad's Longing Heart",
+            "rarity": "Unique",
+            "power": "Core Skills deal ×40% increased damage, but cost ×25% more Fury. The damage is doubled against Injured and Healthy enemies.",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Chance",
+              "Attack Speed",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Chance"
+            ]
+          },
+          {
+            "slot": "Chest",
+            "item": "Aspect of Channeling",
+            "rarity": "Legendary",
+            "power": "While channeling a Skill, all damage is increased by ×70%.",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Chance",
+              "Attack Speed",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Defensive: Maximum Life"
+            ]
+          },
+          {
+            "slot": "Pants",
+            "item": "Exploiter's Aspect",
+            "rarity": "Legendary",
+            "power": "You have +50% increased Crowd Control Duration. While enemies are Unstoppable, you deal ×50% increased damage to them.",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Chance",
+              "Attack Speed",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Defensive: Maximum Life"
+            ]
+          },
+          {
+            "slot": "Boots",
+            "item": "Aspect of the Iron Warrior",
+            "rarity": "Legendary",
+            "power": "Iron Skin grants Unstoppable, and 40% Damage Reduction.",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Chance",
+              "Attack Speed",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Mobility: Movement Speed"
+            ]
+          },
+          {
+            "slot": "Weapon",
+            "item": "Accelerating Aspect",
+            "rarity": "Legendary",
+            "power": "Critical Strikes with Core Skills increase your Attack Speed by +50% for 5 seconds.",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Chance",
+              "Attack Speed",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Chance"
+            ]
+          },
+          {
+            "slot": "Weapon",
+            "item": "Aspect of Elemental Fate",
+            "rarity": "Legendary",
+            "power": "Gain ×60% increased damage to a set of damage types for # seconds alternating randomly between 2 sets: \nFire, Lightning, Holy, and Physical. \nCold, Poison, and Shadow.\n\nFate can favor you granting the",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Chance",
+              "Attack Speed",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Chance"
+            ]
+          },
+          {
+            "slot": "Weapon (2H)",
+            "item": "Edgemaster's Aspect",
+            "rarity": "Legendary",
+            "power": "Skills deal up to ×60% increased damage based on your available Primary Resource when cast, receiving the maximum benefit while you have full Primary Resource.",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Chance",
+              "Attack Speed",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Chance"
+            ]
+          },
+          {
+            "slot": "Weapon (2H)",
+            "item": "Aspect of Inner Calm",
+            "rarity": "Legendary",
+            "power": "While standing still, deal up to ×75% increased damage.",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Chance",
+              "Attack Speed",
+              "Critical Strike Damage"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Chance"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -957,7 +1465,27 @@
     "Greater Temper": "Season 16 recipe: upgrades an item's Tempered Affix to a Greater Affix for 30 Scrolls of Restoration and 1,000 Obducite.",
     "Death Blow": "Mastery strike in front of you. With Consecutive and Fury Generation it is the engine's strongest leveling skill up to level 32.",
     "Skullbreaker's Aspect": "Incapacitating a Bleeding enemy deals 60% of their total Bleeding amount as Physical damage.",
-    "Upheaval": "Barbarian Core skill that tears up the ground in front of you. The engine's top Barbarian build for Overall; Whirlwind scores 57% of it."
+    "Upheaval": "Barbarian Core skill that tears up the ground in front of you. The engine's top Barbarian build for Overall; Whirlwind scores 57% of it.",
+    "Exploiter's Aspect": {
+      "kind": "Aspect",
+      "text": "You have +50% increased Crowd Control Duration. While enemies are Unstoppable, you deal ×50% increased damage to them."
+    },
+    "Aspect of Inner Calm": {
+      "kind": "Aspect",
+      "text": "While standing still, deal up to ×75% increased damage."
+    },
+    "Overkill": {
+      "kind": "Unique",
+      "text": "Death Blow gains all Upgrades for free and deals ×75% increased damage."
+    },
+    "Twin Strikes": {
+      "kind": "Unique",
+      "text": "Double Swing's initial sweep deals ×60% increased damage and applies Vulnerable. Subsequent swings deals ×120% increased damage and grants Berserking for 3 seconds."
+    },
+    "Ring of Red Furor": {
+      "kind": "Unique",
+      "text": "After spending 30 Fury within 5 seconds, your next non-Channeled Core or Weapon Mastery Skill Cast within 5 seconds is a guaranteed Critical Strike and deals ×60% bonus Critical Strike Damage. Excess Fury grants ×1% additional bonus."
+    }
   },
   "sources": [
     {
@@ -1057,7 +1585,7 @@
       "purpose": "Overall",
       "guide": "barbarian/whirlwind-barbarian-ai-overall"
     },
-    "when": "Level 60 with {u:Bane of Ahjad-Den} equipped; {m:The Grandfather} is the last big upgrade, not a requirement.",
+    "when": "Level 60 with {u:Bane of Ahjad-Den} equipped. The Mythic is an endgame upgrade: see the endgame guide's Endgame Final tab.",
     "summary": "No respec needed: the leveling bar from level 32 is already the endgame bar. The hand-off is gear and Paragon, not skills.",
     "steps": [
       {

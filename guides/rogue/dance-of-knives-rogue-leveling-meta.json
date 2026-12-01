@@ -507,6 +507,408 @@
         "item": "Any charms with Maximum Life / Dexterity",
         "note": "Start collecting Spellbound Steel pieces; three equipped give +40% Maximum Life in Season 16."
       }
+    ],
+    "stages": [
+      {
+        "key": "starter",
+        "name": "Starter",
+        "when": "Level 1-25",
+        "summary": "Yellow (Rare) gear only. Pick up pieces with these affixes and temper them as you go. No Aspects yet: since Lord of Hatred they only exist on Legendary drops.",
+        "slots": [
+          {
+            "slot": "Helm",
+            "item": "Rare Helm",
+            "rarity": "Rare",
+            "power": "Any Rare with these affixes until a Legendary with the listed Aspect drops.",
+            "affixes": [
+              "Maximum Life",
+              "Cooldown Reduction",
+              "Dexterity",
+              "Armor"
+            ],
+            "temper": [
+              "Defensive: Maximum Life"
+            ]
+          },
+          {
+            "slot": "Chest",
+            "item": "Rare Chest",
+            "rarity": "Rare",
+            "power": "Any Rare with these affixes until a Legendary with the listed Aspect drops.",
+            "affixes": [
+              "Maximum Life",
+              "Dexterity",
+              "Armor",
+              "Resistance to All Elements"
+            ],
+            "temper": [
+              "Defensive: Maximum Life"
+            ]
+          },
+          {
+            "slot": "Gloves",
+            "item": "Rare Gloves",
+            "rarity": "Rare",
+            "power": "Any Rare with these affixes until a Legendary with the listed Aspect drops.",
+            "affixes": [
+              "Attack Speed",
+              "Critical Strike Chance",
+              "Ranks to Dance of Knives",
+              "Dexterity"
+            ],
+            "temper": [
+              "Offensive: Damage over Time"
+            ]
+          },
+          {
+            "slot": "Pants",
+            "item": "Rare Pants",
+            "rarity": "Rare",
+            "power": "Any Rare with these affixes until a Legendary with the listed Aspect drops.",
+            "affixes": [
+              "Maximum Life",
+              "Dexterity",
+              "Armor"
+            ],
+            "temper": [
+              "Defensive: Maximum Life"
+            ]
+          },
+          {
+            "slot": "Boots",
+            "item": "Rare Boots",
+            "rarity": "Rare",
+            "power": "Any Rare with these affixes until a Legendary with the listed Aspect drops.",
+            "affixes": [
+              "Movement Speed",
+              "Maximum Life",
+              "Dexterity"
+            ],
+            "temper": [
+              "Mobility: Movement Speed"
+            ]
+          },
+          {
+            "slot": "Amulet",
+            "item": "Rare Amulet",
+            "rarity": "Rare",
+            "power": "Any Rare with these affixes until a Legendary with the listed Aspect drops.",
+            "affixes": [
+              "Ranks to Core Skills",
+              "Critical Strike Chance",
+              "Attack Speed",
+              "Dexterity"
+            ],
+            "temper": [
+              "Resource: Cooldown Reduction"
+            ]
+          },
+          {
+            "slot": "Ring 1",
+            "item": "Rare Ring",
+            "rarity": "Rare",
+            "power": "Any Rare with these affixes until a Legendary with the listed Aspect drops.",
+            "affixes": [
+              "Critical Strike Chance",
+              "Attack Speed",
+              "Vulnerable Damage Multiplier"
+            ],
+            "temper": [
+              "Offensive: Damage over Time"
+            ]
+          },
+          {
+            "slot": "Ring 2",
+            "item": "Rare Ring",
+            "rarity": "Rare",
+            "power": "Any Rare with these affixes until a Legendary with the listed Aspect drops.",
+            "affixes": [
+              "Critical Strike Chance",
+              "Attack Speed",
+              "Energy Regeneration"
+            ],
+            "temper": [
+              "Offensive: Damage over Time"
+            ]
+          },
+          {
+            "slot": "Weapon 1",
+            "item": "Rare Weapon",
+            "rarity": "Rare",
+            "power": "Any Rare with these affixes until a Legendary with the listed Aspect drops.",
+            "affixes": [
+              "Weapon Damage",
+              "Dexterity",
+              "Vulnerable Damage Multiplier"
+            ],
+            "temper": [
+              "Offensive: Damage over Time"
+            ]
+          },
+          {
+            "slot": "Weapon 2",
+            "item": "Rare Weapon",
+            "rarity": "Rare",
+            "power": "Any Rare with these affixes until a Legendary with the listed Aspect drops.",
+            "affixes": [
+              "Weapon Damage",
+              "Dexterity"
+            ],
+            "temper": [
+              "Offensive: Damage over Time"
+            ]
+          },
+          {
+            "slot": "Ranged",
+            "item": "Rare Ranged",
+            "rarity": "Rare",
+            "power": "Any Rare with these affixes until a Legendary with the listed Aspect drops.",
+            "affixes": [
+              "Dexterity",
+              "Critical Strike Damage Multiplier"
+            ],
+            "temper": [
+              "Offensive: Damage over Time"
+            ]
+          }
+        ],
+        "grade": "A+"
+      },
+      {
+        "key": "legendary",
+        "name": "Legendary",
+        "when": "Level 25-60",
+        "summary": "Wear Legendaries as their Aspects drop; {l:Aspect of Channeling} on the crossbow and {l:Edgemaster's Aspect} on a dagger are the two to look for first. Equip {u:Etna's Lost Dagger} or {u:Asheara's Khanjar} on sight. No Mythics while leveling.",
+        "grade": "S"
+      },
+      {
+        "key": "transition",
+        "name": "Transition",
+        "when": "Level 60-70, Torment I",
+        "summary": "Bridge into {l:Dance of Knives Rogue}: swap in its Mid Game gear piece by piece. The Mythic waits for the endgame guide's Endgame Final tab.",
+        "slots": [
+          {
+            "slot": "Helm",
+            "item": "Cowl of the Nameless",
+            "rarity": "Unique",
+            "power": "Imbued hits trigger large extra explosions.",
+            "affixes": [
+              "Ranks to Imbuement Skills",
+              "Maximum Life",
+              "Cooldown Reduction",
+              "Dexterity"
+            ],
+            "greater_affixes": [
+              "Ranks to Imbuement Skills"
+            ],
+            "temper": [
+              "Defensive: Maximum Life"
+            ],
+            "masterwork": "Ranks to Imbuement Skills",
+            "socket": "Grand Emerald"
+          },
+          {
+            "slot": "Chest",
+            "item": "Aspect of Debilitating Toxins",
+            "rarity": "Legendary",
+            "power": "Poisoned enemies deal less damage to you (20-30% Damage Reduction).",
+            "affixes": [
+              "Maximum Life",
+              "Dexterity",
+              "Armor",
+              "Resource Cost Reduction"
+            ],
+            "greater_affixes": [
+              "Maximum Life"
+            ],
+            "temper": [
+              "Defensive: Maximum Life"
+            ],
+            "masterwork": "Maximum Life",
+            "socket": "Runes: Igni + Vex"
+          },
+          {
+            "slot": "Gloves",
+            "item": "Fist of the Iron Rose",
+            "rarity": "Unique",
+            "power": "Imbuement-focused unique gloves (Mobalytics and d4builds pick). Alt: {l:Aspect of Imitated Imbuement} if the rings carry other aspects.",
+            "affixes": [
+              "Critical Strike Chance",
+              "Attack Speed",
+              "Ranks to Dance of Knives",
+              "Vulnerable Damage Multiplier"
+            ],
+            "greater_affixes": [
+              "Critical Strike Chance"
+            ],
+            "temper": [
+              "Offensive: Damage over Time"
+            ],
+            "masterwork": "Critical Strike Chance"
+          },
+          {
+            "slot": "Pants",
+            "item": "Shrouded Gift",
+            "rarity": "Unique",
+            "power": "Bonus while entering Stealth; Concealment and Dash: Primer keep it rolling.",
+            "affixes": [
+              "Dexterity",
+              "Maximum Life",
+              "Armor",
+              "Resistance to All Elements"
+            ],
+            "greater_affixes": [
+              "Dexterity"
+            ],
+            "temper": [
+              "Defensive: Maximum Life"
+            ],
+            "masterwork": "Dexterity",
+            "socket": "Runes: Bac + Que"
+          },
+          {
+            "slot": "Boots",
+            "item": "Aspect of Disobedience",
+            "rarity": "Legendary",
+            "power": "Gain Armor when you deal damage, stacking up to a cap. Constant with a channel.",
+            "affixes": [
+              "Movement Speed",
+              "Maximum Life",
+              "Dexterity",
+              "Resistance to All Elements"
+            ],
+            "greater_affixes": [
+              "Movement Speed"
+            ],
+            "temper": [
+              "Mobility: Movement Speed"
+            ],
+            "masterwork": "Maximum Life"
+          },
+          {
+            "slot": "Amulet",
+            "item": "Aspect of Corruption",
+            "rarity": "Legendary",
+            "power": "Horadric amulet: Imbuement potency on top of Spellbound Steel. Also carries the extra set piece.",
+            "affixes": [
+              "Ranks to Core Skills",
+              "Vulnerable Damage Multiplier",
+              "Damage over Time Multiplier",
+              "Critical Strike Damage Multiplier"
+            ],
+            "greater_affixes": [
+              "Ranks to Core Skills"
+            ],
+            "temper": [
+              "Resource: Cooldown Reduction"
+            ],
+            "masterwork": "Ranks to Core Skills",
+            "socket": "Grand Diamond"
+          },
+          {
+            "slot": "Ring 1",
+            "item": "Aspect of Imitated Imbuement",
+            "rarity": "Legendary",
+            "power": "Shadow Clones mimic your Imbuements; casting an Imbuement adds Non-Physical damage for 9 seconds.",
+            "affixes": [
+              "Vulnerable Damage Multiplier",
+              "Damage over Time Multiplier",
+              "Critical Strike Chance",
+              "Attack Speed"
+            ],
+            "greater_affixes": [
+              "Vulnerable Damage Multiplier"
+            ],
+            "temper": [
+              "Offensive: Damage over Time"
+            ],
+            "masterwork": "Vulnerable Damage Multiplier",
+            "socket": "Grand Diamond"
+          },
+          {
+            "slot": "Ring 2",
+            "item": "Aspect of Malice",
+            "rarity": "Legendary",
+            "power": "Extra damage against Vulnerable enemies, which the set and Shadow Clone keep up.",
+            "affixes": [
+              "Vulnerable Damage Multiplier",
+              "Poison Damage Multiplier",
+              "Critical Strike Chance",
+              "Attack Speed"
+            ],
+            "greater_affixes": [
+              "Vulnerable Damage Multiplier"
+            ],
+            "temper": [
+              "Offensive: Damage over Time"
+            ],
+            "masterwork": "Vulnerable Damage Multiplier",
+            "socket": "Grand Diamond"
+          },
+          {
+            "slot": "Weapon 1",
+            "item": "Etna's Lost Dagger",
+            "rarity": "Unique",
+            "power": "After dealing two different elemental damage types: more Imbuement potency and Non-Physical damage.",
+            "affixes": [
+              "Damage over Time Multiplier",
+              "Dexterity",
+              "Weapon Damage",
+              "Maximum Life"
+            ],
+            "greater_affixes": [
+              "Damage over Time Multiplier"
+            ],
+            "temper": [
+              "Elemental Surge: Poison",
+              "Offensive: Damage over Time"
+            ],
+            "masterwork": "Damage over Time Multiplier",
+            "socket": "Grand Emerald"
+          },
+          {
+            "slot": "Weapon 2",
+            "item": "Asheara's Khanjar",
+            "rarity": "Unique",
+            "power": "Second unique dagger that stacks Imbuement damage with Etna's.",
+            "affixes": [
+              "Poison Damage Multiplier",
+              "Dexterity",
+              "Weapon Damage",
+              "Maximum Life"
+            ],
+            "greater_affixes": [
+              "Poison Damage Multiplier"
+            ],
+            "temper": [
+              "Offensive: Damage over Time"
+            ],
+            "masterwork": "Poison Damage Multiplier",
+            "socket": "Grand Emerald"
+          },
+          {
+            "slot": "Ranged",
+            "item": "Aspect of Channeling",
+            "rarity": "Legendary",
+            "power": "50-70% more damage while channeling. The crossbow never attacks, so its weapon damage does not matter.",
+            "affixes": [
+              "Critical Strike Damage Multiplier",
+              "Poison Damage Multiplier",
+              "Dexterity",
+              "Maximum Life"
+            ],
+            "greater_affixes": [
+              "Critical Strike Damage Multiplier"
+            ],
+            "temper": [
+              "Offensive: Damage over Time"
+            ],
+            "masterwork": "Critical Strike Damage Multiplier",
+            "socket": "2x Grand Emerald"
+          }
+        ],
+        "grade": "S"
+      }
     ]
   },
   "stats": {

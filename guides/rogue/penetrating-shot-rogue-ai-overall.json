@@ -115,6 +115,11 @@
         ],
         "stage": "endgame",
         "level": 60
+      },
+      "stage_grades": {
+        "starter": "S",
+        "mid": "S",
+        "final": "S"
       }
     },
     "slug": "penetrating-shot-rogue-ai-overall",
@@ -139,7 +144,7 @@
     "overall": {
       "grade": "S",
       "note": "Best all-round result of the off-meta search",
-      "reason": "Model score 1.00x the reference (searched: Penetrating Shot). Against the meta skill (Dance of Knives) optimised the same way: 3.59x."
+      "reason": "Model score 1.00x the reference (searched: Penetrating Shot). Against the meta skill (Dance of Knives) optimised the same way: 3.59x. Gear-aware Overall: S from the stage grades Starter S, Mid Game S, Endgame Final S (full gear: S)."
     }
   },
   "overview": {
@@ -794,6 +799,387 @@
         "item": "Resistance and Maximum Life charms; Ranks to Penetrating Shot",
         "note": "Use charms to cap resistances so jewelry can stay offensive. A Marksman-oriented set, if Season 16 has one, is untested here."
       }
+    ],
+    "stages": [
+      {
+        "key": "starter",
+        "name": "Starter",
+        "grade": "S",
+        "power": 0.365,
+        "when": "Level 70, Torment I-IV: the minimum that makes the build work.",
+        "summary": "The Uniques and Aspects the build cannot run without; every other slot is a Rare with the Stat Priority affixes until a Legendary drops.",
+        "slots": [
+          {
+            "slot": "Weapon (2H)",
+            "item": "Eaglehorn",
+            "rarity": "Unique",
+            "power": "Penetrating Shot bounces off walls and deals ×75% more damage.",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Damage",
+              "Critical Strike Chance",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Damage"
+            ]
+          },
+          {
+            "slot": "Gloves",
+            "item": "Fist of the Iron Rose",
+            "rarity": "Unique",
+            "power": "Damaging a Close enemy with Marksman or Cutthroat Skills each grant a +15% Attack Speed bonus for 8 seconds.\n\nWhile both Attack Speed bonuses are active, you deal ×60% increased damage to Close enemie",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Damage",
+              "Critical Strike Chance",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Damage"
+            ]
+          },
+          {
+            "slot": "Weapon",
+            "item": "Rustbitten Dirk",
+            "rarity": "Unique",
+            "power": "Deal ×120% increased damage to isolated enemies.",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Damage",
+              "Critical Strike Chance",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Damage"
+            ]
+          },
+          {
+            "slot": "Helm",
+            "item": "High Velocity Aspect",
+            "rarity": "Legendary",
+            "power": "Marksman Skills deal ×55% increased damage. This bonus increases to ×80% against Healthy enemies.",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Damage",
+              "Critical Strike Chance",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Defensive: Maximum Life"
+            ]
+          },
+          {
+            "slot": "Chest",
+            "item": "Rare Chest",
+            "rarity": "Rare",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Damage",
+              "Critical Strike Chance",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Defensive: Maximum Life"
+            ]
+          },
+          {
+            "slot": "Pants",
+            "item": "Rare Pants",
+            "rarity": "Rare",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Damage",
+              "Critical Strike Chance",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Defensive: Maximum Life"
+            ]
+          },
+          {
+            "slot": "Boots",
+            "item": "Rare Boots",
+            "rarity": "Rare",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Damage",
+              "Critical Strike Chance",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Mobility: Movement Speed"
+            ]
+          },
+          {
+            "slot": "Amulet",
+            "item": "Rare Amulet",
+            "rarity": "Rare",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Damage",
+              "Critical Strike Chance",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Damage"
+            ]
+          },
+          {
+            "slot": "Ring",
+            "item": "Rare Ring",
+            "rarity": "Rare",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Damage",
+              "Critical Strike Chance",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Damage"
+            ]
+          },
+          {
+            "slot": "Ring",
+            "item": "Rare Ring",
+            "rarity": "Rare",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Damage",
+              "Critical Strike Chance",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Damage"
+            ]
+          },
+          {
+            "slot": "Weapon",
+            "item": "Rare Weapon",
+            "rarity": "Rare",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Damage",
+              "Critical Strike Chance",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Damage"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "mid",
+        "name": "Mid Game",
+        "grade": "S",
+        "power": 0.98,
+        "when": "Torment V-VIII, early Pit: every recommended Aspect and Unique, no Mythic.",
+        "summary": "The full build without a Mythic.",
+        "slots": [
+          {
+            "slot": "Weapon (2H)",
+            "item": "Eaglehorn",
+            "rarity": "Unique",
+            "power": "Penetrating Shot bounces off walls and deals ×75% more damage.",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Damage",
+              "Critical Strike Chance",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Damage"
+            ]
+          },
+          {
+            "slot": "Gloves",
+            "item": "Fist of the Iron Rose",
+            "rarity": "Unique",
+            "power": "Damaging a Close enemy with Marksman or Cutthroat Skills each grant a +15% Attack Speed bonus for 8 seconds.\n\nWhile both Attack Speed bonuses are active, you deal ×60% increased damage to Close enemie",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Damage",
+              "Critical Strike Chance",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Damage"
+            ]
+          },
+          {
+            "slot": "Weapon",
+            "item": "Rustbitten Dirk",
+            "rarity": "Unique",
+            "power": "Deal ×120% increased damage to isolated enemies.",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Damage",
+              "Critical Strike Chance",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Damage"
+            ]
+          },
+          {
+            "slot": "Weapon",
+            "item": "Condemnation",
+            "rarity": "Unique",
+            "power": "Your Core Skills deal ×60% increased damage for # seconds when Consuming 3 Combo Points. Casting Basic Skills always generates 3 Combo Points.\n\nGenerating Combo Points allows you to generate the same ",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Damage",
+              "Critical Strike Chance",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Damage"
+            ]
+          },
+          {
+            "slot": "Ring",
+            "item": "Stone of Jordan",
+            "rarity": "Unique",
+            "power": "Your Resistances are each equal to your highest, and you deal # more damage of that Element.",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Damage",
+              "Critical Strike Chance",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Damage"
+            ]
+          },
+          {
+            "slot": "Helm",
+            "item": "High Velocity Aspect",
+            "rarity": "Legendary",
+            "power": "Marksman Skills deal ×55% increased damage. This bonus increases to ×80% against Healthy enemies.",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Damage",
+              "Critical Strike Chance",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Defensive: Maximum Life"
+            ]
+          },
+          {
+            "slot": "Chest",
+            "item": "Exploiter's Aspect",
+            "rarity": "Legendary",
+            "power": "You have +50% increased Crowd Control Duration. While enemies are Unstoppable, you deal ×50% increased damage to them.",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Damage",
+              "Critical Strike Chance",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Defensive: Maximum Life"
+            ]
+          },
+          {
+            "slot": "Pants",
+            "item": "Aspect of Debilitating Toxins",
+            "rarity": "Legendary",
+            "power": "You gain 35% Damage Reduction, and Poisoned enemies deal 15% less damage to you.",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Damage",
+              "Critical Strike Chance",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Defensive: Maximum Life"
+            ]
+          },
+          {
+            "slot": "Boots",
+            "item": "Ravenous Aspect",
+            "rarity": "Legendary",
+            "power": "Killing a Vulnerable or Weakened enemy grants you ×115% increased Energy Regeneration for 4 seconds.",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Damage",
+              "Critical Strike Chance",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Mobility: Movement Speed"
+            ]
+          },
+          {
+            "slot": "Amulet",
+            "item": "Accelerating Aspect",
+            "rarity": "Legendary",
+            "power": "Critical Strikes with Core Skills increase your Attack Speed by +50% for 5 seconds.",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Damage",
+              "Critical Strike Chance",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Damage"
+            ]
+          },
+          {
+            "slot": "Ring",
+            "item": "Cheat's Aspect",
+            "rarity": "Legendary",
+            "power": "You gain +20% Damage Reduction and +10% increased Movement Speed. \nThese bonuses are doubled while below 50% Maximum Life.",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Damage",
+              "Critical Strike Chance",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Damage"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "final",
+        "name": "Endgame Final",
+        "grade": "S",
+        "power": 1.0,
+        "when": "Torment IX+, high Pit tiers, Uber bosses.",
+        "summary": "Final gear with the Mythic, Greater Affixes and Masterworking.",
+        "acquire": [
+          {
+            "item": "Fists of Fate",
+            "how": "Target-farm in Torment: Lair bosses for Uniques, Helltide / Tree of Whispers caches for Legendaries with this Aspect."
+          },
+          {
+            "item": "Heir of Perdition",
+            "how": "Mythic: Torment drops (higher Torment, Lair and Greater Lair bosses raise the odds), or craft it with 2 Resplendent Sparks at the Blacksmith (Sparks come from Season Rank and high-Torment bosses)."
+          },
+          {
+            "item": "Greater Affixes and Masterworking",
+            "how": "Re-roll for Greater Affixes on the Stat Priority stats, then Masterwork the top stat on each piece."
+          }
+        ]
+      }
     ]
   },
   "stats": {
@@ -1158,6 +1544,10 @@
     "Poison Trap": {
       "kind": "Skill · Subterfuge",
       "text": "Trap that poisons a zone; best searched skill for Bossing once Etna's/Toxic Alchemist are treated honestly."
+    },
+    "Fist of the Iron Rose": {
+      "kind": "Unique",
+      "text": "Damaging a Close enemy with Marksman or Cutthroat Skills each grant a +15% Attack Speed bonus for 8 seconds.  While both Attack Speed bonuses are active, you deal ×60% increased damage to Close enemies."
     }
   },
   "sources": [

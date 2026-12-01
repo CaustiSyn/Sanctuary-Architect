@@ -2,14 +2,14 @@
   "meta": {
     "class": "Rogue",
     "build_name": "Dance of Knives Rogue Leveling (AI theorycraft)",
-    "archetype": "AI-crafted \u00b7 Dance of Knives",
+    "archetype": "AI-crafted · Dance of Knives",
     "purpose": "Leveling",
     "season": "Season 16: Season of Tyrael's Gambit",
     "season_number": 16,
     "patch": "3.3.0",
     "updated": "2026-12-01",
     "difficulty": "Theorycraft",
-    "budget": "Mythic: Heir of Perdition",
+    "budget": "Leveling: no Mythics",
     "tagline": "Off-meta Dance of Knives from the theorycraft engine: A for Speedfarming, B+ for bossing and pushing, about 0.7x the engine's best Flurry build.",
     "also_good_for": [],
     "ai_crafted": true,
@@ -110,6 +110,11 @@
         ],
         "stage": "endgame",
         "level": 60
+      },
+      "stage_grades": {
+        "starter": "B+",
+        "legendary": "B+",
+        "transition": "B+"
       }
     },
     "submitted_by": "Claude",
@@ -134,7 +139,7 @@
     "overall": {
       "grade": "B+",
       "note": "72% of the best build found",
-      "reason": "Model score 0.72x the reference (meta skill optimised: Flurry). Against the meta skill (Flurry) optimised the same way: 0.72x."
+      "reason": "Model score 0.72x the reference (meta skill optimised: Flurry). Against the meta skill (Flurry) optimised the same way: 0.72x. Gear-aware Overall: B+ from the stage grades Starter B+, Legendary B+, Transition B+ (full gear: B+)."
     }
   },
   "overview": {
@@ -284,7 +289,7 @@
         "board": "Starting Board",
         "glyph": "Headhunter",
         "glyph_level": "46",
-        "legendary_node": "\u2014",
+        "legendary_node": "—",
         "rotation": 0,
         "allocated": [
           "..........#..........",
@@ -321,7 +326,7 @@
           "dir": "N"
         },
         "rotation": 0,
-        "note": "Your Core Skills deal \u00d760% increased damage. When Inner Sight's gauge becomes full, you gain +100% Dodge Chance for # seconds.",
+        "note": "Your Core Skills deal ×60% increased damage. When Inner Sight's gauge becomes full, you gain +100% Dodge Chance for # seconds.",
         "allocated": [
           "..........#..........",
           "..........###........",
@@ -357,7 +362,7 @@
           "dir": "N"
         },
         "rotation": 0,
-        "note": "You deal \u00d750% increased damage, doubled against Crowd Controlled enemies.",
+        "note": "You deal ×50% increased damage, doubled against Crowd Controlled enemies.",
         "allocated": [
           "..........#..........",
           "..........#..........",
@@ -393,7 +398,7 @@
           "dir": "N"
         },
         "rotation": 0,
-        "note": "Enemies damaged by your Marksman, Cutthroat, Mobility, or Trap Skills take \u00d720% increased damage each while in combat.",
+        "note": "Enemies damaged by your Marksman, Cutthroat, Mobility, or Trap Skills take ×20% increased damage each while in combat.",
         "allocated": [
           "..........#..........",
           "..........##.........",
@@ -429,7 +434,7 @@
           "dir": "N"
         },
         "rotation": 0,
-        "note": "You gain \u00d725% Resistance to All Elements. You gain \u00d760% increased Poison, Shadow, and Cold damage.",
+        "note": "You gain ×25% Resistance to All Elements. You gain ×60% increased Poison, Shadow, and Cold damage.",
         "allocated": [
           ".....................",
           ".....................",
@@ -462,128 +467,590 @@
   "gear": {
     "slots": [
       {
-        "slot": "Gloves",
-        "item": "Fist of the Iron Rose",
-        "rarity": "Unique",
-        "power": "Damaging a Close enemy with Marksman or Cutthroat Skills each grant a +15% Attack Speed bonus for 8 seconds.\n\nWhile both Attack Speed bonuses are active, you deal \u00d760% increased damage to Close enemie"
-      },
-      {
-        "slot": "Weapon",
-        "item": "Rustbitten Dirk",
-        "rarity": "Unique",
-        "power": "Deal \u00d7120% increased damage to isolated enemies."
-      },
-      {
-        "slot": "Weapon",
-        "item": "Condemnation",
-        "rarity": "Unique",
-        "power": "Your Core Skills deal \u00d760% increased damage for # seconds when Consuming 3 Combo Points. Casting Basic Skills always generates 3 Combo Points.\n\nGenerating Combo Points allows you to generate the same "
-      },
-      {
-        "slot": "Helm",
-        "item": "Heir of Perdition",
-        "rarity": "Mythic",
-        "power": "Succumb to hatred and earn Mother's Favor. Slaughtering enemies briefly steals +15% Critical Strike Chance from surrounding allies with Mother's Favor.\nMother's Favor always grants you \u00d715% increased "
-      },
-      {
-        "slot": "Ring",
-        "item": "Stone of Jordan",
-        "rarity": "Unique",
-        "power": "Your Resistances are each equal to your highest, and you deal # more damage of that Element."
-      },
-      {
-        "slot": "Chest",
-        "item": "Aspect of Channeling",
-        "rarity": "Legendary",
-        "power": "While channeling a Skill, all damage is increased by \u00d770%."
-      },
-      {
-        "slot": "Pants",
-        "item": "Aspect of Encircling Blades",
-        "rarity": "Legendary",
-        "power": "Cutthroat Skills deal \u00d755% increased damage. This bonus increases to \u00d770% against Injured enemies."
-      },
-      {
         "slot": "Boots",
-        "item": "Breakneck Bandit's Aspect",
-        "rarity": "Legendary",
-        "power": "Lucky Hit: Cutthroat Skills have up to a 50% chance to Execute enemies.\n\nCutthroat Skills deal \u00d755% increased damage."
+        "item": "Desperate March",
+        "rarity": "Unique",
+        "power": "Evading leaves behind Caltrops. Caltrops gain +50% increased Size and deal ×90% increased damage.",
+        "affixes": [
+          "Vulnerable Damage",
+          "Critical Strike Damage",
+          "Critical Strike Chance",
+          "Maximum Life"
+        ],
+        "temper": [
+          "Mobility: Movement Speed"
+        ]
       },
       {
-        "slot": "Amulet",
-        "item": "Aspect of Stolen Vigor",
-        "rarity": "Legendary",
-        "power": "Weakening or Crowd Controlling enemies increases your Cutthroat Skill damage by \u00d760% for 6 seconds."
+        "slot": "Weapon",
+        "item": "Azurewrath",
+        "rarity": "Unique",
+        "power": "After Freeze expires, enemies take 150% of the damage you dealt to them while Frozen.",
+        "affixes": [
+          "Vulnerable Damage",
+          "Critical Strike Damage",
+          "Critical Strike Chance",
+          "Maximum Life"
+        ],
+        "temper": [
+          "Offensive: Vulnerable Damage",
+          "Offensive: Critical Strike Damage"
+        ]
       },
       {
         "slot": "Weapon (2H)",
+        "item": "Cassia's Grace",
+        "rarity": "Unique",
+        "power": "Your Arrow Storms last 2 seconds shorter, deal ×90% increased damage, and, when created, have a 50% chance to create an additional Arrow Storm on a nearby target.",
+        "affixes": [
+          "Vulnerable Damage",
+          "Critical Strike Damage",
+          "Critical Strike Chance",
+          "Maximum Life"
+        ],
+        "temper": [
+          "Offensive: Vulnerable Damage",
+          "Offensive: Critical Strike Damage"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "item": "Fists of Fate",
+        "rarity": "Unique",
+        "power": "Your attacks randomly deal 1% to 300% of their normal damage.",
+        "affixes": [
+          "Vulnerable Damage",
+          "Critical Strike Damage",
+          "Critical Strike Chance",
+          "Maximum Life"
+        ],
+        "temper": [
+          "Offensive: Vulnerable Damage",
+          "Offensive: Critical Strike Damage"
+        ]
+      },
+      {
+        "slot": "Helm",
+        "item": "Trickster's Aspect",
+        "rarity": "Legendary",
+        "power": "Trap and Grenade Skills deal ×60% increased damage.",
+        "affixes": [
+          "Vulnerable Damage",
+          "Critical Strike Damage",
+          "Critical Strike Chance",
+          "Maximum Life"
+        ],
+        "temper": [
+          "Defensive: Maximum Life"
+        ]
+      },
+      {
+        "slot": "Chest",
+        "item": "Aspect of Slaughter",
+        "rarity": "Legendary",
+        "power": "You gain +45% increased Movement Speed. Taking damage from Close enemies Slows you by 30% for 2 seconds.",
+        "affixes": [
+          "Vulnerable Damage",
+          "Critical Strike Damage",
+          "Critical Strike Chance",
+          "Maximum Life"
+        ],
+        "temper": [
+          "Defensive: Maximum Life"
+        ]
+      },
+      {
+        "slot": "Pants",
+        "item": "Aspect of Malice",
+        "rarity": "Legendary",
+        "power": "You deal ×55% increased damage to Vulnerable enemies, and ×20% increased damage to Knocked Down enemies.",
+        "affixes": [
+          "Vulnerable Damage",
+          "Critical Strike Damage",
+          "Critical Strike Chance",
+          "Maximum Life"
+        ],
+        "temper": [
+          "Defensive: Maximum Life"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "item": "Trapper's Aspect",
+        "rarity": "Legendary",
+        "power": "Trap Skills deal ×60% increased damage to Vulnerable enemies.",
+        "affixes": [
+          "Vulnerable Damage",
+          "Critical Strike Damage",
+          "Critical Strike Chance",
+          "Maximum Life"
+        ],
+        "temper": [
+          "Offensive: Vulnerable Damage",
+          "Offensive: Critical Strike Damage"
+        ]
+      },
+      {
+        "slot": "Ring",
         "item": "Exploiter's Aspect",
         "rarity": "Legendary",
-        "power": "You have +50% increased Crowd Control Duration. While enemies are Unstoppable, you deal \u00d750% increased damage to them."
+        "power": "You have +50% increased Crowd Control Duration. While enemies are Unstoppable, you deal ×50% increased damage to them.",
+        "affixes": [
+          "Vulnerable Damage",
+          "Critical Strike Damage",
+          "Critical Strike Chance",
+          "Maximum Life"
+        ],
+        "temper": [
+          "Offensive: Vulnerable Damage",
+          "Offensive: Critical Strike Damage"
+        ]
+      },
+      {
+        "slot": "Ring",
+        "item": "Rare Ring",
+        "rarity": "Rare",
+        "affixes": [
+          "Vulnerable Damage",
+          "Critical Strike Damage",
+          "Critical Strike Chance",
+          "Maximum Life"
+        ],
+        "temper": [
+          "Offensive: Vulnerable Damage",
+          "Offensive: Critical Strike Damage"
+        ]
+      },
+      {
+        "slot": "Weapon",
+        "item": "Rare Weapon",
+        "rarity": "Rare",
+        "affixes": [
+          "Vulnerable Damage",
+          "Critical Strike Damage",
+          "Critical Strike Chance",
+          "Maximum Life"
+        ],
+        "temper": [
+          "Offensive: Vulnerable Damage",
+          "Offensive: Critical Strike Damage"
+        ]
       }
     ],
     "aspects": [
       {
-        "name": "Aspect of Channeling",
-        "slot": "Amulet",
-        "why": "While channeling a Skill, all damage is increased by \u00d770%. Model gain: +45% Overall."
+        "name": "Trickster's Aspect",
+        "slot": "Any",
+        "why": "Trap and Grenade Skills deal ×60% increased damage."
       },
       {
-        "name": "Aspect of Encircling Blades",
+        "name": "Aspect of Slaughter",
         "slot": "Any",
-        "why": "Cutthroat Skills deal \u00d755% increased damage. This bonus increases to \u00d770% against Injured enemies. Model gain: +31% Overall."
+        "why": "You gain +45% increased Movement Speed. Taking damage from Close enemies Slows you by 30% for 2 seconds."
       },
       {
-        "name": "Breakneck Bandit's Aspect",
+        "name": "Aspect of Malice",
         "slot": "Any",
-        "why": "Lucky Hit: Cutthroat Skills have up to a 50% chance to Execute enemies.\n\nCutthroat Skills deal \u00d755% increased damage. Model gain: +31% Overall."
+        "why": "You deal ×55% increased damage to Vulnerable enemies, and ×20% increased damage to Knocked Down enemies."
       },
       {
-        "name": "Aspect of Stolen Vigor",
+        "name": "Trapper's Aspect",
         "slot": "Any",
-        "why": "Weakening or Crowd Controlling enemies increases your Cutthroat Skill damage by \u00d760% for 6 seconds. Model gain: +20% Overall."
+        "why": "Trap Skills deal ×60% increased damage to Vulnerable enemies."
       },
       {
         "name": "Exploiter's Aspect",
         "slot": "Any",
-        "why": "You have +50% increased Crowd Control Duration. While enemies are Unstoppable, you deal \u00d750% increased damage to them. Model gain: +17% Overall."
-      },
-      {
-        "name": "Aspect of Debilitating Toxins",
-        "slot": "Any",
-        "why": "You gain 35% Damage Reduction, and Poisoned enemies deal 15% less damage to you. Model gain: +16% Overall."
+        "why": "You have +50% increased Crowd Control Duration. While enemies are Unstoppable, you deal ×50% increased damage to them."
       }
     ],
     "uniques": [
       {
-        "name": "Fist of the Iron Rose",
+        "name": "Desperate March",
+        "slot": "Boots",
+        "priority": "Leveling",
+        "why": "Evading leaves behind Caltrops. Caltrops gain +50% increased Size and deal ×90% increased damage."
+      },
+      {
+        "name": "Azurewrath",
+        "slot": "Weapon",
+        "priority": "Leveling",
+        "why": "After Freeze expires, enemies take 150% of the damage you dealt to them while Frozen."
+      },
+      {
+        "name": "Cassia's Grace",
+        "slot": "Weapon (2H)",
+        "priority": "Leveling",
+        "why": "Your Arrow Storms last 2 seconds shorter, deal ×90% increased damage, and, when created, have a 50% chance to create an additional Arrow Storm on a nearby target."
+      },
+      {
+        "name": "Fists of Fate",
         "slot": "Gloves",
-        "priority": "BiS",
-        "why": "Damaging a Close enemy with Marksman or Cutthroat Skills each grant a +15% Attack Speed bonus for 8 seconds.\n\nWhile both Attack Speed bonuses are active, you deal \u00d760% increased damage to Close enemies. Model gain: +33% Overall."
+        "priority": "Leveling",
+        "why": "Your attacks randomly deal 1% to 300% of their normal damage."
+      }
+    ],
+    "stages": [
+      {
+        "key": "starter",
+        "name": "Starter",
+        "grade": "B+",
+        "power": 0.114,
+        "when": "Level 1-20: whatever Rares drop.",
+        "summary": "Yellow (Rare) gear only: pick pieces with the affixes below and temper them. No Aspects yet; since Lord of Hatred they only come on Legendary drops.",
+        "slots": [
+          {
+            "slot": "Helm",
+            "item": "Rare Helm",
+            "rarity": "Rare",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Damage",
+              "Critical Strike Chance",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Defensive: Maximum Life"
+            ]
+          },
+          {
+            "slot": "Chest",
+            "item": "Rare Chest",
+            "rarity": "Rare",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Damage",
+              "Critical Strike Chance",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Defensive: Maximum Life"
+            ]
+          },
+          {
+            "slot": "Gloves",
+            "item": "Rare Gloves",
+            "rarity": "Rare",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Damage",
+              "Critical Strike Chance",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Damage"
+            ]
+          },
+          {
+            "slot": "Pants",
+            "item": "Rare Pants",
+            "rarity": "Rare",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Damage",
+              "Critical Strike Chance",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Defensive: Maximum Life"
+            ]
+          },
+          {
+            "slot": "Boots",
+            "item": "Rare Boots",
+            "rarity": "Rare",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Damage",
+              "Critical Strike Chance",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Mobility: Movement Speed"
+            ]
+          },
+          {
+            "slot": "Amulet",
+            "item": "Rare Amulet",
+            "rarity": "Rare",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Damage",
+              "Critical Strike Chance",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Damage"
+            ]
+          },
+          {
+            "slot": "Ring",
+            "item": "Rare Ring",
+            "rarity": "Rare",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Damage",
+              "Critical Strike Chance",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Damage"
+            ]
+          },
+          {
+            "slot": "Ring",
+            "item": "Rare Ring",
+            "rarity": "Rare",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Damage",
+              "Critical Strike Chance",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Damage"
+            ]
+          },
+          {
+            "slot": "Weapon",
+            "item": "Rare Weapon",
+            "rarity": "Rare",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Damage",
+              "Critical Strike Chance",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Damage"
+            ]
+          },
+          {
+            "slot": "Weapon",
+            "item": "Rare Weapon",
+            "rarity": "Rare",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Damage",
+              "Critical Strike Chance",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Damage"
+            ]
+          },
+          {
+            "slot": "Weapon (2H)",
+            "item": "Rare Weapon (2H)",
+            "rarity": "Rare",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Damage",
+              "Critical Strike Chance",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Damage"
+            ]
+          }
+        ]
       },
       {
-        "name": "Rustbitten Dirk",
-        "slot": "Weapon",
-        "priority": "BiS",
-        "why": "Deal \u00d7120% increased damage to isolated enemies. Model gain: +29% Overall."
+        "key": "legendary",
+        "name": "Legendary",
+        "grade": "B+",
+        "power": 0.8,
+        "when": "Level 20-60: equip Legendaries as their Aspects drop.",
+        "summary": "Legendary items carrying these Aspects, plus the Uniques that drop while leveling. No Mythics."
       },
       {
-        "name": "Condemnation",
-        "slot": "Weapon",
-        "priority": "BiS",
-        "why": "Your Core Skills deal \u00d760% increased damage for # seconds when Consuming 3 Combo Points. Casting Basic Skills always generates 3 Combo Points.\n\nGenerating Combo Points allows you to generate the same amount of Combo Points for # |4second:seconds; when you spend them. Model gain: +20% Overall."
-      },
-      {
-        "name": "Heir of Perdition",
-        "slot": "Helm",
-        "priority": "Mythic",
-        "why": "Succumb to hatred and earn Mother's Favor. Slaughtering enemies briefly steals +15% Critical Strike Chance from surrounding allies with Mother's Favor.\nMother's Favor always grants you \u00d715% increased damage. Model gain: +17% Overall."
-      },
-      {
-        "name": "Stone of Jordan",
-        "slot": "Ring",
-        "priority": "BiS",
-        "why": "Your Resistances are each equal to your highest, and you deal # more damage of that Element. Model gain: +15% Overall."
+        "key": "transition",
+        "name": "Transition",
+        "grade": "B+",
+        "power": 1.0,
+        "when": "Level 60-70, Torment I: bridge into the endgame build.",
+        "summary": "The endgame build's Mid Game gear (no Mythic): swap pieces in as they drop, then follow the endgame guide's Endgame Final tab for the Mythic.",
+        "slots": [
+          {
+            "slot": "Gloves",
+            "item": "Fist of the Iron Rose",
+            "rarity": "Unique",
+            "power": "Damaging a Close enemy with Marksman or Cutthroat Skills each grant a +15% Attack Speed bonus for 8 seconds.\n\nWhile both Attack Speed bonuses are active, you deal ×60% increased damage to Close enemie",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Damage",
+              "Critical Strike Chance",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Damage"
+            ]
+          },
+          {
+            "slot": "Weapon",
+            "item": "Rustbitten Dirk",
+            "rarity": "Unique",
+            "power": "Deal ×120% increased damage to isolated enemies.",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Damage",
+              "Critical Strike Chance",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Damage"
+            ]
+          },
+          {
+            "slot": "Weapon (2H)",
+            "item": "Cassia's Grace",
+            "rarity": "Unique",
+            "power": "Your Arrow Storms last 2 seconds shorter, deal ×90% increased damage, and, when created, have a 50% chance to create an additional Arrow Storm on a nearby target.",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Damage",
+              "Critical Strike Chance",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Damage"
+            ]
+          },
+          {
+            "slot": "Weapon",
+            "item": "Condemnation",
+            "rarity": "Unique",
+            "power": "Your Core Skills deal ×60% increased damage for # seconds when Consuming 3 Combo Points. Casting Basic Skills always generates 3 Combo Points.\n\nGenerating Combo Points allows you to generate the same ",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Damage",
+              "Critical Strike Chance",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Damage"
+            ]
+          },
+          {
+            "slot": "Ring",
+            "item": "Stone of Jordan",
+            "rarity": "Unique",
+            "power": "Your Resistances are each equal to your highest, and you deal # more damage of that Element.",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Damage",
+              "Critical Strike Chance",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Damage"
+            ]
+          },
+          {
+            "slot": "Helm",
+            "item": "Aspect of Channeling",
+            "rarity": "Legendary",
+            "power": "While channeling a Skill, all damage is increased by ×70%.",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Damage",
+              "Critical Strike Chance",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Defensive: Maximum Life"
+            ]
+          },
+          {
+            "slot": "Chest",
+            "item": "Aspect of Encircling Blades",
+            "rarity": "Legendary",
+            "power": "Cutthroat Skills deal ×55% increased damage. This bonus increases to ×70% against Injured enemies.",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Damage",
+              "Critical Strike Chance",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Defensive: Maximum Life"
+            ]
+          },
+          {
+            "slot": "Pants",
+            "item": "Breakneck Bandit's Aspect",
+            "rarity": "Legendary",
+            "power": "Lucky Hit: Cutthroat Skills have up to a 50% chance to Execute enemies.\n\nCutthroat Skills deal ×55% increased damage.",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Damage",
+              "Critical Strike Chance",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Defensive: Maximum Life"
+            ]
+          },
+          {
+            "slot": "Boots",
+            "item": "Aspect of Stolen Vigor",
+            "rarity": "Legendary",
+            "power": "Weakening or Crowd Controlling enemies increases your Cutthroat Skill damage by ×60% for 6 seconds.",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Damage",
+              "Critical Strike Chance",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Mobility: Movement Speed"
+            ]
+          },
+          {
+            "slot": "Amulet",
+            "item": "Exploiter's Aspect",
+            "rarity": "Legendary",
+            "power": "You have +50% increased Crowd Control Duration. While enemies are Unstoppable, you deal ×50% increased damage to them.",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Damage",
+              "Critical Strike Chance",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Damage"
+            ]
+          },
+          {
+            "slot": "Ring",
+            "item": "Aspect of Debilitating Toxins",
+            "rarity": "Legendary",
+            "power": "You gain 35% Damage Reduction, and Poisoned enemies deal 15% less damage to you.",
+            "affixes": [
+              "Vulnerable Damage",
+              "Critical Strike Damage",
+              "Critical Strike Chance",
+              "Maximum Life"
+            ],
+            "temper": [
+              "Offensive: Vulnerable Damage",
+              "Offensive: Critical Strike Damage"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -707,111 +1174,110 @@
       "swaps": [
         "Swap {l:Exploiter's Aspect} for {l:Cheat's Aspect}",
         "Add {l:Aspect of Malice}",
-        "Swap {u:Heir of Perdition} for {u:Shroud of False Death}",
         "Drop {u:Stone of Jordan}"
       ]
     }
   ],
   "tooltips": {
     "Dance of Knives": {
-      "kind": "Skill \u00b7 Core",
+      "kind": "Skill · Core",
       "text": "Channel to launch knives at surrounding enemies with each knife dealing # damage. Attack Speed increases damage done rather than number of knives thrown."
     },
     "Dash": {
-      "kind": "Skill \u00b7 Agility",
+      "kind": "Skill · Agility",
       "text": "Dash forward and slash enemies for # damage. Any enemies hit are Slowed by 30% for # seconds."
     },
     "Rain of Arrows": {
-      "kind": "Skill \u00b7 Ultimate",
+      "kind": "Skill · Ultimate",
       "text": "Arrows rain down over a large area dealing # damage and Immobilizing enemies for 3 seconds."
     },
     "Star Shards": {
-      "kind": "Modifier \u00b7 Dance of Knives",
+      "kind": "Modifier · Dance of Knives",
       "text": "Knives have a 50% chance to shatter into 6 shards of metal on hit, dealing # damage.  Dance of Knives becomes a Marksman Skill."
     },
     "Lucky Hit": {
-      "kind": "Modifier \u00b7 Dance of Knives",
-      "text": "Dance of Knives gains \u00d720% increased Lucky Hit Chance."
+      "kind": "Modifier · Dance of Knives",
+      "text": "Dance of Knives gains ×20% increased Lucky Hit Chance."
     },
     "Pierce and Size": {
-      "kind": "Modifier \u00b7 Dance of Knives",
+      "kind": "Modifier · Dance of Knives",
       "text": "Dance of Knives' knives has a 33% chance to pierce and grenades' explosion area is increased by +25%."
     },
     "Aspect of Channeling": {
-      "kind": "Aspect \u00b7 Offensive",
-      "text": "While channeling a Skill, all damage is increased by \u00d770%."
+      "kind": "Aspect · Offensive",
+      "text": "While channeling a Skill, all damage is increased by ×70%."
     },
     "Aspect of Encircling Blades": {
-      "kind": "Aspect \u00b7 Offensive",
-      "text": "Cutthroat Skills deal \u00d755% increased damage. This bonus increases to \u00d770% against Injured enemies."
+      "kind": "Aspect · Offensive",
+      "text": "Cutthroat Skills deal ×55% increased damage. This bonus increases to ×70% against Injured enemies."
     },
     "Breakneck Bandit's Aspect": {
-      "kind": "Aspect \u00b7 Offensive",
-      "text": "Lucky Hit: Cutthroat Skills have up to a 50% chance to Execute enemies.  Cutthroat Skills deal \u00d755% increased damage."
+      "kind": "Aspect · Offensive",
+      "text": "Lucky Hit: Cutthroat Skills have up to a 50% chance to Execute enemies.  Cutthroat Skills deal ×55% increased damage."
     },
     "Aspect of Stolen Vigor": {
-      "kind": "Aspect \u00b7 Offensive",
-      "text": "Weakening or Crowd Controlling enemies increases your Cutthroat Skill damage by \u00d760% for 6 seconds."
+      "kind": "Aspect · Offensive",
+      "text": "Weakening or Crowd Controlling enemies increases your Cutthroat Skill damage by ×60% for 6 seconds."
     },
     "Exploiter's Aspect": {
-      "kind": "Aspect \u00b7 Utility",
-      "text": "You have +50% increased Crowd Control Duration. While enemies are Unstoppable, you deal \u00d750% increased damage to them."
+      "kind": "Aspect · Utility",
+      "text": "You have +50% increased Crowd Control Duration. While enemies are Unstoppable, you deal ×50% increased damage to them."
     },
     "Aspect of Debilitating Toxins": {
-      "kind": "Aspect \u00b7 Defensive",
+      "kind": "Aspect · Defensive",
       "text": "You gain 35% Damage Reduction, and Poisoned enemies deal 15% less damage to you."
     },
     "Fist of the Iron Rose": {
-      "kind": "Unique \u00b7 Gloves",
-      "text": "Damaging a Close enemy with Marksman or Cutthroat Skills each grant a +15% Attack Speed bonus for 8 seconds.  While both Attack Speed bonuses are active, you deal \u00d760% increased damage to Close enemies."
+      "kind": "Unique · Gloves",
+      "text": "Damaging a Close enemy with Marksman or Cutthroat Skills each grant a +15% Attack Speed bonus for 8 seconds.  While both Attack Speed bonuses are active, you deal ×60% increased damage to Close enemies."
     },
     "Rustbitten Dirk": {
-      "kind": "Unique \u00b7 Weapon",
-      "text": "Deal \u00d7120% increased damage to isolated enemies."
+      "kind": "Unique · Weapon",
+      "text": "Deal ×120% increased damage to isolated enemies."
     },
     "Condemnation": {
-      "kind": "Unique \u00b7 Weapon",
-      "text": "Your Core Skills deal \u00d760% increased damage for # seconds when Consuming 3 Combo Points. Casting Basic Skills always generates 3 Combo Points.  Generating Combo Points allows you to generate the same amount of Combo Points for # |4second:seconds; when you spend them."
+      "kind": "Unique · Weapon",
+      "text": "Your Core Skills deal ×60% increased damage for # seconds when Consuming 3 Combo Points. Casting Basic Skills always generates 3 Combo Points.  Generating Combo Points allows you to generate the same amount of Combo Points for # |4second:seconds; when you spend them."
     },
     "Heir of Perdition": {
-      "kind": "Mythic \u00b7 Helm",
-      "text": "Succumb to hatred and earn Mother's Favor. Slaughtering enemies briefly steals +15% Critical Strike Chance from surrounding allies with Mother's Favor. Mother's Favor always grants you \u00d715% increased damage."
+      "kind": "Mythic · Helm",
+      "text": "Succumb to hatred and earn Mother's Favor. Slaughtering enemies briefly steals +15% Critical Strike Chance from surrounding allies with Mother's Favor. Mother's Favor always grants you ×15% increased damage."
     },
     "Stone of Jordan": {
-      "kind": "Unique \u00b7 Ring",
+      "kind": "Unique · Ring",
       "text": "Your Resistances are each equal to your highest, and you deal # more damage of that Element."
     },
     "Leyrana's Instinct": {
       "kind": "Paragon legendary node",
-      "text": "Your Core Skills deal \u00d760% increased damage. When Inner Sight's gauge becomes full, you gain +100% Dodge Chance for # seconds."
+      "text": "Your Core Skills deal ×60% increased damage. When Inner Sight's gauge becomes full, you gain +100% Dodge Chance for # seconds."
     },
     "Cheap Shot": {
       "kind": "Paragon legendary node",
-      "text": "You deal \u00d750% increased damage, doubled against Crowd Controlled enemies."
+      "text": "You deal ×50% increased damage, doubled against Crowd Controlled enemies."
     },
     "Tricks of the Trade": {
       "kind": "Paragon legendary node",
-      "text": "Enemies damaged by your Marksman, Cutthroat, Mobility, or Trap Skills take \u00d720% increased damage each while in combat."
+      "text": "Enemies damaged by your Marksman, Cutthroat, Mobility, or Trap Skills take ×20% increased damage each while in combat."
     },
     "Eldritch Bounty": {
       "kind": "Paragon legendary node",
-      "text": "You gain \u00d725% Resistance to All Elements. You gain \u00d760% increased Poison, Shadow, and Cold damage."
+      "text": "You gain ×25% Resistance to All Elements. You gain ×60% increased Poison, Shadow, and Cold damage."
     },
     "Headhunter": {
       "kind": "Glyph",
-      "text": "You deal \u00d718% increased damage to Elites."
+      "text": "You deal ×18% increased damage to Elites."
     },
     "Aspect of Malice": {
       "kind": "Variant pick",
-      "text": "You deal \u00d755% increased damage to Vulnerable enemies, and \u00d720% increased damage to Knocked Down enemies."
+      "text": "You deal ×55% increased damage to Vulnerable enemies, and ×20% increased damage to Knocked Down enemies."
     },
     "Frostbitten Aspect": {
       "kind": "Variant pick",
-      "text": "Enemies hit by your Stun Grenades have a chance equal to your Critical Strike Chance to be Frozen for 2 seconds. \n\nYou deal \u00d775% increased Critical Strike Damage against Frozen or Stunned enemies."
+      "text": "Enemies hit by your Stun Grenades have a chance equal to your Critical Strike Chance to be Frozen for 2 seconds. \n\nYou deal ×75% increased Critical Strike Damage against Frozen or Stunned enemies."
     },
     "Aspect of Inner Calm": {
       "kind": "Variant pick",
-      "text": "While standing still, deal up to \u00d775% increased damage."
+      "text": "While standing still, deal up to ×75% increased damage."
     },
     "Accelerating Aspect": {
       "kind": "Variant pick",
@@ -826,7 +1292,35 @@
       "text": "When you would be dealt fatal damage, instead you Heal to full Life, gain a Barrier for 100% of your Maximum Life for 3 seconds, and Knock Back Close enemies. This power is disabled once used until you return to town."
     },
     "Caltrops": "Trap skill used while leveling for crowd control and Vulnerable setup.",
-    "Penetrating Shot": "Early-level main skill: a piercing arrow that scales with Trick Shot and Vulnerable."
+    "Penetrating Shot": "Early-level main skill: a piercing arrow that scales with Trick Shot and Vulnerable.",
+    "Trickster's Aspect": {
+      "kind": "Aspect",
+      "text": "Trap and Grenade Skills deal ×60% increased damage."
+    },
+    "Aspect of Slaughter": {
+      "kind": "Aspect",
+      "text": "You gain +45% increased Movement Speed. Taking damage from Close enemies Slows you by 30% for 2 seconds."
+    },
+    "Trapper's Aspect": {
+      "kind": "Aspect",
+      "text": "Trap Skills deal ×60% increased damage to Vulnerable enemies."
+    },
+    "Desperate March": {
+      "kind": "Unique",
+      "text": "Evading leaves behind Caltrops. Caltrops gain +50% increased Size and deal ×90% increased damage."
+    },
+    "Azurewrath": {
+      "kind": "Unique",
+      "text": "After Freeze expires, enemies take 150% of the damage you dealt to them while Frozen."
+    },
+    "Cassia's Grace": {
+      "kind": "Unique",
+      "text": "Your Arrow Storms last 2 seconds shorter, deal ×90% increased damage, and, when created, have a 50% chance to create an additional Arrow Storm on a nearby target."
+    },
+    "Fists of Fate": {
+      "kind": "Unique",
+      "text": "Your attacks randomly deal 1% to 300% of their normal damage."
+    }
   },
   "sources": [
     {

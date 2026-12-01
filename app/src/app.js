@@ -117,7 +117,13 @@
   function clsInfo(name) { return state.classes[name] || state.classes._default || { color: "#c9a15a", color2: "#3b2a21", crest: "diamond" }; }
   function tierRank(g) { var i = TIERS.indexOf(String(g || "").trim()); return i < 0 ? 99 : i; }
   function tierLetter(g) { var l = String(g || "").charAt(0).toUpperCase(); return "SABCD".indexOf(l) > -1 ? l : "D"; }
-  function gradeFor(g) { var k = $("tierFor").value; return k === "focus" ? g.tier : (g.grades || {})[k]; }
+  function gradeFor(g) {
+    var k = $("tierFor").value;
+    if (k === "starter") return (g.stage_grades || {}).starter;
+    return k === "focus" ? g.tier : (g.grades || {})[k];
+  }
+  /* how good the build is on its Starter gear: easier-to-start builds win ties */
+  function starterRank(g) { return tierRank((g.stage_grades || {}).starter); }
   /* mean tier rank over the four content vectors: breaks ties between two builds of one tier */
   function breadth(g) {
     var v = ["speedfarming", "bossing", "pushing", "overall"].map(function (k) { return tierRank((g.grades || {})[k]); }).filter(function (r) { return r < 99; });
@@ -226,9 +232,11 @@
       if (sort === "by") return byName(a).localeCompare(byName(b)) || sink(a) - sink(b) || tier(a, b) || name(a, b);
       if (sort === "name") return name(a, b) || cmpVersion(a, b);
       if (sort === "tier") return tier(a, b) || cmpVersion(a, b) || name(a, b);
-      /* Recommended: current, real builds first; then tier for the chosen content; then how
-         well it does everywhere else; then the newest research. */
-      return sink(a) - sink(b) || tier(a, b) || cmpVersion(a, b) || name(a, b);
+      /* Recommended: current, real builds first; then tier for the chosen content; then the
+         build that is stronger on Starter gear (less gear-gated); then how well it does
+         everywhere else; then the newest research. */
+      return sink(a) - sink(b) || tierRank(gradeFor(a)) - tierRank(gradeFor(b)) || starterRank(a) - starterRank(b) ||
+        breadth(a) - breadth(b) || cmpVersion(a, b) || name(a, b);
     });
     var total = (state.index.guides || []).length;
     var older = (state.index.history || []).length;
@@ -277,6 +285,12 @@
     }).join("");
     if (g.ai_crafted) tags += '<span class="tag ai" title="Derived by the theorycraft engine from game data, not from a meta guide">AI-crafted · Off-meta</span>';
     if (g.demo) tags += '<span class="tag warn">Demo</span>';
+    var sg = g.stage_grades || {}, sn = g.stage_names || [];
+    if (sn.length) {
+      var ks = Object.keys(sg);
+      tags += '<span class="tag gear" title="' + esc("Grade with each gear stage: " + ks.map(function (k, i) { return (sn[i] || k) + " " + sg[k]; }).join(" · ") +
+        (g.mythic_final ? "\nEndgame Final uses a Mythic Unique." : "")) + '">Gear ' + esc(ks.map(function (k) { return sg[k]; }).join(" → ")) + (g.mythic_final ? " · Mythic" : "") + "</span>";
+    }
     if (g.superseded_by) {
       var cur = byId(g.superseded_by);
       tags += '<span class="tag old link" data-open="' + esc(g.superseded_by) + '" title="Merged into a newer version of this build. Open the current guide.">Older version · current: ' + esc(cur ? cur.build_name : g.superseded_by) + " ▶</span>";

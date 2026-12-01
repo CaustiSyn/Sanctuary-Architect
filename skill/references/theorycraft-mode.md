@@ -19,6 +19,7 @@ and using their content to build software.
 | `model.py` | Damage = coefficient x rank x main stat x (1 + additive) x every [x] multiplier x expected crit x Vulnerable, x casts/s x enemies hit; toughness (EHP); mobility. Conditional effects weighted by the content's uptime. |
 | `optimizer.py` | Tries every damaging skill as the main skill; picks modifiers per group, the bar, then a beam search over aspects and uniques with slot and Mythic limits, then Paragon legendary nodes, glyphs and tempers; repeats once. Grades every vector against the best of (all searched builds, the class's meta guides in the repo). |
 | `leveling.py` | Best build per level band with the leveling profile, a growing aspect budget and no uniques before level 50; point-by-point plan; hand-off to an endgame build. |
+| `stages.py` | Gear stages: derives Starter (the few items the build needs most, Rares elsewhere), Mid Game (the build re-searched without Mythics) and Endgame Final (with the farm order) for endgame builds, and Starter (Rares) / Legendary (last leveling band) / Transition (endgame Mid Game) for leveling; grades each stage from its share of the full-gear score against `stages.typical_power`. Mythics are never used while leveling. |
 | `guide.py` | Writes a guide JSON skeleton (schema in `build-schema.md`) with `meta.ai_crafted: true` and `meta.theorycraft` (engine, assumptions, scores, references, novelty). |
 
 ## Workflow
@@ -49,6 +50,9 @@ Run everything from a checkout of the repo.
    python -m tools.theorycraft guide --class <Class> --for <objective> --off-meta --out /tmp/build.json
    # leveling guide: add --leveling (bands, level_plan, and the endgame hand-off are filled)
    ```
+   The skeleton includes `gear.stages` (three tabs with grades) and sets `tiers.overall` to the
+   gear-aware blend of the stage grades. Keep those; rewrite each stage's `summary` if you
+   like, and never add a Mythic to a leveling guide or to Starter / Mid Game.
    Then rewrite the prose fields in your own words: `meta.build_name` (end with "(AI
    theorycraft)"), `tagline`, `overview.summary` / `core_mechanic` / `playstyle` /
    `weaknesses`, `skills.rotation` and `rotation_boss`, and the Seasonal page (the engine

@@ -108,6 +108,17 @@ Guidance that makes the output feel like a real guide:
 - Every `why` should state the mechanical reason (multiplier, resource, breakpoint,
   uptime), not a vague "good damage".
 - Fill all gear slots the class uses, including Talisman/Charms or any newer slot types
+- **Gear stages (required).** Fill `gear.stages` with three tabs (see build-schema.md, "Gear
+  stages"). Leveling: `starter` (Rare/yellow gear with affix and temper targets), `legendary`
+  (Legendaries with the recommended Aspects; mirrors `gear.slots`), `transition` (bridge gear
+  into the endgame build, usually its Mid Game). Endgame: `starter` (minimum viable, including
+  any Unique the build needs to start), `mid` (Torment: every recommended Aspect and Unique, no
+  Mythic), `final` (Mythics, Greater Affixes, Masterworking, plus `acquire`: the farm order).
+  Never put a Mythic Unique in a Leveling guide or before Endgame Final; Mythics are
+  endgame-only. Aspects only exist on Legendaries since Lord of Hatred: no aspect on a Rare.
+  Grade every stage; `tiers.overall` is the gear-aware blend of the stage grades and the
+  renderer tells you the value (`python -m tools.theorycraft stages <guide> --write` suggests
+  grades from the engine).
 - Only list gear the class can equip (Rogues: daggers, swords, bows, crossbows; no two-handed swords). `render_build.py` rejects a unique or weapon type the class cannot use, using game data in `data/gamedata`.
   in `gear.extra_slots`.
 - Add 2-3 `variants` that pivot the build to the other purposes.

@@ -25,6 +25,7 @@ import lineage  # noqa: E402  (near-duplicate detection and version history)
 import lootfilter  # noqa: E402  (in-game loot filter import codes)
 import submitters  # noqa: E402  (who submitted each build)
 import equip_rules  # noqa: E402  (which uniques and weapon types each class can equip)
+import gear_stages  # noqa: E402  (Starter / Mid / Final gear tabs and item availability by stage)
 
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = ROOT / "assets" / "template.html"
@@ -116,6 +117,9 @@ def validate(d):
     if not (d.get("gear") or {}).get("slots"):
         warnings.append("gear.slots is empty")
     errors += equip_rules.guide_problems(d)
+    errors_s, warnings_s = gear_stages.problems(d)
+    errors += errors_s
+    warnings += warnings_s
     if not (d.get("stats") or {}).get("priority"):
         warnings.append("stats.priority is empty")
     if not d.get("seasonal"):
@@ -295,6 +299,8 @@ def render(data, guides=None):
     payload_obj["_names"] = {submitters.key(x): submitters.display(x) for x in logins if submitters.key(x)}
     payload_obj["_glossary"] = {k: v for k, v in load_json(GLOSSARY).items() if not k.startswith("_")}
     payload_obj["_loot_filters"] = lootfilter.for_guide(data, guides)
+    payload_obj["_gear_stages"] = gear_stages.resolved(data)
+    payload_obj["_gear_main_stage"] = gear_stages.MAIN_STAGE[gear_stages.kind(data)]
     payload = json.dumps(payload_obj, ensure_ascii=False).replace("</", "<\\/")
     meta = data["meta"]
     title = f"{meta['build_name']} · {meta['class']} · {meta['season']}"
@@ -340,6 +346,7 @@ def index_entry(data, gid):
         "demo": bool(meta.get("demo")),
         "ai_crafted": bool(meta.get("ai_crafted")),
         "version": lineage.version_label(meta),
+        **gear_stages.index_fields(data),
         **submitter_fields(meta),
     }
 

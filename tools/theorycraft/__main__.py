@@ -7,6 +7,9 @@
     python -m tools.theorycraft guide   --class Sorcerer [--for pushing] [--main X] [--leveling] [--rank 1]
                                         --out build.json
     python -m tools.theorycraft meta    --class Sorcerer      # how the engine scores the app's meta guides
+    python -m tools.theorycraft stages  guides/<class>/<slug>.json [--write]
+                                        # grade a guide's gear stages; --write saves the stage grades and
+                                        # the gear-aware Overall tier into the guide
 
 `--off-meta` drops the main skills that the class's meta guides in the app already use,
 so the search has to find something else.
@@ -146,9 +149,48 @@ def cmd_meta(a):
             print(f"   not in game data: {', '.join(x for x in unmatched if x)}")
 
 
+def cmd_stages(a):
+    """Stage grades for any guide with gear.stages: power from the engine, final grade from the guide."""
+    from .stages import gear_stages, stage_grades, stage_powers
+    p = Path(a.guide)
+    g = json.loads(p.read_text(encoding="utf-8"))
+    stages = (g.get("gear") or {}).get("stages") or []
+    if not stages:
+        sys.exit(f"{p}: no gear.stages")
+    kind = gear_stages.kind(g)
+    powers = stage_powers(g)
+    if not powers:
+        sys.exit(f"{p}: no damaging skill matched the game data")
+    last = stages[-1]
+    final = last.get("grade") or gear_stages.grade_of(g)  # full-gear grade: the last stage's, else tiers.overall
+    ratio = ((g["meta"].get("theorycraft") or {}).get("scores") or {}).get("overall", {}).get("ratio")
+    grades = stage_grades(final, powers, kind, final_ratio=ratio if g["meta"].get("ai_crafted") else None)
+    grades[last["key"]] = final
+    for st in stages:
+        if a.keep and st.get("grade"):
+            continue
+        st["grade"] = grades[st["key"]]
+        st["power"] = round(powers[st["key"]], 3)
+    blended = gear_stages.blend(g)
+    print(f"{p}: " + ", ".join(f"{st['key']} {st['grade']} (power {powers[st['key']]:.2f})" for st in stages)
+          + f" -> gear-aware Overall {blended}")
+    if a.write:
+        tiers = g.setdefault("tiers", {})
+        ov = tiers.get("overall")
+        if isinstance(ov, dict):
+            ov["grade"] = blended
+        else:
+            tiers["overall"] = {"grade": blended}
+        p.write_text(json.dumps(g, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="theorycraft", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
+    sp = sub.add_parser("stages")
+    sp.add_argument("guide")
+    sp.add_argument("--write", action="store_true")
+    sp.add_argument("--keep", action="store_true", help="keep stage grades the guide already has")
     for name in ("search", "explain", "level", "guide", "meta"):
         p = sub.add_parser(name)
         p.add_argument("--class", dest="cls", required=True)
@@ -170,7 +212,8 @@ def main(argv=None):
             p.add_argument("--leveling", action="store_true")
             p.add_argument("--out", required=True)
     a = ap.parse_args(argv)
-    {"search": cmd_search, "explain": cmd_explain, "level": cmd_level, "guide": cmd_guide, "meta": cmd_meta}[a.cmd](a)
+    {"search": cmd_search, "explain": cmd_explain, "level": cmd_level, "guide": cmd_guide, "meta": cmd_meta,
+     "stages": cmd_stages}[a.cmd](a)
 
 
 if __name__ == "__main__":
