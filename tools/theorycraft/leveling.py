@@ -24,11 +24,13 @@ def aspect_budget(level, A):
     return n
 
 
-def best_at(data, level, A, prefer=None, stickiness=1.1):
+def best_at(data, level, A, prefer=None, stickiness=1.1, only=None):
     """Best leveling build at `level`. `prefer` (the previous band's main skill) wins ties
     within `stickiness`, because a respec every band costs time and gold."""
     best = None
     for main in main_candidates(data, level):
+        if only and main["name"] != only:
+            continue
         b = Build(cls=data["class"], main=main, stage="leveling", level=level)
         b.mods = choose_mods(b, OBJECTIVE, A)
         b.bar = choose_bar(b, data)
@@ -73,12 +75,14 @@ def point_plan(bands, data):
     return plan
 
 
-def plan(cls, A=None, endgame=None):
+def plan(cls, A=None, endgame=None, main=None):
+    """`main` locks every band to one main skill (no respecs) when it is unlocked."""
     A = A or assumptions()
     data = load_class(cls)
     bands, prev = [], None
     for lo, hi in A["leveling"]["bands"]:
-        b = best_at(data, hi, A, prefer=prev.main["name"] if prev else None)
+        unlocked = main and any(m["name"] == main for m in main_candidates(data, hi))
+        b = best_at(data, hi, A, prefer=prev.main["name"] if prev else None, only=main if unlocked else None)
         changes = []
         if prev is None or prev.main["name"] != b.main["name"]:
             changes.append(f"Main skill: {b.main['name']}" + (f" (respec from {prev.main['name']})" if prev else ""))
