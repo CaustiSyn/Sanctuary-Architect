@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Fill a guide's Paragon `allocated` masks with a computed route.
 
-For each board in the guide (order, attach and rotation as written) it connects, with as
-few nodes as it can (greedy Steiner tree over 4-neighbour links):
-  the entry (start node on board 1, else the gate facing the parent board),
-  the legendary node, the glyph socket, every rare node within RADIUS of the socket,
-  and the gates leading to child boards.
+For each board in the guide (order, attach and rotation as written) it grows a route from the
+entry (start node on board 1, else the gate facing the parent board) over 4-neighbour links,
+in the order points are spent: the glyph socket first, then the legendary node, then every
+rare node within RADIUS of the socket, then the gates leading to child boards. Inside each
+group the closest target is taken next, along a shortest path from the route so far.
 
 This is a computed route, not a creator's exact path: the guide's confidence notes say so.
 Board layouts come from skill/assets/paragon/<class>.json.
@@ -47,26 +47,36 @@ def bfs(cells, sources, n):
     return prev
 
 
-def connect(cells, start, targets):
+def connect(cells, start, tiers):
+    """Grow the route from `start` the way points are spent: every target of the first tier
+    (glyph sockets), then the next (Legendary nodes, then Rare nodes, then gates), always the
+    closest remaining target of the current tier next, along a shortest path from what is
+    already taken. A flat list of targets counts as one tier."""
+    if tiers and not isinstance(tiers[0], list):
+        tiers = [tiers]
     n = len(cells)
     tree = {start}
-    todo = [t for t in targets if t != start]
-    while todo:
-        prev = bfs(cells, list(tree), n)
-        reach = [t for t in todo if t in prev]
-        if not reach:
-            break
-        def dist(t):
-            d = 0
-            while prev[t] is not None:
-                t = prev[t]; d += 1
-            return d
-        t = min(reach, key=dist)
-        todo.remove(t)
-        while t is not None and t not in tree:
-            tree.add(t); t = prev[t]
-        todo = [x for x in todo if x not in tree]
-    return tree, todo
+    missed = []
+    for targets in tiers:
+        todo = [t for t in targets if t not in tree]
+        while todo:
+            prev = bfs(cells, list(tree), n)
+            reach = [t for t in todo if t in prev]
+            if not reach:
+                break
+
+            def dist(t):
+                d = 0
+                while prev[t] is not None:
+                    t = prev[t]; d += 1
+                return d
+            t = min(reach, key=dist)
+            todo.remove(t)
+            while t is not None and t not in tree:
+                tree.add(t); t = prev[t]
+            todo = [x for x in todo if x not in tree]
+        missed += todo
+    return tree, missed
 
 
 def main():
@@ -92,22 +102,22 @@ def main():
         else:
             side = OPP[b["attach"]["dir"]]
             start = gate_cell(unrotated_side(side, rot), n)
-        targets = find(lambda ch: ch == "L" or (legend.get(ch, {}).get("t") == "legendary"))
+        legendary = find(lambda ch: ch == "L" or (legend.get(ch, {}).get("t") == "legendary"))
         sockets = find(lambda ch: ch == "G")
-        targets += sockets
+        rares, gates = [], []
         for s in sockets:
             far = bfs(cells, [s], n)
             for (r, c) in far:
                 d, p = 0, (r, c)
                 while far[p] is not None:
                     p = far[p]; d += 1
-                if d <= a.radius and legend.get(cells[r][c], {}).get("t") == "rare":
-                    targets.append((r, c))
+                if d <= a.radius and legend.get(cells[r][c], {}).get("t") == "rare" and (r, c) not in rares:
+                    rares.append((r, c))
         for child in boards:
             at = child.get("attach") or {}
             if at.get("to") == b.get("order", i + 1):
-                targets.append(gate_cell(unrotated_side(at["dir"], rot), n))
-        tree, missed = connect(cells, start, targets)
+                gates.append(gate_cell(unrotated_side(at["dir"], rot), n))
+        tree, missed = connect(cells, start, [sockets, legendary, rares, gates])
         b["allocated"] = ["".join("#" if (r, c) in tree else "." for c in range(n)) for r in range(n)]
         print(f"OK   : {b['board']}: {len(tree)} nodes" + (f", {len(missed)} target(s) unreachable" if missed else ""))
     g.setdefault("confidence_notes", [])

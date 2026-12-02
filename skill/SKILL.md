@@ -135,6 +135,10 @@ Guidance that makes the output feel like a real guide:
   Lucky Hit, The Pit, ...) are covered by `assets/glossary.json` automatically; add new
   glossary entries there when a season introduces a mechanic. Say what it does in this
   build, not flavour text. The renderer warns about highlighted names with no tooltip.
+- **Skill respecs.** When a leveling guide moves, removes or swaps a skill point, write it so
+  the skill tree takes the point off at that level (swap text such as "Variant: Flurry (15),
+  swapped to Slice and Dice at 32", `until_level` / `from_level` on an allocation row, or
+  `skills.respecs`; see `references/build-schema.md`). Prose alone does not change the tree.
 - **Paragon map.** For each board give `rotation`, `attach` (`{"to": <order>, "dir": "N|E|S|W"}`)
   (board names must match `skill/assets/paragon/<class>.json`, which holds every board from
   the game data), then run `python tools/paragon_autopath.py <guide.json>` to fill the

@@ -218,65 +218,165 @@
       },
       {
         "level": 4,
-        "skill": "Dash",
-        "points": 1,
-        "pick": "Unlock",
-        "note": ""
-      },
-      {
-        "level": 5,
-        "skill": "Rain of Arrows",
-        "points": 1,
-        "pick": "Unlock",
-        "note": ""
-      },
-      {
-        "level": 6,
         "skill": "Penetrating Shot",
         "points": 1,
         "pick": "Modifier: Trick Shot",
         "note": "main skill"
       },
       {
-        "level": 7,
+        "level": 5,
         "skill": "Penetrating Shot",
         "points": 1,
         "pick": "Modifier: Damage Increase",
         "note": "main skill"
       },
       {
-        "level": 8,
+        "level": 6,
         "skill": "Penetrating Shot",
         "points": 1,
         "pick": "Modifier: Vulnerable",
         "note": "main skill"
       },
       {
-        "level": 9,
+        "level": 7,
+        "skill": "Dash",
+        "points": 1,
+        "pick": "Unlock",
+        "note": ""
+      },
+      {
+        "level": 8,
+        "skill": "Rain of Arrows",
+        "points": 1,
+        "pick": "Unlock",
+        "note": ""
+      },
+      {
+        "level": 40,
+        "skill": "Penetrating Shot",
+        "points": -1,
+        "action": "remove",
+        "pick": "Remove: Modifier: Trick Shot",
+        "note": "respec to Caltrops"
+      },
+      {
+        "level": 40,
+        "skill": "Penetrating Shot",
+        "points": -1,
+        "action": "remove",
+        "pick": "Remove: Modifier: Damage Increase",
+        "note": "respec to Caltrops"
+      },
+      {
+        "level": 40,
+        "skill": "Penetrating Shot",
+        "points": -1,
+        "action": "remove",
+        "pick": "Remove: Modifier: Vulnerable",
+        "note": "respec to Caltrops"
+      },
+      {
+        "level": 40,
+        "skill": "Penetrating Shot",
+        "points": -1,
+        "action": "remove",
+        "pick": "Remove: Skill",
+        "note": "respec to Caltrops"
+      },
+      {
+        "level": 40,
+        "skill": "Heartseeker",
+        "points": -1,
+        "action": "remove",
+        "pick": "Remove: Skill",
+        "note": "respec to Caltrops"
+      },
+      {
+        "level": 40,
         "skill": "Caltrops",
         "points": 1,
         "pick": "Unlock",
         "note": "main skill"
       },
       {
-        "level": 10,
+        "level": 40,
         "skill": "Caltrops",
         "points": 1,
         "pick": "Modifier: Catch Cold",
         "note": "main skill"
       },
       {
-        "level": 11,
+        "level": 40,
         "skill": "Caltrops",
         "points": 1,
         "pick": "Modifier: Size",
         "note": "main skill"
       },
       {
-        "level": 12,
+        "level": 40,
         "skill": "Caltrops",
         "points": 1,
         "pick": "Modifier: Critical Strike",
+        "note": "main skill"
+      },
+      {
+        "level": 60,
+        "skill": "Caltrops",
+        "points": -1,
+        "action": "remove",
+        "pick": "Remove: Modifier: Catch Cold",
+        "note": "respec to Dance of Knives"
+      },
+      {
+        "level": 60,
+        "skill": "Caltrops",
+        "points": -1,
+        "action": "remove",
+        "pick": "Remove: Modifier: Size",
+        "note": "respec to Dance of Knives"
+      },
+      {
+        "level": 60,
+        "skill": "Caltrops",
+        "points": -1,
+        "action": "remove",
+        "pick": "Remove: Modifier: Critical Strike",
+        "note": "respec to Dance of Knives"
+      },
+      {
+        "level": 60,
+        "skill": "Caltrops",
+        "points": -1,
+        "action": "remove",
+        "pick": "Remove: Skill",
+        "note": "respec to Dance of Knives"
+      },
+      {
+        "level": 60,
+        "skill": "Dance of Knives",
+        "points": 1,
+        "pick": "Unlock",
+        "note": "main skill"
+      },
+      {
+        "level": 60,
+        "skill": "Dance of Knives",
+        "points": 1,
+        "pick": "Modifier: Star Shards",
+        "note": "main skill"
+      },
+      {
+        "level": 60,
+        "skill": "Dance of Knives",
+        "points": 1,
+        "pick": "Modifier: Lucky Hit",
+        "note": "main skill"
+      },
+      {
+        "level": 60,
+        "skill": "Dance of Knives",
+        "points": 1,
+        "pick": "Modifier: Pierce and Size",
         "note": "main skill"
       }
     ]

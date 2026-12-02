@@ -337,6 +337,9 @@
       /* carry the app theme into the guide */
       var theme = cfg.theme === "light" ? "light" : "dark";
       html = html.replace('<html lang="en" data-theme="dark">', '<html lang="en" data-theme="' + theme + '">');
+      /* The guide frame is sandboxed (no storage of its own), so the app remembers the guide's
+         choices (skill tree level, Paragon points, gear tab) and hands them back on open. */
+      html = html.replace("<head>", "<head><script>window.SB_STORE=" + JSON.stringify(guideStore()).replace(/</g, "\\u003c") + ";</script>");
       $("frame").srcdoc = html;
     }).catch(function (e) {
       $("frame").srcdoc = '<p style="font-family:serif;color:#c9302a;padding:20px">Could not load this guide (' + esc(e.message) + ").</p>";
@@ -344,8 +347,29 @@
   }
   function closeGuide() { $("viewer").hidden = true; $("frame").srcdoc = ""; }
 
+  /* Values the guide pages ask us to remember: keys start with "sb-", values are short strings.
+     localStorage, with a cookie as the fallback when storage is blocked. */
+  var GS_KEY = "sa-guide-store";
+  function guideStore() {
+    var o = {};
+    try { o = JSON.parse(localStorage.getItem(GS_KEY) || "{}") || {}; } catch (e) {
+      try { var m = document.cookie.match(/(?:^|; )sa-guide-store=([^;]*)/); if (m) o = JSON.parse(decodeURIComponent(m[1])) || {}; } catch (e2) {}
+    }
+    return o;
+  }
+  function rememberForGuide(k, v) {
+    if (typeof k !== "string" || !/^sb-[^\u0000-\u001f]{1,160}$/.test(k) || String(v).length > 200) return;
+    var o = guideStore(); o[k] = String(v);
+    var keys = Object.keys(o); if (keys.length > 400) keys.slice(0, keys.length - 400).forEach(function (x) { delete o[x]; });
+    var json = JSON.stringify(o);
+    try { localStorage.setItem(GS_KEY, json); } catch (e) {
+      try { document.cookie = GS_KEY + "=" + encodeURIComponent(json) + "; max-age=31536000; path=/; SameSite=Lax"; } catch (e2) {}
+    }
+  }
+
   window.addEventListener("message", function (e) {
     var d = e.data || {};
+    if (d.type === "sb-store" && $("frame") && e.source === $("frame").contentWindow) rememberForGuide(d.key, d.value);
     if (d.type === "sb-open-guide" && d.id) openGuide(d.id);
     if (d.type === "sb-guide-ready") {
       if ($("vseason")) $("vseason").textContent = d.season || "";

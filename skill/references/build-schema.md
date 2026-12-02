@@ -73,8 +73,11 @@ page read like a real guide.
     "rotation_boss": [ {"action": "...", "detail": "..."} ],
     "notes": "Optional extra skill discussion.",
     "tree": [ {"category": "Core", "skills": [{"name": "Blazing Scream", "max": 5}]} ],      // optional: every class skill, so untaken ones show
-    "level_plan": [ {"level": 2, "skill": "Blazing Scream", "points": 1, "pick": "Modifier: ...", "note": "..."} ], // Leveling: one entry per point
-    "tree_plan": [ {"level": 2, "skill": "Blazing Scream", "pick": "Unlock"}, {"level": 7, "skill": "Blazing Scream", "pick": "Modifier: ..."} ] // optional override
+    "level_plan": [ {"level": 2, "skill": "Blazing Scream", "points": 1, "pick": "Modifier: ...", "note": "..."},   // Leveling: one entry per point
+                    {"level": 32, "skill": "Blazing Scream", "points": -1, "pick": "Remove: Skill", "action": "remove", "note": "respec to ..."} ],
+    "respecs": [ {"level": 32, "skill": "Double Swing", "remove": "Variant: Flurry", "add": "Variant: Slice and Dice", "note": "..."} ], // optional
+    "tree_plan": [ {"level": 2, "skill": "Blazing Scream", "pick": "Unlock"}, {"level": 7, "skill": "Blazing Scream", "pick": "Modifier: ..."},
+                   {"level": 30, "skill": "Blazing Scream", "pick": "Remove", "action": "remove"} ] // optional override
   },
   // Skill Tree card: every guide gets the class's real in-game tree (skill/assets/skilltree/<class>.json)
   // with a level slider. The renderer places each point from `allocation` (skill order, then the
@@ -82,6 +85,17 @@ page read like a real guide.
   // `level_plan` picks. Names that are not on the tree, or two picks from the same pick-one
   // choice, show as "Planner notes" under the map; fix them in `allocation`. Use `tree_plan`
   // only when the point order matters more than the automatic one (it is used as written).
+  // Respecs while leveling (a point MOVED, REMOVED or SWAPPED) must be written so the planner
+  // takes the point off at that level; the page then shows it in red and the new pick in green:
+  //   - swap text in `allocation.modifiers`: "Variant: Flurry (15), swapped to Slice and Dice at 32"
+  //     or "Bawl (16), swapped to Raging (34)" or "Echo (16), Primer (34)" (a later name with a level);
+  //   - `allocation[].until_level: 32` drops that skill and its modifiers at 32;
+  //     `allocation[].from_level: 25` keeps a skill (and its modifiers) until 25;
+  //   - `skills.respecs` for anything else ("remove"/"add" take one pick or a list; "Skill" or
+  //     "Unlock" means the skill itself, which takes its modifiers with it);
+  //   - `level_plan` rows with "action": "remove" (pick "Remove: Skill" / "Remove: Modifier: X").
+  //     On a Leveling guide, level_plan rows come first and their levels are the earliest level
+  //     each pick is taken. Refunded points pay for the new picks at once.
 
   "paragon": {
     "summary": "Board philosophy, which stats the nodes chase.",
