@@ -6,11 +6,11 @@
     "purpose": "Overall",
     "season": "Season 16: Season of Tyrael's Gambit",
     "season_number": 16,
-    "patch": "3.3.0",
+    "patch": "3.3.0 (build 74415)",
     "updated": "2026-12-01",
     "difficulty": "Theorycraft",
     "budget": "Mythic: Heir of Perdition",
-    "tagline": "Off-meta Dance of Knives from the theorycraft engine: A for Speedfarming, B+ for bossing and pushing, about 0.7x the engine's best Flurry build.",
+    "tagline": "Off-meta Dance of Knives from the theorycraft engine: A for speedfarming, B+ for bossing, pushing and overall in the model.",
     "also_good_for": [],
     "ai_crafted": true,
     "theorycraft": {
@@ -22,25 +22,25 @@
         "speedfarming": {
           "ratio": 0.7384,
           "vs_meta": 0.7384,
-          "vs_meta_guide": 3.2778,
+          "vs_meta_guide": 3.6764,
           "grade": "A"
         },
         "bossing": {
           "ratio": 0.7192,
           "vs_meta": 0.7192,
-          "vs_meta_guide": 12.3888,
+          "vs_meta_guide": 14.4245,
           "grade": "B+"
         },
         "pushing": {
           "ratio": 0.6987,
           "vs_meta": 0.6987,
-          "vs_meta_guide": 2.6526,
+          "vs_meta_guide": 2.9009,
           "grade": "B+"
         },
         "overall": {
           "ratio": 0.7166,
           "vs_meta": 0.7166,
-          "vs_meta_guide": 4.488,
+          "vs_meta_guide": 5.0393,
           "grade": "B+"
         }
       },
@@ -87,9 +87,9 @@
         "uniques": [
           "Fist of the Iron Rose",
           "Rustbitten Dirk",
+          "Cassia's Grace",
           "Condemnation",
-          "Heir of Perdition",
-          "Stone of Jordan"
+          "Heir of Perdition"
         ],
         "tempers": [
           "Damage Generic LuckHit Vulnerable",
@@ -117,8 +117,8 @@
         "final": "B+"
       }
     },
-    "submitted_by": "Claude",
-    "slug": "dance-of-knives-rogue-overall"
+    "slug": "dance-of-knives-rogue-overall",
+    "submitted_by": "Claude"
   },
   "tiers": {
     "speedfarming": {
@@ -139,13 +139,13 @@
     "overall": {
       "grade": "B+",
       "note": "72% of the best build found",
-      "reason": "Model score 0.72x the reference (meta skill optimised: Flurry). Against the meta skill (Flurry) optimised the same way: 0.72x. Gear-aware Overall: B+ from the stage grades Starter B+, Mid Game B+, Endgame Final B+ (full gear: B+)."
+      "reason": "Model score 0.72x the reference (meta skill optimised: Flurry). Against the meta skill (Flurry) optimised the same way: 0.72x. Gear-aware Overall: B+ from the stage grades Starter B+, Mid Game B+, Endgame Final B+."
     }
   },
   "overview": {
-    "summary": "**AI-crafted, off-meta.** The theorycraft engine searched Rogue skills, modifiers, aspects, uniques, Paragon nodes and tempers, and this {s:Dance of Knives} build is its best Dance of Knives result.\n\nIts multiplier stack reaches about x71.6 on 385% additive damage with 43% Critical Strike Chance in the model. It scores 0.70x to 0.74x of the engine's best Flurry setup, so treat it as a fun alternative, not a meta replacement.\n\nVerify in game before spending Masterworking materials.",
+    "summary": "**AI-crafted, off-meta.** The theorycraft engine's best {s:Dance of Knives} setup, built from game data rather than meta guides.\n\nIt scores about 0.7x the engine's best Rogue build, so treat it as an alternative to the researched S-tier Dance of Knives card, not a replacement.",
     "core_mechanic": "{s:Dance of Knives} with {l:Aspect of Channeling}, {l:Aspect of Encircling Blades}",
-    "playstyle": "Hold {s:Dance of Knives} on packs, {s:Dash} between groups, and use {s:Rain of Arrows} as your ultimate. Boss fights are single target, where this build is weakest.",
+    "playstyle": "Hold {s:Dance of Knives} on packs, {s:Dash} between groups, {s:Rain of Arrows} as your ultimate.",
     "key_items": [
       "{l:Aspect of Channeling}: +45% Overall score",
       "{s:Pierce and Size}: +44% Overall score",
@@ -155,13 +155,12 @@
       "{l:Breakneck Bandit's Aspect}: +31% Overall score"
     ],
     "strengths": [
-      "Speedfarming is the best vector (A): about 7 targets per cast.",
-      "Fast cast rate, about 1.6 casts per second in the model."
+      "Speedfarming is the best vector (A).",
+      "One main skill from level 2 to endgame: simple to play."
     ],
     "weaknesses": [
-      "Pit push and bossing are only B+ in the model.",
-      "Toughness index is low (about 90k); add defensive swaps from Variants for high tiers.",
-      "Star Shards shows +0.0% in the engine though it should help AoE, so the model undersells it."
+      "Bossing and Pit push are B+ in the model.",
+      "Low toughness for high Pit tiers; see Variants."
     ]
   },
   "skills": {
@@ -397,6 +396,10 @@
           "Critical Strike Damage",
           "Critical Strike Chance",
           "Maximum Life"
+        ],
+        "temper": [
+          "Offensive: Vulnerable Damage",
+          "Offensive: Critical Strike Damage"
         ]
       },
       {
@@ -409,6 +412,26 @@
           "Critical Strike Damage",
           "Critical Strike Chance",
           "Maximum Life"
+        ],
+        "temper": [
+          "Offensive: Vulnerable Damage",
+          "Offensive: Critical Strike Damage"
+        ]
+      },
+      {
+        "slot": "Weapon (2H)",
+        "item": "Cassia's Grace",
+        "rarity": "Unique",
+        "power": "Your Arrow Storms last 2 seconds shorter, deal ×90% increased damage, and, when created, have a 50% chance to create an additional Arrow Storm on a nearby target.",
+        "affixes": [
+          "Vulnerable Damage",
+          "Critical Strike Damage",
+          "Critical Strike Chance",
+          "Maximum Life"
+        ],
+        "temper": [
+          "Offensive: Vulnerable Damage",
+          "Offensive: Critical Strike Damage"
         ]
       },
       {
@@ -421,6 +444,10 @@
           "Critical Strike Damage",
           "Critical Strike Chance",
           "Maximum Life"
+        ],
+        "temper": [
+          "Offensive: Vulnerable Damage",
+          "Offensive: Critical Strike Damage"
         ]
       },
       {
@@ -433,18 +460,9 @@
           "Critical Strike Damage",
           "Critical Strike Chance",
           "Maximum Life"
-        ]
-      },
-      {
-        "slot": "Ring",
-        "item": "Stone of Jordan",
-        "rarity": "Unique",
-        "power": "Your Resistances are each equal to your highest, and you deal # more damage of that Element.",
-        "affixes": [
-          "Vulnerable Damage",
-          "Critical Strike Damage",
-          "Critical Strike Chance",
-          "Maximum Life"
+        ],
+        "temper": [
+          "Defensive: Maximum Life"
         ]
       },
       {
@@ -457,6 +475,9 @@
           "Critical Strike Damage",
           "Critical Strike Chance",
           "Maximum Life"
+        ],
+        "temper": [
+          "Defensive: Maximum Life"
         ]
       },
       {
@@ -469,6 +490,9 @@
           "Critical Strike Damage",
           "Critical Strike Chance",
           "Maximum Life"
+        ],
+        "temper": [
+          "Defensive: Maximum Life"
         ]
       },
       {
@@ -481,6 +505,9 @@
           "Critical Strike Damage",
           "Critical Strike Chance",
           "Maximum Life"
+        ],
+        "temper": [
+          "Mobility: Movement Speed"
         ]
       },
       {
@@ -493,10 +520,14 @@
           "Critical Strike Damage",
           "Critical Strike Chance",
           "Maximum Life"
+        ],
+        "temper": [
+          "Offensive: Vulnerable Damage",
+          "Offensive: Critical Strike Damage"
         ]
       },
       {
-        "slot": "Weapon (2H)",
+        "slot": "Ring",
         "item": "Exploiter's Aspect",
         "rarity": "Legendary",
         "power": "You have +50% increased Crowd Control Duration. While enemies are Unstoppable, you deal ×50% increased damage to them.",
@@ -505,6 +536,26 @@
           "Critical Strike Damage",
           "Critical Strike Chance",
           "Maximum Life"
+        ],
+        "temper": [
+          "Offensive: Vulnerable Damage",
+          "Offensive: Critical Strike Damage"
+        ]
+      },
+      {
+        "slot": "Ring",
+        "item": "Aspect of Debilitating Toxins",
+        "rarity": "Legendary",
+        "power": "You gain 35% Damage Reduction, and Poisoned enemies deal 15% less damage to you.",
+        "affixes": [
+          "Vulnerable Damage",
+          "Critical Strike Damage",
+          "Critical Strike Chance",
+          "Maximum Life"
+        ],
+        "temper": [
+          "Offensive: Vulnerable Damage",
+          "Offensive: Critical Strike Damage"
         ]
       }
     ],
@@ -554,6 +605,12 @@
         "why": "Deal ×120% increased damage to isolated enemies. Model gain: +29% Overall."
       },
       {
+        "name": "Cassia's Grace",
+        "slot": "Weapon (2H)",
+        "priority": "BiS",
+        "why": "Your Arrow Storms last 2 seconds shorter, deal ×90% increased damage, and, when created, have a 50% chance to create an additional Arrow Storm on a nearby target. Model gain: +29% Overall."
+      },
+      {
         "name": "Condemnation",
         "slot": "Weapon",
         "priority": "BiS",
@@ -564,12 +621,6 @@
         "slot": "Helm",
         "priority": "Mythic",
         "why": "Succumb to hatred and earn Mother's Favor. Slaughtering enemies briefly steals +15% Critical Strike Chance from surrounding allies with Mother's Favor.\nMother's Favor always grants you ×15% increased damage. Model gain: +17% Overall."
-      },
-      {
-        "name": "Stone of Jordan",
-        "slot": "Ring",
-        "priority": "BiS",
-        "why": "Your Resistances are each equal to your highest, and you deal # more damage of that Element. Model gain: +15% Overall."
       }
     ],
     "stages": [
@@ -577,7 +628,7 @@
         "key": "starter",
         "name": "Starter",
         "grade": "B+",
-        "power": 0.297,
+        "power": 0.264,
         "when": "Level 70, Torment I-IV: the minimum that makes the build work.",
         "summary": "The Uniques and Aspects the build cannot run without; every other slot is a Rare with the Stat Priority affixes until a Legendary drops.",
         "slots": [
@@ -752,7 +803,7 @@
         "key": "mid",
         "name": "Mid Game",
         "grade": "B+",
-        "power": 1.0,
+        "power": 0.986,
         "when": "Torment V-VIII, early Pit: every recommended Aspect and Unique, no Mythic.",
         "summary": "The full build without a Mythic.",
         "slots": [
@@ -1021,25 +1072,15 @@
   },
   "seasonal": {
     "system_name": "Season of Tyrael's Gambit",
-    "summary": "The engine does not score seasonal powers, so this page is a recommendation, not a computed result. For {s:Dance of Knives}, favour Tyrael's Boons that add damage multipliers, Lucky Hit or Critical Strike value, and use Horadric items to fill Talisman charm slots while you farm the uniques below.",
+    "summary": "The engine does not score seasonal powers, so this page is a recommendation. For {s:Dance of Knives}, take experience and Legendary chance boons while leveling, then damage or crit boons, and use Horadric items to fill Talisman charm slots.",
     "sections": [
       {
         "title": "Tyrael's Boons",
-        "intro": "Four paths of 33 points. Hand-picked, unscored.",
+        "intro": "Hand-picked, unscored.",
         "items": [
           {
             "name": "Scent of Gold, then a damage path",
-            "detail": "Take experience and Legendary chance while leveling, then move points into damage or crit boons at endgame."
-          }
-        ]
-      },
-      {
-        "title": "Horadric Items",
-        "intro": "Season 16 legendaries tied to Talisman sets.",
-        "items": [
-          {
-            "name": "Horadric Transmutation",
-            "detail": "Use it to fill charm slots with whatever set bonus does not conflict with your aspects. Check slot count in game."
+            "detail": "Experience and Legendary chance while leveling; damage or crit boons at endgame."
           }
         ]
       }
@@ -1052,16 +1093,15 @@
       "swaps": [
         "Swap {l:Aspect of Debilitating Toxins} for {l:Aspect of Malice}",
         "Add {l:Frostbitten Aspect}",
-        "Add {l:Aspect of Inner Calm}",
-        "Drop {u:Rustbitten Dirk}",
-        "Drop {u:Stone of Jordan}"
+        "Drop {u:Rustbitten Dirk}"
       ]
     },
     {
       "name": "Bossing pivot",
       "purpose": "Bossing",
       "swaps": [
-        "Swap {l:Aspect of Debilitating Toxins} for {l:Accelerating Aspect}"
+        "Drop {l:Aspect of Debilitating Toxins}",
+        "Add {u:Stone of Jordan}"
       ]
     },
     {
@@ -1070,8 +1110,8 @@
       "swaps": [
         "Swap {l:Exploiter's Aspect} for {l:Cheat's Aspect}",
         "Add {l:Aspect of Malice}",
-        "Swap {u:Heir of Perdition} for {u:Shroud of False Death}",
-        "Drop {u:Stone of Jordan}"
+        "Swap {u:Rustbitten Dirk} for {u:Shroud of False Death}",
+        "Drop {u:Heir of Perdition}"
       ]
     }
   ],
@@ -1132,6 +1172,10 @@
       "kind": "Unique · Weapon",
       "text": "Deal ×120% increased damage to isolated enemies."
     },
+    "Cassia's Grace": {
+      "kind": "Unique · Weapon (2H)",
+      "text": "Your Arrow Storms last 2 seconds shorter, deal ×90% increased damage, and, when created, have a 50% chance to create an additional Arrow Storm on a nearby target."
+    },
     "Condemnation": {
       "kind": "Unique · Weapon",
       "text": "Your Core Skills deal ×60% increased damage for # seconds when Consuming 3 Combo Points. Casting Basic Skills always generates 3 Combo Points.  Generating Combo Points allows you to generate the same amount of Combo Points for # |4second:seconds; when you spend them."
@@ -1139,10 +1183,6 @@
     "Heir of Perdition": {
       "kind": "Mythic · Helm",
       "text": "Succumb to hatred and earn Mother's Favor. Slaughtering enemies briefly steals +15% Critical Strike Chance from surrounding allies with Mother's Favor. Mother's Favor always grants you ×15% increased damage."
-    },
-    "Stone of Jordan": {
-      "kind": "Unique · Ring",
-      "text": "Your Resistances are each equal to your highest, and you deal # more damage of that Element."
     },
     "Leyrana's Instinct": {
       "kind": "Paragon legendary node",
@@ -1172,13 +1212,9 @@
       "kind": "Variant pick",
       "text": "Enemies hit by your Stun Grenades have a chance equal to your Critical Strike Chance to be Frozen for 2 seconds. \n\nYou deal ×75% increased Critical Strike Damage against Frozen or Stunned enemies."
     },
-    "Aspect of Inner Calm": {
+    "Stone of Jordan": {
       "kind": "Variant pick",
-      "text": "While standing still, deal up to ×75% increased damage."
-    },
-    "Accelerating Aspect": {
-      "kind": "Variant pick",
-      "text": "Critical Strikes with Core Skills increase your Attack Speed by +50% for 5 seconds."
+      "text": "Your Resistances are each equal to your highest, and you deal # more damage of that Element."
     },
     "Cheat's Aspect": {
       "kind": "Variant pick",
@@ -1188,10 +1224,8 @@
       "kind": "Variant pick",
       "text": "When you would be dealt fatal damage, instead you Heal to full Life, gain a Barrier for 100% of your Maximum Life for 3 seconds, and Knock Back Close enemies. This power is disabled once used until you return to town."
     },
-    "Cassia's Grace": {
-      "kind": "Unique",
-      "text": "Your Arrow Storms last 2 seconds shorter, deal ×90% increased damage, and, when created, have a 50% chance to create an additional Arrow Storm on a nearby target."
-    }
+    "Caltrops": "Trap skill.",
+    "Penetrating Shot": "Piercing arrow skill."
   },
   "sources": [
     {
@@ -1218,10 +1252,10 @@
     }
   ],
   "confidence_notes": [
-    "Corrected 2026-12-01: an earlier version put The Grandfather (a two-handed sword) in the ranged weapon slot. Rogues cannot equip two-handed swords; the engine now only considers uniques the class can equip, so Heir of Perdition is the Mythic (Helm) and the bow or crossbow carries an aspect.",
-    "Engine game data is patch 3.2.4, not the 3.3.0 launch build; Spellbound Steel, Horadric and clone changes in 3.3.0 are not in the numbers.",
+    "For the researched S-tier version of this build, see the Dance of Knives Rogue (meta) cards.",
+    "Engine game data is patch 3.2.4, not the 3.3.0 launch build: Spellbound Steel, Horadric items and the 3.3.0 clone changes are not in the numbers. The researched Dance of Knives cards cover those.",
     "Seasonal powers are hand-recommended and unscored.",
-    "Star Shards AoE value is not modelled.",
+    "Star Shards' extra shards are not modelled (shown as +0%), so the model undersells it.",
     "AI-crafted: picks and grades come from the Sanctuary Architect theorycraft engine (engine 1.0, assumptions 2026.11.30), not from a published guide.",
     "Grades compare this build with the best of every build the engine searched for this class and the class's meta guides in the app; they are relative, not in-game DPS.",
     "Conditional bonuses (while Healthy, against Elites, after casting...) use the uptimes in data/theorycraft/assumptions.json; real uptime depends on play.",

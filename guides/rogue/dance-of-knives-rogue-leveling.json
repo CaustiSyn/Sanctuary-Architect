@@ -6,11 +6,11 @@
     "purpose": "Leveling",
     "season": "Season 16: Season of Tyrael's Gambit",
     "season_number": 16,
-    "patch": "3.3.0",
+    "patch": "3.3.0 (build 74415)",
     "updated": "2026-12-01",
     "difficulty": "Theorycraft",
     "budget": "Leveling: no Mythics",
-    "tagline": "Off-meta Dance of Knives from the theorycraft engine: A for Speedfarming, B+ for bossing and pushing, about 0.7x the engine's best Flurry build.",
+    "tagline": "Off-meta Dance of Knives from the theorycraft engine, levelled on Dance of Knives from level 2 with no respecs. A for speedfarming, B+ overall in the model.",
     "also_good_for": [],
     "ai_crafted": true,
     "theorycraft": {
@@ -22,25 +22,25 @@
         "speedfarming": {
           "ratio": 0.7384,
           "vs_meta": 0.7384,
-          "vs_meta_guide": 3.2778,
+          "vs_meta_guide": 3.6764,
           "grade": "A"
         },
         "bossing": {
           "ratio": 0.7192,
           "vs_meta": 0.7192,
-          "vs_meta_guide": 12.3888,
+          "vs_meta_guide": 14.4245,
           "grade": "B+"
         },
         "pushing": {
           "ratio": 0.6987,
           "vs_meta": 0.6987,
-          "vs_meta_guide": 2.6526,
+          "vs_meta_guide": 2.9009,
           "grade": "B+"
         },
         "overall": {
           "ratio": 0.7166,
           "vs_meta": 0.7166,
-          "vs_meta_guide": 4.488,
+          "vs_meta_guide": 5.0393,
           "grade": "B+"
         }
       },
@@ -87,9 +87,9 @@
         "uniques": [
           "Fist of the Iron Rose",
           "Rustbitten Dirk",
+          "Cassia's Grace",
           "Condemnation",
-          "Heir of Perdition",
-          "Stone of Jordan"
+          "Heir of Perdition"
         ],
         "tempers": [
           "Damage Generic LuckHit Vulnerable",
@@ -112,13 +112,13 @@
         "level": 60
       },
       "stage_grades": {
-        "starter": "B+",
-        "legendary": "B+",
+        "starter": "B",
+        "legendary": "B",
         "transition": "B+"
       }
     },
-    "submitted_by": "Claude",
-    "slug": "dance-of-knives-rogue-leveling"
+    "slug": "dance-of-knives-rogue-leveling",
+    "submitted_by": "Claude"
   },
   "tiers": {
     "speedfarming": {
@@ -137,15 +137,15 @@
       "reason": "Model score 0.70x the reference (meta skill optimised: Flurry). Against the meta skill (Flurry) optimised the same way: 0.70x. Hits ~6 enemies per cast, 1.64 casts/s, toughness index 90k, mobility 1.62."
     },
     "overall": {
-      "grade": "B+",
+      "grade": "B",
       "note": "72% of the best build found",
-      "reason": "Model score 0.72x the reference (meta skill optimised: Flurry). Against the meta skill (Flurry) optimised the same way: 0.72x. Gear-aware Overall: B+ from the stage grades Starter B+, Legendary B+, Transition B+ (full gear: B+)."
+      "reason": "Model score 0.72x the reference (meta skill optimised: Flurry). Against the meta skill (Flurry) optimised the same way: 0.72x. Gear-aware Overall: B from the stage grades Starter B, Legendary B, Transition B+."
     }
   },
   "overview": {
-    "summary": "**AI-crafted, off-meta.** The theorycraft engine searched Rogue skills, modifiers, aspects, uniques, Paragon nodes and tempers, and this {s:Dance of Knives} build is its best Dance of Knives result.\n\nIts multiplier stack reaches about x71.6 on 385% additive damage with 43% Critical Strike Chance in the model. It scores 0.70x to 0.74x of the engine's best Flurry setup, so treat it as a fun alternative, not a meta replacement.\n\nVerify in game before spending Masterworking materials.",
+    "summary": "**AI-crafted, off-meta.** The theorycraft engine's best {s:Dance of Knives} setup, built from game data rather than meta guides.\n\nIt scores about 0.7x the engine's best Rogue build, so treat it as an alternative to the researched S-tier Dance of Knives card, not a replacement.\n\nThe leveling route keeps {s:Dance of Knives} as the main skill from level 2 to 60, so there is no respec on the way.",
     "core_mechanic": "{s:Dance of Knives} with {l:Aspect of Channeling}, {l:Aspect of Encircling Blades}",
-    "playstyle": "Hold {s:Dance of Knives} on packs, {s:Dash} between groups, and use {s:Rain of Arrows} as your ultimate. Boss fights are single target, where this build is weakest.",
+    "playstyle": "Hold {s:Dance of Knives} on packs, {s:Dash} between groups, {s:Rain of Arrows} as your ultimate.",
     "key_items": [
       "{l:Aspect of Channeling}: +45% Overall score",
       "{s:Pierce and Size}: +44% Overall score",
@@ -155,13 +155,12 @@
       "{l:Breakneck Bandit's Aspect}: +31% Overall score"
     ],
     "strengths": [
-      "Speedfarming is the best vector (A): about 7 targets per cast.",
-      "Fast cast rate, about 1.6 casts per second in the model."
+      "Speedfarming is the best vector (A).",
+      "One main skill from level 2 to endgame: simple to play."
     ],
     "weaknesses": [
-      "Pit push and bossing are only B+ in the model.",
-      "Toughness index is low (about 90k); add defensive swaps from Variants for high tiers.",
-      "Star Shards shows +0.0% in the engine though it should help AoE, so the model undersells it."
+      "Bossing and Pit push are B+ in the model.",
+      "Low toughness for high Pit tiers; see Variants."
     ]
   },
   "skills": {
@@ -204,79 +203,44 @@
     "level_plan": [
       {
         "level": 2,
-        "skill": "Penetrating Shot",
+        "skill": "Dance of Knives",
         "points": 1,
         "pick": "Unlock",
         "note": "main skill"
       },
       {
         "level": 3,
-        "skill": "Heartseeker",
-        "points": 1,
-        "pick": "Unlock",
-        "note": ""
-      },
-      {
-        "level": 4,
         "skill": "Dash",
         "points": 1,
         "pick": "Unlock",
         "note": ""
       },
       {
-        "level": 5,
+        "level": 4,
         "skill": "Rain of Arrows",
         "points": 1,
         "pick": "Unlock",
         "note": ""
       },
       {
-        "level": 6,
-        "skill": "Penetrating Shot",
+        "level": 5,
+        "skill": "Dance of Knives",
         "points": 1,
-        "pick": "Modifier: Trick Shot",
+        "pick": "Modifier: Star Shards",
+        "note": "main skill"
+      },
+      {
+        "level": 6,
+        "skill": "Dance of Knives",
+        "points": 1,
+        "pick": "Modifier: Lucky Hit",
         "note": "main skill"
       },
       {
         "level": 7,
-        "skill": "Penetrating Shot",
+        "skill": "Dance of Knives",
         "points": 1,
-        "pick": "Modifier: Damage Increase",
-        "note": "main skill"
-      },
-      {
-        "level": 8,
-        "skill": "Penetrating Shot",
-        "points": 1,
-        "pick": "Modifier: Vulnerable",
-        "note": "main skill"
-      },
-      {
-        "level": 9,
-        "skill": "Caltrops",
-        "points": 1,
-        "pick": "Unlock",
-        "note": "main skill"
-      },
-      {
-        "level": 10,
-        "skill": "Caltrops",
-        "points": 1,
-        "pick": "Modifier: Catch Cold",
-        "note": "main skill"
-      },
-      {
-        "level": 11,
-        "skill": "Caltrops",
-        "points": 1,
-        "pick": "Modifier: Size",
-        "note": "main skill"
-      },
-      {
-        "level": 12,
-        "skill": "Caltrops",
-        "points": 1,
-        "pick": "Modifier: Critical Strike",
+        "pick": "Modifier: Pierce and Size",
         "note": "main skill"
       }
     ]
@@ -467,10 +431,10 @@
   "gear": {
     "slots": [
       {
-        "slot": "Boots",
-        "item": "Desperate March",
+        "slot": "Weapon",
+        "item": "Azurewrath",
         "rarity": "Unique",
-        "power": "Evading leaves behind Caltrops. Caltrops gain +50% increased Size and deal ×90% increased damage.",
+        "power": "After Freeze expires, enemies take 150% of the damage you dealt to them while Frozen.",
         "affixes": [
           "Vulnerable Damage",
           "Critical Strike Damage",
@@ -478,14 +442,15 @@
           "Maximum Life"
         ],
         "temper": [
-          "Mobility: Movement Speed"
+          "Offensive: Vulnerable Damage",
+          "Offensive: Critical Strike Damage"
         ]
       },
       {
-        "slot": "Weapon",
-        "item": "Azurewrath",
+        "slot": "Gloves",
+        "item": "Fist of the Iron Rose",
         "rarity": "Unique",
-        "power": "After Freeze expires, enemies take 150% of the damage you dealt to them while Frozen.",
+        "power": "Damaging a Close enemy with Marksman or Cutthroat Skills each grant a +15% Attack Speed bonus for 8 seconds.\n\nWhile both Attack Speed bonuses are active, you deal ×60% increased damage to Close enemie",
         "affixes": [
           "Vulnerable Damage",
           "Critical Strike Damage",
@@ -514,10 +479,10 @@
         ]
       },
       {
-        "slot": "Gloves",
-        "item": "Fists of Fate",
+        "slot": "Weapon",
+        "item": "Condemnation",
         "rarity": "Unique",
-        "power": "Your attacks randomly deal 1% to 300% of their normal damage.",
+        "power": "Your Core Skills deal ×60% increased damage for # seconds when Consuming 3 Combo Points. Casting Basic Skills always generates 3 Combo Points.\n\nGenerating Combo Points allows you to generate the same ",
         "affixes": [
           "Vulnerable Damage",
           "Critical Strike Damage",
@@ -531,9 +496,9 @@
       },
       {
         "slot": "Helm",
-        "item": "Trickster's Aspect",
+        "item": "Aspect of Channeling",
         "rarity": "Legendary",
-        "power": "Trap and Grenade Skills deal ×60% increased damage.",
+        "power": "While channeling a Skill, all damage is increased by ×70%.",
         "affixes": [
           "Vulnerable Damage",
           "Critical Strike Damage",
@@ -546,9 +511,9 @@
       },
       {
         "slot": "Chest",
-        "item": "Aspect of Slaughter",
+        "item": "Aspect of Encircling Blades",
         "rarity": "Legendary",
-        "power": "You gain +45% increased Movement Speed. Taking damage from Close enemies Slows you by 30% for 2 seconds.",
+        "power": "Cutthroat Skills deal ×55% increased damage. This bonus increases to ×70% against Injured enemies.",
         "affixes": [
           "Vulnerable Damage",
           "Critical Strike Damage",
@@ -561,9 +526,9 @@
       },
       {
         "slot": "Pants",
-        "item": "Aspect of Malice",
+        "item": "Breakneck Bandit's Aspect",
         "rarity": "Legendary",
-        "power": "You deal ×55% increased damage to Vulnerable enemies, and ×20% increased damage to Knocked Down enemies.",
+        "power": "Lucky Hit: Cutthroat Skills have up to a 50% chance to Execute enemies.\n\nCutthroat Skills deal ×55% increased damage.",
         "affixes": [
           "Vulnerable Damage",
           "Critical Strike Damage",
@@ -575,10 +540,10 @@
         ]
       },
       {
-        "slot": "Amulet",
-        "item": "Trapper's Aspect",
+        "slot": "Boots",
+        "item": "Aspect of Slaughter",
         "rarity": "Legendary",
-        "power": "Trap Skills deal ×60% increased damage to Vulnerable enemies.",
+        "power": "You gain +45% increased Movement Speed. Taking damage from Close enemies Slows you by 30% for 2 seconds.",
         "affixes": [
           "Vulnerable Damage",
           "Critical Strike Damage",
@@ -586,15 +551,14 @@
           "Maximum Life"
         ],
         "temper": [
-          "Offensive: Vulnerable Damage",
-          "Offensive: Critical Strike Damage"
+          "Mobility: Movement Speed"
         ]
       },
       {
-        "slot": "Ring",
-        "item": "Exploiter's Aspect",
+        "slot": "Amulet",
+        "item": "Aspect of Stolen Vigor",
         "rarity": "Legendary",
-        "power": "You have +50% increased Crowd Control Duration. While enemies are Unstoppable, you deal ×50% increased damage to them.",
+        "power": "Weakening or Crowd Controlling enemies increases your Cutthroat Skill damage by ×60% for 6 seconds.",
         "affixes": [
           "Vulnerable Damage",
           "Critical Strike Damage",
@@ -622,8 +586,8 @@
         ]
       },
       {
-        "slot": "Weapon",
-        "item": "Rare Weapon",
+        "slot": "Ring",
+        "item": "Rare Ring",
         "rarity": "Rare",
         "affixes": [
           "Vulnerable Damage",
@@ -639,9 +603,19 @@
     ],
     "aspects": [
       {
-        "name": "Trickster's Aspect",
+        "name": "Aspect of Channeling",
         "slot": "Any",
-        "why": "Trap and Grenade Skills deal ×60% increased damage."
+        "why": "While channeling a Skill, all damage is increased by ×70%."
+      },
+      {
+        "name": "Aspect of Encircling Blades",
+        "slot": "Any",
+        "why": "Cutthroat Skills deal ×55% increased damage. This bonus increases to ×70% against Injured enemies."
+      },
+      {
+        "name": "Breakneck Bandit's Aspect",
+        "slot": "Any",
+        "why": "Lucky Hit: Cutthroat Skills have up to a 50% chance to Execute enemies.\n\nCutthroat Skills deal ×55% increased damage."
       },
       {
         "name": "Aspect of Slaughter",
@@ -649,33 +623,23 @@
         "why": "You gain +45% increased Movement Speed. Taking damage from Close enemies Slows you by 30% for 2 seconds."
       },
       {
-        "name": "Aspect of Malice",
+        "name": "Aspect of Stolen Vigor",
         "slot": "Any",
-        "why": "You deal ×55% increased damage to Vulnerable enemies, and ×20% increased damage to Knocked Down enemies."
-      },
-      {
-        "name": "Trapper's Aspect",
-        "slot": "Any",
-        "why": "Trap Skills deal ×60% increased damage to Vulnerable enemies."
-      },
-      {
-        "name": "Exploiter's Aspect",
-        "slot": "Any",
-        "why": "You have +50% increased Crowd Control Duration. While enemies are Unstoppable, you deal ×50% increased damage to them."
+        "why": "Weakening or Crowd Controlling enemies increases your Cutthroat Skill damage by ×60% for 6 seconds."
       }
     ],
     "uniques": [
-      {
-        "name": "Desperate March",
-        "slot": "Boots",
-        "priority": "Leveling",
-        "why": "Evading leaves behind Caltrops. Caltrops gain +50% increased Size and deal ×90% increased damage."
-      },
       {
         "name": "Azurewrath",
         "slot": "Weapon",
         "priority": "Leveling",
         "why": "After Freeze expires, enemies take 150% of the damage you dealt to them while Frozen."
+      },
+      {
+        "name": "Fist of the Iron Rose",
+        "slot": "Gloves",
+        "priority": "Leveling",
+        "why": "Damaging a Close enemy with Marksman or Cutthroat Skills each grant a +15% Attack Speed bonus for 8 seconds.\n\nWhile both Attack Speed bonuses are active, you deal ×60% increased damage to Close enemies."
       },
       {
         "name": "Cassia's Grace",
@@ -684,18 +648,18 @@
         "why": "Your Arrow Storms last 2 seconds shorter, deal ×90% increased damage, and, when created, have a 50% chance to create an additional Arrow Storm on a nearby target."
       },
       {
-        "name": "Fists of Fate",
-        "slot": "Gloves",
+        "name": "Condemnation",
+        "slot": "Weapon",
         "priority": "Leveling",
-        "why": "Your attacks randomly deal 1% to 300% of their normal damage."
+        "why": "Your Core Skills deal ×60% increased damage for # seconds when Consuming 3 Combo Points. Casting Basic Skills always generates 3 Combo Points.\n\nGenerating Combo Points allows you to generate the same amount of Combo Points for # |4second:seconds; when you spend them."
       }
     ],
     "stages": [
       {
         "key": "starter",
         "name": "Starter",
-        "grade": "B+",
-        "power": 0.114,
+        "grade": "B",
+        "power": 0.03,
         "when": "Level 1-20: whatever Rares drop.",
         "summary": "Yellow (Rare) gear only: pick pieces with the affixes below and temper them. No Aspects yet; since Lord of Hatred they only come on Legendary drops.",
         "slots": [
@@ -865,8 +829,8 @@
       {
         "key": "legendary",
         "name": "Legendary",
-        "grade": "B+",
-        "power": 0.8,
+        "grade": "B",
+        "power": 0.225,
         "when": "Level 20-60: equip Legendaries as their Aspects drop.",
         "summary": "Legendary items carrying these Aspects, plus the Uniques that drop while leveling. No Mythics."
       },
@@ -1125,25 +1089,15 @@
   },
   "seasonal": {
     "system_name": "Season of Tyrael's Gambit",
-    "summary": "The engine does not score seasonal powers, so this page is a recommendation, not a computed result. For {s:Dance of Knives}, favour Tyrael's Boons that add damage multipliers, Lucky Hit or Critical Strike value, and use Horadric items to fill Talisman charm slots while you farm the uniques below.",
+    "summary": "The engine does not score seasonal powers, so this page is a recommendation. For {s:Dance of Knives}, take experience and Legendary chance boons while leveling, then damage or crit boons, and use Horadric items to fill Talisman charm slots.",
     "sections": [
       {
         "title": "Tyrael's Boons",
-        "intro": "Four paths of 33 points. Hand-picked, unscored.",
+        "intro": "Hand-picked, unscored.",
         "items": [
           {
             "name": "Scent of Gold, then a damage path",
-            "detail": "Take experience and Legendary chance while leveling, then move points into damage or crit boons at endgame."
-          }
-        ]
-      },
-      {
-        "title": "Horadric Items",
-        "intro": "Season 16 legendaries tied to Talisman sets.",
-        "items": [
-          {
-            "name": "Horadric Transmutation",
-            "detail": "Use it to fill charm slots with whatever set bonus does not conflict with your aspects. Check slot count in game."
+            "detail": "Experience and Legendary chance while leveling; damage or crit boons at endgame."
           }
         ]
       }
@@ -1156,25 +1110,15 @@
       "swaps": [
         "Swap {l:Aspect of Debilitating Toxins} for {l:Aspect of Malice}",
         "Add {l:Frostbitten Aspect}",
-        "Add {l:Aspect of Inner Calm}",
-        "Drop {u:Rustbitten Dirk}",
-        "Drop {u:Stone of Jordan}"
+        "Drop {u:Rustbitten Dirk}"
       ]
     },
     {
       "name": "Bossing pivot",
       "purpose": "Bossing",
       "swaps": [
-        "Swap {l:Aspect of Debilitating Toxins} for {l:Accelerating Aspect}"
-      ]
-    },
-    {
-      "name": "Pushing pivot",
-      "purpose": "Pushing",
-      "swaps": [
-        "Swap {l:Exploiter's Aspect} for {l:Cheat's Aspect}",
-        "Add {l:Aspect of Malice}",
-        "Drop {u:Stone of Jordan}"
+        "Drop {l:Aspect of Debilitating Toxins}",
+        "Add {u:Stone of Jordan}"
       ]
     }
   ],
@@ -1235,6 +1179,10 @@
       "kind": "Unique · Weapon",
       "text": "Deal ×120% increased damage to isolated enemies."
     },
+    "Cassia's Grace": {
+      "kind": "Unique · Weapon (2H)",
+      "text": "Your Arrow Storms last 2 seconds shorter, deal ×90% increased damage, and, when created, have a 50% chance to create an additional Arrow Storm on a nearby target."
+    },
     "Condemnation": {
       "kind": "Unique · Weapon",
       "text": "Your Core Skills deal ×60% increased damage for # seconds when Consuming 3 Combo Points. Casting Basic Skills always generates 3 Combo Points.  Generating Combo Points allows you to generate the same amount of Combo Points for # |4second:seconds; when you spend them."
@@ -1242,10 +1190,6 @@
     "Heir of Perdition": {
       "kind": "Mythic · Helm",
       "text": "Succumb to hatred and earn Mother's Favor. Slaughtering enemies briefly steals +15% Critical Strike Chance from surrounding allies with Mother's Favor. Mother's Favor always grants you ×15% increased damage."
-    },
-    "Stone of Jordan": {
-      "kind": "Unique · Ring",
-      "text": "Your Resistances are each equal to your highest, and you deal # more damage of that Element."
     },
     "Leyrana's Instinct": {
       "kind": "Paragon legendary node",
@@ -1267,6 +1211,14 @@
       "kind": "Glyph",
       "text": "You deal ×18% increased damage to Elites."
     },
+    "Aspect of Slaughter": {
+      "kind": "Aspect",
+      "text": "You gain +45% increased Movement Speed. Taking damage from Close enemies Slows you by 30% for 2 seconds."
+    },
+    "Azurewrath": {
+      "kind": "Unique",
+      "text": "After Freeze expires, enemies take 150% of the damage you dealt to them while Frozen."
+    },
     "Aspect of Malice": {
       "kind": "Variant pick",
       "text": "You deal ×55% increased damage to Vulnerable enemies, and ×20% increased damage to Knocked Down enemies."
@@ -1275,13 +1227,9 @@
       "kind": "Variant pick",
       "text": "Enemies hit by your Stun Grenades have a chance equal to your Critical Strike Chance to be Frozen for 2 seconds. \n\nYou deal ×75% increased Critical Strike Damage against Frozen or Stunned enemies."
     },
-    "Aspect of Inner Calm": {
+    "Stone of Jordan": {
       "kind": "Variant pick",
-      "text": "While standing still, deal up to ×75% increased damage."
-    },
-    "Accelerating Aspect": {
-      "kind": "Variant pick",
-      "text": "Critical Strikes with Core Skills increase your Attack Speed by +50% for 5 seconds."
+      "text": "Your Resistances are each equal to your highest, and you deal # more damage of that Element."
     },
     "Cheat's Aspect": {
       "kind": "Variant pick",
@@ -1291,36 +1239,8 @@
       "kind": "Variant pick",
       "text": "When you would be dealt fatal damage, instead you Heal to full Life, gain a Barrier for 100% of your Maximum Life for 3 seconds, and Knock Back Close enemies. This power is disabled once used until you return to town."
     },
-    "Caltrops": "Trap skill used while leveling for crowd control and Vulnerable setup.",
-    "Penetrating Shot": "Early-level main skill: a piercing arrow that scales with Trick Shot and Vulnerable.",
-    "Trickster's Aspect": {
-      "kind": "Aspect",
-      "text": "Trap and Grenade Skills deal ×60% increased damage."
-    },
-    "Aspect of Slaughter": {
-      "kind": "Aspect",
-      "text": "You gain +45% increased Movement Speed. Taking damage from Close enemies Slows you by 30% for 2 seconds."
-    },
-    "Trapper's Aspect": {
-      "kind": "Aspect",
-      "text": "Trap Skills deal ×60% increased damage to Vulnerable enemies."
-    },
-    "Desperate March": {
-      "kind": "Unique",
-      "text": "Evading leaves behind Caltrops. Caltrops gain +50% increased Size and deal ×90% increased damage."
-    },
-    "Azurewrath": {
-      "kind": "Unique",
-      "text": "After Freeze expires, enemies take 150% of the damage you dealt to them while Frozen."
-    },
-    "Cassia's Grace": {
-      "kind": "Unique",
-      "text": "Your Arrow Storms last 2 seconds shorter, deal ×90% increased damage, and, when created, have a 50% chance to create an additional Arrow Storm on a nearby target."
-    },
-    "Fists of Fate": {
-      "kind": "Unique",
-      "text": "Your attacks randomly deal 1% to 300% of their normal damage."
-    }
+    "Caltrops": "Trap skill.",
+    "Penetrating Shot": "Piercing arrow skill."
   },
   "sources": [
     {
@@ -1347,10 +1267,10 @@
     }
   ],
   "confidence_notes": [
-    "Corrected 2026-12-01: an earlier version put The Grandfather (a two-handed sword) in the ranged weapon slot. Rogues cannot equip two-handed swords; the engine now only considers uniques the class can equip, so Heir of Perdition is the Mythic (Helm) and the bow or crossbow carries an aspect.",
-    "Engine game data is patch 3.2.4, not the 3.3.0 launch build; Spellbound Steel, Horadric and clone changes in 3.3.0 are not in the numbers.",
+    "For the researched S-tier version of this build, see the Dance of Knives Rogue (meta) cards.",
+    "Engine game data is patch 3.2.4, not the 3.3.0 launch build: Spellbound Steel, Horadric items and the 3.3.0 clone changes are not in the numbers. The researched Dance of Knives cards cover those.",
     "Seasonal powers are hand-recommended and unscored.",
-    "Star Shards AoE value is not modelled.",
+    "Star Shards' extra shards are not modelled (shown as +0%), so the model undersells it.",
     "AI-crafted: picks and grades come from the Sanctuary Architect theorycraft engine (engine 1.0, assumptions 2026.11.30), not from a published guide.",
     "Grades compare this build with the best of every build the engine searched for this class and the class's meta guides in the app; they are relative, not in-game DPS.",
     "Conditional bonuses (while Healthy, against Elites, after casting...) use the uptimes in data/theorycraft/assumptions.json; real uptime depends on play.",
@@ -1364,58 +1284,54 @@
     {
       "stage": "Level 1-10",
       "level_range": "1-10",
-      "focus": "{s:Penetrating Shot}",
+      "focus": "{s:Dance of Knives}",
       "changes": [
-        "Main skill: Penetrating Shot",
-        "Bar: Penetrating Shot, Heartseeker, Dash, Rain of Arrows"
+        "Main skill: Dance of Knives",
+        "Bar: Dance of Knives, Dash, Rain of Arrows"
       ]
     },
     {
       "stage": "Level 10-20",
       "level_range": "10-20",
-      "focus": "{s:Penetrating Shot}",
+      "focus": "{s:Dance of Knives}",
       "changes": [
-        "Add Aspect of Slaughter"
+        "Add Aspect of Encircling Blades"
       ]
     },
     {
       "stage": "Level 20-30",
       "level_range": "20-30",
-      "focus": "{s:Penetrating Shot}",
+      "focus": "{s:Dance of Knives}",
       "changes": [
-        "Add Ravenous Aspect"
+        "Add Breakneck Bandit's Aspect"
       ]
     },
     {
       "stage": "Level 30-40",
       "level_range": "30-40",
-      "focus": "{s:Penetrating Shot}",
+      "focus": "{s:Dance of Knives}",
       "changes": [
-        "Add Aspect of Malice",
-        "Add Accelerating Aspect"
+        "Add Aspect of Slaughter",
+        "Add Aspect of Stolen Vigor"
       ]
     },
     {
       "stage": "Level 40-50",
       "level_range": "40-50",
-      "focus": "{s:Caltrops}",
+      "focus": "{s:Dance of Knives}",
       "changes": [
-        "Main skill: Caltrops (respec from Penetrating Shot)",
-        "Add Trickster's Aspect",
-        "Equip Desperate March",
         "Equip Azurewrath",
-        "Equip Cassia's Grace",
-        "Equip Fists of Fate",
-        "Bar: add Caltrops"
+        "Equip Fist of the Iron Rose",
+        "Equip Cassia's Grace"
       ]
     },
     {
       "stage": "Level 50-60",
       "level_range": "50-60",
-      "focus": "{s:Caltrops}",
+      "focus": "{s:Dance of Knives}",
       "changes": [
-        "Add Trapper's Aspect",
-        "Add Exploiter's Aspect"
+        "Add Aspect of Stolen Vigor",
+        "Equip Condemnation"
       ]
     }
   ],
@@ -1429,12 +1345,19 @@
     "summary": "The engine's best endgame build for this class; it shares as much of the leveling bar as it can.",
     "steps": [
       {
-        "action": "Respec to {s:Dance of Knives}",
-        "detail": "Main skill of the endgame build."
+        "action": "Keep {s:Dance of Knives} as your main skill",
+        "detail": "No respec: the endgame build uses the same main skill."
+      },
+      {
+        "action": "Swap in the endgame uniques as they drop",
+        "detail": "The Grandfather, Rustbitten Dirk and Stone of Jordan replace the leveling pieces."
       }
     ],
     "keep": [
-      "Exploiter's Aspect"
+      "Aspect of Channeling",
+      "Aspect of Encircling Blades",
+      "Breakneck Bandit's Aspect",
+      "Aspect of Stolen Vigor"
     ]
   }
 }

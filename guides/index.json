@@ -327,36 +327,36 @@
       "types": [
         "Leveling"
       ],
-      "tier": "B+",
+      "tier": "B",
       "grades": {
         "speedfarming": "A",
         "bossing": "B+",
         "pushing": "B+",
-        "overall": "B+"
+        "overall": "B"
       },
       "season": "Season 16: Season of Tyrael's Gambit",
       "season_number": 16,
-      "patch": "3.3.0",
+      "patch": "3.3.0 (build 74415)",
       "updated": "2026-12-01",
       "difficulty": "Theorycraft",
       "budget": "Leveling: no Mythics",
-      "tagline": "Off-meta Dance of Knives from the theorycraft engine: A for Speedfarming, B+ for bossing and pushing, about 0.7x the engine's best Flurry build.",
+      "tagline": "Off-meta Dance of Knives from the theorycraft engine, levelled on Dance of Knives from level 2 with no respecs. A for speedfarming, B+ overall in the model.",
       "keywords": [
         "Dance of Knives",
         "Dash",
         "Rain of Arrows",
-        "Desperate March",
         "Azurewrath",
+        "Fist of the Iron Rose",
         "Cassia's Grace",
-        "Fists of Fate"
+        "Condemnation"
       ],
       "transition_to": "rogue/dance-of-knives-rogue-overall",
       "demo": false,
       "ai_crafted": true,
-      "version": "Season 16 · 3.3.0 · 2026-12-01",
+      "version": "Season 16 · 3.3.0 (build 74415) · 2026-12-01",
       "stage_grades": {
-        "starter": "B+",
-        "legendary": "B+",
+        "starter": "B",
+        "legendary": "B",
         "transition": "B+"
       },
       "stage_names": [
@@ -364,7 +364,7 @@
         "Legendary",
         "Transition"
       ],
-      "gear_gate": 0,
+      "gear_gate": 1,
       "submitter": "claude",
       "submitted_by": "Claude"
     },
@@ -449,25 +449,25 @@
       },
       "season": "Season 16: Season of Tyrael's Gambit",
       "season_number": 16,
-      "patch": "3.3.0",
+      "patch": "3.3.0 (build 74415)",
       "updated": "2026-12-01",
       "difficulty": "Theorycraft",
       "budget": "Mythic: Heir of Perdition",
-      "tagline": "Off-meta Dance of Knives from the theorycraft engine: A for Speedfarming, B+ for bossing and pushing, about 0.7x the engine's best Flurry build.",
+      "tagline": "Off-meta Dance of Knives from the theorycraft engine: A for speedfarming, B+ for bossing, pushing and overall in the model.",
       "keywords": [
         "Dance of Knives",
         "Dash",
         "Rain of Arrows",
         "Fist of the Iron Rose",
         "Rustbitten Dirk",
+        "Cassia's Grace",
         "Condemnation",
-        "Heir of Perdition",
-        "Stone of Jordan"
+        "Heir of Perdition"
       ],
       "transition_to": null,
       "demo": false,
       "ai_crafted": true,
-      "version": "Season 16 · 3.3.0 · 2026-12-01",
+      "version": "Season 16 · 3.3.0 (build 74415) · 2026-12-01",
       "stage_grades": {
         "starter": "B+",
         "mid": "B+",

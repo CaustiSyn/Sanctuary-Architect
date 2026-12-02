@@ -127,7 +127,8 @@ def cmd_guide(a):
                 extra_tips[it["name"]] = it.get("text", "")
     leveling = None
     if a.leveling:
-        leveling = plan(a.cls, endgame={"build": r["build"], "objective": a.objective})
+        leveling = plan(a.cls, endgame={"build": r["build"], "objective": a.objective},
+                        main=(a.main or [None])[0] if getattr(a, "lock_main", False) else None)
     g = build_guide(r, leveling=leveling, variants=variants, objective=a.objective)
     for n, t in extra_tips.items():
         g["tooltips"].setdefault(n, {"kind": "Variant pick", "text": t[:400]})
@@ -210,6 +211,7 @@ def main(argv=None):
         if name == "guide":
             p.add_argument("--rank", type=int, default=1)
             p.add_argument("--leveling", action="store_true")
+            p.add_argument("--lock-main", action="store_true", help="level with --main from the start, no respecs")
             p.add_argument("--out", required=True)
     a = ap.parse_args(argv)
     {"search": cmd_search, "explain": cmd_explain, "level": cmd_level, "guide": cmd_guide, "meta": cmd_meta,
