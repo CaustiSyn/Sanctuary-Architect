@@ -16,8 +16,15 @@ Order: the guide's skills in allocation order. The first two skills are unlocked
 generator and the main skill on a leveling guide; the two most important skills otherwise),
 then each skill's modifiers as soon as their gates open, then the remaining skills.
 
-A guide can override all of this with skills.tree_plan ([{level, skill, pick}]), which is used
-as written (only resolved to tree nodes).
+Respecs: a point can be refunded at a later level (it shows red on the page, the new pick green).
+They come from swap text in allocation modifiers ("Variant: Flurry (15), swapped to Slice and Dice
+at 32"), allocation `until_level` (drop the skill and its modifiers) and `from_level` (not before),
+skills.respecs ([{level, skill, remove, add, note}]) and level_plan rows with action "remove".
+Refunded points are spent again at once, on the respec's new picks first. On a Leveling guide the
+level_plan comes first and its levels are the earliest level of each pick.
+
+A guide can override all of this with skills.tree_plan ([{level, skill, pick, action}]), which is
+used as written (only resolved to tree nodes).
 
 Usage:
     python skilltree_plan.py guide.json        # print the plan and any names that did not match
@@ -92,38 +99,178 @@ class Tree:
         return None
 
 
+SWAP_RE = re.compile(
+    r"(?:,|;|\bthen\b|\bswap(?:ped)?\b|\brespec(?:ced)?\b|\breplaced?\b)\s*"
+    r"(?:(?:to|for|into|with|by)\s+)?(?:variant\s*:\s*|modifier\s*:\s*)?"
+    r"([A-Za-z][A-Za-z'’ &-]*?)\s*(?:\(\s*(?:level\s*|lvl\s*|at\s*)?(\d+)\s*\)|\bat\s+(?:level\s+)?(\d+))", re.I)
+
+
+def mod_specs(text):
+    """Modifier text -> [(name, [(swap_to, level), ...])].
+
+    'Variant: Flurry (15), swapped to Slice and Dice at 32' -> [('Flurry', [('Slice and Dice', 32)])]
+    'Variant: Echo (16), Primer (34)'                       -> [('Echo', [('Primer', 34)])]
+    A later name only counts as a swap when it carries a level; 'X or Y' stays a note."""
+    out = []
+    for part in re.split(r"\s*/\s*|\s*;\s*|\s+\+\s+", strip_tokens(text)):
+        names = mod_names(part)
+        if not names:
+            continue
+        head = re.split(r",| then | swapped | swap | respec | replaced | or ", part, maxsplit=1)
+        rest = part[len(head[0]):] if len(head) > 1 else ""
+        swaps = []
+        for m in SWAP_RE.finditer(rest):
+            nm = re.sub(r"^\s*(?:(?:swapped|swap|respecced|respec|replaced|replace|then)\s+)?(?:(?:to|for|into|with|by)\s+)?(?:variant\s*:\s*|modifier\s*:\s*)?",
+                        "", m.group(1), flags=re.I).strip(" .-")
+            if nm and not re.fullmatch(r"(?i)level|lvl|it|them", nm):
+                swaps.append((nm, int(m.group(2) or m.group(3))))
+        out.append((names[0], swaps))
+    return out
+
+
+REMOVE_RE = re.compile(r"^\s*(?:remove|respec(?:\s+out)?|drop|refund)\b\s*:?\s*", re.I)
+UNLOCK_RE = re.compile(r"(?i)^\s*(unlock|rank|skill|$)")
+
+
+def _pick_node(T, si, pick):
+    """A pick string on skill si ('Unlock', 'Modifier: X', 'Variant: X', 'X') -> node index or None."""
+    pick = strip_tokens(pick or "")
+    if UNLOCK_RE.match(pick):
+        return si
+    names = mod_names(pick)
+    return T.mod(si, names[0]) if names else None
+
+
+def _as_list(v):
+    return v if isinstance(v, list) else ([] if v in (None, "") else [v])
+
+
 def _targets(guide, T):
-    """[(skill node, [mod nodes])] in priority order, plus names that did not match."""
+    """What to take and when.
+
+    Returns (targets, gates, events, missing):
+      targets  [(skill node, [mod nodes])] in priority order
+      gates    {node: earliest level} from level_plan levels and allocation `from_level`
+      events   {level: [("remove" | "add", node, note)]}: respecs (swaps, removals, late adds)
+      missing  names that did not match the tree
+    """
     s = guide.get("skills") or {}
     seen, out, missing = set(), [], []
-    rows = [(a.get("skill"), a.get("modifiers") or a.get("upgrades") or "") for a in s.get("allocation") or []]
-    for b in s.get("bar") or []:
-        rows.append((b.get("name"), ""))
-    for p in s.get("level_plan") or []:  # leveling guides: picks named per point
-        pick = strip_tokens(p.get("pick") or "")
-        rows.append((p.get("skill"), "" if re.match(r"(?i)unlock|rank", pick) else pick))
-    by_skill = {}
-    for sk, mods in rows:
+    gates, events, by_skill = {}, {}, {}
+
+    def gate(ni, lv, hard=False):
+        """level_plan levels: the earliest row wins; allocation from_level: always applies."""
+        if lv:
+            lv = int(lv)
+            gates[ni] = max(gates.get(ni, 0), lv) if hard else min(gates.get(ni, lv), lv)
+
+    def event(lv, kind, ni, note=""):
+        events.setdefault(int(lv), []).append((kind, ni, note))
+
+    def need_skill(sk):
         si = T.skill(sk) if sk else None
         if si is None:
             if sk:
                 missing.append(f"skill '{strip_tokens(sk)}'")
-            continue
+            return None
         if si not in seen:
             seen.add(si)
             by_skill[si] = []
             out.append(si)
-        for m in mod_names(mods):
-            mi = T.mod(si, m)
+        return si
+
+    alloc = [("alloc", a) for a in s.get("allocation") or []]
+    bar = [("bar", b) for b in s.get("bar") or []]
+    lplan = [("plan", p) for p in s.get("level_plan") or []]
+    leveling = str((guide.get("meta") or {}).get("purpose") or "").lower() == "leveling"
+    rows = (lplan + alloc + bar) if (leveling and lplan) else (alloc + bar + lplan)
+
+    for kind, r in rows:
+        if kind == "bar":
+            need_skill(r.get("name"))
+            continue
+        if kind == "plan":
+            pick = strip_tokens(r.get("pick") or "")
+            removing = str(r.get("action") or "").lower() == "remove" or bool(REMOVE_RE.match(pick))
+            if removing:
+                si = T.skill(r.get("skill"))
+                ni = _pick_node(T, si, REMOVE_RE.sub("", pick)) if si is not None else None
+                if ni is None:
+                    missing.append(f"'{pick}' ({strip_tokens(r.get('skill'))}) is not on the current tree")
+                else:
+                    event(r.get("level") or 1, "remove", ni, r.get("note") or "")
+                continue
+            si = need_skill(r.get("skill"))
+            if si is None:
+                continue
+            ni = _pick_node(T, si, pick)
+            if ni is None:
+                missing.append(f"'{pick}' ({T.nodes[si]['n']}) is not on the current tree")
+                continue
+            if ni != si and ni not in by_skill[si]:
+                by_skill[si].append(ni)
+            gate(ni, r.get("level"))
+            continue
+        si = need_skill(r.get("skill"))
+        if si is None:
+            continue
+        lo, until = r.get("from_level"), r.get("until_level")
+        if lo:
+            gate(si, lo, True)
+        for name, swaps in mod_specs(r.get("modifiers") or r.get("upgrades") or ""):
+            mi = T.mod(si, name)
             if mi is None:
-                missing.append(f"'{m}' ({T.nodes[si]['n']}) is not on the current tree")
-            elif mi not in by_skill[si]:
+                missing.append(f"'{name}' ({T.nodes[si]['n']}) is not on the current tree")
+                continue
+            if mi not in by_skill[si]:
                 by_skill[si].append(mi)
-    return [(si, by_skill[si]) for si in out], missing
+            if lo:
+                gate(mi, lo, True)
+            prev = mi
+            for to, lv in swaps:
+                ti = T.mod(si, to)
+                if ti is None:
+                    missing.append(f"'{to}' ({T.nodes[si]['n']}) is not on the current tree")
+                    continue
+                note = f"Respec: {T.nodes[prev]['n']} → {T.nodes[ti]['n']}"
+                event(lv, "remove", prev, note)
+                event(lv, "add", ti, note)
+                prev = ti
+        if until:
+            event(until, "remove", si, r.get("note") or f"Respec out of {T.nodes[si]['n']}")
+
+    for r in s.get("respecs") or []:  # [{level, skill, remove, add, note}]
+        si = T.skill(r.get("skill"))
+        if si is None:
+            missing.append(f"skill '{strip_tokens(r.get('skill'))}'")
+            continue
+        note = r.get("note") or ""
+        for pk in _as_list(r.get("remove")):
+            ni = _pick_node(T, si, pk)
+            if ni is None:
+                missing.append(f"'{pk}' ({T.nodes[si]['n']}) is not on the current tree")
+            else:
+                event(r.get("level") or 1, "remove", ni, note)
+        for pk in _as_list(r.get("add")):
+            ni = _pick_node(T, si, pk)
+            if ni is None:
+                missing.append(f"'{pk}' ({T.nodes[si]['n']}) is not on the current tree")
+            else:
+                if ni != si:  # the skill itself must be unlocked first
+                    event(r.get("level") or 1, "add", si, note)
+                event(r.get("level") or 1, "add", ni, note)
+    for lv in events:  # removals first, so the refunded points pay for the adds
+        events[lv].sort(key=lambda e: e[0] != "remove")
+    return [(si, by_skill[si]) for si in out], gates, events, missing
+
+
+def _label(n, kind):
+    return "Unlock" if kind == "unlock" else ("Variant: " if n.get("var") else "Modifier: ") + n["n"]
 
 
 def plan(guide, tree_data):
-    """Returns (entries, missing). Each entry: {level, node, skill, pick}."""
+    """Returns (entries, missing). Each entry: {level, node, skill, pick} plus action "remove"
+    (and a note) for a point that is refunded at that level by a respec."""
     T = Tree(tree_data)
     rule = tree_data.get("points") or {}
     first = int(rule.get("first_level", 2))
@@ -132,68 +279,122 @@ def plan(guide, tree_data):
     explicit = (guide.get("skills") or {}).get("tree_plan")
     if explicit:
         return _resolve_explicit(explicit, T)
-    targets, missing = _targets(guide, T)
+    targets, gates, events, missing = _targets(guide, T)
     steps = []
     for k, (si, mods) in enumerate(targets):
         steps.append(("unlock", si, k if k < 2 else 2 * k))
         for mi in mods:
             steps.append(("mod", mi, 2 * k + 1))
     steps.sort(key=lambda s: s[2])
-    taken, groups, entries, bank = set(), set(), [], 0
+    kind_of = {ni: kind for kind, ni, _ in steps}
+    taken, ever, dropped, groups, entries, bank, pending = set(), set(), set(), {}, [], 0, []
+
+    def skill_of(ni):
+        n = T.nodes[ni]
+        return ni if n["t"] == "skill" else T.skill(n.get("skill"))
+
+    def ok(ni, level):
+        n = T.nodes[ni]
+        if ni in taken or n.get("req", 0) > level or gates.get(ni, 0) > level:
+            return False
+        if n.get("g") is not None and n["g"] in groups:
+            return False
+        return n["t"] == "skill" or skill_of(ni) in taken
+
+    def take(ni, level, note=""):
+        nonlocal bank
+        n = T.nodes[ni]
+        taken.add(ni)
+        ever.add(ni)
+        if n.get("g") is not None:
+            groups[n["g"]] = ni
+        bank -= 1
+        kind = "unlock" if n["t"] == "skill" else "mod"
+        e = {"level": level, "node": ni, "skill": n["n"] if kind == "unlock" else n.get("skill"), "pick": _label(n, kind)}
+        if note:
+            e["note"] = note
+        entries.append(e)
+
+    def drop(ni, level, note):
+        nonlocal bank
+        n = T.nodes[ni]
+        out = [ni]
+        if n["t"] == "skill":  # a skill goes with its modifiers, which come off first
+            out = [m for m in T.mods_of(ni) if m in taken] + [ni]
+        for x in out:
+            dropped.add(x)
+            if x not in taken:
+                continue
+            taken.discard(x)
+            nx = T.nodes[x]
+            if nx.get("g") is not None and groups.get(nx["g"]) == x:
+                del groups[nx["g"]]
+            bank += 1
+            kind = "unlock" if nx["t"] == "skill" else "mod"
+            e = {"level": level, "node": x, "skill": nx["n"] if kind == "unlock" else nx.get("skill"),
+                 "pick": "Remove " + ("skill" if kind == "unlock" else _label(nx, kind)), "action": "remove"}
+            if note:
+                e["note"] = note
+            entries.append(e)
+
     for level in range(first, max_level + 1):
         bank += per
+        for kind, ni, note in events.get(level, []):
+            if kind == "remove":
+                drop(ni, level, note)
+            else:
+                dropped.discard(ni)
+                pending.append((ni, note))
         while bank > 0:
-            pick = None
-            for kind, ni, _ in steps:
-                n = T.nodes[ni]
-                if ni in taken or n.get("req", 0) > level:
-                    continue
-                if n.get("g") is not None and n["g"] in groups:
-                    continue
-                if kind == "mod":
-                    si = T.skill(n.get("skill"))
-                    if si not in taken:
-                        continue
-                pick = (kind, ni)
+            pick = next(((ni, note) for ni, note in pending if ok(ni, level)), None)
+            if pick:
+                pending.remove(pick)
+                take(pick[0], level, pick[1])
+                continue
+            ni = next((ni for _, ni, _ in steps if ni not in ever and ni not in dropped and ok(ni, level)), None)
+            if ni is None:
                 break
-            if not pick:
-                break
-            kind, ni = pick
-            n = T.nodes[ni]
-            taken.add(ni)
-            if n.get("g") is not None:
-                groups.add(n["g"])
-            bank -= 1
-            entries.append({"level": level, "node": ni, "skill": n["n"] if kind == "unlock" else n.get("skill"),
-                            "pick": "Unlock" if kind == "unlock" else
-                                    ("Variant: " if n.get("var") else "Modifier: ") + n["n"]})
-        if len(taken) == len(steps):
-            break
-    skipped = [T.nodes[ni] for _, ni, _ in steps if ni not in taken]
-    for n in skipped:
-        missing.append(f"'{n['n']}' ({n.get('skill') or n['n']}) skipped: it shares a pick-one choice with an earlier pick")
+            take(ni, level)
+        pending = [(ni, note) for ni, note in pending if ni not in taken]
+    for kind, ni, _ in steps:
+        if ni in ever or ni in dropped or skill_of(ni) in dropped:
+            continue
+        n = T.nodes[ni]
+        if n.get("g") is not None and n["g"] in {T.nodes[x].get("g") for x in ever}:
+            missing.append(f"'{n['n']}' ({n.get('skill') or n['n']}) skipped: it shares a pick-one choice with an earlier pick")
+    for ni, _ in pending:
+        n = T.nodes[ni]
+        missing.append(f"'{n['n']}' ({n.get('skill') or n['n']}) could not be added by its respec (level or pick-one choice)")
     return entries, missing
 
 
 def _resolve_explicit(rows, T):
-    out, missing = [], []
+    out, missing, taken = [], [], set()
+    rows = sorted(rows, key=lambda r: (int(r.get("level") or 1), not (str(r.get("action") or "").lower() == "remove"
+                                                                      or REMOVE_RE.match(strip_tokens(r.get("pick") or "")))))
     for r in rows:
         si = T.skill(r.get("skill"))
         if si is None:
             missing.append(f"skill '{r.get('skill')}'")
             continue
         pick = strip_tokens(r.get("pick") or "Unlock")
-        if re.match(r"(?i)unlock", pick):
-            ni = si
-        else:
-            names = mod_names(pick)
-            ni = T.mod(si, names[0]) if names else None
-            if ni is None:
-                missing.append(f"'{pick}' ({T.nodes[si]['n']}) is not on the current tree")
-                continue
-        out.append({"level": int(r.get("level") or 1), "node": ni, "skill": T.nodes[si]["n"], "pick": pick,
-                    **({"note": r["note"]} if r.get("note") else {})})
-    out.sort(key=lambda e: e["level"])
+        removing = str(r.get("action") or "").lower() == "remove" or bool(REMOVE_RE.match(pick))
+        ni = _pick_node(T, si, REMOVE_RE.sub("", pick) if removing else pick)
+        if ni is None:
+            missing.append(f"'{pick}' ({T.nodes[si]['n']}) is not on the current tree")
+            continue
+        lv = int(r.get("level") or 1)
+        extra = {"note": r["note"]} if r.get("note") else {}
+        if removing:
+            for x in ([m for m in T.mods_of(ni) if m in taken] if ni == si else []) + [ni]:
+                if x in taken:
+                    taken.discard(x)
+                    nx = T.nodes[x]
+                    out.append({"level": lv, "node": x, "skill": T.nodes[si]["n"], "action": "remove",
+                                "pick": "Remove " + ("skill" if x == si else _label(nx, "mod")), **extra})
+            continue
+        taken.add(ni)
+        out.append({"level": lv, "node": ni, "skill": T.nodes[si]["n"], "pick": pick, **extra})
     return out, missing
 
 
@@ -208,7 +409,8 @@ def main():
         sys.exit(1)
     entries, missing = plan(g, t)
     for e in entries:
-        print(f"L{e['level']:>2}  {e['skill']:<24} {e['pick']}")
+        sign = "-" if e.get("action") == "remove" else "+"
+        print(f"L{e['level']:>2} {sign} {e['skill']:<24} {e['pick']}" + (f"   ({e['note']})" if e.get("note") else ""))
     for m in missing:
         print("WARN :", m)
 
