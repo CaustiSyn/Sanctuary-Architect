@@ -47,29 +47,52 @@ def skill_points(level):
     return max(0, level - 1)
 
 
-def point_plan(bands, data):
-    """One entry per skill point: unlock generator and main first, then the main skill's
-    modifiers as their level allows, then the rest of the bar."""
-    plan, owned = [], set()
-    for band in bands:
-        b = band["build"]
-        queue = []
-        for s in b.bar[:2] + b.bar[2:]:
-            queue.append(("unlock", s, None))
-        for m in b.mods:
-            queue.append(("mod", b.main, m))
-        for kind, s, m in queue:
-            key = (s["name"], m["name"] if m else None)
-            if key in owned:
+def point_plan(bands, data, endgame=None, handoff_level=None):
+    """One entry per skill point, with respecs. Each band wants its bar unlocked (generator and
+    main first) and its main skill's modifiers. When a band starts, every point the new band
+    does not want (the old main skill's modifiers, skills that left the bar) is refunded with a
+    "Remove" entry at that level, and the refunded points pay for the new picks. With an
+    endgame build, the hand-off at `handoff_level` is one more respec into that build."""
+    stages = [(max(2, b["from"]), b["to"], b["build"]) for b in bands]
+    if endgame is not None:
+        lv = handoff_level or (bands[-1]["to"] if bands else 60)
+        stages.append((lv, max(lv, int((data.get("max_level") or 70))), endgame))
+    plan, owned, spent = [], {}, 0  # owned: (skill, mod) -> True, in pick order
+
+    def want(b):
+        keys = [(s["name"], None, s) for s in b.bar[:2]]
+        keys += [(b.main["name"], m["name"], m) for m in b.mods]
+        keys += [(s["name"], None, s) for s in b.bar[2:]]
+        return keys
+
+    for start, stop, b in stages:
+        wanted = want(b)
+        keep = {(k[0], k[1]) for k in wanted}
+        if plan:
+            drop = [k for k in owned if k not in keep]
+            drop.sort(key=lambda k: k[1] is None)  # modifiers come off before their skill
+            for sk, md in drop:
+                if md is None and any(o[0] == sk and o[1] is not None and o in keep for o in owned):
+                    continue
+                del owned[(sk, md)]
+                spent -= 1
+                plan.append({"level": start, "skill": sk, "points": -1, "action": "remove",
+                             "pick": f"Remove: Modifier: {md}" if md else "Remove: Skill",
+                             "note": f"respec to {b.main['name']}"})
+        level = start
+        for sk, md, obj in wanted:
+            if (sk, md) in owned:
                 continue
-            need = (m or {}).get("level", s.get("unlock_level", 1)) if m else s.get("unlock_level", 1)
-            lvl = max(need, (plan[-1]["level"] + 1) if plan else 2)
-            if lvl > band["to"]:
+            need = obj.get("level", 1) if md else obj.get("unlock_level", 1)
+            level = max(level, need, spent + 2)  # one point per level from level 2
+            if level > stop:
                 break
-            owned.add(key)
-            plan.append({"level": lvl, "skill": s["name"], "points": 1,
-                         "pick": f"Modifier: {m['name']}" if m else "Unlock",
-                         "note": "main skill" if s is b.main else ""})
+            owned[(sk, md)] = True
+            spent += 1
+            plan.append({"level": level, "skill": sk, "points": 1,
+                         "pick": f"Modifier: {md}" if md else "Unlock",
+                         "note": "main skill" if sk == b.main["name"] else ""})
+    plan.sort(key=lambda e: (e["level"], e.get("action") != "remove"))
     return plan
 
 
@@ -96,4 +119,5 @@ def plan(cls, A=None, endgame=None):
             changes.append("Bar: " + ", ".join(s["name"] for s in b.bar))
         bands.append({"from": lo, "to": hi, "build": b, "changes": changes})
         prev = b
-    return {"class": data["class"], "bands": bands, "points": point_plan(bands, data), "endgame": endgame}
+    return {"class": data["class"], "bands": bands, "endgame": endgame,
+            "points": point_plan(bands, data, (endgame or {}).get("build"), A["leveling"].get("handoff_level"))}

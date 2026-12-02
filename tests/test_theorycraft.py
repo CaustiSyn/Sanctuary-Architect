@@ -244,12 +244,25 @@ class Leveling(unittest.TestCase):
         self.assertEqual(len(p["bands"]), len(A["leveling"]["bands"]))
         lv = [x["level"] for x in p["points"]]
         self.assertEqual(lv, sorted(lv))
-        self.assertEqual(len(lv), len(set(lv)))
+        held = 0
+        for x in p["points"]:  # never more points in use than the level gives (1 per level from 2)
+            held += -1 if x.get("action") == "remove" else 1
+            self.assertLessEqual(held, x["level"] - 1, x)
         for band in p["bands"]:
             b = band["build"]
             self.assertFalse(any(u.get("mythic") for u in b.uniques))
             if band["to"] < A["leveling"]["uniques_from_level"]:
                 self.assertFalse(b.uniques)
+
+    def test_main_skill_change_refunds_the_old_skill(self):
+        p = plan("Rogue")
+        mains = [b["build"].main["name"] for b in p["bands"]]
+        if len(set(mains)) < 2:
+            self.skipTest("the engine keeps one main skill for every Rogue band")
+        old = mains[0]
+        removed = [x for x in p["points"] if x.get("action") == "remove" and x["skill"] == old]
+        self.assertTrue(removed, "respec must refund the old main skill's points")
+        self.assertTrue(all(x["pick"].startswith("Remove") for x in removed))
 
 
 if __name__ == "__main__":

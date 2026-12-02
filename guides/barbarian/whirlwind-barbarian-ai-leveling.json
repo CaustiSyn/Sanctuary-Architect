@@ -308,13 +308,6 @@
         "note": ""
       },
       {
-        "level": 8,
-        "skill": "Death Blow",
-        "points": 1,
-        "pick": "Modifier: Sonic Boom",
-        "note": "main skill"
-      },
-      {
         "level": 9,
         "skill": "Death Blow",
         "points": 1,
@@ -327,6 +320,52 @@
         "points": 1,
         "pick": "Modifier: Fury Generation",
         "note": "main skill"
+      },
+      {
+        "level": 23,
+        "skill": "Death Blow",
+        "points": 1,
+        "pick": "Variant: Consecutive",
+        "note": "main skill: 3 s cooldown, damage ramps per hit"
+      },
+      {
+        "level": 25,
+        "skill": "Whirlwind",
+        "points": 1,
+        "pick": "Unlock",
+        "note": "spare points go into Whirlwind from here so the switch at 32 is painless"
+      },
+      {
+        "level": 32,
+        "skill": "Death Blow",
+        "points": -1,
+        "action": "remove",
+        "pick": "Remove: Modifier: Execute",
+        "note": "respec to Whirlwind"
+      },
+      {
+        "level": 32,
+        "skill": "Death Blow",
+        "points": -1,
+        "action": "remove",
+        "pick": "Remove: Modifier: Fury Generation",
+        "note": "respec to Whirlwind"
+      },
+      {
+        "level": 32,
+        "skill": "Death Blow",
+        "points": -1,
+        "action": "remove",
+        "pick": "Remove: Variant: Consecutive",
+        "note": "respec to Whirlwind"
+      },
+      {
+        "level": 32,
+        "skill": "Death Blow",
+        "points": -1,
+        "action": "remove",
+        "pick": "Remove: Skill",
+        "note": "respec to Whirlwind"
       }
     ],
     "rotation_boss": [
