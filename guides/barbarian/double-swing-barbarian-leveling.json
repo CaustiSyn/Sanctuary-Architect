@@ -8,7 +8,7 @@
     "season": "Season 16: Season of Tyrael's Gambit",
     "season_number": 16,
     "patch": "3.3.0 (pre-launch)",
-    "updated": "2026-11-30",
+    "updated": "2026-12-03",
     "difficulty": "Easy",
     "budget": "Starter (no uniques required; aspects from drops and salvage)",
     "tagline": "The off-meta way to 70: ride the Season 16 {s:Double Swing} buff (75% to 150% per swing) from level 3 and arrive at 70 already playing the skill you push the endgame with. **Pre-launch guide:** Season 16 starts December 1; re-verify after launch.",
@@ -1251,11 +1251,6 @@
       "reinforcement": "Varyana: Ancient Harpoons fire when you cast Challenging Shout and drag stunned enemies forward.",
       "notes": "When Raheir's Valiance triggers, Iron Wolf's Call empowers your next four Core Skills and makes them free: four free Double Swings."
     },
-    "consumables": [
-      "Any Elixir that grants bonus experience",
-      "Elixir of Advantage for Attack Speed if you have no XP elixir",
-      "Upgrade Healing Potions at the Alchemist as levels unlock"
-    ],
     "other": [
       {
         "title": "Finding aspects",

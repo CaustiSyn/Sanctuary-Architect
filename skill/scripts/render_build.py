@@ -87,6 +87,27 @@ def grade_of(v):
     return str(v or "").strip()
 
 
+REMOVED_CONSUMABLES = re.compile(r"\b(elixirs?|incense)\b|\bupgrad\w*\s+(?:your\s+|the\s+)?(?:healing\s+)?potions?\b|\bpotion\s+upgrades?\b", re.I)
+
+
+def removed_consumables(d):
+    """Elixirs and Incense are gone on Seasonal realms (Lord of Hatred) and potion upgrades since 2.5.0."""
+    bad = []
+    for i, c in enumerate((d.get("systems") or {}).get("consumables") or []):
+        if isinstance(c, str) and REMOVED_CONSUMABLES.search(c):
+            bad.append(f"systems.consumables[{i}] recommends a removed consumable (Elixirs/Incense/potion upgrades no longer exist): {c!r}")
+    for vi, v in enumerate(d.get("variants") or []):
+        for si, s in enumerate(v.get("swaps") or []):
+            if isinstance(s, str) and REMOVED_CONSUMABLES.search(s):
+                bad.append(f"variants[{vi}].swaps[{si}] recommends a removed consumable: {s!r}")
+    for pi, band in enumerate(d.get("progression") or []):
+        for k, val in (band.items() if isinstance(band, dict) else []):
+            for t in (val if isinstance(val, list) else [val]):
+                if isinstance(t, str) and REMOVED_CONSUMABLES.search(t):
+                    bad.append(f"progression[{pi}].{k} recommends a removed consumable: {t!r}")
+    return bad
+
+
 def validate(d):
     errors, warnings = [], []
     meta = d.get("meta") or {}
@@ -116,6 +137,7 @@ def validate(d):
     warnings += warnings_p
     if not (d.get("gear") or {}).get("slots"):
         warnings.append("gear.slots is empty")
+    errors += removed_consumables(d)
     errors += equip_rules.guide_problems(d)
     errors_s, warnings_s = gear_stages.problems(d)
     errors += errors_s

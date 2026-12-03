@@ -7,7 +7,7 @@
     "season": "Season 16: Season of Tyrael's Gambit",
     "season_number": 16,
     "patch": "3.3.0 (build 74415, live)",
-    "updated": "2026-12-01",
+    "updated": "2026-12-03",
     "difficulty": "Easy",
     "budget": "Mid (Etna's Lost Dagger + full Spellbound Steel set; no Mythics required)",
     "also_good_for": [
@@ -1608,11 +1608,7 @@
       "hired": "Raheir (Ground Slam, Raheir's Aegis, Bastion, Inspiration)",
       "reinforcement": "Subo (map reveal) or Aldkin (Field of Languish)",
       "notes": "Raheir's Bastion covers you through Shadow Clone windows. Sources differ on reinforcement; Subo is the farming pick, Aldkin the pushing pick."
-    },
-    "consumables": [
-      "Elixir of Advantage / Fortitude for pushing",
-      "Incense with Maximum Life or Armor"
-    ]
+    }
   },
   "variants": [
     {
@@ -1632,8 +1628,7 @@
       "swaps": [
         "Legacy of the Sightless as the second 5-piece for more toughness (d4guides)",
         "{m:Ring of Starless Skies} for Resource Cost Reduction",
-        "Raheir + Aldkin mercenaries",
-        "Elixirs and Incense for Life and Armor"
+        "Raheir + Aldkin mercenaries"
       ]
     },
     {
