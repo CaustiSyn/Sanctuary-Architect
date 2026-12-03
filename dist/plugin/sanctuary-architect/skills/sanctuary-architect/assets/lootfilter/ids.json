@@ -36,18 +36,22 @@
  "affixes": {
   "All Damage": {
    "ids": [
-    1829588
+    1829588,
+    2602166
    ],
    "stems": [
-    "S04_Damage_All"
+    "S04_Damage_All",
+    "X2_Damage_All_Greater"
    ]
   },
   "Armor": {
    "ids": [
-    1829554
+    1829554,
+    2615143
    ],
    "stems": [
-    "S04_Armor"
+    "S04_Armor",
+    "X2_Armor_Greater"
    ]
   },
   "Attack Speed": {
@@ -58,12 +62,22 @@
     "S04_AttackSpeed"
    ]
   },
-  "Cold Damage": {
+  "Barrier Generation": {
    "ids": [
-    2558709
+    2517794
    ],
    "stems": [
-    "X2_DamageType_Cold"
+    "S11_BarrierGeneration"
+   ]
+  },
+  "Cold Damage": {
+   "ids": [
+    2558709,
+    2602172
+   ],
+   "stems": [
+    "X2_DamageType_Cold",
+    "X2_DamageType_Cold_Greater"
    ]
   },
   "Cold Resistance": {
@@ -94,10 +108,12 @@
   },
   "Critical Strike Damage": {
    "ids": [
-    1829586
+    1829586,
+    2602164
    ],
    "stems": [
-    "S04_CritDamage"
+    "S04_CritDamage",
+    "X2_CritDamage_Greater"
    ]
   },
   "Crowd Control Duration Reduction": {
@@ -118,18 +134,22 @@
   },
   "Damage over Time": {
    "ids": [
-    1829590
+    1829590,
+    2602168
    ],
    "stems": [
-    "S04_Damage_DoT"
+    "S04_Damage_DoT",
+    "X2_Damage_DoT_Greater"
    ]
   },
   "Dexterity": {
    "ids": [
-    1829562
+    1829562,
+    2602155
    ],
    "stems": [
-    "S04_CoreStat_Dexterity"
+    "S04_CoreStat_Dexterity",
+    "X2_CoreStat_Dexterity_Greater"
    ]
   },
   "Dodge Chance": {
@@ -182,10 +202,12 @@
   },
   "Fire Damage": {
    "ids": [
-    2558711
+    2558711,
+    2602174
    ],
    "stems": [
-    "X2_DamageType_Fire"
+    "X2_DamageType_Fire",
+    "X2_DamageType_Fire_Greater"
    ]
   },
   "Fire Resistance": {
@@ -194,6 +216,14 @@
    ],
    "stems": [
     "S04_Resistance_Single_Fire"
+   ]
+  },
+  "Fortify Generation": {
+   "ids": [
+    2517790
+   ],
+   "stems": [
+    "S11_FortifyGeneration"
    ]
   },
   "Fury Regeneration": {
@@ -212,20 +242,32 @@
     "S04_Resource_On_Kill_Fury"
    ]
   },
-  "Holy Damage": {
+  "Healing Received": {
    "ids": [
-    2558719
+    1834175
    ],
    "stems": [
-    "X2_DamageType_Holy"
+    "S04_HealingPercent"
+   ]
+  },
+  "Holy Damage": {
+   "ids": [
+    2558719,
+    2602177
+   ],
+   "stems": [
+    "X2_DamageType_Holy",
+    "X2_DamageType_Holy_Greater"
    ]
   },
   "Intelligence": {
    "ids": [
-    1829566
+    1829566,
+    2602157
    ],
    "stems": [
-    "S04_CoreStat_Intelligence"
+    "S04_CoreStat_Intelligence",
+    "X2_CoreStat_Intelligence_Greater"
    ]
   },
   "Life Regeneration": {
@@ -240,18 +282,32 @@
   },
   "Life on Hit": {
    "ids": [
-    1924627
+    1924627,
+    2625638
    ],
    "stems": [
-    "S04_LifePerHit"
+    "S04_LifePerHit",
+    "X2_LifePerHit_Greater"
+   ]
+  },
+  "Life on Kill": {
+   "ids": [
+    2480780,
+    2480787
+   ],
+   "stems": [
+    "S11_LifeOnKill",
+    "S11_LifeOnKill_Greater"
    ]
   },
   "Lightning Damage": {
    "ids": [
-    2558717
+    2558717,
+    2602180
    ],
    "stems": [
-    "X2_DamageType_Lightning"
+    "X2_DamageType_Lightning",
+    "X2_DamageType_Lightning_Greater"
    ]
   },
   "Lightning Resistance": {
@@ -290,10 +346,12 @@
   },
   "Maximum Life": {
    "ids": [
-    1829592
+    1829592,
+    2605602
    ],
    "stems": [
-    "S04_Life"
+    "S04_Life",
+    "X2_Life_Greater"
    ]
   },
   "Maximum Resource": {
@@ -314,10 +372,12 @@
   },
   "Physical Damage": {
    "ids": [
-    2558672
+    2558672,
+    2602182
    ],
    "stems": [
-    "X2_DamageType_Physical"
+    "X2_DamageType_Physical",
+    "X2_DamageType_Physical_Greater"
    ]
   },
   "Physical Resistance": {
@@ -330,10 +390,12 @@
   },
   "Poison Damage": {
    "ids": [
-    2558715
+    2558715,
+    2602184
    ],
    "stems": [
-    "X2_DamageType_Poison"
+    "X2_DamageType_Poison",
+    "X2_DamageType_Poison_Greater"
    ]
   },
   "Poison Resistance": {
@@ -2090,10 +2152,12 @@
   },
   "Shadow Damage": {
    "ids": [
-    2558713
+    2558713,
+    2602186
    ],
    "stems": [
-    "X2_DamageType_Shadow"
+    "X2_DamageType_Shadow",
+    "X2_DamageType_Shadow_Greater"
    ]
   },
   "Shadow Resistance": {
@@ -2122,10 +2186,12 @@
   },
   "Strength": {
    "ids": [
-    1829570
+    1829570,
+    2602159
    ],
    "stems": [
-    "S04_CoreStat_Strength"
+    "S04_CoreStat_Strength",
+    "X2_CoreStat_Strength_Greater"
    ]
   },
   "Thorns": {
@@ -2156,18 +2222,22 @@
   },
   "Vulnerable Damage": {
    "ids": [
-    1834112
+    1834112,
+    2602170
    ],
    "stems": [
-    "S04_Damage_to_Vulnerable"
+    "S04_Damage_to_Vulnerable",
+    "X2_Damage_to_Vulnerable_Greater"
    ]
   },
   "Willpower": {
    "ids": [
-    1829574
+    1829574,
+    2602161
    ],
    "stems": [
-    "S04_CoreStat_Willpower"
+    "S04_CoreStat_Willpower",
+    "X2_CoreStat_Willpower_Greater"
    ]
   },
   "Wrath Regeneration": {

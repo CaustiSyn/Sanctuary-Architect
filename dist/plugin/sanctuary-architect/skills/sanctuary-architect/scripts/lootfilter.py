@@ -13,7 +13,9 @@ GameRant) and cross-checked against their rule descriptions:
                 1 rarity          4: bitmask (1 Common, 2 Magic, 4 Rare, 8 Legendary,
                                               16 Unique, 32 Mythic, 64 Set)
                 3 codex upgrade   6: 1
-                4 greater affix   4: at least N   6: 1
+                4 greater affix   2: affix IDs that must be Greater (fixed32, repeated; optional)
+                                  4: at least N   6: 1
+                7 optional affixes (same layout as 6)
                 5 item type       2: item type IDs (fixed32, repeated; any of)
                 6 affixes         2: affix IDs (fixed32, repeated)   4: at least N of them
 
@@ -39,9 +41,10 @@ ACTION_NAMES = {v: k for k, v in ACTIONS.items()}
 RARITY = {"Common": 1, "Magic": 2, "Rare": 4, "Legendary": 8, "Unique": 16, "Mythic": 32, "Set": 64}
 DEFAULT_COLOR = 0xFFFF0000  # what the game writes for show/hide rules
 ANCESTRAL_POWER = 900
+ANCESTRAL_PROPERTY = 4  # Item Properties value for Ancestral (d4guides' Season 16 filters)
 MAX_RULES = 24
 COLORS = {"pink": "#ff00c8", "gold": "#ffc800", "cyan": "#00ffe6", "red": "#ff2828",
-          "green": "#5ce822", "purple": "#b57bff"}
+          "green": "#5ce822", "purple": "#b57bff", "orange": "#ff7a1a"}
 
 
 # ---------- protobuf (just what the filter format uses) ----------
@@ -112,15 +115,17 @@ def _argb(color):
 
 def encode_condition(c):
     t = c["type"]
-    if t == "item_power":
-        return _v(1, 0) + _v(4, c["min"]) + _v(5, c["max"])
+    if t == "item_power":  # the game omits a bound left at 0
+        return _v(1, 0) + (_v(4, c["min"]) if c.get("min") else b"") + (_v(5, c["max"]) if c.get("max") else b"")
     if t == "rarity":
         mask = sum(RARITY[r] for r in c["rarities"])
         return _v(1, 1) + _v(4, mask)
+    if t == "item_properties":
+        return _v(1, 2) + _v(4, c["value"])
     if t == "codex_upgrade":
         return _v(1, 3) + _v(6, 1)
-    if t == "greater_affixes":
-        return _v(1, 4) + _v(4, c["count"]) + _v(6, 1)
+    if t == "greater_affixes":  # optional list: the Greater roll must be on one of these
+        return _v(1, 4) + b"".join(_f32(2, i) for i in c.get("ids", [])) + _v(4, c["count"]) + _v(6, 1)
     if t == "item_types":
         return _v(1, 5) + b"".join(_f32(2, i) for i in c["ids"])
     if t == "affixes":
@@ -182,12 +187,19 @@ def _decode_condition(b):
     t = d.get(1, 0)
     if t == 0:
         return {"type": "item_power", "min": d.get(4, 0), "max": d.get(5, 0)}
+    if t == 2:  # Item Properties (None / Ancestral / Horadric ...): value seen, meaning not mapped
+        return {"type": "item_properties", "value": d.get(4, 0)}
     if t == 1:
         return {"type": "rarity", "rarities": [k for k, bit in RARITY.items() if d.get(4, 0) & bit]}
     if t == 3:
         return {"type": "codex_upgrade"}
     if t == 4:
-        return {"type": "greater_affixes", "count": d.get(4, 0)}
+        out = {"type": "greater_affixes", "count": d.get(4, 0)}
+        if ids:
+            out["ids"] = ids
+        return out
+    if t == 7:
+        return {"type": "optional_affixes", "ids": ids, "min": d.get(4, 0)}
     if t == 5:
         return {"type": "item_types", "ids": ids}
     if t == 6:
@@ -310,6 +322,11 @@ def _affix_cond(names, minimum):
     return {"type": "affixes", "ids": [i for n in names for i in I[n]["ids"]], "min": minimum, "_names": names}
 
 
+def _ga_cond(names):
+    I = ids()["affixes"]
+    return {"type": "greater_affixes", "count": 1, "ids": [i for n in names for i in I[n]["ids"]], "_names": names}
+
+
 def _type_cond(types):
     T = ids()["item_types"]
     return {"type": "item_types", "ids": [T[t] for t in types if t in T], "_names": [t for t in types if t in T]}
@@ -327,12 +344,44 @@ def _stat_names(d):
     return [p.get("stat", "") for p in (d.get("stats") or {}).get("priority", [])]
 
 
+# Stats nearly every drop rolls: on their own they say little about the build.
+GENERIC_STATS = {"Maximum Life", "Armor", "Resistance to All Elements", "Movement Speed",
+                 "Strength", "Dexterity", "Intelligence", "Willpower"} | {
+                 f"{e} Resistance" for e in ("Cold", "Fire", "Lightning", "Physical", "Poison", "Shadow")}
+
+
+def build_stat_cond(names, strict=False):
+    """Affix condition for a build's stat priorities that does not light up every drop.
+
+    Leans on the build-defining stats (damage multipliers, skill ranks, resource) and falls
+    back to requiring more matches when the list is mostly generic defence or main stat.
+    strict (endgame) asks for one more match than leveling. None if nothing usable."""
+    specific = [n for n in names if n not in GENERIC_STATS]
+    if len(specific) >= 2:
+        pool, need = specific[:6], 2
+    elif len(names) >= 3:
+        pool, need = names[:6], 3
+    else:
+        return None
+    if strict:
+        need = min(need + 1, len(pool))
+    return _affix_cond(pool, need) if need >= 2 else None
+
+
 def endgame_filter(d, label):
     cls = d["meta"]["class"]
     unresolved = set()
-    by_type = {}
+    by_type, ga_by_type = {}, {}
     for s in (d.get("gear") or {}).get("slots", []):
         types = slot_types(s.get("slot", ""), s.get("item", ""), cls)
+        ga = _resolve(s.get("greater_affixes", []), unresolved)
+        if types and ga and s.get("rarity") in ("Legendary", "Unique", "Mythic", None, ""):
+            g = ga_by_type.setdefault(tuple(types), {"slots": [], "affixes": [], "rarities": []})
+            g["slots"].append(s.get("slot", ""))
+            g["affixes"] += [a for a in ga if a not in g["affixes"]]
+            r = s.get("rarity") or "Legendary"
+            if r not in g["rarities"]:
+                g["rarities"].append(r)
         aff = _resolve(s.get("affixes", []), unresolved)
         if not types or not aff or s.get("rarity") in ("Unique", "Mythic"):
             continue
@@ -341,6 +390,17 @@ def endgame_filter(d, label):
         e["slots"].append(s.get("slot", ""))
         e["affixes"] += [a for a in aff if a not in e["affixes"]]
     rules = [{"name": "Mythic", "action": "recolor", "color": "pink", "conditions": [{"type": "rarity", "rarities": ["Mythic"]}]}]
+    # Greater Affix targets from the guide, highest priority: "has a Greater Affix" plus "rolls a
+    # target stat". The Greater check also takes its own affix list (exact match), but no tool or
+    # published filter uses it and the game has not been seen to accept it, so it is not used.
+    for types, g in ga_by_type.items():
+        slots = list(dict.fromkeys(g["slots"]))
+        slot_label = "Rings" if len(slots) > 1 and all(s.lower().startswith("ring") for s in slots) else " / ".join(slots)
+        rules.append({"name": _short(slot_label + " GA target"), "action": "recolor", "color": "orange",
+                      "conditions": [_type_cond(list(types)), {"type": "rarity", "rarities": sorted(g["rarities"], key=RARITY.get)},
+                                     {"type": "greater_affixes", "count": 1}, _affix_cond(g["affixes"][:6], 1)],
+                      "_ga": True})
+    ga_rules = len(rules) - 1
     for types, e in by_type.items():
         need = min(3, len(e["affixes"]))
         if need < 2:
@@ -348,6 +408,15 @@ def endgame_filter(d, label):
         rules.append({"name": _short(" / ".join(dict.fromkeys(e["slots"])) + " stats"), "action": "recolor", "color": "gold",
                       "conditions": [_type_cond(list(types)), {"type": "rarity", "rarities": ["Legendary"]},
                                      _affix_cond(e["affixes"][:6], need)]})
+    gear_rules = len(rules) - 1 - ga_rules
+    if not gear_rules:
+        # No per-slot affixes in the guide (AI-theorycraft guides list items only): fall back
+        # to one rule from the stat priorities so the filter never hides every Legendary.
+        cond = build_stat_cond(_resolve(_stat_names(d), unresolved), strict=True)
+        if cond:
+            rules.append({"name": "Build stats", "action": "recolor", "color": "gold",
+                          "conditions": [{"type": "rarity", "rarities": ["Legendary"]}, cond]})
+            gear_rules = 1
     rules += [
         {"name": "2+ Greater Affixes", "action": "recolor", "color": "cyan", "conditions": [{"type": "greater_affixes", "count": 2}]},
         {"name": "Codex upgrade", "action": "recolor", "color": "red", "conditions": [{"type": "codex_upgrade"}]},
@@ -355,23 +424,28 @@ def endgame_filter(d, label):
         {"name": "Charms and Seals", "action": "show", "conditions": [
             _type_cond(["Charm", "Horadric Seal"]), {"type": "rarity", "rarities": ["Legendary", "Unique", "Mythic", "Set"]}]},
         {"name": "Ancestral (optional)", "action": "show", "enabled": False,
-         "conditions": [{"type": "item_power", "min": ANCESTRAL_POWER, "max": ANCESTRAL_POWER}]},
-        {"name": "Hide everything else", "action": "hide", "conditions": []},
+         "conditions": [{"type": "item_properties", "value": ANCESTRAL_PROPERTY}]},
     ]
+    if gear_rules:
+        # Only hide the rest when something above picks out the build's gear.
+        rules.append({"name": "Hide everything else", "action": "hide", "conditions": []})
+    while len(rules) > MAX_RULES and any(r.get("_ga") for r in rules):
+        # Over the limit: drop the lowest GA-target rules first, never the show/hide rules.
+        rules.remove([r for r in rules if r.get("_ga")][-1])
     return _finish(d['meta']['build_name'], label, rules[:MAX_RULES], unresolved)
 
 
 def leveling_filter(d, label):
     unresolved = set()
-    core = _resolve(_stat_names(d), unresolved)[:6]
+    cond = build_stat_cond(_resolve(_stat_names(d), unresolved))
     rules = [
         {"name": "Mythic", "action": "recolor", "color": "pink", "conditions": [{"type": "rarity", "rarities": ["Mythic"]}]},
         {"name": "Uniques", "action": "recolor", "color": "purple", "conditions": [{"type": "rarity", "rarities": ["Unique"]}]},
         {"name": "Codex upgrade", "action": "recolor", "color": "red", "conditions": [{"type": "codex_upgrade"}]},
     ]
-    if len(core) >= 2:
+    if cond:
         rules.append({"name": "Build stats", "action": "recolor", "color": "gold",
-                      "conditions": [{"type": "rarity", "rarities": ["Rare", "Legendary"]}, _affix_cond(core, 2)]})
+                      "conditions": [{"type": "rarity", "rarities": ["Rare", "Legendary"]}, cond]})
     rules += [
         {"name": "Greater Affix", "action": "recolor", "color": "cyan", "conditions": [{"type": "greater_affixes", "count": 1}]},
         {"name": "Charms and Seals", "action": "show", "conditions": [_type_cond(["Charm", "Horadric Seal"])]},
@@ -402,12 +476,27 @@ def describe(r):
         elif t == "affixes":
             names = c.get("_names") or list(dict.fromkeys(I["_affix_by_id"].get(i, str(i)) for i in c["ids"]))
             bits.append(f"At least {c['min']} of: " + ", ".join(names))
+        elif t == "greater_affixes" and c.get("ids"):
+            names = c.get("_names") or list(dict.fromkeys(I["_affix_by_id"].get(i, str(i)) for i in c["ids"]))
+            bits.append(f"Greater Affix on at least {c['count']} of: " + ", ".join(names))
         elif t == "greater_affixes":
             bits.append(f"At least {c['count']} Greater Affix" + ("es" if c["count"] > 1 else ""))
+        elif t == "optional_affixes":
+            names = list(dict.fromkeys(I["_affix_by_id"].get(i, str(i)) for i in c["ids"]))
+            bits.append(f"Optional, at least {c['min']} of: " + ", ".join(names))
         elif t == "codex_upgrade":
             bits.append("Codex upgrade")
         elif t == "item_power":
-            bits.append("Ancestral" if c["min"] == c["max"] == ANCESTRAL_POWER else f"Item power {c['min']}-{c['max']}")
+            if c["min"] == c["max"] == ANCESTRAL_POWER:
+                bits.append("Ancestral")
+            elif not c["min"]:
+                bits.append(f"Item power up to {c['max']}")
+            elif not c["max"]:
+                bits.append(f"Item power {c['min']}+")
+            else:
+                bits.append(f"Item power {c['min']}-{c['max']}")
+        elif t == "item_properties":
+            bits.append("Ancestral" if c["value"] == ANCESTRAL_PROPERTY else f"Item properties (code {c['value']})")
     color = r.get("color")
     if isinstance(color, int):
         color = "#%06x" % (color & 0xFFFFFF)

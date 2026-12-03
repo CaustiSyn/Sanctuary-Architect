@@ -208,8 +208,10 @@ tr:hover td{background:var(--accent-soft)}
 :root{--pn-normal:#7d7468;--pn-magic:#3f7fc8;--pn-rare:#b8961c;--pn-leg:#c8661a;--pn-glyph:#b02a22;--pn-gate:#8a6420;--pn-board:#e3d6b9;--pn-link:#8a6420}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--pn-normal:#a59a8a;--pn-magic:#6aa8f0;--pn-rare:#e8cf52;--pn-leg:#f08a2b;--pn-glyph:#e0483d;--pn-gate:#c9a15a;--pn-board:#120d0b;--pn-link:#e6c07a}}
 :root[data-theme="dark"]{--pn-normal:#a59a8a;--pn-magic:#6aa8f0;--pn-rare:#e8cf52;--pn-leg:#f08a2b;--pn-glyph:#e0483d;--pn-gate:#c9a15a;--pn-board:#120d0b;--pn-link:#e6c07a}
-.pmap{position:relative;border:1px solid var(--border-strong);background:radial-gradient(ellipse at 50% 40%,var(--ember),transparent 70%),var(--bg2);height:min(72vh,660px);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
-.pmap svg{width:100%;height:100%;display:block;cursor:grab}
+.pmap{position:relative;border:1px solid var(--border-strong);background:radial-gradient(ellipse at 50% 40%,var(--ember),transparent 70%),var(--bg2);height:min(72vh,660px);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;
+  /* own compositing layer + paint containment: stops Chromium-on-Linux (Brave) leaving stale copies of the board outside the frame while panning/zooming */
+  contain:layout paint;isolation:isolate;transform:translateZ(0);backface-visibility:hidden}
+.pmap svg{width:100%;height:100%;display:block;cursor:grab;overflow:hidden;contain:paint}
 .pmap.dragging svg{cursor:grabbing}
 .pmap.full{position:fixed;inset:0;height:auto;z-index:60;border:0}
 .ptools{position:absolute;top:8px;left:8px;right:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;pointer-events:none;z-index:2}
@@ -441,6 +443,21 @@ footer{max-width:1240px;margin:0 auto;padding:18px;color:var(--muted);font-size:
   .topbar .pill.hide-sm{display:none}
   .topbar{gap:8px;padding:10px 12px}
   .brand{font-size:13px;letter-spacing:.08em;min-width:0;overflow:hidden;text-overflow:ellipsis}
+}
+/* Mobile section jump bar: sticky under the top bar, one dropdown of this page's sections + prev/next page */
+.jump{display:none}
+@media (max-width:900px){
+  .jump{display:flex;align-items:center;gap:6px;position:sticky;top:var(--tbh,65px);z-index:20;
+    margin:-8px -4px 16px;padding:8px 4px;background:var(--bg);border-bottom:1px solid var(--border-strong);box-shadow:0 6px 10px -8px rgba(0,0,0,.6)}
+  html.embedded .jump{top:0}
+  .jump select{flex:1;min-width:0;font-family:var(--font-head);font-size:14px;letter-spacing:.04em;color:var(--gold-bright);
+    background:var(--panel2);border:1px solid var(--border-strong);border-radius:2px;padding:9px 30px 9px 10px;-webkit-appearance:none;appearance:none;
+    background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);
+    background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+  .jump .btn{padding:9px 12px;min-width:42px;text-align:center;text-decoration:none}
+  .jump .btn[aria-disabled="true"]{opacity:.35;pointer-events:none}
+  .card,[data-toc]{scroll-margin-top:calc(var(--tbh,65px) + 64px)}
+  html.embedded .card,html.embedded [data-toc]{scroll-margin-top:64px}
 }
 /* Loot filters */
 .lf-code{display:block;width:100%;min-height:84px;resize:vertical;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.4;
@@ -781,7 +798,9 @@ function paragonNodeList(){
 function initParagon(){
   var wrap = document.getElementById("pmap"); if(!wrap || !parSvg.last) return;
   var svg = wrap.querySelector("svg"), gz = svg.querySelector("#pz"), st = {k:1,x:0,y:0}, box = parSvg.last.box, model = parSvg.last.model;
-  function apply(){ gz.setAttribute("transform","translate("+st.x.toFixed(1)+","+st.y.toFixed(1)+") scale("+st.k.toFixed(4)+")"); }
+  var raf = 0;
+  function apply(){ if(raf) return; raf = (window.requestAnimationFrame||setTimeout)(function(){ raf = 0;
+    gz.setAttribute("transform","translate("+st.x.toFixed(1)+","+st.y.toFixed(1)+") scale("+st.k.toFixed(4)+")"); }); }
   function fitTo(b){ var w = svg.clientWidth||600, h = svg.clientHeight||400, pad = 44;
     st.k = Math.min((w-16)/b[2], (h-pad-10)/b[3]); st.x = (w-b[2]*st.k)/2 - b[0]*st.k; st.y = pad+(h-pad-b[3]*st.k)/2 - b[1]*st.k; apply(); }
   function fit(){ fitTo(box); setFocus(-1); }
@@ -824,8 +843,10 @@ function initParagon(){
     var savedLv = STORE.get("sb-plv:"+GUIDE_KEY);
     setLv(savedLv!=null ? savedLv : lv.max, false);
   }
-  document.addEventListener("keydown",function esc_(e){ if(e.key==="Escape" && wrap.classList.contains("full")){ wrap.querySelector('[data-pz="full"]').click(); } });
-  window.addEventListener("resize",function(){ if(document.body.contains(svg)) fit(); });
+  document.addEventListener("keydown",function esc_(e){ if(!document.body.contains(wrap)){ document.removeEventListener("keydown",esc_); return; } if(e.key==="Escape" && wrap.classList.contains("full")){ wrap.querySelector('[data-pz="full"]').click(); } });
+  window.addEventListener("resize",function rs(){ if(!document.body.contains(svg)){ window.removeEventListener("resize",rs); return; } fit(); });
+  /* repaint after the tab comes back into view (GPU tiles can be dropped while hidden) */
+  document.addEventListener("visibilitychange",function vs(){ if(!document.body.contains(svg)){ document.removeEventListener("visibilitychange",vs); return; } if(!document.hidden) apply(); });
 }
 
 page("paragon","Paragon Board",function(){return has(D.paragon);},function(){
@@ -1117,7 +1138,9 @@ function stMapHtml(){
 }
 function stPanZoom(wrap, box, focusBox, onZoom){
   var svg = wrap.querySelector("svg"), gz = svg.querySelector("g"), st = {k:1,x:0,y:0};
-  function apply(){ gz.setAttribute("transform","translate("+st.x.toFixed(1)+","+st.y.toFixed(1)+") scale("+st.k.toFixed(4)+")"); if(onZoom) onZoom(st.k); }
+  var raf = 0;
+  function apply(){ if(raf) return; raf = (window.requestAnimationFrame||setTimeout)(function(){ raf = 0;
+    gz.setAttribute("transform","translate("+st.x.toFixed(1)+","+st.y.toFixed(1)+") scale("+st.k.toFixed(4)+")"); if(onZoom) onZoom(st.k); }); }
   function fitTo(b, maxK){ var w = svg.clientWidth||600, h = svg.clientHeight||400, pad = 48;
     st.k = Math.min((w-16)/b[2], (h-pad-10)/b[3], maxK||8); st.x = (w-b[2]*st.k)/2 - b[0]*st.k; st.y = pad+(h-pad-b[3]*st.k)/2 - b[1]*st.k; apply(); }
   function zoomAt(f,px,py){ var k = Math.max(0.05,Math.min(8,st.k*f)); f = k/st.k; st.x = px-(px-st.x)*f; st.y = py-(py-st.y)*f; st.k = k; apply(); }
@@ -1324,12 +1347,16 @@ function renderToc(active){
 }
 function go(){
   var id = current(), idx = P.findIndex(function(p){return p.id===id;}), pg = P[idx];
-  renderToc(id);
+  renderToc(id); document.body.style.overflow = "";
   var prev = P[idx-1], next = P[idx+1];
-  main.innerHTML = '<div class="page-title"><span class="num">'+roman(idx)+'</span><h2>'+esc(pg.title)+'</h2></div>' + pg.render() +
+  main.innerHTML = '<div class="page-title"><span class="num">'+roman(idx)+'</span><h2>'+esc(pg.title)+'</h2></div>' +
+    '<div class="jump" id="jump"><a class="btn" aria-label="Previous chapter"'+(prev?' href="#/'+prev.id+'"':' aria-disabled="true"')+'>◀</a>'+
+    '<select id="jumpSel" aria-label="Jump to section"></select>'+
+    '<a class="btn" aria-label="Next chapter"'+(next?' href="#/'+next.id+'"':' aria-disabled="true"')+'>▶</a></div>' + pg.render() +
     '<nav class="pager">'+(prev?'<a href="#/'+prev.id+'"><span class="d">◀ Previous</span><span class="n">'+esc(prev.title)+'</span></a>':'<span></span>')+
     (next?'<a class="next" href="#/'+next.id+'"><span class="d">Next ▶</span><span class="n">'+esc(next.title)+'</span></a>':'<span></span>')+'</nav>';
   if(page.after && page.after[id]) page.after[id]();
+  jumpInit(id, pg);
   var sub = document.getElementById("subtoc");
   if(sub){ sub.innerHTML = Array.prototype.map.call(main.querySelectorAll("[data-toc]"),function(el){ return '<li><a href="#/'+id+'/'+el.id+'" data-target="'+el.id+'">'+esc(el.getAttribute("data-toc"))+'</a></li>'; }).join(""); }
   var anchor = (location.hash||"").split("/")[2];
@@ -1342,6 +1369,33 @@ function go(){
   document.title = pg.title+" · "+(M.build_name||"Build Guide");
 }
 window.addEventListener("hashchange",go);
+/* Mobile section dropdown: lists this page's sections, scrolls without re-rendering, and follows your scroll position. */
+function jumpInit(id, pg){
+  var sel = document.getElementById("jumpSel"), bar = document.getElementById("jump"); if(!sel) return;
+  var secs = Array.prototype.slice.call(main.querySelectorAll("[data-toc]"));
+  if(!secs.length){ sel.innerHTML = '<option>'+esc(pg.title)+'</option>'; sel.disabled = true; jumpInit.secs = []; return; }
+  sel.innerHTML = '<option value="">'+esc(pg.title)+' · Top</option>' +
+    secs.map(function(el){ return '<option value="'+esc(el.id)+'">'+esc(el.getAttribute("data-toc"))+'</option>'; }).join("");
+  jumpInit.secs = secs; jumpInit.sel = sel; jumpInit.bar = bar;
+  sel.onchange = function(){
+    var t = sel.value && document.getElementById(sel.value);
+    if(t) t.scrollIntoView({behavior:"smooth", block:"start"}); else main.scrollIntoView({behavior:"smooth", block:"start"});
+    try{ history.replaceState(null, "", "#/"+id+(sel.value?"/"+sel.value:"")); }catch(_){}
+    jumpInit.hold = Date.now() + 1200; sel.blur();
+  };
+  jumpSync();
+}
+function jumpSync(){
+  var secs = jumpInit.secs, sel = jumpInit.sel; if(!secs || !secs.length || !sel || !document.body.contains(sel)) return;
+  if(jumpInit.hold && Date.now() < jumpInit.hold) return;
+  var line = jumpInit.bar.getBoundingClientRect().bottom + 24, cur = "";
+  for(var i=0;i<secs.length;i++){ if(secs[i].getBoundingClientRect().top <= line) cur = secs[i].id; else break; }
+  var last = secs[secs.length-1]; if(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 80 && last.getBoundingClientRect().top < window.innerHeight) cur = last.id;
+  if(sel.value !== cur && document.activeElement !== sel) sel.value = cur;
+}
+(function(){ function tbh(){ var t = document.querySelector(".topbar"); if(t) document.documentElement.style.setProperty("--tbh", Math.round(t.getBoundingClientRect().bottom)+"px"); }
+  tbh(); window.addEventListener("resize", tbh); })();
+(function(){ var q = 0; window.addEventListener("scroll", function(){ if(q) return; q = requestAnimationFrame(function(){ q = 0; jumpSync(); }); }, {passive:true}); })();
 function lfCopy(text, done){
   function fallback(){
     var ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly","");
