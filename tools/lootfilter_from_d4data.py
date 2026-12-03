@@ -17,13 +17,12 @@ Sparse checkout needed (add to the one in data/gamedata/README.md):
 Usage:
     python tools/lootfilter_from_d4data.py /path/to/d4data [--out skill/assets/lootfilter/ids.json]
 
-Which affix IDs the in-game filter uses: every affix ID in published import codes (Maximum
-Life, Armor, All Resist, Movement Speed, Crit Chance/Damage, All Damage, Vulnerable, Core
-stats) is a *live drop affix*: dwFlags 1027 and dwAllowedQualityLevels 127. Older affixes
-with the same meaning (e.g. Damage_DoT, flags 1155 / quality 63) no longer roll. This tool
-only accepts live drop affixes and warns when a curated name points at anything else.
-"+ Weapon Damage" (X2_*Weapon_Damage_*, flags 1091) is left out on purpose: the extra flag
-bit marks it as different from every affix seen in published codes, so it is not guessed.
+Which affix IDs the in-game filter uses: every affix in published and exported import codes
+has dwAllowedQualityLevels 127 and dwFlags bits 1 and 2 set (1027, and 1035 for Healing
+Received, seen in an in-game export). Retired affixes with the same meaning (e.g. Damage_DoT,
+quality 63) no longer roll and are excluded; the tool warns when a curated name points at one.
+"+ Weapon Damage" (X2_*Weapon_Damage_*, flags 1091) is excluded: diablofilter.com's reader shows
+its ID as an unknown "Other" affix, so the in-game filter does not offer it.
 """
 import argparse
 import glob
@@ -34,7 +33,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-LIVE_FLAGS, LIVE_QUALITY = 1027, 127
+LIVE_QUALITY = 127          # every quality level; retired duplicates allow 63
+FILTER_FLAGS = {1027, 1035}  # dwFlags of every affix seen in import codes (1035: Healing Received)
 
 # Readable name -> affix stems (several stems = the same stat rolled on different slots).
 GENERIC = {
@@ -77,14 +77,27 @@ GENERIC = {
     "Crowd Control Duration Reduction": ["S04_CC_Duration_Reduction"],
     "Thorns": ["S04_Thorns", "S04_Thorns_Shields"],
     "Ranks to All Skills": ["X2_SkillRankBonus_AllSkills"],
+    "Life on Kill": ["S11_LifeOnKill", "S11_LifeOnKill_Greater"],
+    "Fortify Generation": ["S11_FortifyGeneration"],
+    "Barrier Generation": ["S11_BarrierGeneration"],
 }
 RESOURCES = ["Energy", "Essence", "Faith", "Fury", "Mana", "Spirit", "Vigor", "Wrath"]
 ELEMENTS = ["Cold", "Fire", "Holy", "Lightning", "Physical", "Poison", "Shadow"]
 for r in RESOURCES:
     GENERIC[f"{r} Regeneration"] = [f"S04_Resource_Per_Second_{r}"]
     GENERIC[f"{r} on Kill"] = [f"S04_Resource_On_Kill_{r}"]
+# Higher-tier variants that roll on amulets, gloves and weapons: separate affix IDs for the
+# same stat (seen in d4guides' Season 16 Dance of Knives filter), so a slot rule must list both.
+GREATER_VARIANTS = {
+    "Maximum Life": ["X2_Life_Greater"], "Armor": ["X2_Armor_Greater"],
+    "Strength": ["X2_CoreStat_Strength_Greater"], "Dexterity": ["X2_CoreStat_Dexterity_Greater"],
+    "Intelligence": ["X2_CoreStat_Intelligence_Greater"], "Willpower": ["X2_CoreStat_Willpower_Greater"],
+    "Critical Strike Damage": ["X2_CritDamage_Greater"], "All Damage": ["X2_Damage_All_Greater"],
+    "Damage over Time": ["X2_Damage_DoT_Greater"], "Vulnerable Damage": ["X2_Damage_to_Vulnerable_Greater"],
+    "Life on Hit": ["X2_LifePerHit_Greater"],
+}
 for e in ELEMENTS:
-    GENERIC[f"{e} Damage"] = [f"X2_DamageType_{e}"]
+    GENERIC[f"{e} Damage"] = [f"X2_DamageType_{e}", f"X2_DamageType_{e}_Greater"]
     if e != "Holy":
         GENERIC[f"{e} Resistance"] = [f"S04_Resistance_Single_{e}"]
 
@@ -146,9 +159,11 @@ def main():
 
     def live(stem):
         d = affixes.get(stem)
-        return d is not None and d.get("dwFlags") == LIVE_FLAGS and d.get("dwAllowedQualityLevels") == LIVE_QUALITY
+        return d is not None and d.get("dwAllowedQualityLevels") == LIVE_QUALITY and d.get("dwFlags") in FILTER_FLAGS
 
     out_aff, problems = {}, []
+    for name, extra in GREATER_VARIANTS.items():
+        GENERIC[name] = GENERIC[name] + extra
     for name, stems in GENERIC.items():
         ok = [s for s in stems if live(s)]
         bad = [s for s in stems if not live(s)]
