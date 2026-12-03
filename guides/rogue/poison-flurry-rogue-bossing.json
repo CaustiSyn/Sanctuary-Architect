@@ -7,7 +7,7 @@
     "season": "Season 16: Season of Tyrael's Gambit",
     "season_number": 16,
     "patch": "3.3.0",
-    "updated": "2026-12-01",
+    "updated": "2026-12-03",
     "difficulty": "Medium",
     "budget": "Mid-High (Godslayer Crown, Fist of the Iron Rose, Etna's Lost Dagger; no Mythics)",
     "also_good_for": [
@@ -1264,11 +1264,7 @@
       "hired": "Raheir (tank)",
       "reinforcement": "Raheir or Subo",
       "notes": "d4guides lists Raheir as primary and reinforcement in its gear section but Subo (Molotov, Scorched Earth, Explosive Charge, Thrillseeker) in its text. Raheir is the safer bossing pick."
-    },
-    "consumables": [
-      "Elixir with Maximum Life or Armor for Uber bosses",
-      "Incense with Maximum Life"
-    ]
+    }
   },
   "variants": [
     {

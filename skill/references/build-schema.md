@@ -155,7 +155,7 @@ page read like a real guide.
   "systems": {
     "runes":       [ {"name": "Enigma", "recipe": "Jah + Ith + Ber", "note": "Where it goes and why"} ],
     "mercenary":   {"hired": "Name + key skill picks", "reinforcement": "Name + trigger", "notes": "..."},
-    "consumables": ["Elixir / incense recommendations"],
+    "consumables": ["Optional: current consumables only. Elixirs, Incense and potion upgrades are gone (renderer refuses them)"],
     "other":       [ {"title": "Horadric Cube Recipes", "detail": "...", "items": ["..."]} ]
   },
 

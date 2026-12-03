@@ -7,7 +7,7 @@
     "season": "Season 16: Season of Tyrael's Gambit",
     "season_number": 16,
     "patch": "3.3.0",
-    "updated": "2026-12-01",
+    "updated": "2026-12-03",
     "difficulty": "Easy",
     "budget": "Starter (no uniques required; aspects as Legendaries drop)",
     "also_good_for": [
@@ -1006,11 +1006,7 @@
       "hired": "Subo (map reveal, materials) early",
       "reinforcement": "Raheir (Bastion)",
       "notes": "Sources disagree (d4guides lists Raheir twice in one place and Subo + Varyana in another). Subo speeds up leveling; Raheir adds safety."
-    },
-    "consumables": [
-      "Elixirs from level 10 for experience",
-      "Incense from level 45"
-    ]
+    }
   },
   "progression": [
     {

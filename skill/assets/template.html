@@ -1007,7 +1007,7 @@ page("systems","Runes, Mercenaries & Systems",function(){return has(D.systems);}
   var s = D.systems||{}, out = "";
   if(has(s.runes)) out += card("Runes & Runewords", table(["Runeword / Rune","Recipe","Placement / Why"],arr(s.runes).map(function(r){return [''+named('r',r.name)+'',fmt(r.recipe||""),fmt(r.note||"")];})));
   if(has(s.mercenary)){ var m=s.mercenary; out += card("Mercenaries", (m.hired?'<p><strong>Hired:</strong> '+fmt(m.hired)+'</p>':"")+(m.reinforcement?'<p><strong>Reinforcement:</strong> '+fmt(m.reinforcement)+'</p>':"")+para(m.notes)); }
-  if(has(s.consumables)) out += card("Elixirs & Consumables", list(s.consumables));
+  if(has(s.consumables)) out += card("Consumables", list(s.consumables));
   arr(s.other).forEach(function(o){ out += card(o.title, para(o.detail) + list(o.items)); });
   return out;
 });
