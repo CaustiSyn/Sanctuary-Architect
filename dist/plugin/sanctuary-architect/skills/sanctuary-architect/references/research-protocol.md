@@ -20,6 +20,9 @@ Known landmarks as of the skill's creation (verify, do not assume they are still
   **Aspects are drop-only since Lord of Hatred:** dungeons no longer unlock aspects, so never
   tell a reader to run a dungeon for one. Aspects come from Legendary items (monsters,
   caches, War Plans).
+  **No Elixirs or Incense on Seasonal realms since Lord of Hatred** (Eternal keeps only one of
+  each), and **Healing Potions are no longer upgraded** (since 2.5.0 / Season 11: potions scale
+  with Life). Never recommend elixirs, incense or potion upgrades; older guides still list them.
 - Season 15 "Hell's Legacy" (Sept 15, 2026) brought back Diablo II runes and runewords,
   Leoric's Crown and Abyssal Splinters.
 - Classes: Barbarian, Druid, Necromancer, Rogue, Sorcerer, Spiritborn, Paladin, Warlock.
