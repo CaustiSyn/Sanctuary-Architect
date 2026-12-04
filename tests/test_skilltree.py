@@ -123,7 +123,7 @@ class Respecs(unittest.TestCase):
         # refunded points pay for the new skill at once, and the budget is never exceeded
         held = 0
         for p in plan:
-            held += -1 if p.get("action") == "remove" else 1
+            held += -(p.get("ranks") or 1) if p.get("action") == "remove" else 1
             self.assertLessEqual(held, p["level"] - 1)
 
     def test_respecs_field_and_level_plan_removals(self):
@@ -234,3 +234,17 @@ class Ranks(unittest.TestCase):
             self.assertLessEqual(held, p["level"] - 1)
         self.assertTrue(any(p.get("rank") and p["skill"] == "Whirlwind" and p["level"] == 30 for p in plan),
                         "refunded ranks go straight into the new skill")
+
+
+class GuideData(unittest.TestCase):
+    def test_refunds_in_notes_are_on_the_tree(self):
+        """A note that says a skill is refunded at a level needs until_level (or swap text), or the
+        tree keeps the skill lit forever."""
+        import re
+        for f in sorted((ROOT / "guides").glob("*/*.json")):
+            g = json.loads(f.read_text(encoding="utf-8"))
+            for r in (g.get("skills") or {}).get("allocation") or []:
+                m = re.search(r"(?i)\b(refund|respec out|remove|drop)\w*\s+(?:it\s+)?at\s+(?:level\s+)?(\d+)", str(r.get("note") or ""))
+                if m:
+                    self.assertTrue(r.get("until_level") or "swap" in str(r.get("modifiers") or ""),
+                                    f"{f.name}: {r.get('skill')} note says '{m.group(0)}' but has no until_level")

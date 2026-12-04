@@ -14,7 +14,8 @@ exclusive group (one of each modifier pair, one variant, one Ultimate).
 
 Skill ranks: a point can also go into a skill that is already unlocked, up to its rank (the unlock
 is rank 1). A skill's target rank comes from allocation `points` ("15", "max", "1-3", "1 each";
-"1+" or "rest" means spare points only, after every other skill is topped up) and is held to the
+"1+" or "rest" means spare points only, after every other skill is topped up; a skill taken
+with no `points` also takes spare points) and is held to the
 character level's rank cap (`rank_cap` in the tree file) and the skill's max rank. Rank points
 only use points the unlocks and modifiers do not need, so those keep their levels; every spare
 point goes into the first skill in allocation order that is not yet topped up. Removing a skill
@@ -292,24 +293,38 @@ def _rank_target(points, top):
 
 def _rank_targets(guide, T):
     """[(skill node, target rank)] in the order spare points go: allocation order, then the
-    level_plan's main skill(s), then the spare-only ("1+", "rest") skills."""
+    level_plan's main skill(s), then the spare-only ("1+", "rest") skills, then skills taken with
+    no rank given (allocation rows without `points`, bar and level_plan skills), so a point is
+    never left unspent while some skill on the tree can still rank up."""
     s = guide.get("skills") or {}
-    first, spare, seen = [], [], set()
+    first, spare, rest, seen = [], [], [], set()
+
+    def top(si):
+        return int(T.nodes[si].get("max") or 1)
+
     for r in s.get("allocation") or []:
         si = T.skill(r.get("skill"))
         if si is None or si in seen:
             continue
         seen.add(si)
-        tgt = _rank_target(r.get("points"), int(T.nodes[si].get("max") or 1))
-        if tgt and tgt[0] > 1:
+        tgt = _rank_target(r.get("points"), top(si))
+        if tgt is None:  # no rank given: spare points only
+            rest.append((si, top(si)))
+        elif tgt[0] > 1:
             (spare if tgt[1] else first).append((si, tgt[0]))
     for r in s.get("level_plan") or []:  # leveling main skills that the allocation does not list
         si = T.skill(r.get("skill"))
         if si is None or si in seen or "main" not in str(r.get("note") or "").lower():
             continue
         seen.add(si)
-        first.append((si, int(T.nodes[si].get("max") or 1)))
-    return first + spare
+        first.append((si, top(si)))
+    for r in (s.get("bar") or []) + (s.get("level_plan") or []):  # other skills taken: spare points only
+        si = T.skill(r.get("name") or r.get("skill"))
+        if si is None or si in seen:
+            continue
+        seen.add(si)
+        rest.append((si, top(si)))
+    return first + spare + rest
 
 
 def _add_ranks(entries, guide, T, tree_data, first, per, max_level):
@@ -343,7 +358,7 @@ def _add_ranks(entries, guide, T, tree_data, first, per, max_level):
                     if r > 1:
                         held -= r - 1
                         out.append({"level": lv, "node": ni, "skill": T.nodes[ni]["n"], "action": "remove",
-                                    "pick": f"Remove ranks 2-{r}", "ranks": r - 1, **({"note": e["note"]} if e.get("note") else {})})
+                                    "pick": f"Remove rank{'s 2-' if r > 2 else ' '}{r}", "ranks": r - 1, **({"note": e["note"]} if e.get("note") else {})})
                 else:
                     rank[ni] = 1
             out.append(e)
@@ -489,7 +504,7 @@ def _resolve_explicit(rows, T):
             continue
         if removing and ni == si and rank.get(si, 1) > 1:
             out.append({"level": lv, "node": si, "skill": T.nodes[si]["n"], "action": "remove",
-                        "pick": f"Remove ranks 2-{rank[si]}", "ranks": rank[si] - 1, **extra})
+                        "pick": f"Remove rank{'s 2-' if rank[si] > 2 else ' '}{rank[si]}", "ranks": rank[si] - 1, **extra})
         if removing:
             rank.pop(si, None)
             for x in ([m for m in T.mods_of(ni) if m in taken] if ni == si else []) + [ni]:
