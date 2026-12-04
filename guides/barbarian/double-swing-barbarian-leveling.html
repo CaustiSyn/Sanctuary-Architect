@@ -239,6 +239,8 @@ tr:hover td{background:var(--accent-soft)}
 .plevel input[type=range]{flex:1;min-width:160px;accent-color:var(--gold)}
 .plevel input[type=number]{width:72px;background:var(--bg);color:var(--text);border:1px solid var(--border-strong);padding:4px 6px;font:inherit}
 .pnext{flex-basis:100%;font-size:13px;color:var(--muted)}
+.pbonus{display:inline-flex;align-items:center;gap:8px}
+.pspent{font-size:13px;color:var(--text)}
 .stree{display:grid;gap:14px;margin-top:12px}
 .scat h4{margin:0 0 8px;font-family:var(--font-head);font-size:13px;letter-spacing:.1em;color:var(--gold);text-transform:uppercase}
 .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
@@ -872,9 +874,12 @@ function paragonMap(){
     '<div class="ptools"><button class="btn" type="button" data-pz="in" aria-label="Zoom in">＋</button><button class="btn" type="button" data-pz="out" aria-label="Zoom out">－</button>'+
     '<button class="btn" type="button" data-pz="fit">Fit</button><button class="btn" type="button" data-pz="only" aria-pressed="false">Taken only</button>'+
     '<span class="spacer"></span><span class="pcount">'+total+' points</span><button class="btn" type="button" data-pz="full" aria-label="Full screen">⛶</button></div>'+S.svg+'</div>'+
-    (total?'<div class="plevel"><label for="plv">Paragon points spent</label>'+
+    (total?'<div class="plevel"><label for="plv">Paragon level</label>'+
       '<input type="range" id="plv" min="0" max="'+total+'" value="'+total+'" step="1">'+
-      '<input type="number" id="plvn" min="0" max="'+total+'" value="'+total+'" inputmode="numeric" aria-label="Paragon points spent">'+
+      '<input type="number" id="plvn" min="0" max="'+total+'" value="'+total+'" inputmode="numeric" aria-label="Paragon level">'+
+      '<span class="pbonus"><label for="pbon" title="Extra Paragon points from seasonal activities (Season Rank and the like), added on top of your Paragon level. Saved for every guide.">+ Bonus points</label>'+
+      '<input type="number" id="pbon" min="0" max="'+total+'" value="0" inputmode="numeric"></span>'+
+      '<span class="pspent" id="pspent"></span>'+
       '<span class="pnext" id="pnext"></span></div>':"")+
     '<div class="pboards">'+chips+'</div><div class="plegend">'+legend+'<span>Bright = allocated · faded = not taken · dim gold = later points</span></div>'+
     '<p class="phelp">Scroll or pinch to zoom, drag to pan, hover or tap any node to identify it. Tap a board name to jump to it.</p>'+
@@ -920,22 +925,29 @@ function initParagon(){
     else if(a==="only"){ var on = wrap.classList.toggle("only"); b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); }
     else if(a==="full"){ var f = wrap.classList.toggle("full"); b.classList.toggle("on",f); document.body.style.overflow = f?"hidden":""; setTimeout(fit,30); } });
   wrap.parentNode.querySelector(".pboards").addEventListener("click",function(e){ var b = e.target.closest("[data-fb]"); if(b) focusBoard(+b.getAttribute("data-fb")); });
-  var lv = document.getElementById("plv"), lvn = document.getElementById("plvn"), nx = document.getElementById("pnext");
+  var lv = document.getElementById("plv"), lvn = document.getElementById("plvn"), nx = document.getElementById("pnext"),
+      pb = document.getElementById("pbon"), ps = document.getElementById("pspent");
   if(lv){
-    var steps = Array.prototype.slice.call(svg.querySelectorAll("[data-s]")), byStep = {};
+    var steps = Array.prototype.slice.call(svg.querySelectorAll("[data-s]")), byStep = {}, total = +lv.max;
     model.forEach(function(m){ m.nodes.forEach(function(n){ if(n.on && n.s && n.t!=="start" && n.t!=="glyph" && !byStep[n.s]) byStep[n.s] = {n:n,m:m}; }); });
+    /* Points spent = Paragon level + bonus points from seasonal activities (one value for every guide). */
+    var clampN = function(v){ return Math.max(0, Math.min(total, Math.round(+v||0))); };
+    var bonus = clampN(STORE.get("sb-pbonus")); pb.value = bonus; if(bonus) STORE.set("sb-pbonus", bonus);
     var setLv = function(v, focus){
-      v = Math.max(0, Math.min(+lv.max, Math.round(+v||0))); lv.value = v; lvn.value = v;
-      steps.forEach(function(el){ el.classList.toggle("fut", +el.getAttribute("data-s") > v); });
-      var nxt = byStep[v+1], cur = byStep[v];
+      v = clampN(v); lv.value = v; lvn.value = v; setLv.v = v;
+      var spent = Math.min(total, v+bonus);
+      steps.forEach(function(el){ el.classList.toggle("fut", +el.getAttribute("data-s") > spent); });
+      ps.innerHTML = bonus ? '= <b>'+spent+'</b> points spent'+(v+bonus>total?' <span class="muted">(build needs '+total+')</span>':'') : "";
+      var nxt = byStep[spent+1], cur = byStep[spent];
       nx.innerHTML = nxt ? 'Next point: <b>'+esc(nxt.n.n||PN_LABEL[nxt.n.t])+'</b> · '+esc(PN_LABEL[nxt.n.t])+' · Board '+esc(nxt.m.ord) : "All points placed";
       STORE.set("sb-plv:"+GUIDE_KEY, v);
       if(focus && cur){ var bi = cur.m.i; if(bi!==setLv.board){ setLv.board = bi; focusBoard(bi); } }
     };
     lv.addEventListener("input",function(){ setLv(lv.value, true); });
     lvn.addEventListener("change",function(){ setLv(lvn.value, true); });
+    pb.addEventListener("change",function(){ bonus = clampN(pb.value); pb.value = bonus; STORE.set("sb-pbonus", bonus); setLv(setLv.v, true); });
     var savedLv = STORE.get("sb-plv:"+GUIDE_KEY);
-    setLv(savedLv!=null ? savedLv : lv.max, false);
+    setLv(savedLv!=null ? savedLv : Math.max(0, total-bonus), false);
   }
   document.addEventListener("keydown",function esc_(e){ if(!document.body.contains(wrap)){ document.removeEventListener("keydown",esc_); return; } if(e.key==="Escape" && wrap.classList.contains("full")){ wrap.querySelector('[data-pz="full"]').click(); } });
   window.addEventListener("resize",function rs(){ if(!document.body.contains(svg)){ window.removeEventListener("resize",rs); return; } fit(); });
