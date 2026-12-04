@@ -47,8 +47,8 @@ POINTS_RULE = {
     "skill_cost": 1,
     "modifier_cost": 1,
     "note": ("One skill point per level from 2 to 70, plus up to 12 bonus points from Season Rank. "
-             "Unlocking a skill costs 1 point and each modifier node costs 1 point; skill ranks rise "
-             "with character level up to the rank cap. Point income confirmed by Syl 2026-12-01; the "
+             "Unlocking a skill costs 1 point (rank 1), each further rank costs 1 point up to the "
+             "skill rank cap for your level, and each modifier node costs 1 point. Point income confirmed by Syl 2026-12-01; the "
              "level gates, layout and rank caps come from the game data."),
 }
 
