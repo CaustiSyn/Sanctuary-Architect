@@ -406,6 +406,157 @@ def tempers_for(d4, code):
     return sorted(fams.values(), key=lambda x: x["family"])
 
 
+# Temper manuals (Codex of Power > Tempering): recipe -> manual name, category, the slots its
+# Description allows, and the affixes it can roll. Used by skill/scripts/tempering.py to check
+# each gear slot's temper and by the theorycraft engine to name tempers the way the game does.
+RECIPE_CLASS = {"barb": "Barb", "druid": "Druid", "necro": "Necro", "rogue": "Rogue", "sorc": "Sorc",
+                "spiritborn": "Spiritborn", "paladin": "Paladin", "warlock": "Warlock"}
+# Fallback when a manual's Description names no slots (the in-game rule per category).
+CATEGORY_SLOTS = {"Weapon": ["Weapon"], "Offensive": ["Weapon", "Gloves", "Amulet", "Ring"],
+                  "Defensive": ["Offhand", "Helm", "Chest", "Pants", "Amulet"],
+                  "Utility": ["Offhand", "Helm", "Chest", "Gloves", "Pants", "Boots", "Amulet"],
+                  "Mobility": ["Boots", "Amulet"], "Resource": ["Amulet", "Ring"]}
+SLOT_WORDS = [("weapon", "Weapon"), ("off-hand", "Offhand"), ("offhand", "Offhand"), ("off hand", "Offhand"),
+              ("shield", "Offhand"), ("helm", "Helm"), ("chest", "Chest"), ("glove", "Gloves"),
+              ("pant", "Pants"), ("leg", "Pants"), ("boot", "Boots"), ("amulet", "Amulet"), ("ring", "Ring")]
+_attr_desc = {}
+
+
+def _humanize(tok):
+    tok = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", tok).replace("_", " ")
+    return re.sub(r"\bOf\b", "of", tok).strip()
+
+
+CLASS_TOKENS = {"Barb", "Barbarian", "Druid", "Necro", "Necromancer", "Rogue", "Sorc", "Sorcerer", "Spiritborn",
+                "Paladin", "Warlock", "BarbRogue", "Generic", "All"}
+CC_WORDS = {"Daze": "Daze", "Freeze": "Freeze", "Immobilize": "Immobilize", "Slow": "Slow", "Stun": "Stun",
+            "Fear": "Fear", "Chill": "Chill", "Knockdown": "Knock Down", "Taunt": "Taunt"}
+
+
+def _tail(family, after):
+    """Humanised words of the family name after the marker, minus class tokens."""
+    rest = family.split(after, 1)[1] if after in family else family
+    return " ".join(_humanize(t) for t in rest.strip("_").split("_") if t and t not in CLASS_TOKENS).strip()
+
+
+def _family_text(family):
+    f = family
+    rules = [
+        (r"^Hit_Twice_Skill_", lambda: f"Chance for {_tail(f, 'Skill_')} to Hit Twice"),
+        (r"^Double_Damage_Skill_", lambda: f"Chance for {_tail(f, 'Skill_')} to Deal Double Damage"),
+        (r"LuckyHit_FlatDamage_ElementalSurge_", lambda: f"Lucky Hit: Chance to Deal {_tail(f, 'ElementalSurge_')} Damage"),
+        (r"LuckHit_Vulnerable", lambda: "Lucky Hit: Chance to Make Enemies Vulnerable"),
+        (r"LuckHit_Weakened", lambda: "Lucky Hit: Chance to Weaken"),
+        (r"LuckyHit_(\w+?)(_|$)", lambda: "Lucky Hit: Chance to " + CC_WORDS.get(
+            re.search(r"LuckyHit_(\w+?)(_|$)", f).group(1), _humanize(re.search(r"LuckyHit_(\w+?)(_|$)", f).group(1)))),
+        (r"^Projectiles_Skill_", lambda: f"{_tail(f, 'Skill_')} Fires Additional Projectiles"),
+        (r"^Size_Skill_", lambda: f"{_tail(f, 'Skill_')} Size"),
+        (r"^Duration_Skill_", lambda: f"{_tail(f, 'Skill_')} Duration"),
+        (r"^Duration_Buff_", lambda: f"{_tail(f, 'Buff_')} Duration"),
+        (r"^PassiveRankBonus_", lambda: "Ranks to " + _humanize(f.rsplit("_", 1)[-1])),
+        (r"^CDR_(Skill|Tag)_", lambda: f"{_tail(f, re.search(r'(Skill|Tag)_', f).group(0))} Cooldown Reduction"),
+        (r"^Damage_\w+_Skill_", lambda: f"{_tail(f, 'Skill_')} Damage"),
+    ]
+    for pat, fn in rules:
+        if re.search(pat, f):
+            return re.sub(r"\s+", " ", fn()).strip()
+    return " ".join(_humanize(t) for t in f.split("_") if t not in CLASS_TOKENS)
+
+
+TEXT_FIXES = [
+    (r"\bResistance Single (\w+)", r"\1 Resistance"), (r"\bEvade CDR\b", "Evade Cooldown Reduction"),
+    (r"^CDR$", "Cooldown Reduction"), (r"Damage Do T (\w+)", r"\1 Damage over Time"),
+    (r"Damage With2H(\w+)", r"Damage with Two-Handed \1 Weapons"), (r"Bludgeon Weapons", "Bludgeoning Weapons"),
+    (r"Slash Weapons", "Slashing Weapons"), (r"\bofthe\b|(?<=[a-z])ofthe\b", " of the"), (r"\bHot A\b", "Hammer of the Ancients"),
+    (r"^Duration CC (Freeze Frozen|\w+)$", lambda m: ("Freeze" if "Freeze" in m.group(1) else m.group(1)) + " Duration"),
+    (r"^Luck (.+)$", r"\1 Lucky Hit Chance"), (r"\s*\bTier\d\b", ""), (r"\bX[12] ", ""),
+    (r"Up to a \d+% Chance to Restore \+? ?Primary Resource", "Chance to Restore Primary Resource"),
+    (r"^Movement Speed Skill (.+)$", r"\1 Movement Speed"), (r"^Special (?:Skill )?", ""),
+    (r"^Max Resist Health Potion$", "Healing Potions Grant Maximum Resistance"),
+    (r"(\w)  +(\w)", r"\1 \2"), (r"\bDo T\b", "DoT"),
+]
+
+
+def _fix_text(t):
+    for pat, rep in TEXT_FIXES:
+        t = re.sub(pat, rep, t)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+BAD_TEXT = re.compile(r"All Stats|Chance to for|Deal \+? ?Damage|^\W*$|\bGeneric\b|Maximum Stacks$")
+
+
+def temper_affix_text(d4, aff, family):
+    """Readable affix line without the number (e.g. 'Cutthroat Damage'): the attribute's in-game
+    description where it is self-contained, else a name built from the affix family."""
+    if not _attr_desc:
+        _attr_desc.update(d4.stl("AttributeDescriptions"))
+    parts = []
+    for a in aff.get("ptItemAffixAttributes") or []:
+        name = a["tAttribute"]["__eAttribute_name__"]
+        txt = _attr_desc.get(name, "")
+        m = re.search(r"_(?:Skill|Tag|Type)_(\w+)$", family)
+        scope = " ".join(_humanize(t) for t in m.group(1).split("_") if t not in CLASS_TOKENS) if m else ""
+        if "{VALUE1}" in txt and not scope:
+            txt = ""
+        txt = re.sub(r"\{/?c[^}]*\}", "", txt or "")
+        txt = re.sub(r"\|\d\w*:[^;]*;", "", txt)
+        txt = re.sub(r"\[[^\]]*\]", "", txt).replace("{VALUE1}", scope).replace("{VALUE}", "").replace("{VALUE2}", "")
+        txt = re.sub(r"\s+", " ", txt).strip(" +:")
+        parts.append(txt)
+        break  # the first attribute names the affix; the rest are its duration/payload
+    txt = parts[0] if parts else ""
+    if not txt or BAD_TEXT.search(txt):
+        txt = _family_text(family)
+    return _fix_text(txt)
+
+
+def temper_manuals_for(d4, cls):
+    rdir = d4.meta / "Recipe"
+    best = {}
+    for f in sorted(rdir.glob("Tempering_*_Tier*.rcp.json")):
+        m = re.match(r"^Tempering_([A-Za-z]+)_([A-Za-z]+)_(\w+)_Tier(\d)\.rcp\.json$", f.name)
+        if not m:
+            continue
+        owner, cat, key, tier = m.group(1), m.group(2), m.group(3), int(m.group(4))
+        rid = f"Tempering_{owner}_{cat}_{key}"
+        if rid in best and best[rid][0] >= tier:
+            continue
+        best[rid] = (tier, f, owner, cat)
+    idx = USABLE_ORDER.index(cls)
+    out = []
+    for rid, (tier, f, owner, cat) in sorted(best.items()):
+        rcp = load(f)
+        affs = []
+        allowed = False
+        for t in (rcp.get("temperingData") or {}).get("arTemperedAffixes") or []:
+            sno = (t.get("snoAffix") or {}).get("name")
+            if not sno:
+                continue
+            aff = d4.json("Affix", sno, "aff") or {}
+            cl = aff.get("fAllowedForPlayerClass") or []
+            if owner != "Generic" and owner != RECIPE_CLASS[CLASSES[cls][2]]:
+                continue
+            if owner != "Generic" or not cl or not any(cl) or (idx < len(cl) and cl[idx]):
+                allowed = True
+            else:
+                continue
+            fam = re.sub(r"^Tempered_|_Tier\d$", "", sno)
+            affs.append({"family": fam, "text": temper_affix_text(d4, aff, fam)})
+        if not allowed or not affs:
+            continue
+        item = d4.stl(f"Item_{rid}_Tier1") or d4.stl(f"Item_{f.name[:-9]}")
+        name = (d4.stl("Recipe_" + f.name[:-9]).get("Name") or item.get("Name") or _humanize(rid)).strip()
+        desc = re.sub(r"\{/?c[^}]*\}", "", item.get("Description", ""))
+        slots = [v for k, v in SLOT_WORDS if k in desc.lower()]
+        category = {"Defesnive": "Defensive", "Fiery": "Utility"}.get(cat, cat)
+        slots = list(dict.fromkeys(slots)) or CATEGORY_SLOTS.get(category, [])
+        name = re.sub(r"\s+", " ", name)
+        out.append({"recipe": rid, "manual": name, "category": category, "slots": slots,
+                    "legacy": "(Legacy)" in name, "tier": tier, "affixes": affs})
+    return out
+
+
 # ---------------------------------------------------------------------------
 # Glyphs
 # ---------------------------------------------------------------------------
@@ -459,11 +610,27 @@ def glyphs_for(d4, code, skill_names, vocab):
     return list(uniq.values())
 
 
+def write_tempering(d4, out, header):
+    doc = dict(header, **{
+        "class": "Tempering",
+        "rules": {"tempers_per_item": 1, "temperable": "Rare, Legendary, Unique and Mythic items (Season 14+)",
+                  "masterwork": "Quality 0-25, then a Capstone: +50% to one random affix (regular, tempered or "
+                                "Greater); the Capstone can be rerolled without losing Quality"},
+        "manuals": {cls: temper_manuals_for(d4, cls) for cls in CLASSES},
+    })
+    p = out / "tempering.json"
+    p.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"OK   : {p} ({sum(len(v) for v in doc['manuals'].values())} class manuals)")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("d4data")
     ap.add_argument("--out", default=str(ROOT / "data" / "gamedata"))
     ap.add_argument("--season", type=int, default=None)
+    ap.add_argument("--tempering-only", action="store_true",
+                    help="only (re)write tempering.json (needs Recipe/Tempering_*, Affix/Tempered_*, "
+                         "StringList Recipe_Tempering_*, Item_Tempering_*, AttributeDescriptions)")
     a = ap.parse_args()
     d4 = D4(a.d4data)
     out = Path(a.out)
@@ -481,6 +648,9 @@ def main():
         "values_note": "Values are at max legendary rank / top unique roll, base character (no gear bonuses). "
                        "'#' marks a value the export does not carry (server-side or a payload).",
     }
+    write_tempering(d4, out, header)
+    if a.tempering_only:
+        return
     all_names, all_vocab = [], set()
     for cls, (_, _, code) in CLASSES.items():
         skills, vocab = skills_for(d4, cls)

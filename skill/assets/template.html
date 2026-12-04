@@ -460,6 +460,28 @@ tr:hover td{background:var(--accent-soft)}
 .gcompact .chip.ga{border-color:var(--gold);color:var(--gold-bright)}
 .gcompact .chip b{color:var(--accent);margin-right:4px;font-family:var(--font-head)}
 @media (max-width:760px){.doll{grid-template-columns:1fr 1fr}.dcenter{grid-column:1/-1;order:-1}.dfig{display:none}.gcompact td.n{width:auto}}
+/* Temper & Masterwork: blood-red "demonic forge" box on each item, and a matching column in the compact list */
+:root{--forge:#8e1b14;--forge-glow:rgba(142,27,20,.28);--forge-bg:linear-gradient(160deg,rgba(142,27,20,.16),rgba(60,8,6,.06) 60%,transparent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--forge:#d6392f;--forge-glow:rgba(214,57,47,.35);--forge-bg:linear-gradient(160deg,rgba(120,14,10,.55),rgba(40,4,3,.65) 65%,rgba(20,4,3,.7))}}
+:root[data-theme="dark"]{--forge:#d6392f;--forge-glow:rgba(214,57,47,.35);--forge-bg:linear-gradient(160deg,rgba(120,14,10,.55),rgba(40,4,3,.65) 65%,rgba(20,4,3,.7))}
+.forge{position:relative;margin:10px 0 2px;padding:9px 11px 8px;border:1px solid var(--forge);background:var(--forge-bg);box-shadow:inset 0 0 14px var(--forge-glow),0 0 10px var(--forge-glow)}
+.forge::before,.forge::after{content:"";position:absolute;width:9px;height:9px;border:2px solid var(--forge);transform:rotate(45deg);background:var(--panel2)}
+.forge::before{top:-6px;left:-6px}.forge::after{bottom:-6px;right:-6px}
+.forge .fh{font-family:var(--font-head);font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--forge);margin:0 0 6px;text-shadow:0 0 8px var(--forge-glow)}
+.forge .fr{display:grid;grid-template-columns:86px minmax(0,1fr);gap:8px;align-items:baseline;font-size:14px;margin:3px 0}
+.forge .fk{font-family:var(--font-head);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.forge .fv b{color:var(--text)}
+.forge .fm{display:block;font-size:12px;color:var(--muted)}
+.forge .fcat{display:inline-block;font-family:var(--font-head);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;padding:0 5px;margin-left:5px;border:1px solid var(--forge);color:var(--forge);vertical-align:1px}
+.forge .fskip{color:var(--muted);font-style:italic}
+.gcompact td.tm{width:30%;min-width:190px}
+.gcompact .tmb{display:block;padding:4px 8px;border:1px solid var(--forge);border-left:3px solid var(--forge);background:var(--forge-bg);font-size:13px;line-height:1.35}
+.gcompact .tmb .k{font-family:var(--font-head);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--forge);margin-right:5px}
+.gcompact thead th{font-family:var(--font-head);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);text-align:left;padding:6px 10px;border-bottom:1px solid var(--border-strong)}
+.gcompact thead th.tmh{color:var(--forge)}
+.gsinfo .gmw{margin-top:8px;padding:6px 9px;border-left:3px solid var(--forge);background:var(--forge-bg);font-size:13.5px}
+.gsinfo .gmw .k{font-family:var(--font-head);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--forge);margin-right:6px}
+@media (max-width:760px){.gcompact td.tm{min-width:0;width:auto}.gcompact tr{display:grid;grid-template-columns:auto 1fr}.gcompact td.tm,.gcompact tr>td:nth-child(3){grid-column:1/-1}.gcompact thead{display:none}}
 @media (max-width:420px){.doll{grid-template-columns:1fr}}
 
 /* priority list */
@@ -961,7 +983,8 @@ function stageInfo(){
   return '<div class="gsinfo">'+(st.when?'<div class="gw">'+esc(st.when)+'</div>':"")+para(st.summary)+
     '<div class="gm">Overall with this gear: '+gradeChip(st.grade)+(typeof st.power==="number"&&st.power<1?' · the model puts it at '+Math.round(st.power*100)+'% of the full gear\'s score':"")+'</div>'+
     (acq.length?'<div class="ih" style="margin-top:8px">Order to get it</div><ol>'+acq.map(function(a){ return '<li><strong>'+fmt(typeof a==="string"?a:(a.item||""))+'</strong>'+(a.how?' · <span class="muted">'+fmt(a.how)+'</span>':"")+'</li>'; }).join("")+'</ol>':"")+
-    (has(st.notes)?list(st.notes):"")+'</div>';
+    (has(st.notes)?list(st.notes):"")+
+    (st.masterwork_plan?'<div class="gmw"><span class="k">⚒ Masterwork</span>'+fmtPlain(st.masterwork_plan)+'</div>':"")+'</div>';
 }
 
 /* ---------- Gear: paper doll with hover cards + compact list ---------- */
@@ -991,10 +1014,22 @@ function itemCard(s){
   return '<div class="icard r-'+(rc||"none")+'"><div class="itop"><div><div class="ik">'+esc(s.slot)+(s.rarity?" · "+esc(s.rarity):"")+'</div><div class="in">'+esc(s.item||"—")+'</div></div>'+invMini(idx)+'</div>'+
     (s.power?'<div class="ip">'+fmtPlain(s.power)+'</div>':"")+
     (has(s.affixes)?'<div class="ih">Recommended stats (in priority order)</div><ol>'+arr(s.affixes).map(function(a){return '<li'+(ga.indexOf(a)>-1?' class="ga" title="Greater Affix target"':"")+'>'+fmtPlain(a)+'</li>';}).join("")+'</ol>':"")+
-    (has(s.temper)?'<div class="ih">Temper</div><div class="iv">'+arr(s.temper).map(esc).join("<br>")+'</div>':"")+
-    (s.masterwork?'<div class="ih">Masterwork</div><div class="iv">'+fmtPlain(s.masterwork)+'</div>':"")+
+    forgeBox(s)+
     (s.socket?'<div class="ih">Socket</div><div class="iv">'+fmtPlain(s.socket)+'</div>':"")+
     (ga.length?'<div class="ih" style="color:var(--muted)">★ = Greater Affix target</div>':"")+'</div>';
+}
+/* Temper & Masterwork box: which manual + affix to temper, and where the Masterwork Capstone should land. */
+function temperOf(s){ var t = s._temper; if(t) return t; var r = arr(s.temper)[0]; return r?{manual:"",category:"",affix:String(r)}:null; }
+function mwText(s){
+  if(s.masterwork) return '<b>'+fmtPlain(s.masterwork)+'</b><span class="fm">Quality 25, then reroll the Capstone (+50%) onto it</span>';
+  var st = GSTAGES[GSTAGE]||{};
+  return /^(starter|legendary)$/.test(st.key||"")?'<span class="fskip">Skip at this stage</span>':'<span class="fskip">Not needed</span>';
+}
+function forgeBox(s){
+  var t = temperOf(s); if(!t && !s.masterwork) return "";
+  return '<div class="forge"><div class="fh">⚒ Temper &amp; Masterwork</div>'+
+    (t?'<div class="fr"><span class="fk">Temper</span><span class="fv"><b>'+esc(t.affix)+'</b>'+(t.manual?'<span class="fm">'+esc(t.manual)+(t.category?'<span class="fcat">'+esc(t.category)+'</span>':"")+'</span>':"")+'</span></div>':"")+
+    '<div class="fr"><span class="fk">Masterwork</span><span class="fv">'+mwText(s)+'</span></div></div>';
 }
 function gearTile(s,i){
   var rc = rarityCls(s.rarity);
@@ -1006,10 +1041,13 @@ function gearView(){ return STORE.get("sb-gearview")==="compact"?"compact":"visu
 function gearBody(mode){
   var slots = curSlots();
   if(mode==="compact"){
-    return '<div class="tbl-wrap"><table class="gcompact"><tbody>'+slots.map(function(s){ var rc = rarityCls(s.rarity), ga = arr(s.greater_affixes);
+    var anyTm = slots.some(function(s){ return temperOf(s)||s.masterwork; });
+    return '<div class="tbl-wrap"><table class="gcompact"><thead><tr><th>Slot</th><th>Item</th><th>Stats</th>'+(anyTm?'<th class="tmh">⚒ Temper &amp; Masterwork</th>':"")+'</tr></thead><tbody>'+slots.map(function(s){ var rc = rarityCls(s.rarity), ga = arr(s.greater_affixes), t = temperOf(s);
       return '<tr class="r-'+(rc||"none")+'"><td class="s">'+esc(s.slot)+'</td><td class="n">'+esc(s.item||"—")+'</td><td>'+
-        arr(s.affixes).map(function(a,j){return '<span class="chip'+(ga.indexOf(a)>-1?" ga":"")+'"><b>'+(j+1)+'</b>'+esc(a)+(ga.indexOf(a)>-1?" ★":"")+'</span>';}).join("")+'</td></tr>'; }).join("")+'</tbody></table></div>'+
-      '<p class="phelp">★ = Greater Affix target. Numbers show stat priority on that item.</p>';
+        arr(s.affixes).map(function(a,j){return '<span class="chip'+(ga.indexOf(a)>-1?" ga":"")+'"><b>'+(j+1)+'</b>'+esc(a)+(ga.indexOf(a)>-1?" ★":"")+'</span>';}).join("")+'</td>'+
+        (anyTm?'<td class="tm">'+(t||s.masterwork?'<span class="tmb">'+(t?'<span class="k">Temper</span>'+esc(t.affix)+(t.manual?' <span class="muted">('+esc(t.manual)+')</span>':""):"")+
+          (s.masterwork?(t?'<br>':"")+'<span class="k">MW</span>'+fmtPlain(s.masterwork):"")+'</span>':"")+'</td>':"")+'</tr>'; }).join("")+'</tbody></table></div>'+
+      '<p class="phelp">★ = Greater Affix target. Numbers show stat priority on that item. MW = the affix the Masterwork Capstone should land on.</p>';
   }
   var L = [], R = [];
   slots.forEach(function(s,i){ (GEAR_LEFT.test(s.slot)?L:R).push(gearTile(s,i)); });

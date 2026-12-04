@@ -124,18 +124,18 @@ def build_guide(result, leveling=None, variants=(), objective=None, A=None):
     stats = {
         "priority": [{"stat": n, "why": f"{_pct(g[objective])} {VECTOR_LABEL[objective]} score per typical roll in the model."}
                      for n, g in sp if g.get(objective, 0) > 0][:8],
-        "tempering": [{"slot": "Weapon / Gloves / Rings" if t["kind"] not in ("defense", "resistance") else "Chest / Pants",
-                       "manual": t["family"].replace("_", " "), "affix": t["label"]} for t in b.tempers],
-        "masterworking": "Crit the affix at the top of Stat Priority on each piece first; the model ranks them by marginal gain.",
     }
     data = load_class(cls)
     item_affixes = [ITEM_AFFIX[n] for n, g in sp if n in ITEM_AFFIX and g.get(objective, 0) > 0][:4] + ["Maximum Life"]
     item_affixes = list(dict.fromkeys(item_affixes))[:4]
-    temper = gstages.temper_names(b.tempers)
+    temper = gstages.temper_names(b.tempers, cls)
     gains_obj = {r["name"]: r["gain"].get(objective, 0) for r in gains}
     gear_stage_list, mid_build = gstages.make_endgame(b, data, objective, A, gains_obj, item_affixes, temper,
                                                       final_ratio=card["overall"]["ratio"])
     slots = gstages.gear_slots(b, A, item_affixes, temper)
+    # Tempering and Masterworking come from the slots: the game's manual + affix per slot, Capstone target per slot.
+    stats["tempering"] = gstages.tempering.stats_rows(slots, cls)
+    stats["masterworking"] = gstages.tempering.masterworking_text(slots)
     boards = [{"order": 1, "board": "Starting Board", "glyph": b.glyphs[0]["name"] if b.glyphs else "", "glyph_level": str(A["paragon"]["glyph_level"]),
                "legendary_node": "—", "rotation": 0}]
     for i, n in enumerate(b.boards, start=2):

@@ -404,9 +404,7 @@
           "Strength",
           "Armor"
         ],
-        "temper": [
-          "Resistance to All Elements"
-        ],
+        "temper": "Worldly Endurance: Maximum Life",
         "socket": "Ruby"
       },
       {
@@ -420,9 +418,7 @@
           "Armor",
           "Resistance to All Elements"
         ],
-        "temper": [
-          "Resistance to All Elements"
-        ],
+        "temper": "Worldly Endurance: Maximum Life",
         "socket": "Ruby / Runes: Cir + Xal"
       },
       {
@@ -436,9 +432,7 @@
           "Strength",
           "Ranks to Double Swing"
         ],
-        "temper": [
-          "Critical Strike Damage"
-        ]
+        "temper": "Worldly Finesse: Critical Strike Damage"
       },
       {
         "slot": "Pants",
@@ -451,9 +445,7 @@
           "Armor",
           "Resistance to All Elements"
         ],
-        "temper": [
-          "Resistance to All Elements"
-        ],
+        "temper": "Worldly Endurance: Resistance to All Elements",
         "socket": "Ruby"
       },
       {
@@ -467,9 +459,7 @@
           "Maximum Life",
           "Strength"
         ],
-        "temper": [
-          "Movement Speed"
-        ]
+        "temper": "Natural Motion: Movement Speed"
       },
       {
         "slot": "Amulet",
@@ -482,9 +472,7 @@
           "Cooldown Reduction",
           "Resource Generation"
         ],
-        "temper": [
-          "Cooldown Reduction"
-        ],
+        "temper": "Worldly Stability: Cooldown Reduction",
         "socket": "Diamond"
       },
       {
@@ -498,9 +486,7 @@
           "Maximum Life",
           "Resource Cost Reduction"
         ],
-        "temper": [
-          "Cooldown Reduction"
-        ],
+        "temper": "Worldly Stability: Resource Generation",
         "socket": "Diamond"
       },
       {
@@ -514,9 +500,7 @@
           "Maximum Life",
           "Resource Cost Reduction"
         ],
-        "temper": [
-          "Cooldown Reduction"
-        ],
+        "temper": "Berserking Finesse: Damage While Berserking",
         "socket": "Diamond"
       },
       {
@@ -530,9 +514,7 @@
           "Maximum Life",
           "Critical Strike Damage"
         ],
-        "temper": [
-          "Critical Strike Chance"
-        ],
+        "temper": "Core Augments — Barbarian: Chance for Double Swing to Hit Twice",
         "socket": "Skull"
       },
       {
@@ -546,9 +528,7 @@
           "Maximum Life",
           "Critical Strike Damage"
         ],
-        "temper": [
-          "Critical Strike Chance"
-        ],
+        "temper": "Berserking Augments: Double Swing Size",
         "socket": "Skull"
       },
       {
@@ -561,9 +541,7 @@
           "Strength",
           "Maximum Life"
         ],
-        "temper": [
-          "Critical Strike Chance"
-        ],
+        "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable",
         "socket": "Skull"
       },
       {
@@ -576,9 +554,7 @@
           "Strength",
           "Maximum Life"
         ],
-        "temper": [
-          "Critical Strike Chance"
-        ],
+        "temper": "Worldly Destruction: Critical Strike Chance",
         "socket": "Skull"
       }
     ],
@@ -711,9 +687,7 @@
               "Strength",
               "Armor"
             ],
-            "temper": [
-              "Resistance to All Elements"
-            ]
+            "temper": "Worldly Endurance: Maximum Life"
           },
           {
             "slot": "Chest",
@@ -726,9 +700,7 @@
               "Armor",
               "Resistance to All Elements"
             ],
-            "temper": [
-              "Resistance to All Elements"
-            ]
+            "temper": "Worldly Endurance: Maximum Life"
           },
           {
             "slot": "Gloves",
@@ -741,9 +713,7 @@
               "Strength",
               "Ranks to Double Swing"
             ],
-            "temper": [
-              "Critical Strike Damage"
-            ]
+            "temper": "Worldly Finesse: Critical Strike Damage"
           },
           {
             "slot": "Pants",
@@ -756,9 +726,7 @@
               "Armor",
               "Resistance to All Elements"
             ],
-            "temper": [
-              "Resistance to All Elements"
-            ]
+            "temper": "Worldly Endurance: Resistance to All Elements"
           },
           {
             "slot": "Boots",
@@ -771,9 +739,7 @@
               "Maximum Life",
               "Strength"
             ],
-            "temper": [
-              "Movement Speed"
-            ]
+            "temper": "Natural Motion: Movement Speed"
           },
           {
             "slot": "Amulet",
@@ -786,9 +752,7 @@
               "Cooldown Reduction",
               "Resource Generation"
             ],
-            "temper": [
-              "Cooldown Reduction"
-            ]
+            "temper": "Worldly Stability: Cooldown Reduction"
           },
           {
             "slot": "Ring 1",
@@ -801,9 +765,7 @@
               "Maximum Life",
               "Resource Cost Reduction"
             ],
-            "temper": [
-              "Cooldown Reduction"
-            ]
+            "temper": "Worldly Stability: Resource Generation"
           },
           {
             "slot": "Ring 2",
@@ -816,9 +778,7 @@
               "Maximum Life",
               "Resource Cost Reduction"
             ],
-            "temper": [
-              "Cooldown Reduction"
-            ]
+            "temper": "Berserking Finesse: Damage While Berserking"
           },
           {
             "slot": "Dual-Wield 1",
@@ -831,9 +791,7 @@
               "Maximum Life",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Critical Strike Chance"
-            ]
+            "temper": "Core Augments — Barbarian: Chance for Double Swing to Hit Twice"
           },
           {
             "slot": "Dual-Wield 2",
@@ -846,9 +804,7 @@
               "Maximum Life",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Critical Strike Chance"
-            ]
+            "temper": "Berserking Augments: Double Swing Size"
           },
           {
             "slot": "Two-Handed Slashing",
@@ -860,9 +816,7 @@
               "Strength",
               "Maximum Life"
             ],
-            "temper": [
-              "Critical Strike Chance"
-            ]
+            "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable"
           },
           {
             "slot": "Two-Handed Bludgeoning",
@@ -874,9 +828,7 @@
               "Strength",
               "Maximum Life"
             ],
-            "temper": [
-              "Critical Strike Chance"
-            ]
+            "temper": "Worldly Destruction: Critical Strike Chance"
           }
         ],
         "grade": "B+"
@@ -905,10 +857,9 @@
               "Strength",
               "Armor"
             ],
-            "temper": [
-              "Resistance to All Elements"
-            ],
-            "socket": "Ruby"
+            "temper": "Worldly Endurance: Maximum Life",
+            "socket": "Ruby",
+            "masterwork": "Maximum Life"
           },
           {
             "slot": "Chest",
@@ -921,10 +872,9 @@
               "Armor",
               "Resistance to All Elements"
             ],
-            "temper": [
-              "Resistance to All Elements"
-            ],
-            "socket": "Ruby / Runes: Cir + Xal"
+            "temper": "Worldly Endurance: Maximum Life",
+            "socket": "Ruby / Runes: Cir + Xal",
+            "masterwork": "Maximum Life"
           },
           {
             "slot": "Gloves",
@@ -937,9 +887,8 @@
               "Strength",
               "Ranks to Double Swing"
             ],
-            "temper": [
-              "Critical Strike Damage"
-            ]
+            "temper": "Worldly Finesse: Critical Strike Damage",
+            "masterwork": "Attack Speed"
           },
           {
             "slot": "Pants",
@@ -952,10 +901,9 @@
               "Armor",
               "Resistance to All Elements"
             ],
-            "temper": [
-              "Resistance to All Elements"
-            ],
-            "socket": "Ruby"
+            "temper": "Worldly Endurance: Resistance to All Elements",
+            "socket": "Ruby",
+            "masterwork": "Maximum Life"
           },
           {
             "slot": "Boots",
@@ -968,9 +916,8 @@
               "Maximum Life",
               "Strength"
             ],
-            "temper": [
-              "Movement Speed"
-            ]
+            "temper": "Natural Motion: Movement Speed",
+            "masterwork": "Movement Speed"
           },
           {
             "slot": "Amulet",
@@ -983,10 +930,9 @@
               "Cooldown Reduction",
               "Resource Generation"
             ],
-            "temper": [
-              "Cooldown Reduction"
-            ],
-            "socket": "Diamond"
+            "temper": "Worldly Stability: Cooldown Reduction",
+            "socket": "Diamond",
+            "masterwork": "Strength"
           },
           {
             "slot": "Ring 1",
@@ -999,10 +945,9 @@
               "Maximum Life",
               "Resource Cost Reduction"
             ],
-            "temper": [
-              "Cooldown Reduction"
-            ],
-            "socket": "Diamond"
+            "temper": "Worldly Stability: Resource Generation",
+            "socket": "Diamond",
+            "masterwork": "Critical Strike Chance"
           },
           {
             "slot": "Ring 2",
@@ -1015,10 +960,9 @@
               "Maximum Life",
               "Resource Cost Reduction"
             ],
-            "temper": [
-              "Cooldown Reduction"
-            ],
-            "socket": "Diamond"
+            "temper": "Berserking Finesse: Damage While Berserking",
+            "socket": "Diamond",
+            "masterwork": "Critical Strike Chance"
           },
           {
             "slot": "Dual-Wield 1",
@@ -1031,10 +975,9 @@
               "Maximum Life",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Critical Strike Chance"
-            ],
-            "socket": "Skull"
+            "temper": "Core Augments — Barbarian: Chance for Double Swing to Hit Twice",
+            "socket": "Skull",
+            "masterwork": "Weapon Damage"
           },
           {
             "slot": "Dual-Wield 2",
@@ -1047,10 +990,9 @@
               "Maximum Life",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Critical Strike Chance"
-            ],
-            "socket": "Skull"
+            "temper": "Berserking Augments: Double Swing Size",
+            "socket": "Skull",
+            "masterwork": "Weapon Damage"
           },
           {
             "slot": "Two-Handed Slashing",
@@ -1062,10 +1004,9 @@
               "Strength",
               "Maximum Life"
             ],
-            "temper": [
-              "Critical Strike Chance"
-            ],
-            "socket": "Skull"
+            "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable",
+            "socket": "Skull",
+            "masterwork": "Weapon Damage"
           },
           {
             "slot": "Two-Handed Bludgeoning",
@@ -1077,10 +1018,9 @@
               "Strength",
               "Maximum Life"
             ],
-            "temper": [
-              "Critical Strike Chance"
-            ],
-            "socket": "Skull"
+            "temper": "Worldly Destruction: Critical Strike Chance",
+            "socket": "Skull",
+            "masterwork": "Weapon Damage"
           }
         ],
         "grade": "A"
@@ -1131,32 +1071,62 @@
     ],
     "tempering": [
       {
-        "slot": "Helm / Chest / Pants",
-        "manual": "Defensive",
-        "affix": "Resistance to All Elements"
+        "slot": "Helm / Chest",
+        "manual": "Worldly Endurance",
+        "affix": "Maximum Life"
       },
       {
         "slot": "Gloves",
-        "manual": "Offensive",
+        "manual": "Worldly Finesse",
         "affix": "Critical Strike Damage"
       },
       {
+        "slot": "Pants",
+        "manual": "Worldly Endurance",
+        "affix": "Resistance to All Elements"
+      },
+      {
         "slot": "Boots",
-        "manual": "Mobility",
+        "manual": "Natural Motion",
         "affix": "Movement Speed"
       },
       {
-        "slot": "Amulet / Rings",
-        "manual": "Utility",
+        "slot": "Amulet",
+        "manual": "Worldly Stability",
         "affix": "Cooldown Reduction"
       },
       {
-        "slot": "All weapons",
-        "manual": "Offensive",
+        "slot": "Ring 1",
+        "manual": "Worldly Stability",
+        "affix": "Resource Generation"
+      },
+      {
+        "slot": "Ring 2",
+        "manual": "Berserking Finesse",
+        "affix": "Damage While Berserking"
+      },
+      {
+        "slot": "Dual-Wield 1",
+        "manual": "Core Augments — Barbarian",
+        "affix": "Chance for Double Swing to Hit Twice"
+      },
+      {
+        "slot": "Dual-Wield 2",
+        "manual": "Berserking Augments",
+        "affix": "Double Swing Size"
+      },
+      {
+        "slot": "Two-Handed Slashing",
+        "manual": "Worldly Destruction",
+        "affix": "Lucky Hit: Chance to Make Enemies Vulnerable"
+      },
+      {
+        "slot": "Two-Handed Bludgeoning",
+        "manual": "Worldly Destruction",
         "affix": "Critical Strike Chance"
       }
     ],
-    "masterworking": "Skip it while leveling: gear is replaced too often. Start Masterworking on the endgame pieces you keep after 70 (Critical Strike Damage on weapons, Cooldown Reduction on the helm, Fury Regeneration on boots and pants).",
+    "masterworking": "Masterwork each piece to Quality 25, then reroll its Capstone (+50% to one affix) until it lands on the target: Helm: Maximum Life; Chest: Maximum Life; Gloves: Attack Speed; Pants: Maximum Life; Boots: Movement Speed; Amulet: Strength; Ring 1: Critical Strike Chance; Ring 2: Critical Strike Chance; Dual-Wield 1: Weapon Damage; Dual-Wield 2: Weapon Damage; Two-Handed Slashing: Weapon Damage; Two-Handed Bludgeoning: Weapon Damage.",
     "gems": [
       {
         "slot": "Weapons",

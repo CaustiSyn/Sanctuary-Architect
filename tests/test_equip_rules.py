@@ -23,7 +23,7 @@ def guides():
 class GameData(unittest.TestCase):
     def test_every_unique_lists_its_classes(self):
         for p in sorted((ROOT / "data" / "gamedata").glob("*.json")):
-            for u in json.loads(p.read_text(encoding="utf-8"))["uniques"]:
+            for u in json.loads(p.read_text(encoding="utf-8")).get("uniques", []):
                 self.assertTrue(u.get("classes"), f"{p.name}: {u['name']} has no classes")
 
     def test_weapon_types_from_game_data(self):

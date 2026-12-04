@@ -1,0 +1,7932 @@
+{
+ "patch": "3.3.0.74415",
+ "season_number": 16,
+ "generated": "2026-12-04",
+ "source": "Diablo IV game data via DiabloTools/d4data (https://github.com/DiabloTools/d4data)",
+ "copyright": "Skill, item and glyph names, numbers and descriptions are game data (c) Blizzard Entertainment, Inc. Not covered by the Sanctuary Architect licence.",
+ "values_note": "Values are at max legendary rank / top unique roll, base character (no gear bonuses). '#' marks a value the export does not carry (server-side or a payload).",
+ "class": "Tempering",
+ "rules": {
+  "tempers_per_item": 1,
+  "temperable": "Rare, Legendary, Unique and Mythic items (Season 14+)",
+  "masterwork": "Quality 0-25, then a Capstone: +50% to one random affix (regular, tempered or Greater); the Capstone can be rerolled without losing Quality"
+ },
+ "manuals": {
+  "Barbarian": [
+   {
+    "recipe": "Tempering_Barb_Defensive_CDR",
+    "manual": "Barbarian Strategy",
+    "category": "Defensive",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Pants",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "CDR_Skill_Barb_GroundStomp",
+      "text": "Ground Stomp Cooldown Reduction"
+     },
+     {
+      "family": "CDR_Skill_Barb_IronSkin",
+      "text": "Iron Skin Cooldown Reduction"
+     },
+     {
+      "family": "CDR_Skill_Barb_ChallengingShout",
+      "text": "Challenging Shout Cooldown Reduction"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Barb_Defensive_Healing",
+    "manual": "Barbarian Recovery",
+    "category": "Defensive",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Pants",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Special_Skill_Barb_LungingStrike_Healing",
+      "text": "Chance for Lunging Strike Healing Projectiles to Cast Twice"
+     },
+     {
+      "family": "PassiveRankBonus_Barb_09_RaidLeader",
+      "text": "Ranks to Raid Leader"
+     },
+     {
+      "family": "PassiveRankBonus_Barb_Warlord_T3_N3_InvigoratingFury",
+      "text": "Ranks to Invigorating Fury"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Barb_Mobility_Simple",
+    "manual": "Barbarian Motion",
+    "category": "Mobility",
+    "slots": [
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "CDR_Skill_Barb_Leap",
+      "text": "Leap Cooldown Reduction"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Barb_Offensive_Arsenal",
+    "manual": "Arsenal Finesse (Legacy)",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": true,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Generic_All",
+      "text": "Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Barb_Offensive_Berserking",
+    "manual": "Berserking Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Barb_WhileBerserking",
+      "text": "Damage While Berserking"
+     },
+     {
+      "family": "Damage_BarbRogue_WithWeaponSwap",
+      "text": "Damage when Swapping Weapons"
+     },
+     {
+      "family": "Damage_Barb_DoT_Bleed",
+      "text": "Bleed Damage over Time"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Barb_Offensive_Finishers",
+    "manual": "Demolition Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Barb_With2HBludgeon",
+      "text": "Damage with Two-Handed Bludgeoning Weapons"
+     },
+     {
+      "family": "Damage_Barb_With2HSlash",
+      "text": "Damage with Two-Handed Slashing Weapons"
+     },
+     {
+      "family": "Damage_BarbRogue_WithDualWield",
+      "text": "Damage With Dual Wield"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Barb_Offensive_Slayers",
+    "manual": "Slayer's Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Barb_Tag_WeaponMastery",
+      "text": "Weapon Mastery Damage"
+     },
+     {
+      "family": "Damage_Barb_Tag_Brawling",
+      "text": "Brawling Damage"
+     },
+     {
+      "family": "Damage_Barb_Tag_Ancient",
+      "text": "Ancient Damage"
+     },
+     {
+      "family": "Damage_Barb_Tag_Earthquake",
+      "text": "Earthquake Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Barb_Resource_Brawling",
+    "manual": "Brawling Efficiency",
+    "category": "Resource",
+    "slots": [
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "CDR_Skill_Barb_WarCry",
+      "text": "War Cry Cooldown Reduction"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Barb_Resource_Ultimates",
+    "manual": "Ultimate Efficiency — Barbarian",
+    "category": "Resource",
+    "slots": [
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "CDR_Skill_Barb_CalloftheAncients",
+      "text": "Call of the Ancients Cooldown Reduction"
+     },
+     {
+      "family": "CDR_Skill_Barb_IronMaelstrom",
+      "text": "Iron Maelstrom Cooldown Reduction"
+     },
+     {
+      "family": "CDR_Skill_Barb_WrathoftheBerserker",
+      "text": "Wrath of the Berserker Cooldown Reduction"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Barb_Resource_WeaponMastery",
+    "manual": "Weapon Mastery Efficiency",
+    "category": "Resource",
+    "slots": [
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "CDR_Tag_Barb_WeaponMastery",
+      "text": "Weapon Mastery Cooldown Reduction"
+     },
+     {
+      "family": "CDR_Skill_Barb_DeathBlow",
+      "text": "Death Blow Cooldown Reduction"
+     },
+     {
+      "family": "CDR_Skill_Barb_Rupture",
+      "text": "Rupture Cooldown Reduction"
+     },
+     {
+      "family": "CDR_Skill_Barb_SteelGrasp",
+      "text": "Steel Grasp Cooldown Reduction"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Barb_Resource_WeaponType",
+    "manual": "Weapon Attunement — Barbarian",
+    "category": "Resource",
+    "slots": [
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Resource_Gain_Generic_Tag_Basics",
+      "text": "Basics Resource Generation"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Barb_Utility_Berserking",
+    "manual": "Berserking Augments",
+    "category": "Utility",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Size_Skill_Barb_DoubleSwing",
+      "text": "Double Swing Size"
+     },
+     {
+      "family": "Size_Skill_Barb_Whirlwind",
+      "text": "Whirlwind Size"
+     },
+     {
+      "family": "Duration_Buff_Barb_Berserking",
+      "text": "Berserking Duration"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Barb_Utility_Bleed_Efficacy",
+    "manual": "Bleed Innovation",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Size_Skill_Barb_Rend",
+      "text": "Rend Size"
+     },
+     {
+      "family": "Size_Skill_Barb_Rupture",
+      "text": "Rupture Size"
+     },
+     {
+      "family": "PassiveRankBonus_Barb_11_HamstringTier3",
+      "text": "Ranks to Hamstring"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Barb_Utility_Duration",
+    "manual": "Barbarian Innovation",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Duration_Generic_CC_Stun",
+      "text": "Stun Duration"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Barb_Utility_LeapQuake",
+    "manual": "Wasteland Innovation",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Size_Skill_Barb_GroundStomp",
+      "text": "Ground Stomp Size"
+     },
+     {
+      "family": "Size_Skill_Barb_Leap",
+      "text": "Leap Size"
+     },
+     {
+      "family": "Size_Skill_Barb_DustDevil",
+      "text": "Dust Devil Size"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Barb_Utility_Physical_Efficacy",
+    "manual": "Brute Innovation",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Size_Skill_Barb_HammeroftheAncients",
+      "text": "Hammer of the Ancients Size"
+     },
+     {
+      "family": "Size_Skill_Barb_Upheaval",
+      "text": "Upheaval Size"
+     },
+     {
+      "family": "Size_Skill_X1_Barbarian_WeaponThrow",
+      "text": "Weapon Throw Size"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Barb_Utility_Stuns",
+    "manual": "Barbarian Control",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Special_Skill_Barb_SteelGrasp_Stun",
+      "text": "Steel Grasp Stun Effect"
+     },
+     {
+      "family": "Special_Skill_Barb_Upheaval_StunOnOverpower",
+      "text": "Upheaval Stun On Overpower Effect"
+     },
+     {
+      "family": "PassiveRankBonus_Barb_02_Concussion",
+      "text": "Ranks to Concussion"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Barb_Utility_Thorns",
+    "manual": "Thorn Body",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_Thorns_WhileFortified",
+      "text": "Thorns while Fortified"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Barb_Utility_Vuln_Viability",
+    "manual": "Barbarian Breach",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Duration_Skill_Barb_Kick",
+      "text": "Kick Duration"
+     },
+     {
+      "family": "PassiveRankBonus_Barb_Berserker_T2_N2_ExposeVulnerability",
+      "text": "Ranks to Expose Vulnerability"
+     },
+     {
+      "family": "PassiveRankBonus_Barb_08_PressurePoint",
+      "text": "Ranks to Pressure Point"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Barb_Weapon_BigFury",
+    "manual": "Furious Augments",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Hit_Twice_Skill_Barb_Bash",
+      "text": "Chance for Bash to Hit Twice"
+     },
+     {
+      "family": "Hit_Twice_Skill_Barb_Frenzy",
+      "text": "Chance for Frenzy to Hit Twice"
+     },
+     {
+      "family": "Double_Damage_Skill_Barb_LungingStrike",
+      "text": "Chance for Lunging Strike to Deal Double Damage"
+     },
+     {
+      "family": "Duration_Skill_Barb_Flay",
+      "text": "Flay Duration"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Barb_Weapon_Bleed",
+    "manual": "Bleed Augments",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "PassiveRankBonus_Barb_12_CutToTheBoneTier3",
+      "text": "Ranks to Cut To The Bone"
+     },
+     {
+      "family": "Hit_Twice_Skill_Barb_Rend",
+      "text": "Chance for Rend to Hit Twice"
+     },
+     {
+      "family": "Double_Damage_Skill_Barb_Rupture",
+      "text": "Chance for Rupture to Deal Double Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Barb_Weapon_Brawling",
+    "manual": "Brawling Augments",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Double_Damage_Skill_Barb_Charge",
+      "text": "Chance for Charge to Deal Double Damage"
+     },
+     {
+      "family": "Double_Damage_Skill_Barb_Kick",
+      "text": "Chance for Kick to Deal Double Damage"
+     },
+     {
+      "family": "Double_Damage_Skill_Barb_Leap",
+      "text": "Chance for Leap to Deal Double Damage"
+     },
+     {
+      "family": "Hit_Twice_Skill_Barb_GroundStomp",
+      "text": "Chance for Ground Stomp to Hit Twice"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Barb_Weapon_Core",
+    "manual": "Core Augments — Barbarian",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Double_Damage_Skill_Barb_HotA",
+      "text": "Chance for Hammer of the Ancients to Deal Double Damage"
+     },
+     {
+      "family": "Double_Damage_Skill_Barb_Whirlwind",
+      "text": "Chance for Whirlwind to Deal Double Damage"
+     },
+     {
+      "family": "Double_Damage_Skill_Barb_Upheaval",
+      "text": "Chance for Upheaval to Deal Double Damage"
+     },
+     {
+      "family": "Hit_Twice_Skill_Barb_DoubleSwing",
+      "text": "Chance for Double Swing to Hit Twice"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Barb_Weapon_DustDevils",
+    "manual": "Wasteland Augments",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Projectiles_Skill_Barb_DustDevil",
+      "text": "Dust Devil Fires Additional Projectiles"
+     },
+     {
+      "family": "Projectiles_Skill_Barb_Earthquake",
+      "text": "Earthquake Fires Additional Projectiles"
+     },
+     {
+      "family": "Duration_Skill_Barb_Earthquake",
+      "text": "Earthquake Duration"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Barb_Weapon_Vehement",
+    "manual": "Vehement Augments",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "PassiveRankBonus_Barb_13_Warpath",
+      "text": "Ranks to Warpath"
+     },
+     {
+      "family": "PassiveRankBonus_Barb_11_Belligerence",
+      "text": "Ranks to Belligerence"
+     },
+     {
+      "family": "PassiveRankBonus_Barb_10_Wallop",
+      "text": "Ranks to Wallop"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Barb_Weapon_Weapon",
+    "manual": "Weapon Augments",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Double_Damage_Skill_Barb_MightyThrow",
+      "text": "Chance for Mighty Throw to Deal Double Damage"
+     },
+     {
+      "family": "Double_Damage_Skill_Barb_SteelGrasp",
+      "text": "Chance for Steel Grasp to Deal Double Damage"
+     },
+     {
+      "family": "Double_Damage_Skill_Barb_DeathBlow",
+      "text": "Chance for Death Blow to Deal Double Damage"
+     },
+     {
+      "family": "Hit_Twice_Skill_Barb_IronMaelstrom",
+      "text": "Chance for Iron Maelstrom to Hit Twice"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Defensive_Resistance",
+    "manual": "Natural Resistance",
+    "category": "Defensive",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Pants",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_Resistance_Single_Fire",
+      "text": "Fire Resistance"
+     },
+     {
+      "family": "Generic_Resistance_Single_Lightning",
+      "text": "Lightning Resistance"
+     },
+     {
+      "family": "Generic_Resistance_Single_Cold",
+      "text": "Cold Resistance"
+     },
+     {
+      "family": "Generic_Resistance_Single_Poison",
+      "text": "Poison Resistance"
+     },
+     {
+      "family": "Generic_Resistance_Single_Shadow",
+      "text": "Shadow Resistance"
+     },
+     {
+      "family": "Generic_Resistance_Single_Physical",
+      "text": "Physical Resistance"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Defensive_Simple",
+    "manual": "Worldly Endurance",
+    "category": "Defensive",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Pants",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_LifeMax",
+      "text": "Maximum Life"
+     },
+     {
+      "family": "Generic_Armor",
+      "text": "Armor"
+     },
+     {
+      "family": "Generic_Resistance_All",
+      "text": "Resistance to All Elements"
+     },
+     {
+      "family": "Generic_ResolveStacks",
+      "text": "Resolve Stacks"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Mobility_Movement",
+    "manual": "Natural Motion",
+    "category": "Mobility",
+    "slots": [
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "MovementSpeed_Generic",
+      "text": "Movement Speed"
+     },
+     {
+      "family": "MovementSpeed_Generic_AfterEliteKill",
+      "text": "Movement Speed After Elite Kill"
+     },
+     {
+      "family": "CDR_Tag_Generic_Mobility",
+      "text": "Mobility Cooldown Reduction"
+     },
+     {
+      "family": "Generic_Evade_CDR",
+      "text": "Evade Cooldown Reduction"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Offensive_Damage_Conditional",
+    "manual": "Worldly Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "CritDamage_Generic_All",
+      "text": "Critical Strike Damage"
+     },
+     {
+      "family": "Damage_Generic_to_DoT",
+      "text": "Damage Over Time"
+     },
+     {
+      "family": "Damage_Generic_to_Vulnerable",
+      "text": "Vulnerable Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Offensive_Damage_Elemental_Day",
+    "manual": "Elemental Finesse - Day",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Generic_Type_Physical",
+      "text": "Physical Damage"
+     },
+     {
+      "family": "Damage_Generic_Type_Fire",
+      "text": "Fire Damage"
+     },
+     {
+      "family": "Damage_Generic_Type_Lightning",
+      "text": "Lightning Damage"
+     },
+     {
+      "family": "Damage_Generic_Type_Holy",
+      "text": "Holy Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Offensive_Damage_Elemental_Night",
+    "manual": "Elemental Finesse - Night",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Generic_Type_Cold",
+      "text": "Cold Damage"
+     },
+     {
+      "family": "Damage_Generic_Type_Poison",
+      "text": "Poison Damage"
+     },
+     {
+      "family": "Damage_Generic_Type_Shadow",
+      "text": "Shadow Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Offensive_Damage_Simple",
+    "manual": "Natural Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Generic_All",
+      "text": "Damage"
+     },
+     {
+      "family": "Damage_Generic_to_CCd",
+      "text": "Damage to Crowd Controlled Enemies"
+     },
+     {
+      "family": "Damage_Generic_vs_Close",
+      "text": "Damage to Close Enemies"
+     },
+     {
+      "family": "Damage_Generic_vs_Distant",
+      "text": "Damage to Distant Enemies"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Offensive_Damage_SkillTypes",
+    "manual": "Sharpened Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_DamageWhenSpendingResolve",
+      "text": "Damage when Spending Resolve"
+     },
+     {
+      "family": "Generic_Overpower_DamagePerStack",
+      "text": "Damage Per Overpower Stack"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Resource_Complex",
+    "manual": "Worldly Stability",
+    "category": "Resource",
+    "slots": [
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_ResourceGain",
+      "text": "Resource Generation"
+     },
+     {
+      "family": "Generic_Resource_Cost_Reduction",
+      "text": "Resource Cost Reduction"
+     },
+     {
+      "family": "Generic_LuckyHit_Resource",
+      "text": "Lucky Hit: Chance to Restore Primary Resource"
+     },
+     {
+      "family": "Generic_CDR",
+      "text": "Cooldown Reduction"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Utility_LuckyCC",
+    "manual": "Worldly Fortune",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Luck_Generic_All",
+      "text": "Lucky Hit Chance"
+     },
+     {
+      "family": "CC_Duration_Reduction_Generic_All",
+      "text": "Impairment Reduction"
+     },
+     {
+      "family": "Duration_Generic_CC_All",
+      "text": "Crowd Control Duration"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Utility_Toolbox",
+    "manual": "Natural Schemes",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_Thorns",
+      "text": "Thorns"
+     },
+     {
+      "family": "Generic_FortifyGain",
+      "text": "Fortify Generation"
+     },
+     {
+      "family": "Generic_BarrierGain",
+      "text": "Barrier Generation"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Weapon_APSCrit_BarbRogue",
+    "manual": "Worldly Destruction",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_AttackSpeed_BarbRogue",
+      "text": "Attack Speed"
+     },
+     {
+      "family": "Generic_CritChance_BarbRogue",
+      "text": "Critical Strike Chance"
+     },
+     {
+      "family": "Damage_Generic_LuckHit_Vulnerable_BarbRogue",
+      "text": "Lucky Hit: Chance to Make Enemies Vulnerable"
+     },
+     {
+      "family": "Damage_Generic_LuckHit_Weakened_BarbRogue",
+      "text": "Lucky Hit: Chance to Weaken"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Weapon_FlatDamageDay",
+    "manual": "Elemental Surge — Day",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Physical",
+      "text": "Lucky Hit: Chance to Deal Physical Damage"
+     },
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Fire",
+      "text": "Lucky Hit: Chance to Deal Fire Damage"
+     },
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Lightning",
+      "text": "Lucky Hit: Chance to Deal Lightning Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Weapon_FlatDamageNight",
+    "manual": "Elemental Surge — Night",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Cold",
+      "text": "Lucky Hit: Chance to Deal Cold Damage"
+     },
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Poison",
+      "text": "Lucky Hit: Chance to Deal Poison Damage"
+     },
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Shadow",
+      "text": "Lucky Hit: Chance to Deal Shadow Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Weapon_Procs",
+    "manual": "Worldly Afflictions",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_LuckyHit_Daze",
+      "text": "Lucky Hit: Chance to Daze"
+     },
+     {
+      "family": "Generic_LuckyHit_Freeze",
+      "text": "Lucky Hit: Chance to Freeze"
+     },
+     {
+      "family": "Generic_LuckyHit_Immobilize",
+      "text": "Lucky Hit: Chance to Immobilize"
+     },
+     {
+      "family": "Generic_LuckyHit_Slow",
+      "text": "Lucky Hit: Chance to Slow"
+     },
+     {
+      "family": "Generic_LuckyHit_Stun",
+      "text": "Lucky Hit: Chance to Stun"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Weapon_Procs_BarbRogue",
+    "manual": "Worldly Scourge",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_LuckyHit_Daze_BarbRogue",
+      "text": "Lucky Hit: Chance to Daze"
+     },
+     {
+      "family": "Generic_LuckyHit_Freeze_BarbRogue",
+      "text": "Lucky Hit: Chance to Freeze"
+     },
+     {
+      "family": "Generic_LuckyHit_Immobilize_BarbRogue",
+      "text": "Lucky Hit: Chance to Immobilize"
+     },
+     {
+      "family": "Generic_LuckyHit_Slow_BarbRogue",
+      "text": "Lucky Hit: Chance to Slow"
+     },
+     {
+      "family": "Generic_LuckyHit_Stun_BarbRogue",
+      "text": "Lucky Hit: Chance to Stun"
+     }
+    ]
+   }
+  ],
+  "Druid": [
+   {
+    "recipe": "Tempering_Druid_Defensive_NatureMagic",
+    "manual": "Nature Magic Wall",
+    "category": "Defensive",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Pants",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "CDR_Skill_Druid_CycloneArmor",
+      "text": "Cyclone Armor Cooldown Reduction"
+     },
+     {
+      "family": "CDR_Skill_Druid_EarthenBulwark",
+      "text": "Earthen Bulwark Cooldown Reduction"
+     },
+     {
+      "family": "Duration_Skill_Druid_EarthenBulwark",
+      "text": "Earthen Bulwark Duration"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Druid_Defensive_Shapeshifting",
+    "manual": "Shapeshifting Endurance",
+    "category": "Defensive",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Pants",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "CDR_Skill_Druid_BloodHowl",
+      "text": "Blood Howl Cooldown Reduction"
+     },
+     {
+      "family": "CDR_Skill_Druid_DebilitatingRoar",
+      "text": "Debilitating Roar Cooldown Reduction"
+     },
+     {
+      "family": "Duration_Skill_Druid_DebilitatingRoar",
+      "text": "Debilitating Roar Duration"
+     },
+     {
+      "family": "PassiveRankBonus_Druid_Shapeshifting_T3_N2_NaturesResolve",
+      "text": "Ranks to Natures Resolve"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Druid_Mobility_Simple",
+    "manual": "Druid Motion",
+    "category": "Mobility",
+    "slots": [
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "CDR_Skill_Druid_Trample",
+      "text": "Trample Cooldown Reduction"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Druid_Offensive_Companions",
+    "manual": "Companion Augments",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Double_Damage_Skill_Druid_Wolves",
+      "text": "Chance for Wolves to Deal Double Damage"
+     },
+     {
+      "family": "Double_Damage_Skill_Druid_PoisonCreeper",
+      "text": "Chance for Poison Creeper to Deal Double Damage"
+     },
+     {
+      "family": "Double_Damage_Skill_Druid_Ravens",
+      "text": "Chance for Ravens to Deal Double Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Druid_Offensive_Earth",
+    "manual": "Druid Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Druid_Tag_Earth",
+      "text": "Earth Damage"
+     },
+     {
+      "family": "Damage_Druid_Tag_Versatile",
+      "text": "Versatile Damage"
+     },
+     {
+      "family": "Damage_Druid_Tag_Storm",
+      "text": "Storm Damage"
+     },
+     {
+      "family": "Damage_Druid_Tag_Companion",
+      "text": "Companion Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Druid_Offensive_Shapeshifting",
+    "manual": "Shapeshifting Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Druid_Tag_Human",
+      "text": "Human Damage"
+     },
+     {
+      "family": "Damage_Druid_Tag_Werebear",
+      "text": "Werebear Damage"
+     },
+     {
+      "family": "Damage_Druid_Tag_Werewolf",
+      "text": "Werewolf Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Druid_Offensive_Storm",
+    "manual": "Storm Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Druid_Tag_Storm",
+      "text": "Storm Damage"
+     },
+     {
+      "family": "CritChance_Druid_Tag_Storm",
+      "text": "Storm Critical Strike Chance"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Druid_Offensive_Werewolf",
+    "manual": "Werewolf Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "AttackSpeed_Druid_Tag_Wolf",
+      "text": "Wolf Attack Speed"
+     },
+     {
+      "family": "CritChance_Druid_Tag_Wolf",
+      "text": "Wolf Critical Strike Chance"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Druid_Resource_CDR",
+    "manual": "Wrath Efficiency",
+    "category": "Resource",
+    "slots": [
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "CDR_Skill_Druid_Hurricane",
+      "text": "Hurricane Cooldown Reduction"
+     },
+     {
+      "family": "CDR_Skill_Druid_Boulder",
+      "text": "Boulder Cooldown Reduction"
+     },
+     {
+      "family": "CDR_Skill_Druid_Rabies",
+      "text": "Rabies Cooldown Reduction"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Druid_Resource_CDRCompanions",
+    "manual": "Companion Efficiency",
+    "category": "Resource",
+    "slots": [
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "CDR_Tag_Druid_Companions",
+      "text": "Companions Cooldown Reduction"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Druid_Resource_CDRUltimate",
+    "manual": "Ultimate Efficiency — Druid",
+    "category": "Resource",
+    "slots": [
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "CDR_Skill_Druid_Petrify",
+      "text": "Petrify Cooldown Reduction"
+     },
+     {
+      "family": "CDR_Skill_Druid_Cataclysm",
+      "text": "Cataclysm Cooldown Reduction"
+     },
+     {
+      "family": "CDR_Skill_Druid_Lacerate",
+      "text": "Lacerate Cooldown Reduction"
+     },
+     {
+      "family": "CDR_Skill_Druid_GrizzlyRage",
+      "text": "Grizzly Rage Cooldown Reduction"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Druid_Resource_Resource",
+    "manual": "Druid Invigoration",
+    "category": "Resource",
+    "slots": [
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Resource_After_Tag_Druid_Wrath",
+      "text": "Casting Wrath Skills Restores + Primary Resource"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Druid_Utility_Bear",
+    "manual": "Werebear Innovation",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Size_Skill_Druid_Pulverize",
+      "text": "Pulverize Size"
+     },
+     {
+      "family": "Size_Skill_Druid_Maul",
+      "text": "Maul Size"
+     },
+     {
+      "family": "Duration_Skill_Druid_Petrify",
+      "text": "Petrify Duration"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Druid_Utility_Companions",
+    "manual": "Companion Innovation",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "AttackSpeed_Druid_Skill_Wolves",
+      "text": "Wolves Attack Speed"
+     },
+     {
+      "family": "AttackSpeed_Druid_Skill_Ravens",
+      "text": "Ravens Attack Speed"
+     },
+     {
+      "family": "Duration_Skill_Druid_PoisonCreeper",
+      "text": "Poison Creeper Duration"
+     },
+     {
+      "family": "Size_Skill_Druid_Ravens",
+      "text": "Ravens Size"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Druid_Utility_NatureMagic",
+    "manual": "Nature Magic Innovation",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Size_Skill_Druid_Hurricane",
+      "text": "Hurricane Size"
+     },
+     {
+      "family": "Duration_Skill_Druid_Hurricane",
+      "text": "Hurricane Duration"
+     },
+     {
+      "family": "Size_Skill_Druid_CycloneArmor",
+      "text": "Cyclone Armor Size"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Druid_Weapon_Bear",
+    "manual": "Werebear Augments",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Hit_Twice_Skill_Druid_Maul",
+      "text": "Chance for Maul to Hit Twice"
+     },
+     {
+      "family": "Hit_Twice_Skill_Druid_Pulverize",
+      "text": "Chance for Pulverize to Hit Twice"
+     },
+     {
+      "family": "Double_Damage_Skill_Druid_Trample",
+      "text": "Chance for Trample to Deal Double Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Druid_Weapon_Earth",
+    "manual": "Earth Augments",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Projectiles_Skill_Druid_EarthSpike",
+      "text": "Earth Spike Fires Additional Projectiles"
+     },
+     {
+      "family": "Projectiles_Skill_Druid_Landslide",
+      "text": "Landslide Fires Additional Projectiles"
+     },
+     {
+      "family": "Projectiles_Skill_Druid_Boulder",
+      "text": "Boulder Fires Additional Projectiles"
+     },
+     {
+      "family": "Projectiles_Skill_Druid_StoneBurst",
+      "text": "Stone Burst Fires Additional Projectiles"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Druid_Weapon_Lightning",
+    "manual": "Lightning Augments",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Hit_Twice_Skill_Druid_Stormstrike",
+      "text": "Chance for Stormstrike to Hit Twice"
+     },
+     {
+      "family": "Double_Damage_Skill_Druid_LightningStorm",
+      "text": "Chance for Lightning Storm to Deal Double Damage"
+     },
+     {
+      "family": "Double_Damage_Skill_Druid_Cataclysm",
+      "text": "Chance for Cataclysm to Deal Double Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Druid_Weapon_Storm",
+    "manual": "Storm Augments",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Projectiles_Skill_Druid_WindShear",
+      "text": "Wind Shear Fires Additional Projectiles"
+     },
+     {
+      "family": "Projectiles_Skill_Druid_Tornado",
+      "text": "Tornado Fires Additional Projectiles"
+     },
+     {
+      "family": "Double_Damage_Skill_Druid_Hurricane",
+      "text": "Chance for Hurricane to Deal Double Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Druid_Weapon_Wolf",
+    "manual": "Werewolf Augments",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Hit_Twice_Skill_Druid_Shred",
+      "text": "Chance for Shred to Hit Twice"
+     },
+     {
+      "family": "Duration_Skill_Druid_Rabies",
+      "text": "Rabies Duration"
+     },
+     {
+      "family": "Duration_Skill_Druid_Lacerate",
+      "text": "Lacerate Duration"
+     },
+     {
+      "family": "Double_Damage_Skill_Druid_Claw",
+      "text": "Chance for Claw to Deal Double Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Defensive_Resistance",
+    "manual": "Natural Resistance",
+    "category": "Defensive",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Pants",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_Resistance_Single_Fire",
+      "text": "Fire Resistance"
+     },
+     {
+      "family": "Generic_Resistance_Single_Lightning",
+      "text": "Lightning Resistance"
+     },
+     {
+      "family": "Generic_Resistance_Single_Cold",
+      "text": "Cold Resistance"
+     },
+     {
+      "family": "Generic_Resistance_Single_Poison",
+      "text": "Poison Resistance"
+     },
+     {
+      "family": "Generic_Resistance_Single_Shadow",
+      "text": "Shadow Resistance"
+     },
+     {
+      "family": "Generic_Resistance_Single_Physical",
+      "text": "Physical Resistance"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Defensive_Simple",
+    "manual": "Worldly Endurance",
+    "category": "Defensive",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Pants",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_LifeMax",
+      "text": "Maximum Life"
+     },
+     {
+      "family": "Generic_Armor",
+      "text": "Armor"
+     },
+     {
+      "family": "Generic_Resistance_All",
+      "text": "Resistance to All Elements"
+     },
+     {
+      "family": "Generic_ResolveStacks",
+      "text": "Resolve Stacks"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Mobility_Movement",
+    "manual": "Natural Motion",
+    "category": "Mobility",
+    "slots": [
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "MovementSpeed_Generic",
+      "text": "Movement Speed"
+     },
+     {
+      "family": "MovementSpeed_Generic_AfterEliteKill",
+      "text": "Movement Speed After Elite Kill"
+     },
+     {
+      "family": "CDR_Tag_Generic_Mobility",
+      "text": "Mobility Cooldown Reduction"
+     },
+     {
+      "family": "Generic_Evade_CDR",
+      "text": "Evade Cooldown Reduction"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Offensive_Damage_Conditional",
+    "manual": "Worldly Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "CritDamage_Generic_All",
+      "text": "Critical Strike Damage"
+     },
+     {
+      "family": "Damage_Generic_to_DoT",
+      "text": "Damage Over Time"
+     },
+     {
+      "family": "Damage_Generic_to_Vulnerable",
+      "text": "Vulnerable Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Offensive_Damage_Elemental_Day",
+    "manual": "Elemental Finesse - Day",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Generic_Type_Physical",
+      "text": "Physical Damage"
+     },
+     {
+      "family": "Damage_Generic_Type_Fire",
+      "text": "Fire Damage"
+     },
+     {
+      "family": "Damage_Generic_Type_Lightning",
+      "text": "Lightning Damage"
+     },
+     {
+      "family": "Damage_Generic_Type_Holy",
+      "text": "Holy Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Offensive_Damage_Elemental_Night",
+    "manual": "Elemental Finesse - Night",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Generic_Type_Cold",
+      "text": "Cold Damage"
+     },
+     {
+      "family": "Damage_Generic_Type_Poison",
+      "text": "Poison Damage"
+     },
+     {
+      "family": "Damage_Generic_Type_Shadow",
+      "text": "Shadow Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Offensive_Damage_Simple",
+    "manual": "Natural Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Generic_All",
+      "text": "Damage"
+     },
+     {
+      "family": "Damage_Generic_to_CCd",
+      "text": "Damage to Crowd Controlled Enemies"
+     },
+     {
+      "family": "Damage_Generic_vs_Close",
+      "text": "Damage to Close Enemies"
+     },
+     {
+      "family": "Damage_Generic_vs_Distant",
+      "text": "Damage to Distant Enemies"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Offensive_Damage_SkillTypes",
+    "manual": "Sharpened Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_DamageWhenSpendingResolve",
+      "text": "Damage when Spending Resolve"
+     },
+     {
+      "family": "Generic_Overpower_DamagePerStack",
+      "text": "Damage Per Overpower Stack"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Resource_Complex",
+    "manual": "Worldly Stability",
+    "category": "Resource",
+    "slots": [
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_ResourceGain",
+      "text": "Resource Generation"
+     },
+     {
+      "family": "Generic_Resource_Cost_Reduction",
+      "text": "Resource Cost Reduction"
+     },
+     {
+      "family": "Generic_LuckyHit_Resource",
+      "text": "Lucky Hit: Chance to Restore Primary Resource"
+     },
+     {
+      "family": "Generic_CDR",
+      "text": "Cooldown Reduction"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Utility_LuckyCC",
+    "manual": "Worldly Fortune",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Luck_Generic_All",
+      "text": "Lucky Hit Chance"
+     },
+     {
+      "family": "CC_Duration_Reduction_Generic_All",
+      "text": "Impairment Reduction"
+     },
+     {
+      "family": "Duration_Generic_CC_All",
+      "text": "Crowd Control Duration"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Utility_Toolbox",
+    "manual": "Natural Schemes",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_Thorns",
+      "text": "Thorns"
+     },
+     {
+      "family": "Generic_FortifyGain",
+      "text": "Fortify Generation"
+     },
+     {
+      "family": "Generic_BarrierGain",
+      "text": "Barrier Generation"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Weapon_APSCrit",
+    "manual": "Worldly Destruction",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_AttackSpeed",
+      "text": "Attack Speed"
+     },
+     {
+      "family": "Generic_CritChance",
+      "text": "Critical Strike Chance"
+     },
+     {
+      "family": "Damage_Generic_LuckHit_Vulnerable",
+      "text": "Lucky Hit: Chance to Make Enemies Vulnerable"
+     },
+     {
+      "family": "Damage_Generic_LuckHit_Weakened",
+      "text": "Lucky Hit: Chance to Weaken"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Weapon_FlatDamageDay",
+    "manual": "Elemental Surge — Day",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Physical",
+      "text": "Lucky Hit: Chance to Deal Physical Damage"
+     },
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Fire",
+      "text": "Lucky Hit: Chance to Deal Fire Damage"
+     },
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Lightning",
+      "text": "Lucky Hit: Chance to Deal Lightning Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Weapon_FlatDamageNight",
+    "manual": "Elemental Surge — Night",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Cold",
+      "text": "Lucky Hit: Chance to Deal Cold Damage"
+     },
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Poison",
+      "text": "Lucky Hit: Chance to Deal Poison Damage"
+     },
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Shadow",
+      "text": "Lucky Hit: Chance to Deal Shadow Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Weapon_Procs",
+    "manual": "Worldly Afflictions",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_LuckyHit_Daze",
+      "text": "Lucky Hit: Chance to Daze"
+     },
+     {
+      "family": "Generic_LuckyHit_Freeze",
+      "text": "Lucky Hit: Chance to Freeze"
+     },
+     {
+      "family": "Generic_LuckyHit_Immobilize",
+      "text": "Lucky Hit: Chance to Immobilize"
+     },
+     {
+      "family": "Generic_LuckyHit_Slow",
+      "text": "Lucky Hit: Chance to Slow"
+     },
+     {
+      "family": "Generic_LuckyHit_Stun",
+      "text": "Lucky Hit: Chance to Stun"
+     }
+    ]
+   }
+  ],
+  "Necromancer": [
+   {
+    "recipe": "Tempering_Generic_Defensive_Resistance",
+    "manual": "Natural Resistance",
+    "category": "Defensive",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Pants",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_Resistance_Single_Fire",
+      "text": "Fire Resistance"
+     },
+     {
+      "family": "Generic_Resistance_Single_Lightning",
+      "text": "Lightning Resistance"
+     },
+     {
+      "family": "Generic_Resistance_Single_Cold",
+      "text": "Cold Resistance"
+     },
+     {
+      "family": "Generic_Resistance_Single_Poison",
+      "text": "Poison Resistance"
+     },
+     {
+      "family": "Generic_Resistance_Single_Shadow",
+      "text": "Shadow Resistance"
+     },
+     {
+      "family": "Generic_Resistance_Single_Physical",
+      "text": "Physical Resistance"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Defensive_Simple",
+    "manual": "Worldly Endurance",
+    "category": "Defensive",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Pants",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_LifeMax",
+      "text": "Maximum Life"
+     },
+     {
+      "family": "Generic_Armor",
+      "text": "Armor"
+     },
+     {
+      "family": "Generic_Resistance_All",
+      "text": "Resistance to All Elements"
+     },
+     {
+      "family": "Generic_ResolveStacks",
+      "text": "Resolve Stacks"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Mobility_Movement",
+    "manual": "Natural Motion",
+    "category": "Mobility",
+    "slots": [
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "MovementSpeed_Generic",
+      "text": "Movement Speed"
+     },
+     {
+      "family": "MovementSpeed_Generic_AfterEliteKill",
+      "text": "Movement Speed After Elite Kill"
+     },
+     {
+      "family": "CDR_Tag_Generic_Mobility",
+      "text": "Mobility Cooldown Reduction"
+     },
+     {
+      "family": "Generic_Evade_CDR",
+      "text": "Evade Cooldown Reduction"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Offensive_Damage_Conditional",
+    "manual": "Worldly Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "CritDamage_Generic_All",
+      "text": "Critical Strike Damage"
+     },
+     {
+      "family": "Damage_Generic_to_DoT",
+      "text": "Damage Over Time"
+     },
+     {
+      "family": "Damage_Generic_to_Vulnerable",
+      "text": "Vulnerable Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Offensive_Damage_Elemental_Day",
+    "manual": "Elemental Finesse - Day",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Generic_Type_Physical",
+      "text": "Physical Damage"
+     },
+     {
+      "family": "Damage_Generic_Type_Fire",
+      "text": "Fire Damage"
+     },
+     {
+      "family": "Damage_Generic_Type_Lightning",
+      "text": "Lightning Damage"
+     },
+     {
+      "family": "Damage_Generic_Type_Holy",
+      "text": "Holy Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Offensive_Damage_Elemental_Night",
+    "manual": "Elemental Finesse - Night",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Generic_Type_Cold",
+      "text": "Cold Damage"
+     },
+     {
+      "family": "Damage_Generic_Type_Poison",
+      "text": "Poison Damage"
+     },
+     {
+      "family": "Damage_Generic_Type_Shadow",
+      "text": "Shadow Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Offensive_Damage_Simple",
+    "manual": "Natural Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Generic_All",
+      "text": "Damage"
+     },
+     {
+      "family": "Damage_Generic_to_CCd",
+      "text": "Damage to Crowd Controlled Enemies"
+     },
+     {
+      "family": "Damage_Generic_vs_Close",
+      "text": "Damage to Close Enemies"
+     },
+     {
+      "family": "Damage_Generic_vs_Distant",
+      "text": "Damage to Distant Enemies"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Offensive_Damage_SkillTypes",
+    "manual": "Sharpened Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_DamageWhenSpendingResolve",
+      "text": "Damage when Spending Resolve"
+     },
+     {
+      "family": "Generic_Overpower_DamagePerStack",
+      "text": "Damage Per Overpower Stack"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Resource_Complex",
+    "manual": "Worldly Stability",
+    "category": "Resource",
+    "slots": [
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_ResourceGain",
+      "text": "Resource Generation"
+     },
+     {
+      "family": "Generic_Resource_Cost_Reduction",
+      "text": "Resource Cost Reduction"
+     },
+     {
+      "family": "Generic_LuckyHit_Resource",
+      "text": "Lucky Hit: Chance to Restore Primary Resource"
+     },
+     {
+      "family": "Generic_CDR",
+      "text": "Cooldown Reduction"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Utility_LuckyCC",
+    "manual": "Worldly Fortune",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Luck_Generic_All",
+      "text": "Lucky Hit Chance"
+     },
+     {
+      "family": "CC_Duration_Reduction_Generic_All",
+      "text": "Impairment Reduction"
+     },
+     {
+      "family": "Duration_Generic_CC_All",
+      "text": "Crowd Control Duration"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Utility_Toolbox",
+    "manual": "Natural Schemes",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_Thorns",
+      "text": "Thorns"
+     },
+     {
+      "family": "Generic_FortifyGain",
+      "text": "Fortify Generation"
+     },
+     {
+      "family": "Generic_BarrierGain",
+      "text": "Barrier Generation"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Weapon_APSCrit",
+    "manual": "Worldly Destruction",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_AttackSpeed",
+      "text": "Attack Speed"
+     },
+     {
+      "family": "Generic_CritChance",
+      "text": "Critical Strike Chance"
+     },
+     {
+      "family": "Damage_Generic_LuckHit_Vulnerable",
+      "text": "Lucky Hit: Chance to Make Enemies Vulnerable"
+     },
+     {
+      "family": "Damage_Generic_LuckHit_Weakened",
+      "text": "Lucky Hit: Chance to Weaken"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Weapon_FlatDamageDay",
+    "manual": "Elemental Surge — Day",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Physical",
+      "text": "Lucky Hit: Chance to Deal Physical Damage"
+     },
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Fire",
+      "text": "Lucky Hit: Chance to Deal Fire Damage"
+     },
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Lightning",
+      "text": "Lucky Hit: Chance to Deal Lightning Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Weapon_FlatDamageNight",
+    "manual": "Elemental Surge — Night",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Cold",
+      "text": "Lucky Hit: Chance to Deal Cold Damage"
+     },
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Poison",
+      "text": "Lucky Hit: Chance to Deal Poison Damage"
+     },
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Shadow",
+      "text": "Lucky Hit: Chance to Deal Shadow Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Weapon_Procs",
+    "manual": "Worldly Afflictions",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_LuckyHit_Daze",
+      "text": "Lucky Hit: Chance to Daze"
+     },
+     {
+      "family": "Generic_LuckyHit_Freeze",
+      "text": "Lucky Hit: Chance to Freeze"
+     },
+     {
+      "family": "Generic_LuckyHit_Immobilize",
+      "text": "Lucky Hit: Chance to Immobilize"
+     },
+     {
+      "family": "Generic_LuckyHit_Slow",
+      "text": "Lucky Hit: Chance to Slow"
+     },
+     {
+      "family": "Generic_LuckyHit_Stun",
+      "text": "Lucky Hit: Chance to Stun"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Necro_Defensive_Blood",
+    "manual": "Blood Endurance",
+    "category": "Defensive",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Pants",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Special_Skill_Necro_Hemorrhage_BloodOrbChance",
+      "text": "Hemorrhage Blood Orb Chance"
+     },
+     {
+      "family": "Healing_Necro_FromBloodOrb",
+      "text": "Blood Orb Healing"
+     },
+     {
+      "family": "Duration_Skill_Necro_BloodMist",
+      "text": "Blood Mist Duration"
+     },
+     {
+      "family": "CDR_Skill_Necro_BloodMist",
+      "text": "Blood Mist Cooldown Reduction"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Necro_Defensive_Shadow",
+    "manual": "Profane Cage",
+    "category": "Defensive",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Pants",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Special_Skill_Necro_Blight_SlowAmountPotency",
+      "text": "Blight Slow Amount Potency Effect"
+     },
+     {
+      "family": "Duration_Skill_Necro_CorpseTendrils",
+      "text": "Corpse Tendrils Duration"
+     },
+     {
+      "family": "PassiveRankBonus_Necro_Caster_T1_N2_CripplingDarkness",
+      "text": "Ranks to Crippling Darkness"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Necro_Defensive_Toolbox",
+    "manual": "Necromancer Wall",
+    "category": "Defensive",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Pants",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "DamageReduction_Necro_Pet",
+      "text": "Damage Reduction for Your Summons"
+     },
+     {
+      "family": "Fortify_Necro_Pet",
+      "text": "Chance For Minion Attacks to Fortify You for 3% Maximum Life"
+     },
+     {
+      "family": "Pet_Necro_InheritThorns",
+      "text": "Minions Inherit + of Your Thorns"
+     },
+     {
+      "family": "Defensive_Block_Chance_Paladin",
+      "text": "Block Chance"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Necro_Mobility_Simple",
+    "manual": "Necromancer Motion",
+    "category": "Mobility",
+    "slots": [
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "MovementSpeed_Necro_Skill_BloodMist",
+      "text": "Blood Mist Movement Speed"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Necro_Offensive_Army",
+    "manual": "Minion Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Necro_Tag_Summoning",
+      "text": "Summoning Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Necro_Offensive_Blood",
+    "manual": "Blood Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "AttackSpeed_Necro_Tag_Blood",
+      "text": "Blood Attack Speed"
+     },
+     {
+      "family": "Damage_Necro_Tag_Blood",
+      "text": "Blood Damage"
+     },
+     {
+      "family": "OverpowerDamage_Necro_Tag_Blood",
+      "text": "Overpower Damage Tag Blood"
+     },
+     {
+      "family": "Damage_Generic_WhileFortified",
+      "text": "Damage while Fortified"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Necro_Offensive_Bone",
+    "manual": "Bone Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Necro_Tag_Bone",
+      "text": "Bone Damage"
+     },
+     {
+      "family": "CritChance_Necro_Tag_Bone",
+      "text": "Bone Critical Strike Chance"
+     },
+     {
+      "family": "CritDamage_Necro_Tag_Bone",
+      "text": "Bone Critical Strike Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Necro_Offensive_Shadow",
+    "manual": "Shadow Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Necro_Tag_Macabre",
+      "text": "Macabre Damage"
+     },
+     {
+      "family": "Damage_Necro_Tag_Darkness",
+      "text": "Darkness Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Necro_Offensive_Toolbox",
+    "manual": "Profane Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Necro_Tag_Blood",
+      "text": "Blood Damage"
+     },
+     {
+      "family": "Damage_Necro_Tag_Bone",
+      "text": "Bone Damage"
+     },
+     {
+      "family": "Damage_Necro_Tag_Summoning",
+      "text": "Summoning Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Necro_Resource_CDR",
+    "manual": "Necromancer Efficiency",
+    "category": "Resource",
+    "slots": [
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "CDR_Tag_Generic_Ultimate",
+      "text": "Ultimate Cooldown Reduction"
+     },
+     {
+      "family": "Resource_WithWeapon_Necro_TwoHand",
+      "text": "Resource With Weapon Two Hand"
+     },
+     {
+      "family": "Resource_WithWeapon_Necro_Shield",
+      "text": "Resource With Weapon Shield"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Necro_Resource_GainActive",
+    "manual": "Necromancer Invigoration",
+    "category": "Resource",
+    "slots": [
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Resource_After_Tag_Necro_Macabre",
+      "text": "Casting Macabre Skills Restores + Primary Resource"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Necro_Resource_GainPassive",
+    "manual": "Weapon Attunement — Necromancer",
+    "category": "Resource",
+    "slots": [
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Resource_Gain_Generic_Tag_Basics",
+      "text": "Basics Resource Generation"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Necro_Utility_Blood",
+    "manual": "Blood Innovation",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Size_Skill_Necro_BloodSurge",
+      "text": "Blood Surge Size"
+     },
+     {
+      "family": "Size_Skill_Necro_Hemorrhage",
+      "text": "Hemorrhage Size"
+     },
+     {
+      "family": "Duration_Skill_Necro_BloodLance",
+      "text": "Blood Lance Duration"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Necro_Utility_Bone",
+    "manual": "Bone Innovation",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Duration_Skill_Necro_BoneStorm",
+      "text": "Bone Storm Duration"
+     },
+     {
+      "family": "Size_Skill_Necro_BoneSpirit",
+      "text": "Bone Spirit Size"
+     },
+     {
+      "family": "Duration_Skill_Necro_BonePrison",
+      "text": "Bone Prison Duration"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Necro_Utility_CurseCorpse",
+    "manual": "Profane Innovation",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Duration_Tag_Necro_Curse",
+      "text": "Curse Duration"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Necro_Utility_Decay",
+    "manual": "Decay Innovation",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Size_Skill_Necro_Blight",
+      "text": "Blight Size"
+     },
+     {
+      "family": "Size_Skill_Necro_Decompose",
+      "text": "Decompose Size"
+     },
+     {
+      "family": "Duration_Skill_X1_Necromancer_Ultimate",
+      "text": "Ultimate Duration"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Necro_Utility_Execution",
+    "manual": "Execution Innovation",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Size_Skill_Necro_Sever",
+      "text": "Sever Size"
+     },
+     {
+      "family": "Duration_Skill_Necro_Reap",
+      "text": "Reap Duration"
+     },
+     {
+      "family": "Duration_Skill_Necro_SkeletonPriest",
+      "text": "Skeleton Priest Duration"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Necro_Utility_ThornsMinions",
+    "manual": "Thorn Army",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_Thorns_WhileFortified",
+      "text": "Thorns while Fortified"
+     },
+     {
+      "family": "Pet_Necro_InheritThorns",
+      "text": "Minions Inherit + of Your Thorns"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Necro_Weapon_Army",
+    "manual": "Minion Augments",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Double_Damage_Skill_Necro_ArmyOfTheDead",
+      "text": "Chance for Army of The Dead to Deal Double Damage"
+     },
+     {
+      "family": "Projectiles_Skill_Necro_SkeletonMage",
+      "text": "Skeleton Mage Fires Additional Projectiles"
+     },
+     {
+      "family": "Hit_Twice_Skill_Necro_SkeletonWarriors",
+      "text": "Chance for Skeleton Warriors to Hit Twice"
+     },
+     {
+      "family": "Hit_Twice_Skill_Necro_Golem",
+      "text": "Chance for Golem to Hit Twice"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Necro_Weapon_Blood",
+    "manual": "Blood Augments",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Double_Damage_Skill_Necro_BloodSurge",
+      "text": "Chance for Blood Surge to Deal Double Damage"
+     },
+     {
+      "family": "Double_Damage_Skill_Necro_BloodLance",
+      "text": "Chance for Blood Lance to Deal Double Damage"
+     },
+     {
+      "family": "Hit_Twice_Skill_Necro_Hemorrhage",
+      "text": "Chance for Hemorrhage to Hit Twice"
+     },
+     {
+      "family": "Double_Damage_Skill_Necro_BloodWave",
+      "text": "Chance for Blood Wave to Deal Double Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Necro_Weapon_Bone",
+    "manual": "Bone Augments",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Projectiles_Skill_Necro_BoneSplinters",
+      "text": "Bone Splinters Fires Additional Projectiles"
+     },
+     {
+      "family": "Projectiles_Skill_Necro_BoneSpear",
+      "text": "Bone Spear Fires Additional Projectiles"
+     },
+     {
+      "family": "Double_Damage_Skill_Necro_BoneSpirit",
+      "text": "Chance for Bone Spirit to Deal Double Damage"
+     },
+     {
+      "family": "Double_Damage_Skill_Necro_BoneStorm",
+      "text": "Chance for Bone Storm to Deal Double Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Necro_Weapon_Dreadful",
+    "manual": "Dreadful Augments",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "PassiveRankBonus_Necromancer_Talent_Summoning_T3_N2_FueledByDeath",
+      "text": "Ranks to Fueled By Death"
+     },
+     {
+      "family": "PassiveRankBonus_Necromancer_Talent_12_Finality",
+      "text": "Ranks to Finality"
+     },
+     {
+      "family": "PassiveRankBonus_Necromancer_Talent_13_TitansFall",
+      "text": "Ranks to Titans Fall"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Necro_Weapon_Shadow",
+    "manual": "Shadow Augments — Decay",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Double_Damage_Skill_Necro_Decompose",
+      "text": "Chance for Decompose to Deal Double Damage"
+     },
+     {
+      "family": "Projectiles_Skill_Necro_Blight",
+      "text": "Blight Fires Additional Projectiles"
+     },
+     {
+      "family": "Double_Damage_Skill_Necro_Soulrift",
+      "text": "Chance for Soulrift to Deal Double Damage"
+     },
+     {
+      "family": "Double_Damage_Skill_Necro_Affliction",
+      "text": "Chance for Affliction to Deal Double Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Necro_Weapon_Shadow2",
+    "manual": "Shadow Augments — Execution",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Double_Damage_Skill_Necro_Sever",
+      "text": "Chance for Sever to Deal Double Damage"
+     },
+     {
+      "family": "Hit_Twice_Skill_Necro_Reap",
+      "text": "Chance for Reap to Hit Twice"
+     },
+     {
+      "family": "Double_Damage_Skill_Necro_CorpseExplosion",
+      "text": "Chance for Corpse Explosion to Deal Double Damage"
+     }
+    ]
+   }
+  ],
+  "Paladin": [
+   {
+    "recipe": "Tempering_Generic_Defensive_Resistance",
+    "manual": "Natural Resistance",
+    "category": "Defensive",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Pants",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_Resistance_Single_Fire",
+      "text": "Fire Resistance"
+     },
+     {
+      "family": "Generic_Resistance_Single_Lightning",
+      "text": "Lightning Resistance"
+     },
+     {
+      "family": "Generic_Resistance_Single_Cold",
+      "text": "Cold Resistance"
+     },
+     {
+      "family": "Generic_Resistance_Single_Poison",
+      "text": "Poison Resistance"
+     },
+     {
+      "family": "Generic_Resistance_Single_Shadow",
+      "text": "Shadow Resistance"
+     },
+     {
+      "family": "Generic_Resistance_Single_Physical",
+      "text": "Physical Resistance"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Defensive_Simple",
+    "manual": "Worldly Endurance",
+    "category": "Defensive",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Pants",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_LifeMax",
+      "text": "Maximum Life"
+     },
+     {
+      "family": "Generic_Armor",
+      "text": "Armor"
+     },
+     {
+      "family": "Generic_Resistance_All",
+      "text": "Resistance to All Elements"
+     },
+     {
+      "family": "Generic_ResolveStacks",
+      "text": "Resolve Stacks"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Mobility_Movement",
+    "manual": "Natural Motion",
+    "category": "Mobility",
+    "slots": [
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "MovementSpeed_Generic",
+      "text": "Movement Speed"
+     },
+     {
+      "family": "MovementSpeed_Generic_AfterEliteKill",
+      "text": "Movement Speed After Elite Kill"
+     },
+     {
+      "family": "CDR_Tag_Generic_Mobility",
+      "text": "Mobility Cooldown Reduction"
+     },
+     {
+      "family": "Generic_Evade_CDR",
+      "text": "Evade Cooldown Reduction"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Offensive_Damage_Conditional",
+    "manual": "Worldly Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "CritDamage_Generic_All",
+      "text": "Critical Strike Damage"
+     },
+     {
+      "family": "Damage_Generic_to_DoT",
+      "text": "Damage Over Time"
+     },
+     {
+      "family": "Damage_Generic_to_Vulnerable",
+      "text": "Vulnerable Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Offensive_Damage_Elemental_Day",
+    "manual": "Elemental Finesse - Day",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Generic_Type_Physical",
+      "text": "Physical Damage"
+     },
+     {
+      "family": "Damage_Generic_Type_Fire",
+      "text": "Fire Damage"
+     },
+     {
+      "family": "Damage_Generic_Type_Lightning",
+      "text": "Lightning Damage"
+     },
+     {
+      "family": "Damage_Generic_Type_Holy",
+      "text": "Holy Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Offensive_Damage_Elemental_Night",
+    "manual": "Elemental Finesse - Night",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Generic_Type_Cold",
+      "text": "Cold Damage"
+     },
+     {
+      "family": "Damage_Generic_Type_Poison",
+      "text": "Poison Damage"
+     },
+     {
+      "family": "Damage_Generic_Type_Shadow",
+      "text": "Shadow Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Offensive_Damage_Simple",
+    "manual": "Natural Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Generic_All",
+      "text": "Damage"
+     },
+     {
+      "family": "Damage_Generic_to_CCd",
+      "text": "Damage to Crowd Controlled Enemies"
+     },
+     {
+      "family": "Damage_Generic_vs_Close",
+      "text": "Damage to Close Enemies"
+     },
+     {
+      "family": "Damage_Generic_vs_Distant",
+      "text": "Damage to Distant Enemies"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Offensive_Damage_SkillTypes",
+    "manual": "Sharpened Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_DamageWhenSpendingResolve",
+      "text": "Damage when Spending Resolve"
+     },
+     {
+      "family": "Generic_Overpower_DamagePerStack",
+      "text": "Damage Per Overpower Stack"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Resource_Complex",
+    "manual": "Worldly Stability",
+    "category": "Resource",
+    "slots": [
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_ResourceGain",
+      "text": "Resource Generation"
+     },
+     {
+      "family": "Generic_Resource_Cost_Reduction",
+      "text": "Resource Cost Reduction"
+     },
+     {
+      "family": "Generic_LuckyHit_Resource",
+      "text": "Lucky Hit: Chance to Restore Primary Resource"
+     },
+     {
+      "family": "Generic_CDR",
+      "text": "Cooldown Reduction"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Utility_LuckyCC",
+    "manual": "Worldly Fortune",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Luck_Generic_All",
+      "text": "Lucky Hit Chance"
+     },
+     {
+      "family": "CC_Duration_Reduction_Generic_All",
+      "text": "Impairment Reduction"
+     },
+     {
+      "family": "Duration_Generic_CC_All",
+      "text": "Crowd Control Duration"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Utility_Toolbox",
+    "manual": "Natural Schemes",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_Thorns",
+      "text": "Thorns"
+     },
+     {
+      "family": "Generic_FortifyGain",
+      "text": "Fortify Generation"
+     },
+     {
+      "family": "Generic_BarrierGain",
+      "text": "Barrier Generation"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Weapon_APSCrit",
+    "manual": "Worldly Destruction",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_AttackSpeed",
+      "text": "Attack Speed"
+     },
+     {
+      "family": "Generic_CritChance",
+      "text": "Critical Strike Chance"
+     },
+     {
+      "family": "Damage_Generic_LuckHit_Vulnerable",
+      "text": "Lucky Hit: Chance to Make Enemies Vulnerable"
+     },
+     {
+      "family": "Damage_Generic_LuckHit_Weakened",
+      "text": "Lucky Hit: Chance to Weaken"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Weapon_FlatDamageDay",
+    "manual": "Elemental Surge — Day",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Physical",
+      "text": "Lucky Hit: Chance to Deal Physical Damage"
+     },
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Fire",
+      "text": "Lucky Hit: Chance to Deal Fire Damage"
+     },
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Lightning",
+      "text": "Lucky Hit: Chance to Deal Lightning Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Weapon_FlatDamageNight",
+    "manual": "Elemental Surge — Night",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Cold",
+      "text": "Lucky Hit: Chance to Deal Cold Damage"
+     },
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Poison",
+      "text": "Lucky Hit: Chance to Deal Poison Damage"
+     },
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Shadow",
+      "text": "Lucky Hit: Chance to Deal Shadow Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Weapon_Procs",
+    "manual": "Worldly Afflictions",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_LuckyHit_Daze",
+      "text": "Lucky Hit: Chance to Daze"
+     },
+     {
+      "family": "Generic_LuckyHit_Freeze",
+      "text": "Lucky Hit: Chance to Freeze"
+     },
+     {
+      "family": "Generic_LuckyHit_Immobilize",
+      "text": "Lucky Hit: Chance to Immobilize"
+     },
+     {
+      "family": "Generic_LuckyHit_Slow",
+      "text": "Lucky Hit: Chance to Slow"
+     },
+     {
+      "family": "Generic_LuckyHit_Stun",
+      "text": "Lucky Hit: Chance to Stun"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Paladin_Defensive_Guard",
+    "manual": "Paladin Guard",
+    "category": "Defensive",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Pants",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Defensive_CDR_Paladin_Aegis",
+      "text": "Defensive CDR Aegis"
+     },
+     {
+      "family": "Defensive_Block_Chance_Paladin",
+      "text": "Block Chance"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Paladin_Defensive_Recovery",
+    "manual": "Paladin Recovery",
+    "category": "Defensive",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Pants",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Defensive_FortifiedHealth_Generation_Paladin",
+      "text": "Fortify Generation"
+     },
+     {
+      "family": "Defensive_Skill_CDR_Paladin_Consecration",
+      "text": "CDR Consecration Cooldown Reduction"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Paladin_Defensive_Resolve",
+    "manual": "Paladin Resolve",
+    "category": "Defensive",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Pants",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Defensive_ResolveGeneration_Paladin",
+      "text": "Defensive Resolve Generation"
+     },
+     {
+      "family": "Defensive_Resolve_MaxStacks_Paladin",
+      "text": "Defensive Resolve Max Stacks"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Paladin_Defesnive_Perseverance",
+    "manual": "Paladin Perseverance",
+    "category": "Defensive",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Pants",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Defensive_Block_Chance_Paladin",
+      "text": "Block Chance"
+     },
+     {
+      "family": "Defensive_WhileArbiter_Paladin_Armor",
+      "text": "Armor in Arbiter Form"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Paladin_Mobility_Motion",
+    "manual": "Paladin Motion",
+    "category": "Mobility",
+    "slots": [
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "FallingStar_CDR",
+      "text": "Falling Star CDR"
+     },
+     {
+      "family": "ShieldCharge_CDR",
+      "text": "Shield Charge CDR"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Paladin_Offensive_Disciple",
+    "manual": "Guardian Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Tag_Paladin_Disciple",
+      "text": "Disciple Damage"
+     },
+     {
+      "family": "Offensive_Damage_Tag_Zealot_Paladin",
+      "text": "Zealot Damage"
+     },
+     {
+      "family": "Damage_WhileArbiter_Paladin",
+      "text": "Damage While Arbiter"
+     },
+     {
+      "family": "Offensive_Damage_Type_Judgement_Paladin",
+      "text": "Damage to Judged Enemies"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Paladin_Offensive_Judicator",
+    "manual": "Judicator Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Offensive_Damage_Tag_Juggernaut_Paladin",
+      "text": "Juggernaut Damage"
+     },
+     {
+      "family": "Offensive_Damage_Tag_Judicator_Paladin",
+      "text": "Judicator Damage"
+     },
+     {
+      "family": "Offensive_Damage_Tag_Justice_Paladin",
+      "text": "Justice Damage"
+     },
+     {
+      "family": "Offensive_Damage_Weakened_Zealot_Paladin",
+      "text": "Damage to Weakened Enemies"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Paladin_Offensive_Zealot",
+    "manual": "Zealot Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Offensive_CritChance_Tag_Zealot_Paladin",
+      "text": "Zealot Critical Strike Chance"
+     },
+     {
+      "family": "Offensive_CritDamage_Tag_Zealot_Paladin",
+      "text": "Zealot Critical Strike Damage"
+     },
+     {
+      "family": "Offensive_Damage_Tag_Zealot_Paladin",
+      "text": "Zealot Damage"
+     },
+     {
+      "family": "Offensive_Damage_Weakened_Zealot_Paladin",
+      "text": "Damage to Weakened Enemies"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Paladin_Resource_Disciple",
+    "manual": "Disciple Efficiency",
+    "category": "Resource",
+    "slots": [
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Resource_After_Skill_Paladin_Brandish",
+      "text": "Brandish Resource Generation"
+     },
+     {
+      "family": "Resource_After_Tag_CDR_Justice_Paladin",
+      "text": "CDR Justice Cooldown Reduction"
+     },
+     {
+      "family": "Resource_CDR_Paladin_ArbiterofJustice",
+      "text": "Resource CDR Arbiterof Justice"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Paladin_Resource_Judicator",
+    "manual": "Judicator Efficiency",
+    "category": "Resource",
+    "slots": [
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Resource_After_Skill_Paladin_HolyBolt",
+      "text": "Holy Bolt Resource Generation"
+     },
+     {
+      "family": "Resource_After_Tag_Paladin_Justice",
+      "text": "Casting Justice Skills Restores + Primary Resource"
+     },
+     {
+      "family": "Resource_CDR_Paladin_HeavensFury",
+      "text": "Resource CDR Heavens Fury"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Paladin_Resource_Juggernaut",
+    "manual": "Juggernaut Efficiency",
+    "category": "Resource",
+    "slots": [
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Resource_After_Skill_Paladin_Clash",
+      "text": "Clash Resource Generation"
+     },
+     {
+      "family": "Resource_CDR_Valor",
+      "text": "Resource CDR Valor"
+     },
+     {
+      "family": "Resource_CDR_Paladin_Fortress",
+      "text": "Resource CDR Fortress"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Paladin_Resource_Zealot",
+    "manual": "Zealot Efficiency",
+    "category": "Resource",
+    "slots": [
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Resource_After_Skill_Paladin_Advance",
+      "text": "Advance Resource Generation"
+     },
+     {
+      "family": "Resource_After_Tag_Paladin_Valor",
+      "text": "Casting Valor Skills Restores + Primary Resource"
+     },
+     {
+      "family": "Resource_CDR_Paladin_Zenith",
+      "text": "Resource CDR Zenith"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Paladin_Utility_Aura",
+    "manual": "Aura Innovation",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Special_Type_Aura_Paladin_Potency_Defiance",
+      "text": "Aura Potency Defiance Potency"
+     },
+     {
+      "family": "Special_Type_Aura_Paladin_Potency_Fanaticism",
+      "text": "Aura Potency Fanaticism Potency"
+     },
+     {
+      "family": "Special_Type_Aura_Paladin_Potency_HolyLight",
+      "text": "Aura Potency Holy Light Potency"
+     },
+     {
+      "family": "Duration_Paladin_Arbiter",
+      "text": "Duration Arbiter"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Paladin_Utility_Disciple",
+    "manual": "Disciple Innovation",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Duration_Paladin_Arbiter",
+      "text": "Duration Arbiter"
+     },
+     {
+      "family": "Size_Skill_Paladin_Condemn",
+      "text": "Condemn Size"
+     },
+     {
+      "family": "Size_Skill_Paladin_DivineLance",
+      "text": "Divine Lance Size"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Paladin_Utility_Judicator",
+    "manual": "Judicator Innovation",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Duration_Skill_Paladin_Consecration",
+      "text": "Consecration Duration"
+     },
+     {
+      "family": "Size_Skill_Paladin_SpearofHeavens",
+      "text": "Spearof Heavens Size"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Paladin_Utility_Juggernaut",
+    "manual": "Juggernaut Innovation",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Size_Skill_Paladin_ShieldBash",
+      "text": "Shield Bash Size"
+     },
+     {
+      "family": "Size_Tag_Paladin_Retribution",
+      "text": "Size Tag Retribution"
+     },
+     {
+      "family": "Skill_Paladin_Duration_Aegis",
+      "text": "Skill Duration Aegis"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Paladin_Utility_Zealot",
+    "manual": "Zealot Innovation",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Duration_Skill_Paladin_Rally",
+      "text": "Rally Duration"
+     },
+     {
+      "family": "Duration_Stun_Skill_Paladin_Zenith",
+      "text": "Duration Stun Skill Zenith"
+     },
+     {
+      "family": "Size_Skill_Paladin_Zeal",
+      "text": "Zeal Size"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Paladin_Weapon_Disciple",
+    "manual": "Disciple Augments",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Double_Damage_Skill_Paladin_Brandish",
+      "text": "Chance for Brandish to Deal Double Damage"
+     },
+     {
+      "family": "Double_Damage_Skill_Paladin_DivineLance",
+      "text": "Chance for Divine Lance to Deal Double Damage"
+     },
+     {
+      "family": "Double_Damage_Skill_Paladin_LanceDive",
+      "text": "Chance for Lance Dive to Deal Double Damage"
+     },
+     {
+      "family": "Damage_Subpower_ArbiterWings",
+      "text": "Damage Subpower Arbiter Wings"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Paladin_Weapon_Judicator",
+    "manual": "Judicator Augments",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Double_Damage_Skill_Paladin_HolyBolt",
+      "text": "Chance for Holy Bolt to Deal Double Damage"
+     },
+     {
+      "family": "Double_Damage_Skill_Paladin_BlessedHammer",
+      "text": "Chance for Blessed Hammer to Deal Double Damage"
+     },
+     {
+      "family": "Double_Damage_Skill_Paladin_BlessedShield",
+      "text": "Chance for Blessed Shield to Deal Double Damage"
+     },
+     {
+      "family": "Double_Damage_Skill_Paladin_HeavensFury",
+      "text": "Chance for Heavens Fury to Deal Double Damage"
+     },
+     {
+      "family": "DoubleDamage_Subpower_Judgement",
+      "text": "Double Damage Subpower Judgement"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Paladin_Weapon_Juggernaut",
+    "manual": "Juggernaut Augments",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Clash",
+      "text": "Damage Clash"
+     },
+     {
+      "family": "Damage_ShieldBash",
+      "text": "Damage Shield Bash"
+     },
+     {
+      "family": "Damage_ShieldCharge",
+      "text": "Damage Shield Charge"
+     },
+     {
+      "family": "Damage_Subpower_Retribution",
+      "text": "Damage Subpower Retribution"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Paladin_Weapon_Zealot",
+    "manual": "Zealot Augments",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Double_Damage_Skill_Paladin_Advance",
+      "text": "Chance for Advance to Deal Double Damage"
+     },
+     {
+      "family": "Double_Damage_Skill_Paladin_Zeal",
+      "text": "Chance for Zeal to Deal Double Damage"
+     },
+     {
+      "family": "Double_Damage_Skill_Paladin_Zenith",
+      "text": "Chance for Zenith to Deal Double Damage"
+     }
+    ]
+   }
+  ],
+  "Rogue": [
+   {
+    "recipe": "Tempering_Generic_Defensive_Resistance",
+    "manual": "Natural Resistance",
+    "category": "Defensive",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Pants",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_Resistance_Single_Fire",
+      "text": "Fire Resistance"
+     },
+     {
+      "family": "Generic_Resistance_Single_Lightning",
+      "text": "Lightning Resistance"
+     },
+     {
+      "family": "Generic_Resistance_Single_Cold",
+      "text": "Cold Resistance"
+     },
+     {
+      "family": "Generic_Resistance_Single_Poison",
+      "text": "Poison Resistance"
+     },
+     {
+      "family": "Generic_Resistance_Single_Shadow",
+      "text": "Shadow Resistance"
+     },
+     {
+      "family": "Generic_Resistance_Single_Physical",
+      "text": "Physical Resistance"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Defensive_Simple",
+    "manual": "Worldly Endurance",
+    "category": "Defensive",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Pants",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_LifeMax",
+      "text": "Maximum Life"
+     },
+     {
+      "family": "Generic_Armor",
+      "text": "Armor"
+     },
+     {
+      "family": "Generic_Resistance_All",
+      "text": "Resistance to All Elements"
+     },
+     {
+      "family": "Generic_ResolveStacks",
+      "text": "Resolve Stacks"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Mobility_Movement",
+    "manual": "Natural Motion",
+    "category": "Mobility",
+    "slots": [
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "MovementSpeed_Generic",
+      "text": "Movement Speed"
+     },
+     {
+      "family": "MovementSpeed_Generic_AfterEliteKill",
+      "text": "Movement Speed After Elite Kill"
+     },
+     {
+      "family": "CDR_Tag_Generic_Mobility",
+      "text": "Mobility Cooldown Reduction"
+     },
+     {
+      "family": "Generic_Evade_CDR",
+      "text": "Evade Cooldown Reduction"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Offensive_Damage_Conditional",
+    "manual": "Worldly Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "CritDamage_Generic_All",
+      "text": "Critical Strike Damage"
+     },
+     {
+      "family": "Damage_Generic_to_DoT",
+      "text": "Damage Over Time"
+     },
+     {
+      "family": "Damage_Generic_to_Vulnerable",
+      "text": "Vulnerable Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Offensive_Damage_Elemental_Day",
+    "manual": "Elemental Finesse - Day",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Generic_Type_Physical",
+      "text": "Physical Damage"
+     },
+     {
+      "family": "Damage_Generic_Type_Fire",
+      "text": "Fire Damage"
+     },
+     {
+      "family": "Damage_Generic_Type_Lightning",
+      "text": "Lightning Damage"
+     },
+     {
+      "family": "Damage_Generic_Type_Holy",
+      "text": "Holy Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Offensive_Damage_Elemental_Night",
+    "manual": "Elemental Finesse - Night",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Generic_Type_Cold",
+      "text": "Cold Damage"
+     },
+     {
+      "family": "Damage_Generic_Type_Poison",
+      "text": "Poison Damage"
+     },
+     {
+      "family": "Damage_Generic_Type_Shadow",
+      "text": "Shadow Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Offensive_Damage_Simple",
+    "manual": "Natural Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Generic_All",
+      "text": "Damage"
+     },
+     {
+      "family": "Damage_Generic_to_CCd",
+      "text": "Damage to Crowd Controlled Enemies"
+     },
+     {
+      "family": "Damage_Generic_vs_Close",
+      "text": "Damage to Close Enemies"
+     },
+     {
+      "family": "Damage_Generic_vs_Distant",
+      "text": "Damage to Distant Enemies"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Offensive_Damage_SkillTypes",
+    "manual": "Sharpened Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_DamageWhenSpendingResolve",
+      "text": "Damage when Spending Resolve"
+     },
+     {
+      "family": "Generic_Overpower_DamagePerStack",
+      "text": "Damage Per Overpower Stack"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Resource_Complex",
+    "manual": "Worldly Stability",
+    "category": "Resource",
+    "slots": [
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_ResourceGain",
+      "text": "Resource Generation"
+     },
+     {
+      "family": "Generic_Resource_Cost_Reduction",
+      "text": "Resource Cost Reduction"
+     },
+     {
+      "family": "Generic_LuckyHit_Resource",
+      "text": "Lucky Hit: Chance to Restore Primary Resource"
+     },
+     {
+      "family": "Generic_CDR",
+      "text": "Cooldown Reduction"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Utility_LuckyCC",
+    "manual": "Worldly Fortune",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Luck_Generic_All",
+      "text": "Lucky Hit Chance"
+     },
+     {
+      "family": "CC_Duration_Reduction_Generic_All",
+      "text": "Impairment Reduction"
+     },
+     {
+      "family": "Duration_Generic_CC_All",
+      "text": "Crowd Control Duration"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Utility_Toolbox",
+    "manual": "Natural Schemes",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_Thorns",
+      "text": "Thorns"
+     },
+     {
+      "family": "Generic_FortifyGain",
+      "text": "Fortify Generation"
+     },
+     {
+      "family": "Generic_BarrierGain",
+      "text": "Barrier Generation"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Weapon_APSCrit_BarbRogue",
+    "manual": "Worldly Destruction",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_AttackSpeed_BarbRogue",
+      "text": "Attack Speed"
+     },
+     {
+      "family": "Generic_CritChance_BarbRogue",
+      "text": "Critical Strike Chance"
+     },
+     {
+      "family": "Damage_Generic_LuckHit_Vulnerable_BarbRogue",
+      "text": "Lucky Hit: Chance to Make Enemies Vulnerable"
+     },
+     {
+      "family": "Damage_Generic_LuckHit_Weakened_BarbRogue",
+      "text": "Lucky Hit: Chance to Weaken"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Weapon_FlatDamageDay",
+    "manual": "Elemental Surge — Day",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Physical",
+      "text": "Lucky Hit: Chance to Deal Physical Damage"
+     },
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Fire",
+      "text": "Lucky Hit: Chance to Deal Fire Damage"
+     },
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Lightning",
+      "text": "Lucky Hit: Chance to Deal Lightning Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Weapon_FlatDamageNight",
+    "manual": "Elemental Surge — Night",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Cold",
+      "text": "Lucky Hit: Chance to Deal Cold Damage"
+     },
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Poison",
+      "text": "Lucky Hit: Chance to Deal Poison Damage"
+     },
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Shadow",
+      "text": "Lucky Hit: Chance to Deal Shadow Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Weapon_Procs",
+    "manual": "Worldly Afflictions",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_LuckyHit_Daze",
+      "text": "Lucky Hit: Chance to Daze"
+     },
+     {
+      "family": "Generic_LuckyHit_Freeze",
+      "text": "Lucky Hit: Chance to Freeze"
+     },
+     {
+      "family": "Generic_LuckyHit_Immobilize",
+      "text": "Lucky Hit: Chance to Immobilize"
+     },
+     {
+      "family": "Generic_LuckyHit_Slow",
+      "text": "Lucky Hit: Chance to Slow"
+     },
+     {
+      "family": "Generic_LuckyHit_Stun",
+      "text": "Lucky Hit: Chance to Stun"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Weapon_Procs_BarbRogue",
+    "manual": "Worldly Scourge",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_LuckyHit_Daze_BarbRogue",
+      "text": "Lucky Hit: Chance to Daze"
+     },
+     {
+      "family": "Generic_LuckyHit_Freeze_BarbRogue",
+      "text": "Lucky Hit: Chance to Freeze"
+     },
+     {
+      "family": "Generic_LuckyHit_Immobilize_BarbRogue",
+      "text": "Lucky Hit: Chance to Immobilize"
+     },
+     {
+      "family": "Generic_LuckyHit_Slow_BarbRogue",
+      "text": "Lucky Hit: Chance to Slow"
+     },
+     {
+      "family": "Generic_LuckyHit_Stun_BarbRogue",
+      "text": "Lucky Hit: Chance to Stun"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Rogue_Defensive_Defensive",
+    "manual": "Rogue Cloaking",
+    "category": "Defensive",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Pants",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "CDR_Skill_Rogue_Concealment",
+      "text": "Concealment Cooldown Reduction"
+     },
+     {
+      "family": "Duration_Skill_Rogue_Concealment",
+      "text": "Concealment Duration"
+     },
+     {
+      "family": "PassiveRankBonus_Rogue_12_Aftermath",
+      "text": "Ranks to Aftermath"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Rogue_Defensive_Healing",
+    "manual": "Rogue Recovery",
+    "category": "Defensive",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Pants",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Special_Skill_Rogue_Flurry_Healing",
+      "text": "Flurry Healing"
+     },
+     {
+      "family": "PassiveRankBonus_Rogue_Discipline_T2_N3_SiphoningStrikes",
+      "text": "Ranks to Siphoning Strikes"
+     },
+     {
+      "family": "PassiveRankBonus_Rogue_Discipline_T1_N2_MendingObscurity",
+      "text": "Ranks to Mending Obscurity"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Rogue_Defensive_Survivalist",
+    "manual": "Rogue Persistence (Legacy)",
+    "category": "Defensive",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Pants",
+     "Amulet"
+    ],
+    "legacy": true,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Rogue_MaxResistHealthPotion",
+      "text": "Healing Potions Grant Maximum Resistance"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Rogue_Mobility_Simple",
+    "manual": "Rogue Motion",
+    "category": "Mobility",
+    "slots": [
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "MovementSpeed_Skill_Rogue_BladeShift",
+      "text": "Blade Shift Movement Speed"
+     },
+     {
+      "family": "MovementSpeed_Skill_Rogue_DarkShroud",
+      "text": "Dark Shroud Movement Speed"
+     },
+     {
+      "family": "Duration_Skill_Rogue_ShadowStep",
+      "text": "Shadow Step Duration"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Rogue_Offensive_Cutthroat",
+    "manual": "Cutthroat Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Rogue_Tag_Cutthroat",
+      "text": "Cutthroat Damage"
+     },
+     {
+      "family": "AttackSpeed_Rogue_Tag_Cutthroat",
+      "text": "Cutthroat Attack Speed"
+     },
+     {
+      "family": "CritChance_Rogue_Tag_Cutthroat",
+      "text": "Cutthroat Critical Strike Chance"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Rogue_Offensive_Marksman",
+    "manual": "Marksman Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Rogue_Tag_Marksman",
+      "text": "Marksman Damage"
+     },
+     {
+      "family": "CritChance_Rogue_Tag_Marksman",
+      "text": "Marksman Critical Strike Chance"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Rogue_Offensive_Specs",
+    "manual": "Specialist Evolution",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Special_Skill_Rogue_ComboPoint_BonusDamage",
+      "text": "Damage per Combo Point Spent"
+     },
+     {
+      "family": "Resource_After_Tag_Rogue_Ultimate",
+      "text": "Casting Ultimate Skills Restores + Primary Resource"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Rogue_Offensive_Subterfuge",
+    "manual": "Subterfuge Expertise",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Special_Rogue_DarkShroud_DamagePer",
+      "text": "Dark Shroud Damage Per"
+     },
+     {
+      "family": "Special_Rogue_DamageAfterStealth",
+      "text": "Damage on Next Attack After Entering Stealth"
+     },
+     {
+      "family": "Size_Skill_Rogue_SmokeGrenade",
+      "text": "Smoke Grenade Size"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Rogue_Offensive_Toolbox",
+    "manual": "Skillful Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Special_Rogue_Imbue_Potency",
+      "text": "Imbuement Potency"
+     },
+     {
+      "family": "Damage_Rogue_With_Imbued",
+      "text": "Imbued Damage"
+     },
+     {
+      "family": "Damage_Rogue_Tag_Shade",
+      "text": "Shade Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Rogue_Offensive_TrapExpertise",
+    "manual": "Trap Expertise",
+    "category": "Offensive",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Rogue_Tag_Trap",
+      "text": "Trap Damage"
+     },
+     {
+      "family": "ClassMechanic_Rogue_TrapArmTime",
+      "text": "Traps Arm Faster"
+     },
+     {
+      "family": "Damage_Rogue_Tag_Grenade",
+      "text": "Grenade Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Rogue_Offensive_TrapsElements",
+    "manual": "Scoundrel Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Rogue_Tag_Cutthroat",
+      "text": "Cutthroat Damage"
+     },
+     {
+      "family": "Damage_Rogue_Tag_Marksman",
+      "text": "Marksman Damage"
+     },
+     {
+      "family": "Damage_Rogue_Tag_Agility",
+      "text": "Agility Damage"
+     },
+     {
+      "family": "Special_Skill_Rogue_ComboPoint_BonusDamage",
+      "text": "Damage per Combo Point Spent"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Rogue_Resource_CDRAgility",
+    "manual": "Agility Efficiency",
+    "category": "Resource",
+    "slots": [
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "CDR_Tag_Rogue_Agility",
+      "text": "Agility Cooldown Reduction"
+     },
+     {
+      "family": "CDR_Skill_Rogue_ShadowStep",
+      "text": "Shadow Step Cooldown Reduction"
+     },
+     {
+      "family": "CDR_Skill_Rogue_Caltrops",
+      "text": "Caltrops Cooldown Reduction"
+     },
+     {
+      "family": "CDR_Skill_Rogue_Dash",
+      "text": "Dash Cooldown Reduction"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Rogue_Resource_CDRImbuements",
+    "manual": "Imbuement Abundance",
+    "category": "Resource",
+    "slots": [
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Special_Skill_Rogue_ImbueShadowImbue_Count",
+      "text": "Imbue Shadow Imbue Count"
+     },
+     {
+      "family": "Special_Skill_Rogue_ImbuePoisonImbue_Count",
+      "text": "Imbue Poison Imbue Count"
+     },
+     {
+      "family": "Special_Skill_Rogue_ImbueColdImbue_Count",
+      "text": "Imbue Cold Imbue Count"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Rogue_Resource_CDRSubterfuge",
+    "manual": "Subterfuge Efficiency",
+    "category": "Resource",
+    "slots": [
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "CDR_Tag_Rogue_Subterfuge",
+      "text": "Subterfuge Cooldown Reduction"
+     },
+     {
+      "family": "CDR_Tag_Rogue_Trap",
+      "text": "Trap Cooldown Reduction"
+     },
+     {
+      "family": "CDR_Skill_Rogue_PoisonTrap",
+      "text": "Poison Trap Cooldown Reduction"
+     },
+     {
+      "family": "CDR_Skill_Rogue_DarkShroud",
+      "text": "Dark Shroud Cooldown Reduction"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Rogue_Resource_Resource",
+    "manual": "Rogue Invigoration",
+    "category": "Resource",
+    "slots": [
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Resource_Gain_Rogue_Skill_Puncture",
+      "text": "Puncture Resource Generation"
+     },
+     {
+      "family": "Resource_After_Skill_Rogue_InvigoratingStrike",
+      "text": "Invigorating Strike Effect"
+     },
+     {
+      "family": "PassiveRankBonus_Rogue_10_Innervation",
+      "text": "Ranks to Innervation"
+     },
+     {
+      "family": "PassiveRankBonus_Rogue_09_AdrenalineRush",
+      "text": "Ranks to Adrenaline Rush"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Rogue_Resource_Ultimates",
+    "manual": "Ultimate Efficiency — Rogue",
+    "category": "Resource",
+    "slots": [
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "CDR_Skill_Rogue_RainOfArrows",
+      "text": "Rain of Arrows Cooldown Reduction"
+     },
+     {
+      "family": "CDR_Skill_Rogue_DeathTrap",
+      "text": "Death Trap Cooldown Reduction"
+     },
+     {
+      "family": "CDR_Skill_Rogue_ShadowClone",
+      "text": "Shadow Clone Cooldown Reduction"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Rogue_Utility_CC",
+    "manual": "Alchemist Control",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "PassiveRankBonus_Rogue_03_ChillingWeight",
+      "text": "Ranks to Chilling Weight"
+     },
+     {
+      "family": "PassiveRankBonus_Rogue_02_ShadowCrash",
+      "text": "Ranks to Shadow Crash"
+     },
+     {
+      "family": "Size_Skill_Rogue_Flurry",
+      "text": "Flurry Size"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Rogue_Utility_Daze",
+    "manual": "Daze Control",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "CDR_Skill_Rogue_SmokeGrenade",
+      "text": "Smoke Grenade Cooldown Reduction"
+     },
+     {
+      "family": "Duration_Skill_Rogue_SmokeGrenade",
+      "text": "Smoke Grenade Duration"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Rogue_Utility_Duration",
+    "manual": "Rogue Innovation",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Duration_Skill_Rogue_InvigoratingStrike",
+      "text": "Invigorating Strike Duration"
+     },
+     {
+      "family": "Special_Skill_Rogue_TwistingBlades_ReturnTime",
+      "text": "Twisting Blades Return Time Effect"
+     },
+     {
+      "family": "Duration_Skill_Rogue_Heartseeker",
+      "text": "Heartseeker Duration"
+     },
+     {
+      "family": "Size_Skill_Rogue_StunGrenades",
+      "text": "Stun Grenades Size"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Rogue_Weapon_Agile",
+    "manual": "Agile Augments",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Hit_Twice_Skill_Rogue_Flurry",
+      "text": "Chance for Flurry to Hit Twice"
+     },
+     {
+      "family": "Projectiles_Skill_Rogue_DanceOfKnives",
+      "text": "Dance of Knives Fires Additional Projectiles"
+     },
+     {
+      "family": "Double_Damage_Skill_Rogue_Dash",
+      "text": "Chance for Dash to Deal Double Damage"
+     },
+     {
+      "family": "Double_Damage_Skill_Rogue_ShadowClone",
+      "text": "Chance for Shadow Clone to Deal Double Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Rogue_Weapon_Assassin",
+    "manual": "Assassin Augments",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Special_Skill_Rogue_ShadowStep_CleaveDamage",
+      "text": "Shadow Step Cleave Damage"
+     },
+     {
+      "family": "Double_Damage_Skill_Rogue_SmokeGrenade",
+      "text": "Chance for Smoke Grenade to Deal Double Damage"
+     },
+     {
+      "family": "Projectiles_Skill_Rogue_RainOfArrows",
+      "text": "Rain of Arrows Fires Additional Projectiles"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Rogue_Weapon_Basics",
+    "manual": "Marksman Augments — Basic",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Projectiles_Skill_Rogue_Puncture",
+      "text": "Puncture Fires Additional Projectiles"
+     },
+     {
+      "family": "Projectiles_Skill_Rogue_Heartseeker",
+      "text": "Heartseeker Fires Additional Projectiles"
+     },
+     {
+      "family": "Projectiles_Skill_Rogue_ForcefulArrow",
+      "text": "Forceful Arrow Fires Additional Projectiles"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Rogue_Weapon_Core",
+    "manual": "Marksman Augments — Core",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Projectiles_Skill_Rogue_Barrage",
+      "text": "Barrage Fires Additional Projectiles"
+     },
+     {
+      "family": "Projectiles_Skill_Rogue_RapidFire",
+      "text": "Rapid Fire Fires Additional Projectiles"
+     },
+     {
+      "family": "Projectiles_Skill_Rogue_PenetratingShot",
+      "text": "Penetrating Shot Fires Additional Projectiles"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Rogue_Weapon_Traps",
+    "manual": "Trap Augments",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Double_Damage_Skill_Rogue_DeathTrap",
+      "text": "Chance for Death Trap to Deal Double Damage"
+     },
+     {
+      "family": "Special_Skill_Rogue_Caltrops_ConsumeNoCharges",
+      "text": "Caltrops Consume No Charges"
+     },
+     {
+      "family": "Duration_Skill_Rogue_PoisonTrap",
+      "text": "Poison Trap Duration"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Rogue_Weapon_Warped",
+    "manual": "Cutthroat Augments",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Double_Damage_Skill_Rogue_BladeShift",
+      "text": "Chance for Blade Shift to Deal Double Damage"
+     },
+     {
+      "family": "Special_Skill_Rogue_InvigoratingStrike_CleaveDamage",
+      "text": "Invigorating Strike Cleave Damage"
+     },
+     {
+      "family": "Hit_Twice_Skill_Rogue_TwistingBlades",
+      "text": "Chance for Twisting Blades to Hit Twice"
+     }
+    ]
+   }
+  ],
+  "Sorcerer": [
+   {
+    "recipe": "Tempering_Generic_Defensive_Resistance",
+    "manual": "Natural Resistance",
+    "category": "Defensive",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Pants",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_Resistance_Single_Fire",
+      "text": "Fire Resistance"
+     },
+     {
+      "family": "Generic_Resistance_Single_Lightning",
+      "text": "Lightning Resistance"
+     },
+     {
+      "family": "Generic_Resistance_Single_Cold",
+      "text": "Cold Resistance"
+     },
+     {
+      "family": "Generic_Resistance_Single_Poison",
+      "text": "Poison Resistance"
+     },
+     {
+      "family": "Generic_Resistance_Single_Shadow",
+      "text": "Shadow Resistance"
+     },
+     {
+      "family": "Generic_Resistance_Single_Physical",
+      "text": "Physical Resistance"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Defensive_Simple",
+    "manual": "Worldly Endurance",
+    "category": "Defensive",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Pants",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_LifeMax",
+      "text": "Maximum Life"
+     },
+     {
+      "family": "Generic_Armor",
+      "text": "Armor"
+     },
+     {
+      "family": "Generic_Resistance_All",
+      "text": "Resistance to All Elements"
+     },
+     {
+      "family": "Generic_ResolveStacks",
+      "text": "Resolve Stacks"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Mobility_Movement",
+    "manual": "Natural Motion",
+    "category": "Mobility",
+    "slots": [
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "MovementSpeed_Generic",
+      "text": "Movement Speed"
+     },
+     {
+      "family": "MovementSpeed_Generic_AfterEliteKill",
+      "text": "Movement Speed After Elite Kill"
+     },
+     {
+      "family": "CDR_Tag_Generic_Mobility",
+      "text": "Mobility Cooldown Reduction"
+     },
+     {
+      "family": "Generic_Evade_CDR",
+      "text": "Evade Cooldown Reduction"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Offensive_Damage_Conditional",
+    "manual": "Worldly Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "CritDamage_Generic_All",
+      "text": "Critical Strike Damage"
+     },
+     {
+      "family": "Damage_Generic_to_DoT",
+      "text": "Damage Over Time"
+     },
+     {
+      "family": "Damage_Generic_to_Vulnerable",
+      "text": "Vulnerable Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Offensive_Damage_Elemental_Day",
+    "manual": "Elemental Finesse - Day",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Generic_Type_Physical",
+      "text": "Physical Damage"
+     },
+     {
+      "family": "Damage_Generic_Type_Fire",
+      "text": "Fire Damage"
+     },
+     {
+      "family": "Damage_Generic_Type_Lightning",
+      "text": "Lightning Damage"
+     },
+     {
+      "family": "Damage_Generic_Type_Holy",
+      "text": "Holy Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Offensive_Damage_Elemental_Night",
+    "manual": "Elemental Finesse - Night",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Generic_Type_Cold",
+      "text": "Cold Damage"
+     },
+     {
+      "family": "Damage_Generic_Type_Poison",
+      "text": "Poison Damage"
+     },
+     {
+      "family": "Damage_Generic_Type_Shadow",
+      "text": "Shadow Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Offensive_Damage_Simple",
+    "manual": "Natural Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Generic_All",
+      "text": "Damage"
+     },
+     {
+      "family": "Damage_Generic_to_CCd",
+      "text": "Damage to Crowd Controlled Enemies"
+     },
+     {
+      "family": "Damage_Generic_vs_Close",
+      "text": "Damage to Close Enemies"
+     },
+     {
+      "family": "Damage_Generic_vs_Distant",
+      "text": "Damage to Distant Enemies"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Offensive_Damage_SkillTypes",
+    "manual": "Sharpened Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_DamageWhenSpendingResolve",
+      "text": "Damage when Spending Resolve"
+     },
+     {
+      "family": "Generic_Overpower_DamagePerStack",
+      "text": "Damage Per Overpower Stack"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Resource_Complex",
+    "manual": "Worldly Stability",
+    "category": "Resource",
+    "slots": [
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_ResourceGain",
+      "text": "Resource Generation"
+     },
+     {
+      "family": "Generic_Resource_Cost_Reduction",
+      "text": "Resource Cost Reduction"
+     },
+     {
+      "family": "Generic_LuckyHit_Resource",
+      "text": "Lucky Hit: Chance to Restore Primary Resource"
+     },
+     {
+      "family": "Generic_CDR",
+      "text": "Cooldown Reduction"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Utility_LuckyCC",
+    "manual": "Worldly Fortune",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Luck_Generic_All",
+      "text": "Lucky Hit Chance"
+     },
+     {
+      "family": "CC_Duration_Reduction_Generic_All",
+      "text": "Impairment Reduction"
+     },
+     {
+      "family": "Duration_Generic_CC_All",
+      "text": "Crowd Control Duration"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Utility_Toolbox",
+    "manual": "Natural Schemes",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_Thorns",
+      "text": "Thorns"
+     },
+     {
+      "family": "Generic_FortifyGain",
+      "text": "Fortify Generation"
+     },
+     {
+      "family": "Generic_BarrierGain",
+      "text": "Barrier Generation"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Weapon_APSCrit",
+    "manual": "Worldly Destruction",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_AttackSpeed",
+      "text": "Attack Speed"
+     },
+     {
+      "family": "Generic_CritChance",
+      "text": "Critical Strike Chance"
+     },
+     {
+      "family": "Damage_Generic_LuckHit_Vulnerable",
+      "text": "Lucky Hit: Chance to Make Enemies Vulnerable"
+     },
+     {
+      "family": "Damage_Generic_LuckHit_Weakened",
+      "text": "Lucky Hit: Chance to Weaken"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Weapon_FlatDamageDay",
+    "manual": "Elemental Surge — Day",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Physical",
+      "text": "Lucky Hit: Chance to Deal Physical Damage"
+     },
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Fire",
+      "text": "Lucky Hit: Chance to Deal Fire Damage"
+     },
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Lightning",
+      "text": "Lucky Hit: Chance to Deal Lightning Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Weapon_FlatDamageNight",
+    "manual": "Elemental Surge — Night",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Cold",
+      "text": "Lucky Hit: Chance to Deal Cold Damage"
+     },
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Poison",
+      "text": "Lucky Hit: Chance to Deal Poison Damage"
+     },
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Shadow",
+      "text": "Lucky Hit: Chance to Deal Shadow Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Weapon_Procs",
+    "manual": "Worldly Afflictions",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_LuckyHit_Daze",
+      "text": "Lucky Hit: Chance to Daze"
+     },
+     {
+      "family": "Generic_LuckyHit_Freeze",
+      "text": "Lucky Hit: Chance to Freeze"
+     },
+     {
+      "family": "Generic_LuckyHit_Immobilize",
+      "text": "Lucky Hit: Chance to Immobilize"
+     },
+     {
+      "family": "Generic_LuckyHit_Slow",
+      "text": "Lucky Hit: Chance to Slow"
+     },
+     {
+      "family": "Generic_LuckyHit_Stun",
+      "text": "Lucky Hit: Chance to Stun"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Sorc_Defensive_Cold",
+    "manual": "Frost Cage",
+    "category": "Defensive",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Pants",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "CDR_Skill_Sorc_FrostNova",
+      "text": "Frost Nova Cooldown Reduction"
+     },
+     {
+      "family": "Duration_Skill_Sorc_IceArmor",
+      "text": "Ice Armor Duration"
+     },
+     {
+      "family": "CC_Sorc_ChillSlowAmount",
+      "text": "Chill Slow Potency"
+     },
+     {
+      "family": "PassiveRankBonus_Sorc_Cold_T2_N1_IcyVeil",
+      "text": "Ranks to Icy Veil"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Sorc_Defensive_Fire",
+    "manual": "Pyromancy Endurance",
+    "category": "Defensive",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Pants",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_LuckyHit_HealLife",
+      "text": "Life On Hit"
+     },
+     {
+      "family": "Duration_Skill_Sorc_FlameShield",
+      "text": "Flame Shield Duration"
+     },
+     {
+      "family": "PassiveRankBonus_Sorc_Fire_T2_N1_Warmth",
+      "text": "Ranks to Warmth"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Sorc_Fiery_Utility_Size",
+    "manual": "Sorcerer Innovation - Fiery",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Size_Skill_Sorc_Incinerate",
+      "text": "Incinerate Size"
+     },
+     {
+      "family": "Size_Skill_Sorc_Meteor",
+      "text": "Meteor Size"
+     },
+     {
+      "family": "Size_Skill_Sorc_Firewall",
+      "text": "Firewall Size"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Sorc_Mobility_Simple",
+    "manual": "Sorcerer Motion",
+    "category": "Mobility",
+    "slots": [
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "CDR_Skill_Sorc_Teleport",
+      "text": "Teleport Cooldown Reduction"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Sorc_Offensive_Cold",
+    "manual": "Frost Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "CritChance_Sorc_Tag_Frost",
+      "text": "Frost Critical Strike Chance"
+     },
+     {
+      "family": "Damage_Generic_to_Frozen",
+      "text": "Damage to Frozen"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Sorc_Offensive_Conjurations",
+    "manual": "Conjuration Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Sorc_Skill_Hydra",
+      "text": "Hydra Damage"
+     },
+     {
+      "family": "Damage_Sorc_Skill_IceBlades",
+      "text": "Ice Blades Damage"
+     },
+     {
+      "family": "Damage_Sorc_Skill_LightningSpear",
+      "text": "Lightning Spear Damage"
+     },
+     {
+      "family": "Damage_Sorc_Skill_Familiar",
+      "text": "Familiar Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Sorc_Offensive_Fire",
+    "manual": "Sorcerer Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Sorc_Tag_Enchantment",
+      "text": "Enchantment Damage"
+     },
+     {
+      "family": "Damage_Generic_to_Frozen",
+      "text": "Damage to Frozen"
+     },
+     {
+      "family": "Damage_Sorc_Tag_Mastery",
+      "text": "Mastery Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Sorc_Offensive_Lightning",
+    "manual": "Elemental Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Sorc_DoT_Burn",
+      "text": "Burn Damage over Time"
+     },
+     {
+      "family": "Damage_Sorc_Tag_Frost",
+      "text": "Frost Damage"
+     },
+     {
+      "family": "Damage_Sorc_Tag_Pyromancy",
+      "text": "Pyromancy Damage"
+     },
+     {
+      "family": "Damage_Sorc_Tag_Shock",
+      "text": "Shock Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Sorc_Resource_CDRConjurations",
+    "manual": "Conjuration Efficiency",
+    "category": "Resource",
+    "slots": [
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "CDR_Skill_Sorc_IceBlades",
+      "text": "Ice Blades Cooldown Reduction"
+     },
+     {
+      "family": "CDR_Skill_Sorc_LightningSpear",
+      "text": "Lightning Spear Cooldown Reduction"
+     },
+     {
+      "family": "Duration_Skill_X1_Sorcerer_Familiar",
+      "text": "Familiar Duration"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Sorc_Resource_CDRUltimate",
+    "manual": "Ultimate Efficiency — Sorcerer",
+    "category": "Resource",
+    "slots": [
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "CDR_Skill_Sorc_DeepFreeze",
+      "text": "Deep Freeze Cooldown Reduction"
+     },
+     {
+      "family": "CDR_Skill_Sorc_Inferno",
+      "text": "Inferno Cooldown Reduction"
+     },
+     {
+      "family": "CDR_Skill_Sorc_UnstableCurrents",
+      "text": "Unstable Currents Cooldown Reduction"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Sorc_Resource_PassivesElemental",
+    "manual": "Sorcerer Stability",
+    "category": "Resource",
+    "slots": [
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "PassiveRankBonus_Sorc_09_InvigoratingConduit",
+      "text": "Ranks to Invigorating Conduit"
+     },
+     {
+      "family": "PassiveRankBonus_Sorc_05_FrigidBreeze",
+      "text": "Ranks to Frigid Breeze"
+     },
+     {
+      "family": "PassiveRankBonus_Sorc_04_FierySurge",
+      "text": "Ranks to Fiery Surge"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Sorc_Utility_CC",
+    "manual": "Sorcerer Control",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Duration_Generic_CC_Immobilize",
+      "text": "Immobilize Duration"
+     },
+     {
+      "family": "Duration_Generic_CC_Stun",
+      "text": "Stun Duration"
+     },
+     {
+      "family": "Duration_Generic_CC_FreezeFrozen",
+      "text": "Freeze Duration"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Sorc_Utility_ElementalCC",
+    "manual": "Elemental Control",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "PassiveRankBonus_Sorc_Cold_T1_N2_SnapFreeze",
+      "text": "Ranks to Snap Freeze"
+     },
+     {
+      "family": "PassiveRankBonus_Sorc_08_CripplingFlames",
+      "text": "Ranks to Crippling Flames"
+     },
+     {
+      "family": "PassiveRankBonus_Sorc_Lightning_T1_N2_StaticDischarge",
+      "text": "Ranks to Static Discharge"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Sorc_Utility_LHConjurations",
+    "manual": "Conjuration Fortune",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Luck_Sorc_Hydra",
+      "text": "Hydra Lucky Hit Chance"
+     },
+     {
+      "family": "Luck_Sorc_IceBlades",
+      "text": "Ice Blades Lucky Hit Chance"
+     },
+     {
+      "family": "Luck_Sorc_LightningSpear",
+      "text": "Lightning Spear Lucky Hit Chance"
+     },
+     {
+      "family": "Luck_Sorc_Familiar",
+      "text": "Familiar Lucky Hit Chance"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Sorc_Utility_Size",
+    "manual": "Sorcerer Innovation",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Size_Skill_Sorc_FrostNova",
+      "text": "Frost Nova Size"
+     },
+     {
+      "family": "Size_Skill_Sorc_Blizzard",
+      "text": "Blizzard Size"
+     },
+     {
+      "family": "Size_Skill_Sorc_Teleport",
+      "text": "Teleport Size"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Sorc_Weapon_Cold",
+    "manual": "Frost Augments",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Projectiles_Skill_Sorc_Frostbolt",
+      "text": "Frostbolt Fires Additional Projectiles"
+     },
+     {
+      "family": "Projectiles_Skill_Sorc_FrozenOrb",
+      "text": "Frozen Orb Fires Additional Projectiles"
+     },
+     {
+      "family": "Projectiles_Skill_Sorc_IceShards",
+      "text": "Ice Shards Fires Additional Projectiles"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Sorc_Weapon_Conjurations",
+    "manual": "Conjuration Augments",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Special_Skill_Sorc_Hydra_AdditionalHeads",
+      "text": "Hydra Additional Heads"
+     },
+     {
+      "family": "Double_Damage_Skill_Sorc_LightningSpear",
+      "text": "Chance for Lightning Spear to Deal Double Damage"
+     },
+     {
+      "family": "Hit_Twice_Skill_Sorc_Familiar",
+      "text": "Chance for Familiar to Hit Twice"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Sorc_Weapon_Elemental",
+    "manual": "Prismatic Augments",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Special_Skill_Sorc_CracklingEnergy_HitAdditionalTargets",
+      "text": "Crackling Energy Hit Additional Targets"
+     },
+     {
+      "family": "Double_Damage_Skill_Sorc_Inferno",
+      "text": "Chance for Inferno to Deal Double Damage"
+     },
+     {
+      "family": "PassiveRankBonus_Sorc_Lightning_T2_N1_ShockingImpact",
+      "text": "Ranks to Shocking Impact"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Sorc_Weapon_Fiery",
+    "manual": "Pyromancy Augments — Fiery",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Double_Damage_Skill_Sorc_Incinerate",
+      "text": "Chance for Incinerate to Deal Double Damage"
+     },
+     {
+      "family": "Double_Damage_Skill_Sorc_Firewall",
+      "text": "Chance for Firewall to Deal Double Damage"
+     },
+     {
+      "family": "Double_Damage_Skill_Sorc_Meteorite",
+      "text": "Chance for Meteorite to Deal Double Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Sorc_Weapon_Fire",
+    "manual": "Pyromancy Augments",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Projectiles_Skill_Sorc_Firebolt",
+      "text": "Firebolt Fires Additional Projectiles"
+     },
+     {
+      "family": "Projectiles_Skill_Sorc_Fireball",
+      "text": "Fireball Fires Additional Projectiles"
+     },
+     {
+      "family": "Double_Damage_Skill_Sorc_Meteor",
+      "text": "Chance for Meteor to Deal Double Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Sorc_Weapon_Frozen",
+    "manual": "Frost Augments — Frozen",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Double_Damage_Skill_Sorc_Blizzard",
+      "text": "Chance for Blizzard to Deal Double Damage"
+     },
+     {
+      "family": "Double_Damage_Skill_Sorc_IceSpike",
+      "text": "Chance for Ice Spike to Deal Double Damage"
+     },
+     {
+      "family": "Double_Damage_Skill_Sorc_DeepFreeze",
+      "text": "Chance for Deep Freeze to Deal Double Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Sorc_Weapon_Lightning",
+    "manual": "Shock Augments — Surge",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Projectiles_Skill_Sorc_Spark",
+      "text": "Spark Fires Additional Projectiles"
+     },
+     {
+      "family": "Projectiles_Skill_Sorc_ChainLightning",
+      "text": "Chain Lightning Fires Additional Projectiles"
+     },
+     {
+      "family": "Projectiles_Skill_Sorc_BallLightning",
+      "text": "Ball Lightning Fires Additional Projectiles"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Sorc_Weapon_Lightning_Melee",
+    "manual": "Shock Augments — Discharge",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Hit_Twice_Skill_Sorc_Teleport",
+      "text": "Chance for Teleport to Hit Twice"
+     },
+     {
+      "family": "Projectiles_Skill_Sorc_ArcLash",
+      "text": "Arc Lash Fires Additional Projectiles"
+     },
+     {
+      "family": "Projectiles_Skill_Sorc_ChargedBolts",
+      "text": "Charged Bolts Fires Additional Projectiles"
+     }
+    ]
+   }
+  ],
+  "Spiritborn": [
+   {
+    "recipe": "Tempering_Generic_Defensive_Resistance",
+    "manual": "Natural Resistance",
+    "category": "Defensive",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Pants",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_Resistance_Single_Fire",
+      "text": "Fire Resistance"
+     },
+     {
+      "family": "Generic_Resistance_Single_Lightning",
+      "text": "Lightning Resistance"
+     },
+     {
+      "family": "Generic_Resistance_Single_Cold",
+      "text": "Cold Resistance"
+     },
+     {
+      "family": "Generic_Resistance_Single_Poison",
+      "text": "Poison Resistance"
+     },
+     {
+      "family": "Generic_Resistance_Single_Shadow",
+      "text": "Shadow Resistance"
+     },
+     {
+      "family": "Generic_Resistance_Single_Physical",
+      "text": "Physical Resistance"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Defensive_Simple",
+    "manual": "Worldly Endurance",
+    "category": "Defensive",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Pants",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_LifeMax",
+      "text": "Maximum Life"
+     },
+     {
+      "family": "Generic_Armor",
+      "text": "Armor"
+     },
+     {
+      "family": "Generic_Resistance_All",
+      "text": "Resistance to All Elements"
+     },
+     {
+      "family": "Generic_ResolveStacks",
+      "text": "Resolve Stacks"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Mobility_Movement",
+    "manual": "Natural Motion",
+    "category": "Mobility",
+    "slots": [
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "MovementSpeed_Generic",
+      "text": "Movement Speed"
+     },
+     {
+      "family": "MovementSpeed_Generic_AfterEliteKill",
+      "text": "Movement Speed After Elite Kill"
+     },
+     {
+      "family": "CDR_Tag_Generic_Mobility",
+      "text": "Mobility Cooldown Reduction"
+     },
+     {
+      "family": "Generic_Evade_CDR",
+      "text": "Evade Cooldown Reduction"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Offensive_Damage_Conditional",
+    "manual": "Worldly Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "CritDamage_Generic_All",
+      "text": "Critical Strike Damage"
+     },
+     {
+      "family": "Damage_Generic_to_DoT",
+      "text": "Damage Over Time"
+     },
+     {
+      "family": "Damage_Generic_to_Vulnerable",
+      "text": "Vulnerable Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Offensive_Damage_Elemental_Day",
+    "manual": "Elemental Finesse - Day",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Generic_Type_Physical",
+      "text": "Physical Damage"
+     },
+     {
+      "family": "Damage_Generic_Type_Fire",
+      "text": "Fire Damage"
+     },
+     {
+      "family": "Damage_Generic_Type_Lightning",
+      "text": "Lightning Damage"
+     },
+     {
+      "family": "Damage_Generic_Type_Holy",
+      "text": "Holy Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Offensive_Damage_Elemental_Night",
+    "manual": "Elemental Finesse - Night",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Generic_Type_Cold",
+      "text": "Cold Damage"
+     },
+     {
+      "family": "Damage_Generic_Type_Poison",
+      "text": "Poison Damage"
+     },
+     {
+      "family": "Damage_Generic_Type_Shadow",
+      "text": "Shadow Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Offensive_Damage_Simple",
+    "manual": "Natural Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Generic_All",
+      "text": "Damage"
+     },
+     {
+      "family": "Damage_Generic_to_CCd",
+      "text": "Damage to Crowd Controlled Enemies"
+     },
+     {
+      "family": "Damage_Generic_vs_Close",
+      "text": "Damage to Close Enemies"
+     },
+     {
+      "family": "Damage_Generic_vs_Distant",
+      "text": "Damage to Distant Enemies"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Offensive_Damage_SkillTypes",
+    "manual": "Sharpened Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_DamageWhenSpendingResolve",
+      "text": "Damage when Spending Resolve"
+     },
+     {
+      "family": "Generic_Overpower_DamagePerStack",
+      "text": "Damage Per Overpower Stack"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Resource_Complex",
+    "manual": "Worldly Stability",
+    "category": "Resource",
+    "slots": [
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_ResourceGain",
+      "text": "Resource Generation"
+     },
+     {
+      "family": "Generic_Resource_Cost_Reduction",
+      "text": "Resource Cost Reduction"
+     },
+     {
+      "family": "Generic_LuckyHit_Resource",
+      "text": "Lucky Hit: Chance to Restore Primary Resource"
+     },
+     {
+      "family": "Generic_CDR",
+      "text": "Cooldown Reduction"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Utility_LuckyCC",
+    "manual": "Worldly Fortune",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Luck_Generic_All",
+      "text": "Lucky Hit Chance"
+     },
+     {
+      "family": "CC_Duration_Reduction_Generic_All",
+      "text": "Impairment Reduction"
+     },
+     {
+      "family": "Duration_Generic_CC_All",
+      "text": "Crowd Control Duration"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Utility_Toolbox",
+    "manual": "Natural Schemes",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_Thorns",
+      "text": "Thorns"
+     },
+     {
+      "family": "Generic_FortifyGain",
+      "text": "Fortify Generation"
+     },
+     {
+      "family": "Generic_BarrierGain",
+      "text": "Barrier Generation"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Weapon_APSCrit",
+    "manual": "Worldly Destruction",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_AttackSpeed",
+      "text": "Attack Speed"
+     },
+     {
+      "family": "Generic_CritChance",
+      "text": "Critical Strike Chance"
+     },
+     {
+      "family": "Damage_Generic_LuckHit_Vulnerable",
+      "text": "Lucky Hit: Chance to Make Enemies Vulnerable"
+     },
+     {
+      "family": "Damage_Generic_LuckHit_Weakened",
+      "text": "Lucky Hit: Chance to Weaken"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Weapon_FlatDamageDay",
+    "manual": "Elemental Surge — Day",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Physical",
+      "text": "Lucky Hit: Chance to Deal Physical Damage"
+     },
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Fire",
+      "text": "Lucky Hit: Chance to Deal Fire Damage"
+     },
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Lightning",
+      "text": "Lucky Hit: Chance to Deal Lightning Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Weapon_FlatDamageNight",
+    "manual": "Elemental Surge — Night",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Cold",
+      "text": "Lucky Hit: Chance to Deal Cold Damage"
+     },
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Poison",
+      "text": "Lucky Hit: Chance to Deal Poison Damage"
+     },
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Shadow",
+      "text": "Lucky Hit: Chance to Deal Shadow Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Weapon_Procs",
+    "manual": "Worldly Afflictions",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_LuckyHit_Daze",
+      "text": "Lucky Hit: Chance to Daze"
+     },
+     {
+      "family": "Generic_LuckyHit_Freeze",
+      "text": "Lucky Hit: Chance to Freeze"
+     },
+     {
+      "family": "Generic_LuckyHit_Immobilize",
+      "text": "Lucky Hit: Chance to Immobilize"
+     },
+     {
+      "family": "Generic_LuckyHit_Slow",
+      "text": "Lucky Hit: Chance to Slow"
+     },
+     {
+      "family": "Generic_LuckyHit_Stun",
+      "text": "Lucky Hit: Chance to Stun"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Spiritborn_Defensive_Endurance",
+    "manual": "Spiritborn Endurance",
+    "category": "Defensive",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Pants",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Special_Skill_Spiritborn_Protector_Barrier",
+      "text": "Protector Barrier"
+     },
+     {
+      "family": "Special_Skill_Spiritborn_CrushingHand_Barrier",
+      "text": "Crushing Hand Barrier"
+     },
+     {
+      "family": "Special_Skill_Spiritborn_ConcussiveStomp_Barrier",
+      "text": "Concussive Stomp Barrier"
+     },
+     {
+      "family": "PassiveRankBonus_Spiritborn_Auspicious",
+      "text": "Ranks to Auspicious"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Spiritborn_Defensive_Guard",
+    "manual": "Spiritborn Guard",
+    "category": "Defensive",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Pants",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Special_Skill_Spiritborn_RockSplitter_Block",
+      "text": "Rock Splitter Block"
+     },
+     {
+      "family": "Special_Skill_Spiritborn_ArmoredHide_Duration",
+      "text": "Armored Hide Duration"
+     },
+     {
+      "family": "PassiveRankBonus_Spiritborn_PatientGuard",
+      "text": "Ranks to Patient Guard"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Spiritborn_Defensive_Recovery",
+    "manual": "Spiritborn Recovery",
+    "category": "Defensive",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Pants",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Special_Skill_Spiritborn_ToD_Healing",
+      "text": "To D Healing"
+     },
+     {
+      "family": "PassiveRankBonus_Spiritborn_Fueled",
+      "text": "Ranks to Fueled"
+     },
+     {
+      "family": "PassiveRankBonus_Spiritborn_Resilient",
+      "text": "Ranks to Resilient"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Spiritborn_Defensive_Resolve",
+    "manual": "Spiritborn Resolve",
+    "category": "Defensive",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Pants",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Special_Skill_Spiritborn_ArmoredHide_Resolve",
+      "text": "Armored Hide Resolve"
+     },
+     {
+      "family": "Special_Skill_Spiritborn_Resolve_Generation",
+      "text": "Resolve Generation Effect"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Spiritborn_Mobility_Motion",
+    "manual": "Spiritborn Motion",
+    "category": "Mobility",
+    "slots": [
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "CDR_Skill_Spiritborn_Soar",
+      "text": "Soar Cooldown Reduction"
+     },
+     {
+      "family": "Charges_Skill_Spiritborn_RushingClaw",
+      "text": "Rushing Claw Charges"
+     },
+     {
+      "family": "PassiveRankBonus_Spiritborn_Swift",
+      "text": "Ranks to Swift"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Spiritborn_Offensive_Centipede",
+    "manual": "Spirit Hall Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Spiritborn_Tag_Centipede",
+      "text": "Centipede Damage"
+     },
+     {
+      "family": "Damage_Spiritborn_Tag_Eagle",
+      "text": "Eagle Damage"
+     },
+     {
+      "family": "Damage_Spiritborn_Tag_Gorilla",
+      "text": "Gorilla Damage"
+     },
+     {
+      "family": "Damage_Spiritborn_Tag_Jaguar",
+      "text": "Jaguar Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Spiritborn_Offensive_Eagle",
+    "manual": "Spiritborn Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Spiritborn_Tag_Focus",
+      "text": "Focus Damage"
+     },
+     {
+      "family": "Damage_Spiritborn_Tag_Mobility",
+      "text": "Mobility Damage"
+     },
+     {
+      "family": "Damage_Spiritborn_Tag_Potency",
+      "text": "Potency Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Spiritborn_Offensive_Gorilla",
+    "manual": "Gorilla Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Spiritborn_Tag_Defensive",
+      "text": "Defensive Damage"
+     },
+     {
+      "family": "Damage_Spiritborn_Tag_Gorilla",
+      "text": "Gorilla Damage"
+     },
+     {
+      "family": "Damage_Spiritborn_Type_KnockDown",
+      "text": "Damage to Knock Down Enemies"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Spiritborn_Offensive_Jaguar",
+    "manual": "Jaguar Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Spiritborn_Tag_Mobility",
+      "text": "Mobility Damage"
+     },
+     {
+      "family": "Damage_Spiritborn_Tag_Jaguar",
+      "text": "Jaguar Damage"
+     },
+     {
+      "family": "Damage_Spiritborn_Type_Injured",
+      "text": "Damage to Injured Enemies"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Spiritborn_Resource_Centipede",
+    "manual": "Centipede Efficiency",
+    "category": "Resource",
+    "slots": [
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Resource_Gain_Spiritborn_WitheringFist",
+      "text": "Resource Gain Withering Fist"
+     },
+     {
+      "family": "CDR_Skill_Spiritborn_Devourer",
+      "text": "Devourer Cooldown Reduction"
+     },
+     {
+      "family": "CDR_Tag_Spiritborn_Potency",
+      "text": "Potency Cooldown Reduction"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Spiritborn_Resource_Eagle",
+    "manual": "Eagle Efficiency",
+    "category": "Resource",
+    "slots": [
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "CDR_Tag_Spiritborn_Focus",
+      "text": "Focus Cooldown Reduction"
+     },
+     {
+      "family": "Resource_After_Tag_Spiritborn_Ultimate",
+      "text": "Casting Ultimate Skills Restores + Primary Resource"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Spiritborn_Resource_Fitness",
+    "manual": "Fitness Efficiency",
+    "category": "Resource",
+    "slots": [
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "PassiveRankBonus_Spiritborn_Vigorous",
+      "text": "Ranks to Vigorous"
+     },
+     {
+      "family": "PassiveRankBonus_Spiritborn_Velocity",
+      "text": "Ranks to Velocity"
+     },
+     {
+      "family": "PassiveRankBonus_Spiritborn_Endurance",
+      "text": "Ranks to Endurance"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Spiritborn_Resource_Gorilla",
+    "manual": "Gorilla Efficiency",
+    "category": "Resource",
+    "slots": [
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Resource_Gain_Spiritborn_RockSplitter",
+      "text": "Resource Gain Rock Splitter"
+     },
+     {
+      "family": "CDR_Skill_Spiritborn_Protector",
+      "text": "Protector Cooldown Reduction"
+     },
+     {
+      "family": "CDR_Tag_Spiritborn_Defensive",
+      "text": "Defensive Cooldown Reduction"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Spiritborn_Resource_Jaguar",
+    "manual": "Jaguar Efficiency",
+    "category": "Resource",
+    "slots": [
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "CDR_Tag_Spiritborn_Incarnate",
+      "text": "Incarnate Cooldown Reduction"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Spiritborn_Utility_Centipede",
+    "manual": "Centipede Innovation",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Size_Skill_Spiritborn_WitheringFist",
+      "text": "Withering Fist Size"
+     },
+     {
+      "family": "Size_Skill_Spiritborn_Stinger",
+      "text": "Stinger Size"
+     },
+     {
+      "family": "Size_Skill_Spiritborn_Scourge",
+      "text": "Scourge Size"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Spiritborn_Utility_Eagle",
+    "manual": "Eagle Innovation",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Size_Skill_Spiritborn_Thunderspike",
+      "text": "Thunderspike Size"
+     },
+     {
+      "family": "Size_Skill_Spiritborn_Vortex",
+      "text": "Vortex Size"
+     },
+     {
+      "family": "Size_Skill_Spiritborn_Soar",
+      "text": "Soar Size"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Spiritborn_Utility_Gorilla",
+    "manual": "Gorilla Innovation",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Size_Skill_Spiritborn_RockSplitter",
+      "text": "Rock Splitter Size"
+     },
+     {
+      "family": "Size_Skill_Spiritborn_CrushingHand",
+      "text": "Crushing Hand Size"
+     },
+     {
+      "family": "Size_Skill_Spiritborn_ConcussiveStomp",
+      "text": "Concussive Stomp Size"
+     },
+     {
+      "family": "Special_Skill_Spiritborn_ArmoredHide_Thorns",
+      "text": "Armored Hide Thorns"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Spiritborn_Utility_Jaguar",
+    "manual": "Jaguar Innovation",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Size_Skill_Spiritborn_Thrash",
+      "text": "Thrash Size"
+     },
+     {
+      "family": "Size_Skill_Spiritborn_Rake",
+      "text": "Rake Size"
+     },
+     {
+      "family": "Special_Skill_Spiritborn_Ravager_Extension",
+      "text": "Ravager Extension Effect"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Spiritborn_Weapon_Centipede",
+    "manual": "Centipede Augments",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Spiritborn_Skill_WitheringFist",
+      "text": "Withering Fist Effect"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Spiritborn_Weapon_Centipede2",
+    "manual": "Soil Augments",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Special_Skill_Spiritborn_ToD_Duration",
+      "text": "To D Duration"
+     },
+     {
+      "family": "Special_Spiritborn_ScourgePotency",
+      "text": "Scourge Potency"
+     },
+     {
+      "family": "PassiveRankBonus_Spiritborn_Ravenous",
+      "text": "Ranks to Ravenous"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Spiritborn_Weapon_Eagle",
+    "manual": "Eagle Augments",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Spiritborn_Skill_Thunderspike",
+      "text": "Thunderspike Effect"
+     },
+     {
+      "family": "Projectiles_Skill_Spiritborn_QuillVolley",
+      "text": "Quill Volley Fires Additional Projectiles"
+     },
+     {
+      "family": "Damage_Spiritborn_Skill_Seeker",
+      "text": "Seeker Effect"
+     },
+     {
+      "family": "Special_Spiritborn_EagleSunPotency",
+      "text": "Eagle Sun Potency"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Spiritborn_Weapon_Eagle2",
+    "manual": "Sky Augments",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Spiritborn_Skill_Soar",
+      "text": "Soar Effect"
+     },
+     {
+      "family": "Damage_Spiritborn_Skill_Vortex",
+      "text": "Vortex Effect"
+     },
+     {
+      "family": "Projectiles_Skill_Spiritborn_RazorWing",
+      "text": "Razor Wing Fires Additional Projectiles"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Spiritborn_Weapon_Gorilla",
+    "manual": "Gorilla Augments",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Spiritborn_Skill_RockSplitter",
+      "text": "Rock Splitter Effect"
+     },
+     {
+      "family": "Special_Skill_Spiritborn_CrushingHand_ExtraHit",
+      "text": "Crushing Hand Extra Hit"
+     },
+     {
+      "family": "Damage_Spiritborn_Skill_Protector",
+      "text": "Protector Effect"
+     },
+     {
+      "family": "Special_Spiritborn_GorillaSunPotency",
+      "text": "Gorilla Sun Potency"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Spiritborn_Weapon_Gorilla2",
+    "manual": "Forest Augments",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Spiritborn_Skill_Payback",
+      "text": "Payback Effect"
+     },
+     {
+      "family": "Damage_Spiritborn_Skill_ConcussiveStomp",
+      "text": "Concussive Stomp Effect"
+     },
+     {
+      "family": "PassiveRankBonus_Spiritborn_Dominant",
+      "text": "Ranks to Dominant"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Spiritborn_Weapon_Jaguar",
+    "manual": "Jaguar Augments",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Spiritborn_Skill_Thrash",
+      "text": "Thrash Effect"
+     },
+     {
+      "family": "Special_Skill_Spiritborn_Rake_ExtraHit",
+      "text": "Rake Extra Hit"
+     },
+     {
+      "family": "Damage_Spiritborn_Skill_Hunter",
+      "text": "Hunter Effect"
+     },
+     {
+      "family": "Special_Spiritborn_JaguarSunPotency",
+      "text": "Jaguar Sun Potency"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Spiritborn_Weapon_Jaguar2",
+    "manual": "Plains Augments",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Spiritborn_Skill_RushingClaw",
+      "text": "Rushing Claw Effect"
+     },
+     {
+      "family": "Special_Spiritborn_RavagerExtraHit",
+      "text": "Ravager Extra Hit"
+     },
+     {
+      "family": "PassiveRankBonus_Spiritborn_Furnace",
+      "text": "Ranks to Furnace"
+     },
+     {
+      "family": "Special_Spiritborn_CirclePotency",
+      "text": "Circle Potency"
+     }
+    ]
+   }
+  ],
+  "Warlock": [
+   {
+    "recipe": "Tempering_Generic_Defensive_Resistance",
+    "manual": "Natural Resistance",
+    "category": "Defensive",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Pants",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_Resistance_Single_Fire",
+      "text": "Fire Resistance"
+     },
+     {
+      "family": "Generic_Resistance_Single_Lightning",
+      "text": "Lightning Resistance"
+     },
+     {
+      "family": "Generic_Resistance_Single_Cold",
+      "text": "Cold Resistance"
+     },
+     {
+      "family": "Generic_Resistance_Single_Poison",
+      "text": "Poison Resistance"
+     },
+     {
+      "family": "Generic_Resistance_Single_Shadow",
+      "text": "Shadow Resistance"
+     },
+     {
+      "family": "Generic_Resistance_Single_Physical",
+      "text": "Physical Resistance"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Defensive_Simple",
+    "manual": "Worldly Endurance",
+    "category": "Defensive",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Pants",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_LifeMax",
+      "text": "Maximum Life"
+     },
+     {
+      "family": "Generic_Armor",
+      "text": "Armor"
+     },
+     {
+      "family": "Generic_Resistance_All",
+      "text": "Resistance to All Elements"
+     },
+     {
+      "family": "Generic_ResolveStacks",
+      "text": "Resolve Stacks"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Mobility_Movement",
+    "manual": "Natural Motion",
+    "category": "Mobility",
+    "slots": [
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "MovementSpeed_Generic",
+      "text": "Movement Speed"
+     },
+     {
+      "family": "MovementSpeed_Generic_AfterEliteKill",
+      "text": "Movement Speed After Elite Kill"
+     },
+     {
+      "family": "CDR_Tag_Generic_Mobility",
+      "text": "Mobility Cooldown Reduction"
+     },
+     {
+      "family": "Generic_Evade_CDR",
+      "text": "Evade Cooldown Reduction"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Offensive_Damage_Conditional",
+    "manual": "Worldly Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "CritDamage_Generic_All",
+      "text": "Critical Strike Damage"
+     },
+     {
+      "family": "Damage_Generic_to_DoT",
+      "text": "Damage Over Time"
+     },
+     {
+      "family": "Damage_Generic_to_Vulnerable",
+      "text": "Vulnerable Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Offensive_Damage_Elemental_Day",
+    "manual": "Elemental Finesse - Day",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Generic_Type_Physical",
+      "text": "Physical Damage"
+     },
+     {
+      "family": "Damage_Generic_Type_Fire",
+      "text": "Fire Damage"
+     },
+     {
+      "family": "Damage_Generic_Type_Lightning",
+      "text": "Lightning Damage"
+     },
+     {
+      "family": "Damage_Generic_Type_Holy",
+      "text": "Holy Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Offensive_Damage_Elemental_Night",
+    "manual": "Elemental Finesse - Night",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Generic_Type_Cold",
+      "text": "Cold Damage"
+     },
+     {
+      "family": "Damage_Generic_Type_Poison",
+      "text": "Poison Damage"
+     },
+     {
+      "family": "Damage_Generic_Type_Shadow",
+      "text": "Shadow Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Offensive_Damage_Simple",
+    "manual": "Natural Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Damage_Generic_All",
+      "text": "Damage"
+     },
+     {
+      "family": "Damage_Generic_to_CCd",
+      "text": "Damage to Crowd Controlled Enemies"
+     },
+     {
+      "family": "Damage_Generic_vs_Close",
+      "text": "Damage to Close Enemies"
+     },
+     {
+      "family": "Damage_Generic_vs_Distant",
+      "text": "Damage to Distant Enemies"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Offensive_Damage_SkillTypes",
+    "manual": "Sharpened Finesse",
+    "category": "Offensive",
+    "slots": [
+     "Weapon",
+     "Gloves",
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_DamageWhenSpendingResolve",
+      "text": "Damage when Spending Resolve"
+     },
+     {
+      "family": "Generic_Overpower_DamagePerStack",
+      "text": "Damage Per Overpower Stack"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Resource_Complex",
+    "manual": "Worldly Stability",
+    "category": "Resource",
+    "slots": [
+     "Amulet",
+     "Ring"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_ResourceGain",
+      "text": "Resource Generation"
+     },
+     {
+      "family": "Generic_Resource_Cost_Reduction",
+      "text": "Resource Cost Reduction"
+     },
+     {
+      "family": "Generic_LuckyHit_Resource",
+      "text": "Lucky Hit: Chance to Restore Primary Resource"
+     },
+     {
+      "family": "Generic_CDR",
+      "text": "Cooldown Reduction"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Utility_LuckyCC",
+    "manual": "Worldly Fortune",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Luck_Generic_All",
+      "text": "Lucky Hit Chance"
+     },
+     {
+      "family": "CC_Duration_Reduction_Generic_All",
+      "text": "Impairment Reduction"
+     },
+     {
+      "family": "Duration_Generic_CC_All",
+      "text": "Crowd Control Duration"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Utility_Toolbox",
+    "manual": "Natural Schemes",
+    "category": "Utility",
+    "slots": [
+     "Offhand",
+     "Helm",
+     "Chest",
+     "Gloves",
+     "Pants",
+     "Boots",
+     "Amulet"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_Thorns",
+      "text": "Thorns"
+     },
+     {
+      "family": "Generic_FortifyGain",
+      "text": "Fortify Generation"
+     },
+     {
+      "family": "Generic_BarrierGain",
+      "text": "Barrier Generation"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Weapon_APSCrit",
+    "manual": "Worldly Destruction",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_AttackSpeed",
+      "text": "Attack Speed"
+     },
+     {
+      "family": "Generic_CritChance",
+      "text": "Critical Strike Chance"
+     },
+     {
+      "family": "Damage_Generic_LuckHit_Vulnerable",
+      "text": "Lucky Hit: Chance to Make Enemies Vulnerable"
+     },
+     {
+      "family": "Damage_Generic_LuckHit_Weakened",
+      "text": "Lucky Hit: Chance to Weaken"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Weapon_FlatDamageDay",
+    "manual": "Elemental Surge — Day",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Physical",
+      "text": "Lucky Hit: Chance to Deal Physical Damage"
+     },
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Fire",
+      "text": "Lucky Hit: Chance to Deal Fire Damage"
+     },
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Lightning",
+      "text": "Lucky Hit: Chance to Deal Lightning Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Weapon_FlatDamageNight",
+    "manual": "Elemental Surge — Night",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Cold",
+      "text": "Lucky Hit: Chance to Deal Cold Damage"
+     },
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Poison",
+      "text": "Lucky Hit: Chance to Deal Poison Damage"
+     },
+     {
+      "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Shadow",
+      "text": "Lucky Hit: Chance to Deal Shadow Damage"
+     }
+    ]
+   },
+   {
+    "recipe": "Tempering_Generic_Weapon_Procs",
+    "manual": "Worldly Afflictions",
+    "category": "Weapon",
+    "slots": [
+     "Weapon"
+    ],
+    "legacy": false,
+    "tier": 3,
+    "affixes": [
+     {
+      "family": "Generic_LuckyHit_Daze",
+      "text": "Lucky Hit: Chance to Daze"
+     },
+     {
+      "family": "Generic_LuckyHit_Freeze",
+      "text": "Lucky Hit: Chance to Freeze"
+     },
+     {
+      "family": "Generic_LuckyHit_Immobilize",
+      "text": "Lucky Hit: Chance to Immobilize"
+     },
+     {
+      "family": "Generic_LuckyHit_Slow",
+      "text": "Lucky Hit: Chance to Slow"
+     },
+     {
+      "family": "Generic_LuckyHit_Stun",
+      "text": "Lucky Hit: Chance to Stun"
+     }
+    ]
+   }
+  ]
+ }
+}
