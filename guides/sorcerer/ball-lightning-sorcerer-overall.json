@@ -545,7 +545,7 @@
         "greater_affixes": [
           "Critical Strike Damage Multiplier"
         ],
-        "temper": "Shock Augments — Surge: Ball Lightning Fires Additional Projectiles",
+        "temper": "Shock Augments — Surge: Chance for Ball Lightning Projectiles to Cast Twice",
         "masterwork": "Critical Strike Damage Multiplier",
         "socket": "",
         "fallback_affixes": [
@@ -822,7 +822,7 @@
             "greater_affixes": [
               "Critical Strike Damage Multiplier"
             ],
-            "temper": "Shock Augments — Surge: Ball Lightning Fires Additional Projectiles",
+            "temper": "Shock Augments — Surge: Chance for Ball Lightning Projectiles to Cast Twice",
             "masterwork": "Critical Strike Damage Multiplier",
             "socket": "",
             "fallback_affixes": [
@@ -1017,7 +1017,7 @@
             "greater_affixes": [
               "Critical Strike Damage Multiplier"
             ],
-            "temper": "Shock Augments — Surge: Ball Lightning Fires Additional Projectiles",
+            "temper": "Shock Augments — Surge: Chance for Ball Lightning Projectiles to Cast Twice",
             "masterwork": "Critical Strike Damage Multiplier",
             "socket": "",
             "fallback_affixes": [
@@ -1242,7 +1242,7 @@
             "greater_affixes": [
               "Critical Strike Damage Multiplier"
             ],
-            "temper": "Shock Augments — Surge: Ball Lightning Fires Additional Projectiles",
+            "temper": "Shock Augments — Surge: Chance for Ball Lightning Projectiles to Cast Twice",
             "masterwork": "Critical Strike Damage Multiplier",
             "socket": "",
             "fallback_affixes": [
@@ -1323,7 +1323,7 @@
       {
         "slot": "Weapon",
         "manual": "Shock Augments — Surge",
-        "affix": "Ball Lightning Fires Additional Projectiles"
+        "affix": "Chance for Ball Lightning Projectiles to Cast Twice"
       },
       {
         "slot": "Focus",

@@ -30,17 +30,17 @@ PLANS = {
     "dok-poison": dict(ARMOUR, **{
         "Weapon 1": ["Elemental Surge — Night: Lucky Hit: Chance to Deal Poison Damage"],
         "Main Hand": ["Elemental Surge — Night: Lucky Hit: Chance to Deal Poison Damage"],
-        "Weapon 2": ["Agile Augments: Dance of Knives Fires Additional Projectiles"],
-        "Off-Hand": ["Agile Augments: Dance of Knives Fires Additional Projectiles"],
+        "Weapon 2": ["Agile Augments: Chance for Dance of Knives Projectiles to Cast Twice"],
+        "Off-Hand": ["Agile Augments: Chance for Dance of Knives Projectiles to Cast Twice"],
         "Ranged": ["Worldly Finesse: Damage Over Time"],
-        "Weapon": ["Agile Augments: Dance of Knives Fires Additional Projectiles"],
+        "Weapon": ["Agile Augments: Chance for Dance of Knives Projectiles to Cast Twice"],
         "Gloves": ["Worldly Finesse: Vulnerable Damage"],
         "Ring": ["Worldly Finesse: Damage Over Time"],
         "Amulet": ["Skillful Finesse: Imbuement Potency"],
     }),
     # AI Dance of Knives (Cutthroat crit + Vulnerable).
     "dok-crit": dict(ARMOUR, **{
-        "Weapon": ["Agile Augments: Dance of Knives Fires Additional Projectiles"],
+        "Weapon": ["Agile Augments: Chance for Dance of Knives Projectiles to Cast Twice"],
         "Weapon (2H)": ["Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable"],
         "Gloves": ["Cutthroat Finesse: Cutthroat Critical Strike Chance"],
         "Ring": ["Worldly Finesse: Critical Strike Damage"],
@@ -59,8 +59,8 @@ PLANS = {
     }),
     # Penetrating Shot (Marksman crit + Vulnerable).
     "penshot": dict(ARMOUR, **{
-        "Weapon (2H)": ["Marksman Augments — Core: Penetrating Shot Fires Additional Projectiles"],
-        "Ranged": ["Marksman Augments — Core: Penetrating Shot Fires Additional Projectiles"],
+        "Weapon (2H)": ["Marksman Augments — Core: Chance for Penetrating Shot Projectiles to Cast Twice"],
+        "Ranged": ["Marksman Augments — Core: Chance for Penetrating Shot Projectiles to Cast Twice"],
         "Weapon": ["Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable"],
         "Gloves": ["Marksman Finesse: Marksman Critical Strike Chance"],
         "Ring": ["Worldly Finesse: Critical Strike Damage"],
@@ -88,7 +88,7 @@ PLANS = {
     }),
     # Ball Lightning Sorcerer (Vulnerable + crit damage, cooldowns).
     "ball-lightning": dict(ARMOUR, **{
-        "Weapon": ["Shock Augments — Surge: Ball Lightning Fires Additional Projectiles"],
+        "Weapon": ["Shock Augments — Surge: Chance for Ball Lightning Projectiles to Cast Twice"],
         "Offhand": ["Worldly Fortune: Lucky Hit Chance"],
         "Gloves": ["Worldly Finesse: Critical Strike Damage"],
         "Ring": ["Worldly Finesse: Vulnerable Damage"],

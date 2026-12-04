@@ -387,7 +387,7 @@ shows them in a red "Temper & Masterwork" box on each item card and in the last 
 
 - `temper`: `"Manual: Affix"`, using the manual's in-game name and the affix you choose from it,
   e.g. `"Cutthroat Finesse: Cutthroat Critical Strike Chance"`,
-  `"Agile Augments: Dance of Knives Fires Additional Projectiles"`. One per item (an item holds one
+  `"Agile Augments: Chance for Dance of Knives Projectiles to Cast Twice"`. One per item (an item holds one
   tempered affix). Rares, Legendaries, Uniques and Mythics can all be tempered. Talismans, charms
   and seals take none.
 - The manual must belong to the class (or be a generic one) and fit the slot. The slots come from

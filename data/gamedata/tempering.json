@@ -29,15 +29,18 @@
     "affixes": [
      {
       "family": "CDR_Skill_Barb_GroundStomp",
-      "text": "Ground Stomp Cooldown Reduction"
+      "text": "Ground Stomp Cooldown Reduction",
+      "source": "game"
      },
      {
       "family": "CDR_Skill_Barb_IronSkin",
-      "text": "Iron Skin Cooldown Reduction"
+      "text": "Iron Skin Cooldown Reduction",
+      "source": "game"
      },
      {
       "family": "CDR_Skill_Barb_ChallengingShout",
-      "text": "Challenging Shout Cooldown Reduction"
+      "text": "Challenging Shout Cooldown Reduction",
+      "source": "game"
      }
     ]
    },
@@ -57,15 +60,18 @@
     "affixes": [
      {
       "family": "Special_Skill_Barb_LungingStrike_Healing",
-      "text": "Chance for Lunging Strike Healing Projectiles to Cast Twice"
+      "text": "Chance for Lunging Strike Healing Projectiles to Cast Twice",
+      "source": "game"
      },
      {
       "family": "PassiveRankBonus_Barb_09_RaidLeader",
-      "text": "Ranks to Raid Leader"
+      "text": "Ranks to Raid Leader",
+      "source": "derived"
      },
      {
       "family": "PassiveRankBonus_Barb_Warlord_T3_N3_InvigoratingFury",
-      "text": "Ranks to Invigorating Fury"
+      "text": "Ranks to Invigorating Fury",
+      "source": "derived"
      }
     ]
    },
@@ -82,7 +88,8 @@
     "affixes": [
      {
       "family": "CDR_Skill_Barb_Leap",
-      "text": "Leap Cooldown Reduction"
+      "text": "Leap Cooldown Reduction",
+      "source": "game"
      }
     ]
    },
@@ -101,7 +108,8 @@
     "affixes": [
      {
       "family": "Damage_Generic_All",
-      "text": "Damage"
+      "text": "Damage",
+      "source": "game"
      }
     ]
    },
@@ -120,15 +128,18 @@
     "affixes": [
      {
       "family": "Damage_Barb_WhileBerserking",
-      "text": "Damage While Berserking"
+      "text": "Damage While Berserking",
+      "source": "derived"
      },
      {
       "family": "Damage_BarbRogue_WithWeaponSwap",
-      "text": "Damage when Swapping Weapons"
+      "text": "Damage when Swapping Weapons",
+      "source": "game"
      },
      {
       "family": "Damage_Barb_DoT_Bleed",
-      "text": "Bleed Damage over Time"
+      "text": "Bleed Damage over Time",
+      "source": "derived"
      }
     ]
    },
@@ -147,15 +158,18 @@
     "affixes": [
      {
       "family": "Damage_Barb_With2HBludgeon",
-      "text": "Damage with Two-Handed Bludgeoning Weapons"
+      "text": "Damage with Two-Handed Bludgeoning Weapons",
+      "source": "derived"
      },
      {
       "family": "Damage_Barb_With2HSlash",
-      "text": "Damage with Two-Handed Slashing Weapons"
+      "text": "Damage with Two-Handed Slashing Weapons",
+      "source": "derived"
      },
      {
       "family": "Damage_BarbRogue_WithDualWield",
-      "text": "Damage With Dual Wield"
+      "text": "Damage With Dual Wield",
+      "source": "derived"
      }
     ]
    },
@@ -174,19 +188,23 @@
     "affixes": [
      {
       "family": "Damage_Barb_Tag_WeaponMastery",
-      "text": "Weapon Mastery Damage"
+      "text": "Weapon Mastery Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Barb_Tag_Brawling",
-      "text": "Brawling Damage"
+      "text": "Brawling Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Barb_Tag_Ancient",
-      "text": "Ancient Damage"
+      "text": "Ancient Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Barb_Tag_Earthquake",
-      "text": "Earthquake Damage"
+      "text": "Earthquake Damage",
+      "source": "game"
      }
     ]
    },
@@ -203,7 +221,8 @@
     "affixes": [
      {
       "family": "CDR_Skill_Barb_WarCry",
-      "text": "War Cry Cooldown Reduction"
+      "text": "War Cry Cooldown Reduction",
+      "source": "game"
      }
     ]
    },
@@ -220,15 +239,18 @@
     "affixes": [
      {
       "family": "CDR_Skill_Barb_CalloftheAncients",
-      "text": "Call of the Ancients Cooldown Reduction"
+      "text": "Call of the Ancients Cooldown Reduction",
+      "source": "game"
      },
      {
       "family": "CDR_Skill_Barb_IronMaelstrom",
-      "text": "Iron Maelstrom Cooldown Reduction"
+      "text": "Iron Maelstrom Cooldown Reduction",
+      "source": "game"
      },
      {
       "family": "CDR_Skill_Barb_WrathoftheBerserker",
-      "text": "Wrath of the Berserker Cooldown Reduction"
+      "text": "Wrath of the Berserker Cooldown Reduction",
+      "source": "game"
      }
     ]
    },
@@ -245,19 +267,23 @@
     "affixes": [
      {
       "family": "CDR_Tag_Barb_WeaponMastery",
-      "text": "Weapon Mastery Cooldown Reduction"
+      "text": "Weapon Mastery Cooldown Reduction",
+      "source": "game"
      },
      {
       "family": "CDR_Skill_Barb_DeathBlow",
-      "text": "Death Blow Cooldown Reduction"
+      "text": "Death Blow Cooldown Reduction",
+      "source": "game"
      },
      {
       "family": "CDR_Skill_Barb_Rupture",
-      "text": "Rupture Cooldown Reduction"
+      "text": "Rupture Cooldown Reduction",
+      "source": "game"
      },
      {
       "family": "CDR_Skill_Barb_SteelGrasp",
-      "text": "Steel Grasp Cooldown Reduction"
+      "text": "Steel Grasp Cooldown Reduction",
+      "source": "game"
      }
     ]
    },
@@ -274,7 +300,8 @@
     "affixes": [
      {
       "family": "Resource_Gain_Generic_Tag_Basics",
-      "text": "Basics Resource Generation"
+      "text": "Basics Resource Generation",
+      "source": "game"
      }
     ]
    },
@@ -290,15 +317,18 @@
     "affixes": [
      {
       "family": "Size_Skill_Barb_DoubleSwing",
-      "text": "Double Swing Size"
+      "text": "Double Swing Size",
+      "source": "template"
      },
      {
       "family": "Size_Skill_Barb_Whirlwind",
-      "text": "Whirlwind Size"
+      "text": "Whirlwind Size",
+      "source": "template"
      },
      {
       "family": "Duration_Buff_Barb_Berserking",
-      "text": "Berserking Duration"
+      "text": "Berserking Duration",
+      "source": "derived"
      }
     ]
    },
@@ -320,15 +350,18 @@
     "affixes": [
      {
       "family": "Size_Skill_Barb_Rend",
-      "text": "Rend Size"
+      "text": "Rend Size",
+      "source": "template"
      },
      {
       "family": "Size_Skill_Barb_Rupture",
-      "text": "Rupture Size"
+      "text": "Enhanced Rupture Explosion Size",
+      "source": "template"
      },
      {
       "family": "PassiveRankBonus_Barb_11_HamstringTier3",
-      "text": "Ranks to Hamstring"
+      "text": "Ranks to Hamstring",
+      "source": "derived"
      }
     ]
    },
@@ -350,7 +383,8 @@
     "affixes": [
      {
       "family": "Duration_Generic_CC_Stun",
-      "text": "Stun Duration"
+      "text": "Stun Duration",
+      "source": "derived"
      }
     ]
    },
@@ -372,15 +406,18 @@
     "affixes": [
      {
       "family": "Size_Skill_Barb_GroundStomp",
-      "text": "Ground Stomp Size"
+      "text": "Ground Stomp Size",
+      "source": "template"
      },
      {
       "family": "Size_Skill_Barb_Leap",
-      "text": "Leap Size"
+      "text": "Leap Slam Size",
+      "source": "template"
      },
      {
       "family": "Size_Skill_Barb_DustDevil",
-      "text": "Dust Devil Size"
+      "text": "Dust Devil Size",
+      "source": "template"
      }
     ]
    },
@@ -402,15 +439,18 @@
     "affixes": [
      {
       "family": "Size_Skill_Barb_HammeroftheAncients",
-      "text": "Hammer of the Ancients Size"
+      "text": "Hammer of the Ancients Size",
+      "source": "template"
      },
      {
       "family": "Size_Skill_Barb_Upheaval",
-      "text": "Upheaval Size"
+      "text": "Upheaval Size",
+      "source": "template"
      },
      {
       "family": "Size_Skill_X1_Barbarian_WeaponThrow",
-      "text": "Weapon Throw Size"
+      "text": "Weapon Throw Pulse Size",
+      "source": "template"
      }
     ]
    },
@@ -432,15 +472,18 @@
     "affixes": [
      {
       "family": "Special_Skill_Barb_SteelGrasp_Stun",
-      "text": "Steel Grasp Stun Effect"
+      "text": "Steel Grasp Stun Effect",
+      "source": "game"
      },
      {
       "family": "Special_Skill_Barb_Upheaval_StunOnOverpower",
-      "text": "Upheaval Stun On Overpower Effect"
+      "text": "Upheaval Stun On Overpower Effect",
+      "source": "game"
      },
      {
       "family": "PassiveRankBonus_Barb_02_Concussion",
-      "text": "Ranks to Concussion"
+      "text": "Ranks to Concussion",
+      "source": "derived"
      }
     ]
    },
@@ -462,7 +505,8 @@
     "affixes": [
      {
       "family": "Generic_Thorns_WhileFortified",
-      "text": "Thorns while Fortified"
+      "text": "Thorns while Fortified",
+      "source": "game"
      }
     ]
    },
@@ -484,15 +528,18 @@
     "affixes": [
      {
       "family": "Duration_Skill_Barb_Kick",
-      "text": "Kick Duration"
+      "text": "Kick Duration",
+      "source": "template"
      },
      {
       "family": "PassiveRankBonus_Barb_Berserker_T2_N2_ExposeVulnerability",
-      "text": "Ranks to Expose Vulnerability"
+      "text": "Ranks to Expose Vulnerability",
+      "source": "derived"
      },
      {
       "family": "PassiveRankBonus_Barb_08_PressurePoint",
-      "text": "Ranks to Pressure Point"
+      "text": "Ranks to Pressure Point",
+      "source": "derived"
      }
     ]
    },
@@ -508,19 +555,23 @@
     "affixes": [
      {
       "family": "Hit_Twice_Skill_Barb_Bash",
-      "text": "Chance for Bash to Hit Twice"
+      "text": "Chance for Bash to Hit Twice",
+      "source": "template"
      },
      {
       "family": "Hit_Twice_Skill_Barb_Frenzy",
-      "text": "Chance for Frenzy to Hit Twice"
+      "text": "Chance for Frenzy to Hit Twice",
+      "source": "template"
      },
      {
       "family": "Double_Damage_Skill_Barb_LungingStrike",
-      "text": "Chance for Lunging Strike to Deal Double Damage"
+      "text": "Chance for Lunging Strike to Deal Double Damage",
+      "source": "template"
      },
      {
       "family": "Duration_Skill_Barb_Flay",
-      "text": "Flay Duration"
+      "text": "Flay Duration",
+      "source": "template"
      }
     ]
    },
@@ -536,15 +587,18 @@
     "affixes": [
      {
       "family": "PassiveRankBonus_Barb_12_CutToTheBoneTier3",
-      "text": "Ranks to Cut To The Bone"
+      "text": "Ranks to Cut To The Bone",
+      "source": "derived"
      },
      {
       "family": "Hit_Twice_Skill_Barb_Rend",
-      "text": "Chance for Rend to Hit Twice"
+      "text": "Chance for Rend to Hit Twice",
+      "source": "template"
      },
      {
       "family": "Double_Damage_Skill_Barb_Rupture",
-      "text": "Chance for Rupture to Deal Double Damage"
+      "text": "Chance for Rupture to Deal Double Damage",
+      "source": "template"
      }
     ]
    },
@@ -560,19 +614,23 @@
     "affixes": [
      {
       "family": "Double_Damage_Skill_Barb_Charge",
-      "text": "Chance for Charge to Deal Double Damage"
+      "text": "Chance for Charge to Deal Double Damage",
+      "source": "template"
      },
      {
       "family": "Double_Damage_Skill_Barb_Kick",
-      "text": "Chance for Kick to Deal Double Damage"
+      "text": "Chance for Kick to Deal Double Damage",
+      "source": "template"
      },
      {
       "family": "Double_Damage_Skill_Barb_Leap",
-      "text": "Chance for Leap to Deal Double Damage"
+      "text": "Chance for Leap to Deal Double Damage",
+      "source": "template"
      },
      {
       "family": "Hit_Twice_Skill_Barb_GroundStomp",
-      "text": "Chance for Ground Stomp to Hit Twice"
+      "text": "Chance for Ground Stomp to Hit Twice",
+      "source": "template"
      }
     ]
    },
@@ -588,19 +646,23 @@
     "affixes": [
      {
       "family": "Double_Damage_Skill_Barb_HotA",
-      "text": "Chance for Hammer of the Ancients to Deal Double Damage"
+      "text": "Chance for Hammer of the Ancients to Deal Double Damage",
+      "source": "template"
      },
      {
       "family": "Double_Damage_Skill_Barb_Whirlwind",
-      "text": "Chance for Whirlwind to Deal Double Damage"
+      "text": "Chance for Whirlwind to Deal Double Damage",
+      "source": "template"
      },
      {
       "family": "Double_Damage_Skill_Barb_Upheaval",
-      "text": "Chance for Upheaval to Deal Double Damage"
+      "text": "Chance for Upheaval to Deal Double Damage",
+      "source": "template"
      },
      {
       "family": "Hit_Twice_Skill_Barb_DoubleSwing",
-      "text": "Chance for Double Swing to Hit Twice"
+      "text": "Chance for Double Swing to Hit Twice",
+      "source": "template"
      }
     ]
    },
@@ -616,15 +678,18 @@
     "affixes": [
      {
       "family": "Projectiles_Skill_Barb_DustDevil",
-      "text": "Dust Devil Fires Additional Projectiles"
+      "text": "Chance for Dust Devils to Cast Twice",
+      "source": "template"
      },
      {
       "family": "Projectiles_Skill_Barb_Earthquake",
-      "text": "Earthquake Fires Additional Projectiles"
+      "text": "Chance for Earthquakes to Cast Twice",
+      "source": "template"
      },
      {
       "family": "Duration_Skill_Barb_Earthquake",
-      "text": "Earthquake Duration"
+      "text": "Earthquake Duration",
+      "source": "template"
      }
     ]
    },
@@ -640,15 +705,18 @@
     "affixes": [
      {
       "family": "PassiveRankBonus_Barb_13_Warpath",
-      "text": "Ranks to Warpath"
+      "text": "Ranks to Warpath",
+      "source": "derived"
      },
      {
       "family": "PassiveRankBonus_Barb_11_Belligerence",
-      "text": "Ranks to Belligerence"
+      "text": "Ranks to Belligerence",
+      "source": "derived"
      },
      {
       "family": "PassiveRankBonus_Barb_10_Wallop",
-      "text": "Ranks to Wallop"
+      "text": "Ranks to Wallop",
+      "source": "derived"
      }
     ]
    },
@@ -664,19 +732,23 @@
     "affixes": [
      {
       "family": "Double_Damage_Skill_Barb_MightyThrow",
-      "text": "Chance for Mighty Throw to Deal Double Damage"
+      "text": "Chance for Mighty Throw to Deal Double Damage",
+      "source": "template"
      },
      {
       "family": "Double_Damage_Skill_Barb_SteelGrasp",
-      "text": "Chance for Steel Grasp to Deal Double Damage"
+      "text": "Chance for Steel Grasp to Deal Double Damage",
+      "source": "template"
      },
      {
       "family": "Double_Damage_Skill_Barb_DeathBlow",
-      "text": "Chance for Death Blow to Deal Double Damage"
+      "text": "Chance for Death Blow to Deal Double Damage",
+      "source": "template"
      },
      {
       "family": "Hit_Twice_Skill_Barb_IronMaelstrom",
-      "text": "Chance for Iron Maelstrom to Hit Twice"
+      "text": "Chance for Iron Maelstrom to Hit Twice",
+      "source": "template"
      }
     ]
    },
@@ -696,27 +768,33 @@
     "affixes": [
      {
       "family": "Generic_Resistance_Single_Fire",
-      "text": "Fire Resistance"
+      "text": "Fire Resistance",
+      "source": "derived"
      },
      {
       "family": "Generic_Resistance_Single_Lightning",
-      "text": "Lightning Resistance"
+      "text": "Lightning Resistance",
+      "source": "derived"
      },
      {
       "family": "Generic_Resistance_Single_Cold",
-      "text": "Cold Resistance"
+      "text": "Cold Resistance",
+      "source": "derived"
      },
      {
       "family": "Generic_Resistance_Single_Poison",
-      "text": "Poison Resistance"
+      "text": "Poison Resistance",
+      "source": "derived"
      },
      {
       "family": "Generic_Resistance_Single_Shadow",
-      "text": "Shadow Resistance"
+      "text": "Shadow Resistance",
+      "source": "derived"
      },
      {
       "family": "Generic_Resistance_Single_Physical",
-      "text": "Physical Resistance"
+      "text": "Physical Resistance",
+      "source": "derived"
      }
     ]
    },
@@ -736,19 +814,23 @@
     "affixes": [
      {
       "family": "Generic_LifeMax",
-      "text": "Maximum Life"
+      "text": "Maximum Life",
+      "source": "game"
      },
      {
       "family": "Generic_Armor",
-      "text": "Armor"
+      "text": "Armor",
+      "source": "game"
      },
      {
       "family": "Generic_Resistance_All",
-      "text": "Resistance to All Elements"
+      "text": "Resistance to All Elements",
+      "source": "game"
      },
      {
       "family": "Generic_ResolveStacks",
-      "text": "Resolve Stacks"
+      "text": "Resolve Stacks",
+      "source": "derived"
      }
     ]
    },
@@ -765,19 +847,23 @@
     "affixes": [
      {
       "family": "MovementSpeed_Generic",
-      "text": "Movement Speed"
+      "text": "Movement Speed",
+      "source": "game"
      },
      {
       "family": "MovementSpeed_Generic_AfterEliteKill",
-      "text": "Movement Speed After Elite Kill"
+      "text": "Movement Speed After Elite Kill",
+      "source": "derived"
      },
      {
       "family": "CDR_Tag_Generic_Mobility",
-      "text": "Mobility Cooldown Reduction"
+      "text": "Mobility Cooldown Reduction",
+      "source": "game"
      },
      {
       "family": "Generic_Evade_CDR",
-      "text": "Evade Cooldown Reduction"
+      "text": "Evade Cooldown Reduction",
+      "source": "derived"
      }
     ]
    },
@@ -796,15 +882,18 @@
     "affixes": [
      {
       "family": "CritDamage_Generic_All",
-      "text": "Critical Strike Damage"
+      "text": "Critical Strike Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_to_DoT",
-      "text": "Damage Over Time"
+      "text": "Damage Over Time",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_to_Vulnerable",
-      "text": "Vulnerable Damage"
+      "text": "Vulnerable Damage",
+      "source": "game"
      }
     ]
    },
@@ -823,19 +912,23 @@
     "affixes": [
      {
       "family": "Damage_Generic_Type_Physical",
-      "text": "Physical Damage"
+      "text": "Physical Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_Type_Fire",
-      "text": "Fire Damage"
+      "text": "Fire Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_Type_Lightning",
-      "text": "Lightning Damage"
+      "text": "Lightning Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_Type_Holy",
-      "text": "Holy Damage"
+      "text": "Holy Damage",
+      "source": "game"
      }
     ]
    },
@@ -854,15 +947,18 @@
     "affixes": [
      {
       "family": "Damage_Generic_Type_Cold",
-      "text": "Cold Damage"
+      "text": "Cold Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_Type_Poison",
-      "text": "Poison Damage"
+      "text": "Poison Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_Type_Shadow",
-      "text": "Shadow Damage"
+      "text": "Shadow Damage",
+      "source": "game"
      }
     ]
    },
@@ -881,19 +977,23 @@
     "affixes": [
      {
       "family": "Damage_Generic_All",
-      "text": "Damage"
+      "text": "Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_to_CCd",
-      "text": "Damage to Crowd Controlled Enemies"
+      "text": "Damage to Crowd Controlled Enemies",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_vs_Close",
-      "text": "Damage to Close Enemies"
+      "text": "Damage to Close Enemies",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_vs_Distant",
-      "text": "Damage to Distant Enemies"
+      "text": "Damage to Distant Enemies",
+      "source": "game"
      }
     ]
    },
@@ -912,11 +1012,13 @@
     "affixes": [
      {
       "family": "Generic_DamageWhenSpendingResolve",
-      "text": "Damage when Spending Resolve"
+      "text": "Damage when Spending Resolve",
+      "source": "game"
      },
      {
       "family": "Generic_Overpower_DamagePerStack",
-      "text": "Damage Per Overpower Stack"
+      "text": "Damage Per Overpower Stack",
+      "source": "game"
      }
     ]
    },
@@ -933,19 +1035,23 @@
     "affixes": [
      {
       "family": "Generic_ResourceGain",
-      "text": "Resource Generation"
+      "text": "Resource Generation",
+      "source": "game"
      },
      {
       "family": "Generic_Resource_Cost_Reduction",
-      "text": "Resource Cost Reduction"
+      "text": "Resource Cost Reduction",
+      "source": "game"
      },
      {
       "family": "Generic_LuckyHit_Resource",
-      "text": "Lucky Hit: Chance to Restore Primary Resource"
+      "text": "Lucky Hit: Chance to Restore Primary Resource",
+      "source": "game"
      },
      {
       "family": "Generic_CDR",
-      "text": "Cooldown Reduction"
+      "text": "Cooldown Reduction",
+      "source": "derived"
      }
     ]
    },
@@ -967,15 +1073,18 @@
     "affixes": [
      {
       "family": "Luck_Generic_All",
-      "text": "Lucky Hit Chance"
+      "text": "Lucky Hit Chance",
+      "source": "game"
      },
      {
       "family": "CC_Duration_Reduction_Generic_All",
-      "text": "Impairment Reduction"
+      "text": "Impairment Reduction",
+      "source": "game"
      },
      {
       "family": "Duration_Generic_CC_All",
-      "text": "Crowd Control Duration"
+      "text": "Crowd Control Duration",
+      "source": "game"
      }
     ]
    },
@@ -997,15 +1106,18 @@
     "affixes": [
      {
       "family": "Generic_Thorns",
-      "text": "Thorns"
+      "text": "Thorns",
+      "source": "game"
      },
      {
       "family": "Generic_FortifyGain",
-      "text": "Fortify Generation"
+      "text": "Fortify Generation",
+      "source": "game"
      },
      {
       "family": "Generic_BarrierGain",
-      "text": "Barrier Generation"
+      "text": "Barrier Generation",
+      "source": "game"
      }
     ]
    },
@@ -1021,19 +1133,23 @@
     "affixes": [
      {
       "family": "Generic_AttackSpeed_BarbRogue",
-      "text": "Attack Speed"
+      "text": "Attack Speed",
+      "source": "game"
      },
      {
       "family": "Generic_CritChance_BarbRogue",
-      "text": "Critical Strike Chance"
+      "text": "Critical Strike Chance",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_LuckHit_Vulnerable_BarbRogue",
-      "text": "Lucky Hit: Chance to Make Enemies Vulnerable"
+      "text": "Lucky Hit: Chance to Make Enemies Vulnerable",
+      "source": "derived"
      },
      {
       "family": "Damage_Generic_LuckHit_Weakened_BarbRogue",
-      "text": "Lucky Hit: Chance to Weaken"
+      "text": "Lucky Hit: Chance to Weaken",
+      "source": "derived"
      }
     ]
    },
@@ -1049,15 +1165,18 @@
     "affixes": [
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Physical",
-      "text": "Lucky Hit: Chance to Deal Physical Damage"
+      "text": "Lucky Hit: Chance to Deal Physical Damage",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Fire",
-      "text": "Lucky Hit: Chance to Deal Fire Damage"
+      "text": "Lucky Hit: Chance to Deal Fire Damage",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Lightning",
-      "text": "Lucky Hit: Chance to Deal Lightning Damage"
+      "text": "Lucky Hit: Chance to Deal Lightning Damage",
+      "source": "derived"
      }
     ]
    },
@@ -1073,15 +1192,18 @@
     "affixes": [
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Cold",
-      "text": "Lucky Hit: Chance to Deal Cold Damage"
+      "text": "Lucky Hit: Chance to Deal Cold Damage",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Poison",
-      "text": "Lucky Hit: Chance to Deal Poison Damage"
+      "text": "Lucky Hit: Chance to Deal Poison Damage",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Shadow",
-      "text": "Lucky Hit: Chance to Deal Shadow Damage"
+      "text": "Lucky Hit: Chance to Deal Shadow Damage",
+      "source": "derived"
      }
     ]
    },
@@ -1097,23 +1219,28 @@
     "affixes": [
      {
       "family": "Generic_LuckyHit_Daze",
-      "text": "Lucky Hit: Chance to Daze"
+      "text": "Lucky Hit: Chance to Daze",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_Freeze",
-      "text": "Lucky Hit: Chance to Freeze"
+      "text": "Lucky Hit: Chance to Freeze",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_Immobilize",
-      "text": "Lucky Hit: Chance to Immobilize"
+      "text": "Lucky Hit: Chance to Immobilize",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_Slow",
-      "text": "Lucky Hit: Chance to Slow"
+      "text": "Lucky Hit: Chance to Slow",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_Stun",
-      "text": "Lucky Hit: Chance to Stun"
+      "text": "Lucky Hit: Chance to Stun",
+      "source": "derived"
      }
     ]
    },
@@ -1129,23 +1256,28 @@
     "affixes": [
      {
       "family": "Generic_LuckyHit_Daze_BarbRogue",
-      "text": "Lucky Hit: Chance to Daze"
+      "text": "Lucky Hit: Chance to Daze",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_Freeze_BarbRogue",
-      "text": "Lucky Hit: Chance to Freeze"
+      "text": "Lucky Hit: Chance to Freeze",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_Immobilize_BarbRogue",
-      "text": "Lucky Hit: Chance to Immobilize"
+      "text": "Lucky Hit: Chance to Immobilize",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_Slow_BarbRogue",
-      "text": "Lucky Hit: Chance to Slow"
+      "text": "Lucky Hit: Chance to Slow",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_Stun_BarbRogue",
-      "text": "Lucky Hit: Chance to Stun"
+      "text": "Lucky Hit: Chance to Stun",
+      "source": "derived"
      }
     ]
    }
@@ -1167,15 +1299,18 @@
     "affixes": [
      {
       "family": "CDR_Skill_Druid_CycloneArmor",
-      "text": "Cyclone Armor Cooldown Reduction"
+      "text": "Cyclone Armor Cooldown Reduction",
+      "source": "game"
      },
      {
       "family": "CDR_Skill_Druid_EarthenBulwark",
-      "text": "Earthen Bulwark Cooldown Reduction"
+      "text": "Earthen Bulwark Cooldown Reduction",
+      "source": "game"
      },
      {
       "family": "Duration_Skill_Druid_EarthenBulwark",
-      "text": "Earthen Bulwark Duration"
+      "text": "Earthen Bulwark Duration",
+      "source": "template"
      }
     ]
    },
@@ -1195,19 +1330,23 @@
     "affixes": [
      {
       "family": "CDR_Skill_Druid_BloodHowl",
-      "text": "Blood Howl Cooldown Reduction"
+      "text": "Blood Howl Cooldown Reduction",
+      "source": "game"
      },
      {
       "family": "CDR_Skill_Druid_DebilitatingRoar",
-      "text": "Debilitating Roar Cooldown Reduction"
+      "text": "Debilitating Roar Cooldown Reduction",
+      "source": "game"
      },
      {
       "family": "Duration_Skill_Druid_DebilitatingRoar",
-      "text": "Debilitating Roar Duration"
+      "text": "Debilitating Roar Duration",
+      "source": "template"
      },
      {
       "family": "PassiveRankBonus_Druid_Shapeshifting_T3_N2_NaturesResolve",
-      "text": "Ranks to Natures Resolve"
+      "text": "Ranks to Natures Resolve",
+      "source": "derived"
      }
     ]
    },
@@ -1224,7 +1363,8 @@
     "affixes": [
      {
       "family": "CDR_Skill_Druid_Trample",
-      "text": "Trample Cooldown Reduction"
+      "text": "Trample Cooldown Reduction",
+      "source": "game"
      }
     ]
    },
@@ -1243,15 +1383,18 @@
     "affixes": [
      {
       "family": "Double_Damage_Skill_Druid_Wolves",
-      "text": "Chance for Wolves to Deal Double Damage"
+      "text": "Chance for Wolves to Deal Double Damage",
+      "source": "template"
      },
      {
       "family": "Double_Damage_Skill_Druid_PoisonCreeper",
-      "text": "Chance for Poison Creeper to Deal Double Damage"
+      "text": "Chance for Poison Creeper to Deal Double Damage",
+      "source": "template"
      },
      {
       "family": "Double_Damage_Skill_Druid_Ravens",
-      "text": "Chance for Ravens to Deal Double Damage"
+      "text": "Chance for Ravens to Deal Double Damage",
+      "source": "template"
      }
     ]
    },
@@ -1270,19 +1413,23 @@
     "affixes": [
      {
       "family": "Damage_Druid_Tag_Earth",
-      "text": "Earth Damage"
+      "text": "Earth Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Druid_Tag_Versatile",
-      "text": "Versatile Damage"
+      "text": "Versatile Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Druid_Tag_Storm",
-      "text": "Storm Damage"
+      "text": "Storm Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Druid_Tag_Companion",
-      "text": "Companion Damage"
+      "text": "Companion Damage",
+      "source": "game"
      }
     ]
    },
@@ -1301,15 +1448,18 @@
     "affixes": [
      {
       "family": "Damage_Druid_Tag_Human",
-      "text": "Human Damage"
+      "text": "Human Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Druid_Tag_Werebear",
-      "text": "Werebear Damage"
+      "text": "Werebear Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Druid_Tag_Werewolf",
-      "text": "Werewolf Damage"
+      "text": "Werewolf Damage",
+      "source": "game"
      }
     ]
    },
@@ -1328,11 +1478,13 @@
     "affixes": [
      {
       "family": "Damage_Druid_Tag_Storm",
-      "text": "Storm Damage"
+      "text": "Storm Damage",
+      "source": "game"
      },
      {
       "family": "CritChance_Druid_Tag_Storm",
-      "text": "Storm Critical Strike Chance"
+      "text": "Storm Critical Strike Chance",
+      "source": "game"
      }
     ]
    },
@@ -1351,11 +1503,13 @@
     "affixes": [
      {
       "family": "AttackSpeed_Druid_Tag_Wolf",
-      "text": "Wolf Attack Speed"
+      "text": "Wolf Attack Speed",
+      "source": "game"
      },
      {
       "family": "CritChance_Druid_Tag_Wolf",
-      "text": "Wolf Critical Strike Chance"
+      "text": "Wolf Critical Strike Chance",
+      "source": "game"
      }
     ]
    },
@@ -1372,15 +1526,18 @@
     "affixes": [
      {
       "family": "CDR_Skill_Druid_Hurricane",
-      "text": "Hurricane Cooldown Reduction"
+      "text": "Hurricane Cooldown Reduction",
+      "source": "game"
      },
      {
       "family": "CDR_Skill_Druid_Boulder",
-      "text": "Boulder Cooldown Reduction"
+      "text": "Boulder Cooldown Reduction",
+      "source": "game"
      },
      {
       "family": "CDR_Skill_Druid_Rabies",
-      "text": "Rabies Cooldown Reduction"
+      "text": "Rabies Cooldown Reduction",
+      "source": "game"
      }
     ]
    },
@@ -1397,7 +1554,8 @@
     "affixes": [
      {
       "family": "CDR_Tag_Druid_Companions",
-      "text": "Companions Cooldown Reduction"
+      "text": "Companions Cooldown Reduction",
+      "source": "game"
      }
     ]
    },
@@ -1414,19 +1572,23 @@
     "affixes": [
      {
       "family": "CDR_Skill_Druid_Petrify",
-      "text": "Petrify Cooldown Reduction"
+      "text": "Petrify Cooldown Reduction",
+      "source": "game"
      },
      {
       "family": "CDR_Skill_Druid_Cataclysm",
-      "text": "Cataclysm Cooldown Reduction"
+      "text": "Cataclysm Cooldown Reduction",
+      "source": "game"
      },
      {
       "family": "CDR_Skill_Druid_Lacerate",
-      "text": "Lacerate Cooldown Reduction"
+      "text": "Lacerate Cooldown Reduction",
+      "source": "game"
      },
      {
       "family": "CDR_Skill_Druid_GrizzlyRage",
-      "text": "Grizzly Rage Cooldown Reduction"
+      "text": "Grizzly Rage Cooldown Reduction",
+      "source": "game"
      }
     ]
    },
@@ -1443,7 +1605,8 @@
     "affixes": [
      {
       "family": "Resource_After_Tag_Druid_Wrath",
-      "text": "Casting Wrath Skills Restores + Primary Resource"
+      "text": "Casting Wrath Skills Restores Primary Resource",
+      "source": "game"
      }
     ]
    },
@@ -1465,15 +1628,18 @@
     "affixes": [
      {
       "family": "Size_Skill_Druid_Pulverize",
-      "text": "Pulverize Size"
+      "text": "Pulverize Size",
+      "source": "template"
      },
      {
       "family": "Size_Skill_Druid_Maul",
-      "text": "Maul Size"
+      "text": "Maul Size",
+      "source": "template"
      },
      {
       "family": "Duration_Skill_Druid_Petrify",
-      "text": "Petrify Duration"
+      "text": "Petrify Duration",
+      "source": "template"
      }
     ]
    },
@@ -1495,19 +1661,23 @@
     "affixes": [
      {
       "family": "AttackSpeed_Druid_Skill_Wolves",
-      "text": "Wolves Attack Speed"
+      "text": "Wolves Attack Speed",
+      "source": "game"
      },
      {
       "family": "AttackSpeed_Druid_Skill_Ravens",
-      "text": "Ravens Attack Speed"
+      "text": "Ravens Attack Speed",
+      "source": "game"
      },
      {
       "family": "Duration_Skill_Druid_PoisonCreeper",
-      "text": "Poison Creeper Duration"
+      "text": "Poison Creeper Duration",
+      "source": "template"
      },
      {
       "family": "Size_Skill_Druid_Ravens",
-      "text": "Ravens Size"
+      "text": "Ravens Active Size",
+      "source": "template"
      }
     ]
    },
@@ -1529,15 +1699,18 @@
     "affixes": [
      {
       "family": "Size_Skill_Druid_Hurricane",
-      "text": "Hurricane Size"
+      "text": "Hurricane Size",
+      "source": "template"
      },
      {
       "family": "Duration_Skill_Druid_Hurricane",
-      "text": "Hurricane Duration"
+      "text": "Hurricane Duration",
+      "source": "template"
      },
      {
       "family": "Size_Skill_Druid_CycloneArmor",
-      "text": "Cyclone Armor Size"
+      "text": "Cyclone Armor Active Size",
+      "source": "template"
      }
     ]
    },
@@ -1553,15 +1726,18 @@
     "affixes": [
      {
       "family": "Hit_Twice_Skill_Druid_Maul",
-      "text": "Chance for Maul to Hit Twice"
+      "text": "Chance for Maul to Hit Twice",
+      "source": "template"
      },
      {
       "family": "Hit_Twice_Skill_Druid_Pulverize",
-      "text": "Chance for Pulverize to Hit Twice"
+      "text": "Chance for Pulverize to Hit Twice",
+      "source": "template"
      },
      {
       "family": "Double_Damage_Skill_Druid_Trample",
-      "text": "Chance for Trample to Deal Double Damage"
+      "text": "Chance for Trample to Deal Double Damage",
+      "source": "template"
      }
     ]
    },
@@ -1577,19 +1753,23 @@
     "affixes": [
      {
       "family": "Projectiles_Skill_Druid_EarthSpike",
-      "text": "Earth Spike Fires Additional Projectiles"
+      "text": "Chance for Earth Spike Projectiles to Cast Twice",
+      "source": "template"
      },
      {
       "family": "Projectiles_Skill_Druid_Landslide",
-      "text": "Landslide Fires Additional Projectiles"
+      "text": "Chance for Landslide Projectiles to Cast Twice",
+      "source": "template"
      },
      {
       "family": "Projectiles_Skill_Druid_Boulder",
-      "text": "Boulder Fires Additional Projectiles"
+      "text": "Chance for Boulder Projectiles to Cast Twice",
+      "source": "template"
      },
      {
       "family": "Projectiles_Skill_Druid_StoneBurst",
-      "text": "Stone Burst Fires Additional Projectiles"
+      "text": "Chance for Stone Burst to Cast Twice",
+      "source": "template"
      }
     ]
    },
@@ -1605,15 +1785,18 @@
     "affixes": [
      {
       "family": "Hit_Twice_Skill_Druid_Stormstrike",
-      "text": "Chance for Stormstrike to Hit Twice"
+      "text": "Chance for Stormstrike to Hit Twice",
+      "source": "template"
      },
      {
       "family": "Double_Damage_Skill_Druid_LightningStorm",
-      "text": "Chance for Lightning Storm to Deal Double Damage"
+      "text": "Chance for Lightning Storm to Deal Double Damage",
+      "source": "template"
      },
      {
       "family": "Double_Damage_Skill_Druid_Cataclysm",
-      "text": "Chance for Cataclysm to Deal Double Damage"
+      "text": "Chance for Cataclysm to Deal Double Damage",
+      "source": "template"
      }
     ]
    },
@@ -1629,15 +1812,18 @@
     "affixes": [
      {
       "family": "Projectiles_Skill_Druid_WindShear",
-      "text": "Wind Shear Fires Additional Projectiles"
+      "text": "Chance for Wind Shear Projectiles to Cast Twice",
+      "source": "template"
      },
      {
       "family": "Projectiles_Skill_Druid_Tornado",
-      "text": "Tornado Fires Additional Projectiles"
+      "text": "Chance for Tornado Projectiles to Cast Twice",
+      "source": "template"
      },
      {
       "family": "Double_Damage_Skill_Druid_Hurricane",
-      "text": "Chance for Hurricane to Deal Double Damage"
+      "text": "Chance for Hurricane to Deal Double Damage",
+      "source": "template"
      }
     ]
    },
@@ -1653,19 +1839,23 @@
     "affixes": [
      {
       "family": "Hit_Twice_Skill_Druid_Shred",
-      "text": "Chance for Shred to Hit Twice"
+      "text": "Chance for Shred to Deal Double Damage",
+      "source": "template"
      },
      {
       "family": "Duration_Skill_Druid_Rabies",
-      "text": "Rabies Duration"
+      "text": "Rabies Duration",
+      "source": "template"
      },
      {
       "family": "Duration_Skill_Druid_Lacerate",
-      "text": "Lacerate Duration"
+      "text": "Lacerate Duration",
+      "source": "template"
      },
      {
       "family": "Double_Damage_Skill_Druid_Claw",
-      "text": "Chance for Claw to Deal Double Damage"
+      "text": "Chance for Claw to Deal Double Damage",
+      "source": "template"
      }
     ]
    },
@@ -1685,27 +1875,33 @@
     "affixes": [
      {
       "family": "Generic_Resistance_Single_Fire",
-      "text": "Fire Resistance"
+      "text": "Fire Resistance",
+      "source": "derived"
      },
      {
       "family": "Generic_Resistance_Single_Lightning",
-      "text": "Lightning Resistance"
+      "text": "Lightning Resistance",
+      "source": "derived"
      },
      {
       "family": "Generic_Resistance_Single_Cold",
-      "text": "Cold Resistance"
+      "text": "Cold Resistance",
+      "source": "derived"
      },
      {
       "family": "Generic_Resistance_Single_Poison",
-      "text": "Poison Resistance"
+      "text": "Poison Resistance",
+      "source": "derived"
      },
      {
       "family": "Generic_Resistance_Single_Shadow",
-      "text": "Shadow Resistance"
+      "text": "Shadow Resistance",
+      "source": "derived"
      },
      {
       "family": "Generic_Resistance_Single_Physical",
-      "text": "Physical Resistance"
+      "text": "Physical Resistance",
+      "source": "derived"
      }
     ]
    },
@@ -1725,19 +1921,23 @@
     "affixes": [
      {
       "family": "Generic_LifeMax",
-      "text": "Maximum Life"
+      "text": "Maximum Life",
+      "source": "game"
      },
      {
       "family": "Generic_Armor",
-      "text": "Armor"
+      "text": "Armor",
+      "source": "game"
      },
      {
       "family": "Generic_Resistance_All",
-      "text": "Resistance to All Elements"
+      "text": "Resistance to All Elements",
+      "source": "game"
      },
      {
       "family": "Generic_ResolveStacks",
-      "text": "Resolve Stacks"
+      "text": "Resolve Stacks",
+      "source": "derived"
      }
     ]
    },
@@ -1754,19 +1954,23 @@
     "affixes": [
      {
       "family": "MovementSpeed_Generic",
-      "text": "Movement Speed"
+      "text": "Movement Speed",
+      "source": "game"
      },
      {
       "family": "MovementSpeed_Generic_AfterEliteKill",
-      "text": "Movement Speed After Elite Kill"
+      "text": "Movement Speed After Elite Kill",
+      "source": "derived"
      },
      {
       "family": "CDR_Tag_Generic_Mobility",
-      "text": "Mobility Cooldown Reduction"
+      "text": "Mobility Cooldown Reduction",
+      "source": "game"
      },
      {
       "family": "Generic_Evade_CDR",
-      "text": "Evade Cooldown Reduction"
+      "text": "Evade Cooldown Reduction",
+      "source": "derived"
      }
     ]
    },
@@ -1785,15 +1989,18 @@
     "affixes": [
      {
       "family": "CritDamage_Generic_All",
-      "text": "Critical Strike Damage"
+      "text": "Critical Strike Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_to_DoT",
-      "text": "Damage Over Time"
+      "text": "Damage Over Time",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_to_Vulnerable",
-      "text": "Vulnerable Damage"
+      "text": "Vulnerable Damage",
+      "source": "game"
      }
     ]
    },
@@ -1812,19 +2019,23 @@
     "affixes": [
      {
       "family": "Damage_Generic_Type_Physical",
-      "text": "Physical Damage"
+      "text": "Physical Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_Type_Fire",
-      "text": "Fire Damage"
+      "text": "Fire Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_Type_Lightning",
-      "text": "Lightning Damage"
+      "text": "Lightning Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_Type_Holy",
-      "text": "Holy Damage"
+      "text": "Holy Damage",
+      "source": "game"
      }
     ]
    },
@@ -1843,15 +2054,18 @@
     "affixes": [
      {
       "family": "Damage_Generic_Type_Cold",
-      "text": "Cold Damage"
+      "text": "Cold Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_Type_Poison",
-      "text": "Poison Damage"
+      "text": "Poison Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_Type_Shadow",
-      "text": "Shadow Damage"
+      "text": "Shadow Damage",
+      "source": "game"
      }
     ]
    },
@@ -1870,19 +2084,23 @@
     "affixes": [
      {
       "family": "Damage_Generic_All",
-      "text": "Damage"
+      "text": "Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_to_CCd",
-      "text": "Damage to Crowd Controlled Enemies"
+      "text": "Damage to Crowd Controlled Enemies",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_vs_Close",
-      "text": "Damage to Close Enemies"
+      "text": "Damage to Close Enemies",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_vs_Distant",
-      "text": "Damage to Distant Enemies"
+      "text": "Damage to Distant Enemies",
+      "source": "game"
      }
     ]
    },
@@ -1901,11 +2119,13 @@
     "affixes": [
      {
       "family": "Generic_DamageWhenSpendingResolve",
-      "text": "Damage when Spending Resolve"
+      "text": "Damage when Spending Resolve",
+      "source": "game"
      },
      {
       "family": "Generic_Overpower_DamagePerStack",
-      "text": "Damage Per Overpower Stack"
+      "text": "Damage Per Overpower Stack",
+      "source": "game"
      }
     ]
    },
@@ -1922,19 +2142,23 @@
     "affixes": [
      {
       "family": "Generic_ResourceGain",
-      "text": "Resource Generation"
+      "text": "Resource Generation",
+      "source": "game"
      },
      {
       "family": "Generic_Resource_Cost_Reduction",
-      "text": "Resource Cost Reduction"
+      "text": "Resource Cost Reduction",
+      "source": "game"
      },
      {
       "family": "Generic_LuckyHit_Resource",
-      "text": "Lucky Hit: Chance to Restore Primary Resource"
+      "text": "Lucky Hit: Chance to Restore Primary Resource",
+      "source": "game"
      },
      {
       "family": "Generic_CDR",
-      "text": "Cooldown Reduction"
+      "text": "Cooldown Reduction",
+      "source": "derived"
      }
     ]
    },
@@ -1956,15 +2180,18 @@
     "affixes": [
      {
       "family": "Luck_Generic_All",
-      "text": "Lucky Hit Chance"
+      "text": "Lucky Hit Chance",
+      "source": "game"
      },
      {
       "family": "CC_Duration_Reduction_Generic_All",
-      "text": "Impairment Reduction"
+      "text": "Impairment Reduction",
+      "source": "game"
      },
      {
       "family": "Duration_Generic_CC_All",
-      "text": "Crowd Control Duration"
+      "text": "Crowd Control Duration",
+      "source": "game"
      }
     ]
    },
@@ -1986,15 +2213,18 @@
     "affixes": [
      {
       "family": "Generic_Thorns",
-      "text": "Thorns"
+      "text": "Thorns",
+      "source": "game"
      },
      {
       "family": "Generic_FortifyGain",
-      "text": "Fortify Generation"
+      "text": "Fortify Generation",
+      "source": "game"
      },
      {
       "family": "Generic_BarrierGain",
-      "text": "Barrier Generation"
+      "text": "Barrier Generation",
+      "source": "game"
      }
     ]
    },
@@ -2010,19 +2240,23 @@
     "affixes": [
      {
       "family": "Generic_AttackSpeed",
-      "text": "Attack Speed"
+      "text": "Attack Speed",
+      "source": "game"
      },
      {
       "family": "Generic_CritChance",
-      "text": "Critical Strike Chance"
+      "text": "Critical Strike Chance",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_LuckHit_Vulnerable",
-      "text": "Lucky Hit: Chance to Make Enemies Vulnerable"
+      "text": "Lucky Hit: Chance to Make Enemies Vulnerable",
+      "source": "derived"
      },
      {
       "family": "Damage_Generic_LuckHit_Weakened",
-      "text": "Lucky Hit: Chance to Weaken"
+      "text": "Lucky Hit: Chance to Weaken",
+      "source": "derived"
      }
     ]
    },
@@ -2038,15 +2272,18 @@
     "affixes": [
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Physical",
-      "text": "Lucky Hit: Chance to Deal Physical Damage"
+      "text": "Lucky Hit: Chance to Deal Physical Damage",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Fire",
-      "text": "Lucky Hit: Chance to Deal Fire Damage"
+      "text": "Lucky Hit: Chance to Deal Fire Damage",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Lightning",
-      "text": "Lucky Hit: Chance to Deal Lightning Damage"
+      "text": "Lucky Hit: Chance to Deal Lightning Damage",
+      "source": "derived"
      }
     ]
    },
@@ -2062,15 +2299,18 @@
     "affixes": [
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Cold",
-      "text": "Lucky Hit: Chance to Deal Cold Damage"
+      "text": "Lucky Hit: Chance to Deal Cold Damage",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Poison",
-      "text": "Lucky Hit: Chance to Deal Poison Damage"
+      "text": "Lucky Hit: Chance to Deal Poison Damage",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Shadow",
-      "text": "Lucky Hit: Chance to Deal Shadow Damage"
+      "text": "Lucky Hit: Chance to Deal Shadow Damage",
+      "source": "derived"
      }
     ]
    },
@@ -2086,23 +2326,28 @@
     "affixes": [
      {
       "family": "Generic_LuckyHit_Daze",
-      "text": "Lucky Hit: Chance to Daze"
+      "text": "Lucky Hit: Chance to Daze",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_Freeze",
-      "text": "Lucky Hit: Chance to Freeze"
+      "text": "Lucky Hit: Chance to Freeze",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_Immobilize",
-      "text": "Lucky Hit: Chance to Immobilize"
+      "text": "Lucky Hit: Chance to Immobilize",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_Slow",
-      "text": "Lucky Hit: Chance to Slow"
+      "text": "Lucky Hit: Chance to Slow",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_Stun",
-      "text": "Lucky Hit: Chance to Stun"
+      "text": "Lucky Hit: Chance to Stun",
+      "source": "derived"
      }
     ]
    }
@@ -2124,27 +2369,33 @@
     "affixes": [
      {
       "family": "Generic_Resistance_Single_Fire",
-      "text": "Fire Resistance"
+      "text": "Fire Resistance",
+      "source": "derived"
      },
      {
       "family": "Generic_Resistance_Single_Lightning",
-      "text": "Lightning Resistance"
+      "text": "Lightning Resistance",
+      "source": "derived"
      },
      {
       "family": "Generic_Resistance_Single_Cold",
-      "text": "Cold Resistance"
+      "text": "Cold Resistance",
+      "source": "derived"
      },
      {
       "family": "Generic_Resistance_Single_Poison",
-      "text": "Poison Resistance"
+      "text": "Poison Resistance",
+      "source": "derived"
      },
      {
       "family": "Generic_Resistance_Single_Shadow",
-      "text": "Shadow Resistance"
+      "text": "Shadow Resistance",
+      "source": "derived"
      },
      {
       "family": "Generic_Resistance_Single_Physical",
-      "text": "Physical Resistance"
+      "text": "Physical Resistance",
+      "source": "derived"
      }
     ]
    },
@@ -2164,19 +2415,23 @@
     "affixes": [
      {
       "family": "Generic_LifeMax",
-      "text": "Maximum Life"
+      "text": "Maximum Life",
+      "source": "game"
      },
      {
       "family": "Generic_Armor",
-      "text": "Armor"
+      "text": "Armor",
+      "source": "game"
      },
      {
       "family": "Generic_Resistance_All",
-      "text": "Resistance to All Elements"
+      "text": "Resistance to All Elements",
+      "source": "game"
      },
      {
       "family": "Generic_ResolveStacks",
-      "text": "Resolve Stacks"
+      "text": "Resolve Stacks",
+      "source": "derived"
      }
     ]
    },
@@ -2193,19 +2448,23 @@
     "affixes": [
      {
       "family": "MovementSpeed_Generic",
-      "text": "Movement Speed"
+      "text": "Movement Speed",
+      "source": "game"
      },
      {
       "family": "MovementSpeed_Generic_AfterEliteKill",
-      "text": "Movement Speed After Elite Kill"
+      "text": "Movement Speed After Elite Kill",
+      "source": "derived"
      },
      {
       "family": "CDR_Tag_Generic_Mobility",
-      "text": "Mobility Cooldown Reduction"
+      "text": "Mobility Cooldown Reduction",
+      "source": "game"
      },
      {
       "family": "Generic_Evade_CDR",
-      "text": "Evade Cooldown Reduction"
+      "text": "Evade Cooldown Reduction",
+      "source": "derived"
      }
     ]
    },
@@ -2224,15 +2483,18 @@
     "affixes": [
      {
       "family": "CritDamage_Generic_All",
-      "text": "Critical Strike Damage"
+      "text": "Critical Strike Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_to_DoT",
-      "text": "Damage Over Time"
+      "text": "Damage Over Time",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_to_Vulnerable",
-      "text": "Vulnerable Damage"
+      "text": "Vulnerable Damage",
+      "source": "game"
      }
     ]
    },
@@ -2251,19 +2513,23 @@
     "affixes": [
      {
       "family": "Damage_Generic_Type_Physical",
-      "text": "Physical Damage"
+      "text": "Physical Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_Type_Fire",
-      "text": "Fire Damage"
+      "text": "Fire Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_Type_Lightning",
-      "text": "Lightning Damage"
+      "text": "Lightning Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_Type_Holy",
-      "text": "Holy Damage"
+      "text": "Holy Damage",
+      "source": "game"
      }
     ]
    },
@@ -2282,15 +2548,18 @@
     "affixes": [
      {
       "family": "Damage_Generic_Type_Cold",
-      "text": "Cold Damage"
+      "text": "Cold Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_Type_Poison",
-      "text": "Poison Damage"
+      "text": "Poison Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_Type_Shadow",
-      "text": "Shadow Damage"
+      "text": "Shadow Damage",
+      "source": "game"
      }
     ]
    },
@@ -2309,19 +2578,23 @@
     "affixes": [
      {
       "family": "Damage_Generic_All",
-      "text": "Damage"
+      "text": "Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_to_CCd",
-      "text": "Damage to Crowd Controlled Enemies"
+      "text": "Damage to Crowd Controlled Enemies",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_vs_Close",
-      "text": "Damage to Close Enemies"
+      "text": "Damage to Close Enemies",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_vs_Distant",
-      "text": "Damage to Distant Enemies"
+      "text": "Damage to Distant Enemies",
+      "source": "game"
      }
     ]
    },
@@ -2340,11 +2613,13 @@
     "affixes": [
      {
       "family": "Generic_DamageWhenSpendingResolve",
-      "text": "Damage when Spending Resolve"
+      "text": "Damage when Spending Resolve",
+      "source": "game"
      },
      {
       "family": "Generic_Overpower_DamagePerStack",
-      "text": "Damage Per Overpower Stack"
+      "text": "Damage Per Overpower Stack",
+      "source": "game"
      }
     ]
    },
@@ -2361,19 +2636,23 @@
     "affixes": [
      {
       "family": "Generic_ResourceGain",
-      "text": "Resource Generation"
+      "text": "Resource Generation",
+      "source": "game"
      },
      {
       "family": "Generic_Resource_Cost_Reduction",
-      "text": "Resource Cost Reduction"
+      "text": "Resource Cost Reduction",
+      "source": "game"
      },
      {
       "family": "Generic_LuckyHit_Resource",
-      "text": "Lucky Hit: Chance to Restore Primary Resource"
+      "text": "Lucky Hit: Chance to Restore Primary Resource",
+      "source": "game"
      },
      {
       "family": "Generic_CDR",
-      "text": "Cooldown Reduction"
+      "text": "Cooldown Reduction",
+      "source": "derived"
      }
     ]
    },
@@ -2395,15 +2674,18 @@
     "affixes": [
      {
       "family": "Luck_Generic_All",
-      "text": "Lucky Hit Chance"
+      "text": "Lucky Hit Chance",
+      "source": "game"
      },
      {
       "family": "CC_Duration_Reduction_Generic_All",
-      "text": "Impairment Reduction"
+      "text": "Impairment Reduction",
+      "source": "game"
      },
      {
       "family": "Duration_Generic_CC_All",
-      "text": "Crowd Control Duration"
+      "text": "Crowd Control Duration",
+      "source": "game"
      }
     ]
    },
@@ -2425,15 +2707,18 @@
     "affixes": [
      {
       "family": "Generic_Thorns",
-      "text": "Thorns"
+      "text": "Thorns",
+      "source": "game"
      },
      {
       "family": "Generic_FortifyGain",
-      "text": "Fortify Generation"
+      "text": "Fortify Generation",
+      "source": "game"
      },
      {
       "family": "Generic_BarrierGain",
-      "text": "Barrier Generation"
+      "text": "Barrier Generation",
+      "source": "game"
      }
     ]
    },
@@ -2449,19 +2734,23 @@
     "affixes": [
      {
       "family": "Generic_AttackSpeed",
-      "text": "Attack Speed"
+      "text": "Attack Speed",
+      "source": "game"
      },
      {
       "family": "Generic_CritChance",
-      "text": "Critical Strike Chance"
+      "text": "Critical Strike Chance",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_LuckHit_Vulnerable",
-      "text": "Lucky Hit: Chance to Make Enemies Vulnerable"
+      "text": "Lucky Hit: Chance to Make Enemies Vulnerable",
+      "source": "derived"
      },
      {
       "family": "Damage_Generic_LuckHit_Weakened",
-      "text": "Lucky Hit: Chance to Weaken"
+      "text": "Lucky Hit: Chance to Weaken",
+      "source": "derived"
      }
     ]
    },
@@ -2477,15 +2766,18 @@
     "affixes": [
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Physical",
-      "text": "Lucky Hit: Chance to Deal Physical Damage"
+      "text": "Lucky Hit: Chance to Deal Physical Damage",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Fire",
-      "text": "Lucky Hit: Chance to Deal Fire Damage"
+      "text": "Lucky Hit: Chance to Deal Fire Damage",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Lightning",
-      "text": "Lucky Hit: Chance to Deal Lightning Damage"
+      "text": "Lucky Hit: Chance to Deal Lightning Damage",
+      "source": "derived"
      }
     ]
    },
@@ -2501,15 +2793,18 @@
     "affixes": [
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Cold",
-      "text": "Lucky Hit: Chance to Deal Cold Damage"
+      "text": "Lucky Hit: Chance to Deal Cold Damage",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Poison",
-      "text": "Lucky Hit: Chance to Deal Poison Damage"
+      "text": "Lucky Hit: Chance to Deal Poison Damage",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Shadow",
-      "text": "Lucky Hit: Chance to Deal Shadow Damage"
+      "text": "Lucky Hit: Chance to Deal Shadow Damage",
+      "source": "derived"
      }
     ]
    },
@@ -2525,23 +2820,28 @@
     "affixes": [
      {
       "family": "Generic_LuckyHit_Daze",
-      "text": "Lucky Hit: Chance to Daze"
+      "text": "Lucky Hit: Chance to Daze",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_Freeze",
-      "text": "Lucky Hit: Chance to Freeze"
+      "text": "Lucky Hit: Chance to Freeze",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_Immobilize",
-      "text": "Lucky Hit: Chance to Immobilize"
+      "text": "Lucky Hit: Chance to Immobilize",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_Slow",
-      "text": "Lucky Hit: Chance to Slow"
+      "text": "Lucky Hit: Chance to Slow",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_Stun",
-      "text": "Lucky Hit: Chance to Stun"
+      "text": "Lucky Hit: Chance to Stun",
+      "source": "derived"
      }
     ]
    },
@@ -2561,19 +2861,23 @@
     "affixes": [
      {
       "family": "Special_Skill_Necro_Hemorrhage_BloodOrbChance",
-      "text": "Hemorrhage Blood Orb Chance"
+      "text": "Hemorrhage Blood Orb Chance",
+      "source": "derived"
      },
      {
       "family": "Healing_Necro_FromBloodOrb",
-      "text": "Blood Orb Healing"
+      "text": "Blood Orb Healing",
+      "source": "game"
      },
      {
       "family": "Duration_Skill_Necro_BloodMist",
-      "text": "Blood Mist Duration"
+      "text": "Blood Mist Duration",
+      "source": "template"
      },
      {
       "family": "CDR_Skill_Necro_BloodMist",
-      "text": "Blood Mist Cooldown Reduction"
+      "text": "Blood Mist Cooldown Reduction",
+      "source": "game"
      }
     ]
    },
@@ -2593,15 +2897,18 @@
     "affixes": [
      {
       "family": "Special_Skill_Necro_Blight_SlowAmountPotency",
-      "text": "Blight Slow Amount Potency Effect"
+      "text": "Blight Slow Amount Potency Effect",
+      "source": "game"
      },
      {
       "family": "Duration_Skill_Necro_CorpseTendrils",
-      "text": "Corpse Tendrils Duration"
+      "text": "Corpse Tendrils Duration",
+      "source": "template"
      },
      {
       "family": "PassiveRankBonus_Necro_Caster_T1_N2_CripplingDarkness",
-      "text": "Ranks to Crippling Darkness"
+      "text": "Ranks to Crippling Darkness",
+      "source": "derived"
      }
     ]
    },
@@ -2621,19 +2928,23 @@
     "affixes": [
      {
       "family": "DamageReduction_Necro_Pet",
-      "text": "Damage Reduction for Your Summons"
+      "text": "Damage Reduction for Your Summons",
+      "source": "game"
      },
      {
       "family": "Fortify_Necro_Pet",
-      "text": "Chance For Minion Attacks to Fortify You for 3% Maximum Life"
+      "text": "Chance For Minion Attacks to Fortify You for 3% Maximum Life",
+      "source": "game"
      },
      {
       "family": "Pet_Necro_InheritThorns",
-      "text": "Minions Inherit + of Your Thorns"
+      "text": "Minions Inherit of Your Thorns",
+      "source": "game"
      },
      {
       "family": "Defensive_Block_Chance_Paladin",
-      "text": "Block Chance"
+      "text": "Block Chance",
+      "source": "game"
      }
     ]
    },
@@ -2650,7 +2961,8 @@
     "affixes": [
      {
       "family": "MovementSpeed_Necro_Skill_BloodMist",
-      "text": "Blood Mist Movement Speed"
+      "text": "Blood Mist Movement Speed",
+      "source": "derived"
      }
     ]
    },
@@ -2669,7 +2981,8 @@
     "affixes": [
      {
       "family": "Damage_Necro_Tag_Summoning",
-      "text": "Summoning Damage"
+      "text": "Summoning Damage",
+      "source": "game"
      }
     ]
    },
@@ -2688,19 +3001,23 @@
     "affixes": [
      {
       "family": "AttackSpeed_Necro_Tag_Blood",
-      "text": "Blood Attack Speed"
+      "text": "Blood Attack Speed",
+      "source": "game"
      },
      {
       "family": "Damage_Necro_Tag_Blood",
-      "text": "Blood Damage"
+      "text": "Blood Damage",
+      "source": "game"
      },
      {
       "family": "OverpowerDamage_Necro_Tag_Blood",
-      "text": "Overpower Damage Tag Blood"
+      "text": "Overpower Damage Tag Blood",
+      "source": "derived"
      },
      {
       "family": "Damage_Generic_WhileFortified",
-      "text": "Damage while Fortified"
+      "text": "Damage while Fortified",
+      "source": "game"
      }
     ]
    },
@@ -2719,15 +3036,18 @@
     "affixes": [
      {
       "family": "Damage_Necro_Tag_Bone",
-      "text": "Bone Damage"
+      "text": "Bone Damage",
+      "source": "game"
      },
      {
       "family": "CritChance_Necro_Tag_Bone",
-      "text": "Bone Critical Strike Chance"
+      "text": "Bone Critical Strike Chance",
+      "source": "game"
      },
      {
       "family": "CritDamage_Necro_Tag_Bone",
-      "text": "Bone Critical Strike Damage"
+      "text": "Bone Critical Strike Damage",
+      "source": "game"
      }
     ]
    },
@@ -2746,11 +3066,13 @@
     "affixes": [
      {
       "family": "Damage_Necro_Tag_Macabre",
-      "text": "Macabre Damage"
+      "text": "Macabre Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Necro_Tag_Darkness",
-      "text": "Darkness Damage"
+      "text": "Darkness Damage",
+      "source": "game"
      }
     ]
    },
@@ -2769,15 +3091,18 @@
     "affixes": [
      {
       "family": "Damage_Necro_Tag_Blood",
-      "text": "Blood Damage"
+      "text": "Blood Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Necro_Tag_Bone",
-      "text": "Bone Damage"
+      "text": "Bone Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Necro_Tag_Summoning",
-      "text": "Summoning Damage"
+      "text": "Summoning Damage",
+      "source": "game"
      }
     ]
    },
@@ -2794,15 +3119,18 @@
     "affixes": [
      {
       "family": "CDR_Tag_Generic_Ultimate",
-      "text": "Ultimate Cooldown Reduction"
+      "text": "Ultimate Cooldown Reduction",
+      "source": "game"
      },
      {
       "family": "Resource_WithWeapon_Necro_TwoHand",
-      "text": "Resource With Weapon Two Hand"
+      "text": "Resource With Weapon Two Hand",
+      "source": "derived"
      },
      {
       "family": "Resource_WithWeapon_Necro_Shield",
-      "text": "Resource With Weapon Shield"
+      "text": "Resource With Weapon Shield",
+      "source": "derived"
      }
     ]
    },
@@ -2819,7 +3147,8 @@
     "affixes": [
      {
       "family": "Resource_After_Tag_Necro_Macabre",
-      "text": "Casting Macabre Skills Restores + Primary Resource"
+      "text": "Casting Macabre Skills Restores Primary Resource",
+      "source": "game"
      }
     ]
    },
@@ -2836,7 +3165,8 @@
     "affixes": [
      {
       "family": "Resource_Gain_Generic_Tag_Basics",
-      "text": "Basics Resource Generation"
+      "text": "Basics Resource Generation",
+      "source": "game"
      }
     ]
    },
@@ -2858,15 +3188,18 @@
     "affixes": [
      {
       "family": "Size_Skill_Necro_BloodSurge",
-      "text": "Blood Surge Size"
+      "text": "Blood Surge Nova Size",
+      "source": "template"
      },
      {
       "family": "Size_Skill_Necro_Hemorrhage",
-      "text": "Hemorrhage Size"
+      "text": "Hemorrhage Explosion Size",
+      "source": "template"
      },
      {
       "family": "Duration_Skill_Necro_BloodLance",
-      "text": "Blood Lance Duration"
+      "text": "Blood Lance Duration",
+      "source": "template"
      }
     ]
    },
@@ -2888,15 +3221,18 @@
     "affixes": [
      {
       "family": "Duration_Skill_Necro_BoneStorm",
-      "text": "Bone Storm Duration"
+      "text": "Bone Storm Duration",
+      "source": "template"
      },
      {
       "family": "Size_Skill_Necro_BoneSpirit",
-      "text": "Bone Spirit Size"
+      "text": "Bone Spirit Explosion Size",
+      "source": "template"
      },
      {
       "family": "Duration_Skill_Necro_BonePrison",
-      "text": "Bone Prison Duration"
+      "text": "Bone Prison Duration",
+      "source": "template"
      }
     ]
    },
@@ -2918,7 +3254,8 @@
     "affixes": [
      {
       "family": "Duration_Tag_Necro_Curse",
-      "text": "Curse Duration"
+      "text": "Curse Duration",
+      "source": "game"
      }
     ]
    },
@@ -2940,15 +3277,18 @@
     "affixes": [
      {
       "family": "Size_Skill_Necro_Blight",
-      "text": "Blight Size"
+      "text": "Blight Size",
+      "source": "template"
      },
      {
       "family": "Size_Skill_Necro_Decompose",
-      "text": "Decompose Size"
+      "text": "Decompose Explosion Size",
+      "source": "template"
      },
      {
       "family": "Duration_Skill_X1_Necromancer_Ultimate",
-      "text": "Ultimate Duration"
+      "text": "Ultimate Duration",
+      "source": "template"
      }
     ]
    },
@@ -2970,15 +3310,18 @@
     "affixes": [
      {
       "family": "Size_Skill_Necro_Sever",
-      "text": "Sever Size"
+      "text": "Sever Size",
+      "source": "template"
      },
      {
       "family": "Duration_Skill_Necro_Reap",
-      "text": "Reap Duration"
+      "text": "Reap Duration",
+      "source": "template"
      },
      {
       "family": "Duration_Skill_Necro_SkeletonPriest",
-      "text": "Skeleton Priest Duration"
+      "text": "Skeleton Priest Duration",
+      "source": "template"
      }
     ]
    },
@@ -3000,11 +3343,13 @@
     "affixes": [
      {
       "family": "Generic_Thorns_WhileFortified",
-      "text": "Thorns while Fortified"
+      "text": "Thorns while Fortified",
+      "source": "game"
      },
      {
       "family": "Pet_Necro_InheritThorns",
-      "text": "Minions Inherit + of Your Thorns"
+      "text": "Minions Inherit of Your Thorns",
+      "source": "game"
      }
     ]
    },
@@ -3020,19 +3365,23 @@
     "affixes": [
      {
       "family": "Double_Damage_Skill_Necro_ArmyOfTheDead",
-      "text": "Chance for Army of The Dead to Deal Double Damage"
+      "text": "Chance for Army of The Dead to Deal Double Damage",
+      "source": "template"
      },
      {
       "family": "Projectiles_Skill_Necro_SkeletonMage",
-      "text": "Skeleton Mage Fires Additional Projectiles"
+      "text": "Chance for Skeletal Mage Attacks to Cast Twice",
+      "source": "template"
      },
      {
       "family": "Hit_Twice_Skill_Necro_SkeletonWarriors",
-      "text": "Chance for Skeleton Warriors to Hit Twice"
+      "text": "Chance for Skeleton Warriors to Hit Twice",
+      "source": "template"
      },
      {
       "family": "Hit_Twice_Skill_Necro_Golem",
-      "text": "Chance for Golem to Hit Twice"
+      "text": "Chance for Golem to Hit Twice",
+      "source": "template"
      }
     ]
    },
@@ -3048,19 +3397,23 @@
     "affixes": [
      {
       "family": "Double_Damage_Skill_Necro_BloodSurge",
-      "text": "Chance for Blood Surge to Deal Double Damage"
+      "text": "Chance for Blood Surge to Deal Double Damage",
+      "source": "template"
      },
      {
       "family": "Double_Damage_Skill_Necro_BloodLance",
-      "text": "Chance for Blood Lance to Deal Double Damage"
+      "text": "Chance for Blood Lance to Deal Double Damage",
+      "source": "template"
      },
      {
       "family": "Hit_Twice_Skill_Necro_Hemorrhage",
-      "text": "Chance for Hemorrhage to Hit Twice"
+      "text": "Chance for Hemorrhage to Hit Twice",
+      "source": "template"
      },
      {
       "family": "Double_Damage_Skill_Necro_BloodWave",
-      "text": "Chance for Blood Wave to Deal Double Damage"
+      "text": "Chance for Blood Wave to Deal Double Damage",
+      "source": "template"
      }
     ]
    },
@@ -3076,19 +3429,23 @@
     "affixes": [
      {
       "family": "Projectiles_Skill_Necro_BoneSplinters",
-      "text": "Bone Splinters Fires Additional Projectiles"
+      "text": "Chance for Bone Splinters Projectiles to Cast Twice",
+      "source": "template"
      },
      {
       "family": "Projectiles_Skill_Necro_BoneSpear",
-      "text": "Bone Spear Fires Additional Projectiles"
+      "text": "Chance for Bone Spear Projectiles to Cast Twice",
+      "source": "template"
      },
      {
       "family": "Double_Damage_Skill_Necro_BoneSpirit",
-      "text": "Chance for Bone Spirit to Deal Double Damage"
+      "text": "Chance for Bone Spirit to Deal Double Damage",
+      "source": "template"
      },
      {
       "family": "Double_Damage_Skill_Necro_BoneStorm",
-      "text": "Chance for Bone Storm to Deal Double Damage"
+      "text": "Chance for Bone Storm to Deal Double Damage",
+      "source": "template"
      }
     ]
    },
@@ -3104,15 +3461,18 @@
     "affixes": [
      {
       "family": "PassiveRankBonus_Necromancer_Talent_Summoning_T3_N2_FueledByDeath",
-      "text": "Ranks to Fueled By Death"
+      "text": "Ranks to Fueled By Death",
+      "source": "derived"
      },
      {
       "family": "PassiveRankBonus_Necromancer_Talent_12_Finality",
-      "text": "Ranks to Finality"
+      "text": "Ranks to Finality",
+      "source": "derived"
      },
      {
       "family": "PassiveRankBonus_Necromancer_Talent_13_TitansFall",
-      "text": "Ranks to Titans Fall"
+      "text": "Ranks to Titans Fall",
+      "source": "derived"
      }
     ]
    },
@@ -3128,19 +3488,23 @@
     "affixes": [
      {
       "family": "Double_Damage_Skill_Necro_Decompose",
-      "text": "Chance for Decompose to Deal Double Damage"
+      "text": "Chance for Decompose to Deal Double Damage",
+      "source": "template"
      },
      {
       "family": "Projectiles_Skill_Necro_Blight",
-      "text": "Blight Fires Additional Projectiles"
+      "text": "Chance for Blight Projectiles to Cast Twice",
+      "source": "template"
      },
      {
       "family": "Double_Damage_Skill_Necro_Soulrift",
-      "text": "Chance for Soulrift to Deal Double Damage"
+      "text": "Chance for Soulrift to Deal Double Damage",
+      "source": "template"
      },
      {
       "family": "Double_Damage_Skill_Necro_Affliction",
-      "text": "Chance for Affliction to Deal Double Damage"
+      "text": "Chance for Affliction to Deal Double Damage",
+      "source": "template"
      }
     ]
    },
@@ -3156,15 +3520,18 @@
     "affixes": [
      {
       "family": "Double_Damage_Skill_Necro_Sever",
-      "text": "Chance for Sever to Deal Double Damage"
+      "text": "Chance for Sever to Deal Double Damage",
+      "source": "template"
      },
      {
       "family": "Hit_Twice_Skill_Necro_Reap",
-      "text": "Chance for Reap to Hit Twice"
+      "text": "Chance for Reap to Hit Twice",
+      "source": "template"
      },
      {
       "family": "Double_Damage_Skill_Necro_CorpseExplosion",
-      "text": "Chance for Corpse Explosion to Deal Double Damage"
+      "text": "Chance for Corpse Explosion to Deal Double Damage",
+      "source": "template"
      }
     ]
    }
@@ -3186,27 +3553,33 @@
     "affixes": [
      {
       "family": "Generic_Resistance_Single_Fire",
-      "text": "Fire Resistance"
+      "text": "Fire Resistance",
+      "source": "derived"
      },
      {
       "family": "Generic_Resistance_Single_Lightning",
-      "text": "Lightning Resistance"
+      "text": "Lightning Resistance",
+      "source": "derived"
      },
      {
       "family": "Generic_Resistance_Single_Cold",
-      "text": "Cold Resistance"
+      "text": "Cold Resistance",
+      "source": "derived"
      },
      {
       "family": "Generic_Resistance_Single_Poison",
-      "text": "Poison Resistance"
+      "text": "Poison Resistance",
+      "source": "derived"
      },
      {
       "family": "Generic_Resistance_Single_Shadow",
-      "text": "Shadow Resistance"
+      "text": "Shadow Resistance",
+      "source": "derived"
      },
      {
       "family": "Generic_Resistance_Single_Physical",
-      "text": "Physical Resistance"
+      "text": "Physical Resistance",
+      "source": "derived"
      }
     ]
    },
@@ -3226,19 +3599,23 @@
     "affixes": [
      {
       "family": "Generic_LifeMax",
-      "text": "Maximum Life"
+      "text": "Maximum Life",
+      "source": "game"
      },
      {
       "family": "Generic_Armor",
-      "text": "Armor"
+      "text": "Armor",
+      "source": "game"
      },
      {
       "family": "Generic_Resistance_All",
-      "text": "Resistance to All Elements"
+      "text": "Resistance to All Elements",
+      "source": "game"
      },
      {
       "family": "Generic_ResolveStacks",
-      "text": "Resolve Stacks"
+      "text": "Resolve Stacks",
+      "source": "derived"
      }
     ]
    },
@@ -3255,19 +3632,23 @@
     "affixes": [
      {
       "family": "MovementSpeed_Generic",
-      "text": "Movement Speed"
+      "text": "Movement Speed",
+      "source": "game"
      },
      {
       "family": "MovementSpeed_Generic_AfterEliteKill",
-      "text": "Movement Speed After Elite Kill"
+      "text": "Movement Speed After Elite Kill",
+      "source": "derived"
      },
      {
       "family": "CDR_Tag_Generic_Mobility",
-      "text": "Mobility Cooldown Reduction"
+      "text": "Mobility Cooldown Reduction",
+      "source": "game"
      },
      {
       "family": "Generic_Evade_CDR",
-      "text": "Evade Cooldown Reduction"
+      "text": "Evade Cooldown Reduction",
+      "source": "derived"
      }
     ]
    },
@@ -3286,15 +3667,18 @@
     "affixes": [
      {
       "family": "CritDamage_Generic_All",
-      "text": "Critical Strike Damage"
+      "text": "Critical Strike Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_to_DoT",
-      "text": "Damage Over Time"
+      "text": "Damage Over Time",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_to_Vulnerable",
-      "text": "Vulnerable Damage"
+      "text": "Vulnerable Damage",
+      "source": "game"
      }
     ]
    },
@@ -3313,19 +3697,23 @@
     "affixes": [
      {
       "family": "Damage_Generic_Type_Physical",
-      "text": "Physical Damage"
+      "text": "Physical Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_Type_Fire",
-      "text": "Fire Damage"
+      "text": "Fire Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_Type_Lightning",
-      "text": "Lightning Damage"
+      "text": "Lightning Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_Type_Holy",
-      "text": "Holy Damage"
+      "text": "Holy Damage",
+      "source": "game"
      }
     ]
    },
@@ -3344,15 +3732,18 @@
     "affixes": [
      {
       "family": "Damage_Generic_Type_Cold",
-      "text": "Cold Damage"
+      "text": "Cold Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_Type_Poison",
-      "text": "Poison Damage"
+      "text": "Poison Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_Type_Shadow",
-      "text": "Shadow Damage"
+      "text": "Shadow Damage",
+      "source": "game"
      }
     ]
    },
@@ -3371,19 +3762,23 @@
     "affixes": [
      {
       "family": "Damage_Generic_All",
-      "text": "Damage"
+      "text": "Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_to_CCd",
-      "text": "Damage to Crowd Controlled Enemies"
+      "text": "Damage to Crowd Controlled Enemies",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_vs_Close",
-      "text": "Damage to Close Enemies"
+      "text": "Damage to Close Enemies",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_vs_Distant",
-      "text": "Damage to Distant Enemies"
+      "text": "Damage to Distant Enemies",
+      "source": "game"
      }
     ]
    },
@@ -3402,11 +3797,13 @@
     "affixes": [
      {
       "family": "Generic_DamageWhenSpendingResolve",
-      "text": "Damage when Spending Resolve"
+      "text": "Damage when Spending Resolve",
+      "source": "game"
      },
      {
       "family": "Generic_Overpower_DamagePerStack",
-      "text": "Damage Per Overpower Stack"
+      "text": "Damage Per Overpower Stack",
+      "source": "game"
      }
     ]
    },
@@ -3423,19 +3820,23 @@
     "affixes": [
      {
       "family": "Generic_ResourceGain",
-      "text": "Resource Generation"
+      "text": "Resource Generation",
+      "source": "game"
      },
      {
       "family": "Generic_Resource_Cost_Reduction",
-      "text": "Resource Cost Reduction"
+      "text": "Resource Cost Reduction",
+      "source": "game"
      },
      {
       "family": "Generic_LuckyHit_Resource",
-      "text": "Lucky Hit: Chance to Restore Primary Resource"
+      "text": "Lucky Hit: Chance to Restore Primary Resource",
+      "source": "game"
      },
      {
       "family": "Generic_CDR",
-      "text": "Cooldown Reduction"
+      "text": "Cooldown Reduction",
+      "source": "derived"
      }
     ]
    },
@@ -3457,15 +3858,18 @@
     "affixes": [
      {
       "family": "Luck_Generic_All",
-      "text": "Lucky Hit Chance"
+      "text": "Lucky Hit Chance",
+      "source": "game"
      },
      {
       "family": "CC_Duration_Reduction_Generic_All",
-      "text": "Impairment Reduction"
+      "text": "Impairment Reduction",
+      "source": "game"
      },
      {
       "family": "Duration_Generic_CC_All",
-      "text": "Crowd Control Duration"
+      "text": "Crowd Control Duration",
+      "source": "game"
      }
     ]
    },
@@ -3487,15 +3891,18 @@
     "affixes": [
      {
       "family": "Generic_Thorns",
-      "text": "Thorns"
+      "text": "Thorns",
+      "source": "game"
      },
      {
       "family": "Generic_FortifyGain",
-      "text": "Fortify Generation"
+      "text": "Fortify Generation",
+      "source": "game"
      },
      {
       "family": "Generic_BarrierGain",
-      "text": "Barrier Generation"
+      "text": "Barrier Generation",
+      "source": "game"
      }
     ]
    },
@@ -3511,19 +3918,23 @@
     "affixes": [
      {
       "family": "Generic_AttackSpeed",
-      "text": "Attack Speed"
+      "text": "Attack Speed",
+      "source": "game"
      },
      {
       "family": "Generic_CritChance",
-      "text": "Critical Strike Chance"
+      "text": "Critical Strike Chance",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_LuckHit_Vulnerable",
-      "text": "Lucky Hit: Chance to Make Enemies Vulnerable"
+      "text": "Lucky Hit: Chance to Make Enemies Vulnerable",
+      "source": "derived"
      },
      {
       "family": "Damage_Generic_LuckHit_Weakened",
-      "text": "Lucky Hit: Chance to Weaken"
+      "text": "Lucky Hit: Chance to Weaken",
+      "source": "derived"
      }
     ]
    },
@@ -3539,15 +3950,18 @@
     "affixes": [
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Physical",
-      "text": "Lucky Hit: Chance to Deal Physical Damage"
+      "text": "Lucky Hit: Chance to Deal Physical Damage",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Fire",
-      "text": "Lucky Hit: Chance to Deal Fire Damage"
+      "text": "Lucky Hit: Chance to Deal Fire Damage",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Lightning",
-      "text": "Lucky Hit: Chance to Deal Lightning Damage"
+      "text": "Lucky Hit: Chance to Deal Lightning Damage",
+      "source": "derived"
      }
     ]
    },
@@ -3563,15 +3977,18 @@
     "affixes": [
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Cold",
-      "text": "Lucky Hit: Chance to Deal Cold Damage"
+      "text": "Lucky Hit: Chance to Deal Cold Damage",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Poison",
-      "text": "Lucky Hit: Chance to Deal Poison Damage"
+      "text": "Lucky Hit: Chance to Deal Poison Damage",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Shadow",
-      "text": "Lucky Hit: Chance to Deal Shadow Damage"
+      "text": "Lucky Hit: Chance to Deal Shadow Damage",
+      "source": "derived"
      }
     ]
    },
@@ -3587,23 +4004,28 @@
     "affixes": [
      {
       "family": "Generic_LuckyHit_Daze",
-      "text": "Lucky Hit: Chance to Daze"
+      "text": "Lucky Hit: Chance to Daze",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_Freeze",
-      "text": "Lucky Hit: Chance to Freeze"
+      "text": "Lucky Hit: Chance to Freeze",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_Immobilize",
-      "text": "Lucky Hit: Chance to Immobilize"
+      "text": "Lucky Hit: Chance to Immobilize",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_Slow",
-      "text": "Lucky Hit: Chance to Slow"
+      "text": "Lucky Hit: Chance to Slow",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_Stun",
-      "text": "Lucky Hit: Chance to Stun"
+      "text": "Lucky Hit: Chance to Stun",
+      "source": "derived"
      }
     ]
    },
@@ -3623,11 +4045,13 @@
     "affixes": [
      {
       "family": "Defensive_CDR_Paladin_Aegis",
-      "text": "Defensive CDR Aegis"
+      "text": "Defensive CDR Aegis",
+      "source": "derived"
      },
      {
       "family": "Defensive_Block_Chance_Paladin",
-      "text": "Block Chance"
+      "text": "Block Chance",
+      "source": "game"
      }
     ]
    },
@@ -3647,11 +4071,13 @@
     "affixes": [
      {
       "family": "Defensive_FortifiedHealth_Generation_Paladin",
-      "text": "Fortify Generation"
+      "text": "Fortify Generation",
+      "source": "game"
      },
      {
       "family": "Defensive_Skill_CDR_Paladin_Consecration",
-      "text": "CDR Consecration Cooldown Reduction"
+      "text": "CDR Consecration Cooldown Reduction",
+      "source": "game"
      }
     ]
    },
@@ -3671,11 +4097,13 @@
     "affixes": [
      {
       "family": "Defensive_ResolveGeneration_Paladin",
-      "text": "Defensive Resolve Generation"
+      "text": "Defensive Resolve Generation",
+      "source": "derived"
      },
      {
       "family": "Defensive_Resolve_MaxStacks_Paladin",
-      "text": "Defensive Resolve Max Stacks"
+      "text": "Defensive Resolve Max Stacks",
+      "source": "derived"
      }
     ]
    },
@@ -3695,11 +4123,13 @@
     "affixes": [
      {
       "family": "Defensive_Block_Chance_Paladin",
-      "text": "Block Chance"
+      "text": "Block Chance",
+      "source": "game"
      },
      {
       "family": "Defensive_WhileArbiter_Paladin_Armor",
-      "text": "Armor in Arbiter Form"
+      "text": "Armor in Arbiter Form",
+      "source": "game"
      }
     ]
    },
@@ -3716,11 +4146,13 @@
     "affixes": [
      {
       "family": "FallingStar_CDR",
-      "text": "Falling Star CDR"
+      "text": "Falling Star CDR",
+      "source": "derived"
      },
      {
       "family": "ShieldCharge_CDR",
-      "text": "Shield Charge CDR"
+      "text": "Shield Charge CDR",
+      "source": "derived"
      }
     ]
    },
@@ -3739,19 +4171,23 @@
     "affixes": [
      {
       "family": "Damage_Tag_Paladin_Disciple",
-      "text": "Disciple Damage"
+      "text": "Disciple Damage",
+      "source": "game"
      },
      {
       "family": "Offensive_Damage_Tag_Zealot_Paladin",
-      "text": "Zealot Damage"
+      "text": "Zealot Damage",
+      "source": "game"
      },
      {
       "family": "Damage_WhileArbiter_Paladin",
-      "text": "Damage While Arbiter"
+      "text": "Damage While Arbiter",
+      "source": "derived"
      },
      {
       "family": "Offensive_Damage_Type_Judgement_Paladin",
-      "text": "Damage to Judged Enemies"
+      "text": "Damage to Judged Enemies",
+      "source": "game"
      }
     ]
    },
@@ -3770,19 +4206,23 @@
     "affixes": [
      {
       "family": "Offensive_Damage_Tag_Juggernaut_Paladin",
-      "text": "Juggernaut Damage"
+      "text": "Juggernaut Damage",
+      "source": "game"
      },
      {
       "family": "Offensive_Damage_Tag_Judicator_Paladin",
-      "text": "Judicator Damage"
+      "text": "Judicator Damage",
+      "source": "game"
      },
      {
       "family": "Offensive_Damage_Tag_Justice_Paladin",
-      "text": "Justice Damage"
+      "text": "Justice Damage",
+      "source": "game"
      },
      {
       "family": "Offensive_Damage_Weakened_Zealot_Paladin",
-      "text": "Damage to Weakened Enemies"
+      "text": "Damage to Weakened Enemies",
+      "source": "game"
      }
     ]
    },
@@ -3801,19 +4241,23 @@
     "affixes": [
      {
       "family": "Offensive_CritChance_Tag_Zealot_Paladin",
-      "text": "Zealot Critical Strike Chance"
+      "text": "Zealot Critical Strike Chance",
+      "source": "game"
      },
      {
       "family": "Offensive_CritDamage_Tag_Zealot_Paladin",
-      "text": "Zealot Critical Strike Damage"
+      "text": "Zealot Critical Strike Damage",
+      "source": "game"
      },
      {
       "family": "Offensive_Damage_Tag_Zealot_Paladin",
-      "text": "Zealot Damage"
+      "text": "Zealot Damage",
+      "source": "game"
      },
      {
       "family": "Offensive_Damage_Weakened_Zealot_Paladin",
-      "text": "Damage to Weakened Enemies"
+      "text": "Damage to Weakened Enemies",
+      "source": "game"
      }
     ]
    },
@@ -3830,15 +4274,18 @@
     "affixes": [
      {
       "family": "Resource_After_Skill_Paladin_Brandish",
-      "text": "Brandish Resource Generation"
+      "text": "Brandish Resource Generation",
+      "source": "game"
      },
      {
       "family": "Resource_After_Tag_CDR_Justice_Paladin",
-      "text": "CDR Justice Cooldown Reduction"
+      "text": "CDR Justice Cooldown Reduction",
+      "source": "game"
      },
      {
       "family": "Resource_CDR_Paladin_ArbiterofJustice",
-      "text": "Resource CDR Arbiterof Justice"
+      "text": "Resource CDR Arbiterof Justice",
+      "source": "derived"
      }
     ]
    },
@@ -3855,15 +4302,18 @@
     "affixes": [
      {
       "family": "Resource_After_Skill_Paladin_HolyBolt",
-      "text": "Holy Bolt Resource Generation"
+      "text": "Holy Bolt Resource Generation",
+      "source": "game"
      },
      {
       "family": "Resource_After_Tag_Paladin_Justice",
-      "text": "Casting Justice Skills Restores + Primary Resource"
+      "text": "Casting Justice Skills Restores Primary Resource",
+      "source": "game"
      },
      {
       "family": "Resource_CDR_Paladin_HeavensFury",
-      "text": "Resource CDR Heavens Fury"
+      "text": "Resource CDR Heavens Fury",
+      "source": "derived"
      }
     ]
    },
@@ -3880,15 +4330,18 @@
     "affixes": [
      {
       "family": "Resource_After_Skill_Paladin_Clash",
-      "text": "Clash Resource Generation"
+      "text": "Clash Resource Generation",
+      "source": "game"
      },
      {
       "family": "Resource_CDR_Valor",
-      "text": "Resource CDR Valor"
+      "text": "Resource CDR Valor",
+      "source": "derived"
      },
      {
       "family": "Resource_CDR_Paladin_Fortress",
-      "text": "Resource CDR Fortress"
+      "text": "Resource CDR Fortress",
+      "source": "derived"
      }
     ]
    },
@@ -3905,15 +4358,18 @@
     "affixes": [
      {
       "family": "Resource_After_Skill_Paladin_Advance",
-      "text": "Advance Resource Generation"
+      "text": "Advance Resource Generation",
+      "source": "game"
      },
      {
       "family": "Resource_After_Tag_Paladin_Valor",
-      "text": "Casting Valor Skills Restores + Primary Resource"
+      "text": "Casting Valor Skills Restores Primary Resource",
+      "source": "game"
      },
      {
       "family": "Resource_CDR_Paladin_Zenith",
-      "text": "Resource CDR Zenith"
+      "text": "Resource CDR Zenith",
+      "source": "derived"
      }
     ]
    },
@@ -3935,19 +4391,23 @@
     "affixes": [
      {
       "family": "Special_Type_Aura_Paladin_Potency_Defiance",
-      "text": "Aura Potency Defiance Potency"
+      "text": "Aura Potency Defiance Potency",
+      "source": "game"
      },
      {
       "family": "Special_Type_Aura_Paladin_Potency_Fanaticism",
-      "text": "Aura Potency Fanaticism Potency"
+      "text": "Aura Potency Fanaticism Potency",
+      "source": "game"
      },
      {
       "family": "Special_Type_Aura_Paladin_Potency_HolyLight",
-      "text": "Aura Potency Holy Light Potency"
+      "text": "Aura Potency Holy Light Potency",
+      "source": "game"
      },
      {
       "family": "Duration_Paladin_Arbiter",
-      "text": "Duration Arbiter"
+      "text": "Duration Arbiter",
+      "source": "derived"
      }
     ]
    },
@@ -3969,15 +4429,18 @@
     "affixes": [
      {
       "family": "Duration_Paladin_Arbiter",
-      "text": "Duration Arbiter"
+      "text": "Duration Arbiter",
+      "source": "derived"
      },
      {
       "family": "Size_Skill_Paladin_Condemn",
-      "text": "Condemn Size"
+      "text": "Condemn Size",
+      "source": "template"
      },
      {
       "family": "Size_Skill_Paladin_DivineLance",
-      "text": "Divine Lance Size"
+      "text": "Divine Lance Size",
+      "source": "template"
      }
     ]
    },
@@ -3999,11 +4462,13 @@
     "affixes": [
      {
       "family": "Duration_Skill_Paladin_Consecration",
-      "text": "Consecration Duration"
+      "text": "Consecration Duration",
+      "source": "template"
      },
      {
       "family": "Size_Skill_Paladin_SpearofHeavens",
-      "text": "Spearof Heavens Size"
+      "text": "Spearof Heavens Size",
+      "source": "template"
      }
     ]
    },
@@ -4025,15 +4490,18 @@
     "affixes": [
      {
       "family": "Size_Skill_Paladin_ShieldBash",
-      "text": "Shield Bash Size"
+      "text": "Shield Bash Size",
+      "source": "template"
      },
      {
       "family": "Size_Tag_Paladin_Retribution",
-      "text": "Size Tag Retribution"
+      "text": "Size Tag Retribution",
+      "source": "derived"
      },
      {
       "family": "Skill_Paladin_Duration_Aegis",
-      "text": "Skill Duration Aegis"
+      "text": "Skill Duration Aegis",
+      "source": "derived"
      }
     ]
    },
@@ -4055,15 +4523,18 @@
     "affixes": [
      {
       "family": "Duration_Skill_Paladin_Rally",
-      "text": "Rally Duration"
+      "text": "Rally Duration",
+      "source": "template"
      },
      {
       "family": "Duration_Stun_Skill_Paladin_Zenith",
-      "text": "Duration Stun Skill Zenith"
+      "text": "Duration Stun Skill Zenith",
+      "source": "derived"
      },
      {
       "family": "Size_Skill_Paladin_Zeal",
-      "text": "Zeal Size"
+      "text": "Zeal Size",
+      "source": "template"
      }
     ]
    },
@@ -4079,19 +4550,23 @@
     "affixes": [
      {
       "family": "Double_Damage_Skill_Paladin_Brandish",
-      "text": "Chance for Brandish to Deal Double Damage"
+      "text": "Chance for Brandish to Deal Double Damage",
+      "source": "template"
      },
      {
       "family": "Double_Damage_Skill_Paladin_DivineLance",
-      "text": "Chance for Divine Lance to Deal Double Damage"
+      "text": "Chance for Divine Lance to Deal Double Damage",
+      "source": "template"
      },
      {
       "family": "Double_Damage_Skill_Paladin_LanceDive",
-      "text": "Chance for Lance Dive to Deal Double Damage"
+      "text": "Chance for Lance Dive to Deal Double Damage",
+      "source": "template"
      },
      {
       "family": "Damage_Subpower_ArbiterWings",
-      "text": "Damage Subpower Arbiter Wings"
+      "text": "Damage Subpower Arbiter Wings",
+      "source": "derived"
      }
     ]
    },
@@ -4107,23 +4582,28 @@
     "affixes": [
      {
       "family": "Double_Damage_Skill_Paladin_HolyBolt",
-      "text": "Chance for Holy Bolt to Deal Double Damage"
+      "text": "Chance for Holy Bolt to Deal Double Damage",
+      "source": "template"
      },
      {
       "family": "Double_Damage_Skill_Paladin_BlessedHammer",
-      "text": "Chance for Blessed Hammer to Deal Double Damage"
+      "text": "Chance for Blessed Hammer to Deal Double Damage",
+      "source": "template"
      },
      {
       "family": "Double_Damage_Skill_Paladin_BlessedShield",
-      "text": "Chance for Blessed Shield to Deal Double Damage"
+      "text": "Chance for Blessed Shield to Deal Double Damage",
+      "source": "template"
      },
      {
       "family": "Double_Damage_Skill_Paladin_HeavensFury",
-      "text": "Chance for Heavens Fury to Deal Double Damage"
+      "text": "Chance for Heavens Fury to Deal Double Damage",
+      "source": "template"
      },
      {
       "family": "DoubleDamage_Subpower_Judgement",
-      "text": "Double Damage Subpower Judgement"
+      "text": "Double Damage Subpower Judgement",
+      "source": "derived"
      }
     ]
    },
@@ -4139,19 +4619,23 @@
     "affixes": [
      {
       "family": "Damage_Clash",
-      "text": "Damage Clash"
+      "text": "Damage Clash",
+      "source": "derived"
      },
      {
       "family": "Damage_ShieldBash",
-      "text": "Damage Shield Bash"
+      "text": "Damage Shield Bash",
+      "source": "derived"
      },
      {
       "family": "Damage_ShieldCharge",
-      "text": "Damage Shield Charge"
+      "text": "Damage Shield Charge",
+      "source": "derived"
      },
      {
       "family": "Damage_Subpower_Retribution",
-      "text": "Damage Subpower Retribution"
+      "text": "Damage Subpower Retribution",
+      "source": "derived"
      }
     ]
    },
@@ -4167,15 +4651,18 @@
     "affixes": [
      {
       "family": "Double_Damage_Skill_Paladin_Advance",
-      "text": "Chance for Advance to Deal Double Damage"
+      "text": "Chance for Advance to Deal Double Damage",
+      "source": "template"
      },
      {
       "family": "Double_Damage_Skill_Paladin_Zeal",
-      "text": "Chance for Zeal to Deal Double Damage"
+      "text": "Chance for Zeal to Deal Double Damage",
+      "source": "template"
      },
      {
       "family": "Double_Damage_Skill_Paladin_Zenith",
-      "text": "Chance for Zenith to Deal Double Damage"
+      "text": "Chance for Zenith to Deal Double Damage",
+      "source": "template"
      }
     ]
    }
@@ -4197,27 +4684,33 @@
     "affixes": [
      {
       "family": "Generic_Resistance_Single_Fire",
-      "text": "Fire Resistance"
+      "text": "Fire Resistance",
+      "source": "derived"
      },
      {
       "family": "Generic_Resistance_Single_Lightning",
-      "text": "Lightning Resistance"
+      "text": "Lightning Resistance",
+      "source": "derived"
      },
      {
       "family": "Generic_Resistance_Single_Cold",
-      "text": "Cold Resistance"
+      "text": "Cold Resistance",
+      "source": "derived"
      },
      {
       "family": "Generic_Resistance_Single_Poison",
-      "text": "Poison Resistance"
+      "text": "Poison Resistance",
+      "source": "derived"
      },
      {
       "family": "Generic_Resistance_Single_Shadow",
-      "text": "Shadow Resistance"
+      "text": "Shadow Resistance",
+      "source": "derived"
      },
      {
       "family": "Generic_Resistance_Single_Physical",
-      "text": "Physical Resistance"
+      "text": "Physical Resistance",
+      "source": "derived"
      }
     ]
    },
@@ -4237,19 +4730,23 @@
     "affixes": [
      {
       "family": "Generic_LifeMax",
-      "text": "Maximum Life"
+      "text": "Maximum Life",
+      "source": "game"
      },
      {
       "family": "Generic_Armor",
-      "text": "Armor"
+      "text": "Armor",
+      "source": "game"
      },
      {
       "family": "Generic_Resistance_All",
-      "text": "Resistance to All Elements"
+      "text": "Resistance to All Elements",
+      "source": "game"
      },
      {
       "family": "Generic_ResolveStacks",
-      "text": "Resolve Stacks"
+      "text": "Resolve Stacks",
+      "source": "derived"
      }
     ]
    },
@@ -4266,19 +4763,23 @@
     "affixes": [
      {
       "family": "MovementSpeed_Generic",
-      "text": "Movement Speed"
+      "text": "Movement Speed",
+      "source": "game"
      },
      {
       "family": "MovementSpeed_Generic_AfterEliteKill",
-      "text": "Movement Speed After Elite Kill"
+      "text": "Movement Speed After Elite Kill",
+      "source": "derived"
      },
      {
       "family": "CDR_Tag_Generic_Mobility",
-      "text": "Mobility Cooldown Reduction"
+      "text": "Mobility Cooldown Reduction",
+      "source": "game"
      },
      {
       "family": "Generic_Evade_CDR",
-      "text": "Evade Cooldown Reduction"
+      "text": "Evade Cooldown Reduction",
+      "source": "derived"
      }
     ]
    },
@@ -4297,15 +4798,18 @@
     "affixes": [
      {
       "family": "CritDamage_Generic_All",
-      "text": "Critical Strike Damage"
+      "text": "Critical Strike Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_to_DoT",
-      "text": "Damage Over Time"
+      "text": "Damage Over Time",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_to_Vulnerable",
-      "text": "Vulnerable Damage"
+      "text": "Vulnerable Damage",
+      "source": "game"
      }
     ]
    },
@@ -4324,19 +4828,23 @@
     "affixes": [
      {
       "family": "Damage_Generic_Type_Physical",
-      "text": "Physical Damage"
+      "text": "Physical Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_Type_Fire",
-      "text": "Fire Damage"
+      "text": "Fire Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_Type_Lightning",
-      "text": "Lightning Damage"
+      "text": "Lightning Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_Type_Holy",
-      "text": "Holy Damage"
+      "text": "Holy Damage",
+      "source": "game"
      }
     ]
    },
@@ -4355,15 +4863,18 @@
     "affixes": [
      {
       "family": "Damage_Generic_Type_Cold",
-      "text": "Cold Damage"
+      "text": "Cold Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_Type_Poison",
-      "text": "Poison Damage"
+      "text": "Poison Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_Type_Shadow",
-      "text": "Shadow Damage"
+      "text": "Shadow Damage",
+      "source": "game"
      }
     ]
    },
@@ -4382,19 +4893,23 @@
     "affixes": [
      {
       "family": "Damage_Generic_All",
-      "text": "Damage"
+      "text": "Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_to_CCd",
-      "text": "Damage to Crowd Controlled Enemies"
+      "text": "Damage to Crowd Controlled Enemies",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_vs_Close",
-      "text": "Damage to Close Enemies"
+      "text": "Damage to Close Enemies",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_vs_Distant",
-      "text": "Damage to Distant Enemies"
+      "text": "Damage to Distant Enemies",
+      "source": "game"
      }
     ]
    },
@@ -4413,11 +4928,13 @@
     "affixes": [
      {
       "family": "Generic_DamageWhenSpendingResolve",
-      "text": "Damage when Spending Resolve"
+      "text": "Damage when Spending Resolve",
+      "source": "game"
      },
      {
       "family": "Generic_Overpower_DamagePerStack",
-      "text": "Damage Per Overpower Stack"
+      "text": "Damage Per Overpower Stack",
+      "source": "game"
      }
     ]
    },
@@ -4434,19 +4951,23 @@
     "affixes": [
      {
       "family": "Generic_ResourceGain",
-      "text": "Resource Generation"
+      "text": "Resource Generation",
+      "source": "game"
      },
      {
       "family": "Generic_Resource_Cost_Reduction",
-      "text": "Resource Cost Reduction"
+      "text": "Resource Cost Reduction",
+      "source": "game"
      },
      {
       "family": "Generic_LuckyHit_Resource",
-      "text": "Lucky Hit: Chance to Restore Primary Resource"
+      "text": "Lucky Hit: Chance to Restore Primary Resource",
+      "source": "game"
      },
      {
       "family": "Generic_CDR",
-      "text": "Cooldown Reduction"
+      "text": "Cooldown Reduction",
+      "source": "derived"
      }
     ]
    },
@@ -4468,15 +4989,18 @@
     "affixes": [
      {
       "family": "Luck_Generic_All",
-      "text": "Lucky Hit Chance"
+      "text": "Lucky Hit Chance",
+      "source": "game"
      },
      {
       "family": "CC_Duration_Reduction_Generic_All",
-      "text": "Impairment Reduction"
+      "text": "Impairment Reduction",
+      "source": "game"
      },
      {
       "family": "Duration_Generic_CC_All",
-      "text": "Crowd Control Duration"
+      "text": "Crowd Control Duration",
+      "source": "game"
      }
     ]
    },
@@ -4498,15 +5022,18 @@
     "affixes": [
      {
       "family": "Generic_Thorns",
-      "text": "Thorns"
+      "text": "Thorns",
+      "source": "game"
      },
      {
       "family": "Generic_FortifyGain",
-      "text": "Fortify Generation"
+      "text": "Fortify Generation",
+      "source": "game"
      },
      {
       "family": "Generic_BarrierGain",
-      "text": "Barrier Generation"
+      "text": "Barrier Generation",
+      "source": "game"
      }
     ]
    },
@@ -4522,19 +5049,23 @@
     "affixes": [
      {
       "family": "Generic_AttackSpeed_BarbRogue",
-      "text": "Attack Speed"
+      "text": "Attack Speed",
+      "source": "game"
      },
      {
       "family": "Generic_CritChance_BarbRogue",
-      "text": "Critical Strike Chance"
+      "text": "Critical Strike Chance",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_LuckHit_Vulnerable_BarbRogue",
-      "text": "Lucky Hit: Chance to Make Enemies Vulnerable"
+      "text": "Lucky Hit: Chance to Make Enemies Vulnerable",
+      "source": "derived"
      },
      {
       "family": "Damage_Generic_LuckHit_Weakened_BarbRogue",
-      "text": "Lucky Hit: Chance to Weaken"
+      "text": "Lucky Hit: Chance to Weaken",
+      "source": "derived"
      }
     ]
    },
@@ -4550,15 +5081,18 @@
     "affixes": [
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Physical",
-      "text": "Lucky Hit: Chance to Deal Physical Damage"
+      "text": "Lucky Hit: Chance to Deal Physical Damage",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Fire",
-      "text": "Lucky Hit: Chance to Deal Fire Damage"
+      "text": "Lucky Hit: Chance to Deal Fire Damage",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Lightning",
-      "text": "Lucky Hit: Chance to Deal Lightning Damage"
+      "text": "Lucky Hit: Chance to Deal Lightning Damage",
+      "source": "derived"
      }
     ]
    },
@@ -4574,15 +5108,18 @@
     "affixes": [
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Cold",
-      "text": "Lucky Hit: Chance to Deal Cold Damage"
+      "text": "Lucky Hit: Chance to Deal Cold Damage",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Poison",
-      "text": "Lucky Hit: Chance to Deal Poison Damage"
+      "text": "Lucky Hit: Chance to Deal Poison Damage",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Shadow",
-      "text": "Lucky Hit: Chance to Deal Shadow Damage"
+      "text": "Lucky Hit: Chance to Deal Shadow Damage",
+      "source": "derived"
      }
     ]
    },
@@ -4598,23 +5135,28 @@
     "affixes": [
      {
       "family": "Generic_LuckyHit_Daze",
-      "text": "Lucky Hit: Chance to Daze"
+      "text": "Lucky Hit: Chance to Daze",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_Freeze",
-      "text": "Lucky Hit: Chance to Freeze"
+      "text": "Lucky Hit: Chance to Freeze",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_Immobilize",
-      "text": "Lucky Hit: Chance to Immobilize"
+      "text": "Lucky Hit: Chance to Immobilize",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_Slow",
-      "text": "Lucky Hit: Chance to Slow"
+      "text": "Lucky Hit: Chance to Slow",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_Stun",
-      "text": "Lucky Hit: Chance to Stun"
+      "text": "Lucky Hit: Chance to Stun",
+      "source": "derived"
      }
     ]
    },
@@ -4630,23 +5172,28 @@
     "affixes": [
      {
       "family": "Generic_LuckyHit_Daze_BarbRogue",
-      "text": "Lucky Hit: Chance to Daze"
+      "text": "Lucky Hit: Chance to Daze",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_Freeze_BarbRogue",
-      "text": "Lucky Hit: Chance to Freeze"
+      "text": "Lucky Hit: Chance to Freeze",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_Immobilize_BarbRogue",
-      "text": "Lucky Hit: Chance to Immobilize"
+      "text": "Lucky Hit: Chance to Immobilize",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_Slow_BarbRogue",
-      "text": "Lucky Hit: Chance to Slow"
+      "text": "Lucky Hit: Chance to Slow",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_Stun_BarbRogue",
-      "text": "Lucky Hit: Chance to Stun"
+      "text": "Lucky Hit: Chance to Stun",
+      "source": "derived"
      }
     ]
    },
@@ -4666,15 +5213,18 @@
     "affixes": [
      {
       "family": "CDR_Skill_Rogue_Concealment",
-      "text": "Concealment Cooldown Reduction"
+      "text": "Concealment Cooldown Reduction",
+      "source": "game"
      },
      {
       "family": "Duration_Skill_Rogue_Concealment",
-      "text": "Concealment Duration"
+      "text": "Concealment Duration",
+      "source": "template"
      },
      {
       "family": "PassiveRankBonus_Rogue_12_Aftermath",
-      "text": "Ranks to Aftermath"
+      "text": "Ranks to Aftermath",
+      "source": "derived"
      }
     ]
    },
@@ -4694,15 +5244,18 @@
     "affixes": [
      {
       "family": "Special_Skill_Rogue_Flurry_Healing",
-      "text": "Flurry Healing"
+      "text": "Flurry Healing",
+      "source": "derived"
      },
      {
       "family": "PassiveRankBonus_Rogue_Discipline_T2_N3_SiphoningStrikes",
-      "text": "Ranks to Siphoning Strikes"
+      "text": "Ranks to Siphoning Strikes",
+      "source": "derived"
      },
      {
       "family": "PassiveRankBonus_Rogue_Discipline_T1_N2_MendingObscurity",
-      "text": "Ranks to Mending Obscurity"
+      "text": "Ranks to Mending Obscurity",
+      "source": "derived"
      }
     ]
    },
@@ -4722,7 +5275,8 @@
     "affixes": [
      {
       "family": "Rogue_MaxResistHealthPotion",
-      "text": "Healing Potions Grant Maximum Resistance"
+      "text": "Healing Potions Grant Maximum Resistance",
+      "source": "derived"
      }
     ]
    },
@@ -4739,15 +5293,18 @@
     "affixes": [
      {
       "family": "MovementSpeed_Skill_Rogue_BladeShift",
-      "text": "Blade Shift Movement Speed"
+      "text": "Movement Speed from Blade Shift",
+      "source": "template"
      },
      {
       "family": "MovementSpeed_Skill_Rogue_DarkShroud",
-      "text": "Dark Shroud Movement Speed"
+      "text": "Movement Speed from Dark Shroud",
+      "source": "template"
      },
      {
       "family": "Duration_Skill_Rogue_ShadowStep",
-      "text": "Shadow Step Duration"
+      "text": "Shadow Step Duration",
+      "source": "template"
      }
     ]
    },
@@ -4766,15 +5323,18 @@
     "affixes": [
      {
       "family": "Damage_Rogue_Tag_Cutthroat",
-      "text": "Cutthroat Damage"
+      "text": "Cutthroat Damage",
+      "source": "game"
      },
      {
       "family": "AttackSpeed_Rogue_Tag_Cutthroat",
-      "text": "Cutthroat Attack Speed"
+      "text": "Cutthroat Attack Speed",
+      "source": "game"
      },
      {
       "family": "CritChance_Rogue_Tag_Cutthroat",
-      "text": "Cutthroat Critical Strike Chance"
+      "text": "Cutthroat Critical Strike Chance",
+      "source": "game"
      }
     ]
    },
@@ -4793,11 +5353,13 @@
     "affixes": [
      {
       "family": "Damage_Rogue_Tag_Marksman",
-      "text": "Marksman Damage"
+      "text": "Marksman Damage",
+      "source": "game"
      },
      {
       "family": "CritChance_Rogue_Tag_Marksman",
-      "text": "Marksman Critical Strike Chance"
+      "text": "Marksman Critical Strike Chance",
+      "source": "game"
      }
     ]
    },
@@ -4816,11 +5378,13 @@
     "affixes": [
      {
       "family": "Special_Skill_Rogue_ComboPoint_BonusDamage",
-      "text": "Damage per Combo Point Spent"
+      "text": "Damage per Combo Point Spent",
+      "source": "game"
      },
      {
       "family": "Resource_After_Tag_Rogue_Ultimate",
-      "text": "Casting Ultimate Skills Restores + Primary Resource"
+      "text": "Casting Ultimate Skills Restores Primary Resource",
+      "source": "game"
      }
     ]
    },
@@ -4839,15 +5403,18 @@
     "affixes": [
      {
       "family": "Special_Rogue_DarkShroud_DamagePer",
-      "text": "Dark Shroud Damage Per"
+      "text": "Dark Shroud Damage Per",
+      "source": "derived"
      },
      {
       "family": "Special_Rogue_DamageAfterStealth",
-      "text": "Damage on Next Attack After Entering Stealth"
+      "text": "Damage on Next Attack After Entering Stealth",
+      "source": "game"
      },
      {
       "family": "Size_Skill_Rogue_SmokeGrenade",
-      "text": "Smoke Grenade Size"
+      "text": "Smoke Grenade Size",
+      "source": "template"
      }
     ]
    },
@@ -4866,15 +5433,18 @@
     "affixes": [
      {
       "family": "Special_Rogue_Imbue_Potency",
-      "text": "Imbuement Potency"
+      "text": "Imbuement Potency",
+      "source": "game"
      },
      {
       "family": "Damage_Rogue_With_Imbued",
-      "text": "Imbued Damage"
+      "text": "Imbued Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Rogue_Tag_Shade",
-      "text": "Shade Damage"
+      "text": "Shade Damage",
+      "source": "game"
      }
     ]
    },
@@ -4896,15 +5466,18 @@
     "affixes": [
      {
       "family": "Damage_Rogue_Tag_Trap",
-      "text": "Trap Damage"
+      "text": "Trap Damage",
+      "source": "game"
      },
      {
       "family": "ClassMechanic_Rogue_TrapArmTime",
-      "text": "Traps Arm Faster"
+      "text": "Traps Arm Faster",
+      "source": "game"
      },
      {
       "family": "Damage_Rogue_Tag_Grenade",
-      "text": "Grenade Damage"
+      "text": "Grenade Damage",
+      "source": "game"
      }
     ]
    },
@@ -4923,19 +5496,23 @@
     "affixes": [
      {
       "family": "Damage_Rogue_Tag_Cutthroat",
-      "text": "Cutthroat Damage"
+      "text": "Cutthroat Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Rogue_Tag_Marksman",
-      "text": "Marksman Damage"
+      "text": "Marksman Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Rogue_Tag_Agility",
-      "text": "Agility Damage"
+      "text": "Agility Damage",
+      "source": "game"
      },
      {
       "family": "Special_Skill_Rogue_ComboPoint_BonusDamage",
-      "text": "Damage per Combo Point Spent"
+      "text": "Damage per Combo Point Spent",
+      "source": "game"
      }
     ]
    },
@@ -4952,19 +5529,23 @@
     "affixes": [
      {
       "family": "CDR_Tag_Rogue_Agility",
-      "text": "Agility Cooldown Reduction"
+      "text": "Agility Cooldown Reduction",
+      "source": "game"
      },
      {
       "family": "CDR_Skill_Rogue_ShadowStep",
-      "text": "Shadow Step Cooldown Reduction"
+      "text": "Shadow Step Cooldown Reduction",
+      "source": "game"
      },
      {
       "family": "CDR_Skill_Rogue_Caltrops",
-      "text": "Caltrops Cooldown Reduction"
+      "text": "Caltrops Cooldown Reduction",
+      "source": "game"
      },
      {
       "family": "CDR_Skill_Rogue_Dash",
-      "text": "Dash Cooldown Reduction"
+      "text": "Dash Cooldown Reduction",
+      "source": "game"
      }
     ]
    },
@@ -4981,15 +5562,18 @@
     "affixes": [
      {
       "family": "Special_Skill_Rogue_ImbueShadowImbue_Count",
-      "text": "Imbue Shadow Imbue Count"
+      "text": "Imbue Shadow Imbue Count",
+      "source": "derived"
      },
      {
       "family": "Special_Skill_Rogue_ImbuePoisonImbue_Count",
-      "text": "Imbue Poison Imbue Count"
+      "text": "Imbue Poison Imbue Count",
+      "source": "derived"
      },
      {
       "family": "Special_Skill_Rogue_ImbueColdImbue_Count",
-      "text": "Imbue Cold Imbue Count"
+      "text": "Imbue Cold Imbue Count",
+      "source": "derived"
      }
     ]
    },
@@ -5006,19 +5590,23 @@
     "affixes": [
      {
       "family": "CDR_Tag_Rogue_Subterfuge",
-      "text": "Subterfuge Cooldown Reduction"
+      "text": "Subterfuge Cooldown Reduction",
+      "source": "game"
      },
      {
       "family": "CDR_Tag_Rogue_Trap",
-      "text": "Trap Cooldown Reduction"
+      "text": "Trap Cooldown Reduction",
+      "source": "game"
      },
      {
       "family": "CDR_Skill_Rogue_PoisonTrap",
-      "text": "Poison Trap Cooldown Reduction"
+      "text": "Poison Trap Cooldown Reduction",
+      "source": "game"
      },
      {
       "family": "CDR_Skill_Rogue_DarkShroud",
-      "text": "Dark Shroud Cooldown Reduction"
+      "text": "Dark Shroud Cooldown Reduction",
+      "source": "game"
      }
     ]
    },
@@ -5035,19 +5623,23 @@
     "affixes": [
      {
       "family": "Resource_Gain_Rogue_Skill_Puncture",
-      "text": "Puncture Resource Generation"
+      "text": "Puncture Resource Generation",
+      "source": "game"
      },
      {
       "family": "Resource_After_Skill_Rogue_InvigoratingStrike",
-      "text": "Invigorating Strike Effect"
+      "text": "Invigorating Strike Effect",
+      "source": "game"
      },
      {
       "family": "PassiveRankBonus_Rogue_10_Innervation",
-      "text": "Ranks to Innervation"
+      "text": "Ranks to Innervation",
+      "source": "derived"
      },
      {
       "family": "PassiveRankBonus_Rogue_09_AdrenalineRush",
-      "text": "Ranks to Adrenaline Rush"
+      "text": "Ranks to Adrenaline Rush",
+      "source": "derived"
      }
     ]
    },
@@ -5064,15 +5656,18 @@
     "affixes": [
      {
       "family": "CDR_Skill_Rogue_RainOfArrows",
-      "text": "Rain of Arrows Cooldown Reduction"
+      "text": "Rain of Arrows Cooldown Reduction",
+      "source": "game"
      },
      {
       "family": "CDR_Skill_Rogue_DeathTrap",
-      "text": "Death Trap Cooldown Reduction"
+      "text": "Death Trap Cooldown Reduction",
+      "source": "game"
      },
      {
       "family": "CDR_Skill_Rogue_ShadowClone",
-      "text": "Shadow Clone Cooldown Reduction"
+      "text": "Shadow Clone Cooldown Reduction",
+      "source": "game"
      }
     ]
    },
@@ -5094,15 +5689,18 @@
     "affixes": [
      {
       "family": "PassiveRankBonus_Rogue_03_ChillingWeight",
-      "text": "Ranks to Chilling Weight"
+      "text": "Ranks to Chilling Weight",
+      "source": "derived"
      },
      {
       "family": "PassiveRankBonus_Rogue_02_ShadowCrash",
-      "text": "Ranks to Shadow Crash"
+      "text": "Ranks to Shadow Crash",
+      "source": "derived"
      },
      {
       "family": "Size_Skill_Rogue_Flurry",
-      "text": "Flurry Size"
+      "text": "Flurry Size",
+      "source": "template"
      }
     ]
    },
@@ -5124,11 +5722,13 @@
     "affixes": [
      {
       "family": "CDR_Skill_Rogue_SmokeGrenade",
-      "text": "Smoke Grenade Cooldown Reduction"
+      "text": "Smoke Grenade Cooldown Reduction",
+      "source": "game"
      },
      {
       "family": "Duration_Skill_Rogue_SmokeGrenade",
-      "text": "Smoke Grenade Duration"
+      "text": "Smoke Grenade Duration",
+      "source": "template"
      }
     ]
    },
@@ -5150,19 +5750,23 @@
     "affixes": [
      {
       "family": "Duration_Skill_Rogue_InvigoratingStrike",
-      "text": "Invigorating Strike Duration"
+      "text": "Invigorating Strike Duration",
+      "source": "template"
      },
      {
       "family": "Special_Skill_Rogue_TwistingBlades_ReturnTime",
-      "text": "Twisting Blades Return Time Effect"
+      "text": "Twisting Blades Return Time Effect",
+      "source": "game"
      },
      {
       "family": "Duration_Skill_Rogue_Heartseeker",
-      "text": "Heartseeker Duration"
+      "text": "Heartseeker Duration",
+      "source": "template"
      },
      {
       "family": "Size_Skill_Rogue_StunGrenades",
-      "text": "Stun Grenades Size"
+      "text": "Stun Grenades Size",
+      "source": "template"
      }
     ]
    },
@@ -5178,19 +5782,23 @@
     "affixes": [
      {
       "family": "Hit_Twice_Skill_Rogue_Flurry",
-      "text": "Chance for Flurry to Hit Twice"
+      "text": "Chance for Flurry to Hit Twice",
+      "source": "template"
      },
      {
       "family": "Projectiles_Skill_Rogue_DanceOfKnives",
-      "text": "Dance of Knives Fires Additional Projectiles"
+      "text": "Chance for Dance of Knives Projectiles to Cast Twice",
+      "source": "template"
      },
      {
       "family": "Double_Damage_Skill_Rogue_Dash",
-      "text": "Chance for Dash to Deal Double Damage"
+      "text": "Chance for Dash to Deal Double Damage",
+      "source": "template"
      },
      {
       "family": "Double_Damage_Skill_Rogue_ShadowClone",
-      "text": "Chance for Shadow Clone to Deal Double Damage"
+      "text": "Chance for Shadow Clone to Deal Double Damage",
+      "source": "template"
      }
     ]
    },
@@ -5206,15 +5814,18 @@
     "affixes": [
      {
       "family": "Special_Skill_Rogue_ShadowStep_CleaveDamage",
-      "text": "Shadow Step Cleave Damage"
+      "text": "Shadow Step Cleaves for Damage",
+      "source": "template"
      },
      {
       "family": "Double_Damage_Skill_Rogue_SmokeGrenade",
-      "text": "Chance for Smoke Grenade to Deal Double Damage"
+      "text": "Chance for Smoke Grenade to Deal Double Damage",
+      "source": "template"
      },
      {
       "family": "Projectiles_Skill_Rogue_RainOfArrows",
-      "text": "Rain of Arrows Fires Additional Projectiles"
+      "text": "Chance for Rain of Arrows Waves to Cast Twice",
+      "source": "template"
      }
     ]
    },
@@ -5230,15 +5841,18 @@
     "affixes": [
      {
       "family": "Projectiles_Skill_Rogue_Puncture",
-      "text": "Puncture Fires Additional Projectiles"
+      "text": "Chance for Puncture Projectiles to Cast Twice",
+      "source": "template"
      },
      {
       "family": "Projectiles_Skill_Rogue_Heartseeker",
-      "text": "Heartseeker Fires Additional Projectiles"
+      "text": "Chance for Heartseeker Projectiles to Cast Twice",
+      "source": "template"
      },
      {
       "family": "Projectiles_Skill_Rogue_ForcefulArrow",
-      "text": "Forceful Arrow Fires Additional Projectiles"
+      "text": "Chance for Forceful Arrow Projectiles to Cast Twice",
+      "source": "template"
      }
     ]
    },
@@ -5254,15 +5868,18 @@
     "affixes": [
      {
       "family": "Projectiles_Skill_Rogue_Barrage",
-      "text": "Barrage Fires Additional Projectiles"
+      "text": "Chance for Barrage Projectiles to Cast Twice",
+      "source": "template"
      },
      {
       "family": "Projectiles_Skill_Rogue_RapidFire",
-      "text": "Rapid Fire Fires Additional Projectiles"
+      "text": "Chance for Rapid Fire Projectiles to Cast Twice",
+      "source": "template"
      },
      {
       "family": "Projectiles_Skill_Rogue_PenetratingShot",
-      "text": "Penetrating Shot Fires Additional Projectiles"
+      "text": "Chance for Penetrating Shot Projectiles to Cast Twice",
+      "source": "template"
      }
     ]
    },
@@ -5278,15 +5895,18 @@
     "affixes": [
      {
       "family": "Double_Damage_Skill_Rogue_DeathTrap",
-      "text": "Chance for Death Trap to Deal Double Damage"
+      "text": "Chance for Death Trap to Deal Double Damage",
+      "source": "template"
      },
      {
       "family": "Special_Skill_Rogue_Caltrops_ConsumeNoCharges",
-      "text": "Caltrops Consume No Charges"
+      "text": "Caltrops Consume No Charges",
+      "source": "derived"
      },
      {
       "family": "Duration_Skill_Rogue_PoisonTrap",
-      "text": "Poison Trap Duration"
+      "text": "Poison Trap Duration",
+      "source": "template"
      }
     ]
    },
@@ -5302,15 +5922,18 @@
     "affixes": [
      {
       "family": "Double_Damage_Skill_Rogue_BladeShift",
-      "text": "Chance for Blade Shift to Deal Double Damage"
+      "text": "Chance for Blade Shift to Deal Double Damage",
+      "source": "template"
      },
      {
       "family": "Special_Skill_Rogue_InvigoratingStrike_CleaveDamage",
-      "text": "Invigorating Strike Cleave Damage"
+      "text": "Invigorating Strike Cleaves for Damage",
+      "source": "template"
      },
      {
       "family": "Hit_Twice_Skill_Rogue_TwistingBlades",
-      "text": "Chance for Twisting Blades to Hit Twice"
+      "text": "Chance for Twisting Blades to Hit Twice",
+      "source": "template"
      }
     ]
    }
@@ -5332,27 +5955,33 @@
     "affixes": [
      {
       "family": "Generic_Resistance_Single_Fire",
-      "text": "Fire Resistance"
+      "text": "Fire Resistance",
+      "source": "derived"
      },
      {
       "family": "Generic_Resistance_Single_Lightning",
-      "text": "Lightning Resistance"
+      "text": "Lightning Resistance",
+      "source": "derived"
      },
      {
       "family": "Generic_Resistance_Single_Cold",
-      "text": "Cold Resistance"
+      "text": "Cold Resistance",
+      "source": "derived"
      },
      {
       "family": "Generic_Resistance_Single_Poison",
-      "text": "Poison Resistance"
+      "text": "Poison Resistance",
+      "source": "derived"
      },
      {
       "family": "Generic_Resistance_Single_Shadow",
-      "text": "Shadow Resistance"
+      "text": "Shadow Resistance",
+      "source": "derived"
      },
      {
       "family": "Generic_Resistance_Single_Physical",
-      "text": "Physical Resistance"
+      "text": "Physical Resistance",
+      "source": "derived"
      }
     ]
    },
@@ -5372,19 +6001,23 @@
     "affixes": [
      {
       "family": "Generic_LifeMax",
-      "text": "Maximum Life"
+      "text": "Maximum Life",
+      "source": "game"
      },
      {
       "family": "Generic_Armor",
-      "text": "Armor"
+      "text": "Armor",
+      "source": "game"
      },
      {
       "family": "Generic_Resistance_All",
-      "text": "Resistance to All Elements"
+      "text": "Resistance to All Elements",
+      "source": "game"
      },
      {
       "family": "Generic_ResolveStacks",
-      "text": "Resolve Stacks"
+      "text": "Resolve Stacks",
+      "source": "derived"
      }
     ]
    },
@@ -5401,19 +6034,23 @@
     "affixes": [
      {
       "family": "MovementSpeed_Generic",
-      "text": "Movement Speed"
+      "text": "Movement Speed",
+      "source": "game"
      },
      {
       "family": "MovementSpeed_Generic_AfterEliteKill",
-      "text": "Movement Speed After Elite Kill"
+      "text": "Movement Speed After Elite Kill",
+      "source": "derived"
      },
      {
       "family": "CDR_Tag_Generic_Mobility",
-      "text": "Mobility Cooldown Reduction"
+      "text": "Mobility Cooldown Reduction",
+      "source": "game"
      },
      {
       "family": "Generic_Evade_CDR",
-      "text": "Evade Cooldown Reduction"
+      "text": "Evade Cooldown Reduction",
+      "source": "derived"
      }
     ]
    },
@@ -5432,15 +6069,18 @@
     "affixes": [
      {
       "family": "CritDamage_Generic_All",
-      "text": "Critical Strike Damage"
+      "text": "Critical Strike Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_to_DoT",
-      "text": "Damage Over Time"
+      "text": "Damage Over Time",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_to_Vulnerable",
-      "text": "Vulnerable Damage"
+      "text": "Vulnerable Damage",
+      "source": "game"
      }
     ]
    },
@@ -5459,19 +6099,23 @@
     "affixes": [
      {
       "family": "Damage_Generic_Type_Physical",
-      "text": "Physical Damage"
+      "text": "Physical Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_Type_Fire",
-      "text": "Fire Damage"
+      "text": "Fire Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_Type_Lightning",
-      "text": "Lightning Damage"
+      "text": "Lightning Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_Type_Holy",
-      "text": "Holy Damage"
+      "text": "Holy Damage",
+      "source": "game"
      }
     ]
    },
@@ -5490,15 +6134,18 @@
     "affixes": [
      {
       "family": "Damage_Generic_Type_Cold",
-      "text": "Cold Damage"
+      "text": "Cold Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_Type_Poison",
-      "text": "Poison Damage"
+      "text": "Poison Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_Type_Shadow",
-      "text": "Shadow Damage"
+      "text": "Shadow Damage",
+      "source": "game"
      }
     ]
    },
@@ -5517,19 +6164,23 @@
     "affixes": [
      {
       "family": "Damage_Generic_All",
-      "text": "Damage"
+      "text": "Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_to_CCd",
-      "text": "Damage to Crowd Controlled Enemies"
+      "text": "Damage to Crowd Controlled Enemies",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_vs_Close",
-      "text": "Damage to Close Enemies"
+      "text": "Damage to Close Enemies",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_vs_Distant",
-      "text": "Damage to Distant Enemies"
+      "text": "Damage to Distant Enemies",
+      "source": "game"
      }
     ]
    },
@@ -5548,11 +6199,13 @@
     "affixes": [
      {
       "family": "Generic_DamageWhenSpendingResolve",
-      "text": "Damage when Spending Resolve"
+      "text": "Damage when Spending Resolve",
+      "source": "game"
      },
      {
       "family": "Generic_Overpower_DamagePerStack",
-      "text": "Damage Per Overpower Stack"
+      "text": "Damage Per Overpower Stack",
+      "source": "game"
      }
     ]
    },
@@ -5569,19 +6222,23 @@
     "affixes": [
      {
       "family": "Generic_ResourceGain",
-      "text": "Resource Generation"
+      "text": "Resource Generation",
+      "source": "game"
      },
      {
       "family": "Generic_Resource_Cost_Reduction",
-      "text": "Resource Cost Reduction"
+      "text": "Resource Cost Reduction",
+      "source": "game"
      },
      {
       "family": "Generic_LuckyHit_Resource",
-      "text": "Lucky Hit: Chance to Restore Primary Resource"
+      "text": "Lucky Hit: Chance to Restore Primary Resource",
+      "source": "game"
      },
      {
       "family": "Generic_CDR",
-      "text": "Cooldown Reduction"
+      "text": "Cooldown Reduction",
+      "source": "derived"
      }
     ]
    },
@@ -5603,15 +6260,18 @@
     "affixes": [
      {
       "family": "Luck_Generic_All",
-      "text": "Lucky Hit Chance"
+      "text": "Lucky Hit Chance",
+      "source": "game"
      },
      {
       "family": "CC_Duration_Reduction_Generic_All",
-      "text": "Impairment Reduction"
+      "text": "Impairment Reduction",
+      "source": "game"
      },
      {
       "family": "Duration_Generic_CC_All",
-      "text": "Crowd Control Duration"
+      "text": "Crowd Control Duration",
+      "source": "game"
      }
     ]
    },
@@ -5633,15 +6293,18 @@
     "affixes": [
      {
       "family": "Generic_Thorns",
-      "text": "Thorns"
+      "text": "Thorns",
+      "source": "game"
      },
      {
       "family": "Generic_FortifyGain",
-      "text": "Fortify Generation"
+      "text": "Fortify Generation",
+      "source": "game"
      },
      {
       "family": "Generic_BarrierGain",
-      "text": "Barrier Generation"
+      "text": "Barrier Generation",
+      "source": "game"
      }
     ]
    },
@@ -5657,19 +6320,23 @@
     "affixes": [
      {
       "family": "Generic_AttackSpeed",
-      "text": "Attack Speed"
+      "text": "Attack Speed",
+      "source": "game"
      },
      {
       "family": "Generic_CritChance",
-      "text": "Critical Strike Chance"
+      "text": "Critical Strike Chance",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_LuckHit_Vulnerable",
-      "text": "Lucky Hit: Chance to Make Enemies Vulnerable"
+      "text": "Lucky Hit: Chance to Make Enemies Vulnerable",
+      "source": "derived"
      },
      {
       "family": "Damage_Generic_LuckHit_Weakened",
-      "text": "Lucky Hit: Chance to Weaken"
+      "text": "Lucky Hit: Chance to Weaken",
+      "source": "derived"
      }
     ]
    },
@@ -5685,15 +6352,18 @@
     "affixes": [
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Physical",
-      "text": "Lucky Hit: Chance to Deal Physical Damage"
+      "text": "Lucky Hit: Chance to Deal Physical Damage",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Fire",
-      "text": "Lucky Hit: Chance to Deal Fire Damage"
+      "text": "Lucky Hit: Chance to Deal Fire Damage",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Lightning",
-      "text": "Lucky Hit: Chance to Deal Lightning Damage"
+      "text": "Lucky Hit: Chance to Deal Lightning Damage",
+      "source": "derived"
      }
     ]
    },
@@ -5709,15 +6379,18 @@
     "affixes": [
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Cold",
-      "text": "Lucky Hit: Chance to Deal Cold Damage"
+      "text": "Lucky Hit: Chance to Deal Cold Damage",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Poison",
-      "text": "Lucky Hit: Chance to Deal Poison Damage"
+      "text": "Lucky Hit: Chance to Deal Poison Damage",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Shadow",
-      "text": "Lucky Hit: Chance to Deal Shadow Damage"
+      "text": "Lucky Hit: Chance to Deal Shadow Damage",
+      "source": "derived"
      }
     ]
    },
@@ -5733,23 +6406,28 @@
     "affixes": [
      {
       "family": "Generic_LuckyHit_Daze",
-      "text": "Lucky Hit: Chance to Daze"
+      "text": "Lucky Hit: Chance to Daze",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_Freeze",
-      "text": "Lucky Hit: Chance to Freeze"
+      "text": "Lucky Hit: Chance to Freeze",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_Immobilize",
-      "text": "Lucky Hit: Chance to Immobilize"
+      "text": "Lucky Hit: Chance to Immobilize",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_Slow",
-      "text": "Lucky Hit: Chance to Slow"
+      "text": "Lucky Hit: Chance to Slow",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_Stun",
-      "text": "Lucky Hit: Chance to Stun"
+      "text": "Lucky Hit: Chance to Stun",
+      "source": "derived"
      }
     ]
    },
@@ -5769,19 +6447,23 @@
     "affixes": [
      {
       "family": "CDR_Skill_Sorc_FrostNova",
-      "text": "Frost Nova Cooldown Reduction"
+      "text": "Frost Nova Cooldown Reduction",
+      "source": "game"
      },
      {
       "family": "Duration_Skill_Sorc_IceArmor",
-      "text": "Ice Armor Duration"
+      "text": "Ice Armor Duration",
+      "source": "template"
      },
      {
       "family": "CC_Sorc_ChillSlowAmount",
-      "text": "Chill Slow Potency"
+      "text": "Chill Slow Potency",
+      "source": "game"
      },
      {
       "family": "PassiveRankBonus_Sorc_Cold_T2_N1_IcyVeil",
-      "text": "Ranks to Icy Veil"
+      "text": "Ranks to Icy Veil",
+      "source": "derived"
      }
     ]
    },
@@ -5801,15 +6483,18 @@
     "affixes": [
      {
       "family": "Generic_LuckyHit_HealLife",
-      "text": "Life On Hit"
+      "text": "Life On Hit",
+      "source": "game"
      },
      {
       "family": "Duration_Skill_Sorc_FlameShield",
-      "text": "Flame Shield Duration"
+      "text": "Flame Shield Duration",
+      "source": "template"
      },
      {
       "family": "PassiveRankBonus_Sorc_Fire_T2_N1_Warmth",
-      "text": "Ranks to Warmth"
+      "text": "Ranks to Warmth",
+      "source": "derived"
      }
     ]
    },
@@ -5831,15 +6516,18 @@
     "affixes": [
      {
       "family": "Size_Skill_Sorc_Incinerate",
-      "text": "Incinerate Size"
+      "text": "Incinerate Size",
+      "source": "template"
      },
      {
       "family": "Size_Skill_Sorc_Meteor",
-      "text": "Meteor Size"
+      "text": "Meteor Size",
+      "source": "template"
      },
      {
       "family": "Size_Skill_Sorc_Firewall",
-      "text": "Firewall Size"
+      "text": "Firewall Size",
+      "source": "template"
      }
     ]
    },
@@ -5856,7 +6544,8 @@
     "affixes": [
      {
       "family": "CDR_Skill_Sorc_Teleport",
-      "text": "Teleport Cooldown Reduction"
+      "text": "Teleport Cooldown Reduction",
+      "source": "game"
      }
     ]
    },
@@ -5875,11 +6564,13 @@
     "affixes": [
      {
       "family": "CritChance_Sorc_Tag_Frost",
-      "text": "Frost Critical Strike Chance"
+      "text": "Frost Critical Strike Chance",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_to_Frozen",
-      "text": "Damage to Frozen"
+      "text": "Damage to Frozen",
+      "source": "derived"
      }
     ]
    },
@@ -5898,19 +6589,23 @@
     "affixes": [
      {
       "family": "Damage_Sorc_Skill_Hydra",
-      "text": "Hydra Damage"
+      "text": "Hydra Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Sorc_Skill_IceBlades",
-      "text": "Ice Blades Damage"
+      "text": "Ice Blades Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Sorc_Skill_LightningSpear",
-      "text": "Lightning Spear Damage"
+      "text": "Lightning Spear Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Sorc_Skill_Familiar",
-      "text": "Familiar Damage"
+      "text": "Familiar Damage",
+      "source": "game"
      }
     ]
    },
@@ -5929,15 +6624,18 @@
     "affixes": [
      {
       "family": "Damage_Sorc_Tag_Enchantment",
-      "text": "Enchantment Damage"
+      "text": "Enchantment Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_to_Frozen",
-      "text": "Damage to Frozen"
+      "text": "Damage to Frozen",
+      "source": "derived"
      },
      {
       "family": "Damage_Sorc_Tag_Mastery",
-      "text": "Mastery Damage"
+      "text": "Mastery Damage",
+      "source": "game"
      }
     ]
    },
@@ -5956,19 +6654,23 @@
     "affixes": [
      {
       "family": "Damage_Sorc_DoT_Burn",
-      "text": "Burn Damage over Time"
+      "text": "Burn Damage over Time",
+      "source": "derived"
      },
      {
       "family": "Damage_Sorc_Tag_Frost",
-      "text": "Frost Damage"
+      "text": "Frost Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Sorc_Tag_Pyromancy",
-      "text": "Pyromancy Damage"
+      "text": "Pyromancy Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Sorc_Tag_Shock",
-      "text": "Shock Damage"
+      "text": "Shock Damage",
+      "source": "game"
      }
     ]
    },
@@ -5985,15 +6687,18 @@
     "affixes": [
      {
       "family": "CDR_Skill_Sorc_IceBlades",
-      "text": "Ice Blades Cooldown Reduction"
+      "text": "Ice Blades Cooldown Reduction",
+      "source": "game"
      },
      {
       "family": "CDR_Skill_Sorc_LightningSpear",
-      "text": "Lightning Spear Cooldown Reduction"
+      "text": "Lightning Spear Cooldown Reduction",
+      "source": "game"
      },
      {
       "family": "Duration_Skill_X1_Sorcerer_Familiar",
-      "text": "Familiar Duration"
+      "text": "Familiar Duration",
+      "source": "template"
      }
     ]
    },
@@ -6010,15 +6715,18 @@
     "affixes": [
      {
       "family": "CDR_Skill_Sorc_DeepFreeze",
-      "text": "Deep Freeze Cooldown Reduction"
+      "text": "Deep Freeze Cooldown Reduction",
+      "source": "game"
      },
      {
       "family": "CDR_Skill_Sorc_Inferno",
-      "text": "Inferno Cooldown Reduction"
+      "text": "Inferno Cooldown Reduction",
+      "source": "game"
      },
      {
       "family": "CDR_Skill_Sorc_UnstableCurrents",
-      "text": "Unstable Currents Cooldown Reduction"
+      "text": "Unstable Currents Cooldown Reduction",
+      "source": "game"
      }
     ]
    },
@@ -6035,15 +6743,18 @@
     "affixes": [
      {
       "family": "PassiveRankBonus_Sorc_09_InvigoratingConduit",
-      "text": "Ranks to Invigorating Conduit"
+      "text": "Ranks to Invigorating Conduit",
+      "source": "derived"
      },
      {
       "family": "PassiveRankBonus_Sorc_05_FrigidBreeze",
-      "text": "Ranks to Frigid Breeze"
+      "text": "Ranks to Frigid Breeze",
+      "source": "derived"
      },
      {
       "family": "PassiveRankBonus_Sorc_04_FierySurge",
-      "text": "Ranks to Fiery Surge"
+      "text": "Ranks to Fiery Surge",
+      "source": "derived"
      }
     ]
    },
@@ -6065,15 +6776,18 @@
     "affixes": [
      {
       "family": "Duration_Generic_CC_Immobilize",
-      "text": "Immobilize Duration"
+      "text": "Immobilize Duration",
+      "source": "derived"
      },
      {
       "family": "Duration_Generic_CC_Stun",
-      "text": "Stun Duration"
+      "text": "Stun Duration",
+      "source": "derived"
      },
      {
       "family": "Duration_Generic_CC_FreezeFrozen",
-      "text": "Freeze Duration"
+      "text": "Freeze Duration",
+      "source": "derived"
      }
     ]
    },
@@ -6095,15 +6809,18 @@
     "affixes": [
      {
       "family": "PassiveRankBonus_Sorc_Cold_T1_N2_SnapFreeze",
-      "text": "Ranks to Snap Freeze"
+      "text": "Ranks to Snap Freeze",
+      "source": "derived"
      },
      {
       "family": "PassiveRankBonus_Sorc_08_CripplingFlames",
-      "text": "Ranks to Crippling Flames"
+      "text": "Ranks to Crippling Flames",
+      "source": "derived"
      },
      {
       "family": "PassiveRankBonus_Sorc_Lightning_T1_N2_StaticDischarge",
-      "text": "Ranks to Static Discharge"
+      "text": "Ranks to Static Discharge",
+      "source": "derived"
      }
     ]
    },
@@ -6125,19 +6842,23 @@
     "affixes": [
      {
       "family": "Luck_Sorc_Hydra",
-      "text": "Hydra Lucky Hit Chance"
+      "text": "Hydra Lucky Hit Chance",
+      "source": "derived"
      },
      {
       "family": "Luck_Sorc_IceBlades",
-      "text": "Ice Blades Lucky Hit Chance"
+      "text": "Ice Blades Lucky Hit Chance",
+      "source": "derived"
      },
      {
       "family": "Luck_Sorc_LightningSpear",
-      "text": "Lightning Spear Lucky Hit Chance"
+      "text": "Lightning Spear Lucky Hit Chance",
+      "source": "derived"
      },
      {
       "family": "Luck_Sorc_Familiar",
-      "text": "Familiar Lucky Hit Chance"
+      "text": "Familiar Lucky Hit Chance",
+      "source": "derived"
      }
     ]
    },
@@ -6159,15 +6880,18 @@
     "affixes": [
      {
       "family": "Size_Skill_Sorc_FrostNova",
-      "text": "Frost Nova Size"
+      "text": "Frost Nova Size",
+      "source": "template"
      },
      {
       "family": "Size_Skill_Sorc_Blizzard",
-      "text": "Blizzard Size"
+      "text": "Blizzard Size",
+      "source": "template"
      },
      {
       "family": "Size_Skill_Sorc_Teleport",
-      "text": "Teleport Size"
+      "text": "Teleport Nova Size",
+      "source": "template"
      }
     ]
    },
@@ -6183,15 +6907,18 @@
     "affixes": [
      {
       "family": "Projectiles_Skill_Sorc_Frostbolt",
-      "text": "Frostbolt Fires Additional Projectiles"
+      "text": "Chance for Frostbolt Projectiles to Cast Twice",
+      "source": "template"
      },
      {
       "family": "Projectiles_Skill_Sorc_FrozenOrb",
-      "text": "Frozen Orb Fires Additional Projectiles"
+      "text": "Chance for Frozen Orb Projectiles to Cast Twice",
+      "source": "template"
      },
      {
       "family": "Projectiles_Skill_Sorc_IceShards",
-      "text": "Ice Shards Fires Additional Projectiles"
+      "text": "Chance for Ice Shards Projectiles to Cast Twice",
+      "source": "template"
      }
     ]
    },
@@ -6207,15 +6934,18 @@
     "affixes": [
      {
       "family": "Special_Skill_Sorc_Hydra_AdditionalHeads",
-      "text": "Hydra Additional Heads"
+      "text": "Hydra Additional Heads",
+      "source": "derived"
      },
      {
       "family": "Double_Damage_Skill_Sorc_LightningSpear",
-      "text": "Chance for Lightning Spear to Deal Double Damage"
+      "text": "Chance for Lightning Spear to Deal Double Damage",
+      "source": "template"
      },
      {
       "family": "Hit_Twice_Skill_Sorc_Familiar",
-      "text": "Chance for Familiar to Hit Twice"
+      "text": "Chance for Familiars to Hit Twice",
+      "source": "template"
      }
     ]
    },
@@ -6231,15 +6961,18 @@
     "affixes": [
      {
       "family": "Special_Skill_Sorc_CracklingEnergy_HitAdditionalTargets",
-      "text": "Crackling Energy Hit Additional Targets"
+      "text": "Crackling Energy Hit Additional Targets",
+      "source": "derived"
      },
      {
       "family": "Double_Damage_Skill_Sorc_Inferno",
-      "text": "Chance for Inferno to Deal Double Damage"
+      "text": "Chance for Inferno to Deal Double Damage",
+      "source": "template"
      },
      {
       "family": "PassiveRankBonus_Sorc_Lightning_T2_N1_ShockingImpact",
-      "text": "Ranks to Shocking Impact"
+      "text": "Ranks to Shocking Impact",
+      "source": "derived"
      }
     ]
    },
@@ -6255,15 +6988,18 @@
     "affixes": [
      {
       "family": "Double_Damage_Skill_Sorc_Incinerate",
-      "text": "Chance for Incinerate to Deal Double Damage"
+      "text": "Chance for Incinerate to Deal Double Damage",
+      "source": "template"
      },
      {
       "family": "Double_Damage_Skill_Sorc_Firewall",
-      "text": "Chance for Firewall to Deal Double Damage"
+      "text": "Chance for Firewall to Deal Double Damage",
+      "source": "template"
      },
      {
       "family": "Double_Damage_Skill_Sorc_Meteorite",
-      "text": "Chance for Meteorite to Deal Double Damage"
+      "text": "Chance for Meteorite to Deal Double Damage",
+      "source": "template"
      }
     ]
    },
@@ -6279,15 +7015,18 @@
     "affixes": [
      {
       "family": "Projectiles_Skill_Sorc_Firebolt",
-      "text": "Firebolt Fires Additional Projectiles"
+      "text": "Chance for Firebolt Projectiles to Cast Twice",
+      "source": "template"
      },
      {
       "family": "Projectiles_Skill_Sorc_Fireball",
-      "text": "Fireball Fires Additional Projectiles"
+      "text": "Chance for Fireball Projectiles to Cast Twice",
+      "source": "template"
      },
      {
       "family": "Double_Damage_Skill_Sorc_Meteor",
-      "text": "Chance for Meteor to Deal Double Damage"
+      "text": "Chance for Meteor to Deal Double Damage",
+      "source": "template"
      }
     ]
    },
@@ -6303,15 +7042,18 @@
     "affixes": [
      {
       "family": "Double_Damage_Skill_Sorc_Blizzard",
-      "text": "Chance for Blizzard to Deal Double Damage"
+      "text": "Chance for Blizzard to Deal Double Damage",
+      "source": "template"
      },
      {
       "family": "Double_Damage_Skill_Sorc_IceSpike",
-      "text": "Chance for Ice Spike to Deal Double Damage"
+      "text": "Chance for Ice Spike to Deal Double Damage",
+      "source": "template"
      },
      {
       "family": "Double_Damage_Skill_Sorc_DeepFreeze",
-      "text": "Chance for Deep Freeze to Deal Double Damage"
+      "text": "Chance for Deep Freeze to Deal Double Damage",
+      "source": "template"
      }
     ]
    },
@@ -6327,15 +7069,18 @@
     "affixes": [
      {
       "family": "Projectiles_Skill_Sorc_Spark",
-      "text": "Spark Fires Additional Projectiles"
+      "text": "Chance for Spark Projectiles to Cast Twice",
+      "source": "template"
      },
      {
       "family": "Projectiles_Skill_Sorc_ChainLightning",
-      "text": "Chain Lightning Fires Additional Projectiles"
+      "text": "Chance for Chain Lightning Projectiles to Cast Twice",
+      "source": "template"
      },
      {
       "family": "Projectiles_Skill_Sorc_BallLightning",
-      "text": "Ball Lightning Fires Additional Projectiles"
+      "text": "Chance for Ball Lightning Projectiles to Cast Twice",
+      "source": "template"
      }
     ]
    },
@@ -6351,15 +7096,18 @@
     "affixes": [
      {
       "family": "Hit_Twice_Skill_Sorc_Teleport",
-      "text": "Chance for Teleport to Hit Twice"
+      "text": "Chance for Teleport to Hit Twice",
+      "source": "template"
      },
      {
       "family": "Projectiles_Skill_Sorc_ArcLash",
-      "text": "Arc Lash Fires Additional Projectiles"
+      "text": "Chance for Arc Lash Projectiles to Cast Twice",
+      "source": "template"
      },
      {
       "family": "Projectiles_Skill_Sorc_ChargedBolts",
-      "text": "Charged Bolts Fires Additional Projectiles"
+      "text": "Chance for Charged Bolts Projectiles to Cast Twice",
+      "source": "template"
      }
     ]
    }
@@ -6381,27 +7129,33 @@
     "affixes": [
      {
       "family": "Generic_Resistance_Single_Fire",
-      "text": "Fire Resistance"
+      "text": "Fire Resistance",
+      "source": "derived"
      },
      {
       "family": "Generic_Resistance_Single_Lightning",
-      "text": "Lightning Resistance"
+      "text": "Lightning Resistance",
+      "source": "derived"
      },
      {
       "family": "Generic_Resistance_Single_Cold",
-      "text": "Cold Resistance"
+      "text": "Cold Resistance",
+      "source": "derived"
      },
      {
       "family": "Generic_Resistance_Single_Poison",
-      "text": "Poison Resistance"
+      "text": "Poison Resistance",
+      "source": "derived"
      },
      {
       "family": "Generic_Resistance_Single_Shadow",
-      "text": "Shadow Resistance"
+      "text": "Shadow Resistance",
+      "source": "derived"
      },
      {
       "family": "Generic_Resistance_Single_Physical",
-      "text": "Physical Resistance"
+      "text": "Physical Resistance",
+      "source": "derived"
      }
     ]
    },
@@ -6421,19 +7175,23 @@
     "affixes": [
      {
       "family": "Generic_LifeMax",
-      "text": "Maximum Life"
+      "text": "Maximum Life",
+      "source": "game"
      },
      {
       "family": "Generic_Armor",
-      "text": "Armor"
+      "text": "Armor",
+      "source": "game"
      },
      {
       "family": "Generic_Resistance_All",
-      "text": "Resistance to All Elements"
+      "text": "Resistance to All Elements",
+      "source": "game"
      },
      {
       "family": "Generic_ResolveStacks",
-      "text": "Resolve Stacks"
+      "text": "Resolve Stacks",
+      "source": "derived"
      }
     ]
    },
@@ -6450,19 +7208,23 @@
     "affixes": [
      {
       "family": "MovementSpeed_Generic",
-      "text": "Movement Speed"
+      "text": "Movement Speed",
+      "source": "game"
      },
      {
       "family": "MovementSpeed_Generic_AfterEliteKill",
-      "text": "Movement Speed After Elite Kill"
+      "text": "Movement Speed After Elite Kill",
+      "source": "derived"
      },
      {
       "family": "CDR_Tag_Generic_Mobility",
-      "text": "Mobility Cooldown Reduction"
+      "text": "Mobility Cooldown Reduction",
+      "source": "game"
      },
      {
       "family": "Generic_Evade_CDR",
-      "text": "Evade Cooldown Reduction"
+      "text": "Evade Cooldown Reduction",
+      "source": "derived"
      }
     ]
    },
@@ -6481,15 +7243,18 @@
     "affixes": [
      {
       "family": "CritDamage_Generic_All",
-      "text": "Critical Strike Damage"
+      "text": "Critical Strike Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_to_DoT",
-      "text": "Damage Over Time"
+      "text": "Damage Over Time",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_to_Vulnerable",
-      "text": "Vulnerable Damage"
+      "text": "Vulnerable Damage",
+      "source": "game"
      }
     ]
    },
@@ -6508,19 +7273,23 @@
     "affixes": [
      {
       "family": "Damage_Generic_Type_Physical",
-      "text": "Physical Damage"
+      "text": "Physical Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_Type_Fire",
-      "text": "Fire Damage"
+      "text": "Fire Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_Type_Lightning",
-      "text": "Lightning Damage"
+      "text": "Lightning Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_Type_Holy",
-      "text": "Holy Damage"
+      "text": "Holy Damage",
+      "source": "game"
      }
     ]
    },
@@ -6539,15 +7308,18 @@
     "affixes": [
      {
       "family": "Damage_Generic_Type_Cold",
-      "text": "Cold Damage"
+      "text": "Cold Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_Type_Poison",
-      "text": "Poison Damage"
+      "text": "Poison Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_Type_Shadow",
-      "text": "Shadow Damage"
+      "text": "Shadow Damage",
+      "source": "game"
      }
     ]
    },
@@ -6566,19 +7338,23 @@
     "affixes": [
      {
       "family": "Damage_Generic_All",
-      "text": "Damage"
+      "text": "Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_to_CCd",
-      "text": "Damage to Crowd Controlled Enemies"
+      "text": "Damage to Crowd Controlled Enemies",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_vs_Close",
-      "text": "Damage to Close Enemies"
+      "text": "Damage to Close Enemies",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_vs_Distant",
-      "text": "Damage to Distant Enemies"
+      "text": "Damage to Distant Enemies",
+      "source": "game"
      }
     ]
    },
@@ -6597,11 +7373,13 @@
     "affixes": [
      {
       "family": "Generic_DamageWhenSpendingResolve",
-      "text": "Damage when Spending Resolve"
+      "text": "Damage when Spending Resolve",
+      "source": "game"
      },
      {
       "family": "Generic_Overpower_DamagePerStack",
-      "text": "Damage Per Overpower Stack"
+      "text": "Damage Per Overpower Stack",
+      "source": "game"
      }
     ]
    },
@@ -6618,19 +7396,23 @@
     "affixes": [
      {
       "family": "Generic_ResourceGain",
-      "text": "Resource Generation"
+      "text": "Resource Generation",
+      "source": "game"
      },
      {
       "family": "Generic_Resource_Cost_Reduction",
-      "text": "Resource Cost Reduction"
+      "text": "Resource Cost Reduction",
+      "source": "game"
      },
      {
       "family": "Generic_LuckyHit_Resource",
-      "text": "Lucky Hit: Chance to Restore Primary Resource"
+      "text": "Lucky Hit: Chance to Restore Primary Resource",
+      "source": "game"
      },
      {
       "family": "Generic_CDR",
-      "text": "Cooldown Reduction"
+      "text": "Cooldown Reduction",
+      "source": "derived"
      }
     ]
    },
@@ -6652,15 +7434,18 @@
     "affixes": [
      {
       "family": "Luck_Generic_All",
-      "text": "Lucky Hit Chance"
+      "text": "Lucky Hit Chance",
+      "source": "game"
      },
      {
       "family": "CC_Duration_Reduction_Generic_All",
-      "text": "Impairment Reduction"
+      "text": "Impairment Reduction",
+      "source": "game"
      },
      {
       "family": "Duration_Generic_CC_All",
-      "text": "Crowd Control Duration"
+      "text": "Crowd Control Duration",
+      "source": "game"
      }
     ]
    },
@@ -6682,15 +7467,18 @@
     "affixes": [
      {
       "family": "Generic_Thorns",
-      "text": "Thorns"
+      "text": "Thorns",
+      "source": "game"
      },
      {
       "family": "Generic_FortifyGain",
-      "text": "Fortify Generation"
+      "text": "Fortify Generation",
+      "source": "game"
      },
      {
       "family": "Generic_BarrierGain",
-      "text": "Barrier Generation"
+      "text": "Barrier Generation",
+      "source": "game"
      }
     ]
    },
@@ -6706,19 +7494,23 @@
     "affixes": [
      {
       "family": "Generic_AttackSpeed",
-      "text": "Attack Speed"
+      "text": "Attack Speed",
+      "source": "game"
      },
      {
       "family": "Generic_CritChance",
-      "text": "Critical Strike Chance"
+      "text": "Critical Strike Chance",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_LuckHit_Vulnerable",
-      "text": "Lucky Hit: Chance to Make Enemies Vulnerable"
+      "text": "Lucky Hit: Chance to Make Enemies Vulnerable",
+      "source": "derived"
      },
      {
       "family": "Damage_Generic_LuckHit_Weakened",
-      "text": "Lucky Hit: Chance to Weaken"
+      "text": "Lucky Hit: Chance to Weaken",
+      "source": "derived"
      }
     ]
    },
@@ -6734,15 +7526,18 @@
     "affixes": [
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Physical",
-      "text": "Lucky Hit: Chance to Deal Physical Damage"
+      "text": "Lucky Hit: Chance to Deal Physical Damage",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Fire",
-      "text": "Lucky Hit: Chance to Deal Fire Damage"
+      "text": "Lucky Hit: Chance to Deal Fire Damage",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Lightning",
-      "text": "Lucky Hit: Chance to Deal Lightning Damage"
+      "text": "Lucky Hit: Chance to Deal Lightning Damage",
+      "source": "derived"
      }
     ]
    },
@@ -6758,15 +7553,18 @@
     "affixes": [
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Cold",
-      "text": "Lucky Hit: Chance to Deal Cold Damage"
+      "text": "Lucky Hit: Chance to Deal Cold Damage",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Poison",
-      "text": "Lucky Hit: Chance to Deal Poison Damage"
+      "text": "Lucky Hit: Chance to Deal Poison Damage",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Shadow",
-      "text": "Lucky Hit: Chance to Deal Shadow Damage"
+      "text": "Lucky Hit: Chance to Deal Shadow Damage",
+      "source": "derived"
      }
     ]
    },
@@ -6782,23 +7580,28 @@
     "affixes": [
      {
       "family": "Generic_LuckyHit_Daze",
-      "text": "Lucky Hit: Chance to Daze"
+      "text": "Lucky Hit: Chance to Daze",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_Freeze",
-      "text": "Lucky Hit: Chance to Freeze"
+      "text": "Lucky Hit: Chance to Freeze",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_Immobilize",
-      "text": "Lucky Hit: Chance to Immobilize"
+      "text": "Lucky Hit: Chance to Immobilize",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_Slow",
-      "text": "Lucky Hit: Chance to Slow"
+      "text": "Lucky Hit: Chance to Slow",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_Stun",
-      "text": "Lucky Hit: Chance to Stun"
+      "text": "Lucky Hit: Chance to Stun",
+      "source": "derived"
      }
     ]
    },
@@ -6818,19 +7621,23 @@
     "affixes": [
      {
       "family": "Special_Skill_Spiritborn_Protector_Barrier",
-      "text": "Protector Barrier"
+      "text": "Protector Barrier",
+      "source": "derived"
      },
      {
       "family": "Special_Skill_Spiritborn_CrushingHand_Barrier",
-      "text": "Crushing Hand Barrier"
+      "text": "Crushing Hand Barrier",
+      "source": "derived"
      },
      {
       "family": "Special_Skill_Spiritborn_ConcussiveStomp_Barrier",
-      "text": "Concussive Stomp Barrier"
+      "text": "Concussive Stomp Barrier",
+      "source": "derived"
      },
      {
       "family": "PassiveRankBonus_Spiritborn_Auspicious",
-      "text": "Ranks to Auspicious"
+      "text": "Ranks to Auspicious",
+      "source": "derived"
      }
     ]
    },
@@ -6850,15 +7657,18 @@
     "affixes": [
      {
       "family": "Special_Skill_Spiritborn_RockSplitter_Block",
-      "text": "Rock Splitter Block"
+      "text": "Rock Splitter Block",
+      "source": "derived"
      },
      {
       "family": "Special_Skill_Spiritborn_ArmoredHide_Duration",
-      "text": "Armored Hide Duration"
+      "text": "Armored Hide Duration",
+      "source": "derived"
      },
      {
       "family": "PassiveRankBonus_Spiritborn_PatientGuard",
-      "text": "Ranks to Patient Guard"
+      "text": "Ranks to Patient Guard",
+      "source": "derived"
      }
     ]
    },
@@ -6878,15 +7688,18 @@
     "affixes": [
      {
       "family": "Special_Skill_Spiritborn_ToD_Healing",
-      "text": "To D Healing"
+      "text": "To D Healing",
+      "source": "derived"
      },
      {
       "family": "PassiveRankBonus_Spiritborn_Fueled",
-      "text": "Ranks to Fueled"
+      "text": "Ranks to Fueled",
+      "source": "derived"
      },
      {
       "family": "PassiveRankBonus_Spiritborn_Resilient",
-      "text": "Ranks to Resilient"
+      "text": "Ranks to Resilient",
+      "source": "derived"
      }
     ]
    },
@@ -6906,11 +7719,13 @@
     "affixes": [
      {
       "family": "Special_Skill_Spiritborn_ArmoredHide_Resolve",
-      "text": "Armored Hide Resolve"
+      "text": "Armored Hide Resolve",
+      "source": "derived"
      },
      {
       "family": "Special_Skill_Spiritborn_Resolve_Generation",
-      "text": "Resolve Generation Effect"
+      "text": "Resolve Generation Effect",
+      "source": "game"
      }
     ]
    },
@@ -6927,15 +7742,18 @@
     "affixes": [
      {
       "family": "CDR_Skill_Spiritborn_Soar",
-      "text": "Soar Cooldown Reduction"
+      "text": "Soar Cooldown Reduction",
+      "source": "game"
      },
      {
       "family": "Charges_Skill_Spiritborn_RushingClaw",
-      "text": "Rushing Claw Charges"
+      "text": "Rushing Claw Charges",
+      "source": "game"
      },
      {
       "family": "PassiveRankBonus_Spiritborn_Swift",
-      "text": "Ranks to Swift"
+      "text": "Ranks to Swift",
+      "source": "derived"
      }
     ]
    },
@@ -6954,19 +7772,23 @@
     "affixes": [
      {
       "family": "Damage_Spiritborn_Tag_Centipede",
-      "text": "Centipede Damage"
+      "text": "Centipede Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Spiritborn_Tag_Eagle",
-      "text": "Eagle Damage"
+      "text": "Eagle Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Spiritborn_Tag_Gorilla",
-      "text": "Gorilla Damage"
+      "text": "Gorilla Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Spiritborn_Tag_Jaguar",
-      "text": "Jaguar Damage"
+      "text": "Jaguar Damage",
+      "source": "game"
      }
     ]
    },
@@ -6985,15 +7807,18 @@
     "affixes": [
      {
       "family": "Damage_Spiritborn_Tag_Focus",
-      "text": "Focus Damage"
+      "text": "Focus Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Spiritborn_Tag_Mobility",
-      "text": "Mobility Damage"
+      "text": "Mobility Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Spiritborn_Tag_Potency",
-      "text": "Potency Damage"
+      "text": "Potency Damage",
+      "source": "game"
      }
     ]
    },
@@ -7012,15 +7837,18 @@
     "affixes": [
      {
       "family": "Damage_Spiritborn_Tag_Defensive",
-      "text": "Defensive Damage"
+      "text": "Defensive Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Spiritborn_Tag_Gorilla",
-      "text": "Gorilla Damage"
+      "text": "Gorilla Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Spiritborn_Type_KnockDown",
-      "text": "Damage to Knock Down Enemies"
+      "text": "Damage to Knock Down Enemies",
+      "source": "game"
      }
     ]
    },
@@ -7039,15 +7867,18 @@
     "affixes": [
      {
       "family": "Damage_Spiritborn_Tag_Mobility",
-      "text": "Mobility Damage"
+      "text": "Mobility Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Spiritborn_Tag_Jaguar",
-      "text": "Jaguar Damage"
+      "text": "Jaguar Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Spiritborn_Type_Injured",
-      "text": "Damage to Injured Enemies"
+      "text": "Damage to Injured Enemies",
+      "source": "game"
      }
     ]
    },
@@ -7064,15 +7895,18 @@
     "affixes": [
      {
       "family": "Resource_Gain_Spiritborn_WitheringFist",
-      "text": "Resource Gain Withering Fist"
+      "text": "Resource Gain Withering Fist",
+      "source": "derived"
      },
      {
       "family": "CDR_Skill_Spiritborn_Devourer",
-      "text": "Devourer Cooldown Reduction"
+      "text": "Devourer Cooldown Reduction",
+      "source": "game"
      },
      {
       "family": "CDR_Tag_Spiritborn_Potency",
-      "text": "Potency Cooldown Reduction"
+      "text": "Potency Cooldown Reduction",
+      "source": "game"
      }
     ]
    },
@@ -7089,11 +7923,13 @@
     "affixes": [
      {
       "family": "CDR_Tag_Spiritborn_Focus",
-      "text": "Focus Cooldown Reduction"
+      "text": "Focus Cooldown Reduction",
+      "source": "game"
      },
      {
       "family": "Resource_After_Tag_Spiritborn_Ultimate",
-      "text": "Casting Ultimate Skills Restores + Primary Resource"
+      "text": "Casting Ultimate Skills Restores Primary Resource",
+      "source": "game"
      }
     ]
    },
@@ -7110,15 +7946,18 @@
     "affixes": [
      {
       "family": "PassiveRankBonus_Spiritborn_Vigorous",
-      "text": "Ranks to Vigorous"
+      "text": "Ranks to Vigorous",
+      "source": "derived"
      },
      {
       "family": "PassiveRankBonus_Spiritborn_Velocity",
-      "text": "Ranks to Velocity"
+      "text": "Ranks to Velocity",
+      "source": "derived"
      },
      {
       "family": "PassiveRankBonus_Spiritborn_Endurance",
-      "text": "Ranks to Endurance"
+      "text": "Ranks to Endurance",
+      "source": "derived"
      }
     ]
    },
@@ -7135,15 +7974,18 @@
     "affixes": [
      {
       "family": "Resource_Gain_Spiritborn_RockSplitter",
-      "text": "Resource Gain Rock Splitter"
+      "text": "Resource Gain Rock Splitter",
+      "source": "derived"
      },
      {
       "family": "CDR_Skill_Spiritborn_Protector",
-      "text": "Protector Cooldown Reduction"
+      "text": "Protector Cooldown Reduction",
+      "source": "game"
      },
      {
       "family": "CDR_Tag_Spiritborn_Defensive",
-      "text": "Defensive Cooldown Reduction"
+      "text": "Defensive Cooldown Reduction",
+      "source": "game"
      }
     ]
    },
@@ -7160,7 +8002,8 @@
     "affixes": [
      {
       "family": "CDR_Tag_Spiritborn_Incarnate",
-      "text": "Incarnate Cooldown Reduction"
+      "text": "Incarnate Cooldown Reduction",
+      "source": "game"
      }
     ]
    },
@@ -7182,15 +8025,18 @@
     "affixes": [
      {
       "family": "Size_Skill_Spiritborn_WitheringFist",
-      "text": "Withering Fist Size"
+      "text": "Withering Fist Size",
+      "source": "template"
      },
      {
       "family": "Size_Skill_Spiritborn_Stinger",
-      "text": "Stinger Size"
+      "text": "Stinger Size",
+      "source": "template"
      },
      {
       "family": "Size_Skill_Spiritborn_Scourge",
-      "text": "Scourge Size"
+      "text": "Scourge Size",
+      "source": "template"
      }
     ]
    },
@@ -7212,15 +8058,18 @@
     "affixes": [
      {
       "family": "Size_Skill_Spiritborn_Thunderspike",
-      "text": "Thunderspike Size"
+      "text": "Thunderspike Size",
+      "source": "template"
      },
      {
       "family": "Size_Skill_Spiritborn_Vortex",
-      "text": "Vortex Size"
+      "text": "Vortex Size",
+      "source": "template"
      },
      {
       "family": "Size_Skill_Spiritborn_Soar",
-      "text": "Soar Size"
+      "text": "Soar Size",
+      "source": "template"
      }
     ]
    },
@@ -7242,19 +8091,23 @@
     "affixes": [
      {
       "family": "Size_Skill_Spiritborn_RockSplitter",
-      "text": "Rock Splitter Size"
+      "text": "Rock Splitter Size",
+      "source": "template"
      },
      {
       "family": "Size_Skill_Spiritborn_CrushingHand",
-      "text": "Crushing Hand Size"
+      "text": "Crushing Hand Size",
+      "source": "template"
      },
      {
       "family": "Size_Skill_Spiritborn_ConcussiveStomp",
-      "text": "Concussive Stomp Size"
+      "text": "Concussive Stomp Size",
+      "source": "template"
      },
      {
       "family": "Special_Skill_Spiritborn_ArmoredHide_Thorns",
-      "text": "Armored Hide Thorns"
+      "text": "Armored Hide Thorns",
+      "source": "derived"
      }
     ]
    },
@@ -7276,15 +8129,18 @@
     "affixes": [
      {
       "family": "Size_Skill_Spiritborn_Thrash",
-      "text": "Thrash Size"
+      "text": "Thrash Size",
+      "source": "template"
      },
      {
       "family": "Size_Skill_Spiritborn_Rake",
-      "text": "Rake Size"
+      "text": "Rake Size",
+      "source": "template"
      },
      {
       "family": "Special_Skill_Spiritborn_Ravager_Extension",
-      "text": "Ravager Extension Effect"
+      "text": "Ravager Extension Effect",
+      "source": "game"
      }
     ]
    },
@@ -7300,7 +8156,8 @@
     "affixes": [
      {
       "family": "Damage_Spiritborn_Skill_WitheringFist",
-      "text": "Withering Fist Effect"
+      "text": "Withering Fist Effect",
+      "source": "game"
      }
     ]
    },
@@ -7316,15 +8173,18 @@
     "affixes": [
      {
       "family": "Special_Skill_Spiritborn_ToD_Duration",
-      "text": "To D Duration"
+      "text": "To D Duration",
+      "source": "derived"
      },
      {
       "family": "Special_Spiritborn_ScourgePotency",
-      "text": "Scourge Potency"
+      "text": "Scourge Potency",
+      "source": "derived"
      },
      {
       "family": "PassiveRankBonus_Spiritborn_Ravenous",
-      "text": "Ranks to Ravenous"
+      "text": "Ranks to Ravenous",
+      "source": "derived"
      }
     ]
    },
@@ -7340,19 +8200,23 @@
     "affixes": [
      {
       "family": "Damage_Spiritborn_Skill_Thunderspike",
-      "text": "Thunderspike Effect"
+      "text": "Thunderspike Effect",
+      "source": "game"
      },
      {
       "family": "Projectiles_Skill_Spiritborn_QuillVolley",
-      "text": "Quill Volley Fires Additional Projectiles"
+      "text": "Chance for Quill Volley Projectiles to Cast Twice",
+      "source": "template"
      },
      {
       "family": "Damage_Spiritborn_Skill_Seeker",
-      "text": "Seeker Effect"
+      "text": "Seeker Effect",
+      "source": "game"
      },
      {
       "family": "Special_Spiritborn_EagleSunPotency",
-      "text": "Eagle Sun Potency"
+      "text": "Eagle Sun Potency",
+      "source": "derived"
      }
     ]
    },
@@ -7368,15 +8232,18 @@
     "affixes": [
      {
       "family": "Damage_Spiritborn_Skill_Soar",
-      "text": "Soar Effect"
+      "text": "Soar Effect",
+      "source": "game"
      },
      {
       "family": "Damage_Spiritborn_Skill_Vortex",
-      "text": "Vortex Effect"
+      "text": "Vortex Effect",
+      "source": "game"
      },
      {
       "family": "Projectiles_Skill_Spiritborn_RazorWing",
-      "text": "Razor Wing Fires Additional Projectiles"
+      "text": "Chance for Razor Wing Projectiles to Cast Twice",
+      "source": "template"
      }
     ]
    },
@@ -7392,19 +8259,23 @@
     "affixes": [
      {
       "family": "Damage_Spiritborn_Skill_RockSplitter",
-      "text": "Rock Splitter Effect"
+      "text": "Rock Splitter Effect",
+      "source": "game"
      },
      {
       "family": "Special_Skill_Spiritborn_CrushingHand_ExtraHit",
-      "text": "Crushing Hand Extra Hit"
+      "text": "Crushing Hand Extra Hit",
+      "source": "derived"
      },
      {
       "family": "Damage_Spiritborn_Skill_Protector",
-      "text": "Protector Effect"
+      "text": "Protector Effect",
+      "source": "game"
      },
      {
       "family": "Special_Spiritborn_GorillaSunPotency",
-      "text": "Gorilla Sun Potency"
+      "text": "Gorilla Sun Potency",
+      "source": "derived"
      }
     ]
    },
@@ -7420,15 +8291,18 @@
     "affixes": [
      {
       "family": "Damage_Spiritborn_Skill_Payback",
-      "text": "Payback Effect"
+      "text": "Payback Effect",
+      "source": "game"
      },
      {
       "family": "Damage_Spiritborn_Skill_ConcussiveStomp",
-      "text": "Concussive Stomp Effect"
+      "text": "Concussive Stomp Effect",
+      "source": "game"
      },
      {
       "family": "PassiveRankBonus_Spiritborn_Dominant",
-      "text": "Ranks to Dominant"
+      "text": "Ranks to Dominant",
+      "source": "derived"
      }
     ]
    },
@@ -7444,19 +8318,23 @@
     "affixes": [
      {
       "family": "Damage_Spiritborn_Skill_Thrash",
-      "text": "Thrash Effect"
+      "text": "Thrash Effect",
+      "source": "game"
      },
      {
       "family": "Special_Skill_Spiritborn_Rake_ExtraHit",
-      "text": "Rake Extra Hit"
+      "text": "Rake Extra Hit",
+      "source": "derived"
      },
      {
       "family": "Damage_Spiritborn_Skill_Hunter",
-      "text": "Hunter Effect"
+      "text": "Hunter Effect",
+      "source": "game"
      },
      {
       "family": "Special_Spiritborn_JaguarSunPotency",
-      "text": "Jaguar Sun Potency"
+      "text": "Jaguar Sun Potency",
+      "source": "derived"
      }
     ]
    },
@@ -7472,19 +8350,23 @@
     "affixes": [
      {
       "family": "Damage_Spiritborn_Skill_RushingClaw",
-      "text": "Rushing Claw Effect"
+      "text": "Rushing Claw Effect",
+      "source": "game"
      },
      {
       "family": "Special_Spiritborn_RavagerExtraHit",
-      "text": "Ravager Extra Hit"
+      "text": "Ravager Extra Hit",
+      "source": "derived"
      },
      {
       "family": "PassiveRankBonus_Spiritborn_Furnace",
-      "text": "Ranks to Furnace"
+      "text": "Ranks to Furnace",
+      "source": "derived"
      },
      {
       "family": "Special_Spiritborn_CirclePotency",
-      "text": "Circle Potency"
+      "text": "Circle Potency",
+      "source": "derived"
      }
     ]
    }
@@ -7506,27 +8388,33 @@
     "affixes": [
      {
       "family": "Generic_Resistance_Single_Fire",
-      "text": "Fire Resistance"
+      "text": "Fire Resistance",
+      "source": "derived"
      },
      {
       "family": "Generic_Resistance_Single_Lightning",
-      "text": "Lightning Resistance"
+      "text": "Lightning Resistance",
+      "source": "derived"
      },
      {
       "family": "Generic_Resistance_Single_Cold",
-      "text": "Cold Resistance"
+      "text": "Cold Resistance",
+      "source": "derived"
      },
      {
       "family": "Generic_Resistance_Single_Poison",
-      "text": "Poison Resistance"
+      "text": "Poison Resistance",
+      "source": "derived"
      },
      {
       "family": "Generic_Resistance_Single_Shadow",
-      "text": "Shadow Resistance"
+      "text": "Shadow Resistance",
+      "source": "derived"
      },
      {
       "family": "Generic_Resistance_Single_Physical",
-      "text": "Physical Resistance"
+      "text": "Physical Resistance",
+      "source": "derived"
      }
     ]
    },
@@ -7546,19 +8434,23 @@
     "affixes": [
      {
       "family": "Generic_LifeMax",
-      "text": "Maximum Life"
+      "text": "Maximum Life",
+      "source": "game"
      },
      {
       "family": "Generic_Armor",
-      "text": "Armor"
+      "text": "Armor",
+      "source": "game"
      },
      {
       "family": "Generic_Resistance_All",
-      "text": "Resistance to All Elements"
+      "text": "Resistance to All Elements",
+      "source": "game"
      },
      {
       "family": "Generic_ResolveStacks",
-      "text": "Resolve Stacks"
+      "text": "Resolve Stacks",
+      "source": "derived"
      }
     ]
    },
@@ -7575,19 +8467,23 @@
     "affixes": [
      {
       "family": "MovementSpeed_Generic",
-      "text": "Movement Speed"
+      "text": "Movement Speed",
+      "source": "game"
      },
      {
       "family": "MovementSpeed_Generic_AfterEliteKill",
-      "text": "Movement Speed After Elite Kill"
+      "text": "Movement Speed After Elite Kill",
+      "source": "derived"
      },
      {
       "family": "CDR_Tag_Generic_Mobility",
-      "text": "Mobility Cooldown Reduction"
+      "text": "Mobility Cooldown Reduction",
+      "source": "game"
      },
      {
       "family": "Generic_Evade_CDR",
-      "text": "Evade Cooldown Reduction"
+      "text": "Evade Cooldown Reduction",
+      "source": "derived"
      }
     ]
    },
@@ -7606,15 +8502,18 @@
     "affixes": [
      {
       "family": "CritDamage_Generic_All",
-      "text": "Critical Strike Damage"
+      "text": "Critical Strike Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_to_DoT",
-      "text": "Damage Over Time"
+      "text": "Damage Over Time",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_to_Vulnerable",
-      "text": "Vulnerable Damage"
+      "text": "Vulnerable Damage",
+      "source": "game"
      }
     ]
    },
@@ -7633,19 +8532,23 @@
     "affixes": [
      {
       "family": "Damage_Generic_Type_Physical",
-      "text": "Physical Damage"
+      "text": "Physical Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_Type_Fire",
-      "text": "Fire Damage"
+      "text": "Fire Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_Type_Lightning",
-      "text": "Lightning Damage"
+      "text": "Lightning Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_Type_Holy",
-      "text": "Holy Damage"
+      "text": "Holy Damage",
+      "source": "game"
      }
     ]
    },
@@ -7664,15 +8567,18 @@
     "affixes": [
      {
       "family": "Damage_Generic_Type_Cold",
-      "text": "Cold Damage"
+      "text": "Cold Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_Type_Poison",
-      "text": "Poison Damage"
+      "text": "Poison Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_Type_Shadow",
-      "text": "Shadow Damage"
+      "text": "Shadow Damage",
+      "source": "game"
      }
     ]
    },
@@ -7691,19 +8597,23 @@
     "affixes": [
      {
       "family": "Damage_Generic_All",
-      "text": "Damage"
+      "text": "Damage",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_to_CCd",
-      "text": "Damage to Crowd Controlled Enemies"
+      "text": "Damage to Crowd Controlled Enemies",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_vs_Close",
-      "text": "Damage to Close Enemies"
+      "text": "Damage to Close Enemies",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_vs_Distant",
-      "text": "Damage to Distant Enemies"
+      "text": "Damage to Distant Enemies",
+      "source": "game"
      }
     ]
    },
@@ -7722,11 +8632,13 @@
     "affixes": [
      {
       "family": "Generic_DamageWhenSpendingResolve",
-      "text": "Damage when Spending Resolve"
+      "text": "Damage when Spending Resolve",
+      "source": "game"
      },
      {
       "family": "Generic_Overpower_DamagePerStack",
-      "text": "Damage Per Overpower Stack"
+      "text": "Damage Per Overpower Stack",
+      "source": "game"
      }
     ]
    },
@@ -7743,19 +8655,23 @@
     "affixes": [
      {
       "family": "Generic_ResourceGain",
-      "text": "Resource Generation"
+      "text": "Resource Generation",
+      "source": "game"
      },
      {
       "family": "Generic_Resource_Cost_Reduction",
-      "text": "Resource Cost Reduction"
+      "text": "Resource Cost Reduction",
+      "source": "game"
      },
      {
       "family": "Generic_LuckyHit_Resource",
-      "text": "Lucky Hit: Chance to Restore Primary Resource"
+      "text": "Lucky Hit: Chance to Restore Primary Resource",
+      "source": "game"
      },
      {
       "family": "Generic_CDR",
-      "text": "Cooldown Reduction"
+      "text": "Cooldown Reduction",
+      "source": "derived"
      }
     ]
    },
@@ -7777,15 +8693,18 @@
     "affixes": [
      {
       "family": "Luck_Generic_All",
-      "text": "Lucky Hit Chance"
+      "text": "Lucky Hit Chance",
+      "source": "game"
      },
      {
       "family": "CC_Duration_Reduction_Generic_All",
-      "text": "Impairment Reduction"
+      "text": "Impairment Reduction",
+      "source": "game"
      },
      {
       "family": "Duration_Generic_CC_All",
-      "text": "Crowd Control Duration"
+      "text": "Crowd Control Duration",
+      "source": "game"
      }
     ]
    },
@@ -7807,15 +8726,18 @@
     "affixes": [
      {
       "family": "Generic_Thorns",
-      "text": "Thorns"
+      "text": "Thorns",
+      "source": "game"
      },
      {
       "family": "Generic_FortifyGain",
-      "text": "Fortify Generation"
+      "text": "Fortify Generation",
+      "source": "game"
      },
      {
       "family": "Generic_BarrierGain",
-      "text": "Barrier Generation"
+      "text": "Barrier Generation",
+      "source": "game"
      }
     ]
    },
@@ -7831,19 +8753,23 @@
     "affixes": [
      {
       "family": "Generic_AttackSpeed",
-      "text": "Attack Speed"
+      "text": "Attack Speed",
+      "source": "game"
      },
      {
       "family": "Generic_CritChance",
-      "text": "Critical Strike Chance"
+      "text": "Critical Strike Chance",
+      "source": "game"
      },
      {
       "family": "Damage_Generic_LuckHit_Vulnerable",
-      "text": "Lucky Hit: Chance to Make Enemies Vulnerable"
+      "text": "Lucky Hit: Chance to Make Enemies Vulnerable",
+      "source": "derived"
      },
      {
       "family": "Damage_Generic_LuckHit_Weakened",
-      "text": "Lucky Hit: Chance to Weaken"
+      "text": "Lucky Hit: Chance to Weaken",
+      "source": "derived"
      }
     ]
    },
@@ -7859,15 +8785,18 @@
     "affixes": [
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Physical",
-      "text": "Lucky Hit: Chance to Deal Physical Damage"
+      "text": "Lucky Hit: Chance to Deal Physical Damage",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Fire",
-      "text": "Lucky Hit: Chance to Deal Fire Damage"
+      "text": "Lucky Hit: Chance to Deal Fire Damage",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Lightning",
-      "text": "Lucky Hit: Chance to Deal Lightning Damage"
+      "text": "Lucky Hit: Chance to Deal Lightning Damage",
+      "source": "derived"
      }
     ]
    },
@@ -7883,15 +8812,18 @@
     "affixes": [
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Cold",
-      "text": "Lucky Hit: Chance to Deal Cold Damage"
+      "text": "Lucky Hit: Chance to Deal Cold Damage",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Poison",
-      "text": "Lucky Hit: Chance to Deal Poison Damage"
+      "text": "Lucky Hit: Chance to Deal Poison Damage",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_FlatDamage_ElementalSurge_Shadow",
-      "text": "Lucky Hit: Chance to Deal Shadow Damage"
+      "text": "Lucky Hit: Chance to Deal Shadow Damage",
+      "source": "derived"
      }
     ]
    },
@@ -7907,23 +8839,28 @@
     "affixes": [
      {
       "family": "Generic_LuckyHit_Daze",
-      "text": "Lucky Hit: Chance to Daze"
+      "text": "Lucky Hit: Chance to Daze",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_Freeze",
-      "text": "Lucky Hit: Chance to Freeze"
+      "text": "Lucky Hit: Chance to Freeze",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_Immobilize",
-      "text": "Lucky Hit: Chance to Immobilize"
+      "text": "Lucky Hit: Chance to Immobilize",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_Slow",
-      "text": "Lucky Hit: Chance to Slow"
+      "text": "Lucky Hit: Chance to Slow",
+      "source": "derived"
      },
      {
       "family": "Generic_LuckyHit_Stun",
-      "text": "Lucky Hit: Chance to Stun"
+      "text": "Lucky Hit: Chance to Stun",
+      "source": "derived"
      }
     ]
    }

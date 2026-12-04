@@ -412,7 +412,7 @@
           "Critical Strike Chance",
           "Maximum Life"
         ],
-        "temper": "Agile Augments: Dance of Knives Fires Additional Projectiles",
+        "temper": "Agile Augments: Chance for Dance of Knives Projectiles to Cast Twice",
         "masterwork": "Vulnerable Damage"
       },
       {
@@ -426,7 +426,7 @@
           "Critical Strike Chance",
           "Maximum Life"
         ],
-        "temper": "Agile Augments: Dance of Knives Fires Additional Projectiles",
+        "temper": "Agile Augments: Chance for Dance of Knives Projectiles to Cast Twice",
         "masterwork": "Vulnerable Damage"
       },
       {
@@ -767,7 +767,7 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": "Agile Augments: Dance of Knives Fires Additional Projectiles",
+            "temper": "Agile Augments: Chance for Dance of Knives Projectiles to Cast Twice",
             "masterwork": "Vulnerable Damage",
             "fallback_affixes": [
               "All Damage Multiplier",
@@ -784,7 +784,7 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": "Agile Augments: Dance of Knives Fires Additional Projectiles",
+            "temper": "Agile Augments: Chance for Dance of Knives Projectiles to Cast Twice",
             "masterwork": "Vulnerable Damage",
             "fallback_affixes": [
               "All Damage Multiplier",
@@ -843,7 +843,7 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": "Agile Augments: Dance of Knives Fires Additional Projectiles",
+            "temper": "Agile Augments: Chance for Dance of Knives Projectiles to Cast Twice",
             "masterwork": "Vulnerable Damage"
           },
           {
@@ -871,7 +871,7 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": "Agile Augments: Dance of Knives Fires Additional Projectiles",
+            "temper": "Agile Augments: Chance for Dance of Knives Projectiles to Cast Twice",
             "masterwork": "Vulnerable Damage"
           },
           {
@@ -1062,7 +1062,7 @@
       {
         "slot": "Weapon",
         "manual": "Agile Augments",
-        "affix": "Dance of Knives Fires Additional Projectiles"
+        "affix": "Chance for Dance of Knives Projectiles to Cast Twice"
       },
       {
         "slot": "Helm / Chest / Pants",
