@@ -708,7 +708,8 @@
             "fallback_affixes": [
               "Dexterity",
               "Resistance to All Elements"
-            ]
+            ],
+            "socket": "Grand Emerald"
           },
           {
             "slot": "Chest",
@@ -800,7 +801,8 @@
             "fallback_affixes": [
               "Poison Damage Multiplier",
               "All Damage Multiplier"
-            ]
+            ],
+            "socket": "Grand Ruby"
           },
           {
             "slot": "Ring 1",
@@ -876,7 +878,8 @@
             "fallback_affixes": [
               "Poison Damage Multiplier",
               "All Damage Multiplier"
-            ]
+            ],
+            "socket": "Grand Emerald"
           },
           {
             "slot": "Ranged",

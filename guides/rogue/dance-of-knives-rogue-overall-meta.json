@@ -742,7 +742,8 @@
             "fallback_affixes": [
               "Resistance to All Elements",
               "Armor"
-            ]
+            ],
+            "socket": "Grand Emerald"
           },
           {
             "slot": "Chest",
@@ -800,7 +801,8 @@
             "fallback_affixes": [
               "Dodge Chance",
               "Healing Received"
-            ]
+            ],
+            "socket": "Grand Emerald"
           },
           {
             "slot": "Boots",
@@ -836,7 +838,8 @@
             "fallback_affixes": [
               "All Damage Multiplier",
               "Attack Speed"
-            ]
+            ],
+            "socket": "Grand Diamond"
           },
           {
             "slot": "Ring 1",
@@ -916,7 +919,8 @@
             "fallback_affixes": [
               "All Damage Multiplier",
               "Damage over Time Multiplier"
-            ]
+            ],
+            "socket": "Grand Emerald"
           },
           {
             "slot": "Ranged",

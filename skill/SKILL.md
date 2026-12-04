@@ -154,6 +154,12 @@ Guidance that makes the output feel like a real guide:
   misses (`fallback_affixes`). The renderer fills them from the game's affix pool and the Stat
   Priority; set them by hand only to override, and only with affixes that roll on that slot
   (`data/gamedata/affixes.json`). Uniques and Mythics get none.
+- **Sockets.** Give each socketable slot a `socket` (the gem or rune pair that goes in it, e.g.
+  "Grand Emerald", "2x Grand Emerald", "Runes: Igni + Vex"). Helm, Chest, Pants and two-handed
+  weapons hold 2 sockets; one-handed weapons, off-hands, Amulet and Rings hold 1; Gloves and Boots
+  none (the renderer refuses a socket there or more gems than the item holds; caps in
+  `scripts/sockets.py`). The gear tab draws one socket ring per socket the item can hold, so an
+  empty `socket` shows as open sockets.
 - **Tempering & Masterworking (required, every slot of every stage).** Give each slot one
   `temper` as `"Manual: Affix"` (the manual's in-game name, then the affix you pick; one per item)
   and a `masterwork` Capstone target (the affix to reroll the +50% Capstone onto: one of the slot's

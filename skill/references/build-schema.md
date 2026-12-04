@@ -126,7 +126,10 @@ page read like a real guide.
        "temper": "Worldly Endurance: Maximum Life",                     // REQUIRED per slot: "Manual: Affix", ONE per item
        "masterwork": "Maximum Life",                                      // Capstone target: one of affixes or the tempered affix
        "fallback_affixes": ["Resistance to All Elements", "Armor"],       // optional: 5th + 6th stat if the roll misses (auto-filled)
-       "socket": "Royal Sapphire / Splinter of Hellfire"}
+       "socket": "2x Grand Emerald"}                                     // gem / rune per socket: "Grand Emerald" (fills every socket),
+                                                                          // "2x Grand Emerald", "Runes: Igni + Vex", alternatives split by " / ".
+                                                                          // Caps (scripts/sockets.py): Helm/Chest/Pants 2, 2H weapon 2,
+                                                                          // 1H weapon / off-hand / Amulet / Ring 1, Gloves + Boots 0 (render refuses).
     ],
     "aspects":  [ {"name": "Sadistic Aspect", "slot": "Amulet", "why": "..."} ],
     "uniques":  [ {"name": "Temerity", "slot": "Pants", "priority": "BiS", "why": "..."} ],  // priority: BiS | Alt | Mythic | Leveling
