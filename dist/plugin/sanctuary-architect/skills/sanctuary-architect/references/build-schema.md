@@ -85,6 +85,11 @@ page read like a real guide.
   // `level_plan` picks. Names that are not on the tree, or two picks from the same pick-one
   // choice, show as "Planner notes" under the map; fix them in `allocation`. Use `tree_plan`
   // only when the point order matters more than the automatic one (it is used as written).
+  // Skill ranks: `allocation[].points` is the rank each skill is taken to ("15", "max", "1-3";
+  // "1+" or "rest" = spare points only). Every point the unlocks and modifiers do not need goes
+  // into the first skill in allocation order that is below that rank and below the level's rank
+  // cap, so the page shows a green point at every level until the build is topped up. Put the
+  // skill to max first early in `allocation`. In `tree_plan`, a "Rank" pick on a taken skill adds a rank.
   // Respecs while leveling (a point MOVED, REMOVED or SWAPPED) must be written so the planner
   // takes the point off at that level; the page then shows it in red and the new pick in green:
   //   - swap text in `allocation.modifiers`: "Variant: Flurry (15), swapped to Slice and Dice at 32"

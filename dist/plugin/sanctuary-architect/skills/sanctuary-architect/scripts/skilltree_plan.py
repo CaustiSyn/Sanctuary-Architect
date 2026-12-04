@@ -12,6 +12,15 @@ each modifier node cost one point; a node can only be taken once the character l
 its gate (the cluster, the branch and the node's own level, whichever is highest); one pick per
 exclusive group (one of each modifier pair, one variant, one Ultimate).
 
+Skill ranks: a point can also go into a skill that is already unlocked, up to its rank (the unlock
+is rank 1). A skill's target rank comes from allocation `points` ("15", "max", "1-3", "1 each";
+"1+" or "rest" means spare points only, after every other skill is topped up; a skill taken
+with no `points` also takes spare points) and is held to the
+character level's rank cap (`rank_cap` in the tree file) and the skill's max rank. Rank points
+only use points the unlocks and modifiers do not need, so those keep their levels; every spare
+point goes into the first skill in allocation order that is not yet topped up. Removing a skill
+refunds its ranks too.
+
 Order: the guide's skills in allocation order. The first two skills are unlocked first (the
 generator and the main skill on a leveling guide; the two most important skills otherwise),
 then each skill's modifiers as soon as their gates open, then the remaining skills.
@@ -264,13 +273,117 @@ def _targets(guide, T):
     return [(si, by_skill[si]) for si in out], gates, events, missing
 
 
+RANK_RE = re.compile(r"(?i)^\s*rank\b")
+
+
+def _rank_target(points, top):
+    """Allocation `points` text -> (target rank, spare_only).
+
+    '15' -> 15, 'max' -> top, '1-3 (levels 1-2)' -> 3, '1 each' -> 1, '1+' / 'rest' -> top, spare only."""
+    txt = re.sub(r"\(.*?\)", "", strip_tokens(points)).strip().lower()
+    if not txt:
+        return None
+    if re.search(r"\b(max|all|full)\b", txt):
+        return top, False
+    if re.search(r"\+|\brest\b|\bremaining\b|\bspare\b", txt):
+        return top, True
+    nums = [int(x) for x in re.findall(r"\d+", txt)]
+    return (min(max(nums), top), False) if nums else None
+
+
+def _rank_targets(guide, T):
+    """[(skill node, target rank)] in the order spare points go: allocation order, then the
+    level_plan's main skill(s), then the spare-only ("1+", "rest") skills, then skills taken with
+    no rank given (allocation rows without `points`, bar and level_plan skills), so a point is
+    never left unspent while some skill on the tree can still rank up."""
+    s = guide.get("skills") or {}
+    first, spare, rest, seen = [], [], [], set()
+
+    def top(si):
+        return int(T.nodes[si].get("max") or 1)
+
+    for r in s.get("allocation") or []:
+        si = T.skill(r.get("skill"))
+        if si is None or si in seen:
+            continue
+        seen.add(si)
+        tgt = _rank_target(r.get("points"), top(si))
+        if tgt is None:  # no rank given: spare points only
+            rest.append((si, top(si)))
+        elif tgt[0] > 1:
+            (spare if tgt[1] else first).append((si, tgt[0]))
+    for r in s.get("level_plan") or []:  # leveling main skills that the allocation does not list
+        si = T.skill(r.get("skill"))
+        if si is None or si in seen or "main" not in str(r.get("note") or "").lower():
+            continue
+        seen.add(si)
+        first.append((si, top(si)))
+    for r in (s.get("bar") or []) + (s.get("level_plan") or []):  # other skills taken: spare points only
+        si = T.skill(r.get("name") or r.get("skill"))
+        if si is None or si in seen:
+            continue
+        seen.add(si)
+        rest.append((si, top(si)))
+    return first + spare + rest
+
+
+def _add_ranks(entries, guide, T, tree_data, first, per, max_level):
+    """Spend the points the unlocks and modifiers leave over on skill ranks (see the module notes).
+    A rank point is only spent when every later level still has the points its own picks need."""
+    targets = _rank_targets(guide, T)
+    if not targets:
+        return entries
+    caps = tree_data.get("rank_cap") or []
+    by_level, step = {}, {}
+    for e in entries:
+        by_level.setdefault(e["level"], []).append(e)
+        step[e["level"]] = step.get(e["level"], 0) + (-1 if e.get("action") == "remove" else 1)
+    slack, used = {}, 0
+    for lv in range(first, max_level + 1):
+        used += step.get(lv, 0)
+        slack[lv] = (lv - first + 1) * per - used
+    future = {}
+    low = None
+    for lv in range(max_level, first - 1, -1):
+        low = slack[lv] if low is None else min(low, slack[lv])
+        future[lv] = low
+    out = [e for e in entries if e["level"] < first]
+    rank, held = {}, 0  # rank: skill node -> current rank; held: rank points in use
+    for lv in range(first, max_level + 1):
+        for e in by_level.get(lv, []):
+            ni = e["node"]
+            if T.nodes[ni]["t"] == "skill":
+                if e.get("action") == "remove":
+                    r = rank.pop(ni, 1)
+                    if r > 1:
+                        held -= r - 1
+                        out.append({"level": lv, "node": ni, "skill": T.nodes[ni]["n"], "action": "remove",
+                                    "pick": f"Remove rank{'s 2-' if r > 2 else ' '}{r}", "ranks": r - 1, **({"note": e["note"]} if e.get("note") else {})})
+                else:
+                    rank[ni] = 1
+            out.append(e)
+        cap = int(caps[lv - 1]) if lv - 1 < len(caps) else int(T.nodes[targets[0][0]].get("max") or 1)
+        while future[lv] - held >= 1:
+            si, tgt = next(((si, tgt) for si, tgt in targets
+                            if si in rank and rank[si] < min(tgt, cap, int(T.nodes[si].get("max") or 1))), (None, 0))
+            if si is None:
+                break
+            rank[si] += 1
+            held += 1
+            top = min(tgt, int(T.nodes[si].get("max") or 1), int(caps[-1]) if caps else tgt)
+            out.append({"level": lv, "node": si, "skill": T.nodes[si]["n"], "pick": f"Rank {rank[si]}", "rank": rank[si], "of": top})
+    return out
+
+
 def _label(n, kind):
     return "Unlock" if kind == "unlock" else ("Variant: " if n.get("var") else "Modifier: ") + n["n"]
 
 
 def plan(guide, tree_data):
     """Returns (entries, missing). Each entry: {level, node, skill, pick} plus action "remove"
-    (and a note) for a point that is refunded at that level by a respec."""
+    (and a note) for a point that is refunded at that level by a respec. A rank point on an
+    unlocked skill has "rank" (the rank it reaches); a refund of a removed skill's ranks has
+    action "remove" and "ranks" (how many points come back)."""
     T = Tree(tree_data)
     rule = tree_data.get("points") or {}
     first = int(rule.get("first_level", 2))
@@ -365,11 +478,11 @@ def plan(guide, tree_data):
     for ni, _ in pending:
         n = T.nodes[ni]
         missing.append(f"'{n['n']}' ({n.get('skill') or n['n']}) could not be added by its respec (level or pick-one choice)")
-    return entries, missing
+    return _add_ranks(entries, guide, T, tree_data, first, per, max_level), missing
 
 
 def _resolve_explicit(rows, T):
-    out, missing, taken = [], [], set()
+    out, missing, taken, rank = [], [], set(), {}
     rows = sorted(rows, key=lambda r: (int(r.get("level") or 1), not (str(r.get("action") or "").lower() == "remove"
                                                                       or REMOVE_RE.match(strip_tokens(r.get("pick") or "")))))
     for r in rows:
@@ -385,7 +498,15 @@ def _resolve_explicit(rows, T):
             continue
         lv = int(r.get("level") or 1)
         extra = {"note": r["note"]} if r.get("note") else {}
+        if not removing and ni == si and si in taken and RANK_RE.match(pick):  # "Rank 5" on a taken skill
+            rank[si] = rank.get(si, 1) + 1
+            out.append({"level": lv, "node": si, "skill": T.nodes[si]["n"], "pick": f"Rank {rank[si]}", "rank": rank[si], **extra})
+            continue
+        if removing and ni == si and rank.get(si, 1) > 1:
+            out.append({"level": lv, "node": si, "skill": T.nodes[si]["n"], "action": "remove",
+                        "pick": f"Remove rank{'s 2-' if rank[si] > 2 else ' '}{rank[si]}", "ranks": rank[si] - 1, **extra})
         if removing:
+            rank.pop(si, None)
             for x in ([m for m in T.mods_of(ni) if m in taken] if ni == si else []) + [ni]:
                 if x in taken:
                     taken.discard(x)

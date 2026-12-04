@@ -139,6 +139,9 @@ Guidance that makes the output feel like a real guide:
   the skill tree takes the point off at that level (swap text such as "Variant: Flurry (15),
   swapped to Slice and Dice at 32", `until_level` / `from_level` on an allocation row, or
   `skills.respecs`; see `references/build-schema.md`). Prose alone does not change the tree.
+- **Skill ranks.** Give every allocation row a `points` rank target ("15", "max", "1+"). The
+  skill tree spends each spare point on ranks, in allocation order, up to that target and the
+  level's rank cap, so every level shows which skill gets the point.
 - **Paragon map.** For each board give `rotation`, `attach` (`{"to": <order>, "dir": "N|E|S|W"}`)
   (board names must match `skill/assets/paragon/<class>.json`, which holds every board from
   the game data), then run `python tools/paragon_autopath.py <guide.json>` to fill the

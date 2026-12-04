@@ -1,18 +1,18 @@
 {
   "name": "sanctuary-architect",
-  "version": "1.0.29",
-  "commit": "5632ba7f5951c6886fd530ece11c0108f80e9d79",
-  "built_from": "2026-12-03T13:59:35-05:00",
+  "version": "1.0.30",
+  "commit": "2d86c0381ed8ca804bf330f56ae96abf21d56ebd",
+  "built_from": "2026-12-04T00:13:21Z",
   "repo": "CaustiSyn/Sanctuary-Architect",
   "skill_zip": {
     "url": "https://raw.githubusercontent.com/CaustiSyn/Sanctuary-Architect/Sanctuary-Architect/dist/sanctuary-architect-skill.zip",
-    "sha256": "ef75e464cf8a67cce4215ded5d1021f38040c8cb45b689968ae6e5592de447f6",
-    "bytes": 782407
+    "sha256": "7307c78fa6df1e14c999ca844110a37344b52d04453791ec49c9dd5fd0615f47",
+    "bytes": 785356
   },
   "plugin_zip": {
     "url": "https://raw.githubusercontent.com/CaustiSyn/Sanctuary-Architect/Sanctuary-Architect/dist/sanctuary-architect-plugin.zip",
-    "sha256": "b8ef57475d4e30cff9c80bc0166cc5b79d37bc7c714f7d3db842fcb3e667f54e",
-    "bytes": 795501
+    "sha256": "f4c782a32180ca5636bfd6003681ad1f95667c339556a3e238400cf32d6b1fee",
+    "bytes": 798451
   },
   "plugin_install": [
     "/plugin marketplace add CaustiSyn/Sanctuary-Architect",
