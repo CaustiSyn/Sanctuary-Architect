@@ -414,9 +414,7 @@
         "greater_affixes": [
           "Ranks to Imbuement Skills"
         ],
-        "temper": [
-          "Defensive: Maximum Life"
-        ],
+        "temper": "Worldly Endurance: Maximum Life",
         "masterwork": "Ranks to Imbuement Skills",
         "socket": "Grand Emerald"
       },
@@ -434,9 +432,7 @@
         "greater_affixes": [
           "Maximum Life"
         ],
-        "temper": [
-          "Defensive: Maximum Life"
-        ],
+        "temper": "Worldly Endurance: Maximum Life",
         "masterwork": "Maximum Life",
         "socket": "Runes: Igni + Vex"
       },
@@ -454,9 +450,7 @@
         "greater_affixes": [
           "Critical Strike Chance"
         ],
-        "temper": [
-          "Offensive: Damage over Time"
-        ],
+        "temper": "Worldly Finesse: Vulnerable Damage",
         "masterwork": "Critical Strike Chance"
       },
       {
@@ -473,9 +467,7 @@
         "greater_affixes": [
           "Dexterity"
         ],
-        "temper": [
-          "Defensive: Maximum Life"
-        ],
+        "temper": "Worldly Endurance: Maximum Life",
         "masterwork": "Dexterity",
         "socket": "Runes: Bac + Que"
       },
@@ -493,9 +485,7 @@
         "greater_affixes": [
           "Movement Speed"
         ],
-        "temper": [
-          "Mobility: Movement Speed"
-        ],
+        "temper": "Natural Motion: Movement Speed",
         "masterwork": "Maximum Life"
       },
       {
@@ -512,9 +502,7 @@
         "greater_affixes": [
           "Ranks to Core Skills"
         ],
-        "temper": [
-          "Resource: Cooldown Reduction"
-        ],
+        "temper": "Skillful Finesse: Imbuement Potency",
         "masterwork": "Ranks to Core Skills",
         "socket": "Grand Diamond"
       },
@@ -532,9 +520,7 @@
         "greater_affixes": [
           "Vulnerable Damage Multiplier"
         ],
-        "temper": [
-          "Offensive: Damage over Time"
-        ],
+        "temper": "Worldly Finesse: Damage Over Time",
         "masterwork": "Vulnerable Damage Multiplier",
         "socket": "Grand Diamond"
       },
@@ -552,9 +538,7 @@
         "greater_affixes": [
           "Vulnerable Damage Multiplier"
         ],
-        "temper": [
-          "Offensive: Damage over Time"
-        ],
+        "temper": "Worldly Finesse: Damage Over Time",
         "masterwork": "Vulnerable Damage Multiplier",
         "socket": "Grand Diamond"
       },
@@ -572,10 +556,7 @@
         "greater_affixes": [
           "Damage over Time Multiplier"
         ],
-        "temper": [
-          "Elemental Surge: Poison",
-          "Offensive: Damage over Time"
-        ],
+        "temper": "Elemental Surge — Night: Lucky Hit: Chance to Deal Poison Damage",
         "masterwork": "Damage over Time Multiplier",
         "socket": "Grand Emerald"
       },
@@ -593,9 +574,7 @@
         "greater_affixes": [
           "Poison Damage Multiplier"
         ],
-        "temper": [
-          "Offensive: Damage over Time"
-        ],
+        "temper": "Agile Augments: Dance of Knives Fires Additional Projectiles",
         "masterwork": "Poison Damage Multiplier",
         "socket": "Grand Emerald"
       },
@@ -613,9 +592,7 @@
         "greater_affixes": [
           "Critical Strike Damage Multiplier"
         ],
-        "temper": [
-          "Offensive: Damage over Time"
-        ],
+        "temper": "Worldly Finesse: Damage Over Time",
         "masterwork": "Critical Strike Damage Multiplier",
         "socket": "2x Grand Emerald"
       }
@@ -736,9 +713,8 @@
               "Cooldown Reduction",
               "Dexterity"
             ],
-            "temper": [
-              "Defensive: Maximum Life"
-            ]
+            "temper": "Worldly Endurance: Maximum Life",
+            "masterwork": "Ranks to Imbuement Skills"
           },
           {
             "slot": "Chest",
@@ -754,9 +730,7 @@
             "greater_affixes": [
               "Maximum Life"
             ],
-            "temper": [
-              "Defensive: Maximum Life"
-            ],
+            "temper": "Worldly Endurance: Maximum Life",
             "masterwork": "Maximum Life",
             "socket": "Runes: Igni + Vex"
           },
@@ -771,9 +745,8 @@
               "Ranks to Dance of Knives",
               "Vulnerable Damage Multiplier"
             ],
-            "temper": [
-              "Offensive: Damage over Time"
-            ]
+            "temper": "Worldly Finesse: Vulnerable Damage",
+            "masterwork": "Critical Strike Chance"
           },
           {
             "slot": "Pants",
@@ -786,9 +759,8 @@
               "Armor",
               "Resistance to All Elements"
             ],
-            "temper": [
-              "Defensive: Maximum Life"
-            ]
+            "temper": "Worldly Endurance: Maximum Life",
+            "masterwork": "Maximum Life"
           },
           {
             "slot": "Boots",
@@ -801,9 +773,8 @@
               "Dexterity",
               "Resistance to All Elements"
             ],
-            "temper": [
-              "Mobility: Movement Speed"
-            ]
+            "temper": "Natural Motion: Movement Speed",
+            "masterwork": "Movement Speed"
           },
           {
             "slot": "Amulet",
@@ -816,9 +787,8 @@
               "Damage over Time Multiplier",
               "Critical Strike Damage Multiplier"
             ],
-            "temper": [
-              "Resource: Cooldown Reduction"
-            ]
+            "temper": "Skillful Finesse: Imbuement Potency",
+            "masterwork": "Ranks to Core Skills"
           },
           {
             "slot": "Ring 1",
@@ -834,9 +804,7 @@
             "greater_affixes": [
               "Vulnerable Damage Multiplier"
             ],
-            "temper": [
-              "Offensive: Damage over Time"
-            ],
+            "temper": "Worldly Finesse: Damage Over Time",
             "masterwork": "Vulnerable Damage Multiplier",
             "socket": "Grand Diamond"
           },
@@ -854,9 +822,7 @@
             "greater_affixes": [
               "Vulnerable Damage Multiplier"
             ],
-            "temper": [
-              "Offensive: Damage over Time"
-            ],
+            "temper": "Worldly Finesse: Damage Over Time",
             "masterwork": "Vulnerable Damage Multiplier",
             "socket": "Grand Diamond"
           },
@@ -874,10 +840,7 @@
             "greater_affixes": [
               "Damage over Time Multiplier"
             ],
-            "temper": [
-              "Elemental Surge: Poison",
-              "Offensive: Damage over Time"
-            ],
+            "temper": "Elemental Surge — Night: Lucky Hit: Chance to Deal Poison Damage",
             "masterwork": "Damage over Time Multiplier",
             "socket": "Grand Emerald"
           },
@@ -892,9 +855,8 @@
               "Weapon Damage",
               "Maximum Life"
             ],
-            "temper": [
-              "Offensive: Damage over Time"
-            ]
+            "temper": "Agile Augments: Dance of Knives Fires Additional Projectiles",
+            "masterwork": "Poison Damage Multiplier"
           },
           {
             "slot": "Ranged",
@@ -910,9 +872,7 @@
             "greater_affixes": [
               "Critical Strike Damage Multiplier"
             ],
-            "temper": [
-              "Offensive: Damage over Time"
-            ],
+            "temper": "Worldly Finesse: Damage Over Time",
             "masterwork": "Critical Strike Damage Multiplier",
             "socket": "2x Grand Emerald"
           }
@@ -939,9 +899,7 @@
             "greater_affixes": [
               "Ranks to Imbuement Skills"
             ],
-            "temper": [
-              "Defensive: Maximum Life"
-            ],
+            "temper": "Worldly Endurance: Maximum Life",
             "masterwork": "Ranks to Imbuement Skills",
             "socket": "Grand Emerald"
           },
@@ -959,9 +917,7 @@
             "greater_affixes": [
               "Maximum Life"
             ],
-            "temper": [
-              "Defensive: Maximum Life"
-            ],
+            "temper": "Worldly Endurance: Maximum Life",
             "masterwork": "Maximum Life",
             "socket": "Runes: Igni + Vex"
           },
@@ -979,9 +935,7 @@
             "greater_affixes": [
               "Critical Strike Chance"
             ],
-            "temper": [
-              "Offensive: Damage over Time"
-            ],
+            "temper": "Worldly Finesse: Vulnerable Damage",
             "masterwork": "Critical Strike Chance"
           },
           {
@@ -998,9 +952,7 @@
             "greater_affixes": [
               "Dexterity"
             ],
-            "temper": [
-              "Defensive: Maximum Life"
-            ],
+            "temper": "Worldly Endurance: Maximum Life",
             "masterwork": "Dexterity",
             "socket": "Runes: Bac + Que"
           },
@@ -1018,9 +970,7 @@
             "greater_affixes": [
               "Movement Speed"
             ],
-            "temper": [
-              "Mobility: Movement Speed"
-            ],
+            "temper": "Natural Motion: Movement Speed",
             "masterwork": "Maximum Life"
           },
           {
@@ -1037,9 +987,7 @@
             "greater_affixes": [
               "Ranks to Core Skills"
             ],
-            "temper": [
-              "Resource: Cooldown Reduction"
-            ],
+            "temper": "Skillful Finesse: Imbuement Potency",
             "masterwork": "Ranks to Core Skills",
             "socket": "Grand Diamond"
           },
@@ -1057,9 +1005,7 @@
             "greater_affixes": [
               "Vulnerable Damage Multiplier"
             ],
-            "temper": [
-              "Offensive: Damage over Time"
-            ],
+            "temper": "Worldly Finesse: Damage Over Time",
             "masterwork": "Vulnerable Damage Multiplier",
             "socket": "Grand Diamond"
           },
@@ -1077,9 +1023,7 @@
             "greater_affixes": [
               "Vulnerable Damage Multiplier"
             ],
-            "temper": [
-              "Offensive: Damage over Time"
-            ],
+            "temper": "Worldly Finesse: Damage Over Time",
             "masterwork": "Vulnerable Damage Multiplier",
             "socket": "Grand Diamond"
           },
@@ -1097,10 +1041,7 @@
             "greater_affixes": [
               "Damage over Time Multiplier"
             ],
-            "temper": [
-              "Elemental Surge: Poison",
-              "Offensive: Damage over Time"
-            ],
+            "temper": "Elemental Surge — Night: Lucky Hit: Chance to Deal Poison Damage",
             "masterwork": "Damage over Time Multiplier",
             "socket": "Grand Emerald"
           },
@@ -1118,9 +1059,7 @@
             "greater_affixes": [
               "Poison Damage Multiplier"
             ],
-            "temper": [
-              "Offensive: Damage over Time"
-            ],
+            "temper": "Agile Augments: Dance of Knives Fires Additional Projectiles",
             "masterwork": "Poison Damage Multiplier",
             "socket": "Grand Emerald"
           },
@@ -1138,9 +1077,7 @@
             "greater_affixes": [
               "Critical Strike Damage Multiplier"
             ],
-            "temper": [
-              "Offensive: Damage over Time"
-            ],
+            "temper": "Worldly Finesse: Damage Over Time",
             "masterwork": "Critical Strike Damage Multiplier",
             "socket": "2x Grand Emerald"
           }
@@ -1197,9 +1134,7 @@
             "greater_affixes": [
               "Ranks to Imbuement Skills"
             ],
-            "temper": [
-              "Defensive: Maximum Life"
-            ],
+            "temper": "Worldly Endurance: Maximum Life",
             "masterwork": "Ranks to Imbuement Skills",
             "socket": "Grand Emerald"
           },
@@ -1217,9 +1152,7 @@
             "greater_affixes": [
               "Maximum Life"
             ],
-            "temper": [
-              "Defensive: Maximum Life"
-            ],
+            "temper": "Worldly Endurance: Maximum Life",
             "masterwork": "Maximum Life",
             "socket": "Runes: Igni + Vex"
           },
@@ -1237,9 +1170,7 @@
             "greater_affixes": [
               "Critical Strike Chance"
             ],
-            "temper": [
-              "Offensive: Damage over Time"
-            ],
+            "temper": "Worldly Finesse: Vulnerable Damage",
             "masterwork": "Critical Strike Chance"
           },
           {
@@ -1256,9 +1187,7 @@
             "greater_affixes": [
               "Dexterity"
             ],
-            "temper": [
-              "Defensive: Maximum Life"
-            ],
+            "temper": "Worldly Endurance: Maximum Life",
             "masterwork": "Dexterity",
             "socket": "Runes: Bac + Que"
           },
@@ -1276,9 +1205,7 @@
             "greater_affixes": [
               "Movement Speed"
             ],
-            "temper": [
-              "Mobility: Movement Speed"
-            ],
+            "temper": "Natural Motion: Movement Speed",
             "masterwork": "Maximum Life"
           },
           {
@@ -1295,9 +1222,7 @@
             "greater_affixes": [
               "Ranks to Core Skills"
             ],
-            "temper": [
-              "Resource: Cooldown Reduction"
-            ],
+            "temper": "Skillful Finesse: Imbuement Potency",
             "masterwork": "Ranks to Core Skills",
             "socket": "Grand Diamond"
           },
@@ -1315,9 +1240,7 @@
             "greater_affixes": [
               "Vulnerable Damage Multiplier"
             ],
-            "temper": [
-              "Offensive: Damage over Time"
-            ],
+            "temper": "Worldly Finesse: Damage Over Time",
             "masterwork": "Vulnerable Damage Multiplier",
             "socket": "Grand Diamond"
           },
@@ -1335,9 +1258,7 @@
             "greater_affixes": [
               "Vulnerable Damage Multiplier"
             ],
-            "temper": [
-              "Offensive: Damage over Time"
-            ],
+            "temper": "Worldly Finesse: Damage Over Time",
             "masterwork": "Vulnerable Damage Multiplier",
             "socket": "Grand Diamond"
           },
@@ -1355,10 +1276,7 @@
             "greater_affixes": [
               "Damage over Time Multiplier"
             ],
-            "temper": [
-              "Elemental Surge: Poison",
-              "Offensive: Damage over Time"
-            ],
+            "temper": "Elemental Surge — Night: Lucky Hit: Chance to Deal Poison Damage",
             "masterwork": "Damage over Time Multiplier",
             "socket": "Grand Emerald"
           },
@@ -1376,9 +1294,7 @@
             "greater_affixes": [
               "Poison Damage Multiplier"
             ],
-            "temper": [
-              "Offensive: Damage over Time"
-            ],
+            "temper": "Agile Augments: Dance of Knives Fires Additional Projectiles",
             "masterwork": "Poison Damage Multiplier",
             "socket": "Grand Emerald"
           },
@@ -1396,9 +1312,7 @@
             "greater_affixes": [
               "Critical Strike Damage Multiplier"
             ],
-            "temper": [
-              "Offensive: Damage over Time"
-            ],
+            "temper": "Worldly Finesse: Damage Over Time",
             "masterwork": "Critical Strike Damage Multiplier",
             "socket": "2x Grand Emerald"
           }
@@ -1462,37 +1376,42 @@
     ],
     "tempering": [
       {
-        "slot": "Weapons",
-        "manual": "Elemental Surge / Offensive",
-        "affix": "Chance to deal Poison damage (guarantees Etna's second element), then Damage over Time"
-      },
-      {
-        "slot": "Ranged",
-        "manual": "Offensive",
-        "affix": "Damage over Time"
-      },
-      {
         "slot": "Helm / Chest / Pants",
-        "manual": "Defensive",
+        "manual": "Worldly Endurance",
         "affix": "Maximum Life"
       },
       {
-        "slot": "Gloves / Rings",
-        "manual": "Offensive",
-        "affix": "Damage over Time"
+        "slot": "Gloves",
+        "manual": "Worldly Finesse",
+        "affix": "Vulnerable Damage"
       },
       {
         "slot": "Boots",
-        "manual": "Mobility",
+        "manual": "Natural Motion",
         "affix": "Movement Speed"
       },
       {
         "slot": "Amulet",
-        "manual": "Resource",
-        "affix": "Cooldown Reduction"
+        "manual": "Skillful Finesse",
+        "affix": "Imbuement Potency"
+      },
+      {
+        "slot": "Ring 1 / Ring 2 / Ranged",
+        "manual": "Worldly Finesse",
+        "affix": "Damage Over Time"
+      },
+      {
+        "slot": "Weapon 1",
+        "manual": "Elemental Surge — Night",
+        "affix": "Lucky Hit: Chance to Deal Poison Damage"
+      },
+      {
+        "slot": "Weapon 2",
+        "manual": "Agile Augments",
+        "affix": "Dance of Knives Fires Additional Projectiles"
       }
     ],
-    "masterworking": "Crit the Imbuement-rank affix on the helm and the Damage over Time / Poison multipliers on weapons; Vulnerable Damage on rings; Maximum Life on chest and boots. Capstone bonuses unlock at 25% quality and can be rerolled.",
+    "masterworking": "Masterwork each piece to Quality 25, then reroll its Capstone (+50% to one affix) until it lands on the target: Helm: Ranks to Imbuement Skills; Chest: Maximum Life; Gloves: Critical Strike Chance; Pants: Dexterity; Boots: Maximum Life; Amulet: Ranks to Core Skills; Ring 1: Vulnerable Damage Multiplier; Ring 2: Vulnerable Damage Multiplier; Weapon 1: Damage over Time Multiplier; Weapon 2: Poison Damage Multiplier; Ranged: Critical Strike Damage Multiplier.",
     "gems": [
       {
         "slot": "Weapons",

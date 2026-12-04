@@ -24,6 +24,7 @@ from .optimizer import build_from_guide, gear_search
 
 sys.path.insert(0, str(ROOT / "skill" / "scripts"))
 import gear_stages  # noqa: E402
+import tempering  # noqa: E402
 
 GRADES = gear_stages.GRADES
 
@@ -81,31 +82,12 @@ def stage_grades(final_grade, powers, kind, A=None, final_ratio=None):
     return out
 
 
-TEMPER_NAME = {"damage": "Offensive: Damage", "vulnerable_damage": "Offensive: Vulnerable Damage",
-               "crit_chance": "Offensive: Critical Strike Chance", "crit_damage": "Offensive: Critical Strike Damage",
-               "attack_speed": "Offensive: Attack Speed", "lucky_hit": "Utility: Lucky Hit Chance",
-               "cooldown": "Utility: Cooldown Reduction", "resource_gen": "Resource: Resource Generation",
-               "projectiles": "Weapon: Extra Projectiles", "duration": "Utility: Duration"}
+def temper_names(tempers, cls=None):
+    """Engine temper picks -> the game's 'Manual: Affix' names (data/gamedata/tempering.json), best first."""
+    return tempering.engine_wants(cls, [t["family"] for t in tempers])
 
 
-def temper_names(tempers):
-    """Engine temper picks -> readable 'Family: stat' names for offensive slots."""
-    out = [TEMPER_NAME[t["kind"]] + (f" ({t['scope']})" if t.get("scope") and not t.get("generic") else "")
-           for t in tempers if t.get("kind") in TEMPER_NAME]
-    return list(dict.fromkeys(out))[:2]
-
-
-def slot_temper(slot, offensive):
-    """Armour gets Life, boots Movement Speed, everything else the build's offensive tempers."""
-    s = slot.lower()
-    if any(k in s for k in ("helm", "chest", "pants")):
-        return ["Defensive: Maximum Life"]
-    if "boots" in s:
-        return ["Mobility: Movement Speed"]
-    return list(offensive)
-
-
-def _slot(slot, item, rarity, power="", affixes=(), temper=(), aspect=None):
+def _slot(slot, item, rarity, power="", affixes=(), temper=(), aspect=None, cls=None, main=None):
     s = {"slot": slot, "item": item, "rarity": rarity}
     if aspect:
         s["aspect"] = aspect
@@ -113,17 +95,14 @@ def _slot(slot, item, rarity, power="", affixes=(), temper=(), aspect=None):
         s["power"] = power[:200]
     if affixes:
         s["affixes"] = list(affixes)
-    t = slot_temper(slot, temper)
-    if t:
-        s["temper"] = t
-    return s
+    return tempering.fill_slot(s, cls, tempering.slot_wants(cls, slot, temper, main))
 
 
 def gear_slots(build, A, affixes=(), temper=()):
     """Paper-doll slots for a build: its Uniques, then its Aspects on Legendaries, then Rares."""
     slots = []
     for u in build.uniques:
-        slots.append(_slot(u["slot"], u["name"], "Mythic" if u.get("mythic") else "Unique", u.get("text", ""), affixes, temper))
+        slots.append(_slot(u["slot"], u["name"], "Mythic" if u.get("mythic") else "Unique", u.get("text", ""), affixes, temper, cls=build.cls, main=build.main))
     free = list(A["gear"]["class_slots"].get(build.cls, A["gear"]["slots"]))
     for u in build.uniques:
         s = u.get("slot")
@@ -132,10 +111,10 @@ def gear_slots(build, A, affixes=(), temper=()):
         elif s == "Weapon (2H)" and "Weapon" in free:
             free.remove("Weapon")
     for s, a in zip(list(free), build.aspects):
-        slots.append(_slot(s, a["name"], "Legendary", a.get("text", ""), affixes, temper))
+        slots.append(_slot(s, a["name"], "Legendary", a.get("text", ""), affixes, temper, cls=build.cls, main=build.main))
         free.remove(s)
     for s in free:
-        slots.append(_slot(s, f"Rare {s}", "Rare", "", affixes, temper))
+        slots.append(_slot(s, f"Rare {s}", "Rare", "", affixes, temper, cls=build.cls, main=build.main))
     return slots
 
 
@@ -199,8 +178,11 @@ def make_leveling(bands, end_mid, A, affixes=(), temper=(), final_ratio=None, da
     last = bands[-1]["build"]
     slots_l = [s for s in gear_slots(last, A, affixes, temper) if s["rarity"] != "Mythic"]
     slots_t = [s for s in gear_slots(end_mid, A, affixes, temper) if s["rarity"] != "Mythic"] if end_mid else slots_l
-    starter = [_slot(s, f"Rare {s}", "Rare", "", affixes, temper)
+    starter = [_slot(s, f"Rare {s}", "Rare", "", affixes, temper, cls=last.cls, main=last.main)
                for s in A["gear"]["class_slots"].get(last.cls, A["gear"]["slots"])]
+    # leveling: temper as you go, masterwork nothing before the endgame gear
+    for sl in starter + slots_l:
+        sl.pop("masterwork", None)
     # score every stage on the same (endgame) character so only the gear differs
     ref = (end_mid or last).copy(stage="endgame", level=60)
     top = evaluate_all(ref, A)["overall"]["score"] or 1

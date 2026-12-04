@@ -411,10 +411,8 @@
         "greater_affixes": [
           "Cooldown Reduction"
         ],
-        "temper": [
-          "Utility: Cooldown"
-        ],
-        "masterwork": "Crit Cooldown Reduction",
+        "temper": "Worldly Endurance: Maximum Life",
+        "masterwork": "Cooldown Reduction",
         "socket": "Example Gem"
       },
       {
@@ -430,10 +428,8 @@
         "greater_affixes": [
           "Maximum Life"
         ],
-        "temper": [
-          "Defensive: Max Life"
-        ],
-        "masterwork": "Crit Maximum Life",
+        "temper": "Worldly Endurance: Maximum Life",
+        "masterwork": "Maximum Life",
         "socket": "Example Gem"
       },
       {
@@ -449,10 +445,8 @@
         "greater_affixes": [
           "Critical Strike Chance"
         ],
-        "temper": [
-          "Offensive: Crit Chance"
-        ],
-        "masterwork": "Crit Attack Speed",
+        "temper": "Worldly Finesse: Critical Strike Damage",
+        "masterwork": "Attack Speed",
         "socket": ""
       },
       {
@@ -466,10 +460,8 @@
           "Armor"
         ],
         "greater_affixes": [],
-        "temper": [
-          "Defensive: Damage Reduction"
-        ],
-        "masterwork": "Crit Maximum Life",
+        "temper": "Worldly Endurance: Maximum Life",
+        "masterwork": "Maximum Life",
         "socket": "Example Gem"
       },
       {
@@ -485,10 +477,8 @@
         "greater_affixes": [
           "Movement Speed"
         ],
-        "temper": [
-          "Mobility: Movement Speed"
-        ],
-        "masterwork": "Crit Movement Speed",
+        "temper": "Natural Motion: Movement Speed",
+        "masterwork": "Movement Speed",
         "socket": ""
       },
       {
@@ -504,11 +494,8 @@
         "greater_affixes": [
           "Ranks of Core Skill"
         ],
-        "temper": [
-          "Utility: Cooldown",
-          "Offensive: Damage"
-        ],
-        "masterwork": "Crit Ranks",
+        "temper": "Worldly Stability: Cooldown Reduction",
+        "masterwork": "Ranks of Core Skill",
         "socket": ""
       },
       {
@@ -524,10 +511,8 @@
         "greater_affixes": [
           "Critical Strike Damage"
         ],
-        "temper": [
-          "Offensive: Crit Damage"
-        ],
-        "masterwork": "Crit Critical Strike Damage",
+        "temper": "Worldly Finesse: Vulnerable Damage",
+        "masterwork": "Critical Strike Damage",
         "socket": "Example Gem"
       },
       {
@@ -541,10 +526,8 @@
           "Maximum Life"
         ],
         "greater_affixes": [],
-        "temper": [
-          "Resource: Generation"
-        ],
-        "masterwork": "Crit Critical Strike Chance",
+        "temper": "Worldly Finesse: Vulnerable Damage",
+        "masterwork": "Critical Strike Chance",
         "socket": "Example Gem"
       },
       {
@@ -560,11 +543,8 @@
         "greater_affixes": [
           "Core Skill Damage"
         ],
-        "temper": [
-          "Offensive: Core Damage",
-          "Weapon: Vulnerable"
-        ],
-        "masterwork": "Crit Core Skill Damage",
+        "temper": "Worldly Destruction: Critical Strike Chance",
+        "masterwork": "Core Skill Damage",
         "socket": "Example Gem"
       }
     ],
@@ -588,10 +568,8 @@
             "greater_affixes": [
               "Cooldown Reduction"
             ],
-            "temper": [
-              "Utility: Cooldown"
-            ],
-            "masterwork": "Crit Cooldown Reduction",
+            "temper": "Worldly Endurance: Maximum Life",
+            "masterwork": "Cooldown Reduction",
             "socket": "Example Gem"
           },
           {
@@ -604,9 +582,8 @@
               "Armor",
               "Total Armor"
             ],
-            "temper": [
-              "Defensive: Max Life"
-            ]
+            "temper": "Worldly Endurance: Maximum Life",
+            "masterwork": "Maximum Life"
           },
           {
             "slot": "Gloves",
@@ -618,9 +595,8 @@
               "Critical Strike Chance",
               "Ranks of Core Skill"
             ],
-            "temper": [
-              "Offensive: Crit Chance"
-            ]
+            "temper": "Worldly Finesse: Critical Strike Damage",
+            "masterwork": "Attack Speed"
           },
           {
             "slot": "Pants",
@@ -632,9 +608,8 @@
               "Damage Reduction",
               "Armor"
             ],
-            "temper": [
-              "Defensive: Damage Reduction"
-            ]
+            "temper": "Worldly Endurance: Maximum Life",
+            "masterwork": "Maximum Life"
           },
           {
             "slot": "Boots",
@@ -646,9 +621,8 @@
               "Maximum Life",
               "Evade Charges"
             ],
-            "temper": [
-              "Mobility: Movement Speed"
-            ]
+            "temper": "Natural Motion: Movement Speed",
+            "masterwork": "Movement Speed"
           },
           {
             "slot": "Amulet",
@@ -663,11 +637,8 @@
             "greater_affixes": [
               "Ranks of Core Skill"
             ],
-            "temper": [
-              "Utility: Cooldown",
-              "Offensive: Damage"
-            ],
-            "masterwork": "Crit Ranks",
+            "temper": "Worldly Stability: Cooldown Reduction",
+            "masterwork": "Ranks of Core Skill",
             "socket": ""
           },
           {
@@ -680,9 +651,8 @@
               "Critical Strike Damage",
               "Maximum Life"
             ],
-            "temper": [
-              "Offensive: Crit Damage"
-            ]
+            "temper": "Worldly Finesse: Vulnerable Damage",
+            "masterwork": "Critical Strike Chance"
           },
           {
             "slot": "Ring 2",
@@ -694,9 +664,8 @@
               "Resource Generation",
               "Maximum Life"
             ],
-            "temper": [
-              "Resource: Generation"
-            ]
+            "temper": "Worldly Finesse: Vulnerable Damage",
+            "masterwork": "Critical Strike Chance"
           },
           {
             "slot": "Weapon",
@@ -708,10 +677,8 @@
               "Vulnerable Damage",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Offensive: Core Damage",
-              "Weapon: Vulnerable"
-            ]
+            "temper": "Worldly Destruction: Critical Strike Chance",
+            "masterwork": "Core Skill Damage"
           }
         ],
         "grade": "B"
@@ -735,10 +702,8 @@
             "greater_affixes": [
               "Cooldown Reduction"
             ],
-            "temper": [
-              "Utility: Cooldown"
-            ],
-            "masterwork": "Crit Cooldown Reduction",
+            "temper": "Worldly Endurance: Maximum Life",
+            "masterwork": "Cooldown Reduction",
             "socket": "Example Gem"
           },
           {
@@ -754,10 +719,8 @@
             "greater_affixes": [
               "Maximum Life"
             ],
-            "temper": [
-              "Defensive: Max Life"
-            ],
-            "masterwork": "Crit Maximum Life",
+            "temper": "Worldly Endurance: Maximum Life",
+            "masterwork": "Maximum Life",
             "socket": "Example Gem"
           },
           {
@@ -773,10 +736,8 @@
             "greater_affixes": [
               "Critical Strike Chance"
             ],
-            "temper": [
-              "Offensive: Crit Chance"
-            ],
-            "masterwork": "Crit Attack Speed",
+            "temper": "Worldly Finesse: Critical Strike Damage",
+            "masterwork": "Attack Speed",
             "socket": ""
           },
           {
@@ -790,10 +751,8 @@
               "Armor"
             ],
             "greater_affixes": [],
-            "temper": [
-              "Defensive: Damage Reduction"
-            ],
-            "masterwork": "Crit Maximum Life",
+            "temper": "Worldly Endurance: Maximum Life",
+            "masterwork": "Maximum Life",
             "socket": "Example Gem"
           },
           {
@@ -809,10 +768,8 @@
             "greater_affixes": [
               "Movement Speed"
             ],
-            "temper": [
-              "Mobility: Movement Speed"
-            ],
-            "masterwork": "Crit Movement Speed",
+            "temper": "Natural Motion: Movement Speed",
+            "masterwork": "Movement Speed",
             "socket": ""
           },
           {
@@ -828,11 +785,8 @@
             "greater_affixes": [
               "Ranks of Core Skill"
             ],
-            "temper": [
-              "Utility: Cooldown",
-              "Offensive: Damage"
-            ],
-            "masterwork": "Crit Ranks",
+            "temper": "Worldly Stability: Cooldown Reduction",
+            "masterwork": "Ranks of Core Skill",
             "socket": ""
           },
           {
@@ -848,10 +802,8 @@
             "greater_affixes": [
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Offensive: Crit Damage"
-            ],
-            "masterwork": "Crit Critical Strike Damage",
+            "temper": "Worldly Finesse: Vulnerable Damage",
+            "masterwork": "Critical Strike Damage",
             "socket": "Example Gem"
           },
           {
@@ -865,10 +817,8 @@
               "Maximum Life"
             ],
             "greater_affixes": [],
-            "temper": [
-              "Resource: Generation"
-            ],
-            "masterwork": "Crit Critical Strike Chance",
+            "temper": "Worldly Finesse: Vulnerable Damage",
+            "masterwork": "Critical Strike Chance",
             "socket": "Example Gem"
           },
           {
@@ -884,11 +834,8 @@
             "greater_affixes": [
               "Core Skill Damage"
             ],
-            "temper": [
-              "Offensive: Core Damage",
-              "Weapon: Vulnerable"
-            ],
-            "masterwork": "Crit Core Skill Damage",
+            "temper": "Worldly Destruction: Critical Strike Chance",
+            "masterwork": "Core Skill Damage",
             "socket": "Example Gem"
           }
         ],
@@ -924,5 +871,40 @@
   "confidence_notes": [
     "Everything on this page is placeholder data for previewing the layout."
   ],
-  "tooltips": {}
+  "tooltips": {},
+  "stats": {
+    "tempering": [
+      {
+        "slot": "Helm / Chest Armor / Pants",
+        "manual": "Worldly Endurance",
+        "affix": "Maximum Life"
+      },
+      {
+        "slot": "Gloves",
+        "manual": "Worldly Finesse",
+        "affix": "Critical Strike Damage"
+      },
+      {
+        "slot": "Boots",
+        "manual": "Natural Motion",
+        "affix": "Movement Speed"
+      },
+      {
+        "slot": "Amulet",
+        "manual": "Worldly Stability",
+        "affix": "Cooldown Reduction"
+      },
+      {
+        "slot": "Ring 1 / Ring 2",
+        "manual": "Worldly Finesse",
+        "affix": "Vulnerable Damage"
+      },
+      {
+        "slot": "Weapon",
+        "manual": "Worldly Destruction",
+        "affix": "Critical Strike Chance"
+      }
+    ],
+    "masterworking": "Masterwork each piece to Quality 25, then reroll its Capstone (+50% to one affix) until it lands on the target: Helm: Cooldown Reduction; Chest Armor: Maximum Life; Gloves: Attack Speed; Pants: Maximum Life; Boots: Movement Speed; Amulet: Ranks of Core Skill; Ring 1: Critical Strike Damage; Ring 2: Critical Strike Chance; Weapon: Core Skill Damage."
+  }
 }

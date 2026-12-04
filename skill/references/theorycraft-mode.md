@@ -13,6 +13,7 @@ and using their content to build software.
 | File | Role |
 |---|---|
 | `data/gamedata/<class>.json` | Skills (coefficient, cooldown, cost, tags, tree modifiers and their levels), aspects, uniques (Mythic flag, charm flag), temper families, glyphs; values at max legendary rank / top roll. Built by `tools/gamedata_from_d4data.py` from DiabloTools/d4data. |
+| `data/gamedata/tempering.json` | The game's temper manuals per class (name, category, slots they fit, affixes), from the Recipe files. The engine turns its temper picks and the main skill into a `"Manual: Affix"` temper and a Masterwork Capstone target on every gear slot (`skill/scripts/tempering.py`). |
 | `skill/assets/paragon/<class>.json` | Paragon boards; the legendary nodes are scored too. |
 | `data/theorycraft/assumptions.json` | Typical endgame and leveling character, the three content profiles (pack size, uptime of each condition, weights of damage / toughness / mobility), default values for numbers the game computes server-side, slot limits, grade cut-offs. |
 | `formula.py`, `text.py` | Evaluate the game's formula language; turn tooltips into effects (`kind`, `value`, `mult` for [x] multipliers, `conditions`, skill and tag scope, chance-weighted). |

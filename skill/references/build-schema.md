@@ -123,8 +123,8 @@ page read like a real guide.
        "power": "Unique power or aspect effect in one line",
        "affixes": ["Maximum Life", "Cooldown Reduction", "Armor"],
        "greater_affixes": ["Maximum Life"],                               // subset of affixes to badge as GA
-       "temper": ["Defensive: Max Life %", "Utility: Cooldown"],
-       "masterwork": "Crit Maximum Life",
+       "temper": "Worldly Endurance: Maximum Life",                     // REQUIRED per slot: "Manual: Affix", ONE per item
+       "masterwork": "Maximum Life",                                      // Capstone target: one of affixes or the tempered affix
        "socket": "Royal Sapphire / Splinter of Hellfire"}
     ],
     "aspects":  [ {"name": "Sadistic Aspect", "slot": "Amulet", "why": "..."} ],
@@ -144,8 +144,8 @@ page read like a real guide.
   "stats": {
     "priority":     [ {"stat": "Maximum Life", "why": "..."} ],       // ordered, most important first
     "breakpoints":  [ {"stat": "Cooldown Reduction", "target": "~50%", "note": "..."} ],
-    "tempering":    [ {"slot": "Weapon", "manual": "Manual name", "affix": "..."} ],
-    "masterworking":"Which affix to crit on each slot and why.",
+    "tempering":    [ {"slot": "Weapon", "manual": "Manual name", "affix": "..."} ],   // summary of the per-slot tempers
+    "masterworking":"Masterwork order and the Capstone target per slot, and why.",
     "gems":         [ {"slot": "Weapon", "gem": "Royal Emerald", "why": "..."} ]
   },
 
@@ -377,6 +377,37 @@ on Starter gear first when two builds share a tier.
 item cards on hover/tap, plus a "Name + stats only" switch for a compact list. List
 `affixes` **in priority order**: the card numbers them as the recommended stats, and any
 affix also in `greater_affixes` gets a ★.
+
+## Tempering & Masterworking (per gear slot)
+
+Every gear slot in every gear stage carries its own temper and Masterwork target; the gear tab
+shows them in a red "Temper & Masterwork" box on each item card and in the last column of the
+"Name + stats only" list, and each stage shows a Masterwork plan line.
+
+- `temper`: `"Manual: Affix"`, using the manual's in-game name and the affix you choose from it,
+  e.g. `"Cutthroat Finesse: Cutthroat Critical Strike Chance"`,
+  `"Agile Augments: Dance of Knives Fires Additional Projectiles"`. One per item (an item holds one
+  tempered affix). Rares, Legendaries, Uniques and Mythics can all be tempered. Talismans, charms
+  and seals take none.
+- The manual must belong to the class (or be a generic one) and fit the slot. The slots come from
+  the game's manuals in `data/gamedata/tempering.json`: Weapon manuals (augments, Elemental Surge,
+  Worldly Destruction): weapons only. Offensive: weapons, gloves, amulet, rings. Defensive:
+  off-hand, helm, chest, pants, amulet. Utility: off-hand, helm, chest, gloves, pants, boots,
+  amulet. Mobility: boots, amulet. Resource: amulet, rings. A Rogue's or Barbarian's off-hand is a
+  weapon. List the manuals for a class with
+  `python -c "import sys; sys.path.insert(0,'skill/scripts'); import tempering, json; print(json.dumps(tempering.manuals('Rogue'), indent=1))"`.
+- `masterwork`: the affix the Masterwork Capstone should land on. Masterworking raises Quality
+  0-25, then the Capstone adds +50% to one random affix (regular, tempered or Greater) and can be
+  rerolled without losing Quality, so name the affix to reroll it onto: one of the slot's `affixes`
+  or its tempered affix. Required on Endgame Mid Game and Endgame Final; leave it out on Leveling
+  Starter and Legendary (masterworking is an endgame sink).
+- Per stage, `masterwork_plan` (optional) overrides the default one-line plan for that stage.
+- `render_build.py` errors on a temper that is not the class's, does not fit the slot, or is
+  missing, on two tempers on one item, and on a missing Masterwork target where it is required
+  (`skill/scripts/tempering.py`). The theorycraft engine fills both from its temper picks and the
+  main skill (e.g. the main skill's extra-projectile / double-damage weapon temper).
+- The older `"Category: Affix"` form ("Defensive: Maximum Life") is still accepted and resolved
+  to the manual that has that affix.
 
 ## Loot filters
 

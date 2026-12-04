@@ -395,9 +395,7 @@
         "greater_affixes": [
           "Cooldown Reduction"
         ],
-        "temper": [
-          "Maximum Life"
-        ],
+        "temper": "Worldly Endurance: Maximum Life",
         "masterwork": "Cooldown Reduction",
         "socket": "Igni + Jah runes"
       },
@@ -414,10 +412,8 @@
         "greater_affixes": [
           "Maximum Life"
         ],
-        "temper": [
-          "Maximum Life"
-        ],
-        "masterwork": "Maximum Life (temper)",
+        "temper": "Worldly Endurance: Maximum Life",
+        "masterwork": "Maximum Life",
         "socket": "Tam + Qua runes"
       },
       {
@@ -434,9 +430,7 @@
         "greater_affixes": [
           "Vulnerable Damage Multiplier"
         ],
-        "temper": [
-          "Critical Strike Damage"
-        ],
+        "temper": "Worldly Finesse: Critical Strike Damage",
         "masterwork": "Vulnerable Damage Multiplier",
         "socket": ""
       },
@@ -452,10 +446,8 @@
         "greater_affixes": [
           "Armor"
         ],
-        "temper": [
-          "Maximum Life"
-        ],
-        "masterwork": "Maximum Life (temper)",
+        "temper": "Worldly Endurance: Maximum Life",
+        "masterwork": "Maximum Life",
         "socket": "2x Grand Topaz"
       },
       {
@@ -471,10 +463,8 @@
         "greater_affixes": [
           "Movement Speed"
         ],
-        "temper": [
-          "Movement Speed"
-        ],
-        "masterwork": "Movement Speed (temper)",
+        "temper": "Natural Motion: Movement Speed",
+        "masterwork": "Movement Speed",
         "socket": ""
       },
       {
@@ -491,9 +481,7 @@
         "greater_affixes": [
           "Vulnerable Damage Multiplier"
         ],
-        "temper": [
-          "Cooldown Reduction"
-        ],
+        "temper": "Worldly Stability: Cooldown Reduction",
         "masterwork": "Vulnerable Damage Multiplier",
         "socket": "Greater Splinter of Anguish"
       },
@@ -509,9 +497,7 @@
         "greater_affixes": [
           "Vulnerable Damage Multiplier"
         ],
-        "temper": [
-          "Cooldown Reduction"
-        ],
+        "temper": "Worldly Finesse: Vulnerable Damage",
         "masterwork": "Vulnerable Damage Multiplier",
         "socket": "Splinter of the Black Soulstone"
       },
@@ -529,9 +515,7 @@
         "greater_affixes": [
           "Vulnerable Damage Multiplier"
         ],
-        "temper": [
-          "Cooldown Reduction"
-        ],
+        "temper": "Worldly Finesse: Vulnerable Damage",
         "masterwork": "Vulnerable Damage Multiplier",
         "socket": "Greater Splinter of Pain"
       },
@@ -549,7 +533,7 @@
         "greater_affixes": [
           "Critical Strike Damage Multiplier"
         ],
-        "temper": [],
+        "temper": "Shock Augments — Surge: Ball Lightning Fires Additional Projectiles",
         "masterwork": "Critical Strike Damage Multiplier",
         "socket": ""
       },
@@ -565,7 +549,7 @@
         "greater_affixes": [
           "Critical Strike Damage Multiplier"
         ],
-        "temper": [],
+        "temper": "Worldly Fortune: Lucky Hit Chance",
         "masterwork": "Critical Strike Damage Multiplier",
         "socket": ""
       }
@@ -669,9 +653,8 @@
               "Cooldown Reduction",
               "Maximum Life"
             ],
-            "temper": [
-              "Maximum Life"
-            ]
+            "temper": "Worldly Endurance: Maximum Life",
+            "masterwork": "Maximum Life"
           },
           {
             "slot": "Chest Armor",
@@ -683,9 +666,8 @@
               "Armor",
               "Resistance to All Elements"
             ],
-            "temper": [
-              "Maximum Life"
-            ]
+            "temper": "Worldly Endurance: Maximum Life",
+            "masterwork": "Maximum Life"
           },
           {
             "slot": "Gloves",
@@ -701,9 +683,7 @@
             "greater_affixes": [
               "Vulnerable Damage Multiplier"
             ],
-            "temper": [
-              "Critical Strike Damage"
-            ],
+            "temper": "Worldly Finesse: Critical Strike Damage",
             "masterwork": "Vulnerable Damage Multiplier",
             "socket": ""
           },
@@ -716,9 +696,8 @@
               "Armor",
               "Resistance to All Elements"
             ],
-            "temper": [
-              "Maximum Life"
-            ]
+            "temper": "Worldly Endurance: Maximum Life",
+            "masterwork": "Maximum Life"
           },
           {
             "slot": "Boots",
@@ -730,9 +709,8 @@
               "Ranks to Ball Lightning",
               "Maximum Life"
             ],
-            "temper": [
-              "Movement Speed"
-            ]
+            "temper": "Natural Motion: Movement Speed",
+            "masterwork": "Movement Speed"
           },
           {
             "slot": "Amulet",
@@ -748,9 +726,7 @@
             "greater_affixes": [
               "Vulnerable Damage Multiplier"
             ],
-            "temper": [
-              "Cooldown Reduction"
-            ],
+            "temper": "Worldly Stability: Cooldown Reduction",
             "masterwork": "Vulnerable Damage Multiplier",
             "socket": "Greater Splinter of Anguish"
           },
@@ -763,9 +739,8 @@
               "Vulnerable Damage Multiplier",
               "Critical Strike Damage Multiplier"
             ],
-            "temper": [
-              "Cooldown Reduction"
-            ]
+            "temper": "Worldly Finesse: Vulnerable Damage",
+            "masterwork": "Vulnerable Damage Multiplier"
           },
           {
             "slot": "Ring 2",
@@ -781,9 +756,7 @@
             "greater_affixes": [
               "Vulnerable Damage Multiplier"
             ],
-            "temper": [
-              "Cooldown Reduction"
-            ],
+            "temper": "Worldly Finesse: Vulnerable Damage",
             "masterwork": "Vulnerable Damage Multiplier",
             "socket": "Greater Splinter of Pain"
           },
@@ -801,7 +774,7 @@
             "greater_affixes": [
               "Critical Strike Damage Multiplier"
             ],
-            "temper": [],
+            "temper": "Shock Augments — Surge: Ball Lightning Fires Additional Projectiles",
             "masterwork": "Critical Strike Damage Multiplier",
             "socket": ""
           },
@@ -817,7 +790,7 @@
             "greater_affixes": [
               "Critical Strike Damage Multiplier"
             ],
-            "temper": [],
+            "temper": "Worldly Fortune: Lucky Hit Chance",
             "masterwork": "Critical Strike Damage Multiplier",
             "socket": ""
           }
@@ -842,9 +815,7 @@
             "greater_affixes": [
               "Cooldown Reduction"
             ],
-            "temper": [
-              "Maximum Life"
-            ],
+            "temper": "Worldly Endurance: Maximum Life",
             "masterwork": "Cooldown Reduction",
             "socket": "Igni + Jah runes"
           },
@@ -861,10 +832,8 @@
             "greater_affixes": [
               "Maximum Life"
             ],
-            "temper": [
-              "Maximum Life"
-            ],
-            "masterwork": "Maximum Life (temper)",
+            "temper": "Worldly Endurance: Maximum Life",
+            "masterwork": "Maximum Life",
             "socket": "Tam + Qua runes"
           },
           {
@@ -881,9 +850,7 @@
             "greater_affixes": [
               "Vulnerable Damage Multiplier"
             ],
-            "temper": [
-              "Critical Strike Damage"
-            ],
+            "temper": "Worldly Finesse: Critical Strike Damage",
             "masterwork": "Vulnerable Damage Multiplier",
             "socket": ""
           },
@@ -899,10 +866,8 @@
             "greater_affixes": [
               "Armor"
             ],
-            "temper": [
-              "Maximum Life"
-            ],
-            "masterwork": "Maximum Life (temper)",
+            "temper": "Worldly Endurance: Maximum Life",
+            "masterwork": "Maximum Life",
             "socket": "2x Grand Topaz"
           },
           {
@@ -918,10 +883,8 @@
             "greater_affixes": [
               "Movement Speed"
             ],
-            "temper": [
-              "Movement Speed"
-            ],
-            "masterwork": "Movement Speed (temper)",
+            "temper": "Natural Motion: Movement Speed",
+            "masterwork": "Movement Speed",
             "socket": ""
           },
           {
@@ -938,9 +901,7 @@
             "greater_affixes": [
               "Vulnerable Damage Multiplier"
             ],
-            "temper": [
-              "Cooldown Reduction"
-            ],
+            "temper": "Worldly Stability: Cooldown Reduction",
             "masterwork": "Vulnerable Damage Multiplier",
             "socket": "Greater Splinter of Anguish"
           },
@@ -956,9 +917,7 @@
             "greater_affixes": [
               "Vulnerable Damage Multiplier"
             ],
-            "temper": [
-              "Cooldown Reduction"
-            ],
+            "temper": "Worldly Finesse: Vulnerable Damage",
             "masterwork": "Vulnerable Damage Multiplier",
             "socket": "Splinter of the Black Soulstone"
           },
@@ -976,9 +935,7 @@
             "greater_affixes": [
               "Vulnerable Damage Multiplier"
             ],
-            "temper": [
-              "Cooldown Reduction"
-            ],
+            "temper": "Worldly Finesse: Vulnerable Damage",
             "masterwork": "Vulnerable Damage Multiplier",
             "socket": "Greater Splinter of Pain"
           },
@@ -996,7 +953,7 @@
             "greater_affixes": [
               "Critical Strike Damage Multiplier"
             ],
-            "temper": [],
+            "temper": "Shock Augments — Surge: Ball Lightning Fires Additional Projectiles",
             "masterwork": "Critical Strike Damage Multiplier",
             "socket": ""
           },
@@ -1012,7 +969,7 @@
             "greater_affixes": [
               "Critical Strike Damage Multiplier"
             ],
-            "temper": [],
+            "temper": "Worldly Fortune: Lucky Hit Chance",
             "masterwork": "Critical Strike Damage Multiplier",
             "socket": ""
           }
@@ -1071,9 +1028,7 @@
             "greater_affixes": [
               "Cooldown Reduction"
             ],
-            "temper": [
-              "Maximum Life"
-            ],
+            "temper": "Worldly Endurance: Maximum Life",
             "masterwork": "Cooldown Reduction",
             "socket": "Igni + Jah runes"
           },
@@ -1090,10 +1045,8 @@
             "greater_affixes": [
               "Maximum Life"
             ],
-            "temper": [
-              "Maximum Life"
-            ],
-            "masterwork": "Maximum Life (temper)",
+            "temper": "Worldly Endurance: Maximum Life",
+            "masterwork": "Maximum Life",
             "socket": "Tam + Qua runes"
           },
           {
@@ -1110,9 +1063,7 @@
             "greater_affixes": [
               "Vulnerable Damage Multiplier"
             ],
-            "temper": [
-              "Critical Strike Damage"
-            ],
+            "temper": "Worldly Finesse: Critical Strike Damage",
             "masterwork": "Vulnerable Damage Multiplier",
             "socket": ""
           },
@@ -1128,10 +1079,8 @@
             "greater_affixes": [
               "Armor"
             ],
-            "temper": [
-              "Maximum Life"
-            ],
-            "masterwork": "Maximum Life (temper)",
+            "temper": "Worldly Endurance: Maximum Life",
+            "masterwork": "Maximum Life",
             "socket": "2x Grand Topaz"
           },
           {
@@ -1147,10 +1096,8 @@
             "greater_affixes": [
               "Movement Speed"
             ],
-            "temper": [
-              "Movement Speed"
-            ],
-            "masterwork": "Movement Speed (temper)",
+            "temper": "Natural Motion: Movement Speed",
+            "masterwork": "Movement Speed",
             "socket": ""
           },
           {
@@ -1167,9 +1114,7 @@
             "greater_affixes": [
               "Vulnerable Damage Multiplier"
             ],
-            "temper": [
-              "Cooldown Reduction"
-            ],
+            "temper": "Worldly Stability: Cooldown Reduction",
             "masterwork": "Vulnerable Damage Multiplier",
             "socket": "Greater Splinter of Anguish"
           },
@@ -1185,9 +1130,7 @@
             "greater_affixes": [
               "Vulnerable Damage Multiplier"
             ],
-            "temper": [
-              "Cooldown Reduction"
-            ],
+            "temper": "Worldly Finesse: Vulnerable Damage",
             "masterwork": "Vulnerable Damage Multiplier",
             "socket": "Splinter of the Black Soulstone"
           },
@@ -1205,9 +1148,7 @@
             "greater_affixes": [
               "Vulnerable Damage Multiplier"
             ],
-            "temper": [
-              "Cooldown Reduction"
-            ],
+            "temper": "Worldly Finesse: Vulnerable Damage",
             "masterwork": "Vulnerable Damage Multiplier",
             "socket": "Greater Splinter of Pain"
           },
@@ -1225,7 +1166,7 @@
             "greater_affixes": [
               "Critical Strike Damage Multiplier"
             ],
-            "temper": [],
+            "temper": "Shock Augments — Surge: Ball Lightning Fires Additional Projectiles",
             "masterwork": "Critical Strike Damage Multiplier",
             "socket": ""
           },
@@ -1241,7 +1182,7 @@
             "greater_affixes": [
               "Critical Strike Damage Multiplier"
             ],
-            "temper": [],
+            "temper": "Worldly Fortune: Lucky Hit Chance",
             "masterwork": "Critical Strike Damage Multiplier",
             "socket": ""
           }
@@ -1275,27 +1216,42 @@
     ],
     "tempering": [
       {
-        "slot": "Helm, Chest, Pants",
-        "manual": "Defensive",
+        "slot": "Helm / Chest Armor / Pants",
+        "manual": "Worldly Endurance",
         "affix": "Maximum Life"
       },
       {
         "slot": "Gloves",
-        "manual": "Offensive",
+        "manual": "Worldly Finesse",
         "affix": "Critical Strike Damage"
       },
       {
         "slot": "Boots",
-        "manual": "Mobility",
+        "manual": "Natural Motion",
         "affix": "Movement Speed"
       },
       {
-        "slot": "Amulet, Rings",
-        "manual": "Utility",
+        "slot": "Amulet",
+        "manual": "Worldly Stability",
         "affix": "Cooldown Reduction"
+      },
+      {
+        "slot": "Ring 1 / Ring 2",
+        "manual": "Worldly Finesse",
+        "affix": "Vulnerable Damage"
+      },
+      {
+        "slot": "Weapon",
+        "manual": "Shock Augments — Surge",
+        "affix": "Ball Lightning Fires Additional Projectiles"
+      },
+      {
+        "slot": "Focus",
+        "manual": "Worldly Fortune",
+        "affix": "Lucky Hit Chance"
       }
     ],
-    "masterworking": "Crit the Greater Affix on each piece: Vulnerable Damage on gloves, amulet and rings; Critical Strike Damage on weapon and focus; Cooldown Reduction on the helm; Maximum Life on chest and pants; Movement Speed on boots.",
+    "masterworking": "Masterwork each piece to Quality 25, then reroll its Capstone (+50% to one affix) until it lands on the target: Helm: Cooldown Reduction; Chest Armor: Maximum Life; Gloves: Vulnerable Damage Multiplier; Pants: Maximum Life; Boots: Movement Speed; Amulet: Vulnerable Damage Multiplier; Ring 1: Vulnerable Damage Multiplier; Ring 2: Vulnerable Damage Multiplier; Weapon: Critical Strike Damage Multiplier; Focus: Critical Strike Damage Multiplier.",
     "gems": [
       {
         "slot": "Helm",

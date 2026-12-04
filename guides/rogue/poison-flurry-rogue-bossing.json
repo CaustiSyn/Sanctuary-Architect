@@ -402,9 +402,7 @@
         "greater_affixes": [
           "Ranks to Poison Imbuement"
         ],
-        "temper": [
-          "Maximum Life"
-        ],
+        "temper": "Worldly Endurance: Maximum Life",
         "masterwork": "Ranks to Poison Imbuement",
         "socket": "2x Grand Emerald"
       },
@@ -422,9 +420,7 @@
         "greater_affixes": [
           "Dexterity"
         ],
-        "temper": [
-          "Maximum Life"
-        ],
+        "temper": "Worldly Endurance: Maximum Life",
         "masterwork": "Dexterity",
         "socket": "Zan + Que (midgame)"
       },
@@ -440,9 +436,7 @@
         "greater_affixes": [
           "Vulnerable Damage Multiplier"
         ],
-        "temper": [
-          "Imbuement Potency"
-        ],
+        "temper": "Skillful Finesse: Imbuement Potency",
         "masterwork": "Vulnerable Damage Multiplier"
       },
       {
@@ -459,9 +453,7 @@
         "greater_affixes": [
           "Maximum Life"
         ],
-        "temper": [
-          "Maximum Life"
-        ],
+        "temper": "Worldly Endurance: Maximum Life",
         "masterwork": "Maximum Life",
         "socket": "Poc + Mot (midgame)"
       },
@@ -479,9 +471,7 @@
         "greater_affixes": [
           "Dexterity"
         ],
-        "temper": [
-          "Movement Speed"
-        ],
+        "temper": "Natural Motion: Movement Speed",
         "masterwork": "Dexterity"
       },
       {
@@ -498,9 +488,7 @@
         "greater_affixes": [
           "Vulnerable Damage Multiplier"
         ],
-        "temper": [
-          "Imbuement Potency"
-        ],
+        "temper": "Skillful Finesse: Imbuement Potency",
         "masterwork": "Vulnerable Damage Multiplier",
         "socket": "Grand Ruby"
       },
@@ -518,9 +506,7 @@
         "greater_affixes": [
           "Vulnerable Damage Multiplier"
         ],
-        "temper": [
-          "Imbuement Potency"
-        ],
+        "temper": "Skillful Finesse: Imbuement Potency",
         "masterwork": "Vulnerable Damage Multiplier",
         "socket": "Grand Emerald"
       },
@@ -538,9 +524,7 @@
         "greater_affixes": [
           "Vulnerable Damage Multiplier"
         ],
-        "temper": [
-          "Imbuement Potency"
-        ],
+        "temper": "Worldly Finesse: Damage Over Time",
         "masterwork": "Vulnerable Damage Multiplier",
         "socket": "Grand Diamond"
       },
@@ -556,9 +540,7 @@
         "greater_affixes": [
           "Damage over Time Multiplier"
         ],
-        "temper": [
-          "Damage over Time"
-        ],
+        "temper": "Agile Augments: Chance for Flurry to Hit Twice",
         "masterwork": "Damage over Time Multiplier",
         "socket": "Grand Emerald"
       },
@@ -574,9 +556,7 @@
         "greater_affixes": [
           "Damage over Time Multiplier"
         ],
-        "temper": [
-          "Damage over Time"
-        ],
+        "temper": "Elemental Surge — Night: Lucky Hit: Chance to Deal Poison Damage",
         "masterwork": "Damage over Time Multiplier",
         "socket": "Grand Emerald"
       },
@@ -594,9 +574,7 @@
         "greater_affixes": [
           "Damage over Time Multiplier"
         ],
-        "temper": [
-          "Imbuement Potency"
-        ],
+        "temper": "Worldly Finesse: Damage Over Time",
         "masterwork": "Damage over Time Multiplier",
         "socket": "2x Grand Emerald"
       }
@@ -697,9 +675,8 @@
               "Ranks to Poison Imbuement",
               "Maximum Life"
             ],
-            "temper": [
-              "Maximum Life"
-            ]
+            "temper": "Worldly Endurance: Maximum Life",
+            "masterwork": "Ranks to Poison Imbuement"
           },
           {
             "slot": "Chest",
@@ -715,9 +692,7 @@
             "greater_affixes": [
               "Dexterity"
             ],
-            "temper": [
-              "Maximum Life"
-            ],
+            "temper": "Worldly Endurance: Maximum Life",
             "masterwork": "Dexterity",
             "socket": "Zan + Que (midgame)"
           },
@@ -730,9 +705,8 @@
               "Vulnerable Damage Multiplier",
               "Damage over Time Multiplier"
             ],
-            "temper": [
-              "Imbuement Potency"
-            ]
+            "temper": "Skillful Finesse: Imbuement Potency",
+            "masterwork": "Vulnerable Damage Multiplier"
           },
           {
             "slot": "Pants",
@@ -745,9 +719,8 @@
               "Armor",
               "Resistance to All Elements"
             ],
-            "temper": [
-              "Maximum Life"
-            ]
+            "temper": "Worldly Endurance: Maximum Life",
+            "masterwork": "Maximum Life"
           },
           {
             "slot": "Boots",
@@ -760,9 +733,8 @@
               "Movement Speed",
               "Resistance to All Elements"
             ],
-            "temper": [
-              "Movement Speed"
-            ]
+            "temper": "Natural Motion: Movement Speed",
+            "masterwork": "Movement Speed"
           },
           {
             "slot": "Amulet",
@@ -775,9 +747,8 @@
               "Ranks to All Skills",
               "Dexterity"
             ],
-            "temper": [
-              "Imbuement Potency"
-            ]
+            "temper": "Skillful Finesse: Imbuement Potency",
+            "masterwork": "Vulnerable Damage Multiplier"
           },
           {
             "slot": "Ring 1",
@@ -793,9 +764,7 @@
             "greater_affixes": [
               "Vulnerable Damage Multiplier"
             ],
-            "temper": [
-              "Imbuement Potency"
-            ],
+            "temper": "Skillful Finesse: Imbuement Potency",
             "masterwork": "Vulnerable Damage Multiplier",
             "socket": "Grand Emerald"
           },
@@ -813,9 +782,7 @@
             "greater_affixes": [
               "Vulnerable Damage Multiplier"
             ],
-            "temper": [
-              "Imbuement Potency"
-            ],
+            "temper": "Worldly Finesse: Damage Over Time",
             "masterwork": "Vulnerable Damage Multiplier",
             "socket": "Grand Diamond"
           },
@@ -831,9 +798,7 @@
             "greater_affixes": [
               "Damage over Time Multiplier"
             ],
-            "temper": [
-              "Damage over Time"
-            ],
+            "temper": "Agile Augments: Chance for Flurry to Hit Twice",
             "masterwork": "Damage over Time Multiplier",
             "socket": "Grand Emerald"
           },
@@ -846,9 +811,8 @@
               "Damage over Time Multiplier",
               "Dexterity"
             ],
-            "temper": [
-              "Damage over Time"
-            ]
+            "temper": "Elemental Surge — Night: Lucky Hit: Chance to Deal Poison Damage",
+            "masterwork": "Damage over Time Multiplier"
           },
           {
             "slot": "Ranged",
@@ -864,9 +828,7 @@
             "greater_affixes": [
               "Damage over Time Multiplier"
             ],
-            "temper": [
-              "Imbuement Potency"
-            ],
+            "temper": "Worldly Finesse: Damage Over Time",
             "masterwork": "Damage over Time Multiplier",
             "socket": "2x Grand Emerald"
           }
@@ -891,9 +853,7 @@
             "greater_affixes": [
               "Ranks to Poison Imbuement"
             ],
-            "temper": [
-              "Maximum Life"
-            ],
+            "temper": "Worldly Endurance: Maximum Life",
             "masterwork": "Ranks to Poison Imbuement",
             "socket": "2x Grand Emerald"
           },
@@ -911,9 +871,7 @@
             "greater_affixes": [
               "Dexterity"
             ],
-            "temper": [
-              "Maximum Life"
-            ],
+            "temper": "Worldly Endurance: Maximum Life",
             "masterwork": "Dexterity",
             "socket": "Zan + Que (midgame)"
           },
@@ -929,9 +887,7 @@
             "greater_affixes": [
               "Vulnerable Damage Multiplier"
             ],
-            "temper": [
-              "Imbuement Potency"
-            ],
+            "temper": "Skillful Finesse: Imbuement Potency",
             "masterwork": "Vulnerable Damage Multiplier"
           },
           {
@@ -948,9 +904,7 @@
             "greater_affixes": [
               "Maximum Life"
             ],
-            "temper": [
-              "Maximum Life"
-            ],
+            "temper": "Worldly Endurance: Maximum Life",
             "masterwork": "Maximum Life",
             "socket": "Poc + Mot (midgame)"
           },
@@ -968,9 +922,7 @@
             "greater_affixes": [
               "Dexterity"
             ],
-            "temper": [
-              "Movement Speed"
-            ],
+            "temper": "Natural Motion: Movement Speed",
             "masterwork": "Dexterity"
           },
           {
@@ -987,9 +939,7 @@
             "greater_affixes": [
               "Vulnerable Damage Multiplier"
             ],
-            "temper": [
-              "Imbuement Potency"
-            ],
+            "temper": "Skillful Finesse: Imbuement Potency",
             "masterwork": "Vulnerable Damage Multiplier",
             "socket": "Grand Ruby"
           },
@@ -1007,9 +957,7 @@
             "greater_affixes": [
               "Vulnerable Damage Multiplier"
             ],
-            "temper": [
-              "Imbuement Potency"
-            ],
+            "temper": "Skillful Finesse: Imbuement Potency",
             "masterwork": "Vulnerable Damage Multiplier",
             "socket": "Grand Emerald"
           },
@@ -1027,9 +975,7 @@
             "greater_affixes": [
               "Vulnerable Damage Multiplier"
             ],
-            "temper": [
-              "Imbuement Potency"
-            ],
+            "temper": "Worldly Finesse: Damage Over Time",
             "masterwork": "Vulnerable Damage Multiplier",
             "socket": "Grand Diamond"
           },
@@ -1045,9 +991,7 @@
             "greater_affixes": [
               "Damage over Time Multiplier"
             ],
-            "temper": [
-              "Damage over Time"
-            ],
+            "temper": "Agile Augments: Chance for Flurry to Hit Twice",
             "masterwork": "Damage over Time Multiplier",
             "socket": "Grand Emerald"
           },
@@ -1063,9 +1007,7 @@
             "greater_affixes": [
               "Damage over Time Multiplier"
             ],
-            "temper": [
-              "Damage over Time"
-            ],
+            "temper": "Elemental Surge — Night: Lucky Hit: Chance to Deal Poison Damage",
             "masterwork": "Damage over Time Multiplier",
             "socket": "Grand Emerald"
           },
@@ -1083,9 +1025,7 @@
             "greater_affixes": [
               "Damage over Time Multiplier"
             ],
-            "temper": [
-              "Imbuement Potency"
-            ],
+            "temper": "Worldly Finesse: Damage Over Time",
             "masterwork": "Damage over Time Multiplier",
             "socket": "2x Grand Emerald"
           }
@@ -1164,27 +1104,37 @@
     ],
     "tempering": [
       {
-        "slot": "Armor",
-        "manual": "Defensive",
+        "slot": "Helm / Chest / Pants",
+        "manual": "Worldly Endurance",
         "affix": "Maximum Life"
       },
       {
-        "slot": "Gloves, jewelry, crossbow",
-        "manual": "Utility",
+        "slot": "Gloves / Amulet / Ring 1",
+        "manual": "Skillful Finesse",
         "affix": "Imbuement Potency"
       },
       {
-        "slot": "Weapons",
-        "manual": "Offensive",
-        "affix": "Damage over Time"
+        "slot": "Boots",
+        "manual": "Natural Motion",
+        "affix": "Movement Speed"
       },
       {
-        "slot": "Boots",
-        "manual": "Mobility",
-        "affix": "Movement Speed"
+        "slot": "Ring 2 / Ranged",
+        "manual": "Worldly Finesse",
+        "affix": "Damage Over Time"
+      },
+      {
+        "slot": "Main Hand",
+        "manual": "Agile Augments",
+        "affix": "Chance for Flurry to Hit Twice"
+      },
+      {
+        "slot": "Off-Hand",
+        "manual": "Elemental Surge — Night",
+        "affix": "Lucky Hit: Chance to Deal Poison Damage"
       }
     ],
-    "masterworking": "Crit the Vulnerable Damage Multiplier on gloves and jewelry, Damage over Time Multiplier on all three weapons, Ranks to Poison Imbuement on the helm, Dexterity on chest and boots, Maximum Life on pants.",
+    "masterworking": "Masterwork each piece to Quality 25, then reroll its Capstone (+50% to one affix) until it lands on the target: Helm: Ranks to Poison Imbuement; Chest: Dexterity; Gloves: Vulnerable Damage Multiplier; Pants: Maximum Life; Boots: Dexterity; Amulet: Vulnerable Damage Multiplier; Ring 1: Vulnerable Damage Multiplier; Ring 2: Vulnerable Damage Multiplier; Main Hand: Damage over Time Multiplier; Off-Hand: Damage over Time Multiplier; Ranged: Damage over Time Multiplier.",
     "gems": [
       {
         "slot": "Helm / weapons / Ring 1",

@@ -483,7 +483,9 @@
           "Critical Strike Chance",
           "Attack Speed",
           "Critical Strike Damage"
-        ]
+        ],
+        "temper": "Worldly Finesse: Vulnerable Damage",
+        "masterwork": "Vulnerable Damage"
       },
       {
         "slot": "Weapon (2H)",
@@ -495,7 +497,9 @@
           "Critical Strike Chance",
           "Attack Speed",
           "Critical Strike Damage"
-        ]
+        ],
+        "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable",
+        "masterwork": "Vulnerable Damage"
       },
       {
         "slot": "Helm",
@@ -507,7 +511,9 @@
           "Critical Strike Chance",
           "Attack Speed",
           "Critical Strike Damage"
-        ]
+        ],
+        "temper": "Worldly Endurance: Maximum Life",
+        "masterwork": "Maximum Life"
       },
       {
         "slot": "Ring",
@@ -519,7 +525,9 @@
           "Critical Strike Chance",
           "Attack Speed",
           "Critical Strike Damage"
-        ]
+        ],
+        "temper": "Worldly Finesse: Critical Strike Damage",
+        "masterwork": "Vulnerable Damage"
       },
       {
         "slot": "Amulet",
@@ -531,7 +539,9 @@
           "Critical Strike Chance",
           "Attack Speed",
           "Critical Strike Damage"
-        ]
+        ],
+        "temper": "Berserking Finesse: Damage While Berserking",
+        "masterwork": "Vulnerable Damage"
       },
       {
         "slot": "Chest",
@@ -543,7 +553,9 @@
           "Critical Strike Chance",
           "Attack Speed",
           "Critical Strike Damage"
-        ]
+        ],
+        "temper": "Worldly Endurance: Maximum Life",
+        "masterwork": "Maximum Life"
       },
       {
         "slot": "Pants",
@@ -555,7 +567,9 @@
           "Critical Strike Chance",
           "Attack Speed",
           "Critical Strike Damage"
-        ]
+        ],
+        "temper": "Worldly Endurance: Maximum Life",
+        "masterwork": "Maximum Life"
       },
       {
         "slot": "Boots",
@@ -567,7 +581,9 @@
           "Critical Strike Chance",
           "Attack Speed",
           "Critical Strike Damage"
-        ]
+        ],
+        "temper": "Natural Motion: Movement Speed",
+        "masterwork": "Movement Speed"
       },
       {
         "slot": "Weapon",
@@ -579,7 +595,9 @@
           "Critical Strike Chance",
           "Attack Speed",
           "Critical Strike Damage"
-        ]
+        ],
+        "temper": "Core Augments — Barbarian: Chance for Whirlwind to Deal Double Damage",
+        "masterwork": "Vulnerable Damage"
       },
       {
         "slot": "Weapon",
@@ -591,7 +609,9 @@
           "Critical Strike Chance",
           "Attack Speed",
           "Critical Strike Damage"
-        ]
+        ],
+        "temper": "Core Augments — Barbarian: Chance for Whirlwind to Deal Double Damage",
+        "masterwork": "Vulnerable Damage"
       }
     ],
     "aspects": [
@@ -683,10 +703,8 @@
               "Attack Speed",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Chance"
-            ]
+            "temper": "Worldly Finesse: Vulnerable Damage",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Helm",
@@ -699,9 +717,8 @@
               "Attack Speed",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Defensive: Maximum Life"
-            ]
+            "temper": "Worldly Endurance: Maximum Life",
+            "masterwork": "Maximum Life"
           },
           {
             "slot": "Chest",
@@ -714,9 +731,8 @@
               "Attack Speed",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Defensive: Maximum Life"
-            ]
+            "temper": "Worldly Endurance: Maximum Life",
+            "masterwork": "Maximum Life"
           },
           {
             "slot": "Pants",
@@ -729,9 +745,8 @@
               "Attack Speed",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Defensive: Maximum Life"
-            ]
+            "temper": "Worldly Endurance: Maximum Life",
+            "masterwork": "Maximum Life"
           },
           {
             "slot": "Boots",
@@ -743,9 +758,8 @@
               "Attack Speed",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Mobility: Movement Speed"
-            ]
+            "temper": "Natural Motion: Movement Speed",
+            "masterwork": "Movement Speed"
           },
           {
             "slot": "Amulet",
@@ -757,10 +771,8 @@
               "Attack Speed",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Chance"
-            ]
+            "temper": "Berserking Finesse: Damage While Berserking",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Ring",
@@ -772,10 +784,8 @@
               "Attack Speed",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Chance"
-            ]
+            "temper": "Worldly Finesse: Critical Strike Damage",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Ring",
@@ -787,10 +797,8 @@
               "Attack Speed",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Chance"
-            ]
+            "temper": "Worldly Finesse: Critical Strike Damage",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Weapon",
@@ -802,10 +810,8 @@
               "Attack Speed",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Chance"
-            ]
+            "temper": "Core Augments — Barbarian: Chance for Whirlwind to Deal Double Damage",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Weapon",
@@ -817,10 +823,8 @@
               "Attack Speed",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Chance"
-            ]
+            "temper": "Core Augments — Barbarian: Chance for Whirlwind to Deal Double Damage",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Weapon (2H)",
@@ -832,10 +836,8 @@
               "Attack Speed",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Chance"
-            ]
+            "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Weapon (2H)",
@@ -847,10 +849,8 @@
               "Attack Speed",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Chance"
-            ]
+            "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable",
+            "masterwork": "Vulnerable Damage"
           }
         ]
       },
@@ -873,10 +873,8 @@
               "Attack Speed",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Chance"
-            ]
+            "temper": "Worldly Finesse: Vulnerable Damage",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Helm",
@@ -889,9 +887,8 @@
               "Attack Speed",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Defensive: Maximum Life"
-            ]
+            "temper": "Worldly Endurance: Maximum Life",
+            "masterwork": "Maximum Life"
           },
           {
             "slot": "Ring",
@@ -904,10 +901,8 @@
               "Attack Speed",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Chance"
-            ]
+            "temper": "Worldly Finesse: Critical Strike Damage",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Ring",
@@ -920,10 +915,8 @@
               "Attack Speed",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Chance"
-            ]
+            "temper": "Worldly Finesse: Critical Strike Damage",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Amulet",
@@ -936,10 +929,8 @@
               "Attack Speed",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Chance"
-            ]
+            "temper": "Berserking Finesse: Damage While Berserking",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Chest",
@@ -952,9 +943,8 @@
               "Attack Speed",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Defensive: Maximum Life"
-            ]
+            "temper": "Worldly Endurance: Maximum Life",
+            "masterwork": "Maximum Life"
           },
           {
             "slot": "Pants",
@@ -967,9 +957,8 @@
               "Attack Speed",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Defensive: Maximum Life"
-            ]
+            "temper": "Worldly Endurance: Maximum Life",
+            "masterwork": "Maximum Life"
           },
           {
             "slot": "Boots",
@@ -982,9 +971,8 @@
               "Attack Speed",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Mobility: Movement Speed"
-            ]
+            "temper": "Natural Motion: Movement Speed",
+            "masterwork": "Movement Speed"
           },
           {
             "slot": "Weapon",
@@ -997,10 +985,8 @@
               "Attack Speed",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Chance"
-            ]
+            "temper": "Core Augments — Barbarian: Chance for Whirlwind to Deal Double Damage",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Weapon",
@@ -1013,10 +999,8 @@
               "Attack Speed",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Chance"
-            ]
+            "temper": "Core Augments — Barbarian: Chance for Whirlwind to Deal Double Damage",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Weapon (2H)",
@@ -1029,10 +1013,8 @@
               "Attack Speed",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Chance"
-            ]
+            "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Weapon (2H)",
@@ -1045,10 +1027,8 @@
               "Attack Speed",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Chance"
-            ]
+            "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable",
+            "masterwork": "Vulnerable Damage"
           }
         ]
       },
@@ -1113,37 +1093,42 @@
     ],
     "tempering": [
       {
-        "slot": "Weapon / Gloves / Rings",
-        "manual": "Damage Generic LuckHit Vulnerable",
-        "affix": "Damage Generic LuckHit Vulnerable"
+        "slot": "Gloves",
+        "manual": "Worldly Finesse",
+        "affix": "Vulnerable Damage"
       },
       {
-        "slot": "Weapon / Gloves / Rings",
-        "manual": "Damage Generic LuckHit Vulnerable BarbRogue",
-        "affix": "Damage Generic LuckHit Vulnerable BarbRogue"
+        "slot": "Weapon (2H)",
+        "manual": "Worldly Destruction",
+        "affix": "Lucky Hit: Chance to Make Enemies Vulnerable"
       },
       {
-        "slot": "Weapon / Gloves / Rings",
-        "manual": "Damage Generic to Vulnerable",
-        "affix": "Damage Generic to Vulnerable"
+        "slot": "Helm / Chest / Pants",
+        "manual": "Worldly Endurance",
+        "affix": "Maximum Life"
       },
       {
-        "slot": "Weapon / Gloves / Rings",
-        "manual": "Generic CritChance",
-        "affix": "Generic CritChance"
+        "slot": "Ring",
+        "manual": "Worldly Finesse",
+        "affix": "Critical Strike Damage"
       },
       {
-        "slot": "Weapon / Gloves / Rings",
-        "manual": "Generic CritChance BarbRogue",
-        "affix": "Generic CritChance BarbRogue"
+        "slot": "Amulet",
+        "manual": "Berserking Finesse",
+        "affix": "Damage While Berserking"
       },
       {
-        "slot": "Weapon / Gloves / Rings",
-        "manual": "Damage BarbRogue WithDualWield",
-        "affix": "Damage BarbRogue WithDualWield"
+        "slot": "Boots",
+        "manual": "Natural Motion",
+        "affix": "Movement Speed"
+      },
+      {
+        "slot": "Weapon",
+        "manual": "Core Augments — Barbarian",
+        "affix": "Chance for Whirlwind to Deal Double Damage"
       }
     ],
-    "masterworking": "Crit the affix at the top of Stat Priority on each piece first; the model ranks them by marginal gain."
+    "masterworking": "Masterwork each piece to Quality 25, then reroll its Capstone (+50% to one affix) until it lands on the target: Gloves: Vulnerable Damage; Weapon (2H): Vulnerable Damage; Helm: Maximum Life; Ring: Vulnerable Damage; Amulet: Vulnerable Damage; Chest: Maximum Life; Pants: Maximum Life; Boots: Movement Speed; Weapon: Vulnerable Damage; Weapon: Vulnerable Damage."
   },
   "seasonal": {
     "system_name": "Tyrael's Boons (seasonal War Plans tree), Horadric Items",

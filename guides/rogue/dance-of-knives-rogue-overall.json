@@ -397,7 +397,9 @@
           "Critical Strike Damage",
           "Critical Strike Chance",
           "Maximum Life"
-        ]
+        ],
+        "temper": "Cutthroat Finesse: Cutthroat Critical Strike Chance",
+        "masterwork": "Vulnerable Damage"
       },
       {
         "slot": "Weapon",
@@ -409,7 +411,9 @@
           "Critical Strike Damage",
           "Critical Strike Chance",
           "Maximum Life"
-        ]
+        ],
+        "temper": "Agile Augments: Dance of Knives Fires Additional Projectiles",
+        "masterwork": "Vulnerable Damage"
       },
       {
         "slot": "Weapon",
@@ -421,7 +425,9 @@
           "Critical Strike Damage",
           "Critical Strike Chance",
           "Maximum Life"
-        ]
+        ],
+        "temper": "Agile Augments: Dance of Knives Fires Additional Projectiles",
+        "masterwork": "Vulnerable Damage"
       },
       {
         "slot": "Helm",
@@ -433,7 +439,9 @@
           "Critical Strike Damage",
           "Critical Strike Chance",
           "Maximum Life"
-        ]
+        ],
+        "temper": "Worldly Endurance: Maximum Life",
+        "masterwork": "Maximum Life"
       },
       {
         "slot": "Ring",
@@ -445,7 +453,9 @@
           "Critical Strike Damage",
           "Critical Strike Chance",
           "Maximum Life"
-        ]
+        ],
+        "temper": "Worldly Finesse: Critical Strike Damage",
+        "masterwork": "Vulnerable Damage"
       },
       {
         "slot": "Chest",
@@ -457,7 +467,9 @@
           "Critical Strike Damage",
           "Critical Strike Chance",
           "Maximum Life"
-        ]
+        ],
+        "temper": "Worldly Endurance: Maximum Life",
+        "masterwork": "Maximum Life"
       },
       {
         "slot": "Pants",
@@ -469,7 +481,9 @@
           "Critical Strike Damage",
           "Critical Strike Chance",
           "Maximum Life"
-        ]
+        ],
+        "temper": "Worldly Endurance: Maximum Life",
+        "masterwork": "Maximum Life"
       },
       {
         "slot": "Boots",
@@ -481,7 +495,9 @@
           "Critical Strike Damage",
           "Critical Strike Chance",
           "Maximum Life"
-        ]
+        ],
+        "temper": "Natural Motion: Movement Speed",
+        "masterwork": "Movement Speed"
       },
       {
         "slot": "Amulet",
@@ -493,7 +509,9 @@
           "Critical Strike Damage",
           "Critical Strike Chance",
           "Maximum Life"
-        ]
+        ],
+        "temper": "Worldly Finesse: Vulnerable Damage",
+        "masterwork": "Vulnerable Damage"
       },
       {
         "slot": "Weapon (2H)",
@@ -505,7 +523,9 @@
           "Critical Strike Damage",
           "Critical Strike Chance",
           "Maximum Life"
-        ]
+        ],
+        "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable",
+        "masterwork": "Vulnerable Damage"
       }
     ],
     "aspects": [
@@ -592,10 +612,8 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Damage"
-            ]
+            "temper": "Cutthroat Finesse: Cutthroat Critical Strike Chance",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Helm",
@@ -608,9 +626,8 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": [
-              "Defensive: Maximum Life"
-            ]
+            "temper": "Worldly Endurance: Maximum Life",
+            "masterwork": "Maximum Life"
           },
           {
             "slot": "Chest",
@@ -623,9 +640,8 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": [
-              "Defensive: Maximum Life"
-            ]
+            "temper": "Worldly Endurance: Maximum Life",
+            "masterwork": "Maximum Life"
           },
           {
             "slot": "Pants",
@@ -638,9 +654,8 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": [
-              "Defensive: Maximum Life"
-            ]
+            "temper": "Worldly Endurance: Maximum Life",
+            "masterwork": "Maximum Life"
           },
           {
             "slot": "Boots",
@@ -652,9 +667,8 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": [
-              "Mobility: Movement Speed"
-            ]
+            "temper": "Natural Motion: Movement Speed",
+            "masterwork": "Movement Speed"
           },
           {
             "slot": "Amulet",
@@ -666,10 +680,8 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Damage"
-            ]
+            "temper": "Worldly Finesse: Vulnerable Damage",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Ring",
@@ -681,10 +693,8 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Damage"
-            ]
+            "temper": "Worldly Finesse: Critical Strike Damage",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Ring",
@@ -696,10 +706,8 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Damage"
-            ]
+            "temper": "Worldly Finesse: Critical Strike Damage",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Weapon",
@@ -711,10 +719,8 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Damage"
-            ]
+            "temper": "Agile Augments: Dance of Knives Fires Additional Projectiles",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Weapon",
@@ -726,10 +732,8 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Damage"
-            ]
+            "temper": "Agile Augments: Dance of Knives Fires Additional Projectiles",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Weapon (2H)",
@@ -741,10 +745,8 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Damage"
-            ]
+            "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable",
+            "masterwork": "Vulnerable Damage"
           }
         ]
       },
@@ -767,10 +769,8 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Damage"
-            ]
+            "temper": "Cutthroat Finesse: Cutthroat Critical Strike Chance",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Weapon",
@@ -783,10 +783,8 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Damage"
-            ]
+            "temper": "Agile Augments: Dance of Knives Fires Additional Projectiles",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Weapon (2H)",
@@ -799,10 +797,8 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Damage"
-            ]
+            "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Weapon",
@@ -815,10 +811,8 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Damage"
-            ]
+            "temper": "Agile Augments: Dance of Knives Fires Additional Projectiles",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Ring",
@@ -831,10 +825,8 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Damage"
-            ]
+            "temper": "Worldly Finesse: Critical Strike Damage",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Helm",
@@ -847,9 +839,8 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": [
-              "Defensive: Maximum Life"
-            ]
+            "temper": "Worldly Endurance: Maximum Life",
+            "masterwork": "Maximum Life"
           },
           {
             "slot": "Chest",
@@ -862,9 +853,8 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": [
-              "Defensive: Maximum Life"
-            ]
+            "temper": "Worldly Endurance: Maximum Life",
+            "masterwork": "Maximum Life"
           },
           {
             "slot": "Pants",
@@ -877,9 +867,8 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": [
-              "Defensive: Maximum Life"
-            ]
+            "temper": "Worldly Endurance: Maximum Life",
+            "masterwork": "Maximum Life"
           },
           {
             "slot": "Boots",
@@ -892,9 +881,8 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": [
-              "Mobility: Movement Speed"
-            ]
+            "temper": "Natural Motion: Movement Speed",
+            "masterwork": "Movement Speed"
           },
           {
             "slot": "Amulet",
@@ -907,10 +895,8 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Damage"
-            ]
+            "temper": "Worldly Finesse: Vulnerable Damage",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Ring",
@@ -923,10 +909,8 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Damage"
-            ]
+            "temper": "Worldly Finesse: Critical Strike Damage",
+            "masterwork": "Vulnerable Damage"
           }
         ]
       },
@@ -987,37 +971,42 @@
     ],
     "tempering": [
       {
-        "slot": "Weapon / Gloves / Rings",
-        "manual": "Damage Generic LuckHit Vulnerable",
-        "affix": "Damage Generic LuckHit Vulnerable"
+        "slot": "Gloves",
+        "manual": "Cutthroat Finesse",
+        "affix": "Cutthroat Critical Strike Chance"
       },
       {
-        "slot": "Weapon / Gloves / Rings",
-        "manual": "Damage Generic LuckHit Vulnerable BarbRogue",
-        "affix": "Damage Generic LuckHit Vulnerable BarbRogue"
+        "slot": "Weapon",
+        "manual": "Agile Augments",
+        "affix": "Dance of Knives Fires Additional Projectiles"
       },
       {
-        "slot": "Weapon / Gloves / Rings",
-        "manual": "Damage Generic to Vulnerable",
-        "affix": "Damage Generic to Vulnerable"
+        "slot": "Helm / Chest / Pants",
+        "manual": "Worldly Endurance",
+        "affix": "Maximum Life"
       },
       {
-        "slot": "Weapon / Gloves / Rings",
-        "manual": "CritDamage Generic All",
-        "affix": "CritDamage Generic All"
+        "slot": "Ring",
+        "manual": "Worldly Finesse",
+        "affix": "Critical Strike Damage"
       },
       {
-        "slot": "Weapon / Gloves / Rings",
-        "manual": "CritDamage Rogue Tag Cutthroat",
-        "affix": "CritDamage Rogue Tag Cutthroat"
+        "slot": "Boots",
+        "manual": "Natural Motion",
+        "affix": "Movement Speed"
       },
       {
-        "slot": "Weapon / Gloves / Rings",
-        "manual": "Damage BarbRogue WithDualWield",
-        "affix": "Damage BarbRogue WithDualWield"
+        "slot": "Amulet",
+        "manual": "Worldly Finesse",
+        "affix": "Vulnerable Damage"
+      },
+      {
+        "slot": "Weapon (2H)",
+        "manual": "Worldly Destruction",
+        "affix": "Lucky Hit: Chance to Make Enemies Vulnerable"
       }
     ],
-    "masterworking": "Crit the affix at the top of Stat Priority on each piece first; the model ranks them by marginal gain."
+    "masterworking": "Masterwork each piece to Quality 25, then reroll its Capstone (+50% to one affix) until it lands on the target: Gloves: Vulnerable Damage; Weapon: Vulnerable Damage; Weapon: Vulnerable Damage; Helm: Maximum Life; Ring: Vulnerable Damage; Chest: Maximum Life; Pants: Maximum Life; Boots: Movement Speed; Amulet: Vulnerable Damage; Weapon (2H): Vulnerable Damage."
   },
   "seasonal": {
     "system_name": "Season of Tyrael's Gambit",

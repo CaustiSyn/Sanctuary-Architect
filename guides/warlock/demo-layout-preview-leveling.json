@@ -215,7 +215,8 @@
         "affixes": [
           "Ranks of Core Skill",
           "Cooldown Reduction"
-        ]
+        ],
+        "temper": "Worldly Stability: Cooldown Reduction"
       },
       {
         "slot": "Weapon",
@@ -224,7 +225,8 @@
         "affixes": [
           "Core Skill Damage",
           "Vulnerable Damage"
-        ]
+        ],
+        "temper": "Worldly Destruction: Critical Strike Chance"
       }
     ],
     "stages": [
@@ -241,9 +243,7 @@
             "affixes": [
               "Cooldown Reduction"
             ],
-            "temper": [
-              "Utility: Cooldown"
-            ]
+            "temper": "Worldly Stability: Cooldown Reduction"
           },
           {
             "slot": "Weapon",
@@ -251,7 +251,8 @@
             "rarity": "Rare",
             "affixes": [
               "Core Skill Damage"
-            ]
+            ],
+            "temper": "Worldly Destruction: Critical Strike Chance"
           }
         ],
         "grade": "B"
@@ -272,12 +273,16 @@
           {
             "slot": "Amulet",
             "item": "Example Unique",
-            "rarity": "Unique"
+            "rarity": "Unique",
+            "temper": "Worldly Stability: Cooldown Reduction",
+            "masterwork": "Cooldown Reduction"
           },
           {
             "slot": "Weapon",
             "item": "Example Legendary Weapon",
-            "rarity": "Legendary"
+            "rarity": "Legendary",
+            "temper": "Worldly Destruction: Critical Strike Chance",
+            "masterwork": "Critical Strike Chance"
           }
         ],
         "grade": "B"
@@ -341,5 +346,20 @@
   ],
   "confidence_notes": [
     "Demo guide. Delete it once real guides exist."
-  ]
+  ],
+  "stats": {
+    "tempering": [
+      {
+        "slot": "Amulet",
+        "manual": "Worldly Stability",
+        "affix": "Cooldown Reduction"
+      },
+      {
+        "slot": "Weapon",
+        "manual": "Worldly Destruction",
+        "affix": "Critical Strike Chance"
+      }
+    ],
+    "masterworking": "Masterwork each piece to Quality 25, then reroll its Capstone (+50% to one affix) until it lands on the target: Amulet: Cooldown Reduction; Weapon: Critical Strike Chance."
+  }
 }

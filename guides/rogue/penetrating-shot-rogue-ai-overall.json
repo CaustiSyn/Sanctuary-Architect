@@ -512,9 +512,7 @@
         "greater_affixes": [
           "Cooldown Reduction"
         ],
-        "temper": [
-          "Utility: Cooldown Reduction"
-        ],
+        "temper": "Worldly Endurance: Maximum Life",
         "masterwork": "Cooldown Reduction",
         "socket": "Royal Diamond"
       },
@@ -532,9 +530,7 @@
         "greater_affixes": [
           "Maximum Life"
         ],
-        "temper": [
-          "Defensive: Maximum Life"
-        ],
+        "temper": "Worldly Endurance: Maximum Life",
         "masterwork": "Maximum Life",
         "socket": "Royal Diamond"
       },
@@ -552,9 +548,7 @@
         "greater_affixes": [
           "Critical Strike Chance"
         ],
-        "temper": [
-          "Offensive: Critical Strike Chance (Marksman)"
-        ],
+        "temper": "Marksman Finesse: Marksman Critical Strike Chance",
         "masterwork": "Critical Strike Chance"
       },
       {
@@ -571,9 +565,7 @@
         "greater_affixes": [
           "Maximum Life"
         ],
-        "temper": [
-          "Defensive: Maximum Life"
-        ],
+        "temper": "Worldly Endurance: Maximum Life",
         "masterwork": "Maximum Life",
         "socket": "Royal Diamond"
       },
@@ -591,9 +583,7 @@
         "greater_affixes": [
           "Movement Speed"
         ],
-        "temper": [
-          "Mobility: Movement Speed"
-        ],
+        "temper": "Natural Motion: Movement Speed",
         "masterwork": "Movement Speed"
       },
       {
@@ -610,9 +600,7 @@
         "greater_affixes": [
           "Ranks to Penetrating Shot"
         ],
-        "temper": [
-          "Offensive: Vulnerable Damage"
-        ],
+        "temper": "Worldly Finesse: Vulnerable Damage",
         "masterwork": "Ranks to Penetrating Shot",
         "socket": "Royal Skull"
       },
@@ -630,9 +618,7 @@
         "greater_affixes": [
           "Critical Strike Damage"
         ],
-        "temper": [
-          "Offensive: Vulnerable Damage"
-        ],
+        "temper": "Worldly Finesse: Critical Strike Damage",
         "masterwork": "Critical Strike Damage",
         "socket": "Royal Ruby"
       },
@@ -650,9 +636,7 @@
         "greater_affixes": [
           "Critical Strike Chance"
         ],
-        "temper": [
-          "Offensive: Critical Strike Damage"
-        ],
+        "temper": "Worldly Finesse: Critical Strike Damage",
         "masterwork": "Critical Strike Chance",
         "socket": "Royal Ruby"
       },
@@ -670,9 +654,7 @@
         "greater_affixes": [
           "Critical Strike Damage"
         ],
-        "temper": [
-          "Weapon: Vulnerable Damage (Lucky Hit)"
-        ],
+        "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable",
         "masterwork": "Critical Strike Damage",
         "socket": "Royal Emerald"
       },
@@ -690,9 +672,7 @@
         "greater_affixes": [
           "Vulnerable Damage"
         ],
-        "temper": [
-          "Weapon: Damage with Dual Wield"
-        ],
+        "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable",
         "masterwork": "Vulnerable Damage",
         "socket": "Royal Emerald"
       },
@@ -710,9 +690,7 @@
         "greater_affixes": [
           "Critical Strike Damage"
         ],
-        "temper": [
-          "Weapon: Critical Strike Damage (Marksman)"
-        ],
+        "temper": "Marksman Augments — Core: Penetrating Shot Fires Additional Projectiles",
         "masterwork": "Critical Strike Damage",
         "socket": "Royal Emerald"
       }
@@ -820,10 +798,8 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Damage"
-            ]
+            "temper": "Marksman Augments — Core: Penetrating Shot Fires Additional Projectiles",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Gloves",
@@ -836,10 +812,8 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Damage"
-            ]
+            "temper": "Marksman Finesse: Marksman Critical Strike Chance",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Weapon",
@@ -852,10 +826,8 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Damage"
-            ]
+            "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Helm",
@@ -868,9 +840,8 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": [
-              "Defensive: Maximum Life"
-            ]
+            "temper": "Worldly Endurance: Maximum Life",
+            "masterwork": "Maximum Life"
           },
           {
             "slot": "Chest",
@@ -882,9 +853,8 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": [
-              "Defensive: Maximum Life"
-            ]
+            "temper": "Worldly Endurance: Maximum Life",
+            "masterwork": "Maximum Life"
           },
           {
             "slot": "Pants",
@@ -896,9 +866,8 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": [
-              "Defensive: Maximum Life"
-            ]
+            "temper": "Worldly Endurance: Maximum Life",
+            "masterwork": "Maximum Life"
           },
           {
             "slot": "Boots",
@@ -910,9 +879,8 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": [
-              "Mobility: Movement Speed"
-            ]
+            "temper": "Natural Motion: Movement Speed",
+            "masterwork": "Movement Speed"
           },
           {
             "slot": "Amulet",
@@ -924,10 +892,8 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Damage"
-            ]
+            "temper": "Worldly Finesse: Vulnerable Damage",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Ring",
@@ -939,10 +905,8 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Damage"
-            ]
+            "temper": "Worldly Finesse: Critical Strike Damage",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Ring",
@@ -954,10 +918,8 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Damage"
-            ]
+            "temper": "Worldly Finesse: Critical Strike Damage",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Weapon",
@@ -969,10 +931,8 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Damage"
-            ]
+            "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable",
+            "masterwork": "Vulnerable Damage"
           }
         ]
       },
@@ -995,10 +955,8 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Damage"
-            ]
+            "temper": "Marksman Augments — Core: Penetrating Shot Fires Additional Projectiles",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Gloves",
@@ -1011,10 +969,8 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Damage"
-            ]
+            "temper": "Marksman Finesse: Marksman Critical Strike Chance",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Weapon",
@@ -1027,10 +983,8 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Damage"
-            ]
+            "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Weapon",
@@ -1043,10 +997,8 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Damage"
-            ]
+            "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Ring",
@@ -1059,10 +1011,8 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Damage"
-            ]
+            "temper": "Worldly Finesse: Critical Strike Damage",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Helm",
@@ -1075,9 +1025,8 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": [
-              "Defensive: Maximum Life"
-            ]
+            "temper": "Worldly Endurance: Maximum Life",
+            "masterwork": "Maximum Life"
           },
           {
             "slot": "Chest",
@@ -1090,9 +1039,8 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": [
-              "Defensive: Maximum Life"
-            ]
+            "temper": "Worldly Endurance: Maximum Life",
+            "masterwork": "Maximum Life"
           },
           {
             "slot": "Pants",
@@ -1105,9 +1053,8 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": [
-              "Defensive: Maximum Life"
-            ]
+            "temper": "Worldly Endurance: Maximum Life",
+            "masterwork": "Maximum Life"
           },
           {
             "slot": "Boots",
@@ -1120,9 +1067,8 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": [
-              "Mobility: Movement Speed"
-            ]
+            "temper": "Natural Motion: Movement Speed",
+            "masterwork": "Movement Speed"
           },
           {
             "slot": "Amulet",
@@ -1135,10 +1081,8 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Damage"
-            ]
+            "temper": "Worldly Finesse: Vulnerable Damage",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Ring",
@@ -1151,10 +1095,8 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Damage"
-            ]
+            "temper": "Worldly Finesse: Critical Strike Damage",
+            "masterwork": "Vulnerable Damage"
           }
         ]
       },
@@ -1219,37 +1161,42 @@
     ],
     "tempering": [
       {
-        "slot": "Weapons",
-        "manual": "Weapon: Vulnerable Damage on Lucky Hit",
-        "affix": "Lucky Hit: chance to make enemies Vulnerable / damage to Vulnerable"
-      },
-      {
-        "slot": "Ranged",
-        "manual": "Weapon: Marksman Critical Strike Damage",
-        "affix": "Critical Strike Damage with Marksman Skills"
-      },
-      {
-        "slot": "Gloves",
-        "manual": "Offensive: Marksman Critical Strike Chance",
-        "affix": "Critical Strike Chance with Marksman Skills"
-      },
-      {
-        "slot": "Rings / Amulet",
-        "manual": "Offensive: Vulnerable / Critical Strike Damage",
-        "affix": "Damage to Vulnerable Enemies; Critical Strike Damage"
-      },
-      {
-        "slot": "Armor",
-        "manual": "Defensive: Maximum Life",
+        "slot": "Helm / Chest / Pants",
+        "manual": "Worldly Endurance",
         "affix": "Maximum Life"
       },
       {
+        "slot": "Gloves",
+        "manual": "Marksman Finesse",
+        "affix": "Marksman Critical Strike Chance"
+      },
+      {
         "slot": "Boots",
-        "manual": "Mobility: Movement Speed",
+        "manual": "Natural Motion",
         "affix": "Movement Speed"
+      },
+      {
+        "slot": "Amulet",
+        "manual": "Worldly Finesse",
+        "affix": "Vulnerable Damage"
+      },
+      {
+        "slot": "Ring 1 / Ring 2",
+        "manual": "Worldly Finesse",
+        "affix": "Critical Strike Damage"
+      },
+      {
+        "slot": "Weapon 1 (melee) / Weapon 2 (melee)",
+        "manual": "Worldly Destruction",
+        "affix": "Lucky Hit: Chance to Make Enemies Vulnerable"
+      },
+      {
+        "slot": "Ranged",
+        "manual": "Marksman Augments — Core",
+        "affix": "Penetrating Shot Fires Additional Projectiles"
       }
     ],
-    "masterworking": "Crit Critical Strike Damage on the bow and melee weapons, Ranks to Penetrating Shot on the amulet, Critical Strike Chance on gloves, Maximum Life on armor.",
+    "masterworking": "Masterwork each piece to Quality 25, then reroll its Capstone (+50% to one affix) until it lands on the target: Helm: Cooldown Reduction; Chest: Maximum Life; Gloves: Critical Strike Chance; Pants: Maximum Life; Boots: Movement Speed; Amulet: Ranks to Penetrating Shot; Ring 1: Critical Strike Damage; Ring 2: Critical Strike Chance; Weapon 1 (melee): Critical Strike Damage; Weapon 2 (melee): Vulnerable Damage; Ranged: Critical Strike Damage.",
     "breakpoints": [
       {
         "stat": "Resistances",

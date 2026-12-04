@@ -18,10 +18,19 @@ cd d4data && git sparse-checkout set --no-cone /buildVersion.txt \
   '/json/base/meta/Power/Rogue_*' '/json/base/meta/Power/Sorcerer_*' '/json/base/meta/Power/Spiritborn_*' \
   '/json/base/meta/Power/Paladin_*' '/json/base/meta/Power/Warlock_*' '/json/base/meta/Power/ParagonGlyph_*' \
   '/json/enUS_Text/meta/StringList/Power_*' '/json/enUS_Text/meta/StringList/Affix_*' \
-  '/json/enUS_Text/meta/StringList/Item_*' '/json/enUS_Text/meta/StringList/ParagonGlyph*'
+  '/json/enUS_Text/meta/StringList/Item_*' '/json/enUS_Text/meta/StringList/ParagonGlyph*' \
+  '/json/base/meta/Recipe/Tempering_*' '/json/enUS_Text/meta/StringList/Recipe_Tempering_*' \
+  '/json/enUS_Text/meta/StringList/AttributeDescriptions.stl.json'
 python tools/gamedata_from_d4data.py /path/to/d4data --season <N>
 python -m unittest discover -s tests
 ```
+
+**Tempering.** `tempering.json` lists every temper manual per class (in-game name, category,
+the slots its description allows, its affixes), read from `Recipe/Tempering_*` and the affixes they
+grant. Refresh it alone with `python tools/gamedata_from_d4data.py /path/to/d4data --tempering-only`
+after adding `'/json/base/meta/Recipe/Tempering_*' '/json/enUS_Text/meta/StringList/Recipe_Tempering_*'
+'/json/enUS_Text/meta/StringList/Item_Tempering_*' '/json/enUS_Text/meta/StringList/AttributeDescriptions.stl.json'`
+to the sparse checkout. `skill/scripts/tempering.py` uses it to check every guide's per-slot tempers.
 
 **Equip rules.** Every unique carries `classes`, the classes that can equip it (the item's
 `fUsableByClass`, falling back to its ItemType's), and `generic.json` carries `weapon_types`

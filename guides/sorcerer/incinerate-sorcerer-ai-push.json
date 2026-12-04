@@ -445,7 +445,9 @@
           "Maximum Life",
           "Damage Reduction",
           "Critical Strike Damage"
-        ]
+        ],
+        "temper": "Pyromancy Augments — Fiery: Chance for Incinerate to Deal Double Damage",
+        "masterwork": "Vulnerable Damage"
       },
       {
         "slot": "Chest",
@@ -457,7 +459,9 @@
           "Maximum Life",
           "Damage Reduction",
           "Critical Strike Damage"
-        ]
+        ],
+        "temper": "Worldly Endurance: Maximum Life",
+        "masterwork": "Maximum Life"
       },
       {
         "slot": "Gloves",
@@ -469,7 +473,9 @@
           "Maximum Life",
           "Damage Reduction",
           "Critical Strike Damage"
-        ]
+        ],
+        "temper": "Worldly Finesse: Vulnerable Damage",
+        "masterwork": "Vulnerable Damage"
       },
       {
         "slot": "Helm",
@@ -481,7 +487,9 @@
           "Maximum Life",
           "Damage Reduction",
           "Critical Strike Damage"
-        ]
+        ],
+        "temper": "Worldly Endurance: Maximum Life",
+        "masterwork": "Maximum Life"
       },
       {
         "slot": "Pants",
@@ -493,7 +501,9 @@
           "Maximum Life",
           "Damage Reduction",
           "Critical Strike Damage"
-        ]
+        ],
+        "temper": "Worldly Endurance: Maximum Life",
+        "masterwork": "Maximum Life"
       },
       {
         "slot": "Boots",
@@ -505,7 +515,9 @@
           "Maximum Life",
           "Damage Reduction",
           "Critical Strike Damage"
-        ]
+        ],
+        "temper": "Natural Motion: Movement Speed",
+        "masterwork": "Movement Speed"
       },
       {
         "slot": "Amulet",
@@ -517,7 +529,9 @@
           "Maximum Life",
           "Damage Reduction",
           "Critical Strike Damage"
-        ]
+        ],
+        "temper": "Elemental Finesse: Pyromancy Damage",
+        "masterwork": "Vulnerable Damage"
       },
       {
         "slot": "Ring",
@@ -529,7 +543,9 @@
           "Maximum Life",
           "Damage Reduction",
           "Critical Strike Damage"
-        ]
+        ],
+        "temper": "Worldly Finesse: Critical Strike Damage",
+        "masterwork": "Vulnerable Damage"
       },
       {
         "slot": "Ring",
@@ -541,7 +557,9 @@
           "Maximum Life",
           "Damage Reduction",
           "Critical Strike Damage"
-        ]
+        ],
+        "temper": "Worldly Finesse: Critical Strike Damage",
+        "masterwork": "Vulnerable Damage"
       },
       {
         "slot": "Offhand",
@@ -553,7 +571,9 @@
           "Maximum Life",
           "Damage Reduction",
           "Critical Strike Damage"
-        ]
+        ],
+        "temper": "Sorcerer Innovation - Fiery: Incinerate Size",
+        "masterwork": "Maximum Life"
       }
     ],
     "aspects": [
@@ -633,10 +653,8 @@
               "Damage Reduction",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Damage"
-            ]
+            "temper": "Pyromancy Augments — Fiery: Chance for Incinerate to Deal Double Damage",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Chest",
@@ -649,9 +667,8 @@
               "Damage Reduction",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Defensive: Maximum Life"
-            ]
+            "temper": "Worldly Endurance: Maximum Life",
+            "masterwork": "Maximum Life"
           },
           {
             "slot": "Gloves",
@@ -664,10 +681,8 @@
               "Damage Reduction",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Damage"
-            ]
+            "temper": "Worldly Finesse: Vulnerable Damage",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Helm",
@@ -680,9 +695,8 @@
               "Damage Reduction",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Defensive: Maximum Life"
-            ]
+            "temper": "Worldly Endurance: Maximum Life",
+            "masterwork": "Maximum Life"
           },
           {
             "slot": "Pants",
@@ -694,9 +708,8 @@
               "Damage Reduction",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Defensive: Maximum Life"
-            ]
+            "temper": "Worldly Endurance: Maximum Life",
+            "masterwork": "Maximum Life"
           },
           {
             "slot": "Boots",
@@ -708,9 +721,8 @@
               "Damage Reduction",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Mobility: Movement Speed"
-            ]
+            "temper": "Natural Motion: Movement Speed",
+            "masterwork": "Movement Speed"
           },
           {
             "slot": "Amulet",
@@ -722,10 +734,8 @@
               "Damage Reduction",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Damage"
-            ]
+            "temper": "Elemental Finesse: Pyromancy Damage",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Ring",
@@ -737,10 +747,8 @@
               "Damage Reduction",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Damage"
-            ]
+            "temper": "Worldly Finesse: Critical Strike Damage",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Ring",
@@ -752,10 +760,8 @@
               "Damage Reduction",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Damage"
-            ]
+            "temper": "Worldly Finesse: Critical Strike Damage",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Offhand",
@@ -767,10 +773,8 @@
               "Damage Reduction",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Damage"
-            ]
+            "temper": "Sorcerer Innovation - Fiery: Incinerate Size",
+            "masterwork": "Maximum Life"
           }
         ]
       },
@@ -793,10 +797,8 @@
               "Damage Reduction",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Damage"
-            ]
+            "temper": "Pyromancy Augments — Fiery: Chance for Incinerate to Deal Double Damage",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Chest",
@@ -809,9 +811,8 @@
               "Damage Reduction",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Defensive: Maximum Life"
-            ]
+            "temper": "Worldly Endurance: Maximum Life",
+            "masterwork": "Maximum Life"
           },
           {
             "slot": "Gloves",
@@ -824,10 +825,8 @@
               "Damage Reduction",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Damage"
-            ]
+            "temper": "Worldly Finesse: Vulnerable Damage",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Helm",
@@ -840,9 +839,8 @@
               "Damage Reduction",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Defensive: Maximum Life"
-            ]
+            "temper": "Worldly Endurance: Maximum Life",
+            "masterwork": "Maximum Life"
           },
           {
             "slot": "Pants",
@@ -855,9 +853,8 @@
               "Damage Reduction",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Defensive: Maximum Life"
-            ]
+            "temper": "Worldly Endurance: Maximum Life",
+            "masterwork": "Maximum Life"
           },
           {
             "slot": "Boots",
@@ -870,9 +867,8 @@
               "Damage Reduction",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Mobility: Movement Speed"
-            ]
+            "temper": "Natural Motion: Movement Speed",
+            "masterwork": "Movement Speed"
           },
           {
             "slot": "Amulet",
@@ -885,10 +881,8 @@
               "Damage Reduction",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Damage"
-            ]
+            "temper": "Elemental Finesse: Pyromancy Damage",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Ring",
@@ -901,10 +895,8 @@
               "Damage Reduction",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Damage"
-            ]
+            "temper": "Worldly Finesse: Critical Strike Damage",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Ring",
@@ -917,10 +909,8 @@
               "Damage Reduction",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Damage"
-            ]
+            "temper": "Worldly Finesse: Critical Strike Damage",
+            "masterwork": "Vulnerable Damage"
           },
           {
             "slot": "Offhand",
@@ -933,10 +923,8 @@
               "Damage Reduction",
               "Critical Strike Damage"
             ],
-            "temper": [
-              "Offensive: Vulnerable Damage",
-              "Offensive: Critical Strike Damage"
-            ]
+            "temper": "Sorcerer Innovation - Fiery: Incinerate Size",
+            "masterwork": "Maximum Life"
           }
         ]
       },
@@ -993,37 +981,42 @@
     ],
     "tempering": [
       {
-        "slot": "Weapon / Gloves / Rings",
-        "manual": "Damage Generic LuckHit Vulnerable",
-        "affix": "Damage Generic LuckHit Vulnerable"
+        "slot": "Weapon",
+        "manual": "Pyromancy Augments — Fiery",
+        "affix": "Chance for Incinerate to Deal Double Damage"
       },
       {
-        "slot": "Weapon / Gloves / Rings",
-        "manual": "Damage Generic to Vulnerable",
-        "affix": "Damage Generic to Vulnerable"
+        "slot": "Chest / Helm / Pants",
+        "manual": "Worldly Endurance",
+        "affix": "Maximum Life"
       },
       {
-        "slot": "Weapon / Gloves / Rings",
-        "manual": "CritDamage Generic All",
-        "affix": "CritDamage Generic All"
+        "slot": "Gloves",
+        "manual": "Worldly Finesse",
+        "affix": "Vulnerable Damage"
       },
       {
-        "slot": "Weapon / Gloves / Rings",
-        "manual": "CritDamage Sorc Tag Pyromancy",
-        "affix": "CritDamage Sorc Tag Pyromancy"
+        "slot": "Boots",
+        "manual": "Natural Motion",
+        "affix": "Movement Speed"
       },
       {
-        "slot": "Weapon / Gloves / Rings",
-        "manual": "Damage Generic All",
-        "affix": "Damage Generic All"
+        "slot": "Amulet",
+        "manual": "Elemental Finesse",
+        "affix": "Pyromancy Damage"
       },
       {
-        "slot": "Weapon / Gloves / Rings",
-        "manual": "AttackSpeed Sorc Tag Pyromancy",
-        "affix": "AttackSpeed Sorc Tag Pyromancy"
+        "slot": "Ring",
+        "manual": "Worldly Finesse",
+        "affix": "Critical Strike Damage"
+      },
+      {
+        "slot": "Offhand",
+        "manual": "Sorcerer Innovation - Fiery",
+        "affix": "Incinerate Size"
       }
     ],
-    "masterworking": "Crit the affix at the top of Stat Priority on each piece first; the model ranks them by marginal gain."
+    "masterworking": "Masterwork each piece to Quality 25, then reroll its Capstone (+50% to one affix) until it lands on the target: Weapon: Vulnerable Damage; Chest: Maximum Life; Gloves: Vulnerable Damage; Helm: Maximum Life; Pants: Maximum Life; Boots: Movement Speed; Amulet: Vulnerable Damage; Ring: Vulnerable Damage; Ring: Vulnerable Damage; Offhand: Maximum Life."
   },
   "seasonal": {
     "system_name": "Tyrael's Boons (seasonal War Plans tree)",
