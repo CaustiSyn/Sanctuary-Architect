@@ -73,6 +73,22 @@ class ParagonOrder(unittest.TestCase):
         steps = sorted(v for b in (s1, s2) for k, v in b.items() if not k.startswith(("S", "G")))
         self.assertEqual(steps, list(range(1, len(steps) + 1)))
 
+    def test_glyph_requirement_nodes_before_filler(self):
+        # Two arms off the start: a short filler arm and a longer arm to a node the glyph needs
+        # for its attribute requirement ("a" in `allocated`). The requirement comes first.
+        b1 = board(0, 1, [
+            ".....",
+            "N.G..",
+            "N.N..",
+            "NNSNN",
+            ".....",
+        ])
+        b1["nodes"] = [dict(n, req=(n["n"] == "N1,0")) for n in b1["nodes"]]
+        b1["grid"] = {f"{n['r']},{n['c']}": n for n in b1["nodes"]}
+        (s1,) = self.run_order([b1])
+        self.assertLess(s1["N1,0"], s1["N3,4"], "attribute node for the glyph waits behind filler")
+        self.assertLess(s1["N1,0"], s1["N3,3"])
+
 
 if __name__ == "__main__":
     unittest.main()

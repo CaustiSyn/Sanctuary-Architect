@@ -24,7 +24,10 @@ number in-game.
 data. They are credited, and they are excluded from the Sanctuary Architect licence.
 
 **Routes.** `tools/paragon_autopath.py guides/<class>/<slug>.json` fills a guide's
-`allocated` masks with a computed route (legendary node, glyph socket, rare nodes in glyph
-range, gates to child boards) and sets each attached board's `rotation` to the one of 0/90/180/270
-that needs the fewest points (`--all` does every guide, `--keep-rotation` keeps the guide's
-rotations). Hand-edit the masks when a creator's exact path is known.
+`allocated` masks with the cheapest route that reaches the legendary node, glyph socket, rare
+nodes in glyph radius (4), the glyph's attribute requirement in that radius (from
+`data/gamedata/<class>.json` glyphs) and the gates to child boards. It also picks each attached
+board's `rotation`, which gate of which earlier board it attaches to, and (AI guides) which socket
+each glyph goes in (`--all [--class rogue]` does every guide, `--keep-rotation` keeps the guide's
+layout, `--keep-layout`/`--keep-glyphs`/`--swap-glyphs` narrow or widen the search). Hand-edit
+the masks when a creator's exact path is known.

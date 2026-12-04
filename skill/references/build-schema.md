@@ -110,10 +110,11 @@ page read like a real guide.
        "attach": {"to": 1, "dir": "N", "note": "optional text"},   // board 1 omits attach; dir = side of the parent it sits on (N/E/S/W)
        "rotation": 0,                                              // 0 | 90 | 180 | 270, clockwise; picked by tools/paragon_autopath.py (Starting Board: always 0)
        "pathing": {"points": 33, "points_unrotated": 37},          // written by autopath: points on this board at `rotation` and at 0
-       "allocated": ["...21 strings of 21 chars..."],              // '#' (any non-space, non '.') = node taken; same grid as the layout
+       "allocated": ["...21 strings of 21 chars..."],              // '#' (any non-space, non '.') = node taken; 'a' = taken for the glyph's attribute requirement; same grid as the layout
        "layout": {"cells": ["..."], "legend": {}},                 // optional: only if the board is not in assets/paragon/<class>.json
        "note": "..."}
     ],
+    "follows": "slug-of-endgame-guide",                           // optional, Leveling guides: copy that guide's layout, rotations and glyphs; routes are its routes cut back
     "glyph_priority": ["{g:Control} to 46 first for the radius bonus", "..."],
     "node_notes": "Pathing tips, which rares to grab, stat thresholds."
   },
@@ -332,9 +333,18 @@ Board can be turned in 90° steps when it is attached, before points go into it.
 through the gates at the middle of each edge: a board on its parent's `dir` side comes in
 through its own opposite edge. The Starting Board is never rotated and only has a top gate, so
 boards attached to it use `"dir": "N"`. Each gate holds one board, and the gate a board came in
-through is taken. `tools/paragon_autopath.py` tries all four rotations of every attached board
-and keeps the one whose route to the glyph socket, Legendary node, Rares in glyph range and
-exit gates needs the fewest points (ties keep 0°); `--keep-rotation` keeps the guide's values.
+through is taken. `tools/paragon_autopath.py` finds the fewest points that reach every key node:
+the glyph socket, the Legendary node, the Rares within glyph radius 4 of the socket (Manhattan
+distance), and enough of the glyph's attribute on taken nodes inside that radius to switch the
+glyph on (game data `glyphs[].requires`: 40 for "Main" glyphs, 25 for "Side" glyphs; normal
+nodes give 5, Magic attribute nodes 7, "+10 <Attr>" Rares 10). It solves each board exactly
+(minimum Steiner tree), tries all four rotations, every legal attach gate (`attach.to`/`dir`,
+boards keep their order) and, on AI guides, every placement of the guide's glyphs (meta guides
+keep the creator's placement unless `--swap-glyphs`). Ties keep the written layout, then 0°.
+`--keep-rotation` keeps the guide's values. A Leveling guide with `paragon.follows` copies its
+endgame guide's layout and cuts the endgame routes back, so nothing is refunded at the hand-off.
+The slider spends glyph, Legendary, Rares and then the `a` (attribute requirement) nodes of a
+board before moving on.
 The guide shows the rotation as a ↻ badge on the map, the board chips and the Board Order list.
 
 Layouts for every class come from the game data (`tools/paragon_from_d4data.py`, see

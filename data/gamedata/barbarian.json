@@ -8334,7 +8334,12 @@
      "text": "You gain ×5% increased damage and +0% increased Potion Healing for each missing Healing Potion, up to ×20% each."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Willpower",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_014_Dexterity_Side",
@@ -8356,14 +8361,24 @@
      "text": "You gain 0% Damage Reduction against Close enemies."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_016_Dexterity_Side",
    "name": "Exploit",
    "text": "When an enemy is damaged by you, they become Vulnerable for 0 seconds. This cannot happen more than once every 5 seconds per enemy.",
    "effects": [],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_021_Strength_Main",
@@ -8387,7 +8402,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Strength",
+    "amount": 40
+   },
+   "boosts_nodes": "magic"
   },
   {
    "id": "Rare_022_Strength_Main",
@@ -8407,7 +8427,12 @@
      "text": "You deal ×0% increased damage while wielding Two-Handed weapons."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Strength",
+    "amount": 40
+   },
+   "boosts_nodes": "magic"
   },
   {
    "id": "Rare_023_Strength_Main",
@@ -8431,7 +8456,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Strength",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_024_Strength_Main",
@@ -8442,7 +8472,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Strength",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_025_Strength_Main",
@@ -8470,7 +8505,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Strength",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_026_Strength_Main",
@@ -8494,7 +8534,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Strength",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_027_Strength_Main",
@@ -8516,7 +8561,12 @@
      "text": "While Berserking, you take 0% reduced damage from Elites."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Strength",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_028_Strength_Main",
@@ -8544,7 +8594,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Strength",
+    "amount": 40
+   },
+   "boosts_nodes": "magic"
   },
   {
    "id": "Rare_029_Dexterity_Side",
@@ -8570,21 +8625,36 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_030_Dexterity_Side",
    "name": "Wrath",
    "text": "Skills that Critically Strike generate 0 Fury.",
    "effects": [],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_031_Dexterity_Side",
    "name": "Weapon Master",
    "text": "Hitting with a Weapon Mastery Skill reduces the active Cooldown of another random Weapon Mastery Skill by 0 seconds.",
    "effects": [],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 25
+   },
+   "boosts_nodes": "rare"
   },
   {
    "id": "Rare_032_Dexterity_Side",
@@ -8595,7 +8665,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_033_Willpower_Side",
@@ -8621,7 +8696,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Willpower",
+    "amount": 25
+   },
+   "boosts_nodes": "rare"
   },
   {
    "id": "Rare_034_Willpower_Side",
@@ -8645,7 +8725,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Willpower",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_035_Willpower_Side",
@@ -8656,7 +8741,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Willpower",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_036_Willpower_Side",
@@ -8682,7 +8772,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Willpower",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_037_Willpower_Side",
@@ -8704,7 +8799,12 @@
      "text": "Brawling Skills deal ×0% increased damage."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Willpower",
+    "amount": 25
+   },
+   "boosts_nodes": "rare"
   },
   {
    "id": "Rare_080_Strength_Main",
@@ -8726,7 +8826,12 @@
      "text": "You deal ×0% increased damage for 4 seconds after creating a Dust Devil."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Strength",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_081_Strength_Main",
@@ -8751,7 +8856,12 @@
      "text": "You deal ×0% increased damage to Bosses and Crowd Controlled enemies for each active Earthquake, up to ×0%."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Strength",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_Str_Generic",
@@ -8773,7 +8883,12 @@
      "text": "You deal ×18% increased damage to Elites."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Strength",
+    "amount": 40
+   },
+   "boosts_nodes": "normal"
   }
  ]
 }

@@ -6985,7 +6985,12 @@
      "text": "You gain ×5% increased damage and +0% increased Potion Healing for each missing Healing Potion, up to ×20% each."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_111_Willpower_Main",
@@ -7009,7 +7014,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Willpower",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_112_Willpower_Main",
@@ -7031,7 +7041,12 @@
      "text": "Demonology Skills deal ×0% increased damage."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Willpower",
+    "amount": 40
+   },
+   "boosts_nodes": "normal"
   },
   {
    "id": "Rare_113_Willpower_Main",
@@ -7055,7 +7070,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Willpower",
+    "amount": 40
+   },
+   "boosts_nodes": "rare"
   },
   {
    "id": "Rare_114_Intelligence_Side",
@@ -7077,7 +7097,12 @@
      "text": "Hitting an enemy while you have Overpower increases the damage you deal to them by ×0% for 10 seconds."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_115_Intelligence_Side",
@@ -7117,7 +7142,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 25
+   },
+   "boosts_nodes": "magic"
   },
   {
    "id": "Rare_116_Intelligence_Side",
@@ -7137,7 +7167,12 @@
      "text": "Skills empowered by Volatility deal an additional ×0% damage."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_117_Strength_Side",
@@ -7159,7 +7194,12 @@
      "text": "Increase damage to Vulnerable targets by ×0%."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Willpower",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_118_Willpower_Main",
@@ -7179,14 +7219,24 @@
      "text": "You gain +0% increased Armor."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Willpower",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_119_Strength_Side",
    "name": "Wrath",
    "text": "Skills that Critically Strike generate 0 Wrath.",
    "effects": [],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Willpower",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_120_Willpower_Main",
@@ -7208,7 +7258,12 @@
      "text": "Dealing damage to a Vulnerable target increases your damage by ×0% for 20 seconds, up to ×0%."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Willpower",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_121_Intelligence_Side",
@@ -7228,7 +7283,12 @@
      "text": "Skills empowered by Volatility deal an additional ×0% damage."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_122_Willpower_Main",
@@ -7250,7 +7310,12 @@
      "text": "You deal ×0% increased damage against Close enemies."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Willpower",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_123_Willpower_Main",
@@ -7270,7 +7335,12 @@
      "text": "You deal ×0% increased damage while in Shadowform."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Willpower",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_124_Willpower_Main",
@@ -7292,7 +7362,12 @@
      "text": "Demonform increases your Demonology Skill damage by ×0%."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Willpower",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_125_Willpower_Main",
@@ -7328,7 +7403,12 @@
      "text": "You deal ×0% increased damage to Slowed or Taunted enemies or instead deal ×0% increased damage to Tethered or Knocked Down enemies."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Willpower",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_126_Strength_Side",
@@ -7350,7 +7430,12 @@
      "text": "Each Hex stack increases Abyss Skill damage taken by enemies up to ×0% based on their missing Life."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Willpower",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_127_Intelligence_Side",
@@ -7376,7 +7461,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 25
+   },
+   "boosts_nodes": "rare"
   },
   {
    "id": "Rare_128_Strength_Side",
@@ -7398,7 +7488,12 @@
      "text": "You gain ×0% increased damage while you have a Greater Demon summoned."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Willpower",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_129_Strength_Side",
@@ -7426,7 +7521,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Willpower",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_133_Intelligence_Side",
@@ -7462,7 +7562,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 25
+   },
+   "boosts_nodes": "magic"
   },
   {
    "id": "Rare_Will_Generic",
@@ -7488,7 +7593,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Willpower",
+    "amount": 40
+   },
+   "boosts_nodes": "normal"
   }
  ]
 }
