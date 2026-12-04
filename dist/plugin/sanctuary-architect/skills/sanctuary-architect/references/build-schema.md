@@ -433,6 +433,9 @@ To change a plan for one build, add `war_plans`:
   (the first three get a Focus badge).
 - Each step raises one node (exact in-game name) to rank `to` (default: one more rank).
   Steps run in order and their stages must not go backwards.
+- Put points straight into the nodes that matter: take each node to its final rank in one step
+  (`"to": 3`), then move on. Do not spread 1 point over many nodes and come back for ranks later
+  (tests/test_warplans.py checks the recommended plans).
 - The renderer fails the guide if a step names an unknown node, is not connected to the root
   or an earlier pick, takes both nodes of an exclusive pair, goes past a node's max rank or
   spends more points than the tree grants. Check with
