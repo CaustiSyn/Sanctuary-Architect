@@ -224,6 +224,12 @@ tr:hover td{background:var(--accent-soft)}
 .pboards button{font-family:var(--font-head);font-size:12px;letter-spacing:.04em;padding:5px 10px;cursor:pointer;background:var(--panel2);color:var(--text);border:1px solid var(--border)}
 .pboards button:hover,.pboards button.on{border-color:var(--gold);color:var(--gold-bright)}
 .pboards button b{color:var(--accent);margin-right:6px}
+.prot{display:inline-block;font-family:var(--font-head);font-size:11px;letter-spacing:.04em;padding:0 6px;margin-left:6px;border:1px solid var(--gold);color:var(--gold-bright);border-radius:9px;white-space:nowrap}
+.prot.zero{border-color:var(--border-strong);color:var(--muted)}
+.prot.save{border-color:var(--pn-glyph);}
+.porder{margin:8px 0 2px;padding-left:22px;font-size:14px}.porder li{margin:3px 0}
+.prbadge rect{fill:var(--panel2);stroke:var(--gold);stroke-width:.8}.prbadge.zero rect{stroke:var(--border-strong)}
+.prbadge text{font-family:var(--font-head);font-size:7px;fill:var(--gold-bright);text-anchor:middle}.prbadge.zero text{fill:var(--muted)}
 .plegend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-top:8px}
 .plegend i{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.3)}
 .phelp{font-size:13px;color:var(--muted);margin:6px 0 0}
@@ -775,13 +781,23 @@ var PN_BASE = {
 var PN_LABEL = {normal:"Normal Node",magic:"Magic Node",rare:"Rare Node",legendary:"Legendary Node",glyph:"Glyph Socket",gate:"Gate",start:"Start"};
 var PN_ORDER = {legendary:0,glyph:1,rare:2,magic:3,normal:4,gate:5,start:6};
 function parLayout(b){ return b.layout || (D._paragon_layouts||{})[b.board] || null; }
+/* Board rotation: clockwise 0/90/180/270, chosen per board for the shortest route (tools/paragon_autopath.py).
+   The Starting Board never rotates. */
+function parRot(b){ return ((+(b&&b.rotation)||0)%360+360)%360; }
+function parSaved(b){ var p = b&&b.pathing; return p && p.points_unrotated!=null && p.points!=null ? p.points_unrotated-p.points : 0; }
+function parRotBadge(b,i){
+  if(!i) return '<span class="prot zero" title="The Starting Board cannot be rotated">fixed</span>';
+  var r = parRot(b), sv = parSaved(b);
+  return '<span class="prot'+(r?"":" zero")+(sv>0?" save":"")+'" title="'+(r?"Rotate this board "+r+"° clockwise when you attach it":"Attach this board without rotating it")+(sv>0?" · saves "+sv+" point"+(sv>1?"s":"")+" over 0°":"")+'">↻ '+r+'°</span>';
+}
+function parSide(d){ return ({N:"top",E:"right",W:"left",S:"bottom"})[String(d||"N").toUpperCase().charAt(0)]||""; }
 function parModel(){
   var boards = arr((D.paragon||{}).boards), placed = {}, out = [], CELL = 10;
   boards.forEach(function(b,i){
     var L = parLayout(b), rows = L ? arr(L.cells) : [], n = rows.length || 21;
     var legend = {}; Object.keys(PN_BASE).forEach(function(k){legend[k]=PN_BASE[k];});
     if(L && L.legend) Object.keys(L.legend).forEach(function(k){ var v=L.legend[k]; legend[k] = typeof v==="string"?{t:"magic",n:v}:v; });
-    var alloc = arr(b.allocated), rot = ((+b.rotation||0)%360+360)%360;
+    var alloc = arr(b.allocated), rot = parRot(b);
     function rc(r,c){ return rot===90?[c,n-1-r]:rot===180?[n-1-r,n-1-c]:rot===270?[n-1-c,r]:[r,c]; }
     var ord = b.order||i+1, at = b.attach||{}, parent = placed[at.to!=null?at.to:(i?(boards[i-1].order||i):null)];
     var dir = String(at.dir||at.direction||"N").toUpperCase().charAt(0), ox = 0, oy = 0;
@@ -866,7 +882,9 @@ function parSvg(model){
     var W = m.n*CELL; minX=Math.min(minX,m.x-6); minY=Math.min(minY,m.y-26); maxX=Math.max(maxX,m.x+W+6); maxY=Math.max(maxY,m.y+W+6);
     g += '<g class="pboard" data-b="'+m.i+'"><rect class="pframe" data-fb="'+m.i+'" x="'+(m.x-4)+'" y="'+(m.y-4)+'" width="'+(W+8)+'" height="'+(W+8)+'" rx="3"/>'+
       '<text class="plabel" x="'+m.x+'" y="'+(m.y-15)+'">'+esc(m.ord+" · "+m.b.board)+'</text>'+
-      '<text class="plabel sub" x="'+m.x+'" y="'+(m.y-7)+'">'+esc([m.b.glyph?"Glyph: "+m.b.glyph:"", m.b.rotation?"Rotated "+m.b.rotation+"°":"", m.points+" pts"].filter(Boolean).join(" · "))+'</text>';
+      '<text class="plabel sub" x="'+m.x+'" y="'+(m.y-7)+'">'+esc([m.b.glyph?"Glyph: "+m.b.glyph:"", m.points+" pts"].filter(Boolean).join(" · "))+'</text>';
+    if(m.i){ var rr = parRot(m.b), sv = parSaved(m.b), bt = "↻ "+rr+"°"+(sv>0?" · −"+sv+" pts":""), bw = bt.length*4.4+10;
+      g += '<g class="prbadge'+(rr?"":" zero")+'"><title>'+esc(rr?"Rotated "+rr+"° clockwise":"Not rotated")+(sv>0?esc(", saves "+sv+" points over 0°"):"")+'</title><rect x="'+(m.x+W-bw)+'" y="'+(m.y-22)+'" width="'+bw+'" height="12" rx="6"/><text x="'+(m.x+W-bw/2)+'" y="'+(m.y-13.5)+'">'+esc(bt)+'</text></g>'; }
     if(!m.hasLayout) g += '<text class="plabel sub" x="'+(m.x+W/2)+'" y="'+(m.y+W/2)+'" text-anchor="middle">Layout not in data yet</text>';
     var links = "";
     m.nodes.forEach(function(nd){ [[0,1],[1,0]].forEach(function(d){ var o = m.grid[(nd.r+d[0])+","+(nd.c+d[1])]; if(o){
@@ -892,7 +910,8 @@ function paragonMap(){
   var model = parModel(); if(!model.length) return "";
   var S = parSvg(model); parSvg.last = {model:model, box:S.box};
   var total = model.reduce(function(a,m){return a+m.points;},0);
-  var chips = model.map(function(m){return '<button type="button" data-fb="'+m.i+'"><b>'+esc(m.ord)+'</b>'+esc(m.b.board)+'</button>';}).join("");
+  var chips = model.map(function(m){return '<button type="button" data-fb="'+m.i+'"><b>'+esc(m.ord)+'</b>'+esc(m.b.board)+parRotBadge(m.b,m.i)+'</button>';}).join("");
+  var saved = model.reduce(function(a,m){return a+Math.max(0,parSaved(m.b));},0), turned = model.filter(function(m){return m.i && parRot(m.b);}).length;
   var legend = [["--pn-normal","Normal (stats)"],["--pn-magic","Magic"],["--pn-rare","Rare"],["--pn-leg","Legendary"],["--pn-glyph","Glyph socket"],["--pn-gate","Gate"]]
     .map(function(l){return '<span><i style="background:var('+l[0]+')"></i>'+l[1]+'</span>';}).join("");
   var missing = model.filter(function(m){return !m.hasLayout;}).length;
@@ -907,7 +926,9 @@ function paragonMap(){
       '<input type="number" id="pbon" min="0" max="'+total+'" value="0" inputmode="numeric"></span>'+
       '<span class="pspent" id="pspent"></span>'+
       '<span class="pnext" id="pnext"></span></div>':"")+
-    '<div class="pboards">'+chips+'</div><div class="plegend">'+legend+'<span>Bright = allocated · faded = not taken · dim gold = later points</span></div>'+
+    '<div class="pboards">'+chips+'</div>'+
+    (turned?'<p class="phelp"><b>'+turned+' board'+(turned>1?"s are":" is")+' rotated</b>'+(saved?', saving '+saved+' point'+(saved>1?"s":"")+' over attaching every board unrotated':"")+'. Pick the rotation in game when you attach the board, before you spend a point on it (a placed board has to be refunded to turn it).</p>':"")+
+    '<div class="plegend">'+legend+'<span>Bright = allocated · faded = not taken · dim gold = later points</span></div>'+
     '<p class="phelp">Scroll or pinch to zoom, drag to pan, hover or tap any node to identify it. Tap a board name to jump to it.</p>'+
     (missing?'<div class="callout">'+missing+' board layout(s) are not in the data yet, so they show as empty frames. The board order below is still accurate.</div>':"");
 }
@@ -987,12 +1008,16 @@ page("paragon","Paragon Board",function(){return has(D.paragon);},function(){
   if(has(p.boards)){
     out += card("Paragon Map", paragonMap());
     var key = paragonNodeList(); if(key) out += card("Key Nodes Taken", key);
-    out += card("Board Order", '<div class="boards">'+arr(p.boards).map(function(b,i){
+    out += card("Board Order", '<ol class="porder">'+arr(p.boards).map(function(b,i){
+      var at = b.attach||{};
+      return '<li><strong>'+esc(b.board)+'</strong>'+parRotBadge(b,i)+(i&&typeof at==="object"&&at.to!=null?' <span class="muted">· '+esc(parSide(at.dir))+' gate of board '+esc(at.to)+'</span>':"")+'</li>';
+    }).join("")+'</ol><div class="boards">'+arr(p.boards).map(function(b,i){
     return '<div class="board"><div class="ord">'+esc(b.order||i+1)+'</div><h4>'+esc(b.board)+'</h4>'+
       (b.glyph?'<div class="row"><span class="k">Glyph</span>'+named('g',b.glyph)+''+(b.glyph_level?' <span class="muted">(lvl '+esc(b.glyph_level)+')</span>':"")+'</div>':"")+
       (b.legendary_node?'<div class="row"><span class="k">Legendary Node</span>'+named('l',b.legendary_node)+'</div>':"")+
-      (b.attach && typeof b.attach!=="object"?'<div class="row"><span class="k">Attach / Rotation</span>'+fmt(b.attach)+'</div>':"")+
-      (b.attach && typeof b.attach==="object"?'<div class="row"><span class="k">Attach / Rotation</span>'+esc((b.attach.note?b.attach.note+" · ":"")+"Board "+(b.attach.to)+" "+({N:"top",E:"right",W:"left",S:"bottom"}[String(b.attach.dir||"N").toUpperCase().charAt(0)]||"")+" gate"+(b.rotation?", rotated "+b.rotation+"°":""))+'</div>':"")+
+      (b.attach && typeof b.attach!=="object"?'<div class="row"><span class="k">Attach</span>'+fmt(b.attach)+'</div>':"")+
+      (b.attach && typeof b.attach==="object"?'<div class="row"><span class="k">Attach</span>'+esc((b.attach.note?b.attach.note+" · ":"")+"Board "+(b.attach.to)+" "+parSide(b.attach.dir)+" gate")+'</div>':"")+
+      '<div class="row"><span class="k">Rotation</span>'+(i?esc(parRot(b)?parRot(b)+"° clockwise":"0° (attach as is)")+(b.pathing?' <span class="muted">· '+esc(b.pathing.points+" pts"+(parSaved(b)>0?", "+parSaved(b)+" fewer than at 0°":""))+'</span>':""):'<span class="muted">Fixed: the Starting Board cannot rotate</span>')+'</div>'+
       (b.note?'<div class="row muted">'+fmt(b.note)+'</div>':"")+'</div>';
     }).join("")+'</div>');
   }
