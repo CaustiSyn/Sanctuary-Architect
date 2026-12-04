@@ -69,7 +69,7 @@ For each section of the schema, get specifics:
   then run `tools/paragon_autopath.py` on the guide JSON to compute the `allocated` route.
   Do not scrape Maxroll or Mobalytics: their terms forbid automated extraction.
 - **Gear**: per slot item + aspect/unique power, affix priorities, which affixes want to
-  be Greater Affixes, temper manuals, masterwork crit target, sockets.
+  be Greater Affixes, temper manuals (the exact manual + affix per slot, checked against `data/gamedata/tempering.json`), the Masterwork Capstone target per slot, sockets.
 - **Seasonal**: which seasonal powers/runes/splinters the build takes and why.
 - **Systems**: runewords + recipes, mercenary picks, Talisman/Charms, Cube recipes.
 - **Rotation**: opener, sustained loop, boss adjustments.

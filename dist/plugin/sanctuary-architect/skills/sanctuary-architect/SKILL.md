@@ -149,6 +149,16 @@ Guidance that makes the output feel like a real guide:
   regenerate the library (see `skill/assets/paragon/README.md`).
 - **Gear.** List each slot's `affixes` in priority order (they render as "Recommended
   stats"), and mark Greater Affix targets in `greater_affixes`.
+- **Tempering & Masterworking (required, every slot of every stage).** Give each slot one
+  `temper` as `"Manual: Affix"` (the manual's in-game name, then the affix you pick; one per item)
+  and a `masterwork` Capstone target (the affix to reroll the +50% Capstone onto: one of the slot's
+  affixes or its temper). Pick tempers that serve this build: the main skill's weapon augment
+  (extra projectiles / hit twice / double damage), its skill-tag Offensive tempers on gloves and
+  jewellery, then the Stat Priority multipliers; Maximum Life on armour, Movement Speed on boots
+  unless the build needs something else there. The renderer rejects a temper that is not the
+  class's or does not fit the slot (game data in `data/gamedata/tempering.json`). Masterwork
+  targets are required on Endgame Mid and Final, and left out while leveling. See "Tempering &
+  Masterworking" in `references/build-schema.md`.
 - Set `meta.slug` only to avoid a collision; the default is `<build-name>-<purpose>`.
 - **Submitter.** Set `meta.submitted_by` to the GitHub login of the person who asked for
   the build (the requester's login from the session or PR attribution), or `Claude` when no
