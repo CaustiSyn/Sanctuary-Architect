@@ -30,6 +30,7 @@ import gear_stages  # noqa: E402  (Starter / Mid / Final gear tabs and item avai
 import tempering  # noqa: E402  (temper + masterwork per gear slot, checked against the game's manuals)
 import fallback_affixes  # noqa: E402  (5th/6th "if the roll is off" affixes per slot, from the game's affix pool)
 import sockets  # noqa: E402  (how many sockets each gear slot can hold and the gem / rune for each)
+import runes  # noqa: E402  (runewords: Ritual + Invocation pairs and ranked alternatives, from the game's rune data)
 
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = ROOT / "assets" / "template.html"
@@ -156,6 +157,9 @@ def validate(d):
     errors += errors_f
     warnings += warnings_f
     errors += sockets.problems(d, gear_stages.resolved(d))
+    errors_r, warnings_r = runes.problems(d)
+    errors += errors_r
+    warnings += warnings_r
     if not (d.get("stats") or {}).get("priority"):
         warnings.append("stats.priority is empty")
     if not d.get("seasonal"):
@@ -341,6 +345,7 @@ def icon_payload(data):
     for st in sockets.annotate(data, gear_stages.resolved(data)):
         for s in st.get("slots") or []:
             rune_names |= {f["name"] for f in (s.get("_sockets") or {}).get("fills", []) if f.get("kind") == "rune"}
+    rune_names |= runes.plan_runes(data) | runes.all_alt_names(runes.annotate(dict(data)))
     for name, rel in (m.get("runes") or {}).items():
         if name in rune_names:
             out["runes"][name] = _uri(rel)
@@ -370,6 +375,7 @@ def render(data, guides=None):
     used = {b.get("board") for b in (data.get("paragon") or {}).get("boards") or [] if not b.get("layout")}
     payload_obj["_paragon_layouts"] = {k: v for k, v in lib.items() if k in used}
     payload_obj["_icons"] = icon_payload(data)
+    runes.annotate(payload_obj)  # ranked alternatives for every rune, rune tooltips, `_rune_alts` for sockets
     tree = skilltree_plan.load_tree(data["meta"]["class"])
     if tree and (data.get("skills") or {}):
         plan, notes = skilltree_plan.plan(data, tree)
