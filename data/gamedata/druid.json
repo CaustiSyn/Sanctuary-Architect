@@ -4280,6 +4280,12 @@
    "name": "Lightning Dancer's Aspect",
    "type": "Offensive",
    "max_rank": 16,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_Lightning",
@@ -4327,6 +4333,14 @@
    "name": "Dire Wolf's Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_Druid_Wolf",
@@ -4377,6 +4391,12 @@
    "name": "Neurotoxic Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_Poison",
@@ -4408,6 +4428,12 @@
    "name": "Aspect of the Stampede",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Flex_Druid_Companions",
@@ -4437,6 +4463,12 @@
    "name": "(REDESIGN) of Metamorphic Stone Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Skill_Primary_Core",
@@ -4475,6 +4507,12 @@
    "name": "Aspect of the Blurred Beast",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_Druid_Wolf",
@@ -4511,6 +4549,12 @@
    "name": "Aspect of Grim Prognosis",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_Poison",
@@ -4553,6 +4597,10 @@
    "name": "Aspect of the Unsatiated",
    "type": "Resource",
    "max_rank": 21,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Spender_Druid_Shred",
@@ -4591,6 +4639,15 @@
    "name": "Aspect of the Shapeshifter",
    "type": "Utility",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Skill_Shapeshifting",
@@ -4621,6 +4678,10 @@
    "name": "Mangled Aspect",
    "type": "Resource",
    "max_rank": 16,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Build_Druid_Bear",
@@ -4652,6 +4713,10 @@
    "name": "Aspect of the Calm Breeze",
    "type": "Resource",
    "max_rank": 21,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_ResourceSpirit",
@@ -4681,6 +4746,12 @@
    "name": "Aspect of the Tempest",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Flex_Druid_Hurricane",
@@ -4697,6 +4768,12 @@
    "name": "Aspect of the Followed Path",
    "type": "Offensive",
    "max_rank": 16,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_Damage",
@@ -4724,6 +4801,15 @@
    "name": "Aspect of Quicksand",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -4754,6 +4840,12 @@
    "name": "Crashstone Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Build_Druid_Earth",
@@ -4787,6 +4879,15 @@
    "name": "Aspect of Mending Stone",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -4816,6 +4917,15 @@
    "name": "Overcharged Aspect",
    "type": "Utility",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Spender_Druid_LightningStorm",
@@ -4849,6 +4959,12 @@
    "name": "Aspect of Natural Balance",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_Druid_HybridCast",
@@ -4892,6 +5008,12 @@
    "name": "Aspect of the Changeling's Debt",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_Poison",
@@ -4930,6 +5052,13 @@
    "name": "Skinwalker's Aspect",
    "type": "Defensive",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Keyword_Fortify",
@@ -4965,6 +5094,12 @@
    "name": "Seismic-shift Aspect",
    "type": "Offensive",
    "max_rank": 31,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Build_Druid_Earth",
@@ -4998,6 +5133,12 @@
    "name": "Aspect of the Trampled Earth",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Flex_Druid_Trample",
@@ -5037,6 +5178,13 @@
    "name": "Crushing Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Build_Druid_Earth",
@@ -5068,6 +5216,12 @@
    "name": "Stormclaw's Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Spender_Druid_Shred",
@@ -5106,6 +5260,15 @@
    "name": "Great Storm Aspect",
    "type": "Utility",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Search_Lightning",
@@ -5126,6 +5289,10 @@
    "name": "Balanced Aspect",
    "type": "Resource",
    "max_rank": 16,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Flex_Druid_GrizzlyRage",
@@ -5142,6 +5309,12 @@
    "name": "Aspect of Cyclonic Force",
    "type": "Defensive",
    "max_rank": 16,
+   "slots": [
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Flex_Druid_CycloneArmor",
@@ -5159,6 +5332,15 @@
    "name": "Aspect of Natural Instincts",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -5177,6 +5359,12 @@
    "name": "Aspect of The Aftershock",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_Druid_Earth",
@@ -5208,6 +5396,12 @@
    "name": "Aspect of Shelter",
    "type": "Defensive",
    "max_rank": 21,
+   "slots": [
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Skill_Primary_Defensive",
@@ -5236,6 +5430,15 @@
    "name": "Aspect of the Ursine Horror",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -5254,6 +5457,12 @@
    "name": "Aspect of Retaliation",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Keyword_Fortify",
@@ -5288,6 +5497,12 @@
    "name": "Shockwave Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Spender_Druid_Pulverize",
@@ -5308,6 +5523,12 @@
    "name": "Aspect of Human Ingenuity",
    "type": "Offensive",
    "max_rank": 16,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Keyword_Hindered",
@@ -5342,6 +5563,12 @@
    "name": "Aspect of the Alpha",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Flex_Druid_Wolves",
@@ -5362,6 +5589,12 @@
    "name": "Aspect of the Pack Alpha",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Flex_Druid_Companions",
@@ -5405,6 +5638,12 @@
    "name": "Nighthowler's Aspect",
    "type": "Offensive",
    "max_rank": 17,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Flex_Druid_BloodHowl",
@@ -5439,6 +5678,12 @@
    "name": "Envenomed Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Search_Critical",
@@ -5470,6 +5715,12 @@
    "name": "Aspect of Nature's Savagery",
    "type": "Offensive",
    "max_rank": 1,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_Druid_Shapeshifting",
@@ -5491,6 +5742,12 @@
    "name": "Nature's Reach Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Search_Damage",
@@ -5524,6 +5781,12 @@
    "name": "Shepherd's Aspect",
    "type": "Offensive",
    "max_rank": 17,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Flex_Druid_Companions",
@@ -5553,6 +5816,13 @@
    "name": "Vigorous Aspect",
    "type": "Defensive",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Build_Druid_Wolf",
@@ -5588,6 +5858,14 @@
    "name": "Aspect of the Dark Howl",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Flex_Druid_DebilitatingRoar",
@@ -5607,6 +5885,12 @@
    "name": "Aspect of the Rampaging Werebeast",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Flex_Druid_GrizzlyRage",
@@ -5642,6 +5926,12 @@
    "name": "Archdruid's Aspect",
    "type": "Offensive",
    "max_rank": 16,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Build_Druid_Shapeshifting",
@@ -5711,6 +6001,10 @@
    "name": "Aspect of the Wildrage",
    "type": "Resource",
    "max_rank": 16,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_Druid_HybridShift",
@@ -5727,6 +6021,15 @@
    "name": "Ballistic Aspect",
    "type": "Utility",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -5745,6 +6048,14 @@
    "name": "Stormshifter's Aspect",
    "type": "Utility",
    "max_rank": 16,
+   "slots": [
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Flex_Druid_Hurricane",
@@ -5764,6 +6075,15 @@
    "name": "Shifter's Aspect",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -5781,6 +6101,12 @@
    "name": "Stormchaser's Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Spender_Druid_Tornado",
@@ -5832,6 +6158,12 @@
    "name": "Stoneworker's Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Build_Druid_Earth",
@@ -5877,6 +6209,12 @@
    "name": "Mighty Storm's Aspect",
    "type": "Offensive",
    "max_rank": 16,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Build_Druid_Storm",
@@ -5892,6 +6230,14 @@
    "name": "Symbiotic Aspect",
    "type": "Utility",
    "max_rank": 16,
+   "slots": [
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Build_Druid_HybridCast",
@@ -5909,6 +6255,12 @@
    "name": "Powershifting Aspect",
    "type": "Offensive",
    "max_rank": 16,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Build_Druid_HybridCast",
@@ -5936,6 +6288,12 @@
    "name": "Earthguard Aspect",
    "type": "Defensive",
    "max_rank": 21,
+   "slots": [
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Build_Druid_Earth",
@@ -5952,6 +6310,15 @@
    "name": "Embattled Aspect",
    "type": "Utility",
    "max_rank": 51,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -5968,6 +6335,12 @@
    "name": "Subterranean Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Flex_Druid_VineCreeper",
@@ -6005,6 +6378,15 @@
    "name": "Raw Might Aspect",
    "type": "Utility",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Build_Druid_Bear",
@@ -6023,6 +6405,12 @@
    "name": "Virulent Aspect",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Search_Poison",
@@ -6056,6 +6444,12 @@
    "name": "Aspect of Fevered Mauling",
    "type": "Defensive",
    "max_rank": 21,
+   "slots": [
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Skill_Bear",
@@ -6103,6 +6497,10 @@
    "name": "Aspect of the Rushing Wilds",
    "type": "Mobility",
    "max_rank": 16,
+   "slots": [
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -6133,6 +6531,12 @@
    "name": "Aspect of Shattered Defenses",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_Druid_Earth",
@@ -6146,6 +6550,13 @@
    "name": "Aspect of Natural Defenses",
    "type": "Defensive",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Keyword_Guardian",
@@ -6174,6 +6585,12 @@
    "name": "Aspect of Anticline Burst",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_Druid_Earth",
@@ -6188,6 +6605,12 @@
    "name": "Aspect of Electrified Claws",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_Druid_Earth"
@@ -6218,6 +6641,12 @@
    "name": "Aspect of Wolf's Rain",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_Damage",
@@ -6253,6 +6682,12 @@
    "name": "Aspect of Impending Deluge",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_Damage",
@@ -6267,6 +6702,13 @@
    "name": "Aspect of the Unleashed Beast",
    "type": "Defensive",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_CrowdControl",

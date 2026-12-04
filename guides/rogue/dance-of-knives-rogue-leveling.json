@@ -620,9 +620,9 @@
       },
       {
         "slot": "Helm",
-        "item": "Trickster's Aspect",
+        "item": "Exploiter's Aspect",
         "rarity": "Legendary",
-        "power": "Trap and Grenade Skills deal ×60% increased damage.",
+        "power": "You have +50% increased Crowd Control Duration. While enemies are Unstoppable, you deal ×50% increased damage to them.",
         "affixes": [
           "Vulnerable Damage",
           "Critical Strike Damage",
@@ -637,9 +637,8 @@
       },
       {
         "slot": "Chest",
-        "item": "Aspect of Slaughter",
-        "rarity": "Legendary",
-        "power": "You gain +45% increased Movement Speed. Taking damage from Close enemies Slows you by 30% for 2 seconds.",
+        "item": "Rare Chest",
+        "rarity": "Rare",
         "affixes": [
           "Vulnerable Damage",
           "Critical Strike Damage",
@@ -654,9 +653,8 @@
       },
       {
         "slot": "Pants",
-        "item": "Aspect of Malice",
-        "rarity": "Legendary",
-        "power": "You deal ×55% increased damage to Vulnerable enemies, and ×20% increased damage to Knocked Down enemies.",
+        "item": "Rare Pants",
+        "rarity": "Rare",
         "affixes": [
           "Vulnerable Damage",
           "Critical Strike Damage",
@@ -671,9 +669,9 @@
       },
       {
         "slot": "Amulet",
-        "item": "Trapper's Aspect",
+        "item": "Aspect of Slaughter",
         "rarity": "Legendary",
-        "power": "Trap Skills deal ×60% increased damage to Vulnerable enemies.",
+        "power": "You gain +45% increased Movement Speed. Taking damage from Close enemies Slows you by 30% for 2 seconds.",
         "affixes": [
           "Vulnerable Damage",
           "Critical Strike Damage",
@@ -688,9 +686,9 @@
       },
       {
         "slot": "Ring",
-        "item": "Exploiter's Aspect",
+        "item": "Trickster's Aspect",
         "rarity": "Legendary",
-        "power": "You have +50% increased Crowd Control Duration. While enemies are Unstoppable, you deal ×50% increased damage to them.",
+        "power": "Trap and Grenade Skills deal ×60% increased damage.",
         "affixes": [
           "Vulnerable Damage",
           "Critical Strike Damage",
@@ -705,8 +703,8 @@
       },
       {
         "slot": "Ring",
-        "item": "Rare Ring",
-        "rarity": "Rare",
+        "item": "Aspect of Malice",
+        "rarity": "Legendary",
         "affixes": [
           "Vulnerable Damage",
           "Critical Strike Damage",
@@ -717,12 +715,13 @@
         "fallback_affixes": [
           "Attack Speed",
           "All Damage Multiplier"
-        ]
+        ],
+        "power": "You deal ×55% increased damage to Vulnerable enemies, and ×20% increased damage to Knocked Down enemies."
       },
       {
         "slot": "Weapon",
-        "item": "Rare Weapon",
-        "rarity": "Rare",
+        "item": "Trapper's Aspect",
+        "rarity": "Legendary",
         "affixes": [
           "Vulnerable Damage",
           "Critical Strike Damage",
@@ -733,7 +732,8 @@
         "fallback_affixes": [
           "All Damage Multiplier",
           "Physical Damage Multiplier"
-        ]
+        ],
+        "power": "Trap Skills deal ×60% increased damage to Vulnerable enemies."
       }
     ],
     "aspects": [
@@ -1064,9 +1064,9 @@
           },
           {
             "slot": "Helm",
-            "item": "Aspect of Channeling",
+            "item": "Exploiter's Aspect",
             "rarity": "Legendary",
-            "power": "While channeling a Skill, all damage is increased by ×70%.",
+            "power": "You have +50% increased Crowd Control Duration. While enemies are Unstoppable, you deal ×50% increased damage to them.",
             "affixes": [
               "Vulnerable Damage",
               "Critical Strike Damage",
@@ -1082,9 +1082,9 @@
           },
           {
             "slot": "Chest",
-            "item": "Aspect of Encircling Blades",
+            "item": "Aspect of Debilitating Toxins",
             "rarity": "Legendary",
-            "power": "Cutthroat Skills deal ×55% increased damage. This bonus increases to ×70% against Injured enemies.",
+            "power": "You gain 35% Damage Reduction, and Poisoned enemies deal 15% less damage to you.",
             "affixes": [
               "Vulnerable Damage",
               "Critical Strike Damage",
@@ -1100,9 +1100,9 @@
           },
           {
             "slot": "Pants",
-            "item": "Breakneck Bandit's Aspect",
+            "item": "Cheat's Aspect",
             "rarity": "Legendary",
-            "power": "Lucky Hit: Cutthroat Skills have up to a 50% chance to Execute enemies.\n\nCutthroat Skills deal ×55% increased damage.",
+            "power": "You gain +20% Damage Reduction and +10% increased Movement Speed. \nThese bonuses are doubled while below 50% Maximum Life.",
             "affixes": [
               "Vulnerable Damage",
               "Critical Strike Damage",
@@ -1118,9 +1118,9 @@
           },
           {
             "slot": "Boots",
-            "item": "Aspect of Stolen Vigor",
+            "item": "Smiting Aspect",
             "rarity": "Legendary",
-            "power": "Weakening or Crowd Controlling enemies increases your Cutthroat Skill damage by ×60% for 6 seconds.",
+            "power": "You have +30% increased Critical Strike Chance against Injured enemies. While you are Healthy, you gain +60% increased Crowd Control Duration.",
             "affixes": [
               "Vulnerable Damage",
               "Critical Strike Damage",
@@ -1136,9 +1136,9 @@
           },
           {
             "slot": "Amulet",
-            "item": "Exploiter's Aspect",
+            "item": "Aspect of Channeling",
             "rarity": "Legendary",
-            "power": "You have +50% increased Crowd Control Duration. While enemies are Unstoppable, you deal ×50% increased damage to them.",
+            "power": "While channeling a Skill, all damage is increased by ×70%.",
             "affixes": [
               "Vulnerable Damage",
               "Critical Strike Damage",
@@ -1154,9 +1154,9 @@
           },
           {
             "slot": "Ring",
-            "item": "Aspect of Debilitating Toxins",
+            "item": "Aspect of Encircling Blades",
             "rarity": "Legendary",
-            "power": "You gain 35% Damage Reduction, and Poisoned enemies deal 15% less damage to you.",
+            "power": "Cutthroat Skills deal ×55% increased damage. This bonus increases to ×70% against Injured enemies.",
             "affixes": [
               "Vulnerable Damage",
               "Critical Strike Damage",

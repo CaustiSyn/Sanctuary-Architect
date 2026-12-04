@@ -77,7 +77,7 @@
           "Aspect of Channeling",
           "Aspect of the Iron Warrior",
           "Accelerating Aspect",
-          "Aspect of Elemental Fate",
+          "Exploiter's Aspect",
           "Smiting Aspect",
           "Edgemaster's Aspect",
           "Irrepressible Aspect"
@@ -155,7 +155,7 @@
     ],
     "strengths": [
       "Constant movement while dealing damage: fast Helltides and Nightmare Dungeons.",
-      "Fire conversion lines up {u:Stone of Jordan} and {l:Aspect of Elemental Fate} without extra gear.",
+      "Fire conversion lines up {u:Stone of Jordan} without extra gear.",
       "Fury sustain is built from movement and hits, so it scales with pack density."
     ],
     "weaknesses": [
@@ -204,7 +204,7 @@
         "skill": "Whirlwind",
         "points": "max",
         "modifiers": "Bursting / Movement Speed / Cost Damage Bonus",
-        "note": "Engine picks. Bursting converts to Fire, which Stone of Jordan and Elemental Fate both reward."
+        "note": "Engine picks. Bursting converts to Fire, which Stone of Jordan rewards."
       },
       {
         "order": 2,
@@ -545,9 +545,9 @@
       },
       {
         "slot": "Chest",
-        "item": "Aspect of Channeling",
+        "item": "Exploiter's Aspect",
         "rarity": "Legendary",
-        "power": "While channeling a Skill, all damage is increased by ×70%.",
+        "power": "You have +50% increased Crowd Control Duration. While enemies are Unstoppable, you deal ×50% increased damage to them.",
         "affixes": [
           "Vulnerable Damage",
           "Critical Strike Chance",
@@ -581,9 +581,9 @@
       },
       {
         "slot": "Boots",
-        "item": "Accelerating Aspect",
+        "item": "Smiting Aspect",
         "rarity": "Legendary",
-        "power": "Critical Strikes with Core Skills increase your Attack Speed by +50% for 5 seconds.",
+        "power": "You have +30% increased Critical Strike Chance against Injured enemies. While you are Healthy, you gain +60% increased Crowd Control Duration.",
         "affixes": [
           "Vulnerable Damage",
           "Critical Strike Chance",
@@ -599,9 +599,9 @@
       },
       {
         "slot": "Weapon",
-        "item": "Aspect of Elemental Fate",
+        "item": "Aspect of Channeling",
         "rarity": "Legendary",
-        "power": "Gain ×60% increased damage to a set of damage types for # seconds alternating randomly between 2 sets: \nFire, Lightning, Holy, and Physical. \nCold, Poison, and Shadow.\n\nFate can favor you granting the",
+        "power": "While channeling a Skill, all damage is increased by ×70%.",
         "affixes": [
           "Vulnerable Damage",
           "Critical Strike Chance",
@@ -617,9 +617,9 @@
       },
       {
         "slot": "Weapon",
-        "item": "Smiting Aspect",
+        "item": "Accelerating Aspect",
         "rarity": "Legendary",
-        "power": "You have +30% increased Critical Strike Chance against Injured enemies. While you are Healthy, you gain +60% increased Crowd Control Duration.",
+        "power": "Critical Strikes with Core Skills increase your Attack Speed by +50% for 5 seconds.",
         "affixes": [
           "Vulnerable Damage",
           "Critical Strike Chance",
@@ -651,9 +651,9 @@
         "why": "Critical Strikes with Core Skills increase your Attack Speed by +50% for 5 seconds. Model gain: +13% Overall."
       },
       {
-        "name": "Aspect of Elemental Fate",
+        "name": "Exploiter's Aspect",
         "slot": "Any",
-        "why": "Gain ×60% increased damage to a set of damage types for # seconds alternating randomly between 2 sets: \nFire, Lightning, Holy, and Physical. \nCold, Poison, and Shadow.\n\nFate can favor you granting the same bonus more than once, stacking up to # times. At Maximum, it's your lucky day! Model gain: +12% Overall."
+        "why": "You have +50% increased Crowd Control Duration. While enemies are Unstoppable, you deal ×50% increased damage to them. Replaces {l:Aspect of Elemental Fate}: no free slot in this build can take it (game aspect slot rules)."
       },
       {
         "name": "Smiting Aspect",
@@ -742,9 +742,8 @@
           },
           {
             "slot": "Chest",
-            "item": "Aspect of Channeling",
-            "rarity": "Legendary",
-            "power": "While channeling a Skill, all damage is increased by ×70%.",
+            "item": "Rare Chest",
+            "rarity": "Rare",
             "affixes": [
               "Vulnerable Damage",
               "Critical Strike Chance",
@@ -795,8 +794,8 @@
           },
           {
             "slot": "Amulet",
-            "item": "Rare Amulet",
-            "rarity": "Rare",
+            "item": "Aspect of Channeling",
+            "rarity": "Legendary",
             "affixes": [
               "Vulnerable Damage",
               "Critical Strike Chance",
@@ -808,7 +807,8 @@
             "fallback_affixes": [
               "All Damage Multiplier",
               "Maximum Life"
-            ]
+            ],
+            "power": "While channeling a Skill, all damage is increased by ×70%."
           },
           {
             "slot": "Ring",
@@ -994,9 +994,9 @@
           },
           {
             "slot": "Chest",
-            "item": "Aspect of Channeling",
+            "item": "Aspect of the Iron Warrior",
             "rarity": "Legendary",
-            "power": "While channeling a Skill, all damage is increased by ×70%.",
+            "power": "Iron Skin grants Unstoppable, and 40% Damage Reduction.",
             "affixes": [
               "Vulnerable Damage",
               "Critical Strike Chance",
@@ -1012,9 +1012,9 @@
           },
           {
             "slot": "Pants",
-            "item": "Exploiter's Aspect",
+            "item": "Irrepressible Aspect",
             "rarity": "Legendary",
-            "power": "You have +50% increased Crowd Control Duration. While enemies are Unstoppable, you deal ×50% increased damage to them.",
+            "power": "Casting a Weapon Mastery Skill Fortifies you for 5% of your Maximum Life. Increase your Maximum Life by +45%.",
             "affixes": [
               "Vulnerable Damage",
               "Critical Strike Chance",
@@ -1030,9 +1030,9 @@
           },
           {
             "slot": "Boots",
-            "item": "Aspect of the Iron Warrior",
+            "item": "Exploiter's Aspect",
             "rarity": "Legendary",
-            "power": "Iron Skin grants Unstoppable, and 40% Damage Reduction.",
+            "power": "You have +50% increased Crowd Control Duration. While enemies are Unstoppable, you deal ×50% increased damage to them.",
             "affixes": [
               "Vulnerable Damage",
               "Critical Strike Chance",
@@ -1084,9 +1084,9 @@
           },
           {
             "slot": "Weapon (2H)",
-            "item": "Edgemaster's Aspect",
+            "item": "Aspect of Channeling",
             "rarity": "Legendary",
-            "power": "Skills deal up to ×60% increased damage based on your available Primary Resource when cast, receiving the maximum benefit while you have full Primary Resource.",
+            "power": "While channeling a Skill, all damage is increased by ×70%.",
             "affixes": [
               "Vulnerable Damage",
               "Critical Strike Chance",
@@ -1287,7 +1287,7 @@
       "swaps": [
         "Main skill: {s:Upheaval} instead of {s:Whirlwind}",
         "Swap {l:Aspect of Channeling} for {l:Aspect of the Relentless Armsmaster}",
-        "Swap {l:Aspect of Elemental Fate} for {l:Aspect of Tempering Blows}",
+        "Swap {l:Exploiter's Aspect} for {l:Aspect of Tempering Blows}",
         "Drop {l:Smiting Aspect}",
         "Drop {l:Edgemaster's Aspect}",
         "Swap {u:Bane of Ahjad-Den} for {u:Hellhammer}",

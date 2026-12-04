@@ -640,9 +640,8 @@
       },
       {
         "slot": "Chest",
-        "item": "Aspect of Slaughter",
-        "rarity": "Legendary",
-        "power": "You gain +45% increased Movement Speed. Taking damage from Close enemies Slows you by 30% for 2 seconds.",
+        "item": "Rare Chest",
+        "rarity": "Rare",
         "affixes": [
           "Vulnerable Damage",
           "Critical Strike Chance",
@@ -674,9 +673,9 @@
       },
       {
         "slot": "Boots",
-        "item": "Aspect of Inner Calm",
+        "item": "Aspect of Slaughter",
         "rarity": "Legendary",
-        "power": "While standing still, deal up to ×75% increased damage.",
+        "power": "You gain +45% increased Movement Speed. Taking damage from Close enemies Slows you by 30% for 2 seconds.",
         "affixes": [
           "Vulnerable Damage",
           "Critical Strike Chance",
@@ -708,8 +707,8 @@
       },
       {
         "slot": "Ring",
-        "item": "Rare Ring",
-        "rarity": "Rare",
+        "item": "Aspect of Inner Calm",
+        "rarity": "Legendary",
         "affixes": [
           "Vulnerable Damage",
           "Critical Strike Chance",
@@ -720,7 +719,8 @@
         "fallback_affixes": [
           "All Damage Multiplier",
           "Maximum Life"
-        ]
+        ],
+        "power": "While standing still, deal up to ×75% increased damage."
       },
       {
         "slot": "Weapon",
@@ -1100,9 +1100,9 @@
           },
           {
             "slot": "Chest",
-            "item": "Aspect of Channeling",
+            "item": "Aspect of the Iron Warrior",
             "rarity": "Legendary",
-            "power": "While channeling a Skill, all damage is increased by ×70%.",
+            "power": "Iron Skin grants Unstoppable, and 40% Damage Reduction.",
             "affixes": [
               "Vulnerable Damage",
               "Critical Strike Chance",
@@ -1118,9 +1118,9 @@
           },
           {
             "slot": "Pants",
-            "item": "Exploiter's Aspect",
+            "item": "Irrepressible Aspect",
             "rarity": "Legendary",
-            "power": "You have +50% increased Crowd Control Duration. While enemies are Unstoppable, you deal ×50% increased damage to them.",
+            "power": "Casting a Weapon Mastery Skill Fortifies you for 5% of your Maximum Life. Increase your Maximum Life by +45%.",
             "affixes": [
               "Vulnerable Damage",
               "Critical Strike Chance",
@@ -1136,9 +1136,9 @@
           },
           {
             "slot": "Boots",
-            "item": "Aspect of the Iron Warrior",
+            "item": "Exploiter's Aspect",
             "rarity": "Legendary",
-            "power": "Iron Skin grants Unstoppable, and 40% Damage Reduction.",
+            "power": "You have +50% increased Crowd Control Duration. While enemies are Unstoppable, you deal ×50% increased damage to them.",
             "affixes": [
               "Vulnerable Damage",
               "Critical Strike Chance",
@@ -1190,9 +1190,9 @@
           },
           {
             "slot": "Weapon (2H)",
-            "item": "Edgemaster's Aspect",
+            "item": "Aspect of Channeling",
             "rarity": "Legendary",
-            "power": "Skills deal up to ×60% increased damage based on your available Primary Resource when cast, receiving the maximum benefit while you have full Primary Resource.",
+            "power": "While channeling a Skill, all damage is increased by ×70%.",
             "affixes": [
               "Vulnerable Damage",
               "Critical Strike Chance",

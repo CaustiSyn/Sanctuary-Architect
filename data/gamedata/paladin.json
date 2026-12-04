@@ -3270,6 +3270,13 @@
    "name": "Aspect of Celestial Strife",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Keyword_Arbiter",
@@ -3303,6 +3310,13 @@
    "name": "Aspect of Proselytizing",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Skill_Divine",
@@ -3336,6 +3350,13 @@
    "name": "Aspect of the Valintyr",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Skill_Primary_Justice",
@@ -3365,6 +3386,13 @@
    "name": "Bulwark's Aspect",
    "type": "Defensive",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Search_Block",
@@ -3403,6 +3431,15 @@
    "name": "Lord of Blood's Aspect",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_Healing",
@@ -3419,6 +3456,13 @@
    "name": "Vanguard's Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Search_Damage",
@@ -3448,6 +3492,13 @@
    "name": "Aspect of Lagera's Sovereignty",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Skill_Disciple",
@@ -3477,6 +3528,10 @@
    "name": "Aspect of Akarat's Blessing",
    "type": "Resource",
    "max_rank": 16,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_Block",
@@ -3491,6 +3546,13 @@
    "name": "Aspect of the Indomitable",
    "type": "Defensive",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_Block",
@@ -3519,6 +3581,10 @@
    "name": "(DNS) of Righteous Pursuit Aspect",
    "type": "Mobility",
    "max_rank": 11,
+   "slots": [
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility"
@@ -3546,6 +3612,15 @@
    "name": "Aspect of the Northern Guard",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -3560,6 +3635,13 @@
    "name": "Aspect of Glynn's Anvil",
    "type": "Defensive",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Keyword_Guardian",
@@ -3587,6 +3669,13 @@
    "name": "Aspect of the Juggernaut's Covenant",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Skill_Juggernaut",
@@ -3617,6 +3706,13 @@
    "name": "Aspect of the Zealot's Covenant",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Skill_Zealot",
@@ -3648,6 +3744,13 @@
    "name": "Aspect of Jacques' Fervor",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_Critical",
@@ -3676,6 +3779,13 @@
    "name": "Apostle's Aspect",
    "type": "Defensive",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Search_Healing",
@@ -3690,6 +3800,13 @@
    "name": "The Penitent's Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_Critical",
@@ -3730,6 +3847,13 @@
    "name": "Aspect of Lapa's Scripture",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_Thorns",
@@ -3744,6 +3868,13 @@
    "name": "Aspect of Tyrael's Jurisdiction",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Keyword_Arbiter",
@@ -3773,6 +3904,13 @@
    "name": "Aspect of Ascension",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Skill_Primary_Angelic",
@@ -3803,6 +3941,13 @@
    "name": "Aspect of the Judicator",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Keyword_Judgement",
@@ -3831,6 +3976,13 @@
    "name": "Aspect of Watkins' Law",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Skill_Divine",
@@ -3861,6 +4013,10 @@
    "name": "Aspect of Pilgrim's Progress",
    "type": "Resource",
    "max_rank": 21,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Skill_Primary_Angelic",
@@ -3876,6 +4032,15 @@
    "name": "Aspect of Valiance",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -3891,6 +4056,15 @@
    "name": "Aspect of Dominance",
    "type": "Utility",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_CrowdControl",
@@ -3906,6 +4080,10 @@
    "name": "Aspect of Swift Spirit",
    "type": "Mobility",
    "max_rank": 21,
+   "slots": [
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -3933,6 +4111,13 @@
    "name": "Aspect of Militance",
    "type": "Defensive",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Keyword_Fortify",
@@ -3966,6 +4151,15 @@
    "name": "Aspect of the Disciple",
    "type": "Utility",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Skill_Disciple",
@@ -3994,6 +4188,13 @@
    "name": "Aspect of the Golden Hour",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Keyword_Judgement",
@@ -4023,6 +4224,13 @@
    "name": "Aspect of Firm Decree",
    "type": "Defensive",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Keyword_Judgement",
@@ -4050,6 +4258,15 @@
    "name": "Aspect of the Light's Mending",
    "type": "Utility",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Keyword_Judgement",
@@ -4078,6 +4295,15 @@
    "name": "Aspect of Dazzling Light",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -4094,6 +4320,10 @@
    "name": "Aspect of Dedication",
    "type": "Resource",
    "max_rank": 21,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Keyword_Judgement",
@@ -4111,6 +4341,13 @@
    "name": "Aspect of Exorcism",
    "type": "Offensive",
    "max_rank": 16,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Keyword_Execute",
@@ -4125,6 +4362,13 @@
    "name": "Aspect of Angelic Masterwork",
    "type": "Defensive",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Skill_Primary_Angelic",
@@ -4156,6 +4400,10 @@
    "name": "Aspect of the Arbiter's Zephyr",
    "type": "Mobility",
    "max_rank": 21,
+   "slots": [
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -4172,6 +4420,10 @@
    "name": "Aspect of Contemplation",
    "type": "Resource",
    "max_rank": 21,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Keyword_Judgement",
@@ -4187,6 +4439,13 @@
    "name": "Virtuous Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Skill_Primary_Valor",
@@ -4215,6 +4474,13 @@
    "name": "Aspect of Chastisement",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Skill_Juggernaut",
@@ -4247,6 +4513,15 @@
    "name": "Aspect of Excellence",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Keyword_Guardian",
@@ -4277,6 +4552,10 @@
    "name": "Aspect of Holy Cadence",
    "type": "Mobility",
    "max_rank": 21,
+   "slots": [
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -4305,6 +4584,13 @@
    "name": "Aspect of Utmost Glory",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Keyword_Weaken",
@@ -4335,6 +4621,13 @@
    "name": "Aspect of Holy Punishment",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_Damage",
@@ -4364,6 +4657,13 @@
    "name": "Revelator's Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Skill_Zealot",
@@ -4394,6 +4694,13 @@
    "name": "Aspect of Heavenly Strength",
    "type": "Defensive",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_DamageReduction",

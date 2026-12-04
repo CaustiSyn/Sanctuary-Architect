@@ -25,6 +25,7 @@ import lineage  # noqa: E402  (near-duplicate detection and version history)
 import lootfilter  # noqa: E402  (in-game loot filter import codes)
 import submitters  # noqa: E402  (who submitted each build)
 import equip_rules  # noqa: E402  (which uniques and weapon types each class can equip)
+import aspect_slots  # noqa: E402  (which gear slots each aspect can be imprinted on)
 import gear_stages  # noqa: E402  (Starter / Mid / Final gear tabs and item availability by stage)
 import tempering  # noqa: E402  (temper + masterwork per gear slot, checked against the game's manuals)
 import fallback_affixes  # noqa: E402  (5th/6th "if the roll is off" affixes per slot, from the game's affix pool)
@@ -143,6 +144,7 @@ def validate(d):
     errors += removed_consumables(d)
     errors += [f"war_plans: {e}" for e in warplans_plan.plan(d)[1]]
     errors += equip_rules.guide_problems(d)
+    errors += aspect_slots.guide_problems(d)
     errors_s, warnings_s = gear_stages.problems(d)
     errors += errors_s
     warnings += warnings_s

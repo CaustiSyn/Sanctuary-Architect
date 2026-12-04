@@ -16,6 +16,11 @@ import math
 from pathlib import Path
 
 from .gamedata import ROOT, assumptions, by_name, load_class, norm
+import sys as _sys
+
+_sys.path.insert(0, str(ROOT / "skill" / "scripts"))
+import aspect_slots  # noqa: E402  (which gear slots each aspect can be imprinted on)
+
 from .model import CONTENT, Build, effect_applies, evaluate, evaluate_all, grade, skill_tags, temper_applies
 
 OBJECTIVES = CONTENT + ("overall",)
@@ -113,7 +118,16 @@ def gear_search(build, data, objective, A, beam=5, exclude=(), max_items=None, u
                   if norm(it["name"]) not in ex and (mythics or not it.get("mythic"))]
 
     def slots_left(b):
-        """Free gear slots after the uniques, or None if the uniques do not fit."""
+        """Free gear slots after the uniques, or None if the uniques do not fit or the aspects
+        cannot all sit on slots they may be imprinted on (game data `slots`)."""
+        free = free_after_uniques(b)
+        if free is None:
+            return None
+        if len(b.aspects) > len(free) or aspect_slots.assign(b.aspects, free, b.cls) is None:
+            return None
+        return len(free) - len(b.aspects)
+
+    def free_after_uniques(b):
         free = list(slots)
         for u in b.uniques:
             s = u.get("slot")
@@ -129,7 +143,7 @@ def gear_search(build, data, objective, A, beam=5, exclude=(), max_items=None, u
                 free.remove(s)
             else:
                 return None
-        return len(free) - len(b.aspects)
+        return free
 
     def with_item(b, it, need, kind):
         bar_names = b.bar_names()

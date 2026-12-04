@@ -86,10 +86,10 @@
           "Aspect of Channeling",
           "Aspect of Conflagration",
           "Vanquishing Aspect",
-          "Shattered Aspect",
+          "Exploiter's Aspect",
           "Shivering Aspect",
           "Aspect of the Protector",
-          "Elementalist's Aspect"
+          "Juggernaut's Aspect"
         ],
         "uniques": [
           "Flamescar",
@@ -151,7 +151,7 @@
     }
   },
   "overview": {
-    "summary": "**AI-crafted, off-meta.** The Sanctuary Architect theorycraft engine built this from Diablo IV game data, not from a meta guide. It tried every damaging Sorcerer skill as the main skill (with the app's Ball Lightning meta build excluded) and searched modifiers, aspects, uniques, Paragon legendary nodes, glyphs and tempers for the best Pit push score.\n\n{s:Incinerate} won because channelling unlocks a stack of separate [x] multipliers: {s:Focused Flame} raises the channel ramp to x200%, {l:Aspect of Channeling} adds x70% to everything while channelling, {u:Flamescar} adds a final x300% charge, and {l:Aspect of Conflagration} adds x45% Burning. A second layer comes from crowd control: {s:Frost Nova} and {u:Raiment of the Infinite} lock packs in place, which turns on {l:Vanquishing Aspect}, {l:Shattered Aspect} and {l:Shivering Aspect}.\n\nEvery number here is a model estimate on a typical endgame character. Treat this as a strong lead to test on a low Pit tier before you Masterwork anything.",
+    "summary": "**AI-crafted, off-meta.** The Sanctuary Architect theorycraft engine built this from Diablo IV game data, not from a meta guide. It tried every damaging Sorcerer skill as the main skill (with the app's Ball Lightning meta build excluded) and searched modifiers, aspects, uniques, Paragon legendary nodes, glyphs and tempers for the best Pit push score.\n\n{s:Incinerate} won because channelling unlocks a stack of separate [x] multipliers: {s:Focused Flame} raises the channel ramp to x200%, {l:Aspect of Channeling} adds x70% to everything while channelling, {u:Flamescar} adds a final x300% charge, and {l:Aspect of Conflagration} adds x45% Burning. A second layer comes from crowd control: {s:Frost Nova} and {u:Raiment of the Infinite} lock packs in place, which turns on {l:Vanquishing Aspect} and {l:Shivering Aspect}.\n\nEvery number here is a model estimate on a typical endgame character. Treat this as a strong lead to test on a low Pit tier before you Masterwork anything.",
     "core_mechanic": "Channel {s:Incinerate} into crowd-controlled packs: channel multipliers x CC multipliers x Vulnerable.",
     "playstyle": "Stationary channeller. {s:Teleport} into a pack ({u:Raiment of the Infinite} pulls Close enemies and gives 50% Damage Reduction for 8 seconds), drop {s:Frost Nova}, then hold {s:Incinerate}. Move only between packs. Bosses get {s:Inferno} and a long channel.",
     "key_items": [
@@ -224,7 +224,7 @@
       },
       {
         "action": "Cast {s:Frost Nova}",
-        "detail": "Freezes the pulled pack: turns on {l:Vanquishing Aspect}, {l:Shattered Aspect} and {l:Shivering Aspect}."
+        "detail": "Freezes the pulled pack: turns on {l:Vanquishing Aspect} and {l:Shivering Aspect}."
       },
       {
         "action": "Channel {s:Incinerate} to full ramp",
@@ -479,9 +479,9 @@
       },
       {
         "slot": "Helm",
-        "item": "Aspect of Channeling",
+        "item": "Aspect of the Protector",
         "rarity": "Legendary",
-        "power": "While channeling a Skill, all damage is increased by ×70%.",
+        "power": "Damaging an Elite enemy grants you a Barrier for 100% of your Maximum Life for 10 seconds. This effect can only happen once every 20 seconds.",
         "affixes": [
           "Vulnerable Damage",
           "Maximum Life",
@@ -497,9 +497,9 @@
       },
       {
         "slot": "Pants",
-        "item": "Aspect of Conflagration",
+        "item": "Juggernaut's Aspect",
         "rarity": "Legendary",
-        "power": "While channeling Incinerate, your Burning damage is increased by ×45%. \n\nEnemies damaged by Incinerate explode, Burning all surrounding enemies for 0 over 6 seconds. Can only occur once every 3 second",
+        "power": "You gain +150% Total Armor, but your Evade has 100% increased Cooldown.",
         "affixes": [
           "Vulnerable Damage",
           "Maximum Life",
@@ -515,9 +515,9 @@
       },
       {
         "slot": "Boots",
-        "item": "Vanquishing Aspect",
+        "item": "Exploiter's Aspect",
         "rarity": "Legendary",
-        "power": "You deal ×90% more damage to Incapacitated enemies.",
+        "power": "You have +50% increased Crowd Control Duration. While enemies are Unstoppable, you deal ×50% increased damage to them.",
         "affixes": [
           "Vulnerable Damage",
           "Maximum Life",
@@ -533,9 +533,9 @@
       },
       {
         "slot": "Amulet",
-        "item": "Shattered Aspect",
+        "item": "Aspect of Channeling",
         "rarity": "Legendary",
-        "power": "After Freeze expires, enemies explode for ×75% of the damage you dealt to them while Frozen.",
+        "power": "While channeling a Skill, all damage is increased by ×70%.",
         "affixes": [
           "Vulnerable Damage",
           "Maximum Life",
@@ -569,9 +569,9 @@
       },
       {
         "slot": "Ring",
-        "item": "Aspect of the Protector",
+        "item": "Aspect of Conflagration",
         "rarity": "Legendary",
-        "power": "Damaging an Elite enemy grants you a Barrier for 100% of your Maximum Life for 10 seconds. This effect can only happen once every 20 seconds.",
+        "power": "While channeling Incinerate, your Burning damage is increased by ×45%. \n\nEnemies damaged by Incinerate explode, Burning all surrounding enemies for 0 over 6 seconds. Can only occur once every 3 second",
         "affixes": [
           "Vulnerable Damage",
           "Maximum Life",
@@ -587,9 +587,9 @@
       },
       {
         "slot": "Offhand",
-        "item": "Elementalist's Aspect",
+        "item": "Vanquishing Aspect",
         "rarity": "Legendary",
-        "power": "Skill Casts at or above 100 Mana gain a +45% increased Critical Strike Chance.",
+        "power": "You deal ×90% more damage to Incapacitated enemies.",
         "affixes": [
           "Vulnerable Damage",
           "Maximum Life",
@@ -621,9 +621,9 @@
         "why": "You deal ×90% more damage to Incapacitated enemies. Model gain: +20% Pit push."
       },
       {
-        "name": "Shattered Aspect",
+        "name": "Exploiter's Aspect",
         "slot": "Any",
-        "why": "After Freeze expires, enemies explode for ×75% of the damage you dealt to them while Frozen. Model gain: +17% Pit push."
+        "why": "You have +50% increased Crowd Control Duration. While enemies are Unstoppable, you deal ×50% increased damage to them. Replaces {l:Shattered Aspect}: no free slot in this build can take it (game aspect slot rules)."
       },
       {
         "name": "Shivering Aspect",
@@ -636,9 +636,9 @@
         "why": "Damaging an Elite enemy grants you a Barrier for 100% of your Maximum Life for 10 seconds. This effect can only happen once every 20 seconds. Model gain: +16% Pit push."
       },
       {
-        "name": "Elementalist's Aspect",
+        "name": "Juggernaut's Aspect",
         "slot": "Any",
-        "why": "Skill Casts at or above 100 Mana gain a +45% increased Critical Strike Chance. Model gain: +15% Pit push."
+        "why": "You gain +150% Total Armor, but your Evade has 100% increased Cooldown. Replaces {l:Elementalist's Aspect}: no free slot in this build can take it (game aspect slot rules)."
       }
     ],
     "uniques": [
@@ -714,9 +714,8 @@
           },
           {
             "slot": "Helm",
-            "item": "Aspect of Channeling",
-            "rarity": "Legendary",
-            "power": "While channeling a Skill, all damage is increased by ×70%.",
+            "item": "Rare Helm",
+            "rarity": "Rare",
             "affixes": [
               "Vulnerable Damage",
               "Maximum Life",
@@ -766,8 +765,8 @@
           },
           {
             "slot": "Amulet",
-            "item": "Rare Amulet",
-            "rarity": "Rare",
+            "item": "Aspect of Channeling",
+            "rarity": "Legendary",
             "affixes": [
               "Vulnerable Damage",
               "Maximum Life",
@@ -779,7 +778,8 @@
             "fallback_affixes": [
               "Attack Speed",
               "Critical Strike Chance"
-            ]
+            ],
+            "power": "While channeling a Skill, all damage is increased by ×70%."
           },
           {
             "slot": "Ring",
@@ -886,9 +886,9 @@
           },
           {
             "slot": "Helm",
-            "item": "Aspect of Channeling",
+            "item": "Aspect of the Protector",
             "rarity": "Legendary",
-            "power": "While channeling a Skill, all damage is increased by ×70%.",
+            "power": "Damaging an Elite enemy grants you a Barrier for 100% of your Maximum Life for 10 seconds. This effect can only happen once every 20 seconds.",
             "affixes": [
               "Vulnerable Damage",
               "Maximum Life",
@@ -904,9 +904,9 @@
           },
           {
             "slot": "Pants",
-            "item": "Aspect of Conflagration",
+            "item": "Juggernaut's Aspect",
             "rarity": "Legendary",
-            "power": "While channeling Incinerate, your Burning damage is increased by ×45%. \n\nEnemies damaged by Incinerate explode, Burning all surrounding enemies for 0 over 6 seconds. Can only occur once every 3 second",
+            "power": "You gain +150% Total Armor, but your Evade has 100% increased Cooldown.",
             "affixes": [
               "Vulnerable Damage",
               "Maximum Life",
@@ -922,9 +922,9 @@
           },
           {
             "slot": "Boots",
-            "item": "Vanquishing Aspect",
+            "item": "Exploiter's Aspect",
             "rarity": "Legendary",
-            "power": "You deal ×90% more damage to Incapacitated enemies.",
+            "power": "You have +50% increased Crowd Control Duration. While enemies are Unstoppable, you deal ×50% increased damage to them.",
             "affixes": [
               "Vulnerable Damage",
               "Maximum Life",
@@ -940,9 +940,9 @@
           },
           {
             "slot": "Amulet",
-            "item": "Shattered Aspect",
+            "item": "Aspect of Channeling",
             "rarity": "Legendary",
-            "power": "After Freeze expires, enemies explode for ×75% of the damage you dealt to them while Frozen.",
+            "power": "While channeling a Skill, all damage is increased by ×70%.",
             "affixes": [
               "Vulnerable Damage",
               "Maximum Life",
@@ -976,9 +976,9 @@
           },
           {
             "slot": "Ring",
-            "item": "Aspect of the Protector",
+            "item": "Aspect of Conflagration",
             "rarity": "Legendary",
-            "power": "Damaging an Elite enemy grants you a Barrier for 100% of your Maximum Life for 10 seconds. This effect can only happen once every 20 seconds.",
+            "power": "While channeling Incinerate, your Burning damage is increased by ×45%. \n\nEnemies damaged by Incinerate explode, Burning all surrounding enemies for 0 over 6 seconds. Can only occur once every 3 second",
             "affixes": [
               "Vulnerable Damage",
               "Maximum Life",
@@ -994,9 +994,9 @@
           },
           {
             "slot": "Offhand",
-            "item": "Elementalist's Aspect",
+            "item": "Vanquishing Aspect",
             "rarity": "Legendary",
-            "power": "Skill Casts at or above 100 Mana gain a +45% increased Critical Strike Chance.",
+            "power": "You deal ×90% more damage to Incapacitated enemies.",
             "affixes": [
               "Vulnerable Damage",
               "Maximum Life",
@@ -1121,8 +1121,7 @@
       "name": "Bossing pivot",
       "purpose": "Bossing",
       "swaps": [
-        "Swap {l:Vanquishing Aspect} for {l:Exploiter's Aspect}",
-        "Swap {l:Shattered Aspect} for {l:Flash Fire Aspect}",
+        "Swap {l:Vanquishing Aspect} for {l:Flash Fire Aspect}",
         "Swap {l:Shivering Aspect} for {l:Storm Splitter's Aspect}",
         "Drop {l:Aspect of the Protector}",
         "Swap {u:Raiment of the Infinite} for {u:Stone of Jordan}",
@@ -1134,8 +1133,7 @@
       "name": "Overall pivot",
       "purpose": "Overall",
       "swaps": [
-        "Swap {l:Vanquishing Aspect} for {l:Exploiter's Aspect}",
-        "Swap {l:Shattered Aspect} for {l:Storm Splitter's Aspect}",
+        "Swap {l:Vanquishing Aspect} for {l:Storm Splitter's Aspect}",
         "Swap {l:Shivering Aspect} for {l:Flash Fire Aspect}",
         "Drop {l:Aspect of the Protector}",
         "Swap {u:Raiment of the Infinite} for {u:Heir of Perdition}",
@@ -1283,6 +1281,10 @@
     "Searing Heat": {
       "kind": "Variant pick",
       "text": "Pyromancy Skills have a +5% increased Critical Strike Chance and all of your Skills deal increased Direct damage equal to 10% of your Critical Strike Damage Bonus, up to ×70%."
+    },
+    "Juggernaut's Aspect": {
+      "kind": "Aspect · Defensive",
+      "text": "You gain +150% Total Armor, but your Evade has 100% increased Cooldown."
     }
   },
   "sources": [

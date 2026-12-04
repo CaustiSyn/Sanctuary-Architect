@@ -3207,6 +3207,12 @@
    "name": "Aspect of Frozen Memories",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_Sorc_Cold",
@@ -3256,6 +3262,12 @@
    "name": "Aspect of Abundant Energy",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_Sorc_Lightning",
@@ -3289,6 +3301,12 @@
    "name": "Shattered Aspect",
    "type": "Offensive",
    "max_rank": 26,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Build_Sorc_Cold",
@@ -3318,6 +3336,14 @@
    "name": "Aspect of Binding Embers",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Flex_Sorc_FlameShield",
@@ -3334,6 +3360,12 @@
    "name": "Snowguard's Aspect",
    "type": "Defensive",
    "max_rank": 21,
+   "slots": [
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Flex_Sorc_Blizzard",
@@ -3366,6 +3398,13 @@
    "name": "Aspect of Arcane Ward",
    "type": "Defensive",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_DamageReduction",
@@ -3394,6 +3433,12 @@
    "name": "Flash Fire Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Keyword_Healthy",
@@ -3431,6 +3476,12 @@
    "name": "Aspect of the Untarnished Blaze",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Keyword_Healthy",
@@ -3464,6 +3515,12 @@
    "name": "Aspect of Piercing Static",
    "type": "Offensive",
    "max_rank": 16,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Archetype_Sorcerer_Shock_Signature",
@@ -3511,6 +3568,12 @@
    "name": "Frostblitz Aspect",
    "type": "Defensive",
    "max_rank": 21,
+   "slots": [
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Flex_Sorc_FrostNova",
@@ -3544,6 +3607,10 @@
    "name": "Aspect of Refutation",
    "type": "Resource",
    "max_rank": 16,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Skill_Primary_Defensive",
@@ -3557,6 +3624,10 @@
    "name": "Charged Aspect",
    "type": "Mobility",
    "max_rank": 16,
+   "slots": [
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -3588,6 +3659,12 @@
    "name": "Aspect of Frozen Orbit",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Archetype_Sorcerer_Frost_Signature",
@@ -3620,6 +3697,12 @@
    "name": "Aspect of Merciless Cold",
    "type": "Offensive",
    "max_rank": 16,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Archetype_Sorcerer_Frost_Signature",
@@ -3649,6 +3732,12 @@
    "name": "Serpentine Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Flex_Sorc_Hydra",
@@ -3684,6 +3773,12 @@
    "name": "Conjuration Master's Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Skill_Primary_Conjuration",
@@ -3713,6 +3808,12 @@
    "name": "Aspect of Armageddon",
    "type": "Offensive",
    "max_rank": 31,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_Copy_Ultimate",
@@ -3741,6 +3842,12 @@
    "name": "Aspect of Conflagration",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_Sorc_Fire",
@@ -3779,6 +3886,12 @@
    "name": "Aspect of Ancient Flame",
    "type": "Offensive",
    "max_rank": 16,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_Cooldown",
@@ -3810,6 +3923,12 @@
    "name": "Aspect of Engulfing Flames",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_Sorc_Fire",
@@ -3860,6 +3979,10 @@
    "name": "Incendiary Aspect",
    "type": "Resource",
    "max_rank": 21,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Spender_Sorc_Incinerate",
@@ -3879,6 +4002,15 @@
    "name": "Aspect of Singed Extremities",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -3896,6 +4028,10 @@
    "name": "Flamewalker's Aspect",
    "type": "Mobility",
    "max_rank": 21,
+   "slots": [
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Flex_Sorc_Firewall",
@@ -3914,6 +4050,12 @@
    "name": "Aspect of Shattered Stars",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Flex_Sorc_Meteor",
@@ -3951,6 +4093,12 @@
    "name": "Aspect of Searing Impact",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Skill_Fire",
@@ -3984,6 +4132,12 @@
    "name": "Glacial Aspect",
    "type": "Offensive",
    "max_rank": 16,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Keyword_Chill",
@@ -4005,6 +4159,12 @@
    "name": "Lingering Aspect",
    "type": "Offensive",
    "max_rank": 16,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Skill_Primary_Mastery",
@@ -4033,6 +4193,13 @@
    "name": "Snowveiled Aspect",
    "type": "Defensive",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Search_DamageReduction",
@@ -4061,6 +4228,12 @@
    "name": "Aspect of the Frozen Wake",
    "type": "Offensive",
    "max_rank": 16,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_Sorc_Cold",
@@ -4092,6 +4265,15 @@
    "name": "Aspect of Piercing Cold",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -4124,6 +4306,12 @@
    "name": "Encased Aspect",
    "type": "Defensive",
    "max_rank": 21,
+   "slots": [
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Build_Sorc_Cold",
@@ -4159,6 +4347,15 @@
    "name": "Aspect of Fortune",
    "type": "Utility",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -4194,6 +4391,12 @@
    "name": "Aspect of Biting Cold",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Keyword_Vulnerable",
@@ -4226,6 +4429,12 @@
    "name": "Storm Swell Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Keyword_Freeze",
@@ -4256,6 +4465,12 @@
    "name": "Sunderfrost Aspect",
    "type": "Offensive",
    "max_rank": 26,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Search_Damage",
@@ -4289,6 +4504,12 @@
    "name": "Aspect of the Frozen Tundra",
    "type": "Offensive",
    "max_rank": 16,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_Sorc_Cold",
@@ -4323,6 +4544,12 @@
    "name": "Blasting Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Build_Sorc_Cold",
@@ -4375,6 +4602,12 @@
    "name": "Aspect of Overwhelming Currents",
    "type": "Offensive",
    "max_rank": 16,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_Sorc_Lightning",
@@ -4406,6 +4639,10 @@
    "name": "Recharging Aspect",
    "type": "Resource",
    "max_rank": 16,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Search_ResourceMana",
@@ -4422,6 +4659,14 @@
    "name": "Gravitational Aspect",
    "type": "Utility",
    "max_rank": 16,
+   "slots": [
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Flex_Sorc_BallLightning",
@@ -4441,6 +4686,13 @@
    "name": "Mage-Lord's Aspect",
    "type": "Defensive",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Build_Sorc_Lightning",
@@ -4474,6 +4726,12 @@
    "name": "Aspect of Splintering Energy",
    "type": "Offensive",
    "max_rank": 61,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_Sorc_Lightning",
@@ -4506,6 +4764,12 @@
    "name": "Aspect of the Unbroken Tether",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Spender_Sorc_ChainLightning",
@@ -4524,6 +4788,10 @@
    "name": "Aspect of the Bounding Conduit",
    "type": "Mobility",
    "max_rank": 21,
+   "slots": [
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Flex_Sorc_Teleport",
@@ -4544,6 +4812,12 @@
    "name": "Stable Aspect",
    "type": "Offensive",
    "max_rank": 22,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Build_Sorc_RequiresCracklingEnergy",
@@ -4560,6 +4834,12 @@
    "name": "Storm Splitter's Aspect",
    "type": "Offensive",
    "max_rank": 16,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Search_Lightning",
@@ -4590,6 +4870,10 @@
    "name": "Prodigy's Aspect",
    "type": "Resource",
    "max_rank": 16,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Build_Sorc_Generic",
@@ -4605,6 +4889,12 @@
    "name": "Aspect of the Unwavering",
    "type": "Defensive",
    "max_rank": 17,
+   "slots": [
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_Cooldown",
@@ -4623,6 +4913,10 @@
    "name": "Aspect of Elemental Attunement",
    "type": "Resource",
    "max_rank": 16,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_Cooldown",
@@ -4637,6 +4931,12 @@
    "name": "Elementalist's Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Build_Sorc_Generic",
@@ -4664,6 +4964,13 @@
    "name": "Aspect of Concentration",
    "type": "Defensive",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_DamageReduction",
@@ -4693,6 +5000,13 @@
    "name": "Vanquishing Aspect",
    "type": "Offensive",
    "max_rank": 31,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Keyword_Incapacitated",
@@ -4726,6 +5040,12 @@
    "name": "Everliving Aspect",
    "type": "Defensive",
    "max_rank": 21,
+   "slots": [
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Keyword_Vulnerable",
@@ -4762,6 +5082,10 @@
    "name": "Aspect of Efficiency",
    "type": "Resource",
    "max_rank": 16,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_Sorc_Generic",
@@ -4784,6 +5108,12 @@
    "name": "Aspect of Searing Wards",
    "type": "Defensive",
    "max_rank": 21,
+   "slots": [
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Flex_Sorc_Firewall",
@@ -4802,6 +5132,15 @@
    "name": "Aspect of Warmth",
    "type": "Utility",
    "max_rank": 11,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -4833,6 +5172,12 @@
    "name": "Battle Caster's Aspect",
    "type": "Offensive",
    "max_rank": 16,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Build_Sorc_Cold",
@@ -4886,6 +5231,15 @@
    "name": "Aspect of Shredding Blades",
    "type": "Utility",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -4919,6 +5273,12 @@
    "name": "Flamethrower's Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Build_Sorc_Fire",
@@ -4938,6 +5298,12 @@
    "name": "Aspect of Combustion",
    "type": "Offensive",
    "max_rank": 31,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_Sorc_Fire",
@@ -4972,6 +5338,13 @@
    "name": "Aspect of Tenuous Survival",
    "type": "Defensive",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Skill_Primary_Defensive",
@@ -5002,6 +5375,10 @@
    "name": "Aspect of Tenuous Agility",
    "type": "Mobility",
    "max_rank": 16,
+   "slots": [
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -5032,6 +5409,14 @@
    "name": "Aspect of the Firebird",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Skill_Primary_Defensive",
@@ -5049,6 +5434,15 @@
    "name": "Aspect of the Enchanter",
    "type": "Utility",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility"
@@ -5061,6 +5455,14 @@
    "name": "Aspect of the Orange Herald",
    "type": "Utility",
    "max_rank": 17,
+   "slots": [
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_LuckyHit",
@@ -5078,6 +5480,10 @@
    "name": "Aspect of Elemental Acuity",
    "type": "Resource",
    "max_rank": 16,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_ResourceMana",
@@ -5097,6 +5503,12 @@
    "name": "Lightning Rod Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Spender_Sorc_ChainLightning",
@@ -5132,6 +5544,15 @@
    "name": "Aspect of Mind's Awakening",
    "type": "Utility",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -5184,6 +5605,13 @@
    "name": "Shivering Aspect",
    "type": "Offensive",
    "max_rank": 31,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Keyword_Chill",
