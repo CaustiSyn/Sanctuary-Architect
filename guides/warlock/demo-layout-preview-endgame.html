@@ -1065,17 +1065,28 @@ function initSkillTree(){
    D._skill_tree is the class layout (assets/skilltree/<class>.json, from game data); D._skill_plan is
    one entry per skill point ({level, node, skill, pick}, action "remove" when a respec refunds it),
    worked out at render time from the guide (skill/scripts/skilltree_plan.py). A node is lit while
-   one of its taken-to-removed intervals covers the level. */
+   one of its taken-to-removed intervals covers the level. Rank points on an unlocked skill carry
+   "rank" (the rank reached) and a removed skill's rank refund carries "ranks"; neither changes
+   the intervals, they only count as points and light the skill up green. */
 function stHas(){ return !!(D._skill_tree && arr(D._skill_plan).length); }
 function stModel(){
   var t = D._skill_tree, plan = arr(D._skill_plan), N = t.nodes, iv = {}, kids = {};
-  plan.forEach(function(p){ p.rm = p.action==="remove"; var L = iv[p.node] = iv[p.node]||[];
+  plan.forEach(function(p){ p.rm = p.action==="remove"; p.rk = p.rank!=null || p.ranks!=null; if(p.rk) return; var L = iv[p.node] = iv[p.node]||[];
     if(p.rm){ var o = L[L.length-1]; if(o && o.to==null) o.to = p.level; }
     else L.push({from:p.level, to:null}); });
   N.forEach(function(n,i){ if(n.p!=null) (kids[n.p] = kids[n.p]||[]).push(i); });
   var S = {t:t, N:N, plan:plan, iv:iv, kids:kids, max:t.max_level||70, done:plan.length?plan[plan.length-1].level:1};
-  S.final = Object.keys(iv).filter(function(i){ return stOn(S,i,S.max); }).length;
+  S.final = stSpent(S, S.max);
   return S;
+}
+function stRank(S,i,v){ // rank of skill node i at level v (0 when not taken)
+  var r = 0; S.plan.forEach(function(p){ if(p.level>v || String(p.node)!==String(i)) return;
+    if(p.rank!=null) r = p.rank; else if(p.ranks!=null) r = 1; else r = p.rm ? 0 : 1; });
+  return r;
+}
+function stTop(S,i){ var t = 0; S.plan.forEach(function(p){ if(p.of && String(p.node)===String(i)) t = p.of; }); return t; }
+function stSpent(S,v){ // points in use at level v: one per lit node plus the extra ranks
+  return Object.keys(S.iv).reduce(function(t,i){ if(!stOn(S,i,v)) return t; return t+(S.N[i].t==="skill" ? Math.max(1,stRank(S,i,v)) : 1); },0);
 }
 function stSpan(S,i,v){ var hit = null; arr(S.iv[i]).forEach(function(r){ if(r.from<=v && (r.to==null || v<r.to)) hit = r; }); return hit; }
 function stOn(S,i,v){ return !!stSpan(S,i,v); }
@@ -1128,8 +1139,8 @@ function stMapHtml(){
       '<button class="btn" type="button" id="stend">Endgame ('+S.max+')</button>'+
       '<span class="pnext" id="stnext"></span></div>'+
     '<div class="stnow" id="stnow" aria-live="polite"></div>'+
-    '<div class="plegend">'+legend+'<span>Number on a node = level it is taken · dashed = later levels · faded = level too low</span></div>'+
-    '<p class="phelp">Type your level or move the slider. Jumping from one level to a higher one (say 31 to 39) lists every point in between: green nodes are new, red nodes are refunded by a respec, and the map zooms to them. Tap a line in the list to find that node. Scroll or pinch to zoom, drag to pan, hover or tap a node for its tooltip. Your level is remembered for next time.</p>'+
+    '<div class="plegend">'+legend+'<span>Number on a node = level it is taken · rank / target rank next to a skill name · dashed = later levels · faded = level too low</span></div>'+
+    '<p class="phelp">Type your level or move the slider. Jumping from one level to a higher one (say 31 to 39) lists every point in between: green nodes are new (a green skill you already have means a point goes into its rank), red nodes are refunded by a respec, and the map zooms to them. Tap a line in the list to find that node. Scroll or pinch to zoom, drag to pan, hover or tap a node for its tooltip. Your level is remembered for next time.</p>'+
     (rms?'<p class="phelp"><strong>This plan has '+rms+' respec point'+(rms===1?"":"s")+'</strong>: they show in red at the level the point is refunded.</p>':"")+
     (notes.length?'<div class="callout"><strong>Planner notes.</strong> '+notes.map(esc).join(" · ")+'</div>':"")+
     '<details class="stplan" id="stplan"><summary>Every point, level by level ('+S.plan.length+' steps)</summary>'+
@@ -1193,11 +1204,14 @@ function initStMap(){
     v = Math.max(1, Math.min(S.max, Math.round(+v||1))); lv.value = v; lvn.value = v;
     if(from==null || from===v) from = v-1;
     var lo = v>from ? from+1 : v, L = lit(v), B = lit(lo-1), added = {}, removed = {}, spent = 0;
-    Object.keys(S.iv).forEach(function(i){ var a = !!L.on[i], b = !!B.on[i]; if(a && !b) added[i] = 1; if(b && !a) removed[i] = 1; if(a) spent++; });
-    N.forEach(function(n,i){ var el = els[i]; if(!el) return; var on = !!L.on[i], fut = !on && !!L.fut[i], rem = !!removed[i], add = !!added[i];
+    Object.keys(S.iv).forEach(function(i){ var a = !!L.on[i], b = !!B.on[i]; if(a && !b) added[i] = 1; if(b && !a) removed[i] = 1; });
+    spent = stSpent(S, v);
+    var rankUp = {}; S.plan.forEach(function(p){ if(p.rank!=null && p.level>=lo && p.level<=v && L.on[p.node]) rankUp[p.node] = 1; }); // ranked up: the skill glows green too
+    N.forEach(function(n,i){ var el = els[i]; if(!el) return; var on = !!L.on[i], fut = !on && !!L.fut[i], rem = !!removed[i], add = !!(added[i]||rankUp[i]);
       el.classList.toggle("on", on); el.classList.toggle("off", !on && !fut && !rem); el.classList.toggle("fut", fut && !rem);
       el.classList.toggle("add", add); el.classList.toggle("rem", rem); el.classList.toggle("new", add);
       el.classList.toggle("lock", !on && !rem && (n.req||0) > v);
+      if(labels[i] && n.t==="skill"){ var rk = on ? stRank(S,i,v) : 0; labels[i].textContent = n.n+(rk>1 ? " · "+rk+"/"+(stTop(S,i)||n.max||rk) : ""); }
       if(labels[i]){ labels[i].classList.toggle("off", !on && !fut && !rem); labels[i].classList.toggle("on", on); labels[i].classList.toggle("add", add); labels[i].classList.toggle("rem", rem); }
       if(badges[i]){ var sp = stSpan(S,i,v); badges[i].textContent = sp ? sp.from : ""; badges[i].style.display = sp ? "" : "none"; } });
     edges.forEach(function(el){ var ab = el.getAttribute("data-e").split(","), on = L.on[ab[0]] && L.on[ab[1]], fut = !on && (L.fut[ab[0]]||L.on[ab[0]]) && (L.fut[ab[1]]||L.on[ab[1]]);
@@ -1217,12 +1231,12 @@ function initStMap(){
         var lvTag = p.level!==lastLv ? '<span class="stlv">Lv '+p.level+'</span>' : '<span class="stlv dim">Lv '+p.level+'</span>'; lastLv = p.level;
         return '<li class="'+(p.rm?"rem":"add")+'" data-go="'+p.node+'" tabindex="0" role="button">'+lvTag+
           (icv&&icv.u ? '<img class="stic" src="'+icv.u+'" alt="">' : '<span class="stic ini">'+esc(initials(sk))+'</span>')+
-          '<span class="stw"><b>'+(p.rm?"− ":"+ ")+esc(p.rm ? String(p.pick||"").replace(/^Remove\s+/,"").replace(/^skill$/i, sk+" (skill)") : (n.t==="skill" ? sk : (n.var?"Variant: ":"Modifier: ")+n.n))+'</b>'+
-          '<span class="muted"> '+esc(where)+(p.rm?" · refunded":"")+'</span>'+(p.note?'<span class="stnote">'+fmt(p.note)+'</span>':"")+'</span></li>'; }).join("")+'</ol>'
+          '<span class="stw"><b>'+(p.rm?"− ":"+ ")+esc(p.ranks!=null ? sk+" "+String(p.pick||"").replace(/^Remove\s+/,"") : p.rm ? String(p.pick||"").replace(/^Remove\s+/,"").replace(/^skill$/i, sk+" (skill)") : p.rank!=null ? sk+" rank "+p.rank : (n.t==="skill" ? sk : (n.var?"Variant: ":"Modifier: ")+n.n))+'</b>'+
+          '<span class="muted"> '+esc(where)+(p.rank!=null ? " · "+(p.rank>=(p.of||n.max||p.rank) ? "topped up for this build" : p.rank>=+(arr(S.t.rank_cap)[p.level-1]||0) ? "at the rank cap for this level" : "keep ranking it up, target rank "+(p.of||n.max)) : "")+(p.rm?" · refunded":"")+'</span>'+(p.note?'<span class="stnote">'+fmt(p.note)+'</span>':"")+'</span></li>'; }).join("")+'</ol>'
         : '<p class="muted">'+(v<first?"Skill points start at level "+first+".":!next?"Build complete: "+Math.max(0,have-spent)+" spare point"+(have-spent===1?"":"s")+" for extra skills or respecs.":lo<v?"No new point for this build from level "+lo+" to "+v+" (the next node is still level-gated).":"No new point for this build at this level (the next node is still level-gated).")+'</p>');
     nx.innerHTML = next ? 'Next: level <b>'+next.level+'</b> · '+(next.rm?'<span class="strm">remove</span> ':"")+esc(next.skill)+' · '+esc(String(next.pick||"").replace(/^Remove\s+/,"").replace(/\{[a-z]:([^}]+)\}/g,"$1")) : "Skill tree complete at level "+S.done;
     rows.forEach(function(r,k){ var p = S.plan[k]; if(!p) return; r.classList.toggle("cur", p.level>=lo && p.level<=v); r.classList.toggle("fut", p.level>v); });
-    if(zoom){ var ids = Object.keys(added).concat(Object.keys(removed)); steps.forEach(function(p){ ids.push(String(p.node)); });
+    if(zoom){ var ids = Object.keys(added).concat(Object.keys(removed), Object.keys(rankUp)); steps.forEach(function(p){ ids.push(String(p.node)); });
       var bx = boxOf(ids, 90, 380); if(bx) pz.fitTo(bx, 1.6); }
     STORE.set(key, v); if(/^level/i.test(M.purpose||"")) STORE.set("sb-stlv:last", v);
     return v;

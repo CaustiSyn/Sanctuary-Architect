@@ -55,7 +55,7 @@ class Planner(unittest.TestCase):
         self.assertTrue(plan)
         levels = [p["level"] for p in plan]
         self.assertEqual(levels, sorted(levels))
-        self.assertEqual(len(levels), len(set(levels)), "one point per level")
+        self.assertEqual(len(levels), len(set(levels)), "one point per level")  # no `points`: no ranks
         taken, groups = set(), set()
         for p in plan:
             n = self.N[p["node"]]
@@ -123,7 +123,7 @@ class Respecs(unittest.TestCase):
         # refunded points pay for the new skill at once, and the budget is never exceeded
         held = 0
         for p in plan:
-            held += -1 if p.get("action") == "remove" else 1
+            held += -(p.get("ranks") or 1) if p.get("action") == "remove" else 1
             self.assertLessEqual(held, p["level"] - 1)
 
     def test_respecs_field_and_level_plan_removals(self):
@@ -169,3 +169,82 @@ class Guides(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Ranks(unittest.TestCase):
+    """Spare points go into skill ranks, so every level after the first has a point to spend."""
+
+    def setUp(self):
+        self.tree = stp.load_tree("Barbarian")
+        self.N = self.tree["nodes"]
+
+    def test_rank_target_text(self):
+        self.assertEqual(stp._rank_target("15", 15), (15, False))
+        self.assertEqual(stp._rank_target("max", 15), (15, False))
+        self.assertEqual(stp._rank_target("1-3 (levels 1-2)", 15), (3, False))
+        self.assertEqual(stp._rank_target("1 each", 15), (1, False))
+        self.assertEqual(stp._rank_target("1+", 15), (15, True))
+        self.assertIsNone(stp._rank_target("", 15))
+
+    def test_every_level_spends_a_point_until_topped_up(self):
+        g = guide("Barbarian", [{"skill": "Lunging Strike", "points": "1", "modifiers": "Berserking"},
+                                {"skill": "Double Swing", "points": "15", "modifiers": "Fortify / Variant: Flurry"},
+                                {"skill": "Rallying Cry", "points": "max", "modifiers": "Duration Bonus"}])
+        plan, _ = stp.plan(g, self.tree)
+        caps = self.tree["rank_cap"]
+        self.assertTrue(any(p.get("rank") and p["level"] < 15 for p in plan), "ranks start while leveling")
+        levels = {p["level"] for p in plan}
+        for lv in set(range(2, max(levels) + 1)) - levels:  # a gap only when every skill is at the level's rank cap
+            for sk in ("Double Swing", "Rallying Cry"):
+                r = max([p["rank"] for p in plan if p.get("rank") and p["skill"] == sk and p["level"] <= lv] or [1])
+                self.assertEqual(r, caps[lv - 1], f"level {lv}: {sk} could still take a point")
+        rank, held = {}, 0
+        for p in plan:
+            held += -1 if p.get("action") == "remove" else 1
+            self.assertLessEqual(held, p["level"] - 1, "never more points than the level gives")
+            if p.get("rank"):
+                rank[p["skill"]] = p["rank"]
+                self.assertLessEqual(p["rank"], caps[p["level"] - 1], p)
+        self.assertEqual(rank["Double Swing"], caps[-1], "main skill topped up to the rank cap")
+        self.assertNotIn("Lunging Strike", rank, "a 1-point skill gets no ranks")
+        first_rally = min(p["level"] for p in plan if p.get("rank") and p["skill"] == "Rallying Cry")
+        last_swing = max(p["level"] for p in plan if p.get("rank") and p["skill"] == "Double Swing")
+        self.assertGreater(first_rally, 2)
+        self.assertLessEqual(last_swing, 40)
+
+    def test_ranks_never_delay_unlocks_or_modifiers(self):
+        g = guide("Barbarian", [{"skill": "Lunging Strike", "points": "max"},
+                                {"skill": "Double Swing", "points": "max", "modifiers": "Fortify"},
+                                {"skill": "Wrath of the Berserker", "points": "1", "modifiers": "Fury Generation"}])
+        without = [p for p in stp.plan(guide("Barbarian", [{**r, "points": "1"} for r in g["skills"]["allocation"]]), self.tree)[0]]
+        withr = [p for p in stp.plan(g, self.tree)[0] if not p.get("rank")]
+        self.assertEqual([(p["level"], p["node"]) for p in without], [(p["level"], p["node"]) for p in withr])
+
+    def test_removing_a_skill_refunds_its_ranks(self):
+        g = guide("Barbarian", [{"skill": "Lunging Strike", "points": "1"},
+                                {"skill": "Double Swing", "points": "15", "until_level": 30},
+                                {"skill": "Whirlwind", "points": "15", "from_level": 30}])
+        plan, _ = stp.plan(g, self.tree)
+        refund = [p for p in plan if p.get("ranks")]
+        self.assertEqual(len(refund), 1)
+        self.assertEqual((refund[0]["level"], refund[0]["skill"]), (30, "Double Swing"))
+        held = 0
+        for p in plan:
+            held += -(p.get("ranks") or 1) if p.get("action") == "remove" else 1
+            self.assertLessEqual(held, p["level"] - 1)
+        self.assertTrue(any(p.get("rank") and p["skill"] == "Whirlwind" and p["level"] == 30 for p in plan),
+                        "refunded ranks go straight into the new skill")
+
+
+class GuideData(unittest.TestCase):
+    def test_refunds_in_notes_are_on_the_tree(self):
+        """A note that says a skill is refunded at a level needs until_level (or swap text), or the
+        tree keeps the skill lit forever."""
+        import re
+        for f in sorted((ROOT / "guides").glob("*/*.json")):
+            g = json.loads(f.read_text(encoding="utf-8"))
+            for r in (g.get("skills") or {}).get("allocation") or []:
+                m = re.search(r"(?i)\b(refund|respec out|remove|drop)\w*\s+(?:it\s+)?at\s+(?:level\s+)?(\d+)", str(r.get("note") or ""))
+                if m:
+                    self.assertTrue(r.get("until_level") or "swap" in str(r.get("modifiers") or ""),
+                                    f"{f.name}: {r.get('skill')} note says '{m.group(0)}' but has no until_level")

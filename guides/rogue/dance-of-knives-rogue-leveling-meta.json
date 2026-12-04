@@ -100,6 +100,7 @@
         "order": 1,
         "skill": "Blade Shift",
         "points": "1-3 (levels 1-2)",
+        "until_level": 20,
         "modifiers": "Energy (5)",
         "note": "Opens the Core tier and covers Energy until level 20. Refund at 20 once Inner Sight is picked."
       },
