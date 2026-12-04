@@ -752,46 +752,61 @@ function parModel(){
   parOrder(out);
   return out;
 }
-/* Point order for the slider: boards in guide order. Inside a board the route grows from its entry
-   (the start node, or the taken gate nearest the parent board) the way a player spends points:
-   the shortest path to the glyph socket first, then to the Legendary node, then to each Rare node,
-   always the closest one next, and only then the remaining nodes (gates to the next board,
-   leftover stat nodes), nearest first. Start nodes and glyph sockets cost nothing and light up
-   with the node that reaches them. */
+/* Point order for the slider: key nodes first, filler last, the way a player spends points.
+   Pass 1, board by board in guide order: from the board's entry (the start node, or the taken gate
+   nearest the parent board) the shortest path to the glyph socket, then to the Legendary node, then
+   to each Rare node (always the closest one next). A child board starts with the parent's gate
+   that faces it, so the next board's glyph and Legendary come before any filler. Pass 2, board by board:
+   the remaining Magic nodes, closest first, then every other leftover node (stat filler, dead-end
+   gates). Start nodes and glyph sockets cost nothing and light up with the node that reaches them. */
 var PAR_TIERS = [["glyph"],["legendary"],["rare"]];
 function parOrder(model){
-  var count = 0, CELL = 10, D4 = [[1,0],[-1,0],[0,1],[0,-1]];
+  var count = 0, CELL = 10, D4 = [[1,0],[-1,0],[0,1],[0,-1]], K = function(n){ return n.r+","+n.c; };
+  function parentOf(m){ return m.i ? model.filter(function(p){ return p.ord===((m.b.attach||{}).to); })[0] || model[m.i-1] : null; }
+  function nearest(m, list, x, y){ return list.slice().sort(function(a,b){ return Math.hypot(m.x+a.c*CELL-x,m.y+a.r*CELL-y)-Math.hypot(m.x+b.c*CELL-x,m.y+b.r*CELL-y); })[0]; }
+  function claim(m, nd){ var k = K(nd); if(m.got[k]) return; m.got[k] = 1; if(!(nd.t==="start" || nd.t==="glyph")) count++; nd.s = count; m.last = count; }
+  function bfs(m){ // shortest paths through taken-to-be nodes from everything claimed so far
+    var prev = {}, dist = {}, q = [];
+    Object.keys(m.got).forEach(function(k){ prev[k] = null; dist[k] = 0; q.push(m.grid[k]); });
+    for(var h=0; h<q.length; h++){ var nd = q[h];
+      D4.forEach(function(d){ var k = (nd.r+d[0])+","+(nd.c+d[1]), o = m.grid[k];
+        if(o && o.on && !(k in prev)){ prev[k] = K(nd); dist[k] = dist[K(nd)]+1; q.push(o); } }); }
+    return {prev:prev, dist:dist, order:q};
+  }
+  function walkTo(m, k, P){ var path = []; while(k!=null && !m.got[k]){ path.push(k); k = P.prev[k]; } path.reverse().forEach(function(x){ claim(m, m.grid[x]); }); }
+  function reach(m, want){ // closest wanted node next, along a shortest path, until none is reachable
+    for(;;){
+      var P = bfs(m), best = null;
+      m.on.forEach(function(n){ var k = K(n); if(m.got[k] || !want(n) || !(k in P.dist)) return; if(!best || P.dist[k]<P.dist[best]) best = k; });
+      if(!best) return;
+      walkTo(m, best, P);
+    }
+  }
   model.forEach(function(m){
-    var on = m.nodes.filter(function(n){return n.on;}); if(!on.length) return;
-    var seeds = on.filter(function(n){return n.t==="start";});
-    if(!seeds.length){
-      var gates = on.filter(function(n){return n.t==="gate";}), par = m.i ? model.filter(function(p){ return p.ord===((m.b.attach||{}).to); })[0] || model[m.i-1] : null;
-      if(gates.length && par){ var px = par.x+par.n*CELL/2, py = par.y+par.n*CELL/2;
-        gates.sort(function(a,b){ return Math.hypot(m.x+a.c*CELL-px,m.y+a.r*CELL-py)-Math.hypot(m.x+b.c*CELL-px,m.y+b.r*CELL-py); }); seeds = [gates[0]]; }
-      else seeds = [on[0]];
+    m.got = {}; m.on = m.nodes.filter(function(n){return n.on;});
+    var gates = m.on.filter(function(n){return n.t==="gate";}), par = parentOf(m);
+    m.seeds = m.on.filter(function(n){return n.t==="start";});
+    if(!m.seeds.length && m.on.length){
+      if(gates.length && par) m.seeds = [nearest(m, gates, par.x+par.n*CELL/2, par.y+par.n*CELL/2)];
+      else m.seeds = [m.on[0]];
     }
-    var got = {}, K = function(n){ return n.r+","+n.c; };
-    function claim(nd){ if(got[K(nd)]) return; got[K(nd)] = 1; if(!(nd.t==="start" || nd.t==="glyph")) count++; nd.s = count; m.last = count; }
-    function bfs(){ // shortest paths through taken-to-be nodes from everything claimed so far
-      var prev = {}, dist = {}, q = [];
-      Object.keys(got).forEach(function(k){ prev[k] = null; dist[k] = 0; q.push(m.grid[k]); });
-      for(var h=0; h<q.length; h++){ var nd = q[h];
-        D4.forEach(function(d){ var k = (nd.r+d[0])+","+(nd.c+d[1]), o = m.grid[k];
-          if(o && o.on && !(k in prev)){ prev[k] = K(nd); dist[k] = dist[K(nd)]+1; q.push(o); } }); }
-      return {prev:prev, dist:dist, order:q};
+    m.par = par; m.exit = null;
+    if(par && gates.length){ // the parent's gate that faces this board
+      var pg = par.nodes.filter(function(n){return n.on && n.t==="gate";});
+      if(pg.length) m.exit = nearest(par, pg, m.x+m.n*CELL/2, m.y+m.n*CELL/2);
     }
-    function walkTo(k, P){ var path = []; while(k!=null && !got[k]){ path.push(k); k = P.prev[k]; } path.reverse().forEach(function(x){ claim(m.grid[x]); }); }
-    seeds.forEach(claim);
-    PAR_TIERS.forEach(function(tier){
-      for(;;){
-        var P = bfs(), best = null;
-        on.forEach(function(n){ var k = K(n); if(got[k] || tier.indexOf(n.t)<0 || !(k in P.dist)) return; if(!best || P.dist[k]<P.dist[best]) best = k; });
-        if(!best) break;
-        walkTo(best, P);
-      }
-    });
-    var P = bfs(); P.order.forEach(function(nd){ if(!got[K(nd)]) walkTo(K(nd), P); });
-    on.forEach(function(n){ if(!got[K(n)]) claim(n); });
+  });
+  model.forEach(function(m){ // pass 1: the way in, then the key nodes
+    if(!m.on.length) return;
+    if(m.exit && m.par.got) reach(m.par, function(n){ return n===m.exit; });
+    m.seeds.forEach(function(n){ claim(m, n); });
+    PAR_TIERS.forEach(function(tier){ reach(m, function(n){ return tier.indexOf(n.t)>=0; }); });
+  });
+  model.forEach(function(m){ // pass 2: filler
+    if(!m.on.length) return;
+    reach(m, function(n){ return n.t==="magic"; });
+    var P = bfs(m); P.order.forEach(function(nd){ if(!m.got[K(nd)]) walkTo(m, K(nd), P); });
+    m.on.forEach(function(n){ if(!m.got[K(n)]) claim(m, n); });
   });
   model.total = count;
 }

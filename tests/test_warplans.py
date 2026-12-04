@@ -48,6 +48,16 @@ class Plans(unittest.TestCase):
                     continue  # leveling stops at the hand-off to the endgame plan
                 self.assertEqual(t["spent"], t["points"], (p, t["id"]))
 
+    def test_points_go_straight_to_each_node(self):
+        """Syl, 2026-12-04: no spreading 1 point over many nodes and coming back later. Each plan
+        takes a node to its final rank in one go before the next node."""
+        plans = wp.load_plans()["trees"]
+        for tid, table in plans.items():
+            for key, steps in table.items():
+                names = [s["node"].lower() for s in steps]
+                dup = sorted({n for n in names if names.count(n) > 1})
+                self.assertEqual(dup, [], f"{tid}/{key} comes back to {dup}: merge into one step with 'to'")
+
     def test_rules_are_enforced(self):
         bad = {"meta": {"purpose": "Overall"}, "war_plans": {
             "helltide": [{"node": "Bursting Brood"}],                       # not connected
