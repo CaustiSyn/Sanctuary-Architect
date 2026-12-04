@@ -145,9 +145,9 @@ page read like a real guide.
   "stats": {
     "priority":     [ {"stat": "Maximum Life", "why": "..."} ],       // ordered, most important first
     "breakpoints":  [ {"stat": "Cooldown Reduction", "target": "~50%", "note": "..."} ],
-    "tempering":    [ {"slot": "Weapon", "manual": "Manual name", "affix": "..."} ],   // summary of the per-slot tempers
+    "tempering":    [ {"slot": "Weapon", "manual": "Manual name", "affix": "..."} ],   // kept as data; not rendered (tempers show per item on the Gear page)
     "masterworking":"Masterwork order and the Capstone target per slot, and why.",
-    "gems":         [ {"slot": "Weapon", "gem": "Royal Emerald", "why": "..."} ]
+    "gems":         [ {"slot": "Weapon", "gem": "Royal Emerald", "why": "..."} ]   // optional data; not rendered (sockets show per item on the Gear page)
   },
 
   "seasonal": {
@@ -201,7 +201,7 @@ page read like a real guide.
 | II | Skills & Rotation | `skills` |
 | III | Paragon Board | `paragon` |
 | IV | Gear, Aspects & Uniques | `gear` (stage tabs from `gear.stages`) |
-| V | Stats, Tempering & Gems | `stats` |
+| V | Stats & Masterworking | `stats` (priority, breakpoints, masterworking; tempers and gems show per item on the Gear page) |
 | VI | Seasonal Mechanics | `seasonal` |
 | VI½ | War Plans | generated for every guide from `meta.purpose` (see "War Plans"); `war_plans` overrides |
 | VII | Runes, Mercenaries & Systems | `systems` |
