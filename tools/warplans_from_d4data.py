@@ -22,8 +22,8 @@ Usage:
     python tools/warplans_from_d4data.py /path/to/d4data [--out skill/assets/warplans.json]
 
 Node icons are not in the game JSON. skill/assets/icons/warplans/ holds icons cut from
-in-game screenshots of the Tactics and seasonal trees (Blizzard art, see LICENSE); nodes of
-the activity trees have none and render as plain frames.
+in-game screenshots of every War Plans tab (tools/warplans_icons_from_screenshots.py;
+Blizzard art, see LICENSE). Run that first, then this, which links the icons that exist.
 """
 import argparse
 import datetime as dt
@@ -50,7 +50,8 @@ TREES = [
 # Tactics node that stands for each activity tree (its icon doubles as the tab icon).
 TAB_ICON = {"helltide": "general_activity_helltide", "nmd": "general_activity_nmd", "pit": "general_activity_pit",
             "undercity": "general_activity_undercity", "lair": "general_activity_lairboss",
-            "hordes": "general_activity_ih", "tactics": "general_root", "seasonal": "seasonal_general_root"}
+            "hordes": "general_activity_ih", "whispers": "whispers_root", "tactics": "general_root",
+            "seasonal": "seasonal_general_root"}
 # The in-game screens are wider than tall: x and y scale differently (fitted on screenshots).
 SX, SY = 0.1257, 0.2365
 ICONS = Path(__file__).resolve().parent.parent / "skill" / "assets" / "icons" / "warplans"
@@ -148,9 +149,8 @@ def main():
             short = key.replace("Warplans_", "").lower()
             if (ICONS / f"{short}.webp").exists():
                 node["icon"] = short
-            # Seasonal tree: 3-rank picks are diamonds in game, the rest circles
-            if code == "Seasonal_General":
-                node["shape"] = "diamond" if re.search(r"_[12][BC]$", key) else "circle"
+            # In game, nodes of an exclusive pick-one pair are diamonds, the rest circles
+            node["shape"] = "diamond" if node.get("g") is not None else "circle"
             nodes.append(node)
         xs, ys = [n["x"] for n in nodes], [n["y"] for n in nodes]
         name = fallback

@@ -77,7 +77,8 @@ def main():
             dr.ellipse([X - r, Y - r, X + r, Y + r], outline=(0, 255, 0), width=2)
             dr.text((X + r, Y - r), n.get("n", "root")[:14], fill=(0, 255, 0))
         dbg.save(a.debug)
-    code = {"tactics": "general", "seasonal": "seasonal_general"}.get(a.tree, a.tree)
+    code = {"tactics": "general", "seasonal": "seasonal_general", "nmd": "nightmaredungeons",
+            "lair": "bosslair", "hordes": "infernalhordes"}.get(a.tree, a.tree)  # game tree code
     OUT.mkdir(parents=True, exist_ok=True)
     n_out = 0
     for i, n, x, y in pts:
@@ -87,7 +88,7 @@ def main():
             ic = cut(img, X, Y, r * 0.95, "diamond")
         else:
             name = n["key"].lower()
-            shape = n.get("shape", "circle")
+            shape = n.get("shape") or ("diamond" if n.get("g") is not None else "circle")
             ic = cut(img, X, Y, r * (0.9 if shape == "diamond" else 1.0), shape)
         ic.save(OUT / f"{name}.webp", "WEBP", quality=88, method=6)
         n_out += 1
