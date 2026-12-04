@@ -48,6 +48,10 @@ SLOTS = {
 TWO_HANDED = re.compile(r"2H|Staff|Bow|Polearm|Glaive|Quarterstaff|Crossbow")
 ASPECT_TYPES = {"Offensive": "Offensive", "Defensive": "Defensive", "Utility": "Utility",
                 "Resource": "Resource", "Movement": "Mobility"}
+# Affix arAllowedItemLabels -> the gear slot an aspect may be imprinted on (labels come from the
+# ItemType files' arItemLabels: 0 = any weapon incl. Focus/Totem/off-hand Dagger, 15 = Shield, ...).
+ASPECT_SLOT_LABELS = {0: "Weapon", 15: "Shield", 16: "Helm", 17: "Chest", 28: "Gloves", 30: "Pants",
+                      29: "Boots", 19: "Ring", 26: "Amulet"}
 CAT_TAGS = {  # tPrimaryTag -> category
     "Basic": "Basic", "Core": "Core", "Ultimate": "Ultimate", "Defensive": "Defensive",
     "Mastery": "Mastery", "Conjuration": "Conjuration", "Agility": "Agility", "Subterfuge": "Subterfuge",
@@ -251,6 +255,34 @@ def aspect_name(raw):
     return raw + " Aspect"
 
 
+def aspect_slots(aff):
+    """Gear slots an aspect can be imprinted on, from its arAllowedItemLabels (game order kept)."""
+    order = list(ASPECT_SLOT_LABELS.values())
+    got = {ASPECT_SLOT_LABELS[l] for l in aff.get("arAllowedItemLabels") or [] if l in ASPECT_SLOT_LABELS}
+    return [s for s in order if s in got]
+
+
+def patch_aspect_slots(d4, out):
+    """Add/refresh `slots` on every aspect of the existing <class>.json files (needs only Affix/*legendary*)."""
+    for p in sorted(out.glob("*.json")):
+        doc = load(p)
+        if "aspects" not in doc:
+            continue
+        n = 0
+        for a in doc["aspects"]:
+            f = d4.meta / "Affix" / f"{a['id']}.aff.json"
+            if f.exists():
+                a["slots"] = aspect_slots(load(f))
+                n += 1
+            # keep key order readable: slots right after max_rank
+        doc["aspects"] = [{**{k: v for k, v in a.items() if k != "slots" and k in ("id", "name", "type", "max_rank")},
+                           **({"slots": a["slots"]} if "slots" in a else {}),
+                           **{k: v for k, v in a.items() if k not in ("id", "name", "type", "max_rank", "slots")}}
+                          for a in doc["aspects"]]
+        p.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"OK   : {p} (slots on {n}/{len(doc['aspects'])} aspects)")
+
+
 def aspects_for(d4, code, skill_names, vocab, codex_names):
     out, seen = [], {}
     for f in sorted((d4.meta / "Affix").glob("*.aff.json")):
@@ -267,13 +299,14 @@ def aspects_for(d4, code, skill_names, vocab, codex_names):
         if not types:
             continue
         rank = max(aff.get("arMaxLegendaryRanks") or [16])
+        slots = aspect_slots(aff)
         ev = affix_values(aff, rank)
         txt, vals = render(s["Desc"], ev, with_values=True)
         name = aspect_name(s["Name"])
         key = re.sub(r"\b(aspect|of|the)\b|[^a-z ]", "", name.lower()).split()
         key = " ".join(key)
         entry = {
-            "id": stem, "name": name, "type": types[0], "max_rank": rank,
+            "id": stem, "name": name, "type": types[0], "max_rank": rank, "slots": slots,
             "in_codex": key in codex_names,
             "tags": [t for t in tags if not t.startswith("FILTER_Legendary_")],
             "text": txt, "effects": parse_effects(txt, vals, skill_names, vocab),
@@ -811,6 +844,8 @@ def main():
     ap.add_argument("--affixes-only", action="store_true",
                     help="only (re)write affixes.json (needs Affix/*, AttributeDescriptions; reads skill names "
                          "from the existing <class>.json files)")
+    ap.add_argument("--aspect-slots-only", action="store_true",
+                    help="only add/refresh aspect `slots` in the existing <class>.json files (needs Affix/*legendary*)")
     a = ap.parse_args()
     d4 = D4(a.d4data)
     out = Path(a.out)
@@ -828,6 +863,9 @@ def main():
         "values_note": "Values are at max legendary rank / top unique roll, base character (no gear bonuses). "
                        "'#' marks a value the export does not carry (server-side or a payload).",
     }
+    if a.aspect_slots_only:
+        patch_aspect_slots(d4, out)
+        return
     if a.affixes_only:
         skills = {}
         for cls in CLASSES:

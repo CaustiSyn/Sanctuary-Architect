@@ -3420,6 +3420,12 @@
    "name": "Ranger's Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_Damage",
@@ -3450,6 +3456,13 @@
    "name": "Snap Frozen Aspect",
    "type": "Defensive",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Keyword_Barrier",
@@ -3485,6 +3498,12 @@
    "name": "Aspect of Imitated Imbuement",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Flex_Rogue_ShadowClone",
@@ -3517,6 +3536,13 @@
    "name": "Enshrouding Aspect",
    "type": "Defensive",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Flex_Rogue_DarkShroud",
@@ -3545,6 +3571,12 @@
    "name": "Deadeye's Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Search_Damage",
@@ -3575,6 +3607,12 @@
    "name": "Aspect of Encircling Blades",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_Damage",
@@ -3605,6 +3643,12 @@
    "name": "Aspect of Volatile Shadows",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Flex_Rogue_ShadowImbue",
@@ -3640,6 +3684,10 @@
    "name": "Energizing Aspect",
    "type": "Resource",
    "max_rank": 16,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Build_Rogue_Generic",
@@ -3656,6 +3704,12 @@
    "name": "Aspect of Surprise",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_Rogue_Generic",
@@ -3696,6 +3750,12 @@
    "name": "Trickster's Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Search_Damage",
@@ -3727,6 +3787,12 @@
    "name": "Aspect of Unstable Imbuements",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_Rogue_Melee",
@@ -3746,6 +3812,12 @@
    "name": "Bladedancer's Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Spender_Rogue_TwistingBlades",
@@ -3780,6 +3852,12 @@
    "name": "Toxic Alchemist's Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Flex_Rogue_PoisonImbue",
@@ -3817,6 +3895,15 @@
    "name": "Icy Alchemist's Aspect",
    "type": "Utility",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -3839,6 +3926,12 @@
    "name": "Shadowslicer Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Flex_Rogue_Dash",
@@ -3874,6 +3967,12 @@
    "name": "Aspect of Arrow Storms",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_Rogue_Ranged",
@@ -3902,6 +4001,12 @@
    "name": "Aspect of Bursting Venoms",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Flex_Rogue_PoisonImbue",
@@ -3919,6 +4024,12 @@
    "name": "High Velocity Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Search_Damage",
@@ -3950,6 +4061,15 @@
    "name": "Blast-Trapper's Aspect",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -3971,6 +4091,10 @@
    "name": "Aspect of Explosive Verve",
    "type": "Mobility",
    "max_rank": 21,
+   "slots": [
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -4005,6 +4129,13 @@
    "name": "Aspect of Uncanny Treachery",
    "type": "Defensive",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Keyword_Stealth",
@@ -4024,6 +4155,13 @@
    "name": "Aspect of Debilitating Toxins",
    "type": "Defensive",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Archetype_Rogue_Cutthroat_Support",
@@ -4064,6 +4202,12 @@
    "name": "Vengeful Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Build_Rogue_Generic",
@@ -4109,6 +4253,10 @@
    "name": "Ravenous Aspect",
    "type": "Resource",
    "max_rank": 21,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Build_Rogue_Generic",
@@ -4141,6 +4289,12 @@
    "name": "Escape Artist's Aspect",
    "type": "Defensive",
    "max_rank": 16,
+   "slots": [
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Build_Rogue_Generic",
@@ -4157,6 +4311,12 @@
    "name": "Aspect of Stolen Vigor",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Flex_Rogue_Momentum",
@@ -4189,6 +4349,12 @@
    "name": "Opportunist's Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Keyword_Stealth",
@@ -4228,6 +4394,14 @@
    "name": "Aspect of Quickening Fog",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Flex_Rogue_Dash",
@@ -4243,6 +4417,13 @@
    "name": "Cheat's Aspect",
    "type": "Defensive",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Build_Rogue_Generic",
@@ -4296,6 +4477,13 @@
    "name": "Aspect of Siphoned Victuals",
    "type": "Defensive",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_Rogue_Generic",
@@ -4313,6 +4501,12 @@
    "name": "Aspect of Corruption",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Flex_Rogue_Imbuements",
@@ -4330,6 +4524,15 @@
    "name": "Mangler's Aspect",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -4348,6 +4551,12 @@
    "name": "Umbrous Aspect",
    "type": "Defensive",
    "max_rank": 21,
+   "slots": [
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Build_Rogue_Ranged",
@@ -4364,6 +4573,12 @@
    "name": "Aspect of Noxious Ice",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Keyword_Chill",
@@ -4402,6 +4617,10 @@
    "name": "Agile Aspect",
    "type": "Mobility",
    "max_rank": 21,
+   "slots": [
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -4434,6 +4653,10 @@
    "name": "Aspect of Synergy",
    "type": "Resource",
    "max_rank": 16,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_Resource",
@@ -4451,6 +4674,12 @@
    "name": "Aspect of Lethal Dusk",
    "type": "Defensive",
    "max_rank": 21,
+   "slots": [
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Keyword_Stealth",
@@ -4485,6 +4714,15 @@
    "name": "Aspect of Elusive Menace",
    "type": "Utility",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_Rogue_Hybrid",
@@ -4514,6 +4752,15 @@
    "name": "Infiltrator's Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Keyword_Stealth",
@@ -4551,6 +4798,12 @@
    "name": "Frostbitten Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Keyword_Chill",
@@ -4586,6 +4839,12 @@
    "name": "Aspect of Pestilent Points",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Flex_Rogue_Puncture",
@@ -4605,6 +4864,12 @@
    "name": "Aspect of Artful Initiative",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_Rogue_Grenades",
@@ -4641,6 +4906,12 @@
    "name": "Resistant Assailant's Aspect",
    "type": "Defensive",
    "max_rank": 21,
+   "slots": [
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Flex_Rogue_Stealth",
@@ -4673,6 +4944,15 @@
    "name": "Aspect of Poisonous Clouds",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -4703,6 +4983,10 @@
    "name": "Aspect of Nebulous Brews",
    "type": "Mobility",
    "max_rank": 21,
+   "slots": [
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -4731,6 +5015,12 @@
    "name": "Breakneck Bandit's Aspect",
    "type": "Offensive",
    "max_rank": 16,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Archetype_Rogue_Cutthroat_Signature",
@@ -4762,6 +5052,10 @@
    "name": "Galvanized Slasher's Aspect",
    "type": "Resource",
    "max_rank": 21,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Search_ResourceEnergy",
@@ -4778,6 +5072,15 @@
    "name": "Aspect of Iron Rain",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -4811,6 +5114,14 @@
    "name": "Mired Sharpshooter's Aspect",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Skill_Marksman",
@@ -4827,6 +5138,15 @@
    "name": "Aspect of Siphoning Strikes",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -4861,6 +5181,12 @@
    "name": "Aspect of Bitter Infection",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_Copy_Imbuements",
@@ -4894,6 +5220,12 @@
    "name": "Perforator's Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Flex_Rogue_ShadowImbue",
@@ -4924,6 +5256,12 @@
    "name": "Aspect of Contamination",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_Poison",
@@ -4955,6 +5293,15 @@
    "name": "Impairing Aspect",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -4990,6 +5337,15 @@
    "name": "Prepared Assailant's Aspect",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -5018,6 +5374,12 @@
    "name": "Aspect of Alchemical Advantage",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_AttackSpeed",
@@ -5051,6 +5413,10 @@
    "name": "Aspect of Innervation",
    "type": "Resource",
    "max_rank": 16,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_Rogue_Generic",
@@ -5065,6 +5431,12 @@
    "name": "Aspect of Entrapment",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_Damage",
@@ -5096,6 +5468,12 @@
    "name": "Trapper's Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Search_Damage",
@@ -5128,6 +5506,12 @@
    "name": "Grenadier's Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Search_Damage",
@@ -5158,6 +5542,15 @@
    "name": "Aspect of Concussive Blend",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -5210,6 +5603,12 @@
    "name": "Aspect of Malice",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Spender_Rogue_TwistingBlades",
@@ -5257,6 +5656,12 @@
    "name": "Nightstalker's Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Skill_Shade",
@@ -5285,6 +5690,15 @@
    "name": "Aspect of Mending Obscurity",
    "type": "Utility",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -5325,6 +5739,10 @@
    "name": "Aspect of Aftermath",
    "type": "Resource",
    "max_rank": 16,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_Rogue_Generic",

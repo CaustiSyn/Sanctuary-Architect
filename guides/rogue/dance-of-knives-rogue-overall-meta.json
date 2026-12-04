@@ -477,9 +477,9 @@
       },
       {
         "slot": "Boots",
-        "item": "Aspect of Disobedience",
+        "item": "Exploiter's Aspect",
         "rarity": "Legendary",
-        "power": "Gain Armor when you deal damage, stacking up to a cap. Constant with a channel.",
+        "power": "You have +50% increased Crowd Control Duration. While enemies are Unstoppable, you deal ×50% increased damage to them.",
         "affixes": [
           "Movement Speed",
           "Maximum Life",
@@ -648,9 +648,9 @@
         "why": "Up to 30% Damage Reduction while enemies are poisoned, which they always are."
       },
       {
-        "name": "Aspect of Disobedience",
+        "name": "Exploiter's Aspect",
         "slot": "Boots",
-        "why": "Armor stacks from constant hits, solving the Armor cap without tempers."
+        "why": "You have +50% increased Crowd Control Duration. While enemies are Unstoppable, you deal ×50% increased damage to them. Replaces {l:Aspect of Disobedience}: no free slot in this build can take it (game aspect slot rules)."
       }
     ],
     "uniques": [
@@ -1026,9 +1026,9 @@
           },
           {
             "slot": "Boots",
-            "item": "Aspect of Disobedience",
+            "item": "Exploiter's Aspect",
             "rarity": "Legendary",
-            "power": "Gain Armor when you deal damage, stacking up to a cap. Constant with a channel.",
+            "power": "You have +50% increased Crowd Control Duration. While enemies are Unstoppable, you deal ×50% increased damage to them.",
             "affixes": [
               "Movement Speed",
               "Maximum Life",
@@ -1285,9 +1285,9 @@
           },
           {
             "slot": "Boots",
-            "item": "Aspect of Disobedience",
+            "item": "Exploiter's Aspect",
             "rarity": "Legendary",
-            "power": "Gain Armor when you deal damage, stacking up to a cap. Constant with a channel.",
+            "power": "You have +50% increased Crowd Control Duration. While enemies are Unstoppable, you deal ×50% increased damage to them.",
             "affixes": [
               "Movement Speed",
               "Maximum Life",
@@ -1469,7 +1469,7 @@
       {
         "stat": "Armor",
         "target": "Capped",
-        "note": "{l:Aspect of Disobedience} stacks get you there in combat."
+        "note": "Reach it with Armor from tempers and Paragon. {l:Aspect of Disobedience} only fits Helm, Chest, Pants, Shield or Amulet, which this build already fills."
       },
       {
         "stat": "Movement Speed",
@@ -1796,6 +1796,10 @@
     "Vex": {
       "kind": "Rune · Invocation",
       "text": "Invocation half of the Igni + Vex pair."
+    },
+    "Exploiter's Aspect": {
+      "kind": "Aspect · Utility",
+      "text": "You have +50% increased Crowd Control Duration. While enemies are Unstoppable, you deal ×50% increased damage to them."
     }
   },
   "sources": [

@@ -38,6 +38,14 @@ to the sparse checkout. `skill/scripts/tempering.py` uses it to check every guid
 `skill/scripts/equip_rules.py` makes `render_build.py` reject a guide that gives a class an
 item it cannot use (e.g. The Grandfather, a two-handed sword, on a Rogue).
 
+**Aspect slots.** Every aspect carries `slots`, the gear slots it can be imprinted on (its Affix
+file's `arAllowedItemLabels`, mapped through the ItemType label ids: Weapon incl. Focus / Totem /
+off-hand Dagger, Shield, Helm, Chest, Gloves, Pants, Boots, Ring, Amulet). Refresh them alone with
+`python tools/gamedata_from_d4data.py /path/to/d4data --aspect-slots-only`.
+`skill/scripts/aspect_slots.py` makes `render_build.py` reject an aspect on a slot it cannot go on
+(e.g. Aspect of Disobedience, Defensive, on Boots), the engine only places aspects on allowed slots,
+and `tools/backfill_aspect_slots.py --write` re-places the aspects of existing guides.
+
 Re-run it when d4data publishes a new patch (each season), then re-run the tests.
 `#` in a tooltip is a value the game computes server-side; the engine uses the defaults in
 `data/theorycraft/assumptions.json` for those.

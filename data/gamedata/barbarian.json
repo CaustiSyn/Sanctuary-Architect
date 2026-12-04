@@ -3337,6 +3337,12 @@
    "name": "Aspect of Burning Rage",
    "type": "Offensive",
    "max_rank": 16,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_Barb_RequiresBerserk",
@@ -3353,6 +3359,12 @@
    "name": "Devilish Aspect",
    "type": "Offensive",
    "max_rank": 16,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_Barb_BigFury",
@@ -3370,6 +3382,12 @@
    "name": "Aspect of Limitless Rage",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_Barb_BigFury",
@@ -3398,6 +3416,12 @@
    "name": "Aspect of Berserk Ripping",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_Barb_RequiresBerserk",
@@ -3432,6 +3456,12 @@
    "name": "Aspect of the Warpath",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Keyword_Overpower",
@@ -3463,6 +3493,12 @@
    "name": "Aspect of Earthquakes",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Flex_Barb_GroundStomp",
@@ -3510,6 +3546,15 @@
    "name": "Aspect of Endless Fury",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -3540,6 +3585,12 @@
    "name": "Skullbreaker's Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Build_Barb_Bleed",
@@ -3575,6 +3626,12 @@
    "name": "Aspect of Walloping",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Keyword_Incapacitated",
@@ -3608,6 +3665,15 @@
    "name": "Weapon Master's Aspect",
    "type": "Utility",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -3645,6 +3711,12 @@
    "name": "Cut to the Bone Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Keyword_Vulnerable",
@@ -3676,6 +3748,13 @@
    "name": "Iron Blood Aspect",
    "type": "Defensive",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Build_Barb_Bleed",
@@ -3721,6 +3800,13 @@
    "name": "Duelist's Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Search_Damage",
@@ -3749,6 +3835,15 @@
    "name": "Battle-Mad Aspect",
    "type": "Utility",
    "max_rank": 11,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -3777,6 +3872,12 @@
    "name": "Heavy Hitting Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Search_Damage",
@@ -3811,6 +3912,10 @@
    "name": "Aspect of Vocalized Empowerment",
    "type": "Resource",
    "max_rank": 16,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Flex_Barb_Shouts",
@@ -3828,6 +3933,15 @@
    "name": "Raid Leader's Aspect",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -3871,6 +3985,12 @@
    "name": "Aspect of the Iron Warrior",
    "type": "Defensive",
    "max_rank": 21,
+   "slots": [
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Keyword_Unstoppable",
@@ -3901,6 +4021,13 @@
    "name": "Irrepressible Aspect",
    "type": "Defensive",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Keyword_Fortify",
@@ -3942,6 +4069,13 @@
    "name": "Aspect of Guttural Yell",
    "type": "Defensive",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Skill_Shout"
@@ -3969,6 +4103,10 @@
    "name": "Aspect of Giant Strides",
    "type": "Resource",
    "max_rank": 16,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Flex_Barb_Leap",
@@ -3986,6 +4124,15 @@
    "name": "Aspect of Booming Voice",
    "type": "Utility",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -4000,6 +4147,15 @@
    "name": "Relentless Berserker's Aspect",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -4021,6 +4177,15 @@
    "name": "Battle Fervor's Aspect",
    "type": "Utility",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -4051,6 +4216,10 @@
    "name": "Aspect of Prolific Fury",
    "type": "Resource",
    "max_rank": 16,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_Barb_RequiresBerserk",
@@ -4079,6 +4248,10 @@
    "name": "Aspect of Voracious Rage",
    "type": "Resource",
    "max_rank": 21,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_Barb_Generic",
@@ -4110,6 +4283,10 @@
    "name": "Aspect of Furious Impulse",
    "type": "Resource",
    "max_rank": 16,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_ResourceFury"
@@ -4122,6 +4299,12 @@
    "name": "Aspect of Ancestral Echoes",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Flex_Barb_Leap",
@@ -4160,6 +4343,15 @@
    "name": "Earthstriker's Aspect",
    "type": "Utility",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -4193,6 +4385,12 @@
    "name": "Progenitor's Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Search_Damage",
@@ -4222,6 +4420,13 @@
    "name": "Aspect of Numbing Wrath",
    "type": "Defensive",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_Barb_BigFury",
@@ -4237,6 +4442,12 @@
    "name": "Brawler's Aspect",
    "type": "Offensive",
    "max_rank": 16,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Flex_Barb_Kick",
@@ -4255,6 +4466,12 @@
    "name": "Dust Devil's Aspect",
    "type": "Offensive",
    "max_rank": 16,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Spender_Barb_Whirlwind",
@@ -4286,6 +4503,12 @@
    "name": "Aspect of Encroaching Wrath",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_ResourceFury",
@@ -4318,6 +4541,10 @@
    "name": "Aspect of the Relentless Armsmaster",
    "type": "Resource",
    "max_rank": 21,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_Barb_Arsenal",
@@ -4358,6 +4585,10 @@
    "name": "Aspect of Berserk Fury",
    "type": "Resource",
    "max_rank": 21,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_Barb_RequiresBerserk",
@@ -4373,6 +4604,12 @@
    "name": "Death Wish Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Build_Barb_RequiresBerserk",
@@ -4390,6 +4627,12 @@
    "name": "Aspect of the Dire Whirlwind",
    "type": "Offensive",
    "max_rank": 16,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Spender_Barb_Whirlwind",
@@ -4423,6 +4666,12 @@
    "name": "Aspect of Bul-Kathos",
    "type": "Defensive",
    "max_rank": 21,
+   "slots": [
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Flex_Barb_Leap",
@@ -4454,6 +4703,12 @@
    "name": "Windlasher Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Spender_Barb_DoubleSwing",
@@ -4473,6 +4728,12 @@
    "name": "Veteran Brawler's Aspect",
    "type": "Offensive",
    "max_rank": 16,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Flex_Barb_Charge",
@@ -4511,6 +4772,12 @@
    "name": "Aspect of Ancestral Force",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Spender_Barb_Hammer",
@@ -4545,6 +4812,14 @@
    "name": "Aspect of Grasping Whirlwind",
    "type": "Utility",
    "max_rank": 16,
+   "slots": [
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Spender_Barb_Whirlwind",
@@ -4562,6 +4837,15 @@
    "name": "Steadfast Berserker's Aspect",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -4591,6 +4875,10 @@
    "name": "Bold Chieftain's Aspect",
    "type": "Resource",
    "max_rank": 16,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Flex_Barb_Shouts",
@@ -4608,6 +4896,10 @@
    "name": "Aspect of Perpetual Stomping",
    "type": "Mobility",
    "max_rank": 16,
+   "slots": [
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Flex_Barb_Kick",
@@ -4626,6 +4918,15 @@
    "name": "Aspect of Anemia",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -4646,6 +4947,10 @@
    "name": "Slaking Aspect",
    "type": "Resource",
    "max_rank": 21,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Build_Barb_Bleed",
@@ -4665,6 +4970,13 @@
    "name": "Aspect of Tempering Blows",
    "type": "Defensive",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_Barb_Arsenal",
@@ -4692,6 +5004,14 @@
    "name": "Luckbringer Aspect",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Build_Barb_Arsenal",
@@ -4724,6 +5044,10 @@
    "name": "Bear Clan Berserker's Aspect",
    "type": "Resource",
    "max_rank": 26,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Build_Barb_RequiresBerserk",
@@ -4760,6 +5084,12 @@
    "name": "Aspect of Ancestral Charge",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Flex_Barb_Charge",
@@ -4808,6 +5138,12 @@
    "name": "Wanton Rupture Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Build_Barb_Bleed",
@@ -4839,6 +5175,12 @@
    "name": "Aspect of Sundered Ground",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Keyword_Overpower",
@@ -4874,6 +5216,12 @@
    "name": "Aspect of Fierce Winds",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Skill_Shout",
@@ -4924,6 +5272,10 @@
    "name": "Aspect of Forward Momentum",
    "type": "Mobility",
    "max_rank": 21,
+   "slots": [
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -4952,6 +5304,12 @@
    "name": "Aspect of Incendiary Fissures",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Subpower_Earthquake",

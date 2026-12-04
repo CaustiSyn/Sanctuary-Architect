@@ -86,7 +86,7 @@
           "Exploiter's Aspect",
           "Aspect of Debilitating Toxins",
           "Ravenous Aspect",
-          "Accelerating Aspect"
+          "Cheat's Aspect"
         ],
         "uniques": [
           "Eaglehorn",
@@ -557,9 +557,9 @@
       },
       {
         "slot": "Pants",
-        "item": "Exploiter's Aspect",
+        "item": "Cheat's Aspect",
         "rarity": "Legendary",
-        "power": "+50% Crowd Control duration; ×50% damage to Unstoppable enemies.",
+        "power": "You gain +20% Damage Reduction and +10% increased Movement Speed. \nThese bonuses are doubled while below 50% Maximum Life.",
         "affixes": [
           "Maximum Life",
           "Dexterity",
@@ -579,9 +579,9 @@
       },
       {
         "slot": "Boots",
-        "item": "Ravenous Aspect",
+        "item": "Exploiter's Aspect",
         "rarity": "Legendary",
-        "power": "Killing a Vulnerable or Weakened enemy: ×115% Energy Regeneration for 4s.",
+        "power": "+50% Crowd Control duration; ×50% damage to Unstoppable enemies.",
         "affixes": [
           "Movement Speed",
           "Energy Cost Reduction",
@@ -640,9 +640,9 @@
       },
       {
         "slot": "Ring 2",
-        "item": "Accelerating Aspect",
+        "item": "Ravenous Aspect",
         "rarity": "Legendary",
-        "power": "Core Skill Critical Strikes: +50% Attack Speed for 5s.",
+        "power": "Killing a Vulnerable or Weakened enemy: ×115% Energy Regeneration for 4s.",
         "affixes": [
           "Critical Strike Chance",
           "Critical Strike Damage",
@@ -733,13 +733,13 @@
       },
       {
         "name": "Ravenous Aspect",
-        "slot": "Boots",
+        "slot": "Ring 2",
         "why": "Energy sustain for a 35-Energy Core spender; Concealing Fate and Heartseeker Weakened keep it active. +21% Speedfarming."
       },
       {
-        "name": "Accelerating Aspect",
-        "slot": "Ring 2",
-        "why": "+50% Attack Speed on Core crits; raises cast rate and Energy throughput. +13% Overall."
+        "name": "Cheat's Aspect",
+        "slot": "Pants",
+        "why": "You gain +20% Damage Reduction and +10% increased Movement Speed. \nThese bonuses are doubled while below 50% Maximum Life. Replaces {l:Accelerating Aspect}: no free slot in this build can take it (game aspect slot rules)."
       }
     ],
     "uniques": [
@@ -851,9 +851,8 @@
           },
           {
             "slot": "Helm",
-            "item": "High Velocity Aspect",
-            "rarity": "Legendary",
-            "power": "Marksman Skills deal ×55% increased damage. This bonus increases to ×80% against Healthy enemies.",
+            "item": "Rare Helm",
+            "rarity": "Rare",
             "affixes": [
               "Vulnerable Damage",
               "Critical Strike Damage",
@@ -920,8 +919,8 @@
           },
           {
             "slot": "Amulet",
-            "item": "Rare Amulet",
-            "rarity": "Rare",
+            "item": "High Velocity Aspect",
+            "rarity": "Legendary",
             "affixes": [
               "Vulnerable Damage",
               "Critical Strike Damage",
@@ -933,7 +932,8 @@
             "fallback_affixes": [
               "Attack Speed",
               "All Damage Multiplier"
-            ]
+            ],
+            "power": "Marksman Skills deal ×55% increased damage. This bonus increases to ×80% against Healthy enemies."
           },
           {
             "slot": "Ring",
@@ -1068,9 +1068,9 @@
           },
           {
             "slot": "Helm",
-            "item": "High Velocity Aspect",
+            "item": "Cheat's Aspect",
             "rarity": "Legendary",
-            "power": "Marksman Skills deal ×55% increased damage. This bonus increases to ×80% against Healthy enemies.",
+            "power": "You gain +20% Damage Reduction and +10% increased Movement Speed. \nThese bonuses are doubled while below 50% Maximum Life.",
             "affixes": [
               "Vulnerable Damage",
               "Critical Strike Damage",
@@ -1122,9 +1122,9 @@
           },
           {
             "slot": "Boots",
-            "item": "Ravenous Aspect",
+            "item": "Smiting Aspect",
             "rarity": "Legendary",
-            "power": "Killing a Vulnerable or Weakened enemy grants you ×115% increased Energy Regeneration for 4 seconds.",
+            "power": "You have +30% increased Critical Strike Chance against Injured enemies. While you are Healthy, you gain +60% increased Crowd Control Duration.",
             "affixes": [
               "Vulnerable Damage",
               "Critical Strike Damage",
@@ -1140,9 +1140,9 @@
           },
           {
             "slot": "Amulet",
-            "item": "Accelerating Aspect",
+            "item": "High Velocity Aspect",
             "rarity": "Legendary",
-            "power": "Critical Strikes with Core Skills increase your Attack Speed by +50% for 5 seconds.",
+            "power": "Marksman Skills deal ×55% increased damage. This bonus increases to ×80% against Healthy enemies.",
             "affixes": [
               "Vulnerable Damage",
               "Critical Strike Damage",
@@ -1158,9 +1158,9 @@
           },
           {
             "slot": "Ring",
-            "item": "Cheat's Aspect",
+            "item": "Ravenous Aspect",
             "rarity": "Legendary",
-            "power": "You gain +20% Damage Reduction and +10% increased Movement Speed. \nThese bonuses are doubled while below 50% Maximum Life.",
+            "power": "Killing a Vulnerable or Weakened enemy grants you ×115% increased Energy Regeneration for 4 seconds.",
             "affixes": [
               "Vulnerable Damage",
               "Critical Strike Damage",
@@ -1212,7 +1212,7 @@
       },
       {
         "stat": "Critical Strike Chance",
-        "why": "Feeds Accelerating Aspect and Heir of Perdition's stolen crit."
+        "why": "Feeds Heir of Perdition's stolen crit."
       },
       {
         "stat": "Ranks to Penetrating Shot",
@@ -1224,7 +1224,7 @@
       },
       {
         "stat": "Attack Speed",
-        "why": "More casts per second; Accelerating covers most of it."
+        "why": "More casts per second."
       },
       {
         "stat": "Maximum Life",
@@ -1610,7 +1610,7 @@
     "Engine corrections made by hand: excluded The Grandfather (two-handed sword; Rogue's 2H slot is ranged only), Cassia's Grace (buffs Arrow Storms the build does not have), Aspect of Assistance (Mercenary cooldown, misparsed as damage) and Fist of the Iron Rose (needs Close enemies hit by both Marksman and Cutthroat skills). Added an --exclude-item flag to the engine CLI to do this.",
     "The engine's first pick was Poison Trap. It depended on Etna's Lost Dagger and Toxic Alchemist's Aspect, which need two non-Physical elements and Shadow damage that its bar did not have. With those treated honestly Poison Trap falls to #3 Overall, but stays best for Bossing; it is listed as a Variant.",
     "Bar slots 2-4 (Concealment, Dark Shroud) and all support-skill modifiers are hand-picked for Energy, Vulnerable and Crowd Control uptime; the engine picked only Penetrating Shot, Heartseeker, Dash and Rain of Arrows.",
-    "Aspect slot placement follows aspect categories (Offensive in amulet/ring, Defensive chest, Utility pants, Resource boots); Exploiter's and Accelerating categories were not in the repo's type table, so check in game.",
+    "Aspect slots follow the game's own per-aspect slot rules (Affix arAllowedItemLabels). Accelerating Aspect was swapped for Cheat's Aspect because no free slot could take another Offensive aspect.",
     "Stone of Jordan and Scoundrel's Leathers show '#' in their tooltips; their values are engine defaults. Fists of Fate is credited at its average roll, but its variance is large.",
     "No Maxroll or Mobalytics content was used to build this guide (AI theorycraft mode).",
     "Paragon routes are computed (shortest connection to each legendary node, glyph socket and the rare nodes in glyph range), not copied from a creator's planner. Board layouts are Blizzard game data via d4data."

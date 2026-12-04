@@ -384,9 +384,8 @@
       },
       {
         "slot": "Boots",
-        "item": "Aspect of Debilitating Toxins",
-        "rarity": "Legendary",
-        "power": "Poisoned enemies deal less damage to you.",
+        "item": "Rare Boots",
+        "rarity": "Rare",
         "affixes": [
           "Movement Speed",
           "Maximum Life",
@@ -400,9 +399,9 @@
       },
       {
         "slot": "Amulet",
-        "item": "Aspect of Imitated Imbuement",
+        "item": "Aspect of Debilitating Toxins",
         "rarity": "Legendary",
-        "power": "Imbuement casts add Non-Physical damage; clones copy Imbuements later.",
+        "power": "Poisoned enemies deal less damage to you.",
         "affixes": [
           "Ranks to Core Skills",
           "Critical Strike Chance",
@@ -433,9 +432,9 @@
       },
       {
         "slot": "Ring 2",
-        "item": "Rare Ring",
-        "rarity": "Rare",
-        "power": "Best stats until a second offensive aspect drops.",
+        "item": "Aspect of Imitated Imbuement",
+        "rarity": "Legendary",
+        "power": "Imbuement casts add Non-Physical damage; clones copy Imbuements later.",
         "affixes": [
           "Critical Strike Chance",
           "Attack Speed",
@@ -522,7 +521,7 @@
       },
       {
         "name": "Aspect of Debilitating Toxins",
-        "slot": "Boots",
+        "slot": "Amulet",
         "why": "Damage Reduction against poisoned enemies."
       },
       {
@@ -842,9 +841,9 @@
           },
           {
             "slot": "Boots",
-            "item": "Aspect of Disobedience",
+            "item": "Exploiter's Aspect",
             "rarity": "Legendary",
-            "power": "Gain Armor when you deal damage, stacking up to a cap. Constant with a channel.",
+            "power": "You have +50% increased Crowd Control Duration. While enemies are Unstoppable, you deal ×50% increased damage to them.",
             "affixes": [
               "Movement Speed",
               "Maximum Life",

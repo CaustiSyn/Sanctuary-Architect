@@ -3503,6 +3503,12 @@
    "name": "Brutal Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Search_Damage",
@@ -3529,6 +3535,12 @@
    "name": "Malicious Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Keyword_Demonform",
@@ -3560,6 +3572,12 @@
    "name": "Insidious Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Skill_Abyss",
@@ -3589,6 +3607,12 @@
    "name": "Aspect of Calamity",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Keyword_Hex",
@@ -3616,6 +3640,12 @@
    "name": "Remorseless Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Skill_Greater_Demon",
@@ -3646,6 +3676,12 @@
    "name": "Aggressive Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Search_Damage",
@@ -3672,6 +3708,12 @@
    "name": "Ominous Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Search_Damage",
@@ -3700,6 +3742,12 @@
    "name": "Overwhelming Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Keyword_Overpower",
@@ -3733,6 +3781,12 @@
    "name": "Demonic Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Skill_Demonology",
@@ -3762,6 +3816,12 @@
    "name": "Aspect of Scorching Heat",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_Damage",
@@ -3793,6 +3853,12 @@
    "name": "Aspect of Fathomless Dark",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Skill_Abyss",
@@ -3824,6 +3890,12 @@
    "name": "Aspect of Heresy",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Skill_Occult",
@@ -3853,6 +3925,12 @@
    "name": "Aspect of Mutilation",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Keyword_Eviscerated",
@@ -3883,6 +3961,12 @@
    "name": "Aspect of Ignition",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Keyword_Volatility",
@@ -3910,6 +3994,12 @@
    "name": "Aspect of Peril",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Keyword_Vulnerable",
@@ -3938,6 +4028,12 @@
    "name": "Aspect of Lava",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Keyword_Brimstone",
@@ -3966,6 +4062,13 @@
    "name": "Aspect of Scorn",
    "type": "Defensive",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_Life",
@@ -4029,6 +4132,13 @@
    "name": "Aspect of Diabolical Armor",
    "type": "Defensive",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Keyword_Demonform",
@@ -4073,6 +4183,15 @@
    "name": "Aspect of Deeper Shadows",
    "type": "Utility",
    "max_rank": 5,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -4102,6 +4221,13 @@
    "name": "Misanthropic Aspect",
    "type": "Defensive",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Search_Life",
@@ -4146,6 +4272,15 @@
    "name": "Gorefeast Aspect",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -4179,6 +4314,15 @@
    "name": "Aspect of Cauterization",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -4211,6 +4355,15 @@
    "name": "Enfeebling Aspect",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -4238,6 +4391,15 @@
    "name": "Aspect of Malevolence",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -4252,6 +4414,15 @@
    "name": "Aspect of Fiendish Oppression",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -4286,6 +4457,15 @@
    "name": "Aspect of Immolation",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -4316,6 +4496,15 @@
    "name": "Bane-Link Aspect",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -4347,6 +4536,15 @@
    "name": "Sadistic Aspect",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -4377,6 +4575,15 @@
    "name": "Pyroclastic Aspect",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -4406,6 +4613,15 @@
    "name": "Nefarious Aspect",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -4421,6 +4637,15 @@
    "name": "Aspect of Misfortune",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -4451,6 +4676,10 @@
    "name": "Methodical Aspect",
    "type": "Mobility",
    "max_rank": 21,
+   "slots": [
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -4481,6 +4710,10 @@
    "name": "Aspect of Impetus",
    "type": "Mobility",
    "max_rank": 21,
+   "slots": [
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -4512,6 +4745,10 @@
    "name": "Aspect of Authority",
    "type": "Resource",
    "max_rank": 11,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_ResourceDominance",
@@ -4540,6 +4777,10 @@
    "name": "Aspect of Ritual Synthesis",
    "type": "Resource",
    "max_rank": 21,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_Resource",

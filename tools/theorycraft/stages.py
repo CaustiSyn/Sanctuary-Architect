@@ -19,13 +19,14 @@ import sys
 from pathlib import Path
 
 from .gamedata import ROOT, assumptions, by_name, load_class
-from .model import evaluate_all, grade
+from .model import _amulet_score, evaluate_all, grade
 from .optimizer import build_from_guide, gear_search
 
 sys.path.insert(0, str(ROOT / "skill" / "scripts"))
 import gear_stages  # noqa: E402
 import tempering  # noqa: E402
 import fallback_affixes  # noqa: E402
+import aspect_slots  # noqa: E402
 
 GRADES = gear_stages.GRADES
 
@@ -111,7 +112,12 @@ def gear_slots(build, A, affixes=(), temper=()):
             free.remove(s)
         elif s == "Weapon (2H)" and "Weapon" in free:
             free.remove("Weapon")
-    for s, a in zip(list(free), build.aspects):
+    # each aspect on a slot the game lets it be imprinted on; the strongest one on the Amulet (model bonus)
+    amulet = max(build.aspects, key=_amulet_score) if build.aspects and "Amulet" in free else None
+    placed = aspect_slots.assign(build.aspects, free, build.cls, first=amulet)
+    if placed is None:
+        raise ValueError(f"{build.cls}: aspects {[a['name'] for a in build.aspects]} do not fit slots {free}")
+    for s, a in zip(placed, build.aspects):
         slots.append(_slot(s, a["name"], "Legendary", a.get("text", ""), affixes, temper, cls=build.cls, main=build.main))
         free.remove(s)
     for s in free:

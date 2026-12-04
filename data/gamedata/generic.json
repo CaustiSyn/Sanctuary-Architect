@@ -12,6 +12,13 @@
    "name": "Accelerating Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_All_Generic",
@@ -44,6 +51,15 @@
    "name": "Exploiter's Aspect",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -72,6 +88,10 @@
    "name": "Starlight Aspect",
    "type": "Resource",
    "max_rank": 16,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Build_All_Generic",
@@ -101,6 +121,13 @@
    "name": "Aspect of Might",
    "type": "Defensive",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_All_Generic",
@@ -130,6 +157,13 @@
    "name": "Aspect of the Protector",
    "type": "Defensive",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_All_Generic",
@@ -160,6 +194,13 @@
    "name": "Aspect of Inner Calm",
    "type": "Offensive",
    "max_rank": 26,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_All_Generic",
@@ -186,6 +227,10 @@
    "name": "Wind Striker Aspect",
    "type": "Mobility",
    "max_rank": 21,
+   "slots": [
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -214,6 +259,10 @@
    "name": "Aspect of the Umbral",
    "type": "Resource",
    "max_rank": 16,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_All_Generic",
@@ -229,6 +278,13 @@
    "name": "Conceited Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Build_All_RequiresBarrier",
@@ -257,6 +313,13 @@
    "name": "Protecting Aspect",
    "type": "Defensive",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Keyword_Healthy",
@@ -271,6 +334,13 @@
    "name": "Aspect of Disobedience",
    "type": "Defensive",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_DamageReduction",
@@ -297,6 +367,15 @@
    "name": "Aspect of Retribution",
    "type": "Utility",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_All_Generic",
@@ -326,6 +405,13 @@
    "name": "Rapid Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Build_All_Generic",
@@ -356,6 +442,13 @@
    "name": "Edgemaster's Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Build_All_Generic",
@@ -385,6 +478,15 @@
    "name": "Aspect of the Crowded Sage",
    "type": "Defensive",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_All_RequiresMelee",
@@ -413,6 +515,13 @@
    "name": "Aspect of the Expectant",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_All_Generic",
@@ -443,6 +552,10 @@
    "name": "Ghostwalker Aspect",
    "type": "Mobility",
    "max_rank": 21,
+   "slots": [
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -480,6 +593,15 @@
    "name": "Aspect of Shared Misery",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -496,6 +618,15 @@
    "name": "Eluding Aspect",
    "type": "Utility",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -526,6 +657,15 @@
    "name": "Assimilation Aspect",
    "type": "Defensive",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "SEARCH_DODGE",
@@ -553,6 +693,13 @@
    "name": "Needleflare Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Build_All_Generic",
@@ -568,6 +715,13 @@
    "name": "Aspect of the Deflecting Barrier",
    "type": "Defensive",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Keyword_Barrier"
@@ -595,6 +749,15 @@
    "name": "Smiting Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Build_All_Generic",
@@ -626,6 +789,10 @@
    "name": "Craven Aspect",
    "type": "Mobility",
    "max_rank": 16,
+   "slots": [
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -654,6 +821,15 @@
    "name": "Aspect of Audacity",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -683,6 +859,13 @@
    "name": "Aspect of Elemental Fate",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_All_Generic",
@@ -715,6 +898,10 @@
    "name": "Aspect of Slaughter",
    "type": "Mobility",
    "max_rank": 16,
+   "slots": [
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -756,6 +943,10 @@
    "name": "Aspect of Adaptability",
    "type": "Resource",
    "max_rank": 16,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_All_Generic",
@@ -770,6 +961,13 @@
    "name": "Juggernaut's Aspect",
    "type": "Defensive",
    "max_rank": 51,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Build_All_Generic",
@@ -810,6 +1008,15 @@
    "name": "Hectic Aspect",
    "type": "Utility",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -825,6 +1032,15 @@
    "name": "Undying Aspect",
    "type": "Utility",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -854,6 +1070,13 @@
    "name": "Aspect of the Moonrise",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_AttackSpeed",
@@ -911,6 +1134,10 @@
    "name": "Aspect of Metamorphosis",
    "type": "Mobility",
    "max_rank": 16,
+   "slots": [
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -927,6 +1154,15 @@
    "name": "Aspect of Accursed Touch",
    "type": "Utility",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -957,6 +1193,15 @@
    "name": "Blood Boiling Aspect",
    "type": "Utility",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -971,6 +1216,15 @@
    "name": "Aspect of Frosty Strides",
    "type": "Utility",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -990,6 +1244,15 @@
    "name": "Aspect of Concussive Strikes",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -1029,6 +1292,10 @@
    "name": "Aspect of Apogeic Furor",
    "type": "Resource",
    "max_rank": 16,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_Copy_Ultimate",
@@ -1042,6 +1309,15 @@
    "name": "Aspect of Assistance",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -1068,6 +1344,13 @@
    "name": "Vehement Brawler's Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Search_Copy_Ultimate",
@@ -1096,6 +1379,10 @@
    "name": "Aspect of Deluge",
    "type": "Resource",
    "max_rank": 16,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Keyword_Overpower",
@@ -1117,6 +1404,10 @@
    "name": "Vulpine's Aspect",
    "type": "Resource",
    "max_rank": 16,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Keyword_Barrier",
@@ -1138,6 +1429,13 @@
    "name": "Everliving Aspect",
    "type": "Defensive",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Build_Sorc_Generic",
@@ -1171,6 +1469,10 @@
    "name": "Aspect of the Orange Herald",
    "type": "Resource",
    "max_rank": 16,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_Cooldown",
@@ -1187,6 +1489,10 @@
    "name": "Sapping Aspect",
    "type": "Resource",
    "max_rank": 16,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_LOGICAL_OR",
@@ -1202,6 +1508,10 @@
    "name": "Sickfoot's Aspect",
    "type": "Mobility",
    "max_rank": 16,
+   "slots": [
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -1217,6 +1527,13 @@
    "name": "Writhing Aspect",
    "type": "Offensive",
    "max_rank": 16,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Search_DoT",
@@ -1245,6 +1562,13 @@
    "name": "Aspect of Channeling",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Raid_Legendaries",

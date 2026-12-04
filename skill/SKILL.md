@@ -121,6 +121,7 @@ Guidance that makes the output feel like a real guide:
   grades from the engine).
 - Only list gear the class can equip (Rogues: daggers, swords, bows, crossbows; no two-handed swords). `render_build.py` rejects a unique or weapon type the class cannot use, using game data in `data/gamedata`.
   in `gear.extra_slots`.
+- Only put an Aspect on a slot it can be imprinted on (game data `aspects[].slots` in `data/gamedata`): typically Offensive on Weapon/Gloves/Ring/Amulet, Defensive on Helm/Chest/Pants/Shield/Amulet, Mobility on Boots/Amulet, Resource on Ring/Amulet, but check each aspect. `render_build.py` rejects a wrong slot in gear, every gear stage and `gear.aspects`.
 - Add 2-3 `variants` that pivot the build to the other purposes.
 - For Leveling, `progression` is the centrepiece: level bands, respec points, which
   aspects/uniques to grab. Every Leveling guide must also fill `transition` (the renderer

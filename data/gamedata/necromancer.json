@@ -3062,6 +3062,13 @@
    "name": "Aspect of Ultimate Shadow",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_Necro_Shadow",
@@ -3107,6 +3114,15 @@
    "name": "Aspect of Transfusion",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -3124,6 +3140,13 @@
    "name": "Aspect of Frenzied Onslaught",
    "type": "Offensive",
    "max_rank": 16,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_Necro_Army",
@@ -3158,6 +3181,15 @@
    "name": "Aspect of Hewed Flesh",
    "type": "Utility",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_Copy_Corpse",
@@ -3188,6 +3220,13 @@
    "name": "Splintering Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Keyword_Vulnerable",
@@ -3221,6 +3260,13 @@
    "name": "Bone Breaker's Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Skill_Bone",
@@ -3250,6 +3296,15 @@
    "name": "Aspect of the Void",
    "type": "Utility",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -3281,6 +3336,13 @@
    "name": "Rotting Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Build_Necro_Army",
@@ -3314,6 +3376,15 @@
    "name": "Aspect of Debilitating Darkness",
    "type": "Utility",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Keyword_Vulnerable",
@@ -3348,6 +3419,15 @@
    "name": "Coldbringer's Aspect",
    "type": "Utility",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Keyword_Chill",
@@ -3382,6 +3462,13 @@
    "name": "Aspect of Coagulation",
    "type": "Defensive",
    "max_rank": 9,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_DamageReduction",
@@ -3413,6 +3500,13 @@
    "name": "Aspect of Coalesced Blood",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Skill_Blood",
@@ -3445,6 +3539,13 @@
    "name": "Aspect of Thickened Blood",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Skill_Blood",
@@ -3477,6 +3578,15 @@
    "name": "Necrotic Carapace Aspect",
    "type": "Utility",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -3521,6 +3631,10 @@
    "name": "Shadow-Soaked Aspect",
    "type": "Mobility",
    "max_rank": 21,
+   "slots": [
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -3550,6 +3664,13 @@
    "name": "Aspect of Gloom",
    "type": "Offensive",
    "max_rank": 16,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_Damage",
@@ -3577,6 +3698,13 @@
    "name": "Aspect of Serration",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_Critical",
@@ -3624,6 +3752,13 @@
    "name": "Unyielding Commander's Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Build_Necro_Army",
@@ -3679,6 +3814,15 @@
    "name": "Aspect of Shielding Bones",
    "type": "Utility",
    "max_rank": 11,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Skill_Bone",
@@ -3708,6 +3852,13 @@
    "name": "Aspect of Putrefaction",
    "type": "Offensive",
    "max_rank": 16,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_Critical",
@@ -3750,6 +3901,15 @@
    "name": "Blood Getter's Aspect",
    "type": "Utility",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Flex_Necro_Skeleton",
@@ -3766,6 +3926,13 @@
    "name": "Aspect of Death's Defense",
    "type": "Defensive",
    "max_rank": 11,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_Life",
@@ -3797,6 +3964,10 @@
    "name": "Aspect of Torment",
    "type": "Resource",
    "max_rank": 21,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_Necro_Bone",
@@ -3831,6 +4002,13 @@
    "name": "Aspect of Bursting Bones",
    "type": "Offensive",
    "max_rank": 16,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_Critical",
@@ -3860,6 +4038,13 @@
    "name": "Osseous Gale Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Build_Necro_Bone",
@@ -3878,6 +4063,13 @@
    "name": "Aspect of Spiked Armor",
    "type": "Defensive",
    "max_rank": 21,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_Thorns",
@@ -3907,6 +4099,10 @@
    "name": "Aspect of Exposed Flesh",
    "type": "Resource",
    "max_rank": 21,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Keyword_Vulnerable",
@@ -3926,6 +4122,13 @@
    "name": "Aspect of Terror",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Skill_Darkness",
@@ -3977,6 +4180,15 @@
    "name": "Aspect of Crippling Darkness",
    "type": "Utility",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -4013,6 +4225,13 @@
    "name": "Aspect of the Damned",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_Necro_Shadow",
@@ -4048,6 +4267,13 @@
    "name": "Aspect of Decay",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_ShadowDOT",
@@ -4063,6 +4289,13 @@
    "name": "Tides of Blood Aspect",
    "type": "Offensive",
    "max_rank": 16,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Keyword_Overpower",
@@ -4096,6 +4329,15 @@
    "name": "Tidal Aspect",
    "type": "Offensive",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Keyword_Overpower",
@@ -4111,6 +4353,10 @@
    "name": "Fastblood Aspect",
    "type": "Resource",
    "max_rank": 16,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Keyword_Blood_Orb",
@@ -4129,6 +4375,13 @@
    "name": "Aspect of Rathma's Chosen",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_Necro_Blood",
@@ -4162,6 +4415,13 @@
    "name": "Aspect of Untimely Death",
    "type": "Offensive",
    "max_rank": 31,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_Necro_Blood",
@@ -4207,6 +4467,10 @@
    "name": "Aspect of Potent Blood",
    "type": "Resource",
    "max_rank": 16,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Keyword_Blood_Orb",
@@ -4224,6 +4488,15 @@
    "name": "Hulking Aspect",
    "type": "Utility",
    "max_rank": 17,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Flex_Necro_Golem",
@@ -4241,6 +4514,13 @@
    "name": "Aspect of Hardened Bones",
    "type": "Defensive",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Pants",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_DamageReduction",
@@ -4267,6 +4547,13 @@
    "name": "Sacrificial Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Build_Necro_Generic",
@@ -4281,6 +4568,10 @@
    "name": "Requiem Aspect",
    "type": "Resource",
    "max_rank": 16,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_Build_Necro_Army",
@@ -4297,6 +4588,13 @@
    "name": "Aspect of Reanimation",
    "type": "Offensive",
    "max_rank": 31,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Flex_Necro_Skeleton",
@@ -4315,6 +4613,13 @@
    "name": "Cadaverous Aspect",
    "type": "Offensive",
    "max_rank": 8,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "FILTER_LOGICAL_OR",
@@ -4348,6 +4653,15 @@
    "name": "Aspect of the Embalmer",
    "type": "Utility",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Keyword_Blood_Orb",
@@ -4369,6 +4683,13 @@
    "name": "Aspect of Gore Quills",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Keyword_Blood_Orb",
@@ -4406,6 +4727,10 @@
    "name": "Aspect of the Long Shadow",
    "type": "Resource",
    "max_rank": 21,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_Necro_Shadow",
@@ -4426,6 +4751,10 @@
    "name": "Aspect of Rapid Ossification",
    "type": "Resource",
    "max_rank": 16,
+   "slots": [
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "FILTER_Build_Necro_Bone",
@@ -4457,6 +4786,15 @@
    "name": "Aphotic Aspect",
    "type": "Utility",
    "max_rank": 16,
+   "slots": [
+    "Shield",
+    "Helm",
+    "Chest",
+    "Gloves",
+    "Pants",
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -4489,6 +4827,10 @@
    "name": "Aspect of the Unholy Confederate",
    "type": "Mobility",
    "max_rank": 16,
+   "slots": [
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -4522,6 +4864,10 @@
    "name": "Aspect of Unnatural Movement",
    "type": "Mobility",
    "max_rank": 21,
+   "slots": [
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -4551,6 +4897,10 @@
    "name": "Aspect of Creeping Cadaver",
    "type": "Mobility",
    "max_rank": 16,
+   "slots": [
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -4580,6 +4930,13 @@
    "name": "Aspect of Amplified Damage",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_Damage",
@@ -4606,6 +4963,10 @@
    "name": "Aspect of the Solitary Shadow",
    "type": "Mobility",
    "max_rank": 21,
+   "slots": [
+    "Boots",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "HoradricCube_Legendary_Utility_Mobility",
@@ -4635,6 +4996,13 @@
    "name": "Aspect of Finality",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": false,
    "tags": [
     "Search_Damage",
@@ -4665,6 +5033,13 @@
    "name": "Hellbent Commander Aspect",
    "type": "Offensive",
    "max_rank": 21,
+   "slots": [
+    "Weapon",
+    "Shield",
+    "Gloves",
+    "Ring",
+    "Amulet"
+   ],
    "in_codex": true,
    "tags": [
     "Search_Damage",

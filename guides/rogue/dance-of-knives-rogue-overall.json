@@ -79,8 +79,8 @@
         "aspects": [
           "Aspect of Channeling",
           "Aspect of Encircling Blades",
-          "Breakneck Bandit's Aspect",
-          "Aspect of Stolen Vigor",
+          "Aspect of Debilitating Toxins",
+          "Cheat's Aspect",
           "Exploiter's Aspect",
           "Aspect of Debilitating Toxins"
         ],
@@ -152,7 +152,7 @@
       "{g:Leyrana's Instinct}: +34% Overall score",
       "{u:Fist of the Iron Rose}: +33% Overall score",
       "{l:Aspect of Encircling Blades}: +31% Overall score",
-      "{l:Breakneck Bandit's Aspect}: +31% Overall score"
+      "{l:Aspect of Debilitating Toxins}: 35% Damage Reduction on the Chest"
     ],
     "strengths": [
       "Speedfarming is the best vector (A): about 7 targets per cast.",
@@ -459,9 +459,9 @@
       },
       {
         "slot": "Chest",
-        "item": "Aspect of Channeling",
+        "item": "Aspect of Debilitating Toxins",
         "rarity": "Legendary",
-        "power": "While channeling a Skill, all damage is increased by ×70%.",
+        "power": "You gain 35% Damage Reduction, and Poisoned enemies deal 15% less damage to you.",
         "affixes": [
           "Vulnerable Damage",
           "Critical Strike Damage",
@@ -477,9 +477,9 @@
       },
       {
         "slot": "Pants",
-        "item": "Aspect of Encircling Blades",
+        "item": "Cheat's Aspect",
         "rarity": "Legendary",
-        "power": "Cutthroat Skills deal ×55% increased damage. This bonus increases to ×70% against Injured enemies.",
+        "power": "You gain +20% Damage Reduction and +10% increased Movement Speed. \nThese bonuses are doubled while below 50% Maximum Life.",
         "affixes": [
           "Vulnerable Damage",
           "Critical Strike Damage",
@@ -495,9 +495,9 @@
       },
       {
         "slot": "Boots",
-        "item": "Breakneck Bandit's Aspect",
+        "item": "Exploiter's Aspect",
         "rarity": "Legendary",
-        "power": "Lucky Hit: Cutthroat Skills have up to a 50% chance to Execute enemies.\n\nCutthroat Skills deal ×55% increased damage.",
+        "power": "You have +50% increased Crowd Control Duration. While enemies are Unstoppable, you deal ×50% increased damage to them.",
         "affixes": [
           "Vulnerable Damage",
           "Critical Strike Damage",
@@ -513,9 +513,9 @@
       },
       {
         "slot": "Amulet",
-        "item": "Aspect of Stolen Vigor",
+        "item": "Aspect of Channeling",
         "rarity": "Legendary",
-        "power": "Weakening or Crowd Controlling enemies increases your Cutthroat Skill damage by ×60% for 6 seconds.",
+        "power": "While channeling a Skill, all damage is increased by ×70%.",
         "affixes": [
           "Vulnerable Damage",
           "Critical Strike Damage",
@@ -531,9 +531,9 @@
       },
       {
         "slot": "Weapon (2H)",
-        "item": "Exploiter's Aspect",
+        "item": "Aspect of Encircling Blades",
         "rarity": "Legendary",
-        "power": "You have +50% increased Crowd Control Duration. While enemies are Unstoppable, you deal ×50% increased damage to them.",
+        "power": "Cutthroat Skills deal ×55% increased damage. This bonus increases to ×70% against Injured enemies.",
         "affixes": [
           "Vulnerable Damage",
           "Critical Strike Damage",
@@ -560,14 +560,14 @@
         "why": "Cutthroat Skills deal ×55% increased damage. This bonus increases to ×70% against Injured enemies. Model gain: +31% Overall."
       },
       {
-        "name": "Breakneck Bandit's Aspect",
+        "name": "Aspect of Debilitating Toxins",
         "slot": "Any",
-        "why": "Lucky Hit: Cutthroat Skills have up to a 50% chance to Execute enemies.\n\nCutthroat Skills deal ×55% increased damage. Model gain: +31% Overall."
+        "why": "You gain 35% Damage Reduction, and Poisoned enemies deal 15% less damage to you. Replaces {l:Breakneck Bandit's Aspect}: no free slot in this build can take it (game aspect slot rules)."
       },
       {
-        "name": "Aspect of Stolen Vigor",
+        "name": "Cheat's Aspect",
         "slot": "Any",
-        "why": "Weakening or Crowd Controlling enemies increases your Cutthroat Skill damage by ×60% for 6 seconds. Model gain: +20% Overall."
+        "why": "You gain +20% Damage Reduction and +10% increased Movement Speed. \nThese bonuses are doubled while below 50% Maximum Life. Replaces {l:Aspect of Stolen Vigor}: no free slot in this build can take it (game aspect slot rules)."
       },
       {
         "name": "Exploiter's Aspect",
@@ -637,9 +637,8 @@
           },
           {
             "slot": "Helm",
-            "item": "Aspect of Channeling",
-            "rarity": "Legendary",
-            "power": "While channeling a Skill, all damage is increased by ×70%.",
+            "item": "Rare Helm",
+            "rarity": "Rare",
             "affixes": [
               "Vulnerable Damage",
               "Critical Strike Damage",
@@ -655,9 +654,8 @@
           },
           {
             "slot": "Chest",
-            "item": "Aspect of Encircling Blades",
-            "rarity": "Legendary",
-            "power": "Cutthroat Skills deal ×55% increased damage. This bonus increases to ×70% against Injured enemies.",
+            "item": "Rare Chest",
+            "rarity": "Rare",
             "affixes": [
               "Vulnerable Damage",
               "Critical Strike Damage",
@@ -673,9 +671,8 @@
           },
           {
             "slot": "Pants",
-            "item": "Breakneck Bandit's Aspect",
-            "rarity": "Legendary",
-            "power": "Lucky Hit: Cutthroat Skills have up to a 50% chance to Execute enemies.\n\nCutthroat Skills deal ×55% increased damage.",
+            "item": "Rare Pants",
+            "rarity": "Rare",
             "affixes": [
               "Vulnerable Damage",
               "Critical Strike Damage",
@@ -708,8 +705,8 @@
           },
           {
             "slot": "Amulet",
-            "item": "Rare Amulet",
-            "rarity": "Rare",
+            "item": "Aspect of Channeling",
+            "rarity": "Legendary",
             "affixes": [
               "Vulnerable Damage",
               "Critical Strike Damage",
@@ -721,12 +718,13 @@
             "fallback_affixes": [
               "Attack Speed",
               "All Damage Multiplier"
-            ]
+            ],
+            "power": "While channeling a Skill, all damage is increased by ×70%."
           },
           {
             "slot": "Ring",
-            "item": "Rare Ring",
-            "rarity": "Rare",
+            "item": "Aspect of Encircling Blades",
+            "rarity": "Legendary",
             "affixes": [
               "Vulnerable Damage",
               "Critical Strike Damage",
@@ -738,12 +736,13 @@
             "fallback_affixes": [
               "Attack Speed",
               "All Damage Multiplier"
-            ]
+            ],
+            "power": "Cutthroat Skills deal ×55% increased damage. This bonus increases to ×70% against Injured enemies."
           },
           {
             "slot": "Ring",
-            "item": "Rare Ring",
-            "rarity": "Rare",
+            "item": "Breakneck Bandit's Aspect",
+            "rarity": "Legendary",
             "affixes": [
               "Vulnerable Damage",
               "Critical Strike Damage",
@@ -755,7 +754,8 @@
             "fallback_affixes": [
               "Attack Speed",
               "All Damage Multiplier"
-            ]
+            ],
+            "power": "Lucky Hit: Cutthroat Skills have up to a 50% chance to Execute enemies.\n\nCutthroat Skills deal ×55% increased damage."
           },
           {
             "slot": "Weapon",
@@ -890,9 +890,9 @@
           },
           {
             "slot": "Helm",
-            "item": "Aspect of Channeling",
+            "item": "Exploiter's Aspect",
             "rarity": "Legendary",
-            "power": "While channeling a Skill, all damage is increased by ×70%.",
+            "power": "You have +50% increased Crowd Control Duration. While enemies are Unstoppable, you deal ×50% increased damage to them.",
             "affixes": [
               "Vulnerable Damage",
               "Critical Strike Damage",
@@ -908,9 +908,9 @@
           },
           {
             "slot": "Chest",
-            "item": "Aspect of Encircling Blades",
+            "item": "Aspect of Debilitating Toxins",
             "rarity": "Legendary",
-            "power": "Cutthroat Skills deal ×55% increased damage. This bonus increases to ×70% against Injured enemies.",
+            "power": "You gain 35% Damage Reduction, and Poisoned enemies deal 15% less damage to you.",
             "affixes": [
               "Vulnerable Damage",
               "Critical Strike Damage",
@@ -926,9 +926,9 @@
           },
           {
             "slot": "Pants",
-            "item": "Breakneck Bandit's Aspect",
+            "item": "Cheat's Aspect",
             "rarity": "Legendary",
-            "power": "Lucky Hit: Cutthroat Skills have up to a 50% chance to Execute enemies.\n\nCutthroat Skills deal ×55% increased damage.",
+            "power": "You gain +20% Damage Reduction and +10% increased Movement Speed. \nThese bonuses are doubled while below 50% Maximum Life.",
             "affixes": [
               "Vulnerable Damage",
               "Critical Strike Damage",
@@ -944,9 +944,9 @@
           },
           {
             "slot": "Boots",
-            "item": "Aspect of Stolen Vigor",
+            "item": "Smiting Aspect",
             "rarity": "Legendary",
-            "power": "Weakening or Crowd Controlling enemies increases your Cutthroat Skill damage by ×60% for 6 seconds.",
+            "power": "You have +30% increased Critical Strike Chance against Injured enemies. While you are Healthy, you gain +60% increased Crowd Control Duration.",
             "affixes": [
               "Vulnerable Damage",
               "Critical Strike Damage",
@@ -962,9 +962,9 @@
           },
           {
             "slot": "Amulet",
-            "item": "Exploiter's Aspect",
+            "item": "Aspect of Channeling",
             "rarity": "Legendary",
-            "power": "You have +50% increased Crowd Control Duration. While enemies are Unstoppable, you deal ×50% increased damage to them.",
+            "power": "While channeling a Skill, all damage is increased by ×70%.",
             "affixes": [
               "Vulnerable Damage",
               "Critical Strike Damage",
@@ -980,9 +980,9 @@
           },
           {
             "slot": "Ring",
-            "item": "Aspect of Debilitating Toxins",
+            "item": "Aspect of Encircling Blades",
             "rarity": "Legendary",
-            "power": "You gain 35% Damage Reduction, and Poisoned enemies deal 15% less damage to you.",
+            "power": "Cutthroat Skills deal ×55% increased damage. This bonus increases to ×70% against Injured enemies.",
             "affixes": [
               "Vulnerable Damage",
               "Critical Strike Damage",

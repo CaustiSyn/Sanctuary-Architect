@@ -110,9 +110,10 @@ def build_guide(result, leveling=None, variants=(), objective=None, A=None):
     )
 
     aspects = []
+    slot_of = {s["item"]: s["slot"] for s in gstages.gear_slots(b, A)}  # where each aspect may sit (game slot rules)
     for i, a in enumerate(b.aspects):
         g = gain_of.get(("aspect", a["name"]), {})
-        aspects.append({"name": a["name"], "slot": "Amulet" if i == 0 and not any(u.get("slot") == "Amulet" for u in b.uniques) else "Any",
+        aspects.append({"name": a["name"], "slot": slot_of.get(a["name"], "Any"),
                         "why": f"{a['text']} Model gain: {_pct(g.get(objective, 0))} {VECTOR_LABEL[objective]}."})
     uniques = []
     for u in b.uniques:
@@ -269,7 +270,8 @@ def build_guide(result, leveling=None, variants=(), objective=None, A=None):
                                            final_ratio=card["overall"]["ratio"])
         guide["gear"] = {
             "slots": lev_stages[1]["slots"],
-            "aspects": [{"name": a["name"], "slot": "Any", "why": a["text"]} for a in last.aspects],
+            "aspects": [{"name": a["name"], "slot": {s["item"]: s["slot"] for s in lev_stages[1]["slots"]}.get(a["name"], "Any"),
+                         "why": a["text"]} for a in last.aspects],
             "uniques": [{"name": u["name"], "slot": u["slot"], "priority": "Leveling", "why": u["text"]}
                         for u in last.uniques if not u.get("mythic")],
             "stages": [dict(st, slots=st["slots"]) if st["key"] != "legendary" else {k: v for k, v in st.items() if k != "slots"}
