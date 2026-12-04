@@ -202,6 +202,7 @@ page read like a real guide.
 | IV | Gear, Aspects & Uniques | `gear` (stage tabs from `gear.stages`) |
 | V | Stats, Tempering & Gems | `stats` |
 | VI | Seasonal Mechanics | `seasonal` |
+| VI½ | War Plans | generated for every guide from `meta.purpose` (see "War Plans"); `war_plans` overrides |
 | VII | Runes, Mercenaries & Systems | `systems` |
 | VIII | Leveling & Progression | `progression` |
 | IX | Endgame Transition | `transition` |
@@ -401,6 +402,41 @@ appear on items so they match. To turn the filters off for a guide: `"loot_filte
 Check a code: `python skill/scripts/lootfilter.py decode CODE` prints its rules;
 `python skill/scripts/lootfilter.py guide guides/<class>/<slug>.json` prints a guide's filters.
 Regenerate the IDs each season with `tools/lootfilter_from_d4data.py` (see its docstring).
+
+## War Plans
+
+Every guide gets a **War Plans** page: the nine War Plans point trees drawn like the in-game
+screen (War Plan Tactics, the seasonal tree, which is Tyrael's Boons in Season 16, and the
+seven activity trees), each with a point-by-point table: order, node, rank (from → to / max),
+stage and why. A stage tab (Starter / Mid Game / Endgame Final, or Starter / Legendary /
+Transition for leveling guides) lights the picks of that stage green.
+
+Nothing is required in the guide JSON. The trees come from game data
+(`skill/assets/warplans.json`, made by `tools/warplans_from_d4data.py`) and the plan from
+`skill/assets/warplans-plans.json`, picked by `meta.purpose` (Overall, Speedfarming,
+Bossing, Endgame Push, Leveling; a tree without a plan for that focus uses its `default`).
+To change a plan for one build, add `war_plans`:
+
+```json
+"war_plans": {
+  "focus": ["pit", "undercity", "helltide"],
+  "notes": ["Skip Pit Butcher: the build cannot kill him before he kills you."],
+  "pit": [
+    {"node": "Choron's Blessing", "stage": "starter", "why": "+1 Glyph Upgrade Chance per Pit."},
+    {"node": "The Pit", "to": 3, "stage": "starter"}
+  ]
+}
+```
+
+- Tree ids: `tactics`, `seasonal`, `helltide`, `nmd`, `pit`, `undercity`, `lair`, `hordes`,
+  `whispers`. A list replaces that tree's whole plan; `focus` lists the activities to run most
+  (the first three get a Focus badge).
+- Each step raises one node (exact in-game name) to rank `to` (default: one more rank).
+  Steps run in order and their stages must not go backwards.
+- The renderer fails the guide if a step names an unknown node, is not connected to the root
+  or an earlier pick, takes both nodes of an exclusive pair, goes past a node's max rank or
+  spends more points than the tree grants. Check with
+  `python skill/scripts/warplans_plan.py guide.json`.
 
 ## Icons
 

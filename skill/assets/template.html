@@ -347,6 +347,63 @@ tr:hover td{background:var(--accent-soft)}
 .gsinfo ol{margin:4px 0 0;padding-left:20px}
 .gsinfo .gm{font-size:13px;color:var(--muted)}
 .gsinfo .ih{font-family:var(--font-head);font-size:10.5px;letter-spacing:.1em;color:var(--gold);text-transform:uppercase}
+/* War Plans: in-game style boards (Tactics, activity trees, seasonal tree) + point tables */
+.wptabs{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 10px;padding:6px;background:#0d0a09;border:1px solid var(--border)}
+.wptab{position:relative;display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;cursor:pointer;font-family:var(--font-head);font-size:12.5px;letter-spacing:.04em;color:#b9a98f;background:linear-gradient(#2a201b,#17110e);border:1px solid #4a372a}
+.wptab img,.wptab .wpi{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#120d0b;font-size:12px;color:var(--gold)}
+.wptab .c{font-family:var(--font-body);font-size:11px;color:#8d7d66}
+.wptab:hover{border-color:var(--gold);color:#e6c07a}
+.wptab[aria-selected="true"]{background:linear-gradient(#5c1712,#2b0b09);border-color:#c9302a;color:#f3dfb8;box-shadow:0 0 0 1px #c9302a inset}
+.wptab .fx{position:absolute;top:-7px;right:-4px;font-size:9.5px;letter-spacing:.08em;padding:1px 5px;background:var(--gold);color:#1a120c;text-transform:uppercase}
+.wphead{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 22px;margin:6px 0 10px;padding:10px 14px;background:#120e0c;border:1px solid var(--border);color:#ddd0ba}
+.wphead .t{font-family:var(--font-head);font-size:19px;color:#f0dfbd}
+.wphead .k{font-family:var(--font-head);font-size:11px;letter-spacing:.1em;color:#c9a15a;text-transform:uppercase}
+.wphead .bar{flex:1;min-width:160px;height:9px;background:#2a211c;border:1px solid #4a372a;position:relative}
+.wphead .bar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#8e1b14,#c9302a)}
+.wphead .v{font-family:var(--font-head);color:#e6c07a}
+.wpboard{position:relative;background:radial-gradient(ellipse at 50% 45%,#2a2320 0%,#15110f 62%,#0b0908 100%);border:1px solid #3b2a21;overflow:hidden}
+.wpboard.seasonal{background:radial-gradient(ellipse at 50% 45%,#1d3436 0%,#11201f 60%,#091110 100%)}
+.wpboard svg{display:block;width:100%;height:auto;max-height:78vh}
+.wpboard .we{stroke:#5d5148;stroke-width:5;stroke-linecap:round}
+.wpboard .we.on{stroke:#8e1b14;stroke-width:6}
+.wpboard .we.add{stroke:var(--st-add);stroke-width:6;filter:drop-shadow(0 0 4px var(--st-add))}
+.wpboard .wf{fill:#1a1411;stroke:#8f7c62;stroke-width:3}
+.wpboard .wn.on .wf{stroke:#c9302a;stroke-width:4}
+.wpboard .wn.add .wf{stroke:var(--st-add-glow);stroke-width:5;filter:drop-shadow(0 0 7px var(--st-add)) drop-shadow(0 0 3px var(--st-add))}
+.wpboard .wn.fut .wf{stroke:var(--gold);stroke-dasharray:5 4}
+.wpboard .wn.off image{opacity:.45;filter:grayscale(.55)}
+.wpboard .wn.off .wf{stroke:#5d5148}
+.wpboard .wn{cursor:pointer}
+.wpboard .wn:focus{outline:none}
+.wpboard .wn:focus .wf{stroke:var(--gold-bright)}
+.wpboard .wspike{fill:#c3ad8a;stroke:#3a2d22;stroke-width:1}
+.wpboard .wn.on .wspike{fill:#d9473b}
+.wpboard .wn.add .wspike{fill:var(--st-add-glow)}
+.wpboard .whub{fill:#8e1b14;stroke:#e0a090;stroke-width:1.5}
+.wpboard .wroot .wf{fill:#1d1815;stroke:#b9a27c;stroke-width:4}
+.wpboard text{font-family:var(--font-head);pointer-events:none;text-anchor:middle;paint-order:stroke;stroke:#0b0807;stroke-width:4px;stroke-linejoin:round}
+.wpboard .wr{font-size:19px;font-weight:700;fill:#e8dcc4}
+.wpboard .wn.on .wr{fill:#f3dfb8}
+.wpboard .wn.add .wr{fill:var(--st-add-glow)}
+.wpboard .wn.off .wr{fill:#9a8b77}
+.wpboard .wl{font-size:12px;font-weight:600;fill:#cbbba0}
+.wpboard .wn.off .wl{fill:#8a7b68}
+.wpboard .wo{font-size:12px;font-weight:800;fill:#1a120c;stroke:none}
+.wpboard .wob{fill:var(--gold-bright);stroke:#1a120c;stroke-width:1.5}
+.wpboard .wn.add .wob{fill:var(--st-add-glow)}
+.wpboard .wini{font-size:16px;fill:#c9a15a;font-weight:700}
+.wplegend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 2px;font-size:12.5px;color:var(--muted)}
+.wplegend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:2px solid}
+.wpsteps tr.cur td{background:color-mix(in srgb,var(--st-add) 9%,transparent)}
+.wpsteps tr.cur td:first-child{box-shadow:inset 3px 0 0 var(--st-add)}
+.wpsteps tr.fut td{opacity:.55}
+.wpsteps img{width:28px;height:28px;vertical-align:middle;margin-right:8px;border-radius:50%}
+.wpsteps .wpsq{display:inline-grid;place-items:center;width:28px;height:28px;margin-right:8px;border-radius:50%;border:2px solid var(--border-strong);font-size:11px;color:var(--gold);vertical-align:middle}
+.wpsteps .rk{font-family:var(--font-head);white-space:nowrap}
+.wpsteps .pt{font-family:var(--font-head);color:var(--gold);white-space:nowrap}
+.wpfocus{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+.wpfocus span{padding:3px 10px;border:1px solid var(--gold);font-family:var(--font-head);font-size:12.5px;color:var(--gold-bright)}
+@media (max-width:640px){.wptab{font-size:11px;padding:3px 7px 3px 3px;gap:4px}.wptab img,.wptab .wpi{width:24px;height:24px}.wptab .c{font-size:10px}.wptab .fx{font-size:8.5px;top:-6px}}
 
 /* gear: paper doll + compact */
 .gtoggle{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-family:var(--font-head);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
@@ -1002,6 +1059,111 @@ page("season","Seasonal Mechanics",function(){return has(D.seasonal);},function(
   });
   return out;
 });
+
+/* War Plans: D._war_plans (skill/scripts/warplans_plan.py) holds every War Plans tree from game data
+   (nodes with x/y, links, max rank, exclusive group) and the guide's plan per tree: ordered steps
+   {node, from, to, stage, why, spent, level}. Boards are drawn like the in-game screen, with node
+   icons cut from in-game screenshots (D._wp_icons); picks of the selected stage glow green. */
+var WP = D._war_plans||null, WPI = D._wp_icons||{};
+var WP_STAGE_TIP = {starter:"Take first", mid:"Torment, once the build is online", final:"Endgame, filling the tree out", legendary:"While levelling with Legendaries", transition:"Handing off to the endgame build"};
+function wpTree(id){ return arr((WP||{}).trees).filter(function(t){return t.id===id;})[0]; }
+function wpStageIdx(st){ return arr(WP.stages).map(function(s){return s[0];}).indexOf(st); }
+function wpRanks(t, upto){ // rank of each node after every step at stage index <= upto; also which steps are in stage `upto`
+  var r = {}, now = {}; arr(t.steps).forEach(function(s){ var k = wpStageIdx(s.stage); if(k<=upto){ r[s.node] = s.to; if(k===upto) now[s.node] = 1; } });
+  return {r:r, now:now};
+}
+function wpLater(t, upto){ var f = {}; arr(t.steps).forEach(function(s){ if(wpStageIdx(s.stage)>upto) f[s.node] = 1; }); return f; }
+function wpIcon(k){ return k && WPI[k] ? WPI[k] : null; }
+function wpWrap(name){ var w = String(name||"").split(/\s+/), out = [""]; w.forEach(function(x){ var l = out[out.length-1]; if(l && (l+" "+x).length>11) out.push(x); else out[out.length-1] = l ? l+" "+x : x; }); return out; }
+function wpSvg(t){
+  var b = t.bounds, pad = 70, N = t.nodes, e = "", g = "", R = 27, isS = t.id==="seasonal";
+  var vb = [b[0]-pad, b[1]-pad, b[2]+pad*2, b[3]+pad*2+40];
+  arr(t.edges).forEach(function(ab){ var a = N[ab[0]], c = N[ab[1]];
+    e += '<line class="we" data-e="'+ab[0]+','+ab[1]+'" x1="'+a.x+'" y1="'+a.y+'" x2="'+c.x+'" y2="'+c.y+'"/>'; });
+  N.forEach(function(n,i){ var x = n.x, y = n.y, ic = wpIcon(n.icon || (n.t==="root" ? t.icon : null)), cid = "wpc"+t.id+i;
+    if(n.t==="hub"){ g += '<polygon class="whub" points="'+x+','+(y-9)+' '+(x+9)+','+y+' '+x+','+(y+9)+' '+(x-9)+','+y+'"/>'; return; }
+    if(n.t==="root"){ var rr = 36;
+      g += '<g class="wroot"><polygon class="wf" points="'+x+','+(y-rr)+' '+(x+rr)+','+y+' '+x+','+(y+rr)+' '+(x-rr)+','+y+'"/>'+
+        (ic?'<clipPath id="'+cid+'"><polygon points="'+x+','+(y-rr+6)+' '+(x+rr-6)+','+y+' '+x+','+(y+rr-6)+' '+(x-rr+6)+','+y+'"/></clipPath><image href="'+ic+'" x="'+(x-rr+6)+'" y="'+(y-rr+6)+'" width="'+(rr*2-12)+'" height="'+(rr*2-12)+'" clip-path="url(#'+cid+')"/>':"")+'</g>'; return; }
+    var dia = n.shape==="diamond", big = (n.max||1)>3, r = dia ? 30 : big ? R+3 : R;
+    var tk = (n.max>1?"Up to "+n.max+" ranks":"1 point")+(n.g!=null?" · exclusive: pick one of its pair":"");
+    var tx = arr(n.d).length>1 ? arr(n.d).map(function(d,k){ return "Rank "+(n.dr?n.dr[k]:k+1)+": "+d; }).join("\n") : arr(n.d)[0]||"";
+    var frame = dia ? '<polygon class="wf" points="'+x+','+(y-r)+' '+(x+r)+','+y+' '+x+','+(y+r)+' '+(x-r)+','+y+'"/>'
+      : '<circle class="wf" cx="'+x+'" cy="'+y+'" r="'+r+'"/>';
+    var spikes = (!dia && !isS) ? [0,1,2,3].map(function(k){ var q = k*Math.PI/2, s = 9, ox = Math.cos(q), oy = Math.sin(q);
+      var px = x+ox*(r+s), py = y+oy*(r+s), l1x = x+ox*(r-2)-oy*6, l1y = y+oy*(r-2)+ox*6, l2x = x+ox*(r-2)+oy*6, l2y = y+oy*(r-2)-ox*6;
+      return '<polygon class="wspike" points="'+px.toFixed(1)+','+py.toFixed(1)+' '+l1x.toFixed(1)+','+l1y.toFixed(1)+' '+l2x.toFixed(1)+','+l2y.toFixed(1)+'"/>'; }).join("") : "";
+    var ir = dia ? r*0.72 : r-4;
+    var inner = ic ? (dia ? '<clipPath id="'+cid+'"><polygon points="'+x+','+(y-r+5)+' '+(x+r-5)+','+y+' '+x+','+(y+r-5)+' '+(x-r+5)+','+y+'"/></clipPath><image href="'+ic+'" x="'+(x-r+5)+'" y="'+(y-r+5)+'" width="'+(2*r-10)+'" height="'+(2*r-10)+'" clip-path="url(#'+cid+')"/>'
+                        : '<clipPath id="'+cid+'"><circle cx="'+x+'" cy="'+y+'" r="'+ir+'"/></clipPath><image href="'+ic+'" x="'+(x-ir)+'" y="'+(y-ir)+'" width="'+(2*ir)+'" height="'+(2*ir)+'" clip-path="url(#'+cid+')"/>')
+      : '<text class="wini" x="'+x+'" y="'+(y+6)+'">'+esc(initials(n.n))+'</text>';
+    g += '<g class="wn tip off" data-n="'+i+'" tabindex="0" data-tt="'+esc(n.n)+'" data-tk="'+esc(tk)+'" data-tx="'+esc(tx)+'">'+spikes+frame+inner+
+      '<text class="wr" data-r="'+i+'" x="'+(x+(isS?0:r*0.55))+'" y="'+(y+r+(isS?20:22))+'"></text>'+
+      (ic?"":'<text class="wl" x="'+x+'" y="'+(y+r+36)+'">'+wpWrap(n.n).map(function(w,k){ return '<tspan x="'+x+'" dy="'+(k?"1.1em":"0")+'">'+esc(w)+'</tspan>'; }).join("")+'</text>')+
+      '<g data-o="'+i+'" style="display:none"><circle class="wob" cx="'+(x+r*0.78)+'" cy="'+(y-r*0.78)+'" r="11"/><text class="wo" x="'+(x+r*0.78)+'" y="'+(y-r*0.78+4)+'"></text></g></g>'; });
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+vb.join(" ")+'" role="img" aria-label="'+esc(t.name)+' points">'+e+g+'</svg>';
+}
+function wpStepsTable(t, upto){
+  var N = t.nodes, lbl = {}; arr(WP.stages).forEach(function(s){ lbl[s[0]] = s[1]; });
+  if(!arr(t.steps).length) return '<p class="muted">No plan for this tree in this guide.</p>';
+  return '<div class="tbl-wrap"><table class="wpsteps"><thead><tr><th>Point</th><th>Node</th><th>Rank</th><th>Stage</th><th>Why</th></tr></thead><tbody>'+
+    arr(t.steps).map(function(s){ var n = N[s.node]||{}, ic = wpIcon(n.icon), k = wpStageIdx(s.stage), pts = s.to-s.from;
+      return '<tr class="'+(k===upto?"cur":k>upto?"fut":"")+'"><td class="pt">'+(pts>1?(s.spent-pts+1)+"–"+s.spent:s.spent)+'<br><span class="muted" style="font-size:11px">tree lv '+s.level+'</span></td>'+
+        '<td>'+(ic?'<img src="'+ic+'" alt="">':'<span class="wpsq">'+esc(initials(n.n))+'</span>')+'<strong>'+esc(s.name)+'</strong></td>'+
+        '<td class="rk">'+(s.from? s.from+" → ":"")+s.to+" / "+s.max+'</td><td>'+esc(lbl[s.stage]||s.stage)+'</td><td>'+fmt(s.why||"")+'</td></tr>'; }).join("")+'</tbody></table></div>';
+}
+var WP_TREE = null, WP_STAGE = null;
+page("warplans","War Plans",function(){ return !!(WP && arr(WP.trees).length); },function(){
+  var trees = arr(WP.trees), focus = arr(WP.focus).map(function(id){ return (wpTree(id)||{}).name; }).filter(Boolean);
+  var tac = wpTree("tactics"), sea = wpTree("seasonal");
+  if(WP_TREE==null){ var sv = STORE.get("sb-wptree-"+GUIDE_KEY); WP_TREE = sv && wpTree(sv) ? sv : trees[0].id; }
+  if(WP_STAGE==null){ var ss = STORE.get("sb-wpstage-"+GUIDE_KEY); WP_STAGE = ss!=null && WP.stages[+ss] ? +ss : WP.stages.length-1; }
+  var out = card("Where your War Plans points go",
+    '<p>War Plans have three kinds of point trees. <strong>War Plan Tactics</strong>'+(tac?' ('+tac.points+' points)':'')+' steers which activities and reward types your War Plans roll: one point per War Plans level, and level 10 grants 3 at once. Each <strong>activity tree</strong> (7 points each) changes how that activity plays and pays out, and levels up as you run it. Respeccing Tactics or an activity tree costs Marks of Wisdom, which completed War Plans grant (higher difficulty, more Marks).'+
+    (sea?' <strong>'+esc(sea.name)+'</strong> is this season\'s tree ('+sea.points+' points): '+esc(sea.how||"")+' Respeccing it costs gold.':'')+'</p>'+
+    '<p>The plan below is for a <strong>'+esc(WP.purpose)+'</strong> build. Pick a tree, then a stage: green nodes are the points to spend at that stage, red ones are already taken, dashed ones come later.</p>'+
+    (focus.length?'<div class="wpfocus"><span class="muted" style="border:0;padding:3px 0">Run these activities most:</span>'+focus.map(function(f){return '<span>'+esc(f)+'</span>';}).join("")+'</div>':"")+
+    (has(WP.notes)?list(WP.notes):""));
+  out += '<section class="card" id="wp-board" data-toc="Point planner"><h3>Point planner</h3>'+
+    '<div class="wptabs" role="tablist" aria-label="War Plans tree">'+trees.map(function(t){ var ic = wpIcon(t.icon), fx = arr(WP.focus).indexOf(t.id);
+      return '<button type="button" class="wptab" role="tab" data-wpt="'+t.id+'" aria-selected="'+(t.id===WP_TREE)+'">'+(ic?'<img src="'+ic+'" alt="">':'<span class="wpi">'+esc(initials(t.name))+'</span>')+
+        '<span>'+esc(t.name)+'<br><span class="c">'+t.spent+' / '+t.points+' pts</span></span>'+(fx>-1?'<span class="fx">Focus</span>':"")+'</button>'; }).join("")+'</div>'+
+    '<div class="gstages" role="tablist" aria-label="Stage">'+arr(WP.stages).map(function(s,i){ return '<button type="button" class="gstab" role="tab" data-wps="'+i+'" aria-selected="'+(i===WP_STAGE)+'" title="'+esc(WP_STAGE_TIP[s[0]]||"")+'">'+esc(s[1])+'</button>'; }).join("")+'</div>'+
+    '<div id="wpview"></div>'+
+    '<div class="wplegend"><span><i style="border-color:var(--st-add-glow);background:color-mix(in srgb,var(--st-add) 30%,transparent)"></i>Spend at this stage</span><span><i style="border-color:#c9302a"></i>Taken at an earlier stage</span><span><i style="border-color:var(--gold);border-style:dashed"></i>Later stage</span><span>Number on a node = order you take it · rank / max under it · hover or tap a node for its tooltip</span></div>'+
+    '<p class="phelp">Node names, ranks and links: Diablo IV game data, patch '+esc(WP.patch||"")+'. Node art: in-game screenshots.</p></section>';
+  return out;
+});
+function wpRender(){
+  var t = wpTree(WP_TREE), v = document.getElementById("wpview"); if(!t || !v) return;
+  var R = wpRanks(t, WP_STAGE), fut = wpLater(t, WP_STAGE), N = t.nodes, spent = 0, order = {}, k = 0;
+  Object.keys(R.r).forEach(function(i){ spent += R.r[i]; });
+  arr(t.steps).forEach(function(s){ if(s.from===0) order[s.node] = ++k; });
+  var lv = arr(t.levels), need = 0, acc = 0, lvNeed = 0; lv.forEach(function(L,j){ if(acc<spent){ acc += L[1]; lvNeed = j+1; } });
+  v.innerHTML = '<div class="wphead"><div><div class="k">'+esc(t.currency||"Points")+'</div><div class="t">'+esc(t.name)+'</div></div>'+
+    '<div class="bar" title="'+spent+' of '+t.points+' points"><i style="width:'+(t.points?Math.round(100*spent/t.points):0)+'%"></i></div>'+
+    '<div class="v">'+spent+' / '+t.points+' points · tree level '+lvNeed+' / '+lv.length+'</div></div>'+
+    '<div class="wpboard '+(t.id==="seasonal"?"seasonal":"")+'">'+wpSvg(t)+'</div>'+
+    '<div style="margin-top:12px">'+wpStepsTable(t, WP_STAGE)+'</div>';
+  var svg = v.querySelector("svg");
+  N.forEach(function(n,i){ var el = svg.querySelector('[data-n="'+i+'"]'); if(!el) return; var rk = R.r[i]||0;
+    el.classList.toggle("on", rk>0 && !R.now[i]); el.classList.toggle("add", !!R.now[i]); el.classList.toggle("fut", !rk && !!fut[i]); el.classList.toggle("off", !rk && !fut[i]);
+    var tr = svg.querySelector('[data-r="'+i+'"]'); if(tr) tr.textContent = rk+"/"+(n.max||1);
+    var ob = svg.querySelector('[data-o="'+i+'"]'); if(ob && order[i]){ ob.style.display = ""; ob.querySelector("text").textContent = order[i]; } });
+  function lit(i){ var n = N[i]; return n.t==="hub" || n.t==="root" || (R.r[i]||0)>0; }
+  Array.prototype.forEach.call(svg.querySelectorAll("[data-e]"),function(el){ var ab = el.getAttribute("data-e").split(","), on = lit(ab[0]) && lit(ab[1]);
+    var add = on && (R.now[ab[0]]||R.now[ab[1]]); el.classList.toggle("on", on && !add); el.classList.toggle("add", !!add); });
+}
+page.after = page.after||{}; page.after.warplans = function(){
+  var root = document.getElementById("wp-board"); if(!root) return;
+  wpRender();
+  root.addEventListener("click",function(e){ var b = e.target.closest("[data-wpt],[data-wps]"); if(!b) return;
+    if(b.hasAttribute("data-wpt")){ WP_TREE = b.getAttribute("data-wpt"); STORE.set("sb-wptree-"+GUIDE_KEY, WP_TREE);
+      Array.prototype.forEach.call(root.querySelectorAll("[data-wpt]"),function(x){ x.setAttribute("aria-selected", x===b); }); }
+    else { WP_STAGE = +b.getAttribute("data-wps"); STORE.set("sb-wpstage-"+GUIDE_KEY, WP_STAGE);
+      Array.prototype.forEach.call(root.querySelectorAll("[data-wps]"),function(x){ x.setAttribute("aria-selected", x===b); }); }
+    hideTip(); wpRender(); });
+};
 
 page("systems","Runes, Mercenaries & Systems",function(){return has(D.systems);},function(){
   var s = D.systems||{}, out = "";

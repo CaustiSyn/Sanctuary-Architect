@@ -1,0 +1,221 @@
+{
+  "_note": "Recommended War Plans point plans. Node names must match skill/assets/warplans.json (game data). Each step raises one node to rank `to` (default 1) at a guide stage: starter / mid / final (an endgame guide's gear stages; a leveling guide shows them as Starter / Legendary / Transition). Order matters: every node must touch the tree's root or a node taken earlier, and only one node per exclusive group. A guide can replace any tree's plan with its own `war_plans.<tree id>` list; skill/scripts/warplans_plan.py checks both. Season 16 (patch 3.3.0), written 2026-12-04.",
+  "focus": {
+    "Overall": ["helltide", "undercity", "pit", "nmd", "lair", "whispers", "hordes"],
+    "Speedfarming": ["helltide", "nmd", "undercity", "whispers", "hordes", "lair", "pit"],
+    "Bossing": ["lair", "helltide", "nmd", "undercity", "pit", "whispers", "hordes"],
+    "Endgame Push": ["pit", "undercity", "helltide", "nmd", "lair", "whispers", "hordes"],
+    "Leveling": ["helltide", "whispers", "nmd", "undercity", "pit", "lair", "hordes"]
+  },
+  "trees": {
+    "tactics": {
+      "Overall": [
+        {"node": "Helltide", "stage": "starter", "why": "Helltides are the best all-round farm (Aberrant Cinders, XP, Hell's Prize), so more of your War Plans roll them."},
+        {"node": "Talisman Rewards", "stage": "starter", "why": "Season 16's Horadric Items are Talisman-set Legendaries: War Plan rewards rolling Talismans feeds Charms and Seals."},
+        {"node": "Greater Helltide", "stage": "starter", "why": "Needs a point in Helltide. Greater Helltides are the denser, higher-reward version."},
+        {"node": "Helltide", "to": 2, "stage": "mid", "why": "400% chance for Helltide nodes."},
+        {"node": "Weapon Rewards", "stage": "mid", "why": "Weapon is the biggest damage slot; reward nodes for gear give 300% per rank, more than the other reward types."},
+        {"node": "Weapon Rewards", "to": 2, "stage": "mid"},
+        {"node": "The Pit", "stage": "mid", "why": "Glyph upgrades: you need Pit runs on your plan once Paragon is filling out."},
+        {"node": "Helltide", "to": 3, "stage": "final", "why": "Max rank: 600%."},
+        {"node": "The Pit", "to": 2, "stage": "final"},
+        {"node": "Jewelry Rewards", "to": 3, "stage": "final", "why": "War Plans level 10 grants 3 points at once: put all three into Jewelry (900%) for Greater Affix rings and amulets."}
+      ],
+      "Speedfarming": [
+        {"node": "Helltide", "stage": "starter", "why": "Helltides are the speedfarm loop; more War Plans roll them."},
+        {"node": "Greater Helltide", "stage": "starter", "why": "Needs a point in Helltide. Higher density and rewards per minute."},
+        {"node": "Nightmare Dungeons", "stage": "starter", "why": "Nightmare Dungeons are the other speedfarm activity."},
+        {"node": "Escalation Dungeons", "stage": "mid", "why": "Needs a point in Nightmare Dungeons. Escalations chain dungeons for bigger end rewards."},
+        {"node": "Helltide", "to": 3, "stage": "mid", "why": "Max rank: 600%."},
+        {"node": "Armor Rewards", "stage": "mid", "why": "Gear reward nodes give 300% per rank; armor is the most slots to fill."},
+        {"node": "Weapon Rewards", "to": 2, "stage": "final", "why": "Weapon is the biggest damage slot."},
+        {"node": "Jewelry Rewards", "to": 3, "stage": "final", "why": "War Plans level 10 grants 3 points at once: max Jewelry (900%)."}
+      ],
+      "Bossing": [
+        {"node": "Lair Bosses", "stage": "starter", "why": "Bossing lives on Lair Boss runs: more of your War Plans roll them."},
+        {"node": "Activity Key Rewards", "stage": "starter", "why": "Rewards roll as activity keys (Lair Keys) to feed the boss loop."},
+        {"node": "Lair Bosses", "to": 2, "stage": "starter"},
+        {"node": "Activity Key Rewards", "to": 2, "stage": "mid"},
+        {"node": "Lair Bosses", "to": 3, "stage": "mid", "why": "Max rank: 600%."},
+        {"node": "Activity Key Rewards", "to": 3, "stage": "mid"},
+        {"node": "Weapon Rewards", "to": 2, "stage": "final", "why": "Weapon is the biggest damage slot; 300% per rank."},
+        {"node": "Talisman Rewards", "stage": "final", "why": "Talisman items for the season's Horadric set."},
+        {"node": "Jewelry Rewards", "to": 3, "stage": "final", "why": "War Plans level 10 grants 3 points at once: max Jewelry (900%)."}
+      ],
+      "Endgame Push": [
+        {"node": "The Pit", "stage": "starter", "why": "Pushing runs on Glyph levels: more War Plans roll Pit runs."},
+        {"node": "The Pit", "to": 3, "stage": "starter", "why": "Max rank: 600%."},
+        {"node": "Gem Rewards", "to": 2, "stage": "mid", "why": "Gems for every socket, the cheapest damage and toughness upgrade for a push."},
+        {"node": "Weapon Rewards", "to": 2, "stage": "mid", "why": "Weapon is the biggest damage slot; 300% per rank."},
+        {"node": "Talisman Rewards", "to": 2, "stage": "final", "why": "Talisman items for the season's Horadric set."},
+        {"node": "Jewelry Rewards", "to": 3, "stage": "final", "why": "War Plans level 10 grants 3 points at once: max Jewelry (900%)."}
+      ],
+      "Leveling": [
+        {"node": "Helltide", "stage": "starter", "why": "Helltides give the most XP and gear while you level."},
+        {"node": "Greater Helltide", "stage": "starter", "why": "Needs a point in Helltide. More density, more XP."},
+        {"node": "Armor Rewards", "stage": "starter", "why": "Gear reward nodes give 300% per rank: refresh armor as you level."},
+        {"node": "Weapon Rewards", "stage": "legendary", "why": "Weapon upgrades are your biggest damage jumps while leveling."},
+        {"node": "Helltide", "to": 2, "stage": "legendary"},
+        {"node": "Talisman Rewards", "stage": "legendary", "why": "Talisman items for the season's Horadric set."},
+        {"node": "Jewelry Rewards", "stage": "legendary"},
+        {"node": "Helltide", "to": 3, "stage": "transition"},
+        {"node": "Weapon Rewards", "to": 2, "stage": "transition"},
+        {"node": "Armor Rewards", "to": 2, "stage": "transition"},
+        {"node": "Jewelry Rewards", "to": 2, "stage": "transition"},
+        {"node": "Talisman Rewards", "to": 2, "stage": "transition", "why": "Respec Tactics into your endgame build's plan once you hand off (costs Marks of Wisdom)."}
+      ]
+    },
+    "seasonal": {
+      "default": [
+        {"node": "Trash for Treasure", "stage": "starter", "why": "Transmuting at the Alchemist costs 30% less, and it opens the path to Magic in the Metal."},
+        {"node": "Eye for Obducite", "stage": "starter", "why": "Pick over Spare Parts: Obducite gates Masterworking and Tempering."},
+        {"node": "Tempered Expectations", "stage": "starter", "why": "Pick over Obducite Pillager: extra Scrolls of Restoration to fix bad temper rolls."},
+        {"node": "Magic in the Metal", "stage": "starter", "why": "Adds the Greater Temper recipe to the Horadric Cube: the biggest power gain in the tree."},
+        {"node": "Scent of Gold", "stage": "starter", "why": "+25% gold for Masterworking and rerolls."},
+        {"node": "Material Desires", "stage": "starter", "why": "Pick over Sacks of Coin: Horadric Cube materials for the season's crafting."},
+        {"node": "Diamonds in the Dirt", "stage": "starter", "why": "Pick over Fistful of Gems (needs Material Desires): more Gem Fragments."},
+        {"node": "Legendary Luck", "stage": "starter", "why": "+50% chance to find Legendaries."},
+        {"node": "Merchant of Mystery", "stage": "mid", "why": "Master Mercer sells Archetype Caches for Forgotten Souls in Temis and Gae Kul (Torment)."},
+        {"node": "Stuff of Legends", "stage": "mid", "why": "Pick over Word of Power: more Archetype Caches in Mercer's stock."},
+        {"node": "One of a Kind", "stage": "mid", "why": "Pick over Crown Jewel (needs Stuff of Legends): Greater Archetype Caches."},
+        {"node": "Exquisite Item", "stage": "mid", "why": "A guaranteed Ancestral Archetype Cache in Mercer's stock."},
+        {"node": "Curious Addition", "stage": "mid", "why": "A Purveyor of Curiosities entry with a much higher Unique or Legendary chance."},
+        {"node": "Quality Seals", "stage": "mid", "why": "Pick over Legendary Addition: Horadric Seals for the Talisman (needs Lord of Hatred)."},
+        {"node": "Good Luck Charms", "stage": "mid", "why": "Pick over Distinctive Addition (needs Quality Seals): Charms, up to Unique or Set at rank 3."},
+        {"node": "Stuff of Legends", "to": 3, "stage": "mid"},
+        {"node": "One of a Kind", "to": 3, "stage": "mid"},
+        {"node": "Good Luck Charms", "to": 3, "stage": "mid", "why": "Rank 3 unlocks Unique and Set Charms."},
+        {"node": "Quality Seals", "to": 3, "stage": "mid", "why": "Rank 3: Legendary Seals."},
+        {"node": "Eye for Obducite", "to": 3, "stage": "final"},
+        {"node": "Tempered Expectations", "to": 3, "stage": "final"},
+        {"node": "Material Desires", "to": 3, "stage": "final"},
+        {"node": "Diamonds in the Dirt", "to": 3, "stage": "final"},
+        {"node": "Lessons in Victory", "to": 25, "stage": "final", "why": "Up to +100% XP from kills for Paragon."},
+        {"node": "Forgotten and Found", "to": 25, "stage": "final", "why": "Up to +25% Forgotten Souls, Mercer's currency."},
+        {"node": "Blessed Antiquities", "to": 25, "stage": "final", "why": "Ancestral Archetype Caches in the vendor more often."},
+        {"node": "Two for One", "to": 25, "stage": "final"},
+        {"node": "Premium Purveyor", "stage": "final", "why": "Last: triples the Purveyor's price for more Ancestrals. Take it only once Obols stop being tight."}
+      ],
+      "Speedfarming": [
+        {"node": "Scent of Gold", "stage": "starter", "why": "+25% gold, and the path to Lessons in Victory."},
+        {"node": "Lessons in Victory", "to": 5, "stage": "starter", "why": "+20% XP from kills at rank 5: Paragon comes faster on a speedfarm build."},
+        {"node": "Trash for Treasure", "stage": "starter", "why": "Transmuting costs 30% less, and opens Magic in the Metal."},
+        {"node": "Eye for Obducite", "stage": "starter", "why": "Pick over Spare Parts: Obducite gates Masterworking and Tempering."},
+        {"node": "Tempered Expectations", "stage": "starter", "why": "Pick over Obducite Pillager: extra Scrolls of Restoration."},
+        {"node": "Magic in the Metal", "stage": "starter", "why": "Greater Temper recipe in the Horadric Cube."},
+        {"node": "Material Desires", "stage": "mid", "why": "Pick over Sacks of Coin: Horadric Cube materials."},
+        {"node": "Diamonds in the Dirt", "stage": "mid", "why": "Pick over Fistful of Gems: more Gem Fragments."},
+        {"node": "Legendary Luck", "stage": "mid", "why": "+50% chance to find Legendaries."},
+        {"node": "Lessons in Victory", "to": 25, "stage": "mid", "why": "+100% XP from kills."},
+        {"node": "Merchant of Mystery", "stage": "mid", "why": "Master Mercer sells Archetype Caches for Forgotten Souls."},
+        {"node": "Stuff of Legends", "stage": "mid", "why": "Pick over Word of Power."},
+        {"node": "One of a Kind", "stage": "mid", "why": "Pick over Crown Jewel."},
+        {"node": "Exquisite Item", "stage": "mid"},
+        {"node": "Curious Addition", "stage": "final"},
+        {"node": "Quality Seals", "stage": "final", "why": "Pick over Legendary Addition."},
+        {"node": "Good Luck Charms", "stage": "final", "why": "Pick over Distinctive Addition."},
+        {"node": "Stuff of Legends", "to": 3, "stage": "final"},
+        {"node": "One of a Kind", "to": 3, "stage": "final"},
+        {"node": "Good Luck Charms", "to": 3, "stage": "final"},
+        {"node": "Quality Seals", "to": 3, "stage": "final"},
+        {"node": "Eye for Obducite", "to": 3, "stage": "final"},
+        {"node": "Tempered Expectations", "to": 3, "stage": "final"},
+        {"node": "Material Desires", "to": 3, "stage": "final"},
+        {"node": "Diamonds in the Dirt", "to": 3, "stage": "final"},
+        {"node": "Forgotten and Found", "to": 25, "stage": "final"},
+        {"node": "Blessed Antiquities", "to": 25, "stage": "final"},
+        {"node": "Two for One", "to": 25, "stage": "final"},
+        {"node": "Premium Purveyor", "stage": "final"}
+      ],
+      "Leveling": [
+        {"node": "Scent of Gold", "stage": "starter", "why": "+25% gold, and the path to Lessons in Victory."},
+        {"node": "Lessons in Victory", "to": 10, "stage": "starter", "why": "+4% XP from kills per rank: dump points here while you level."},
+        {"node": "Trash for Treasure", "stage": "legendary", "why": "Transmuting costs 30% less, and opens Magic in the Metal."},
+        {"node": "Eye for Obducite", "stage": "legendary", "why": "Pick over Spare Parts: Obducite gates Masterworking and Tempering."},
+        {"node": "Tempered Expectations", "stage": "legendary", "why": "Pick over Obducite Pillager: extra Scrolls of Restoration."},
+        {"node": "Magic in the Metal", "stage": "legendary", "why": "Greater Temper recipe in the Horadric Cube, ready for endgame gear."},
+        {"node": "Material Desires", "stage": "transition", "why": "Pick over Sacks of Coin."},
+        {"node": "Diamonds in the Dirt", "stage": "transition", "why": "Pick over Fistful of Gems."},
+        {"node": "Legendary Luck", "stage": "transition", "why": "+50% chance to find Legendaries."},
+        {"node": "Merchant of Mystery", "stage": "transition", "why": "Master Mercer opens in Torment: Archetype Caches for Forgotten Souls. Carry on with your endgame build's plan from here."}
+      ]
+    },
+    "helltide": {
+      "default": [
+        {"node": "Hellmouth", "stage": "starter", "why": "Hellwyrms spill a Chaos Rift, XP Maggots or Bloodseekers: the gateway to the middle path."},
+        {"node": "Writhe and Rot", "stage": "starter", "why": "Pick over Planar Tremors and Crimson Scent: Maggots for XP, and Pangs of Duriel that drop Lair Keys."},
+        {"node": "Wretched Vermin", "stage": "mid", "why": "Path node to Fall of the Fell; the rats are extra density."},
+        {"node": "Fall of the Fell", "stage": "mid", "why": "Harbingers twice as often with double Aberrant Cinders."},
+        {"node": "Hell's Prize", "stage": "mid", "why": "Hell's Prize chests: a torrent of items for 666 Cinders."},
+        {"node": "Bursting Brood", "stage": "final", "why": "Maggots and Pangs often drop Boss Trophies."},
+        {"node": "Undying Embers", "stage": "final", "why": "Keep your Cinders on death. Take Ashes to Ashes instead (+10 per 100) if you never die."}
+      ]
+    },
+    "nmd": {
+      "default": [
+        {"node": "Waking Spoils", "stage": "starter", "why": "A War's Bounty Chest after every Nightmare Dungeon."},
+        {"node": "Goblinfall", "stage": "starter", "why": "Goblins can drop Treasure Breach sigils, and it opens the Horadric Hunter path."},
+        {"node": "Horadric Hunter", "stage": "mid", "why": "Every 25 Elites reveal a Horadric Altar."},
+        {"node": "Altar of Avarice", "stage": "mid", "why": "Pick over Cipher Maps: the altar only summons Treasure Goblins."},
+        {"node": "Greed is Good", "stage": "mid", "why": "Goblins can open a portal to the Goblin's Retreat."},
+        {"node": "Gauntlet", "stage": "final", "why": "Shrine kills respawn as enemies: more density per dungeon."},
+        {"node": "Rewarded Faith", "stage": "final", "why": "An extra random buff from every Shrine."}
+      ]
+    },
+    "pit": {
+      "default": [
+        {"node": "Choron's Blessing", "stage": "starter", "why": "+1 Glyph Upgrade Chance for every completed Pit."},
+        {"node": "Choron's Haste", "stage": "starter", "why": "+1 Glyph Upgrade Chance per 5 minutes left on the timer."},
+        {"node": "Heart of Stone", "stage": "mid", "why": "Bonus Progress Orbs, and +1 Glyph Upgrade Chance if you keep the Heart."},
+        {"node": "Cursed Merchant", "stage": "mid", "why": "Artificer's Stones from every Guardian kill, and the path to Cursed Offerings."},
+        {"node": "Cursed Offerings", "stage": "mid", "why": "Cursed Machines raise Glyph Upgrade success chance (buffed in 3.3.0)."},
+        {"node": "Choron's Wager", "stage": "final", "why": "Challenges that pay a lot of Artificer's Stones to feed the machines."},
+        {"node": "Damned Thieves", "stage": "final", "why": "Orb Thieves drop a lot of Progress Orbs: faster floors."}
+      ]
+    },
+    "undercity": {
+      "default": [
+        {"node": "Finely Tuned", "stage": "starter", "why": "Extra Tuning Prisms at maximum Attunement."},
+        {"node": "Bauble Day", "stage": "starter", "why": "The Cabochon Merchant sells Runes and Gems for gold."},
+        {"node": "Idols of War", "stage": "mid", "why": "Greater Tributes of Armament drop more often, with an extra Bargain choice."},
+        {"node": "Endless Swarm", "stage": "mid", "why": "Invasion Portals grant Attunement, and open the left path."},
+        {"node": "Unfortunate Souls", "stage": "mid", "why": "Saved Wisps pay Forgotten Souls and crafting materials."},
+        {"node": "Gutter Filth", "stage": "final", "why": "Beacons can summon a Portal Prankster."},
+        {"node": "Trials and Tributes", "stage": "final", "why": "A free Tribute Chest for every Prankster you slay."}
+      ]
+    },
+    "lair": {
+      "default": [
+        {"node": "Two by Two", "stage": "starter", "why": "Hoard Chests can open a Nemesis Lair with two bosses and great rewards."},
+        {"node": "Nemesis Tides", "stage": "starter", "why": "Initiate Lair Bosses in Helltides drop many Lair Boss materials (Torment)."},
+        {"node": "Greater Nemesis", "stage": "mid", "why": "A chance at a Greater Nemesis Lair with two Greater bosses."},
+        {"node": "Out of the Cold", "stage": "mid", "why": "Beast in the Ice can ambush Nightmare Dungeon bosses and drops its Uniques."},
+        {"node": "Dog of Astaroth", "stage": "mid", "why": "Amalgam of Rage ambushes drop Astaroth's Uniques."},
+        {"node": "Exotic Armory", "stage": "final", "why": "+1 Unique from every Hoard Chest."},
+        {"node": "Ultimate Nemesis", "stage": "final", "why": "3 Superior Lair Keys open the Ultimate Nemesis Lair: 10 Hoard Chests of items."}
+      ]
+    },
+    "hordes": {
+      "default": [
+        {"node": "Exalted Council", "stage": "starter", "why": "Bartuc and the Fell Council drop more items."},
+        {"node": "Council Coffers", "stage": "starter", "why": "The Chest of Talismans after the Council or Bartuc: Talisman items for the season set."},
+        {"node": "Infernal Hoard", "stage": "mid", "why": "The Hoard of Greater Equipment: a deluge of gear."},
+        {"node": "Forged in Flame", "stage": "mid", "why": "Pick over Flawless Find: Obducite instead of Gem Fragments."},
+        {"node": "Cult of Annihilation", "stage": "final", "why": "Doomsayers drop Aether."},
+        {"node": "Scale of Tathamet", "stage": "final", "why": "Once per wave a relic kills every enemy: faster waves."},
+        {"node": "Devil's Deal", "stage": "final", "why": "+200 Aether for the Infernal Challenge."}
+      ]
+    },
+    "whispers": {
+      "default": [
+        {"node": "Tree of Plenty", "stage": "starter", "why": "Pick over Simple Gifts: a fourth Whisper Cache choice."},
+        {"node": "Wisdom of Whispers", "stage": "starter", "why": "+50% Experience Orbs in Whisper Caches."},
+        {"node": "Chaotic Favor", "stage": "mid", "why": "Whispers can award a Collection of Chaos, and it opens Resplendent Favor."},
+        {"node": "Resplendent Favor", "stage": "mid", "why": "Whisper Caches can drop a Resplendent Spark (Mythic crafting)."},
+        {"node": "Grim Retribution", "stage": "final", "why": "Whisper Ambushes that burst Collections of Chaos."},
+        {"node": "Colossal Foe", "stage": "final", "why": "Ambush bosses always burst a Greater Collection of Chaos."},
+        {"node": "Malignant Invasion", "stage": "final", "why": "Varshan in Whisper Ambushes: an Ancestral Collection of Chaos."}
+      ]
+    }
+  }
+}
