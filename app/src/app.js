@@ -330,7 +330,7 @@
     $("vtitle").textContent = g.build_name + " · " + g["class"];
     $("openWeb").href = "https://github.com/" + cfg.repo + "/blob/" + (cfg.ref === "HEAD" ? "HEAD" : cfg.ref) + "/" + g.path;
     $("frame").srcdoc = '<p style="font-family:serif;color:#9b8a74;padding:20px">Loading…</p>';
-    $("viewer").hidden = false;
+    $("viewer").hidden = false; document.documentElement.classList.add("viewing");
     if (push !== false) history.pushState({ guide: id }, "", "#guide=" + encodeURIComponent(id));
     load(g.path, "guide:" + g.id + "@" + g.updated).then(function (r) {
       var html = r.text;
@@ -345,7 +345,7 @@
       $("frame").srcdoc = '<p style="font-family:serif;color:#c9302a;padding:20px">Could not load this guide (' + esc(e.message) + ").</p>";
     });
   }
-  function closeGuide() { $("viewer").hidden = true; $("frame").srcdoc = ""; }
+  function closeGuide() { $("viewer").hidden = true; document.documentElement.classList.remove("viewing"); $("frame").srcdoc = ""; }
 
   /* Values the guide pages ask us to remember: keys start with "sb-", values are short strings.
      localStorage, with a cookie as the fallback when storage is blocked. */
