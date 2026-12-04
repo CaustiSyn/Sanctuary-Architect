@@ -27,6 +27,7 @@ import submitters  # noqa: E402  (who submitted each build)
 import equip_rules  # noqa: E402  (which uniques and weapon types each class can equip)
 import gear_stages  # noqa: E402  (Starter / Mid / Final gear tabs and item availability by stage)
 import tempering  # noqa: E402  (temper + masterwork per gear slot, checked against the game's manuals)
+import fallback_affixes  # noqa: E402  (5th/6th "if the roll is off" affixes per slot, from the game's affix pool)
 
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = ROOT / "assets" / "template.html"
@@ -148,6 +149,9 @@ def validate(d):
     errors_t, warnings_t = tempering.problems(d, gear_stages.resolved(d))
     errors += errors_t
     warnings += warnings_t
+    errors_f, warnings_f = fallback_affixes.problems(d, gear_stages.resolved(d))
+    errors += errors_f
+    warnings += warnings_f
     if not (d.get("stats") or {}).get("priority"):
         warnings.append("stats.priority is empty")
     if not d.get("seasonal"):
@@ -331,7 +335,7 @@ def render(data, guides=None):
     payload_obj["_names"] = {submitters.key(x): submitters.display(x) for x in logins if submitters.key(x)}
     payload_obj["_glossary"] = {k: v for k, v in load_json(GLOSSARY).items() if not k.startswith("_")}
     payload_obj["_loot_filters"] = lootfilter.for_guide(data, guides)
-    payload_obj["_gear_stages"] = tempering.annotate(data, gear_stages.resolved(data))
+    payload_obj["_gear_stages"] = fallback_affixes.annotate(data, tempering.annotate(data, gear_stages.resolved(data)))
     payload_obj["_gear_main_stage"] = gear_stages.MAIN_STAGE[gear_stages.kind(data)]
     payload = json.dumps(payload_obj, ensure_ascii=False).replace("</", "<\\/")
     meta = data["meta"]
