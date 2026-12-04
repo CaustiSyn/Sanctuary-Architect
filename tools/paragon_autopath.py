@@ -252,14 +252,16 @@ class Board:
 
     def boost(self, rule):
         """How much a glyph gets out of this socket (tie-break only): the nodes of the rarity it
-        boosts inside the radius, else the attribute it scales with (per 5 points)."""
+        boosts inside the radius, else the attribute its main bonus scales with ("For every 5 ...
+        purchased within range", game data scales_with; Fulminate scales with another attribute
+        than its threshold)."""
         if not self.sockets or not rule:
             return 0
         inr = [p for p in self.nodes if self.in_radius(p)]
         if rule.get("boosts_nodes"):
             return sum(1 for p in inr if self.kind(*p) == rule["boosts_nodes"])
-        need = rule.get("requires") or {}
-        return sum(self.attrs(p).get(need.get("attribute"), 0) for p in inr) / 5
+        sc = rule.get("scales_with") or rule.get("requires") or {}
+        return sum(self.attrs(p).get(sc.get("attribute"), 0) for p in inr) / (sc.get("per") or 5)
 
     def route(self, entry_side, exit_sides, need=None, first=False):
         """Tree for one orientation: `entry_side`/`exit_sides` are sides of the unrotated layout."""

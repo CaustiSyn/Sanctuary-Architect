@@ -8339,7 +8339,11 @@
     "attribute": "Willpower",
     "amount": 25
    },
-   "boosts_nodes": null
+   "boosts_nodes": null,
+   "scales_with": {
+    "attribute": "Willpower",
+    "per": 5
+   }
   },
   {
    "id": "Rare_014_Dexterity_Side",
@@ -8366,7 +8370,11 @@
     "attribute": "Dexterity",
     "amount": 25
    },
-   "boosts_nodes": null
+   "boosts_nodes": null,
+   "scales_with": {
+    "attribute": "Dexterity",
+    "per": 5
+   }
   },
   {
    "id": "Rare_016_Dexterity_Side",
@@ -8378,7 +8386,11 @@
     "attribute": "Dexterity",
     "amount": 25
    },
-   "boosts_nodes": null
+   "boosts_nodes": null,
+   "scales_with": {
+    "attribute": "Dexterity",
+    "per": 5
+   }
   },
   {
    "id": "Rare_021_Strength_Main",
@@ -8407,7 +8419,8 @@
     "attribute": "Strength",
     "amount": 40
    },
-   "boosts_nodes": "magic"
+   "boosts_nodes": "magic",
+   "scales_with": null
   },
   {
    "id": "Rare_022_Strength_Main",
@@ -8432,7 +8445,8 @@
     "attribute": "Strength",
     "amount": 40
    },
-   "boosts_nodes": "magic"
+   "boosts_nodes": "magic",
+   "scales_with": null
   },
   {
    "id": "Rare_023_Strength_Main",
@@ -8461,7 +8475,11 @@
     "attribute": "Strength",
     "amount": 40
    },
-   "boosts_nodes": null
+   "boosts_nodes": null,
+   "scales_with": {
+    "attribute": "Strength",
+    "per": 5
+   }
   },
   {
    "id": "Rare_024_Strength_Main",
@@ -8477,7 +8495,11 @@
     "attribute": "Strength",
     "amount": 40
    },
-   "boosts_nodes": null
+   "boosts_nodes": null,
+   "scales_with": {
+    "attribute": "Strength",
+    "per": 5
+   }
   },
   {
    "id": "Rare_025_Strength_Main",
@@ -8510,7 +8532,11 @@
     "attribute": "Strength",
     "amount": 40
    },
-   "boosts_nodes": null
+   "boosts_nodes": null,
+   "scales_with": {
+    "attribute": "Strength",
+    "per": 5
+   }
   },
   {
    "id": "Rare_026_Strength_Main",
@@ -8539,7 +8565,11 @@
     "attribute": "Strength",
     "amount": 40
    },
-   "boosts_nodes": null
+   "boosts_nodes": null,
+   "scales_with": {
+    "attribute": "Strength",
+    "per": 5
+   }
   },
   {
    "id": "Rare_027_Strength_Main",
@@ -8566,7 +8596,11 @@
     "attribute": "Strength",
     "amount": 40
    },
-   "boosts_nodes": null
+   "boosts_nodes": null,
+   "scales_with": {
+    "attribute": "Strength",
+    "per": 5
+   }
   },
   {
    "id": "Rare_028_Strength_Main",
@@ -8599,7 +8633,8 @@
     "attribute": "Strength",
     "amount": 40
    },
-   "boosts_nodes": "magic"
+   "boosts_nodes": "magic",
+   "scales_with": null
   },
   {
    "id": "Rare_029_Dexterity_Side",
@@ -8630,7 +8665,11 @@
     "attribute": "Dexterity",
     "amount": 25
    },
-   "boosts_nodes": null
+   "boosts_nodes": null,
+   "scales_with": {
+    "attribute": "Dexterity",
+    "per": 5
+   }
   },
   {
    "id": "Rare_030_Dexterity_Side",
@@ -8642,7 +8681,11 @@
     "attribute": "Dexterity",
     "amount": 25
    },
-   "boosts_nodes": null
+   "boosts_nodes": null,
+   "scales_with": {
+    "attribute": "Dexterity",
+    "per": 5
+   }
   },
   {
    "id": "Rare_031_Dexterity_Side",
@@ -8654,7 +8697,8 @@
     "attribute": "Dexterity",
     "amount": 25
    },
-   "boosts_nodes": "rare"
+   "boosts_nodes": "rare",
+   "scales_with": null
   },
   {
    "id": "Rare_032_Dexterity_Side",
@@ -8670,7 +8714,11 @@
     "attribute": "Dexterity",
     "amount": 25
    },
-   "boosts_nodes": null
+   "boosts_nodes": null,
+   "scales_with": {
+    "attribute": "Dexterity",
+    "per": 5
+   }
   },
   {
    "id": "Rare_033_Willpower_Side",
@@ -8701,7 +8749,8 @@
     "attribute": "Willpower",
     "amount": 25
    },
-   "boosts_nodes": "rare"
+   "boosts_nodes": "rare",
+   "scales_with": null
   },
   {
    "id": "Rare_034_Willpower_Side",
@@ -8730,7 +8779,11 @@
     "attribute": "Willpower",
     "amount": 25
    },
-   "boosts_nodes": null
+   "boosts_nodes": null,
+   "scales_with": {
+    "attribute": "Willpower",
+    "per": 5
+   }
   },
   {
    "id": "Rare_035_Willpower_Side",
@@ -8746,7 +8799,11 @@
     "attribute": "Willpower",
     "amount": 25
    },
-   "boosts_nodes": null
+   "boosts_nodes": null,
+   "scales_with": {
+    "attribute": "Willpower",
+    "per": 5
+   }
   },
   {
    "id": "Rare_036_Willpower_Side",
@@ -8777,7 +8834,11 @@
     "attribute": "Willpower",
     "amount": 25
    },
-   "boosts_nodes": null
+   "boosts_nodes": null,
+   "scales_with": {
+    "attribute": "Willpower",
+    "per": 5
+   }
   },
   {
    "id": "Rare_037_Willpower_Side",
@@ -8804,7 +8865,8 @@
     "attribute": "Willpower",
     "amount": 25
    },
-   "boosts_nodes": "rare"
+   "boosts_nodes": "rare",
+   "scales_with": null
   },
   {
    "id": "Rare_080_Strength_Main",
@@ -8831,7 +8893,11 @@
     "attribute": "Strength",
     "amount": 40
    },
-   "boosts_nodes": null
+   "boosts_nodes": null,
+   "scales_with": {
+    "attribute": "Strength",
+    "per": 5
+   }
   },
   {
    "id": "Rare_081_Strength_Main",
@@ -8861,7 +8927,11 @@
     "attribute": "Strength",
     "amount": 40
    },
-   "boosts_nodes": null
+   "boosts_nodes": null,
+   "scales_with": {
+    "attribute": "Strength",
+    "per": 5
+   }
   },
   {
    "id": "Rare_Str_Generic",
@@ -8888,7 +8958,8 @@
     "attribute": "Strength",
     "amount": 40
    },
-   "boosts_nodes": "normal"
+   "boosts_nodes": "normal",
+   "scales_with": null
   }
  ]
 }

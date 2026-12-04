@@ -844,7 +844,7 @@ function parModel(){
     var legend = {}; Object.keys(PN_BASE).forEach(function(k){legend[k]=PN_BASE[k];});
     if(L && L.legend) Object.keys(L.legend).forEach(function(k){ var v=L.legend[k]; legend[k] = typeof v==="string"?{t:"magic",n:v}:v; });
     var gl = null;
-    if(glHas(b)){ var lv = glLevel(b,i), rule = glRule(b.glyph); gl = {level:lv, radius:glRadius(lv), plan:glPlan(b), rule:rule, need:(rule&&rule.requires)||null, boosts:(rule&&rule.boosts_nodes)||null}; }
+    if(glHas(b)){ var lv = glLevel(b,i), rule = glRule(b.glyph); gl = {level:lv, radius:glRadius(lv), plan:glPlan(b), rule:rule, need:(rule&&rule.requires)||null, boosts:(rule&&rule.boosts_nodes)||null, scales:(rule&&rule.scales_with)||null}; }
     var byR = b.allocated_by_radius||{}, alloc = arr(gl && byR[gl.radius] ? byR[gl.radius] : b.allocated), rot = parRot(b);
     function rc(r,c){ return rot===90?[c,n-1-r]:rot===180?[n-1-r,n-1-c]:rot===270?[n-1-c,r]:[r,c]; }
     var ord = b.order||i+1, at = b.attach||{}, parent = placed[at.to!=null?at.to:(i?(boards[i-1].order||i):null)];
@@ -864,6 +864,7 @@ function parModel(){
     if(gl && socks.length) nodes.forEach(function(x){
       x.inr = socks.some(function(s){ return Math.abs(s.r-x.r)+Math.abs(s.c-x.c)<=gl.radius; }) && x.t!=="glyph";
       x.ga = x.inr && gl.need && x.at && x.at[0]===gl.need.attribute ? x.at[1] : 0;
+      x.gs = x.inr && gl.scales && x.at && x.at[0]===gl.scales.attribute ? x.at[1] : 0; // "For every 5 <attr> in range": keeps scaling past the threshold
       x.bst = !!(x.inr && gl.boosts && x.t===gl.boosts);
     });
     if(gl) gl.possible = nodes.reduce(function(a,x){ return a+(x.ga||0); },0);
@@ -932,13 +933,18 @@ function parOrder(model){
   });
   model.core = count;
   /* pass 3: points past the planned route, up to the Paragon level cap (300) plus bonus points.
-     Best value first: nodes that feed a glyph (its attribute or the node rarity it boosts) inside
-     its radius, then Rare and Legendary nodes, then Magic nodes (in radius first), then the rest
-     (in radius first). Nearest first within a tier; the path to a node is taken with it. */
+     Best value first: nodes that feed a glyph inside its radius (the node rarity it boosts, or the
+     attribute a "For every 5 <attribute> purchased within range" glyph keeps scaling with; past the
+     threshold, extra threshold attribute adds nothing to a node-boost glyph), then Rare and
+     Legendary nodes, then Magic nodes (in radius first), then the rest (in radius first). Nearest first within a tier; the path to a node is taken with it. */
   var CAP = parCap()+PAR_BONUS_MAX;
+  function parGlyphMet(m){ // threshold attribute in radius on the route and extra points so far
+    var gl = m.gl; if(!gl || !gl.need) return true;
+    return m.nodes.reduce(function(a,x){ return a+((x.on||x.ext)?(x.ga||0):0); },0) >= gl.need.amount;
+  }
   function tier(m, n){
     if(n.t==="gate" || n.t==="start" || n.t==="glyph") return 9;
-    if(n.inr && (n.ga>0 || n.bst)) return 0;
+    if(n.inr && (n.gs>0 || n.bst || (n.ga>0 && !m.met))) return 0;
     if(n.t==="rare" || n.t==="legendary") return 1;
     if(n.t==="magic") return n.inr?2:3;
     return n.inr?4:5;
@@ -946,6 +952,7 @@ function parOrder(model){
   var WHY = ["feeds the glyph in its radius","Rare node","Magic node in glyph radius","Magic node","stat node in glyph radius","stat node"];
   while(count < CAP){
     var best = null;
+    model.forEach(function(m){ m.met = parGlyphMet(m); });
     model.forEach(function(m){
       if(!m.on.length) return;
       var prev = {}, dist = {}, q = [];
@@ -990,7 +997,7 @@ function parSvg(model){
     g += links;
     m.nodes.forEach(function(nd,j){
       var cx = m.x+nd.c*CELL+5, cy = m.y+nd.r*CELL+5, cls = 'pn tip '+(nd.on?"on":nd.ext?"ext":"off")+(nd.inr?" inr":""), col = {normal:"--pn-normal",magic:"--pn-magic",rare:"--pn-rare",legendary:"--pn-leg",glyph:"--pn-glyph",gate:"--pn-gate",start:"--pn-gate"}[nd.t]||"--pn-normal";
-      var attrs = ' class="'+cls+'" style="fill:var('+col+')" tabindex="-1" data-tt="'+esc(nd.n||PN_LABEL[nd.t])+'" data-tk="'+esc(PN_LABEL[nd.t]+" · "+(nd.on?"Allocated":nd.ext?"Extra point "+nd.s+" ("+nd.why+")":"Not taken")+" · Board "+m.ord+(nd.inr?" · in "+m.b.glyph+"'s radius"+(nd.ga?" (+"+nd.ga+" "+m.gl.need.attribute+" toward its bonus)":nd.bst?" (boosted by it)":""):""))+'" data-tx="'+esc(nd.x)+'"'+((nd.on||nd.ext)&&nd.s!=null?' data-s="'+nd.s+'"':"")+(nd.ga||nd.bst?' data-gb="'+m.i+'"':"")+(nd.ga?' data-ga="'+nd.ga+'"':"")+(nd.bst?' data-gx="1"':"");
+      var attrs = ' class="'+cls+'" style="fill:var('+col+')" tabindex="-1" data-tt="'+esc(nd.n||PN_LABEL[nd.t])+'" data-tk="'+esc(PN_LABEL[nd.t]+" · "+(nd.on?"Allocated":nd.ext?"Extra point "+nd.s+" ("+nd.why+")":"Not taken")+" · Board "+m.ord+(nd.inr?" · in "+m.b.glyph+"'s radius"+(nd.ga?" (+"+nd.ga+" "+m.gl.need.attribute+" toward its bonus)":nd.bst?" (boosted by it)":"")+(nd.gs?" (+"+nd.gs+" "+m.gl.scales.attribute+": every "+m.gl.scales.per+" raises its main bonus)":""):""))+'" data-tx="'+esc(nd.x)+'"'+((nd.on||nd.ext)&&nd.s!=null?' data-s="'+nd.s+'"':"")+(nd.ga||nd.gs||nd.bst?' data-gb="'+m.i+'"':"")+(nd.ga?' data-ga="'+nd.ga+'"':"")+(nd.gs?' data-gs="'+nd.gs+'"':"")+(nd.bst?' data-gx="1"':"");
       if(nd.t==="normal") g += '<rect'+attrs+' x="'+(cx-2.6)+'" y="'+(cy-2.6)+'" width="5.2" height="5.2" rx=".6"/>';
       else if(nd.t==="magic") g += '<rect'+attrs+' x="'+(cx-3.4)+'" y="'+(cy-3.4)+'" width="6.8" height="6.8" rx="1"/>';
       else if(nd.t==="rare") g += '<polygon'+attrs+' points="'+cx+','+(cy-4.8)+' '+(cx+4.8)+','+cy+' '+cx+','+(cy+4.8)+' '+(cx-4.8)+','+cy+'"/>';
@@ -1101,13 +1108,15 @@ function initParagon(){
     var clampN = function(v,mx){ return Math.max(0, Math.min(mx, Math.round(+v||0))); };
     var bonus = clampN(STORE.get("sb-pbonus"), PAR_BONUS_MAX); pb.value = bonus; if(bonus) STORE.set("sb-pbonus", bonus);
     var glyphStatus = function(spent){
-      var sum = {}, bst = {};
+      var sum = {}, bst = {}, gsum = {};
       feeders.forEach(function(el){ var s = +el.getAttribute("data-s"), got = s>0 && s<=spent, b = el.getAttribute("data-gb");
         el.classList.toggle("cnt", got);
-        if(got){ sum[b] = (sum[b]||0)+(+el.getAttribute("data-ga")||0); if(el.getAttribute("data-gx")) bst[b] = (bst[b]||0)+1; } });
+        if(got){ sum[b] = (sum[b]||0)+(+el.getAttribute("data-ga")||0); if(el.getAttribute("data-gx")) bst[b] = (bst[b]||0)+1; gsum[b] = (gsum[b]||0)+(+el.getAttribute("data-gs")||0); } });
       model.forEach(function(m){ var out = document.getElementById("pgs-"+m.i); if(!out || !m.gl) return;
         var need = m.gl.need, have = sum[m.i]||0, txt = "";
         if(need) txt = '<span class="'+(have>=need.amount?"ok":"no")+'">'+esc(need.attribute)+' '+have+'/'+need.amount+' in radius '+(have>=need.amount?"✓ bonus on":m.gl.possible<need.amount?"✗ radius "+m.gl.radius+" only holds "+m.gl.possible+", level the glyph for a bigger radius":"✗ bonus off")+'</span>';
+        if(m.gl.scales){ var gs = gsum[m.i]||0, per = m.gl.scales.per||5;
+          txt += ' <span class="muted" title="For every '+per+' '+esc(m.gl.scales.attribute)+' purchased within range the main bonus grows again, with no cap">· main bonus '+Math.floor(gs/per)+' stacks ('+gs+' '+esc(m.gl.scales.attribute)+' in radius, 1 per '+per+')</span>'; }
         if(m.gl.boosts) txt += ' <span class="muted">· boosts '+(bst[m.i]||0)+' '+esc(m.gl.boosts)+' node'+((bst[m.i]||0)===1?"":"s")+'</span>';
         out.innerHTML = txt; });
     };

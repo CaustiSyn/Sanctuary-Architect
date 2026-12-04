@@ -675,12 +675,18 @@ GLYPH_NODE_RARITY = {1: "normal", 2: "magic", 3: "rare"}
 def glyph_rules(d4, g):
     """What the Paragon route needs from a glyph: the attribute its extra bonus asks for inside
     its radius (ParagonThreshold Glyph_<Attr>_<Main|Side>: 40 or 25 points of that attribute on
-    allocated nodes in range) and which node rarity it boosts in range (eAffectedNodeRarity)."""
-    req, boosts = None, None
+    allocated nodes in range), which node rarity it boosts in range (eAffectedNodeRarity) and,
+    for "For every 5 <Attribute> purchased within range" glyphs, the attribute its main bonus keeps
+    scaling with past the threshold (the affix's source attribute; not always the threshold's)."""
+    req, boosts, scales = None, None, None
     for a in g.get("arAffixes") or []:
         gaf = d4.json("ParagonGlyphAffix", a["name"], "gaf") or {}
         if gaf.get("eAffectedNodeRarity") in GLYPH_NODE_RARITY:
             boosts = GLYPH_NODE_RARITY[gaf["eAffectedNodeRarity"]]
+        for m in gaf.get("unk_e80c332") or []:
+            src = ((m.get("tSourceAttribute") or {}).get("__eAttribute_name__") or "")
+            if src.endswith("_Core"):
+                scales = {"attribute": src.split("_")[0], "per": 5}
         for t in gaf.get("arThresholdSelector") or []:
             th = d4.json("ParagonThreshold", t["name"], "pth") or {}
             for e in th.get("ptThresholds") or []:
@@ -691,7 +697,7 @@ def glyph_rules(d4, g):
                     continue
                 if attr:
                     req = {"attribute": attr, "amount": need}
-    return {"requires": req, "boosts_nodes": boosts}
+    return {"requires": req, "boosts_nodes": boosts, "scales_with": scales}
 
 
 def glyphs_for(d4, code, skill_names, vocab):
