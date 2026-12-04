@@ -51,6 +51,45 @@ class GameData(unittest.TestCase):
         self.assertNotIn("Barbarian Innovation", {m["manual"] for m in tempering.manuals("Sorcerer")})
 
 
+class InGameNames(unittest.TestCase):
+    """Temper lines must be the game's wording. Placeholder affixes ("+100 All Stats") are named
+    from the game's AttributeDescriptions templates, never invented from the affix id."""
+
+    def affixes(self, cls):
+        return {a["text"]: a for m in tempering.manuals(cls) for a in m["affixes"]}
+
+    def test_projectile_tempers_use_the_cast_twice_line(self):
+        rogue = self.affixes("Rogue")
+        self.assertIn("Chance for Dance of Knives Projectiles to Cast Twice", rogue)
+        self.assertEqual(rogue["Chance for Dance of Knives Projectiles to Cast Twice"]["source"], "template")
+        self.assertIn("Chance for Penetrating Shot Projectiles to Cast Twice", rogue)
+        self.assertIn("Chance for Rain of Arrows Waves to Cast Twice", rogue)  # per-skill override
+        self.assertIn("Shadow Step Cleaves for Damage", rogue)
+        self.assertIn("Chance for Ball Lightning Projectiles to Cast Twice", self.affixes("Sorcerer"))
+
+    def test_no_invented_projectile_lines(self):
+        for cls, ms in tempering.table()["manuals"].items():
+            for m in ms:
+                for a in m["affixes"]:
+                    self.assertNotIn("Fires Additional Projectiles", a["text"], (cls, m["manual"]))
+                    self.assertIn(a.get("source"), {"game", "template", "derived"}, (cls, a))
+
+    def test_near_miss_names_fail(self):
+        r = tempering.resolve("Rogue", "Weapon", "Agile Augments: Dance of Knives Fires Additional Projectiles")
+        self.assertIn("error", r)
+        r = tempering.resolve("Rogue", "Weapon", "Agile Augments: Dance of Knives Projectiles")  # partial
+        self.assertIn("error", r)
+        r = tempering.resolve("Rogue", "Weapon", "Agile Augments: Chance for Dance of Knives Projectiles to Cast Twice")
+        self.assertEqual((r["manual"], r["fits"]), ("Agile Augments", True))
+        bad = [{"slot": "Weapon", "item": "x", "rarity": "Legendary", "affixes": ["Attack Speed"],
+                "temper": "Agile Augments: Dance of Knives Fires Additional Projectiles", "masterwork": "Attack Speed"}]
+        self.assertTrue(any("not a Rogue temper" in e for e in errors(guide(bad))))
+
+    def test_engine_picks_the_real_dok_temper(self):
+        weapon, _ = tempering.skill_wants("Rogue", "Dance of Knives")
+        self.assertEqual(weapon[0], "Agile Augments: Chance for Dance of Knives Projectiles to Cast Twice")
+
+
 class Resolve(unittest.TestCase):
     def test_manual_affix_and_legacy_category_forms(self):
         r = tempering.resolve("Rogue", "Helm", "Worldly Endurance: Maximum Life")

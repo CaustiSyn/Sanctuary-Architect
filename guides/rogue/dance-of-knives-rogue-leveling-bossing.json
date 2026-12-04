@@ -474,7 +474,7 @@
           "Weapon Damage",
           "Dexterity"
         ],
-        "temper": "Agile Augments: Dance of Knives Fires Additional Projectiles",
+        "temper": "Agile Augments: Chance for Dance of Knives Projectiles to Cast Twice",
         "fallback_affixes": [
           "Maximum Life",
           "All Damage Multiplier"
@@ -730,7 +730,7 @@
               "Weapon Damage",
               "Dexterity"
             ],
-            "temper": "Agile Augments: Dance of Knives Fires Additional Projectiles",
+            "temper": "Agile Augments: Chance for Dance of Knives Projectiles to Cast Twice",
             "fallback_affixes": [
               "Maximum Life",
               "All Damage Multiplier"
@@ -957,7 +957,7 @@
             "greater_affixes": [
               "Damage over Time Multiplier"
             ],
-            "temper": "Agile Augments: Dance of Knives Fires Additional Projectiles",
+            "temper": "Agile Augments: Chance for Dance of Knives Projectiles to Cast Twice",
             "masterwork": "Damage over Time Multiplier",
             "socket": "Grand Emerald"
           },
@@ -1053,7 +1053,7 @@
       {
         "slot": "Off-Hand",
         "manual": "Agile Augments",
-        "affix": "Dance of Knives Fires Additional Projectiles"
+        "affix": "Chance for Dance of Knives Projectiles to Cast Twice"
       }
     ],
     "masterworking": "Masterwork each piece to Quality 25, then reroll its Capstone (+50% to one affix) until it lands on the target: Helm: Ranks to Poison Imbuement; Chest: Dexterity; Gloves: Vulnerable Damage Multiplier; Pants: Maximum Life; Boots: Dexterity; Amulet: Vulnerable Damage Multiplier; Ring 1: Vulnerable Damage Multiplier; Ring 2: Vulnerable Damage Multiplier; Main Hand: Damage over Time Multiplier; Off-Hand: Damage over Time Multiplier; Ranged: Damage over Time Multiplier.",

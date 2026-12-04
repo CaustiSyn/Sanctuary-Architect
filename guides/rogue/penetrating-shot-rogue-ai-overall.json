@@ -710,7 +710,7 @@
         "greater_affixes": [
           "Critical Strike Damage"
         ],
-        "temper": "Marksman Augments — Core: Penetrating Shot Fires Additional Projectiles",
+        "temper": "Marksman Augments — Core: Chance for Penetrating Shot Projectiles to Cast Twice",
         "masterwork": "Critical Strike Damage",
         "socket": "Royal Emerald"
       }
@@ -818,7 +818,7 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": "Marksman Augments — Core: Penetrating Shot Fires Additional Projectiles",
+            "temper": "Marksman Augments — Core: Chance for Penetrating Shot Projectiles to Cast Twice",
             "masterwork": "Vulnerable Damage"
           },
           {
@@ -1007,7 +1007,7 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": "Marksman Augments — Core: Penetrating Shot Fires Additional Projectiles",
+            "temper": "Marksman Augments — Core: Chance for Penetrating Shot Projectiles to Cast Twice",
             "masterwork": "Vulnerable Damage"
           },
           {
@@ -1269,7 +1269,7 @@
       {
         "slot": "Ranged",
         "manual": "Marksman Augments — Core",
-        "affix": "Penetrating Shot Fires Additional Projectiles"
+        "affix": "Chance for Penetrating Shot Projectiles to Cast Twice"
       }
     ],
     "masterworking": "Masterwork each piece to Quality 25, then reroll its Capstone (+50% to one affix) until it lands on the target: Helm: Cooldown Reduction; Chest: Maximum Life; Gloves: Critical Strike Chance; Pants: Maximum Life; Boots: Movement Speed; Amulet: Ranks to Penetrating Shot; Ring 1: Critical Strike Damage; Ring 2: Critical Strike Chance; Weapon 1 (melee): Critical Strike Damage; Weapon 2 (melee): Vulnerable Damage; Ranged: Critical Strike Damage.",
