@@ -8569,7 +8569,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_002_Intelligence_Main",
@@ -8605,7 +8610,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 40
+   },
+   "boosts_nodes": "magic"
   },
   {
    "id": "Rare_003_Intelligence_Main",
@@ -8629,21 +8639,36 @@
      "text": "Dealing Fire, Cold, or Lightning damage to an enemy increases all damage you deal to them by ×0% for 10 seconds, stacking once per Element."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 40
+   },
+   "boosts_nodes": "rare"
   },
   {
    "id": "Rare_004_Intelligence_Main",
    "name": "Adept",
    "text": "Mastery Skills have 0% increased area.",
    "effects": [],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_005_Intelligence_Main",
    "name": "Conjurer",
    "text": "Conjuration Skills have 10% increased Critical Hit Chance.",
    "effects": [],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_006_Intelligence_Main",
@@ -8665,7 +8690,12 @@
      "text": "Picking up Crackling Energy grants you ×0% increased damage for 5 seconds, up to ×0%."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_007_Willpower_Side",
@@ -8691,7 +8721,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Willpower",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_008_Willpower_Side",
@@ -8716,7 +8751,12 @@
      "text": "Every Pyromancy Skill you cast or every second you channel Incinerate increases your Fire damage by ×3% for 6 seconds, up to ×15%."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Willpower",
+    "amount": 25
+   },
+   "boosts_nodes": "rare"
   },
   {
    "id": "Rare_009_Willpower_Side",
@@ -8740,7 +8780,12 @@
      "text": "Enemies deal 0% reduced damage to you for 5 seconds after they are no longer Frozen."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Willpower",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_010_Dexterity_Main",
@@ -8764,7 +8809,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 25
+   },
+   "boosts_nodes": "rare"
   },
   {
    "id": "Rare_011_Willpower_Side",
@@ -8796,7 +8846,12 @@
      "text": "You gain ×5% increased damage and +0% increased Potion Healing for each missing Healing Potion, up to ×20% each."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Willpower",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_012_Willpower_Side",
@@ -8822,7 +8877,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Willpower",
+    "amount": 25
+   },
+   "boosts_nodes": "rare"
   },
   {
    "id": "Rare_014_Dexterity_Side",
@@ -8844,7 +8904,12 @@
      "text": "You gain 0% Damage Reduction against Close enemies."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_015_Dexterity_Side",
@@ -8870,7 +8935,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_017_Dexterity_Side",
@@ -8894,7 +8964,12 @@
      "text": "Whenever you Chill or Freeze an enemy, you deal ×0% increased Cold damage for 10 seconds, up to ×0%."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 25
+   },
+   "boosts_nodes": "rare"
   },
   {
    "id": "Rare_018_Dexterity_Side",
@@ -8918,7 +8993,12 @@
      "text": "Your Lightning damage has a +0% increased chance to Critically Strike enemies who are Stunned, Immobilized, or Frozen."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 25
+   },
+   "boosts_nodes": "rare"
   },
   {
    "id": "Rare_019_Dexterity_Side",
@@ -8938,7 +9018,12 @@
      "text": "Critical Strikes increase all damage the enemy takes from you by ×0% for 10 seconds, up to ×0%."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_020_Dexterity_Side",
@@ -8974,14 +9059,24 @@
      "text": "You deal ×0% increased damage to Slowed or Chilled enemies or, instead, ×0% increased damage to Stunned or Frozen enemies."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_077_Willpower_Side",
    "name": "Warding",
    "text": "You take reduced damage the less Mana you have, up to 0%.",
    "effects": [],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Willpower",
+    "amount": 25
+   },
+   "boosts_nodes": "rare"
   },
   {
    "id": "Rare_079_Dexterity_Side",
@@ -9003,7 +9098,12 @@
      "text": "Dealing damage to a Vulnerable enemy increases your damage by ×0% for 6 seconds, up to ×0%."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_084_Intelligence_Main",
@@ -9026,7 +9126,12 @@
      "text": "Your Ice Spikes gain +15% Critical Strike Chance."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_085_Dexterity_Side",
@@ -9048,7 +9153,12 @@
      "text": "Enemies damaged by your Conjuration Skills deal 1% reduced damage to you for 6 seconds, stacking up to 0%."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_Int_Generic",
@@ -9070,7 +9180,12 @@
      "text": "You deal ×18% increased damage to Elites."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 40
+   },
+   "boosts_nodes": "normal"
   }
  ]
 }

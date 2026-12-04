@@ -216,14 +216,14 @@
           ".........#...........",
           ".........#.#.........",
           ".........#.#.........",
-          ".........####........",
-          "............#........",
-          "............#........",
-          "............#........",
-          "............#........",
-          "............#........",
-          "............#........",
-          "..........###........",
+          "......aa####.........",
+          ".......a#............",
+          "........#a...........",
+          "........#............",
+          "........#............",
+          "........#............",
+          "........#............",
+          "........###..........",
           "..........#..........",
           ".....................",
           ".....................",
@@ -231,7 +231,11 @@
           ".....................",
           ".....................",
           "....................."
-        ]
+        ],
+        "pathing": {
+          "points": 25,
+          "points_unrotated": 25
+        }
       },
       {
         "order": 2,
@@ -255,18 +259,22 @@
           ".....................",
           ".....................",
           ".....................",
-          "..........####..#####",
-          "..........#..####....",
-          "........###...#......",
-          "..............#......",
-          ".............##......",
-          "..########...#.......",
-          ".....#...#.###.......",
-          ".....#...###.........",
+          "........######..#####",
+          "........#....####....",
+          "........#.....#......",
+          "....a.........#......",
+          "....#........##......",
+          "..##a#.......#.......",
+          ".....#a#a#.###.......",
+          ".....a...###.........",
           ".....#....#..........",
           "..........#..........",
           "..........#.........."
-        ]
+        ],
+        "pathing": {
+          "points": 43,
+          "points_unrotated": 43
+        }
       },
       {
         "order": 3,
@@ -277,31 +285,35 @@
           "to": 2,
           "dir": "E"
         },
-        "rotation": 0,
+        "rotation": 180,
         "note": "Imbuement board; take the Legendary node and stop until endgame.",
         "allocated": [
           ".....................",
           ".....................",
           "...............#.....",
           "...............#.....",
-          "...............#.....",
-          ".......############..",
-          "......##.............",
-          ".######..............",
-          ".#...................",
-          ".#...................",
-          "##...................",
-          ".#...................",
-          ".#...................",
-          ".#...................",
-          ".#...................",
-          ".##.##...............",
-          "..###................",
+          "...............#..a..",
+          "............aa##a###.",
+          "............a......#.",
+          "............#......#.",
+          "...........##......#.",
+          "........####.......#.",
+          "........#..........##",
+          "......###............",
+          "......#..............",
+          ".....##..............",
+          ".....#...............",
+          ".....#...............",
+          ".....................",
           ".....................",
           ".....................",
           ".....................",
           "....................."
-        ]
+        ],
+        "pathing": {
+          "points": 34,
+          "points_unrotated": 39
+        }
       }
     ],
     "glyph_priority": [
@@ -309,7 +321,8 @@
       "{g:Bane} and {g:Efficacy} next once you reach the endgame boards",
       "{g:Canny} and {g:Tracker} last"
     ],
-    "node_notes": "d4guides' leveling path uses Chip/Pride and Leyrana's Instinct instead; following the endgame layout avoids a Paragon respec at 70."
+    "node_notes": "d4guides' leveling path uses Chip/Pride and Leyrana's Instinct instead; following the endgame layout avoids a Paragon respec at 70.",
+    "follows": "dance-of-knives-rogue-overall-meta"
   },
   "gear": {
     "slots": [
@@ -1490,9 +1503,8 @@
     "Poison Imbuement upgrade levels (18, 21, 23) are placed on d4guides' Imbuement unlock levels; exact node names per level were not readable.",
     "The level at which Shadow Clone (Ultimate tier) unlocks was not confirmed; it is placed in the 21-34 band.",
     "Gear slot assignment for leveling aspects is a suggestion; d4builds' Season 16 leveling page places them differently.",
-    "Paragon routes are computed, not copied from a creator's planner.",
-    "Paragon routes are computed (shortest connection to each legendary node, glyph socket and the rare nodes in glyph range), not copied from a creator's planner. Board layouts are Blizzard game data via d4data.",
     "Mobalytics and Icy Veins leveling pages returned their older copies when fetched, so their December 1 updates were not read in full.",
-    "Restored on 2026-12-01 as its own card after #34 replaced this file path with the AI-theorycraft guide; includes Syncrosys' launch re-check (#27) and the aspect fix from #33 (aspects drop on Legendaries, not from dungeons)."
+    "Restored on 2026-12-01 as its own card after #34 replaced this file path with the AI-theorycraft guide; includes Syncrosys' launch re-check (#27) and the aspect fix from #33 (aspects drop on Legendaries, not from dungeons).",
+    "Paragon routes are computed, not copied from a creator's planner: the fewest points that reach every Legendary node, glyph socket, the Rare nodes in glyph radius (4) and the glyph's attribute requirement, with each board's rotation, attach gate and glyph socket chosen for the cheapest total. Board layouts are Blizzard game data via d4data. Points count both gates of every board connection."
   ]
 }

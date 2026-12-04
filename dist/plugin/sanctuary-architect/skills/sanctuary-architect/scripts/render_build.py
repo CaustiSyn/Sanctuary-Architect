@@ -261,6 +261,48 @@ def validate_paragon(d):
         at = b.get("attach")
         if isinstance(at, dict) and i and at.get("to") not in orders:
             warnings.append(f"{where}: attach.to {at.get('to')} is not an earlier board's order")
+    errors_g, warnings_g = validate_paragon_gates(boards)
+    return errors + errors_g, warnings + warnings_g
+
+
+def validate_paragon_gates(boards):
+    """In-game attach rules: the Starting Board is never rotated and only has its top gate; a
+    board's gate can take one board only, and the gate a board came in through is used. Boards
+    may not overlap. `pathing` (from tools/paragon_autopath.py) must be whole numbers."""
+    errors, warnings = [], []
+    OPP = {"N": "S", "S": "N", "E": "W", "W": "E"}
+    used, pos = {}, {}
+    for i, b in enumerate(boards):
+        where = f"paragon.boards[{i}] ({b.get('board', '?')})"
+        ord_ = b.get("order", i + 1)
+        if i == 0:
+            pos[ord_] = (0, 0)
+            if b.get("rotation") not in (None, 0):
+                errors.append(f"{where}: the Starting Board cannot be rotated (rotation must be 0)")
+        at = b.get("attach")
+        if i and isinstance(at, dict):
+            d = str(at.get("dir") or "N").upper()[:1]
+            parent = at.get("to")
+            if d not in OPP:
+                errors.append(f"{where}: attach.dir must be N, E, S or W")
+                continue
+            if parent == boards[0].get("order", 1) and boards[0].get("board") == "Starting Board" and d != "N":
+                errors.append(f"{where}: the Starting Board only has a top gate (attach.dir must be N)")
+            sides = used.setdefault(parent, set())
+            if d in sides:
+                errors.append(f"{where}: board {parent}'s {d} gate already holds another board")
+            sides.add(d)
+            used.setdefault(ord_, set()).add(OPP[d])  # the gate this board came in through
+            if parent in pos:
+                px, py = pos[parent]
+                xy = (px + {"E": 1, "W": -1}.get(d, 0), py + {"N": -1, "S": 1}.get(d, 0))
+                clash = [o for o, v in pos.items() if v == xy]
+                if clash:
+                    warnings.append(f"{where}: overlaps board {clash[0]} on the map")
+                pos[ord_] = xy
+        p = b.get("pathing")
+        if p is not None and not (isinstance(p, dict) and all(isinstance(p.get(k), int) for k in ("points", "points_unrotated"))):
+            errors.append(f"{where}: pathing must be {{\"points\": int, \"points_unrotated\": int}} (tools/paragon_autopath.py writes it)")
     return errors, warnings
 
 

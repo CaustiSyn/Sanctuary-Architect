@@ -9860,7 +9860,12 @@
      "text": "You gain ×5% increased damage and +0% increased Potion Healing for each missing Healing Potion, up to ×20% each."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_012_Intelligence_Side",
@@ -9886,7 +9891,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 25
+   },
+   "boosts_nodes": "rare"
   },
   {
    "id": "Rare_013_Dexterity_Side",
@@ -9914,7 +9924,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 25
+   },
+   "boosts_nodes": "rare"
   },
   {
    "id": "Rare_014_Dexterity_Side",
@@ -9936,14 +9951,24 @@
      "text": "You gain 0% Damage Reduction against Close enemies."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_016_Dexterity_Side",
    "name": "Exploit",
    "text": "When an enemy is damaged by you, they become Vulnerable for 0 seconds. This cannot happen more than once every 5 seconds per enemy.",
    "effects": [],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_034_Intelligence_Side",
@@ -9967,7 +9992,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_035_Intelligence_Side",
@@ -9993,7 +10023,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 25
+   },
+   "boosts_nodes": "rare"
   },
   {
    "id": "Rare_039_Willpower_Main",
@@ -10018,7 +10053,12 @@
      "text": "While in Werewolf or Werebear form, Close enemies take ×0% increased damage from you."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Willpower",
+    "amount": 40
+   },
+   "boosts_nodes": "magic"
   },
   {
    "id": "Rare_040_Willpower_Main",
@@ -10043,7 +10083,12 @@
      "text": "Nature Magic Skills deal ×0% increased damage to Crowd Controlled or Vulnerable enemies."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Willpower",
+    "amount": 40
+   },
+   "boosts_nodes": "magic"
   },
   {
    "id": "Rare_041_Intelligence_Side",
@@ -10065,7 +10110,12 @@
      "text": "The Passive portion of Companion Skills deal ×0% increased damage."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_042_Willpower_Main",
@@ -10087,7 +10137,12 @@
      "text": "You gain 0% Damage Reduction while in Werebear form."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Willpower",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_043_Willpower_Main",
@@ -10109,7 +10164,12 @@
      "text": "You gain 0% Damage Reduction while in Werewolf form."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Willpower",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_044_Willpower_Main",
@@ -10131,14 +10191,24 @@
      "text": "You gain 0% increased damage and Damage Reduction while in Human form."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Willpower",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_045_Intelligence_Side",
    "name": "Bane",
    "text": "Poisoning damage effects have a 0% chance to deal double the amount of damage over their duration.",
    "effects": [],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_046_Intelligence_Side",
@@ -10162,7 +10232,12 @@
      "text": "You and your Companions deal ×0% increased Non-Physical damage."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 25
+   },
+   "boosts_nodes": "rare"
   },
   {
    "id": "Rare_047_Dexterity_Side",
@@ -10187,7 +10262,12 @@
      "text": "You deal ×0% increased Lightning damage to both Healthy and Injured enemies."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_048_Dexterity_Side",
@@ -10213,7 +10293,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_049_Dexterity_Side",
@@ -10241,7 +10326,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 25
+   },
+   "boosts_nodes": "rare"
   },
   {
    "id": "Rare_050_Dexterity_Side",
@@ -10261,7 +10351,12 @@
      "text": "Critical Strikes increase the damage an enemy takes from you by ×0% for 20 seconds, up to ×0%."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_051_Dexterity_Side",
@@ -10283,7 +10378,12 @@
      "text": "Shapeshifting increases Critical Strike Chance and Critical Strike Damage by 0% for 4 seconds."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 25
+   },
+   "boosts_nodes": "rare"
   },
   {
    "id": "Rare_086_Dexterity_Side",
@@ -10305,7 +10405,12 @@
      "text": "You gain ×0% Damage to Crowd Controlled enemies."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_087_Willpower_Main",
@@ -10325,7 +10430,12 @@
      "text": "Enemies damaged by your Dancing Bolts take ×0% increased damage from you for 5 seconds."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Willpower",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_Will_Generic",
@@ -10351,7 +10461,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Willpower",
+    "amount": 40
+   },
+   "boosts_nodes": "normal"
   }
  ]
 }

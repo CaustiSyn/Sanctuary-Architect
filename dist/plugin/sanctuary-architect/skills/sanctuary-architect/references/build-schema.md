@@ -108,7 +108,8 @@ page read like a real guide.
       {"order": 1, "board": "Starting Board", "glyph": "Control", "glyph_level": "46+",
        "legendary_node": "—",
        "attach": {"to": 1, "dir": "N", "note": "optional text"},   // board 1 omits attach; dir = side of the parent it sits on (N/E/S/W)
-       "rotation": 0,                                              // 0 | 90 | 180 | 270, clockwise, as shown in the planner
+       "rotation": 0,                                              // 0 | 90 | 180 | 270, clockwise; picked by tools/paragon_autopath.py (Starting Board: always 0)
+       "pathing": {"points": 33, "points_unrotated": 37},          // written by autopath: points on this board at `rotation` and at 0
        "allocated": ["...21 strings of 21 chars..."],              // '#' (any non-space, non '.') = node taken; same grid as the layout
        "layout": {"cells": ["..."], "legend": {}},                 // optional: only if the board is not in assets/paragon/<class>.json
        "note": "..."}
@@ -325,6 +326,16 @@ A guide can carry a board inline as `layout` instead (used by the demo guide).
 `#` and everything else with `.`. The renderer checks sizes, unknown codes and marks on
 empty cells. Board placement: board 1 at the origin, each next board on the `dir` side of
 board `attach.to`; `rotation` turns the layout clockwise.
+
+**Rotation and gates (in-game rules the renderer enforces).** Every board but the Starting
+Board can be turned in 90° steps when it is attached, before points go into it. Boards connect
+through the gates at the middle of each edge: a board on its parent's `dir` side comes in
+through its own opposite edge. The Starting Board is never rotated and only has a top gate, so
+boards attached to it use `"dir": "N"`. Each gate holds one board, and the gate a board came in
+through is taken. `tools/paragon_autopath.py` tries all four rotations of every attached board
+and keeps the one whose route to the glyph socket, Legendary node, Rares in glyph range and
+exit gates needs the fewest points (ties keep 0°); `--keep-rotation` keeps the guide's values.
+The guide shows the rotation as a ↻ badge on the map, the board chips and the Board Order list.
 
 Layouts for every class come from the game data (`tools/paragon_from_d4data.py`, see
 `skill/assets/paragon/README.md`); never draw a board from memory. Fill `allocated` with

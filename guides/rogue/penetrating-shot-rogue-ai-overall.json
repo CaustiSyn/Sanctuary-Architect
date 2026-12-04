@@ -168,7 +168,7 @@
       "Open arenas without walls lose Eaglehorn's bounce value",
       "Energy hungry: Penetrating Shot costs 35 Energy; Ravenous Aspect and Heartseeker Energy are mandatory",
       "Unproven: no published guide runs this exact kit, and the engine's grades are relative to its own search, not in-game DPS",
-      "Physical damage: Eldritch Bounty's ×60% elemental bonus is unused unless you add an Imbuement (see Variants)"
+      "Physical damage: Poison, Shadow and Cold boosts (Eldritch Bounty, Stone of Jordan's element bonus) only count with an Imbuement (see Variants)"
     ]
   },
   "skills": {
@@ -312,12 +312,12 @@
     "notes": "Modifier picks for Penetrating Shot are the engine's; the support skills' modifiers are chosen by hand for Energy, Vulnerable and Crowd Control uptime."
   },
   "paragon": {
-    "summary": "Leyrana's Instinct (×60% Core) and Cheap Shot (×50%, doubled vs Crowd Controlled) are the two big nodes. Tricks of the Trade adds ×20% per Marksman/Mobility hit. Eldritch Bounty is taken for its ×25% All Resistance; its elemental bonus only works with an Imbuement variant.",
+    "summary": "Leyrana's Instinct (×60% Core) and Cheap Shot (×50%, doubled vs Crowd Controlled) are the two big nodes. Tricks of the Trade adds ×20% per Marksman/Mobility hit. Danse Macabre adds ×60% for 10 seconds after every Dash. Eldritch Bounty only pays off with the Shadow Imbuement variant.",
     "boards": [
       {
         "order": 1,
         "board": "Starting Board",
-        "glyph": "Headhunter",
+        "glyph": "Chip",
         "glyph_level": "46",
         "legendary_node": "—",
         "rotation": 0,
@@ -328,14 +328,14 @@
           ".........#...........",
           ".........#.#.........",
           ".........#.#.........",
-          ".........####........",
-          "............#........",
-          "............#........",
-          "............#........",
-          "............#........",
-          "............#........",
-          "............#........",
-          "..........###........",
+          "......aa####.........",
+          ".......a#............",
+          "........#a...........",
+          "........#............",
+          "........#............",
+          "........#............",
+          "........#............",
+          "........###..........",
           "..........#..........",
           ".....................",
           ".....................",
@@ -343,48 +343,56 @@
           ".....................",
           ".....................",
           "....................."
-        ]
+        ],
+        "pathing": {
+          "points": 25,
+          "points_unrotated": 25
+        }
       },
       {
         "order": 2,
         "board": "Leyrana's Instinct",
-        "glyph": "",
+        "glyph": "Fluidity",
         "glyph_level": "46",
         "legendary_node": "Leyrana's Instinct",
         "attach": {
           "to": 1,
           "dir": "N"
         },
-        "rotation": 0,
+        "rotation": 90,
         "note": "Your Core Skills deal ×60% increased damage. When Inner Sight's gauge becomes full, you gain +100% Dodge Chance for # seconds.",
         "allocated": [
-          "..........#..........",
-          "..........###........",
-          "..........#.#........",
-          "..........#.#...##...",
-          "..........#.#####....",
-          "..........#..........",
-          "..........#..........",
-          "..........#..........",
-          "..........#..........",
-          "..........#..........",
-          ".........##..........",
-          "........##...........",
-          "........#............",
-          "........#............",
-          "........#............",
-          ".....#..#............",
-          ".....######..........",
-          "..........#..........",
-          "..........#..........",
+          ".....................",
+          ".....................",
+          ".....................",
+          "................##...",
+          "................#....",
+          "................#....",
+          "................###..",
+          "..................##.",
+          "...................#.",
+          "...................#.",
+          "####..........#######",
+          "...#..........#......",
+          "...#.........##......",
+          "...a.......###.......",
+          "..#a#.....##.........",
+          "..#.##....#..........",
+          ".....a#a###..........",
+          "......#...#..........",
+          ".....##...#..........",
           "..........#..........",
           "..........#.........."
-        ]
+        ],
+        "pathing": {
+          "points": 52,
+          "points_unrotated": 54
+        }
       },
       {
         "order": 3,
         "board": "Cheap Shot",
-        "glyph": "",
+        "glyph": "Headhunter",
         "glyph_level": "46",
         "legendary_node": "Cheap Shot",
         "attach": {
@@ -394,19 +402,19 @@
         "rotation": 0,
         "note": "You deal ×50% increased damage, doubled against Crowd Controlled enemies.",
         "allocated": [
-          "..........#..........",
-          "..........#..........",
-          "..........#..........",
-          "..........#..........",
-          "..........#..........",
-          "..........#..........",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
           "..........##.........",
-          "...........#.........",
-          "...........#.........",
-          "...........#.........",
-          "......##...##........",
-          ".......#..##.........",
-          ".......#..#..........",
+          "...........a.........",
+          "......##...##a.......",
+          ".......#..##a........",
+          ".......#..#.a........",
           ".......##.#..........",
           "........###..........",
           "..........#..........",
@@ -415,17 +423,21 @@
           "..........#..........",
           "..........#..........",
           "..........#.........."
-        ]
+        ],
+        "pathing": {
+          "points": 26,
+          "points_unrotated": 26
+        }
       },
       {
         "order": 4,
         "board": "Tricks of the Trade",
-        "glyph": "",
+        "glyph": "Exploit",
         "glyph_level": "46",
         "legendary_node": "Tricks of the Trade",
         "attach": {
-          "to": 3,
-          "dir": "N"
+          "to": 2,
+          "dir": "W"
         },
         "rotation": 0,
         "note": "Enemies damaged by your Marksman, Cutthroat, Mobility, or Trap Skills take ×20% increased damage each while in combat.",
@@ -438,61 +450,72 @@
           "............#........",
           "........#####........",
           "........#...#........",
-          "........#...#........",
           "........##..#........",
-          "............#........",
-          "............#........",
+          ".........#..#a.......",
+          "............#.a.#####",
+          "..........a.#aa##....",
           ".........####........",
-          "...........#.........",
-          "...........#.........",
-          "...........#.........",
-          "..........##.........",
-          "..........#..........",
-          "..........#..........",
-          "..........#..........",
-          "..........#.........."
-        ]
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          "....................."
+        ],
+        "pathing": {
+          "points": 37,
+          "points_unrotated": 37
+        }
       },
       {
         "order": 5,
-        "board": "Eldritch Bounty",
-        "glyph": "",
+        "board": "Danse Macabre",
+        "glyph": "Assassin",
         "glyph_level": "46",
-        "legendary_node": "Eldritch Bounty",
+        "legendary_node": "Danse Macabre",
         "attach": {
           "to": 4,
           "dir": "N"
         },
-        "rotation": 0,
-        "note": "You gain ×25% Resistance to All Elements. You gain ×60% increased Poison, Shadow, and Cold damage.",
+        "rotation": 180,
+        "note": "Casting a Mobility or Subterfuge Skill increases your damage by ×60% for 10 seconds. Replaces Eldritch Bounty: the build casts Dash (an Agility skill with the Mobility tag) every few seconds, so the ×60% is up nearly all the time; with no Imbuement on the bar, Eldritch Bounty's ×60% Poison, Shadow and Cold did nothing.",
         "allocated": [
+          "..........#..........",
+          "..........####.......",
+          ".............#.......",
+          ".............#.......",
+          ".............#.......",
+          ".......##aa.##.......",
+          "........a.###........",
+          "............#a.......",
+          "............a........",
+          "............#........",
+          "..........###........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
           ".....................",
           ".....................",
-          "...............#.....",
-          "...............#.....",
-          "...............#.....",
-          "...............####..",
-          "...............#.....",
-          "...............#.....",
-          "...............#.....",
-          "...............#.....",
-          "..............##.....",
-          "..............#......",
-          "..............#......",
-          "..............#......",
-          ".............##......",
-          "....##.......#.......",
-          "....#........#.......",
-          "....#.......##.......",
-          "....#####..##........",
-          "........####.........",
-          "..........#.........."
-        ]
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          "....................."
+        ],
+        "pathing": {
+          "points": 27,
+          "points_unrotated": 30
+        }
       }
     ],
     "glyph_priority": [
       "{g:Headhunter} first (bossing value +15%)",
-      "Then Dexterity / Crit Damage glyphs on the remaining sockets; the engine scores only Headhunter (server-side glyph values use defaults)."
+      "{g:Exploit} next: it makes enemies Vulnerable on hit, and Vulnerable Damage is this build's top stat",
+      "{g:Chip} for the Physical damage, then {g:Fluidity} (Dash is an Agility skill)",
+      "{g:Assassin} last (Elites, Cutthroat and Marksman skills)",
+      "Each glyph's bonus needs its attribute on allocated nodes in radius (40 Dexterity for Headhunter, Chip and Fluidity; 25 Strength for Exploit and Assassin); the computed route takes those nodes."
     ],
     "node_notes": "Routes are computed by the autopather; grab Dexterity rares inside each glyph radius."
   },
@@ -1366,7 +1389,7 @@
         "items": [
           {
             "name": "Skill and Paragon points",
-            "detail": "Spend the extra Paragon points to reach Eldritch Bounty earlier for its resistances."
+            "detail": "Spend the extra Paragon points to reach Danse Macabre and its glyph socket earlier."
           }
         ]
       }
@@ -1381,7 +1404,7 @@
         "Swap {u:Eaglehorn} for {u:Bands of Ichorous Rose} (Poison Trap ×90%, free Infiltrator variant)",
         "Swap {l:High Velocity Aspect} for {l:Infiltrator's Aspect} (−50% Poison Trap cooldown)",
         "Add {l:Trickster's Aspect} (Trap ×60%)",
-        "Swap {g:Leyrana's Instinct} for {g:Deadly Ambush} and {g:Danse Macabre}",
+        "Swap {g:Leyrana's Instinct} for {g:Deadly Ambush}",
         "Optional, not modelled: {u:Etna's Lost Dagger} only if the bar adds Poison + Shadow damage (two Imbuements on a Basic skill)"
       ]
     },
@@ -1399,7 +1422,7 @@
       "purpose": "Endgame Push",
       "swaps": [
         "Swap {s:Dark Shroud} for {s:Shadow Imbuement} (Vulnerable upgrade)",
-        "Penetrating Shot becomes Shadow damage, so {g:Eldritch Bounty}'s ×60% and Stone of Jordan's element bonus start counting",
+        "Penetrating Shot becomes Shadow damage, so swap {g:Danse Macabre} for {g:Eldritch Bounty} (its ×60% and Stone of Jordan's element bonus start counting)",
         "Not modelled by the engine: test on a low Pit tier against the base bar"
       ]
     }
@@ -1542,7 +1565,7 @@
       "text": "You deal ×60% increased Critical Strike Damage and Damage Over Time to enemies affected by your Trap Skills."
     },
     "Danse Macabre": {
-      "kind": "Variant pick",
+      "kind": "Paragon · Legendary Node",
       "text": "Casting a Mobility or Subterfuge Skill increases your damage by ×60% for 10 seconds."
     },
     "Scoundrel's Leathers": {
@@ -1589,6 +1612,22 @@
     "Fist of the Iron Rose": {
       "kind": "Unique",
       "text": "Damaging a Close enemy with Marksman or Cutthroat Skills each grant a +15% Attack Speed bonus for 8 seconds.  While both Attack Speed bonuses are active, you deal ×60% increased damage to Close enemies."
+    },
+    "Exploit": {
+      "kind": "Glyph",
+      "text": "When an enemy is damaged by you, they become Vulnerable for # seconds. This cannot happen more than once every 5 seconds per enemy. Bonus needs 25 Strength on allocated nodes in its radius."
+    },
+    "Chip": {
+      "kind": "Glyph",
+      "text": "Physical damage increases the damage an enemy takes from you by ×#%, up to ×#%, for 15 seconds. Bonus needs 40 Dexterity on allocated nodes in its radius."
+    },
+    "Fluidity": {
+      "kind": "Glyph",
+      "text": "When you cast an Agility Skill, you deal ×#% increased damage and gain ×#% increased Energy Regeneration for 6 seconds. Bonus needs 40 Dexterity on allocated nodes in its radius."
+    },
+    "Assassin": {
+      "kind": "Glyph",
+      "text": "You deal ×#% increased damage to Elites with Cutthroat and Marksman Skills. Bonus needs 25 Strength on allocated nodes in its radius."
     }
   },
   "sources": [
@@ -1631,6 +1670,7 @@
     "Aspect slots follow the game's own per-aspect slot rules (Affix arAllowedItemLabels). Accelerating Aspect was swapped for Cheat's Aspect because no free slot could take another Offensive aspect.",
     "Stone of Jordan and Scoundrel's Leathers show '#' in their tooltips; their values are engine defaults. Fists of Fate is credited at its average roll, but its variance is large.",
     "No Maxroll or Mobalytics content was used to build this guide (AI theorycraft mode).",
-    "Paragon routes are computed (shortest connection to each legendary node, glyph socket and the rare nodes in glyph range), not copied from a creator's planner. Board layouts are Blizzard game data via d4data."
+    "Paragon review (2026-12-04): Danse Macabre replaces the engine's Eldritch Bounty pick, and glyphs were added to the four empty sockets by hand; the engine scores glyph powers at server-side defaults, so it only ever picked Headhunter. Tier grades were not re-scored for this swap.",
+    "Paragon routes are computed, not copied from a creator's planner: the fewest points that reach every Legendary node, glyph socket, the Rare nodes in glyph radius (4) and the glyph's attribute requirement, with each board's rotation, attach gate and glyph socket chosen for the cheapest total. Board layouts are Blizzard game data via d4data. Points count both gates of every board connection."
   ]
 }

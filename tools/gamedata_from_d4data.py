@@ -669,6 +669,31 @@ def class_index(d4, code):
     return common.index(True) if sum(common) == 1 else None
 
 
+GLYPH_NODE_RARITY = {1: "normal", 2: "magic", 3: "rare"}
+
+
+def glyph_rules(d4, g):
+    """What the Paragon route needs from a glyph: the attribute its extra bonus asks for inside
+    its radius (ParagonThreshold Glyph_<Attr>_<Main|Side>: 40 or 25 points of that attribute on
+    allocated nodes in range) and which node rarity it boosts in range (eAffectedNodeRarity)."""
+    req, boosts = None, None
+    for a in g.get("arAffixes") or []:
+        gaf = d4.json("ParagonGlyphAffix", a["name"], "gaf") or {}
+        if gaf.get("eAffectedNodeRarity") in GLYPH_NODE_RARITY:
+            boosts = GLYPH_NODE_RARITY[gaf["eAffectedNodeRarity"]]
+        for t in gaf.get("arThresholdSelector") or []:
+            th = d4.json("ParagonThreshold", t["name"], "pth") or {}
+            for e in th.get("ptThresholds") or []:
+                attr = (e.get("tThresholdAttribute") or {}).get("__eAttribute_name__", "").split("_")[0]
+                try:
+                    need = int(float((e.get("tThresholdValueFormula") or {}).get("value")))
+                except (TypeError, ValueError):
+                    continue
+                if attr:
+                    req = {"attribute": attr, "amount": need}
+    return {"requires": req, "boosts_nodes": boosts}
+
+
 def glyphs_for(d4, code, skill_names, vocab):
     cidx = class_index(d4, code)
     out = []
@@ -682,6 +707,7 @@ def glyphs_for(d4, code, skill_names, vocab):
         if not name:
             continue
         texts, effects, legendary = [], [], None
+        rules = glyph_rules(d4, g)
         for a in g.get("arAffixes") or []:
             an = a["name"]
             gaf = d4.json("ParagonGlyphAffix", an, "gaf") or {}
@@ -700,7 +726,7 @@ def glyphs_for(d4, code, skill_names, vocab):
                 legendary = {"start": gaf.get("flStartingBonusScalar"), "per_level": gaf.get("flAddedBonusScalarPerLevel"),
                              "note": "Legendary glyph bonus: x damage, scales with glyph level"}
         out.append({"id": stem, "name": name, "text": "\n".join(texts), "effects": effects,
-                    "legendary_bonus": legendary})
+                    "legendary_bonus": legendary, **rules})
     # duplicates (several Rare_NNN share a name) collapse to one
     uniq = {}
     for gl in out:

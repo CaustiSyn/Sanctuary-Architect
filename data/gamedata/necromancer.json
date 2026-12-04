@@ -7972,7 +7972,12 @@
      "text": "You gain ×5% increased damage and +0% increased Potion Healing for each missing Healing Potion, up to ×20% each."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Willpower",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_014_Dexterity_Side",
@@ -7994,7 +7999,12 @@
      "text": "You gain 0% Damage Reduction against Close enemies."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_020_Intelligence_Main",
@@ -8016,7 +8026,12 @@
      "text": "You deal ×0% increased damage to Crowd Controlled enemies."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_033_Willpower_Side_Necro",
@@ -8042,7 +8057,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Willpower",
+    "amount": 25
+   },
+   "boosts_nodes": "rare"
   },
   {
    "id": "Rare_034_Willpower_Side",
@@ -8066,7 +8086,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Willpower",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_035_Willpower_Side_Necro",
@@ -8092,7 +8117,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Willpower",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_038_Intelligence_Main",
@@ -8130,7 +8160,12 @@
      "text": "You deal ×0% increased Physical damage and you gain +1% Movement Speed for each active Minion."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 40
+   },
+   "boosts_nodes": "magic"
   },
   {
    "id": "Rare_046_Dexterity_Side",
@@ -8152,7 +8187,12 @@
      "text": "You deal ×0% increased Non-Physical damage."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 25
+   },
+   "boosts_nodes": "rare"
   },
   {
    "id": "Rare_060_Dexterity_Side",
@@ -8176,7 +8216,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_062_Dexterity_Side",
@@ -8200,7 +8245,12 @@
      "text": "You deal ×0% increased damage, up to ×0%, for every Close Corpse."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 25
+   },
+   "boosts_nodes": "rare"
   },
   {
    "id": "Rare_066_Dexterity_Side",
@@ -8222,7 +8272,12 @@
      "text": "Critical Strikes deal ×0% increased damage to enemies that are not Healthy."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_069_Intelligence_Main",
@@ -8249,7 +8304,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 40
+   },
+   "boosts_nodes": "magic"
   },
   {
    "id": "Rare_070_Intelligence_Main",
@@ -8289,7 +8349,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 40
+   },
+   "boosts_nodes": "magic"
   },
   {
    "id": "Rare_071_Intelligence_Main",
@@ -8315,7 +8380,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_072_Intelligence_Main",
@@ -8339,7 +8409,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_073_Intelligence_Main",
@@ -8365,7 +8440,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 40
+   },
+   "boosts_nodes": "magic"
   },
   {
    "id": "Rare_074_Willpower_Side",
@@ -8391,7 +8471,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Willpower",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_075_Willpower_Side",
@@ -8415,7 +8500,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_078_Willpower_Side",
@@ -8438,7 +8528,12 @@
      "text": "Whenever you deal Shadow or Cold damage to an enemy, that enemy deals 0% reduced damage, up to 0%, for 5 seconds."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_079_Dexterity_Side",
@@ -8460,7 +8555,12 @@
      "text": "Dealing damage to a Vulnerable enemy increases your damage by ×0% for 6 seconds, up to ×0%."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_088_Intelligence_Main",
@@ -8482,7 +8582,12 @@
      "text": "Consuming a Corpse grants 0% Damage Reduction for 8 seconds"
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_089_Willpower_Side",
@@ -8504,7 +8609,12 @@
      "text": "While standing in your Desecrated Ground, you deal ×0% increased Shadow damage."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Willpower",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_Int_Generic",
@@ -8526,7 +8636,12 @@
      "text": "You deal ×18% increased damage to Elites."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 40
+   },
+   "boosts_nodes": "normal"
   }
  ]
 }

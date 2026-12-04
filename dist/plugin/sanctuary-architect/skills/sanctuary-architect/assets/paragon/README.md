@@ -25,4 +25,6 @@ data. They are credited, and they are excluded from the Sanctuary Architect lice
 
 **Routes.** `tools/paragon_autopath.py guides/<class>/<slug>.json` fills a guide's
 `allocated` masks with a computed route (legendary node, glyph socket, rare nodes in glyph
-range, gates to child boards). Hand-edit the masks when a creator's exact path is known.
+range, gates to child boards) and sets each attached board's `rotation` to the one of 0/90/180/270
+that needs the fewest points (`--all` does every guide, `--keep-rotation` keeps the guide's
+rotations). Hand-edit the masks when a creator's exact path is known.

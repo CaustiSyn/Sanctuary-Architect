@@ -3,7 +3,10 @@
 One file per class (`sorcerer.json`, ...) plus `generic.json` (aspects and uniques every class
 can use). Each holds skills (damage coefficient, cooldown, cost, tags, skill-tree modifiers
 with their group and level), aspects, uniques, temper families and glyphs, with tooltips
-rendered at max legendary rank / top unique roll and parsed into `effects`.
+rendered at max legendary rank / top unique roll and parsed into `effects`. Each glyph also
+carries `requires` (the attribute its bonus needs on allocated Paragon nodes in its radius, from
+ParagonThreshold `Glyph_<Attr>_<Main|Side>`: 40 or 25) and `boosts_nodes` (normal / magic / rare,
+the node rarity it magnifies in radius, or null), used by `tools/paragon_autopath.py`.
 
 **Source.** Generated from the Diablo IV game files as parsed by the community project
 [DiabloTools/d4data](https://github.com/DiabloTools/d4data):

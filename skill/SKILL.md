@@ -143,10 +143,12 @@ Guidance that makes the output feel like a real guide:
 - **Skill ranks.** Give every allocation row a `points` rank target ("15", "max", "1+"). The
   skill tree spends each spare point on ranks, in allocation order, up to that target and the
   level's rank cap, so every level shows which skill gets the point.
-- **Paragon map.** For each board give `rotation`, `attach` (`{"to": <order>, "dir": "N|E|S|W"}`)
+- **Paragon map.** For each board give `attach` (`{"to": <order>, "dir": "N|E|S|W"}`; boards on
+  the Starting Board use `"N"`, one board per gate)
   (board names must match `skill/assets/paragon/<class>.json`, which holds every board from
   the game data), then run `python tools/paragon_autopath.py <guide.json>` to fill the
-  `allocated` masks with a computed route. Never invent a layout; if a board is missing,
+  `allocated` masks with a computed route and pick each board's `rotation` (the one with the
+  fewest points; the Starting Board stays at 0). Never invent a layout; if a board is missing,
   regenerate the library (see `skill/assets/paragon/README.md`).
 - **Gear.** List each slot's `affixes` in priority order (they render as "Recommended
   stats"), and mark Greater Affix targets in `greater_affixes`.
