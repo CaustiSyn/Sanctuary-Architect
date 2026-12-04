@@ -359,7 +359,7 @@
   }
   function rememberForGuide(k, v) {
     if (typeof k !== "string" || !/^sb-[^\u0000-\u001f]{1,160}$/.test(k) || String(v).length > 200) return;
-    var o = guideStore(); o[k] = String(v);
+    var o = guideStore(); delete o[k]; o[k] = String(v); /* newest last, so the trim keeps what is in use */
     var keys = Object.keys(o); if (keys.length > 400) keys.slice(0, keys.length - 400).forEach(function (x) { delete o[x]; });
     var json = JSON.stringify(o);
     try { localStorage.setItem(GS_KEY, json); } catch (e) {
