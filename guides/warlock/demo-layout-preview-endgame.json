@@ -47,7 +47,7 @@
         "order": 1,
         "board": "Starting Board",
         "glyph": "Demo Glyph A",
-        "glyph_level": "15+",
+        "glyph_level": "25+",
         "legendary_node": "—",
         "rotation": 0,
         "layout": {
@@ -131,7 +131,7 @@
         "order": 2,
         "board": "Demo Board: Ember",
         "glyph": "Demo Glyph B",
-        "glyph_level": "15+",
+        "glyph_level": "25+",
         "legendary_node": "Demo Legendary Node",
         "rotation": 0,
         "layout": {
@@ -219,7 +219,7 @@
         "order": 3,
         "board": "Demo Board: Pact",
         "glyph": "Demo Glyph C",
-        "glyph_level": "15+",
+        "glyph_level": "25+",
         "legendary_node": "Demo Legendary Node",
         "rotation": 90,
         "layout": {
@@ -307,7 +307,7 @@
         "order": 4,
         "board": "Demo Board: Ruin",
         "glyph": "Demo Glyph D",
-        "glyph_level": "15+",
+        "glyph_level": "25+",
         "legendary_node": "Demo Legendary Node",
         "rotation": 270,
         "layout": {

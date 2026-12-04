@@ -105,17 +105,21 @@ page read like a real guide.
   "paragon": {
     "summary": "Board philosophy, which stats the nodes chase.",
     "boards": [
-      {"order": 1, "board": "Starting Board", "glyph": "Control", "glyph_level": "46+",
+      {"order": 1, "board": "Starting Board", "glyph": "Control", "glyph_level": "51",   // a plain number is the level this board is routed for; text ("early") is display only
        "legendary_node": "—",
        "attach": {"to": 1, "dir": "N", "note": "optional text"},   // board 1 omits attach; dir = side of the parent it sits on (N/E/S/W)
        "rotation": 0,                                              // 0 | 90 | 180 | 270, clockwise; picked by tools/paragon_autopath.py (Starting Board: always 0)
        "pathing": {"points": 33, "points_unrotated": 37},          // written by autopath: points on this board at `rotation` and at 0
        "allocated": ["...21 strings of 21 chars..."],              // '#' (any non-space, non '.') = node taken; 'a' = taken for the glyph's attribute requirement; same grid as the layout
+       "glyph_plan_level": 51,                                     // written by autopath: the glyph level `allocated` is routed for
+       "allocated_by_radius": {"3": ["..."], "4": ["..."], "5": ["..."]}, // written by autopath: the route at each glyph radius, same rotation and gates
+       // pathing also gets "points_by_radius": {"3": n, "4": n, "5": n}
        "layout": {"cells": ["..."], "legend": {}},                 // optional: only if the board is not in assets/paragon/<class>.json
        "note": "..."}
     ],
+    "glyph_level": 50,                                            // optional: glyph level for boards whose glyph_level is not a number (default 15 Leveling, 50 others)
     "follows": "slug-of-endgame-guide",                           // optional, Leveling guides: copy that guide's layout, rotations and glyphs; routes are its routes cut back
-    "glyph_priority": ["{g:Control} to 46 first for the radius bonus", "..."],
+    "glyph_priority": ["{g:Control} to 25 first for radius 4, then 50 for radius 5", "..."],
     "node_notes": "Pathing tips, which rares to grab, stat thresholds."
   },
 
@@ -339,7 +343,7 @@ through the gates at the middle of each edge: a board on its parent's `dir` side
 through its own opposite edge. The Starting Board is never rotated and only has a top gate, so
 boards attached to it use `"dir": "N"`. Each gate holds one board, and the gate a board came in
 through is taken. `tools/paragon_autopath.py` finds the fewest points that reach every key node:
-the glyph socket, the Legendary node, the Rares within glyph radius 4 of the socket (Manhattan
+the glyph socket, the Legendary node, the Rares within the glyph's radius of the socket (Manhattan
 distance), and enough of the glyph's attribute on taken nodes inside that radius to switch the
 glyph on (game data `glyphs[].requires`: 40 for "Main" glyphs, 25 for "Side" glyphs; normal
 nodes give 5, Magic attribute nodes 7, "+10 <Attr>" Rares 10). It solves each board exactly
@@ -350,6 +354,18 @@ keep the creator's placement unless `--swap-glyphs`). Ties keep the written layo
 endgame guide's layout and cuts the endgame routes back, so nothing is refunded at the hand-off.
 The slider spends glyph, Legendary, Rares and then the `a` (attribute requirement) nodes of a
 board before moving on.
+
+**Glyph levels and radius (game data, `data/gamedata/paragon_rules.json`).** The radius grows
+with the glyph's level: 3 from level 1, 4 from level 25, 5 from level 50 (globals
+`arGlyphRadiusLevels`); a glyph tops out at 50 as a Rare, turns Legendary at 51 and caps at 150.
+Each board is routed at its glyph's planned level (`glyph_level` when it is a number, else
+`paragon.glyph_level`, else 15 on Leveling guides and 50 on the rest) and re-routed at every
+other radius with the same rotation and gates (`allocated_by_radius`). The page has a level box
+per glyph (saved per guide); it swaps in that radius's route, shades the radius on the map,
+rings the nodes that feed the glyph's bonus and shows whether its attribute threshold is met.
+The Paragon level slider goes to 300 (the level cap, plus up to 100 bonus points): points past
+the planned route go to the best-value nodes, nodes that feed a glyph in its radius first, then
+Rares, then Magic nodes, then the rest, nearest first.
 The guide shows the rotation as a ↻ badge on the map, the board chips and the Board Order list.
 
 Layouts for every class come from the game data (`tools/paragon_from_d4data.py`, see

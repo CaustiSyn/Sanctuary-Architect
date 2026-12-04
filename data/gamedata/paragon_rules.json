@@ -1,0 +1,2768 @@
+{
+ "_note": "Glyph radius by glyph level, glyph level caps and per-level bonus scaling. Game data (c) Blizzard Entertainment via DiabloTools/d4data, excluded from this project's licence. Regenerate with tools/paragon_rules_from_d4data.py.",
+ "build": "3.3.0.74415",
+ "radius_levels": [
+  {
+   "level": 1,
+   "radius": 3
+  },
+  {
+   "level": 25,
+   "radius": 4
+  },
+  {
+   "level": 50,
+   "radius": 5
+  }
+ ],
+ "radius_source": "globals.glo.json arGlyphRadiusLevels [0, 0, 0, 25, 50] (index i = radius i+1, value = glyph level needed)",
+ "max_level": 150,
+ "max_level_by_rarity": {
+  "magic": 0,
+  "rare": 50,
+  "legendary": 150
+ },
+ "legendary_from": 51,
+ "paragon_level_cap": 300,
+ "paragon_level_cap_source": "Not in the game files we read: Blizzard patch 2.0 notes (Vessel of Hatred, Oct 2024) set the Paragon level cap to 300, 1 point per level (globals nParagonPointsEarnedPerLevel = 1); no later patch notes change it.",
+ "scaling_note": "Each glyph affix's value is its power budget x (start + per_level x (glyph level - 1)); the guide pages show it relative to level 1 (legendary bonus: relative to its first level).",
+ "glyphs": {
+  "Rare_001_Intelligence_Main": {
+   "main": {
+    "affix": "DamageBonus_Intelligence_Generic",
+    "start": 1.5,
+    "per_level": 0.1125
+   },
+   "threshold": {
+    "affix": "Power_001_Intelligence_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_002_Intelligence_Main": {
+   "main": {
+    "affix": "Nodes_BonusToMagic",
+    "start": 300,
+    "per_level": 30
+   },
+   "threshold": {
+    "affix": "Power_002_Intelligence_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_003_Intelligence_Main": {
+   "main": {
+    "affix": "Nodes_BonusToRare",
+    "start": 250,
+    "per_level": 25
+   },
+   "threshold": {
+    "affix": "Power_003_Intelligence_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentbyDamageType_NonPhysical_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_004_Intelligence_Main": {
+   "main": {
+    "affix": "MasteryDamage_Intelligence_Main",
+    "start": 2.3,
+    "per_level": 0.1695
+   },
+   "threshold": {
+    "affix": "Power_004_Intelligence_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentBySkillTag_Mastery_Legendary",
+    "start": 0.02825,
+    "per_level": 0.00115
+   }
+  },
+  "Rare_005_Intelligence_Main": {
+   "main": {
+    "affix": "ConjurationDamage_Intelligence_Main",
+    "start": 2.3,
+    "per_level": 0.1695
+   },
+   "threshold": {
+    "affix": "Power_005_Intelligence_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentBySkillTag_Conjuration_Legendary",
+    "start": 0.02825,
+    "per_level": 0.00115
+   }
+  },
+  "Rare_006_Intelligence_Main": {
+   "main": {
+    "affix": "CracklingEnergyDamage_Intelligence_Main",
+    "start": 2,
+    "per_level": 0.15
+   },
+   "threshold": {
+    "affix": "Power_006_Intelligence_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentbyDamageType_Lightning_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_007_Willpower_Side": {
+   "main": {
+    "affix": "BurningDamage_Willpower_Side",
+    "start": 1,
+    "per_level": 0.075
+   },
+   "threshold": {
+    "affix": "Power_007_Willpower_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_008_Willpower_Side": {
+   "main": {
+    "affix": "Nodes_BonusToRare",
+    "start": 250,
+    "per_level": 25
+   },
+   "threshold": {
+    "affix": "Power_008_Willpower_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentbyDamageType_Fire_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_009_Willpower_Side": {
+   "main": {
+    "affix": "DamageToChilled_Willpower_Side",
+    "start": 1.5,
+    "per_level": 0.1125
+   },
+   "threshold": {
+    "affix": "Power_009_Willpower_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentbyDamageType_Cold_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_010_Dexterity_Main": {
+   "main": {
+    "affix": "Nodes_BonusToRare",
+    "start": 250,
+    "per_level": 25
+   },
+   "threshold": {
+    "affix": "Power_010_Dexterity_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_011_Intelligence_Side": {
+   "main": {
+    "affix": "DamageWhileHealthy_Intelligence_Side",
+    "start": 1.325,
+    "per_level": 0.068906
+   },
+   "threshold": {
+    "affix": "Power_011_Intelligence_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentWhileHealthy_Legendary",
+    "start": 0.00825,
+    "per_level": 0.00115
+   }
+  },
+  "Rare_011_Willpower_Side": {
+   "main": {
+    "affix": "DamageWhileHealthy_Willpower_Side",
+    "start": 1.325,
+    "per_level": 0.068906
+   },
+   "threshold": {
+    "affix": "Power_011_Willpower_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentWhileHealthy_Legendary",
+    "start": 0.00825,
+    "per_level": 0.00115
+   }
+  },
+  "Rare_012_Intelligence_Side": {
+   "main": {
+    "affix": "Nodes_BonusToRare",
+    "start": 250,
+    "per_level": 25
+   },
+   "threshold": {
+    "affix": "Power_012_Intelligence_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_012_Willpower_Side": {
+   "main": {
+    "affix": "Nodes_BonusToRare",
+    "start": 250,
+    "per_level": 25
+   },
+   "threshold": {
+    "affix": "Power_012_Willpower_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_013_Dexterity_Side": {
+   "main": {
+    "affix": "Nodes_BonusToRare",
+    "start": 250,
+    "per_level": 25
+   },
+   "threshold": {
+    "affix": "Power_013_Dexterity_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_014_Dexterity_Side": {
+   "main": {
+    "affix": "DamageToNear_Dexterity_Side",
+    "start": 1,
+    "per_level": 0.075
+   },
+   "threshold": {
+    "affix": "Power_014_Dexterity_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentToVulnerableLegendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_014_Strength_Main": {
+   "main": {
+    "affix": "DamageToNear_Strength_Main",
+    "start": 1,
+    "per_level": 0.075
+   },
+   "threshold": {
+    "affix": "Power_014_Strength_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgToClose_Legendary",
+    "start": 0.00825,
+    "per_level": 0.00115
+   }
+  },
+  "Rare_014_Strength_Side": {
+   "main": {
+    "affix": "DamageToNear_Strength_Side",
+    "start": 1,
+    "per_level": 0.075
+   },
+   "threshold": {
+    "affix": "Power_014_Strength_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgToClose_Legendary",
+    "start": 0.00825,
+    "per_level": 0.00115
+   }
+  },
+  "Rare_015_Dexterity_Side": {
+   "main": {
+    "affix": "DamageToBurning_Dexterity_Side",
+    "start": 1,
+    "per_level": 0.075
+   },
+   "threshold": {
+    "affix": "Power_015_Dexterity_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_016_Dexterity_Side": {
+   "main": {
+    "affix": "DamageToVulnerable_Dexterity_Side",
+    "start": 1,
+    "per_level": 0.05625
+   },
+   "threshold": {
+    "affix": "Power_016_Dexterity_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentToVulnerableLegendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_016_Intelligence_Side": {
+   "main": {
+    "affix": "DamageToVulnerable_Intelligence_Side",
+    "start": 1,
+    "per_level": 0.05625
+   },
+   "threshold": {
+    "affix": "Power_016_Intelligence_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentToVulnerableLegendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_016_Strength_Side": {
+   "main": {
+    "affix": "DamageToVulnerable_Strength_Side",
+    "start": 1,
+    "per_level": 0.05625
+   },
+   "threshold": {
+    "affix": "Power_016_Strength_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentToVulnerableLegendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_017_Dexterity_Side": {
+   "main": {
+    "affix": "Nodes_BonusToRare",
+    "start": 250,
+    "per_level": 25
+   },
+   "threshold": {
+    "affix": "Power_017_Dexterity_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentToCC_All_Legendary",
+    "start": 0.02825,
+    "per_level": 0.00115
+   }
+  },
+  "Rare_018_Dexterity_Side": {
+   "main": {
+    "affix": "Nodes_BonusToRare",
+    "start": 250,
+    "per_level": 25
+   },
+   "threshold": {
+    "affix": "Power_018_Dexterity_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentbyDamageType_Lightning_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_019_Dexterity_Side": {
+   "main": {
+    "affix": "MajorDestructionCritDamage_Dexterity_Side",
+    "start": 2,
+    "per_level": 0.15
+   },
+   "threshold": {
+    "affix": "Power_019_Dexterity_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultCritDmgPercent_Legendary",
+    "start": 0.02825,
+    "per_level": 0.00115
+   }
+  },
+  "Rare_020_Dexterity_Side": {
+   "main": {
+    "affix": "DamageToCCed_Dexterity_Side",
+    "start": 1.5,
+    "per_level": 0.1125
+   },
+   "threshold": {
+    "affix": "Power_020_Dexterity_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentToCC_All_Legendary",
+    "start": 0.02825,
+    "per_level": 0.00115
+   }
+  },
+  "Rare_020_Intelligence_Main": {
+   "main": {
+    "affix": "DamageToCCed_Intelligence_Main",
+    "start": 1.5,
+    "per_level": 0.1125
+   },
+   "threshold": {
+    "affix": "Power_020_Intelligence_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentToCC_All_Legendary",
+    "start": 0.02825,
+    "per_level": 0.00115
+   }
+  },
+  "Rare_020_Intelligence_Side": {
+   "main": {
+    "affix": "DamageToCCed_Intelligence_Side",
+    "start": 1.5,
+    "per_level": 0.1125
+   },
+   "threshold": {
+    "affix": "Power_020_Intelligence_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentToCC_All_Legendary",
+    "start": 0.02825,
+    "per_level": 0.00115
+   }
+  },
+  "Rare_021_Strength_Main": {
+   "main": {
+    "affix": "Nodes_BonusToMagic_Lesser",
+    "start": 250,
+    "per_level": 25
+   },
+   "threshold": {
+    "affix": "Power_021_Strength_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_022_Strength_Main": {
+   "main": {
+    "affix": "Nodes_BonusToMagic_Lesser",
+    "start": 250,
+    "per_level": 25
+   },
+   "threshold": {
+    "affix": "Power_022_Strength_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgToHealthy_Legendary",
+    "start": 0.032,
+    "per_level": 0.0017
+   }
+  },
+  "Rare_023_Strength_Main": {
+   "main": {
+    "affix": "AxeDamage_Strength_Main",
+    "start": 1,
+    "per_level": 0.075
+   },
+   "threshold": {
+    "affix": "Power_023_Strength_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_024_Strength_Main": {
+   "main": {
+    "affix": "SwordDamage_Strength_Main",
+    "start": 1,
+    "per_level": 0.05625
+   },
+   "threshold": {
+    "affix": "Power_024_Strength_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_025_Strength_Main": {
+   "main": {
+    "affix": "MaceDamage_Strength_Main",
+    "start": 1,
+    "per_level": 0.05625
+   },
+   "threshold": {
+    "affix": "Power_025_Strength_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_026_Strength_Main": {
+   "main": {
+    "affix": "PolearmDamage_Strength_Main",
+    "start": 1,
+    "per_level": 0.075
+   },
+   "threshold": {
+    "affix": "Power_026_Strength_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_027_Strength_Main": {
+   "main": {
+    "affix": "BerserkDamage_Strength_Main",
+    "start": 1,
+    "per_level": 0.05625
+   },
+   "threshold": {
+    "affix": "Power_027_Strength_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgToClose_Legendary",
+    "start": 0.00825,
+    "per_level": 0.00115
+   }
+  },
+  "Rare_028_Strength_Main": {
+   "main": {
+    "affix": "Nodes_BonusToMagic_Lesser",
+    "start": 250,
+    "per_level": 25
+   },
+   "threshold": {
+    "affix": "Power_028_Strength_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_029_Dexterity_Side": {
+   "main": {
+    "affix": "DamageToBleeding_Dexterity_Side",
+    "start": 1,
+    "per_level": 0.05625
+   },
+   "threshold": {
+    "affix": "Power_029_Dexterity_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_030_Dexterity_Side": {
+   "main": {
+    "affix": "FurySkillCritDamage_Dexterity_Side",
+    "start": 1.5,
+    "per_level": 0.1125
+   },
+   "threshold": {
+    "affix": "Power_030_Dexterity_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultCritDmgPercent_Legendary",
+    "start": 0.02825,
+    "per_level": 0.00115
+   }
+  },
+  "Rare_031_Dexterity_Side": {
+   "main": {
+    "affix": "Nodes_BonusToRare",
+    "start": 250,
+    "per_level": 25
+   },
+   "threshold": {
+    "affix": "Power_031_Dexterity_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentBySkillTag_WeaponMastery_Legendary",
+    "start": 0.02825,
+    "per_level": 0.00115
+   }
+  },
+  "Rare_032_Dexterity_Side": {
+   "main": {
+    "affix": "WeaponSwapDamage_Dexterity_Side",
+    "start": 1.34,
+    "per_level": 0.17525
+   },
+   "threshold": {
+    "affix": "Power_032_Dexterity_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_033_Intelligence_Side": {
+   "main": {
+    "affix": "Nodes_BonusToRare_Lesser",
+    "start": 200,
+    "per_level": 20
+   },
+   "threshold": {
+    "affix": "Power_033_Intelligence_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_033_Willpower_Side": {
+   "main": {
+    "affix": "Nodes_BonusToRare_Lesser",
+    "start": 200,
+    "per_level": 20
+   },
+   "threshold": {
+    "affix": "Power_033_Willpower_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_033_Willpower_Side_Necro": {
+   "main": {
+    "affix": "Nodes_BonusToRare",
+    "start": 250,
+    "per_level": 25
+   },
+   "threshold": {
+    "affix": "Power_033_Willpower_Side_Necro",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_034_Intelligence_Side": {
+   "main": {
+    "affix": "DamageWhileFortified_Intelligence_Side",
+    "start": 1,
+    "per_level": 0.075
+   },
+   "threshold": {
+    "affix": "Power_034_Intelligence_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_034_Willpower_Side": {
+   "main": {
+    "affix": "DamageWhileFortified_Willpower_Side",
+    "start": 1,
+    "per_level": 0.05625
+   },
+   "threshold": {
+    "affix": "Power_034_Willpower_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_035_Intelligence_Side": {
+   "main": {
+    "affix": "Nodes_BonusToRare",
+    "start": 250,
+    "per_level": 25
+   },
+   "threshold": {
+    "affix": "Power_035_Intelligence_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_035_Willpower_Side": {
+   "main": {
+    "affix": "OverpowerDamage_Willpower_Side",
+    "start": 1,
+    "per_level": 0.005625
+   },
+   "threshold": {
+    "affix": "Power_035_Willpower_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_035_Willpower_Side_Necro": {
+   "main": {
+    "affix": "OverpowerDamage_Willpower_Side",
+    "start": 1,
+    "per_level": 0.005625
+   },
+   "threshold": {
+    "affix": "Power_035_Willpower_Side_Necro",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_036_Willpower_Side": {
+   "main": {
+    "affix": "BleedingDamage_Willpower_Side",
+    "start": 1,
+    "per_level": 0.075
+   },
+   "threshold": {
+    "affix": "Power_036_Willpower_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_037_Willpower_Side": {
+   "main": {
+    "affix": "Nodes_BonusToRare",
+    "start": 250,
+    "per_level": 25
+   },
+   "threshold": {
+    "affix": "Power_037_Willpower_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentBySkillTag_Brawling_Legendary",
+    "start": 0.0515,
+    "per_level": 0.0013
+   }
+  },
+  "Rare_038_Intelligence_Main": {
+   "main": {
+    "affix": "Nodes_BonusToMagic",
+    "start": 300,
+    "per_level": 30
+   },
+   "threshold": {
+    "affix": "Power_038_Intelligence_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentbyDamageType_Physical_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_039_Willpower_Main": {
+   "main": {
+    "affix": "Nodes_BonusToMagic",
+    "start": 300,
+    "per_level": 30
+   },
+   "threshold": {
+    "affix": "Power_039_Willpower_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentWhileShapeshifted_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_040_Willpower_Main": {
+   "main": {
+    "affix": "Nodes_BonusToMagic",
+    "start": 300,
+    "per_level": 30
+   },
+   "threshold": {
+    "affix": "Power_040_Willpower_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentBySkillTag_NatureMagic_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_041_Intelligence_Side": {
+   "main": {
+    "affix": "CompanionDamage_Intelligence_Side",
+    "start": 2.5,
+    "per_level": 0.1875
+   },
+   "threshold": {
+    "affix": "Power_041_Intelligence_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultCritDmgPercent_Legendary",
+    "start": 0.02825,
+    "per_level": 0.00115
+   }
+  },
+  "Rare_042_Willpower_Main": {
+   "main": {
+    "affix": "WerebearFormDamage_Willpower_Main",
+    "start": 1,
+    "per_level": 0.075
+   },
+   "threshold": {
+    "affix": "Power_042_Willpower_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentWhileWerebear_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_043_Willpower_Main": {
+   "main": {
+    "affix": "WerewolfFormDamage_Willpower_Main",
+    "start": 1,
+    "per_level": 0.075
+   },
+   "threshold": {
+    "affix": "Power_043_Willpower_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentWhileWerewolf_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_044_Willpower_Main": {
+   "main": {
+    "affix": "HumanFormDamage_Willpower_Main",
+    "start": 1,
+    "per_level": 0.075
+   },
+   "threshold": {
+    "affix": "Power_044_Willpower_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentBySkillTag_NatureMagic_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_045_Intelligence_Side": {
+   "main": {
+    "affix": "PoisonDamage_Intelligence_Side",
+    "start": 1,
+    "per_level": 0.075
+   },
+   "threshold": {
+    "affix": "Power_045_Intelligence_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentbyDamageType_Poison_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_045_Strength_Side": {
+   "main": {
+    "affix": "PoisonDamage_Strength_Side",
+    "start": 1,
+    "per_level": 0.075
+   },
+   "threshold": {
+    "affix": "Power_045_Strength_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentbyDamageType_Poison_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_046_Dexterity_Side": {
+   "main": {
+    "affix": "Nodes_BonusToRare",
+    "start": 250,
+    "per_level": 25
+   },
+   "threshold": {
+    "affix": "Power_046_Dexterity_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentbyDamageType_NonPhysical_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_046_Intelligence_Side": {
+   "main": {
+    "affix": "Nodes_BonusToRare",
+    "start": 250,
+    "per_level": 25
+   },
+   "threshold": {
+    "affix": "Power_046_Intelligence_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentbyDamageType_NonPhysical_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_047_Dexterity_Side": {
+   "main": {
+    "affix": "LightningDamage_Dexterity_Side",
+    "start": 1,
+    "per_level": 0.075
+   },
+   "threshold": {
+    "affix": "Power_047_Dexterity_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentbyDamageType_Lightning_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_047_Intelligence_Side": {
+   "main": {
+    "affix": "LightningDamage_Intelligence_Side",
+    "start": 1,
+    "per_level": 0.075
+   },
+   "threshold": {
+    "affix": "Power_047_Dexterity_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentbyDamageType_Lightning_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_048_Dexterity_Side": {
+   "main": {
+    "affix": "DamageToPoisoned_Dexterity_Side",
+    "start": 1,
+    "per_level": 0.075
+   },
+   "threshold": {
+    "affix": "Power_048_Dexterity_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_048_Intelligence_Side": {
+   "main": {
+    "affix": "DamageToPoisoned_Intelligence_Side",
+    "start": 1,
+    "per_level": 0.075
+   },
+   "threshold": {
+    "affix": "Power_048_Intelligence_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_049_Dexterity_Side": {
+   "main": {
+    "affix": "Nodes_BonusToRare",
+    "start": 250,
+    "per_level": 25
+   },
+   "threshold": {
+    "affix": "Power_049_Dexterity_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_049_Strength_Main": {
+   "main": {
+    "affix": "Nodes_BonusToRare",
+    "start": 250,
+    "per_level": 25
+   },
+   "threshold": {
+    "affix": "Power_049_Strength_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentWhileHealthy_Legendary",
+    "start": 0.00825,
+    "per_level": 0.00115
+   }
+  },
+  "Rare_049_Strength_Side": {
+   "main": {
+    "affix": "Nodes_BonusToRare",
+    "start": 250,
+    "per_level": 25
+   },
+   "threshold": {
+    "affix": "Power_049_Strength_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentWhileHealthy_Legendary",
+    "start": 0.00825,
+    "per_level": 0.00115
+   }
+  },
+  "Rare_050_Dexterity_Main": {
+   "main": {
+    "affix": "VigorCritDamage_Dexterity_Main",
+    "start": 2,
+    "per_level": 0.15
+   },
+   "threshold": {
+    "affix": "Power_050_Dexterity_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentToElites_Legendary",
+    "start": 0.02825,
+    "per_level": 0.00115
+   }
+  },
+  "Rare_050_Dexterity_Side": {
+   "main": {
+    "affix": "SpiritCritDamage_Dexterity_Side",
+    "start": 2,
+    "per_level": 0.15
+   },
+   "threshold": {
+    "affix": "Power_050_Dexterity_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultCritDmgPercent_Legendary",
+    "start": 0.02825,
+    "per_level": 0.00115
+   }
+  },
+  "Rare_050_Willpower_Side": {
+   "main": {
+    "affix": "SpiritCritDamage_Willpower_Side",
+    "start": 2,
+    "per_level": 0.15
+   },
+   "threshold": {
+    "affix": "Power_050_Willpower_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultCritDmgPercent_Legendary",
+    "start": 0.02825,
+    "per_level": 0.00115
+   }
+  },
+  "Rare_051_Dexterity_Side": {
+   "main": {
+    "affix": "Nodes_BonusToRare",
+    "start": 250,
+    "per_level": 25
+   },
+   "threshold": {
+    "affix": "Power_051_Dexterity_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultCritDmgPercent_Legendary",
+    "start": 0.02825,
+    "per_level": 0.00115
+   }
+  },
+  "Rare_052_Dexterity_Main": {
+   "main": {
+    "affix": "Nodes_BonusToMagic",
+    "start": 300,
+    "per_level": 30
+   },
+   "threshold": {
+    "affix": "Power_052_Dexterity_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_053_Dexterity_Main": {
+   "main": {
+    "affix": "MeleeSkillDamage_Dexterity_Main",
+    "start": 1,
+    "per_level": 0.075
+   },
+   "threshold": {
+    "affix": "Power_053_Dexterity_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgToClose_Legendary",
+    "start": 0.00825,
+    "per_level": 0.00115
+   }
+  },
+  "Rare_054_Dexterity_Main": {
+   "main": {
+    "affix": "RangedSkillDamage_Dexterity_Main",
+    "start": 1,
+    "per_level": 0.075
+   },
+   "threshold": {
+    "affix": "Power_054_Dexterity_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentBySkillTag_Marksman_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_055_Dexterity_Main": {
+   "main": {
+    "affix": "PhysicalDamage_Dexterity_Main",
+    "start": 1,
+    "per_level": 0.075
+   },
+   "threshold": {
+    "affix": "Power_055_Dexterity_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentbyDamageType_Physical_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_055_Dexterity_Side": {
+   "main": {
+    "affix": "PhysicalDamage_Dexterity_Side",
+    "start": 1,
+    "per_level": 0.075
+   },
+   "threshold": {
+    "affix": "Power_055_Dexterity_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentbyDamageType_Physical_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_055_Willpower_Side": {
+   "main": {
+    "affix": "PhysicalDamage_Willpower_Side",
+    "start": 1,
+    "per_level": 0.075
+   },
+   "threshold": {
+    "affix": "Power_055_Willpower_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentbyDamageType_Physical_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_056_Dexterity_Main": {
+   "main": {
+    "affix": "GrenadeDamage_Dexterity_Side",
+    "start": 1.3333,
+    "per_level": 0.1
+   },
+   "threshold": {
+    "affix": "Power_056_Dexterity_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentBySkillTag_Grenades_Legendary_X2",
+    "start": 0.0515,
+    "per_level": 0.0013
+   }
+  },
+  "Rare_057_Dexterity_Main": {
+   "main": {
+    "affix": "Nodes_BonusToMagic",
+    "start": 300,
+    "per_level": 30
+   },
+   "threshold": {
+    "affix": "Power_057_Dexterity_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_058_Intelligence_Side": {
+   "main": {
+    "affix": "ImbuedSkillDamage_Intelligence_Side",
+    "start": 1.5,
+    "per_level": 0.1125
+   },
+   "threshold": {
+    "affix": "Power_058_Intelligence_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentbyDamageType_NonPhysical_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_059_Dexterity_Main": {
+   "main": {
+    "affix": "Nodes_BonusToMagic",
+    "start": 300,
+    "per_level": 30
+   },
+   "threshold": {
+    "affix": "Power_059_Dexterity_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentToCC_All_Legendary",
+    "start": 0.02825,
+    "per_level": 0.00115
+   }
+  },
+  "Rare_060_Dexterity_Side": {
+   "main": {
+    "affix": "SkeletonWarriorDamage_Dexterity_Side",
+    "start": 2,
+    "per_level": 0.15
+   },
+   "threshold": {
+    "affix": "Power_060_Dexterity_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_061_Intelligence_Side": {
+   "main": {
+    "affix": "CombatCritDamage_Intelligence_Side",
+    "start": 2,
+    "per_level": 0.15
+   },
+   "threshold": {
+    "affix": "Power_061_Intelligence_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultCritDmgPercent_Legendary",
+    "start": 0.02825,
+    "per_level": 0.00115
+   }
+  },
+  "Rare_062_Dexterity_Side": {
+   "main": {
+    "affix": "Nodes_BonusToRare",
+    "start": 250,
+    "per_level": 25
+   },
+   "threshold": {
+    "affix": "Power_062_Dexterity_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgToHealthy_Legendary",
+    "start": 0.032,
+    "per_level": 0.0017
+   }
+  },
+  "Rare_063_Intelligence_Side": {
+   "main": {
+    "affix": "NonPhysicalDamage_Intelligence_Side",
+    "start": 1,
+    "per_level": 0.075
+   },
+   "threshold": {
+    "affix": "Power_063_Intelligence_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentbyDamageType_NonPhysical_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_064_Intelligence_Side": {
+   "main": {
+    "affix": "Nodes_BonusToRare",
+    "start": 250,
+    "per_level": 25
+   },
+   "threshold": {
+    "affix": "Power_064_Intelligence_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentbyDamageType_NonPhysical_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_065_Intelligence_Side": {
+   "main": {
+    "affix": "TrapDamage_Intelligence_Side",
+    "start": 1.3333,
+    "per_level": 0.1
+   },
+   "threshold": {
+    "affix": "Power_065_Intelligence_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentBySkillTag_Traps_Legendary",
+    "start": 0.0515,
+    "per_level": 0.0013
+   }
+  },
+  "Rare_066_Dexterity_Side": {
+   "main": {
+    "affix": "EssenceCritDamage_Dexterity_Side",
+    "start": 2,
+    "per_level": 0.15
+   },
+   "threshold": {
+    "affix": "Power_066_Dexterity_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultCritDmgPercent_Legendary",
+    "start": 0.02825,
+    "per_level": 0.00115
+   }
+  },
+  "Rare_067_Strength_Side": {
+   "main": {
+    "affix": "Nodes_BonusToRare",
+    "start": 250,
+    "per_level": 25
+   },
+   "threshold": {
+    "affix": "Power_067_Strength_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentToElites_Legendary",
+    "start": 0.02825,
+    "per_level": 0.00115
+   }
+  },
+  "Rare_068_Strength_Side": {
+   "main": {
+    "affix": "DamageToTrapped_Strength_Side",
+    "start": 1,
+    "per_level": 0.075
+   },
+   "threshold": {
+    "affix": "Power_068_Strength_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentBySkillTag_Traps_Legendary",
+    "start": 0.0515,
+    "per_level": 0.0013
+   }
+  },
+  "Rare_069_Intelligence_Main": {
+   "main": {
+    "affix": "Nodes_BonusToMagic",
+    "start": 300,
+    "per_level": 30
+   },
+   "threshold": {
+    "affix": "Power_069_Intelligence_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_070_Intelligence_Main": {
+   "main": {
+    "affix": "Nodes_BonusToMagic",
+    "start": 300,
+    "per_level": 30
+   },
+   "threshold": {
+    "affix": "Power_070_Intelligence_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_071_Intelligence_Main": {
+   "main": {
+    "affix": "Nodes_BonusToMinion",
+    "start": 200,
+    "per_level": 20
+   },
+   "threshold": {
+    "affix": "Power_071_Intelligence_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_072_Intelligence_Main": {
+   "main": {
+    "affix": "SkeletonMageDamage_Intelligence_Main",
+    "start": 2,
+    "per_level": 0.15
+   },
+   "threshold": {
+    "affix": "Power_072_Intelligence_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_073_Intelligence_Main": {
+   "main": {
+    "affix": "Nodes_BonusToMagic",
+    "start": 300,
+    "per_level": 30
+   },
+   "threshold": {
+    "affix": "Power_073_Intelligence_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_074_Willpower_Side": {
+   "main": {
+    "affix": "GolemDamage_Willpower_Side",
+    "start": 2,
+    "per_level": 0.15
+   },
+   "threshold": {
+    "affix": "Power_074_Willpower_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_075_Willpower_Side": {
+   "main": {
+    "affix": "ShadowDoTDamage_Intelligence_Main",
+    "start": 1,
+    "per_level": 0.075
+   },
+   "threshold": {
+    "affix": "Power_075_Intelligence_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_076_Strength_Main": {
+   "main": {
+    "affix": "Nodes_BonusToRare",
+    "start": 250,
+    "per_level": 25
+   },
+   "threshold": {
+    "affix": "Power_076_Strength_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentToVulnerableLegendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_076_Strength_Side": {
+   "main": {
+    "affix": "Nodes_BonusToRare",
+    "start": 250,
+    "per_level": 25
+   },
+   "threshold": {
+    "affix": "Power_076_Strength_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentToVulnerableLegendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_077_Willpower_Side": {
+   "main": {
+    "affix": "Nodes_BonusToRare",
+    "start": 250,
+    "per_level": 25
+   },
+   "threshold": {
+    "affix": "Power_077_Willpower_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentbyDamageType_NonPhysical_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_078_Willpower_Side": {
+   "main": {
+    "affix": "ShadowDamage_Intelligence_Main",
+    "start": 1,
+    "per_level": 0.075
+   },
+   "threshold": {
+    "affix": "Power_078_Intelligence_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentbyDamageType_ShadowCold_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_079_Dexterity_Side": {
+   "main": {
+    "affix": "DamageToVulnerable_Dexterity_Side",
+    "start": 1,
+    "per_level": 0.05625
+   },
+   "threshold": {
+    "affix": "Power_079_Dexterity_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentToVulnerableLegendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_080_Strength_Main": {
+   "main": {
+    "affix": "DamageWithDustDevils_Strength_Main",
+    "start": 10,
+    "per_level": 0.375
+   },
+   "threshold": {
+    "affix": "Power_080_Strength_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentBySkillTag_DustDevils_Legendary",
+    "start": 0.024,
+    "per_level": 0.0028
+   }
+  },
+  "Rare_081_Strength_Main": {
+   "main": {
+    "affix": "DamageWithEarthquakes_Strength_Main",
+    "start": 10,
+    "per_level": 0.375
+   },
+   "threshold": {
+    "affix": "Power_081_Strength_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentBySkillTag_Earthquake_Legendary",
+    "start": 0.024,
+    "per_level": 0.0028
+   }
+  },
+  "Rare_082_Dexterity_Main": {
+   "main": {
+    "affix": "DamageWithStunGrenades_Dexterity_Main",
+    "start": 10,
+    "per_level": 0.375
+   },
+   "threshold": {
+    "affix": "Power_082_Dexterity_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentBySkillTag_Grenades_Legendary",
+    "start": 0.024,
+    "per_level": 0.0028
+   }
+  },
+  "Rare_083_Intelligence_Side": {
+   "main": {
+    "affix": "ShadowDamage_Intelligence_Side",
+    "start": 1,
+    "per_level": 0.075
+   },
+   "threshold": {
+    "affix": "Power_083_Intelligence_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentbyDamageType_Shadow_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_084_Intelligence_Main": {
+   "main": {
+    "affix": "DamageWithIceSpikes_Intelligence_Main",
+    "start": 1.5,
+    "per_level": 0.1285
+   },
+   "threshold": {
+    "affix": "Power_084_Intelligence_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentbyDamageType_Cold_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_085_Dexterity_Side": {
+   "main": {
+    "affix": "CritDamageWithConjuration_Dexterity_Side",
+    "start": 4,
+    "per_level": 0.1875
+   },
+   "threshold": {
+    "affix": "Power_085_Dexterity_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentBySkillTag_Conjuration_Legendary",
+    "start": 0.02825,
+    "per_level": 0.00115
+   }
+  },
+  "Rare_086_Dexterity_Side": {
+   "main": {
+    "affix": "EarthCritDamage_Dexterity_Side",
+    "start": 1.5,
+    "per_level": 0.1125
+   },
+   "threshold": {
+    "affix": "Power_086_Dexterity_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentBySkillTag_Earth_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_087_Willpower_Main": {
+   "main": {
+    "affix": "DamageWithLightningSubPower_Willpower_Main",
+    "start": 10,
+    "per_level": 0.375
+   },
+   "threshold": {
+    "affix": "Power_087_Willpower_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentbyDamageType_Lightning_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_088_Intelligence_Main": {
+   "main": {
+    "affix": "DamageWithCorpse_Intelligence_Main",
+    "start": 2.5,
+    "per_level": 0.15
+   },
+   "threshold": {
+    "affix": "Power_088_Intelligence_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentWhileHealthy_Legendary",
+    "start": 0.00825,
+    "per_level": 0.00115
+   }
+  },
+  "Rare_089_Willpower_Side": {
+   "main": {
+    "affix": "DamageWithDesecratedGround_Willpower_Side",
+    "start": 10,
+    "per_level": 0.375
+   },
+   "threshold": {
+    "affix": "Power_089_Willpower_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentBySkillTag_DesecratedGround_Legendary",
+    "start": 0.0515,
+    "per_level": 0.0013
+   }
+  },
+  "Rare_090_Dexterity_Main": {
+   "main": {
+    "affix": "Nodes_BonusToMagic_Lesser",
+    "start": 250,
+    "per_level": 25
+   },
+   "threshold": {
+    "affix": "Power_090_Dexterity_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentBySkillTag_Incarnate_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_091_Strength_Side": {
+   "main": {
+    "affix": "HoneJaguarDamage_Strength_Side",
+    "start": 1,
+    "per_level": 0.075
+   },
+   "threshold": {
+    "affix": "Power_091_Strength_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultCritDmgPercent_Legendary",
+    "start": 0.02825,
+    "per_level": 0.00115
+   }
+  },
+  "Rare_092_Intelligence_Side": {
+   "main": {
+    "affix": "DamageWithSwarms_Intelligence_Main",
+    "start": 2.5,
+    "per_level": 0.15
+   },
+   "threshold": {
+    "affix": "Power_092_Intelligence_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentbyDamageType_Poison_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_093_Dexterity_Main": {
+   "main": {
+    "affix": "VigorSkillCritDamage_Dexterity_Main",
+    "start": 1.5,
+    "per_level": 0.1125
+   },
+   "threshold": {
+    "affix": "Power_093_Dexterity_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultCritDmgPercent_Legendary",
+    "start": 0.02825,
+    "per_level": 0.00115
+   }
+  },
+  "Rare_094_Intelligence_Side": {
+   "main": {
+    "affix": "CirclePotency_Intelligence_Side",
+    "start": 0.2,
+    "per_level": 0.01
+   },
+   "threshold": {
+    "affix": "Power_094_Intelligence_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_095_Dexterity_Main": {
+   "main": {
+    "affix": "SpiritFeatherPotency_Dexterity_Main",
+    "start": 1.5,
+    "per_level": 0.1125
+   },
+   "threshold": {
+    "affix": "Power_095_Dexterity_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentBySkillTag_Eagle_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_096_Strength_Side": {
+   "main": {
+    "affix": "IncarnateDmg_Strength_Side",
+    "start": 1,
+    "per_level": 0.075
+   },
+   "threshold": {
+    "affix": "Power_096_Strength_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_097_Dexterity_Main": {
+   "main": {
+    "affix": "FireDamage_Dexterity_Main",
+    "start": 1.5,
+    "per_level": 0.1125
+   },
+   "threshold": {
+    "affix": "Power_097_Dexterity_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentbyDamageType_Fire_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_098_Strength_Side": {
+   "main": {
+    "affix": "GorillaDmg_Strength_Side",
+    "start": 1,
+    "per_level": 0.075
+   },
+   "threshold": {
+    "affix": "Power_098_Strength_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgToClose_Legendary",
+    "start": 0.00825,
+    "per_level": 0.00115
+   }
+  },
+  "Rare_100_Dexterity_Main": {
+   "main": {
+    "affix": "EagleSkillDamage_Dexterity_Main",
+    "start": 1.5,
+    "per_level": 0.1125
+   },
+   "threshold": {
+    "affix": "Power_100_Dexterity_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentToVulnerableLegendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_101_Strength_Side": {
+   "main": {
+    "affix": "Nodes_BonusToMagic",
+    "start": 300,
+    "per_level": 30
+   },
+   "threshold": {
+    "affix": "Power_101_Strength_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentToVulnerableLegendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_102_Dexterity_Main": {
+   "main": {
+    "affix": "CentiSkillDamage_Dexterity_Main",
+    "start": 1.5,
+    "per_level": 0.1125
+   },
+   "threshold": {
+    "affix": "Power_102_Dexterity_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentbyDamageType_Poison_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_103_Strength_Main": {
+   "main": {
+    "affix": "DamageWithJuggernautSkills_Strength_Main",
+    "start": 1.5,
+    "per_level": 0.15
+   },
+   "threshold": {
+    "affix": "Power_103_Strength_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgToClose_Legendary",
+    "start": 0.00825,
+    "per_level": 0.00115
+   }
+  },
+  "Rare_104_Dexterity_Side": {
+   "main": {
+    "affix": "CombatCritDamage_Dexterity_Side",
+    "start": 1.5,
+    "per_level": 0.15
+   },
+   "threshold": {
+    "affix": "Power_104_Dexterity_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultCritDmgPercent_Legendary",
+    "start": 0.02825,
+    "per_level": 0.00115
+   }
+  },
+  "Rare_105_Strength_Main": {
+   "main": {
+    "affix": "DamageWithJudgement_Strength_Main",
+    "start": 1.5,
+    "per_level": 0.15
+   },
+   "threshold": {
+    "affix": "Power_105_Strength_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_106_Strength_Main": {
+   "main": {
+    "affix": "Nodes_BonusToRare_Lesser",
+    "start": 200,
+    "per_level": 20
+   },
+   "threshold": {
+    "affix": "Power_106_Strength_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_106_Willpower_Side": {
+   "main": {
+    "affix": "DamageWithArbiterSkills_Willpower_Side",
+    "start": 1.5,
+    "per_level": 0.1285
+   },
+   "threshold": {
+    "affix": "Power_106_Willpower_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgToClose_Legendary",
+    "start": 0.00825,
+    "per_level": 0.00115
+   }
+  },
+  "Rare_107_Strength_Main": {
+   "main": {
+    "affix": "Nodes_BonusToMagic",
+    "start": 300,
+    "per_level": 30
+   },
+   "threshold": {
+    "affix": "Power_107_Strength_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_108_Intelligence_Side": {
+   "main": {
+    "affix": "DamageWithJudicatorSkills_Intelligence_Side",
+    "start": 1.5,
+    "per_level": 0.1285
+   },
+   "threshold": {
+    "affix": "Power_108_Intelligence_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentbyDamageType_Holy_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_109_Dexterity_Side": {
+   "main": {
+    "affix": "DamageWithZealotSkills_Dexterity_Side",
+    "start": 1.5,
+    "per_level": 0.1285
+   },
+   "threshold": {
+    "affix": "Power_109_Dexterity_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_110_Strength_Main": {
+   "main": {
+    "affix": "DamageWithDiscipleSkills_Strength_Main",
+    "start": 1.5,
+    "per_level": 0.1285
+   },
+   "threshold": {
+    "affix": "Power_110_Strength_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentToVulnerableLegendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_111_Willpower_Main": {
+   "main": {
+    "affix": "DamageToBleeding_Willpower_Main",
+    "start": 1,
+    "per_level": 0.05625
+   },
+   "threshold": {
+    "affix": "Power_111_Willpower_Main",
+    "start": 2.5,
+    "per_level": 0.1875
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_112_Willpower_Main": {
+   "main": {
+    "affix": "Nodes_BonusToNormal",
+    "start": 200,
+    "per_level": 8.085
+   },
+   "threshold": {
+    "affix": "Power_112_Willpower_Main",
+    "start": 2.5,
+    "per_level": 0.1875
+   },
+   "legendary": {
+    "affix": "MultDmgPercentBySkillTag_Demonology_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_113_Willpower_Main": {
+   "main": {
+    "affix": "Nodes_BonusToRare",
+    "start": 250,
+    "per_level": 25
+   },
+   "threshold": {
+    "affix": "Power_113_Willpower_Main",
+    "start": 2.5,
+    "per_level": 0.1875
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_114_Intelligence_Side": {
+   "main": {
+    "affix": "OccultDamage_Intelligence_Side",
+    "start": 1,
+    "per_level": 0.075
+   },
+   "threshold": {
+    "affix": "Power_114_Intelligence_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentBySkillTag_Occult_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_115_Intelligence_Side": {
+   "main": {
+    "affix": "Nodes_BonusToMagic",
+    "start": 300,
+    "per_level": 30
+   },
+   "threshold": {
+    "affix": "Power_115_Intelligence_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_116_Intelligence_Side": {
+   "main": {
+    "affix": "HellfireDamage_Intelligence_Side",
+    "start": 1,
+    "per_level": 0.075
+   },
+   "threshold": {
+    "affix": "Power_116_Intelligence_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentBySkillTag_Hellfire_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_117_Strength_Side": {
+   "main": {
+    "affix": "AbyssDamage_Strength_Side",
+    "start": 1,
+    "per_level": 0.075
+   },
+   "threshold": {
+    "affix": "Power_117_Strength_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentBySkillTag_Abyss_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_118_Willpower_Main": {
+   "main": {
+    "affix": "DemonologyDamage_Willpower_Main",
+    "start": 1,
+    "per_level": 0.05625
+   },
+   "threshold": {
+    "affix": "Power_118_Willpower_Main",
+    "start": 2.5,
+    "per_level": 0.1875
+   },
+   "legendary": {
+    "affix": "MultDmgPercentBySkillTag_Demonology_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_119_Strength_Side": {
+   "main": {
+    "affix": "WrathCritDamage_Strength_Side",
+    "start": 1,
+    "per_level": 0.075
+   },
+   "threshold": {
+    "affix": "Power_119_Strength_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultCritDmgPercent_Legendary",
+    "start": 0.02825,
+    "per_level": 0.00115
+   }
+  },
+  "Rare_120_Willpower_Main": {
+   "main": {
+    "affix": "DamageToVulnerable_Willpower_Main",
+    "start": 1,
+    "per_level": 0.05625
+   },
+   "threshold": {
+    "affix": "Power_120_Willpower_Main",
+    "start": 2.5,
+    "per_level": 0.1875
+   },
+   "legendary": {
+    "affix": "MultDmgPercentToVulnerableLegendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_121_Intelligence_Side": {
+   "main": {
+    "affix": "DamageWhileVolatile_Intelligence_Side",
+    "start": 1,
+    "per_level": 0.075
+   },
+   "threshold": {
+    "affix": "Power_121_Intelligence_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentWhileVolatile_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_122_Willpower_Main": {
+   "main": {
+    "affix": "DamageWhileDemonform_Willpower_Main",
+    "start": 1,
+    "per_level": 0.05625
+   },
+   "threshold": {
+    "affix": "Power_122_Willpower_Main",
+    "start": 2.5,
+    "per_level": 0.1875
+   },
+   "legendary": {
+    "affix": "MultDmgPercentWhileDemonform_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_123_Willpower_Main": {
+   "main": {
+    "affix": "AbyssDamage_Willpower_Main",
+    "start": 1,
+    "per_level": 0.05625
+   },
+   "threshold": {
+    "affix": "Power_123_Willpower_Main",
+    "start": 2.5,
+    "per_level": 0.1875
+   },
+   "legendary": {
+    "affix": "MultDmgPercentBySkillTag_Abyss_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_124_Willpower_Main": {
+   "main": {
+    "affix": "ArchfiendDamage_Willpower_Main",
+    "start": 1,
+    "per_level": 0.05625
+   },
+   "threshold": {
+    "affix": "Power_124_Willpower_Main",
+    "start": 2.5,
+    "per_level": 0.1875
+   },
+   "legendary": {
+    "affix": "MultDmgPercentBySkillTag_Archfiend_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_125_Willpower_Main": {
+   "main": {
+    "affix": "DamageToCCed_Willpower_Main",
+    "start": 1.5,
+    "per_level": 0.1125
+   },
+   "threshold": {
+    "affix": "Power_125_Willpower_Main",
+    "start": 2.5,
+    "per_level": 0.1875
+   },
+   "legendary": {
+    "affix": "MultDmgPercentToCC_All_Legendary",
+    "start": 0.02825,
+    "per_level": 0.00115
+   }
+  },
+  "Rare_126_Strength_Side": {
+   "main": {
+    "affix": "WrathHexDamage_Strength_Side",
+    "start": 1,
+    "per_level": 0.075
+   },
+   "threshold": {
+    "affix": "Power_126_Strength_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultCritDmgPercent_Legendary",
+    "start": 0.02825,
+    "per_level": 0.00115
+   }
+  },
+  "Rare_127_Intelligence_Side": {
+   "main": {
+    "affix": "Nodes_BonusToRare",
+    "start": 250,
+    "per_level": 25
+   },
+   "threshold": {
+    "affix": "Power_127_Intelligence_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_128_Strength_Side": {
+   "main": {
+    "affix": "DemonologyDamage_Strength_Side",
+    "start": 1,
+    "per_level": 0.075
+   },
+   "threshold": {
+    "affix": "Power_128_Strength_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentBySkillTag_Demonology_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_129_Strength_Side": {
+   "main": {
+    "affix": "DamagePerOverpowerStack_Strength_Side",
+    "start": 0.1,
+    "per_level": 0.005625
+   },
+   "threshold": {
+    "affix": "Power_129_Strength_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_130_Dexterity_Main": {
+   "main": {
+    "affix": "DamageWithArrowStorms_Dexterity_Main",
+    "start": 10,
+    "per_level": 0.375
+   },
+   "threshold": {
+    "affix": "Power_130_Dexterity_Main",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentBySkillTag_ArrowStorms_Legendary",
+    "start": 0.024,
+    "per_level": 0.0028
+   }
+  },
+  "Rare_131_Intelligence_Side": {
+   "main": {
+    "affix": "ShadeDamage_Intelligence_Side",
+    "start": 1.3333,
+    "per_level": 0.1
+   },
+   "threshold": {
+    "affix": "Power_131_Intelligence_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentBySkillTag_Shade_Legendary",
+    "start": 0.0515,
+    "per_level": 0.0013
+   }
+  },
+  "Rare_132_Strength_Side": {
+   "main": {
+    "affix": "EliteDamage_Strength_Rare_Side",
+    "start": 1.3333,
+    "per_level": 0.1
+   },
+   "threshold": {
+    "affix": "Power_132_Strength_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentToElites_Legendary",
+    "start": 0.02825,
+    "per_level": 0.00115
+   }
+  },
+  "Rare_133_Intelligence_Side": {
+   "main": {
+    "affix": "Nodes_BonusToMagic",
+    "start": 300,
+    "per_level": 30
+   },
+   "threshold": {
+    "affix": "Power_133_Intelligence_Side",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_Dex_Generic": {
+   "main": {
+    "affix": "Nodes_BonusToNormal",
+    "start": 200,
+    "per_level": 8.085
+   },
+   "threshold": {
+    "affix": "DamageElite__Dexterity",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  },
+  "Rare_Int_Generic": {
+   "main": {
+    "affix": "Nodes_BonusToNormal",
+    "start": 200,
+    "per_level": 8.085
+   },
+   "threshold": {
+    "affix": "DamageElite__Intelligence",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentToElites_Legendary",
+    "start": 0.02825,
+    "per_level": 0.00115
+   }
+  },
+  "Rare_Str_Generic": {
+   "main": {
+    "affix": "Nodes_BonusToNormal",
+    "start": 200,
+    "per_level": 8.085
+   },
+   "threshold": {
+    "affix": "DamageElite__Strength_Legendary",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentToElites_Legendary",
+    "start": 0.02825,
+    "per_level": 0.00115
+   }
+  },
+  "Rare_Will_Generic": {
+   "main": {
+    "affix": "Nodes_BonusToNormal",
+    "start": 200,
+    "per_level": 8.085
+   },
+   "threshold": {
+    "affix": "DamageElite__Willpower",
+    "start": 0,
+    "per_level": 0
+   },
+   "legendary": {
+    "affix": "MultDmgPercentAll_Legendary",
+    "start": 0.005,
+    "per_level": 0.001
+   }
+  }
+ }
+}

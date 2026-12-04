@@ -3,7 +3,12 @@
 
 What a route must reach on each board (its "key nodes"):
   * the glyph socket and every Legendary node;
-  * every Rare node within the glyph radius of the socket (RADIUS, Manhattan distance on the grid);
+  * every Rare node within the glyph radius of the socket (Manhattan distance on the grid). The radius
+    follows the glyph's level (data/gamedata/paragon_rules.json, from the game's arGlyphRadiusLevels:
+    3 from level 1, 4 from level 25, 5 from level 50). Each board is routed at its glyph's planned level
+    (plan_level: the board's numeric `glyph_level`, else `paragon.glyph_level`, else 15 for leveling
+    guides and 50 for the rest), then re-routed at every other radius with the same rotation and gates
+    (`allocated_by_radius`), so the guide page can swap routes when the reader sets a glyph's level;
   * enough of the glyph's attribute on allocated nodes inside that radius to switch the glyph's
     bonus on (game data, data/gamedata/<class>.json glyphs[].requires: 40 for "Main" glyphs, 25 for
     "Side" glyphs; normal nodes give 5, Magic attribute nodes 7, Rare nodes with "+10 <Attr>" 10);
@@ -50,7 +55,33 @@ OPP = {"N": "S", "S": "N", "E": "W", "W": "E"}
 STEP = {"N": (0, -1), "S": (0, 1), "E": (1, 0), "W": (-1, 0)}
 EMPTY = ". "
 ROTATIONS = (0, 90, 180, 270)
-RADIUS = 4  # Rare glyph radius from glyph level 15 (3 below it, 5 at the Legendary upgrade)
+RULES_PATH = ROOT / "data" / "gamedata" / "paragon_rules.json"
+PARAGON_RULES = json.loads(RULES_PATH.read_text(encoding="utf-8")) if RULES_PATH.exists() else {}
+# glyph radius by glyph level, game data (globals arGlyphRadiusLevels): 3 from level 1, 4 from 25, 5 from 50
+RADIUS_LEVELS = [(x["level"], x["radius"]) for x in PARAGON_RULES.get("radius_levels") or []] or [(1, 3), (25, 4), (50, 5)]
+RADII = sorted({r for _, r in RADIUS_LEVELS})
+MAX_GLYPH_LEVEL = PARAGON_RULES.get("max_level", 150)
+LEVELING_GLYPH_LEVEL, ENDGAME_GLYPH_LEVEL = 15, 50  # defaults when a guide names no glyph level
+RADIUS = 4  # fallback radius for single-board helpers and tests
+
+
+def radius_for(level):
+    """Glyph radius at a glyph level (game data)."""
+    r = RADIUS_LEVELS[0][1]
+    for lv, rad in RADIUS_LEVELS:
+        if int(level) >= lv:
+            r = rad
+    return r
+
+
+def plan_level(g, b):
+    """The glyph level a board is routed for: the board's numeric `glyph_level`, else the guide's
+    `paragon.glyph_level`, else 15 for leveling guides (radius 3) and 50 for the rest (radius 5)."""
+    for v in (b.get("glyph_level"), (g.get("paragon") or {}).get("glyph_level")):
+        if isinstance(v, int) or (isinstance(v, str) and v.strip().isdigit()):
+            return max(1, min(MAX_GLYPH_LEVEL, int(v)))
+    leveling = str((g.get("meta") or {}).get("purpose", "")).lower().startswith("level")
+    return LEVELING_GLYPH_LEVEL if leveling else ENDGAME_GLYPH_LEVEL
 ATTRS = ("Strength", "Dexterity", "Intelligence", "Willpower")
 NORMAL_ATTR = {"S": "Strength", "D": "Dexterity", "I": "Intelligence", "W": "Willpower"}
 ATTR_RE = re.compile(r"^\+(\d+) (Strength|Dexterity|Intelligence|Willpower)\b")
@@ -281,16 +312,37 @@ def board_library(cls):
 
 
 class Planner:
-    def __init__(self, g, radius=RADIUS):
+    def __init__(self, g, radius=None):
+        """`radius` forces one glyph radius on every board; by default each board uses the radius
+        of its glyph's planned level (plan_level)."""
         self.g = g
         cls = g["meta"]["class"].lower()
         lib, self.rules = board_library(cls), glyph_rules(cls)
         self.boards = g["paragon"]["boards"]
-        self.models, self.cache = [], {}
-        for b in self.boards:
+        self.models, self.cache, self.layouts_ = [], {}, []
+        self.levels = [plan_level(g, b) for b in self.boards]
+        self.radii = [radius or radius_for(lv) for lv in self.levels]
+        for b, r in zip(self.boards, self.radii):
             lay = b.get("layout") or lib.get(b["board"])
-            self.models.append(Board(lay["cells"], lay.get("legend") or {}, radius) if lay else None)
+            self.layouts_.append(lay)
+            self.models.append(Board(lay["cells"], lay.get("legend") or {}, r) if lay else None)
         self.orders = [b.get("order", i + 1) for i, b in enumerate(self.boards)]
+
+    def model_at(self, i, radius):
+        """Board i's model at another glyph radius (same cells)."""
+        lay = self.layouts_[i]
+        return Board(lay["cells"], lay.get("legend") or {}, radius) if lay else None
+
+    def by_radius(self, i, glyph, entry, exits, rot):
+        """Board i's route at every glyph radius, for the same rotation and gates: the guide page
+        swaps routes when the reader sets the glyph's level. {radius: (tree, missed, model)}."""
+        out, first = {}, i == 0
+        for r in RADII:
+            m = self.model_at(i, r)
+            tree, missed = m.route(None if first else unrotated_side(entry, rot),
+                                   [unrotated_side(s, rot) for s in exits], self.need(glyph), first)
+            out[r] = (tree, missed, m)
+        return out
 
     def need(self, glyph):
         return ((self.rules.get(str(glyph or "").lower()) or {}).get("requires")) or None
@@ -389,6 +441,10 @@ class Planner:
 
     def apply(self, best):
         _, lay, glyphs, per = best
+        entry = [None] + [OPP[d] for (_, d) in lay]
+        exits = [[] for _ in self.boards]
+        for i, (j, d) in enumerate(lay, start=1):
+            exits[j].append(d)
         for i, b in enumerate(self.boards):
             m = self.models[i]
             missed, pts, rot, tree, base = per[i]
@@ -400,6 +456,25 @@ class Planner:
             b["rotation"] = rot
             b["allocated"] = mask(m, tree, self.need(glyphs[i]))
             b["pathing"] = {"points": pts, "points_unrotated": base}
+            self.write_radii(i, b, entry[i], exits[i], rot, main=tree)
+
+    def write_radii(self, i, b, entry, exits, rot, trees=None, main=None):
+        """Store the route at every glyph radius (`allocated_by_radius`, `pathing.points_by_radius`)
+        and the glyph level the main `allocated` mask is planned for (`glyph_plan_level`)."""
+        m = self.models[i]
+        if not (m and m.sockets and str(b.get("glyph") or "").strip(" -\u2014")):
+            for k in ("allocated_by_radius", "glyph_plan_level"):
+                b.pop(k, None)
+            (b.get("pathing") or {}).pop("points_by_radius", None)
+            return
+        need = self.need(b.get("glyph"))
+        if trees is None:
+            trees = {r: (t, mm) for r, (t, _, mm) in self.by_radius(i, b.get("glyph"), entry, exits, rot).items()}
+        if main is not None:
+            trees[self.radii[i]] = (main, m)
+        b["glyph_plan_level"] = self.levels[i]
+        b["allocated_by_radius"] = {str(r): mask(mm, t, need) for r, (t, mm) in sorted(trees.items())}
+        b["pathing"]["points_by_radius"] = {str(r): mm.points(t) for r, (t, mm) in sorted(trees.items())}
 
 
 def mask(m, tree, need=None):
@@ -468,28 +543,39 @@ def follow(g, src, log=print):
     for i, b in enumerate(boards):
         m, s, rot = p.models[i], by_name[b["board"]], b["rotation"]
         need = p.need(b.get("glyph"))
-        keep = set(m.sockets + m.legendary + m.rares + ([m.start] if m.start else []))
-        if i:
-            keep.add(m.gates.get(unrotated_side(OPP[lay[i - 1][1]], rot)))
-        keep |= {m.gates.get(unrotated_side(d, rot)) for d in exits[i]}
-        tree = prune(m, unmask(s.get("allocated") or []), keep, need)
+        def keep_for(mm):
+            keep = set(mm.sockets + mm.legendary + mm.rares + ([mm.start] if mm.start else []))
+            if i:
+                keep.add(mm.gates.get(unrotated_side(OPP[lay[i - 1][1]], rot)))
+            return keep | {mm.gates.get(unrotated_side(d, rot)) for d in exits[i]}
+        keep = keep_for(m)
+        src_by_r = s.get("allocated_by_radius") or {}
+        trees = {}
+        for r in RADII:
+            mr = p.model_at(i, r)
+            src_mask = src_by_r.get(str(r)) or s.get("allocated") or []
+            trees[r] = (prune(mr, unmask(src_mask), keep_for(mr), need), mr)
+        tree = trees[p.radii[i]][0] if m.sockets and str(b.get("glyph") or "").strip(" -\u2014") else prune(m, unmask(s.get("allocated") or []), keep, need)
         b["allocated"] = mask(m, tree, need)
         base = p.board_cost(i, b.get("glyph"), None if not i else OPP[lay[i - 1][1]], exits[i])
         pts = m.points(tree)
         # a cut-back route is not the cheapest one for this guide alone, so no saving is claimed
         b["pathing"] = {"points": pts, "points_unrotated": max(base[4], pts)}
+        p.write_radii(i, b, None, [], rot, trees=trees, main=tree)
         summary.append((b["board"], rot, pts))
         log(f"OK   : {b['board']}: {rot}° {pts} pts (cut back from {src['meta'].get('slug')})")
     return summary
 
 
 NOTE = ("Paragon routes are computed, not copied from a creator's planner: the fewest points that reach every "
-        "Legendary node, glyph socket, the Rare nodes in glyph radius (4) and the glyph's attribute requirement, "
-        "with each board's rotation, attach gate and glyph socket chosen for the cheapest total. Board layouts "
+        "Legendary node, glyph socket, the Rare nodes in glyph radius and the glyph's attribute requirement, "
+        "with each board's rotation, attach gate and glyph socket chosen for the cheapest total. Glyph radius follows "
+        "glyph level (game data: 3, 4 from level 25, 5 from level 50); each board is routed at its glyph's planned "
+        "level and also at every other radius, and the page swaps routes when you set your glyph levels. Board layouts "
         "are Blizzard game data via d4data. Points count both gates of every board connection.")
 
 
-def autopath(g, radius=RADIUS, keep_rotation=False, log=print, keep_layout=None, keep_glyphs=None, src=None):
+def autopath(g, radius=None, keep_rotation=False, log=print, keep_layout=None, keep_glyphs=None, src=None):
     """Plan the guide in place. `keep_rotation` keeps rotations, layout and glyphs as written."""
     boards = g["paragon"]["boards"]
     if src is not None and follow(g, src, log):
@@ -510,6 +596,7 @@ def autopath(g, radius=RADIUS, keep_rotation=False, log=print, keep_layout=None,
                 base = p.board_cost(i, b.get("glyph"), entry, exits)[4]
                 b["rotation"], b["allocated"] = rot, mask(m, tree, p.need(b.get("glyph")))
                 b["pathing"] = {"points": m.points(tree), "points_unrotated": base}
+                p.write_radii(i, b, entry, exits, rot, main=tree)
                 log(f"OK   : {b['board']}: {rot}° {m.points(tree)} pts")
         else:
             best = p.plan(keep_layout=bool(keep_layout), keep_glyphs=keep_glyphs)
@@ -536,7 +623,8 @@ def main():
     ap.add_argument("guide", nargs="*")
     ap.add_argument("--all", action="store_true", help="every guide under guides/ (demo guides are skipped)")
     ap.add_argument("--class", dest="cls", help="with --all: only this class folder")
-    ap.add_argument("--radius", type=int, default=RADIUS, help="glyph radius for Rares and the attribute requirement")
+    ap.add_argument("--radius", type=int, default=None,
+                    help="force one glyph radius on every board (default: the radius of each glyph's planned level)")
     ap.add_argument("--keep-rotation", action="store_true", help="keep the guide's rotations, layout and glyphs")
     ap.add_argument("--keep-layout", action="store_true", help="keep attach.to/dir, still pick rotations")
     ap.add_argument("--keep-glyphs", action="store_true", default=None,

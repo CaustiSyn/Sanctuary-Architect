@@ -43,6 +43,7 @@ ASPECT_TYPES = ROOT / "assets" / "aspect-types.json"  # from Blizzard game data 
 PARAGON_DIR = ROOT / "assets" / "paragon"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import skilltree_plan  # noqa: E402  (level-by-level skill points on the in-game tree)
+import glyph_levels  # noqa: E402  (glyph radius by level and per-level bonus scaling, from the game files)
 import warplans_plan  # noqa: E402  (War Plans Tactics, activity trees and seasonal tree points)
 EMPTY_CELLS = set(" .-")
 
@@ -139,7 +140,7 @@ def validate(d):
     if not (d.get("paragon") or {}).get("boards"):
         warnings.append("paragon.boards is empty")
     errors_p, warnings_p = validate_paragon(d)
-    errors += errors_p
+    errors += errors_p + glyph_levels.validate(d)
     warnings += warnings_p
     if not (d.get("gear") or {}).get("slots"):
         warnings.append("gear.slots is empty")
@@ -374,6 +375,8 @@ def render(data, guides=None):
     lib = paragon_library(data["meta"]["class"])
     used = {b.get("board") for b in (data.get("paragon") or {}).get("boards") or [] if not b.get("layout")}
     payload_obj["_paragon_layouts"] = {k: v for k, v in lib.items() if k in used}
+    payload_obj["_paragon_rules"] = glyph_levels.rules()
+    payload_obj["_glyph_rules"] = glyph_levels.glyph_rules(data)
     payload_obj["_icons"] = icon_payload(data)
     runes.annotate(payload_obj)  # ranked alternatives for every rune, rune tooltips, `_rune_alts` for sockets
     tree = skilltree_plan.load_tree(data["meta"]["class"])

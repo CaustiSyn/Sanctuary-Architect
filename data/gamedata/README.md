@@ -7,6 +7,12 @@ rendered at max legendary rank / top unique roll and parsed into `effects`. Each
 carries `requires` (the attribute its bonus needs on allocated Paragon nodes in its radius, from
 ParagonThreshold `Glyph_<Attr>_<Main|Side>`: 40 or 25) and `boosts_nodes` (normal / magic / rare,
 the node rarity it magnifies in radius, or null), used by `tools/paragon_autopath.py`.
+`paragon_rules.json` holds glyph radius by glyph level (`arGlyphRadiusLevels` in
+`Global/globals.glo.json`: radius 3 from level 1, 4 from 25, 5 from 50), the glyph level caps
+(Rare 50, Legendary 150) and each glyph's per-level bonus scaling (`ParagonGlyphAffix`
+`flStartingBonusScalar` / `flAddedBonusScalarPerLevel`); refresh it with
+`python tools/paragon_rules_from_d4data.py /path/to/d4data` after adding
+`'/json/base/meta/Global/globals.glo.json'` to the sparse checkout.
 
 **Source.** Generated from the Diablo IV game files as parsed by the community project
 [DiabloTools/d4data](https://github.com/DiabloTools/d4data):

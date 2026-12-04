@@ -37,13 +37,16 @@ def board(i, ord_, cells, attach=None):
 
 @unittest.skipUnless(shutil.which("node"), "node is not installed")
 class ParagonOrder(unittest.TestCase):
-    def run_order(self, model):
-        js = par_order_js() + "\nvar model = " + json.dumps(model) + ";\n" + \
+    def run_order(self, model, cap=0):
+        # pass 3 (points past the route) runs up to parCap() + PAR_BONUS_MAX; 0 turns it off
+        js = "var PAR_BONUS_MAX = 0; function parCap(){ return " + str(cap) + "; }\n" + par_order_js() + "\nvar model = " + json.dumps(model) + ";\n" + \
             "model.forEach(function(m){ m.nodes.forEach(function(n){ m.grid[n.r+','+n.c] = n; }); });\n" + \
-            "parOrder(model); console.log(JSON.stringify(model.map(function(m){ return m.nodes.map(function(n){ return [n.n, n.s]; }); })));"
+            "parOrder(model); console.log(JSON.stringify(model.map(function(m){ return m.nodes.map(function(n){ return [n.n, n.s, !!n.ext]; }); })));"
         r = subprocess.run(["node", "-e", js], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stderr)
-        return [dict(b) for b in json.loads(r.stdout)]
+        out = json.loads(r.stdout)
+        self.ext = [{x[0] for x in b if x[2]} for b in out]
+        return [{x[0]: x[1] for x in b} for b in out]
 
     def test_next_board_key_nodes_before_filler(self):
         # Board 1: start at the bottom, glyph up the middle, a long filler arm to the right,
@@ -88,6 +91,27 @@ class ParagonOrder(unittest.TestCase):
         (s1,) = self.run_order([b1])
         self.assertLess(s1["N1,0"], s1["N3,4"], "attribute node for the glyph waits behind filler")
         self.assertLess(s1["N1,0"], s1["N3,3"])
+
+
+    def test_points_past_the_route_feed_the_glyph_first(self):
+        # Route: start + glyph. Off the route: a Rare one step east, and two steps west a Dexterity
+        # node inside the glyph's radius that feeds its bonus (ga). Past the route the glyph
+        # feeder comes first even though the Rare is closer, then the Rare.
+        T = {"S": "start", "G": "glyph", "R": "rare", "N": "normal", "D": "normal"}
+        rows = [".....", ".....", "DNSR.", "..G..", "....."]
+        nodes, grid = [], {}
+        for r, row in enumerate(rows):
+            for c, ch in enumerate(row):
+                if ch == ".":
+                    continue
+                nd = {"r": r, "c": c, "t": T[ch], "n": f"{ch}{r},{c}", "on": ch in "SG",
+                      "inr": True, "ga": 5 if ch == "D" else 0}
+                nodes.append(nd); grid[f"{r},{c}"] = nd
+        m = {"i": 0, "ord": 1, "b": {"order": 1}, "n": 5, "x": 0, "y": 0, "nodes": nodes, "grid": grid}
+        (s1,) = self.run_order([m], cap=10)
+        self.assertEqual(self.ext[0], {"D2,0", "N2,1", "R2,3"})
+        self.assertLess(s1["D2,0"], s1["R2,3"])
+        self.assertEqual(sorted(s1[k] for k in self.ext[0]), [1, 2, 3])
 
 
 if __name__ == "__main__":
