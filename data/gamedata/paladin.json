@@ -7001,7 +7001,12 @@
      "text": "You gain ×5% increased damage and +0% increased Potion Healing for each missing Healing Potion, up to ×20% each."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Willpower",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_014_Strength_Main",
@@ -7023,14 +7028,24 @@
      "text": "You gain 0% Damage Reduction against Close enemies."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Strength",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_016_Intelligence_Side",
    "name": "Exploit",
    "text": "When an enemy is damaged by you, they become Vulnerable for 0 seconds. This cannot happen more than once every 5 seconds per enemy.",
    "effects": [],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_020_Intelligence_Side",
@@ -7066,7 +7081,12 @@
      "text": "You deal ×0% increased damage to Slowed or Chilled enemies or, instead, ×0% increased damage to Stunned or Frozen enemies."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_033_Intelligence_Side",
@@ -7092,7 +7112,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 25
+   },
+   "boosts_nodes": "rare"
   },
   {
    "id": "Rare_034_Willpower_Side",
@@ -7116,7 +7141,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Willpower",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_049_Strength_Main",
@@ -7140,7 +7170,12 @@
      "text": "You deal ×0% increased Physical damage to Non-Elites and Bosses."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Strength",
+    "amount": 40
+   },
+   "boosts_nodes": "rare"
   },
   {
    "id": "Rare_050_Willpower_Side",
@@ -7160,7 +7195,12 @@
      "text": "Critical Strikes increase the damage an enemy takes from you by ×0% for 20 seconds, up to ×0%."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Willpower",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_055_Willpower_Side",
@@ -7182,7 +7222,12 @@
      "text": "Physical damage increases the damage an enemy takes from you by ×0%, up to ×0%, for 15 seconds."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Willpower",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_063_Intelligence_Side",
@@ -7204,7 +7249,12 @@
      "text": "Non-Physical damage increases all the Non-Physical damage an enemy takes from you by ×0%, up to ×0%, for 15 seconds."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_076_Strength_Main",
@@ -7228,7 +7278,12 @@
      "text": "You take 0% reduced Physical damage from Vulnerable enemies."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Strength",
+    "amount": 40
+   },
+   "boosts_nodes": "rare"
   },
   {
    "id": "Rare_103_Strength_Main",
@@ -7248,14 +7303,24 @@
      "text": "You deal ×1.5% increased damage for each stack of Resolve you have."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Strength",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_104_Dexterity_Side",
    "name": "Honed",
    "text": "Skills that Critically Strike generate 1 Faith.",
    "effects": [],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_105_Strength_Main",
@@ -7279,7 +7344,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Strength",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_106_Strength_Main",
@@ -7319,7 +7389,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Strength",
+    "amount": 40
+   },
+   "boosts_nodes": "rare"
   },
   {
    "id": "Rare_106_Willpower_Side",
@@ -7341,7 +7416,12 @@
      "text": "You deal ×3% increased damage for each second you've been in Arbiter form, up to ×18%."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Willpower",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_107_Strength_Main",
@@ -7352,7 +7432,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Strength",
+    "amount": 40
+   },
+   "boosts_nodes": "magic"
   },
   {
    "id": "Rare_108_Intelligence_Side",
@@ -7374,7 +7459,12 @@
      "text": "Deal an additional ×20% Non-physical Damage to Elites."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_109_Dexterity_Side",
@@ -7398,7 +7488,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Willpower",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_110_Strength_Main",
@@ -7422,7 +7517,12 @@
      "text": "Disciple skills deal an additional ×15% damage to Vulnerable enemies."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Strength",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_Str_Generic",
@@ -7444,7 +7544,12 @@
      "text": "You deal ×18% increased damage to Elites."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Strength",
+    "amount": 40
+   },
+   "boosts_nodes": "normal"
   }
  ]
 }

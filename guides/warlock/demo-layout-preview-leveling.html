@@ -789,7 +789,7 @@ function parModel(){
     rows.forEach(function(row,r){ String(row).split("").forEach(function(ch,c){
       if(ch==="."||ch===" "||ch==="-") return;
       var def = legend[ch] || {t:"normal",n:"Node "+ch}, on = !!(alloc[r] && " .-".indexOf(alloc[r].charAt(c))<0 && alloc[r].charAt(c)!=="");
-      var p = rc(r,c), nd = {r:p[0],c:p[1],t:def.t||"normal",n:def.n||"",x:def.x||"",on:on||def.t==="start"&&b.order===1};
+      var p = rc(r,c), nd = {r:p[0],c:p[1],t:def.t||"normal",n:def.n||"",x:def.x||"",on:on||def.t==="start"&&b.order===1,req:on&&alloc[r].charAt(c)==="a"};
       if(nd.t==="glyph" && b.glyph){ nd.n = "Glyph: "+b.glyph+(b.glyph_level?" (lvl "+b.glyph_level+")":""); nd.on = nd.on || true; nd.x = nd.x || (tipFor(b.glyph)||{}).text || ""; }
       if(nd.t==="legendary" && b.legendary_node && b.legendary_node!=="—"){ nd.n = b.legendary_node; nd.x = nd.x || (tipFor(b.legendary_node)||{}).text || ""; }
       nodes.push(nd); grid[p[0]+","+p[1]] = nd;
@@ -803,11 +803,12 @@ function parModel(){
 /* Point order for the slider: key nodes first, filler last, the way a player spends points.
    Pass 1, board by board in guide order: from the board's entry (the start node, or the taken gate
    nearest the parent board) the shortest path to the glyph socket, then to the Legendary node, then
-   to each Rare node (always the closest one next). A child board starts with the parent's gate
+   to each Rare node (always the closest one next), then to the attribute nodes the glyph needs in
+   its radius (marked "a" in `allocated` by tools/paragon_autopath.py). A child board starts with the parent's gate
    that faces it, so the next board's glyph and Legendary come before any filler. Pass 2, board by board:
    the remaining Magic nodes, closest first, then every other leftover node (stat filler, dead-end
    gates). Start nodes and glyph sockets cost nothing and light up with the node that reaches them. */
-var PAR_TIERS = [["glyph"],["legendary"],["rare"]];
+var PAR_TIERS = [["glyph"],["legendary"],["rare"],["req"]];
 function parOrder(model){
   var count = 0, CELL = 10, D4 = [[1,0],[-1,0],[0,1],[0,-1]], K = function(n){ return n.r+","+n.c; };
   function parentOf(m){ return m.i ? model.filter(function(p){ return p.ord===((m.b.attach||{}).to); })[0] || model[m.i-1] : null; }
@@ -848,7 +849,7 @@ function parOrder(model){
     if(!m.on.length) return;
     if(m.exit && m.par.got) reach(m.par, function(n){ return n===m.exit; });
     m.seeds.forEach(function(n){ claim(m, n); });
-    PAR_TIERS.forEach(function(tier){ reach(m, function(n){ return tier.indexOf(n.t)>=0; }); });
+    PAR_TIERS.forEach(function(tier){ reach(m, function(n){ return tier.indexOf(n.t)>=0 || (n.req && tier.indexOf("req")>=0); }); });
   });
   model.forEach(function(m){ // pass 2: filler
     if(!m.on.length) return;

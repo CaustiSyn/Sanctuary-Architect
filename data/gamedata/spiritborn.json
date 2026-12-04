@@ -7685,7 +7685,12 @@
      "text": "You gain ×5% increased damage and +0% increased Potion Healing for each missing Healing Potion, up to ×20% each."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_014_Strength_Side",
@@ -7707,14 +7712,24 @@
      "text": "You gain 0% Damage Reduction against Close enemies."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Strength",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_016_Strength_Side",
    "name": "Exploit",
    "text": "When an enemy is damaged by you, they become Vulnerable for 0 seconds. This cannot happen more than once every 5 seconds per enemy.",
    "effects": [],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Strength",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_033_Intelligence_Side",
@@ -7740,14 +7755,24 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 25
+   },
+   "boosts_nodes": "rare"
   },
   {
    "id": "Rare_045_Strength_Side",
    "name": "Bane",
    "text": "Poisoning damage effects have a 0% chance to deal double the amount of damage over their duration.",
    "effects": [],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Strength",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_047_Intelligence_Side",
@@ -7772,7 +7797,12 @@
      "text": "You deal ×0% increased Lightning damage to both Healthy and Injured enemies."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_049_Strength_Side",
@@ -7796,7 +7826,12 @@
      "text": "You deal ×0% increased Physical damage to Non-Elites and Bosses."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Strength",
+    "amount": 25
+   },
+   "boosts_nodes": "rare"
   },
   {
    "id": "Rare_050_Dexterity_Main",
@@ -7816,7 +7851,12 @@
      "text": "Critical Strikes increase the damage an enemy takes from you by ×0% for 20 seconds, up to ×0%."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_063_Intelligence_Side",
@@ -7838,7 +7878,12 @@
      "text": "Non-Physical damage increases all the Non-Physical damage an enemy takes from you by ×0%, up to ×0%, for 15 seconds."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_090_Dexterity_Main",
@@ -7858,7 +7903,12 @@
      "text": "Dealing damage with your Gorilla, Jaguar, Eagle, or Centipede Skills increases all damage you deal by ×0% for 10 seconds, stacking once per Spirit."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 40
+   },
+   "boosts_nodes": "magic"
   },
   {
    "id": "Rare_091_Strength_Side",
@@ -7878,7 +7928,12 @@
      "text": "Dealing damage with your Jaguar Skills increases your Critical Strike Chance by +0% for 6 seconds, up to +0%."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Strength",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_092_Intelligence_Side",
@@ -7900,14 +7955,24 @@
      "text": "You deal ×0% increased damage each active Pestilent Swarm and Touch of Death swarm."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_093_Dexterity_Main",
    "name": "Fitness",
    "text": "Skills that Critically Strike generate 0 Vigor.",
    "effects": [],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_094_Intelligence_Side",
@@ -7943,7 +8008,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_095_Dexterity_Main",
@@ -7975,7 +8045,12 @@
      "text": "Spawning a Storm Feather grants you ×0% increased damage and 0% increased Movement Speed for 5 seconds, stacking up to 10 times."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_096_Strength_Side",
@@ -8001,14 +8076,24 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Strength",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_097_Dexterity_Main",
    "name": "Wildfire",
    "text": "Lucky Hit: Damaging enemies with direct Fire damage has up to a 30% chance to reduce one of your active Cooldowns by 0 seconds.",
    "effects": [],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_098_Strength_Side",
@@ -8028,7 +8113,12 @@
      "text": "You deal ×0% increased damage for each stack of Resolve you have."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Strength",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_100_Dexterity_Main",
@@ -8048,14 +8138,24 @@
      "text": "Your Eagle skills deal ×0% increased Critical Strike damage."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_101_Strength_Side",
    "name": "Hubris",
    "text": "You gain up to # Thorns based on your Dodge bonus.",
    "effects": [],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Strength",
+    "amount": 25
+   },
+   "boosts_nodes": "magic"
   },
   {
    "id": "Rare_102_Dexterity_Main",
@@ -8079,7 +8179,12 @@
      "text": "Your Centipede Skills deal ×0% increased damage to Crowd Controlled enemies."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_Dex_Generic",
@@ -8105,7 +8210,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 40
+   },
+   "boosts_nodes": "normal"
   }
  ]
 }

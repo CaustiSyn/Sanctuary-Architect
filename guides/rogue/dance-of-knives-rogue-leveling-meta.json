@@ -216,14 +216,14 @@
           ".........#...........",
           ".........#.#.........",
           ".........#.#.........",
-          ".........####........",
-          "............#........",
-          "............#........",
-          "............#........",
-          "............#........",
-          "............#........",
-          "............#........",
-          "..........###........",
+          "......aa####.........",
+          ".......a#............",
+          "........#a...........",
+          "........#............",
+          "........#............",
+          "........#............",
+          "........#............",
+          "........###..........",
           "..........#..........",
           ".....................",
           ".....................",
@@ -233,8 +233,8 @@
           "....................."
         ],
         "pathing": {
-          "points": 21,
-          "points_unrotated": 21
+          "points": 25,
+          "points_unrotated": 25
         }
       },
       {
@@ -246,34 +246,34 @@
           "to": 1,
           "dir": "N"
         },
-        "rotation": 180,
+        "rotation": 0,
         "note": "Vulnerable damage; Shadow Clone: Weaken & Vulnerable keeps it active.",
         "allocated": [
-          "..........#..........",
-          "..........#..........",
-          "..........#..........",
-          "..........#..........",
-          ".........##..........",
-          ".........#...........",
-          "......####...........",
-          "....###..##..........",
-          "....#.....#..........",
-          "...##.....#..........",
-          "####......#..........",
-          "...#......#..........",
-          "...#....###..........",
-          "...##................",
-          "....#................",
-          "..####...............",
-          ".....#...............",
-          ".....#...............",
-          ".....#...............",
           ".....................",
-          "....................."
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          "........######..#####",
+          "........#....####....",
+          "........#.....#......",
+          "....a.........#......",
+          "....#........##......",
+          "..##a#.......#.......",
+          ".....#a#a#.###.......",
+          ".....a...###.........",
+          ".....#....#..........",
+          "..........#..........",
+          "..........#.........."
         ],
         "pathing": {
-          "points": 41,
-          "points_unrotated": 42
+          "points": 43,
+          "points_unrotated": 43
         }
       },
       {
@@ -292,18 +292,18 @@
           ".....................",
           "...............#.....",
           "...............#.....",
-          "...............#.....",
-          "...............#####.",
-          "...............#...#.",
-          "...............#...#.",
-          "............####...#.",
+          "...............#..a..",
+          "............aa##a###.",
+          "............a......#.",
+          "............#......#.",
           "...........##......#.",
-          "...........#.......##",
-          "...........#.........",
-          ".........###.........",
-          ".........#...........",
-          ".......###...........",
-          ".....###.............",
+          "........####.......#.",
+          "........#..........##",
+          "......###............",
+          "......#..............",
+          ".....##..............",
+          ".....#...............",
+          ".....#...............",
           ".....................",
           ".....................",
           ".....................",
@@ -311,8 +311,8 @@
           "....................."
         ],
         "pathing": {
-          "points": 33,
-          "points_unrotated": 37
+          "points": 34,
+          "points_unrotated": 39
         }
       }
     ],
@@ -321,7 +321,8 @@
       "{g:Bane} and {g:Efficacy} next once you reach the endgame boards",
       "{g:Canny} and {g:Tracker} last"
     ],
-    "node_notes": "d4guides' leveling path uses Chip/Pride and Leyrana's Instinct instead; following the endgame layout avoids a Paragon respec at 70."
+    "node_notes": "d4guides' leveling path uses Chip/Pride and Leyrana's Instinct instead; following the endgame layout avoids a Paragon respec at 70.",
+    "follows": "dance-of-knives-rogue-overall-meta"
   },
   "gear": {
     "slots": [
@@ -1437,6 +1438,6 @@
     "Gear slot assignment for leveling aspects is a suggestion; d4builds' Season 16 leveling page places them differently.",
     "Mobalytics and Icy Veins leveling pages returned their older copies when fetched, so their December 1 updates were not read in full.",
     "Restored on 2026-12-01 as its own card after #34 replaced this file path with the AI-theorycraft guide; includes Syncrosys' launch re-check (#27) and the aspect fix from #33 (aspects drop on Legendaries, not from dungeons).",
-    "Paragon routes are computed (shortest connection to each legendary node, glyph socket and the rare nodes in glyph range, with each board turned to the rotation that needs the fewest points), not copied from a creator's planner. Board layouts are Blizzard game data via d4data."
+    "Paragon routes are computed, not copied from a creator's planner: the fewest points that reach every Legendary node, glyph socket, the Rare nodes in glyph radius (4) and the glyph's attribute requirement, with each board's rotation, attach gate and glyph socket chosen for the cheapest total. Board layouts are Blizzard game data via d4data. Points count both gates of every board connection."
   ]
 }

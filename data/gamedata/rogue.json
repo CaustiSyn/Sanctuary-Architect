@@ -8761,14 +8761,24 @@
      "text": "You gain 0% Damage Reduction against Close enemies."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Strength",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_016_Strength_Side",
    "name": "Exploit",
    "text": "When an enemy is damaged by you, they become Vulnerable for 0 seconds. This cannot happen more than once every 5 seconds per enemy.",
    "effects": [],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Strength",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_020_Intelligence_Side",
@@ -8804,14 +8814,24 @@
      "text": "You deal ×0% increased damage to Slowed or Chilled enemies or, instead, ×0% increased damage to Stunned or Frozen enemies."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_045_Strength_Side",
    "name": "Bane",
    "text": "Poisoning damage effects have a 0% chance to deal double the amount of damage over their duration.",
    "effects": [],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Strength",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_048_Intelligence_Side",
@@ -8837,7 +8857,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_052_Dexterity_Main",
@@ -8861,7 +8886,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 40
+   },
+   "boosts_nodes": "magic"
   },
   {
    "id": "Rare_053_Dexterity_Main",
@@ -8881,7 +8911,12 @@
      "text": "While wielding a Melee weapon, you take 0% reduced damage."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_054_Dexterity_Main",
@@ -8901,7 +8936,12 @@
      "text": "While wielding a Ranged weapon, you take 0% reduced damage."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_055_Dexterity_Main",
@@ -8923,7 +8963,12 @@
      "text": "Physical damage increases the damage an enemy takes from you by ×0%, up to ×0%, for 15 seconds."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_056_Dexterity_Main",
@@ -8961,7 +9006,12 @@
      "text": "Non-Ultimate Grenade Skills have ×0% increased radius and ×0% increased damage."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_057_Dexterity_Main",
@@ -9005,21 +9055,36 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 40
+   },
+   "boosts_nodes": "magic"
   },
   {
    "id": "Rare_058_Intelligence_Side",
    "name": "Infusion",
    "text": "Casting an Imbuement Skill reduces the active Cooldown of another random Imbuement Skill by 0 seconds.",
    "effects": [],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_059_Dexterity_Main",
    "name": "Devious",
    "text": "When you hit an enemy or Boss with an attack that applies a Crowd Control effect, they take ×0%, up to ×0%, increased damage from you for 20 seconds.",
    "effects": [],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 40
+   },
+   "boosts_nodes": "magic"
   },
   {
    "id": "Rare_061_Intelligence_Side",
@@ -9039,7 +9104,12 @@
      "text": "Skills that Critically Strike restore 0% of their Energy cost."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_063_Intelligence_Side",
@@ -9061,14 +9131,24 @@
      "text": "Non-Physical damage increases all the Non-Physical damage an enemy takes from you by ×0%, up to ×0%, for 15 seconds."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_064_Intelligence_Side",
    "name": "Efficacy",
    "text": "Imbuement Skill effects have ×0% increased potency.",
    "effects": [],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 25
+   },
+   "boosts_nodes": "rare"
   },
   {
    "id": "Rare_065_Intelligence_Side",
@@ -9091,7 +9171,12 @@
      "text": "Non-Ultimate Trap Skills have ×0% increased radius."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_067_Strength_Side",
@@ -9116,7 +9201,12 @@
      "text": "You deal ×0% increased Physical damage to both Healthy and Injured enemies."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Strength",
+    "amount": 25
+   },
+   "boosts_nodes": "rare"
   },
   {
    "id": "Rare_068_Strength_Side",
@@ -9138,7 +9228,12 @@
      "text": "Enemies affected by Trap Skills take ×0% increased damage from you."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Strength",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_076_Strength_Side",
@@ -9162,7 +9257,12 @@
      "text": "You take 0% reduced Physical damage from Vulnerable enemies."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Strength",
+    "amount": 25
+   },
+   "boosts_nodes": "rare"
   },
   {
    "id": "Rare_082_Dexterity_Main",
@@ -9186,28 +9286,48 @@
      "text": "You gain ×0% Damage Reduction for 2 seconds after dropping a Stun Grenade."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_083_Intelligence_Side",
    "name": "Nightstalker",
    "text": "Entering Stealth reduces the active cooldown of Shadow Imbuement by 4 seconds.",
    "effects": [],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_130_Dexterity_Main",
    "name": "Volley",
    "text": "You gain 0% Dodge Chance for 3 seconds after creating an Arrow Storm.",
    "effects": [],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 40
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_131_Intelligence_Side",
    "name": "Eclipse",
    "text": "You gain ×0% Cast Speed for 3 seconds after using a Shade Skill.",
    "effects": [],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Intelligence",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_132_Strength_Side",
@@ -9232,7 +9352,12 @@
      "text": "You deal ×0% increased damage to Elites with Cutthroat and Marksman Skills."
     }
    ],
-   "legendary_bonus": null
+   "legendary_bonus": null,
+   "requires": {
+    "attribute": "Strength",
+    "amount": 25
+   },
+   "boosts_nodes": null
   },
   {
    "id": "Rare_Dex_Generic",
@@ -9258,7 +9383,12 @@
     "start": 0.004999999888241291,
     "per_level": 0.0010000000474974513,
     "note": "Legendary glyph bonus: x damage, scales with glyph level"
-   }
+   },
+   "requires": {
+    "attribute": "Dexterity",
+    "amount": 40
+   },
+   "boosts_nodes": "normal"
   }
  ]
 }
