@@ -1401,7 +1401,79 @@
       "hired": "Raheir (Tank)",
       "reinforcement": "Raheir (Tank)",
       "notes": "Sources disagree: one summary lists Subo (Wire Trap, Cover Fire) as hired with Raheir (Bastion) as reinforcement. Use Raheir if unsure."
-    }
+    },
+    "runes": [
+      {
+        "name": "Igni + Jah",
+        "recipe": "Ritual: Igni / Invocation: Jah",
+        "note": "Socketed in the Helm (see the gear tab).",
+        "alternatives": {
+          "Igni": [
+            {
+              "name": "Poc",
+              "why": "Same trigger style as Igni (casting skills): Spend 5% of your Maximum Resource. +5 Offering per trigger (Jah costs 350). Rare."
+            },
+            {
+              "name": "Zan",
+              "why": "Same trigger style as Igni (casting skills): Cast an Ultimate Skill. +200 Offering per trigger (Jah costs 350). Rare. Fires on your Ultimate."
+            },
+            {
+              "name": "Yul",
+              "why": "Same trigger style as Igni (casting skills): Cast a Skill with a Cooldown. +50 Offering per trigger (Jah costs 350). Legendary."
+            }
+          ],
+          "Jah": [
+            {
+              "name": "Ner",
+              "why": "Same job as Jah (mobility): Invoke the Rogue's Concealment Skill for 5 seconds, gaining Movement Speed, Unstoppable… Costs 600 Offering vs 350 (costlier, fires less often). Magic."
+            },
+            {
+              "name": "Mot",
+              "why": "Defence instead of mobility: Gain 1 shadow, from the Rogue's Dark Shroud Skill, reducing damage taken per shadow. Costs 150 Offering vs 350 (cheaper, fires more often). Rare."
+            },
+            {
+              "name": "Xal",
+              "why": "Defence instead of mobility: Gain 20% Maximum Life for 6 seconds. Costs 300 Offering vs 350 (about the same cost). Rare."
+            }
+          ]
+        }
+      },
+      {
+        "name": "Tam + Qua",
+        "recipe": "Ritual: Tam / Invocation: Qua",
+        "note": "Socketed in the Chest Armor (see the gear tab).",
+        "alternatives": {
+          "Tam": [
+            {
+              "name": "Poc",
+              "why": "Same trigger style as Tam (casting skills): Spend 5% of your Maximum Resource. +5 Offering per trigger (Qua costs 50). Rare."
+            },
+            {
+              "name": "Zan",
+              "why": "Same trigger style as Tam (casting skills): Cast an Ultimate Skill. +200 Offering per trigger (Qua costs 50). Rare. Fires on your Ultimate."
+            },
+            {
+              "name": "Yul",
+              "why": "Same trigger style as Tam (casting skills): Cast a Skill with a Cooldown. +50 Offering per trigger (Qua costs 50). Legendary."
+            }
+          ],
+          "Qua": [
+            {
+              "name": "Gar",
+              "why": "Damage buff instead of mobility: Gain 2% Critical Strike Chance for 5 seconds, up to 10%. Costs 25 Offering vs 50 (cheaper, fires more often). Magic."
+            },
+            {
+              "name": "Lum",
+              "why": "Resource instead of mobility: Restore 3.5 Primary Resource. Costs 5 Offering vs 50 (cheaper, fires more often). Magic."
+            },
+            {
+              "name": "Ner",
+              "why": "Same job as Qua (mobility): Invoke the Rogue's Concealment Skill for 5 seconds, gaining Movement Speed, Unstoppable… Costs 600 Offering vs 50 (costlier, fires less often). Magic."
+            }
+          ]
+        }
+      }
+    ]
   },
   "variants": [
     {

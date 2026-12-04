@@ -1353,12 +1353,72 @@
       {
         "name": "Poc + Lum",
         "recipe": "Poc (ritual) + Lum (invocation)",
-        "note": "Helm. Spending Fury builds Offering; Lum turns it back into Fury."
+        "note": "Helm. Spending Fury builds Offering; Lum turns it back into Fury.",
+        "alternatives": {
+          "Poc": [
+            {
+              "name": "Zan",
+              "why": "Same trigger style as Poc (casting skills): Cast an Ultimate Skill. +200 Offering per trigger (Lum costs 5). Rare. Fires on your Ultimate."
+            },
+            {
+              "name": "Tam",
+              "why": "Same trigger style as Poc (casting skills): Cast a non-Channeled Core Skill. +25 Offering per trigger (Lum costs 5). Legendary. Every Double Swing cast feeds it."
+            },
+            {
+              "name": "Yul",
+              "why": "Same trigger style as Poc (casting skills): Cast a Skill with a Cooldown. +50 Offering per trigger (Lum costs 5). Legendary."
+            }
+          ],
+          "Lum": [
+            {
+              "name": "Kel",
+              "why": "Same job as Lum (resource): Invoke the Paladins's Rally Skill, gaining Resource and Movement Speed for 8 seconds. Costs 500 Offering vs 5 (costlier, fires less often). Rare."
+            },
+            {
+              "name": "Qax",
+              "why": "Damage buff instead of resource: Casting a Skill other than a Basic or Defensive Consumes all of your Primary Resource to… Costs 400 Offering vs 5 (costlier, fires less often). Rare."
+            },
+            {
+              "name": "Gar",
+              "why": "Damage buff instead of resource: Gain 2% Critical Strike Chance for 5 seconds, up to 10%. Costs 25 Offering vs 5 (costlier, fires less often). Magic."
+            }
+          ]
+        }
       },
       {
         "name": "Cir + Xal",
         "recipe": "Cir (ritual) + Xal (invocation)",
-        "note": "Chest. After five skill casts, 20% more Maximum Life for 6 seconds."
+        "note": "Chest. After five skill casts, 20% more Maximum Life for 6 seconds.",
+        "alternatives": {
+          "Cir": [
+            {
+              "name": "Zan",
+              "why": "Same trigger style as Cir (casting skills): Cast an Ultimate Skill. +200 Offering per trigger (Xal costs 300). Rare. Fires on your Ultimate."
+            },
+            {
+              "name": "Tam",
+              "why": "Same trigger style as Cir (casting skills): Cast a non-Channeled Core Skill. +25 Offering per trigger (Xal costs 300). Legendary. Every Double Swing cast feeds it."
+            },
+            {
+              "name": "Yul",
+              "why": "Same trigger style as Cir (casting skills): Cast a Skill with a Cooldown. +50 Offering per trigger (Xal costs 300). Legendary."
+            }
+          ],
+          "Xal": [
+            {
+              "name": "Mot",
+              "why": "Same job as Xal (defence): Gain 1 shadow, from the Rogue's Dark Shroud Skill, reducing damage taken per shadow. Costs 150 Offering vs 300 (cheaper, fires more often). Rare."
+            },
+            {
+              "name": "Qua",
+              "why": "Mobility instead of defence: Gain 10% Movement Speed for 5 seconds, up to 50%. Costs 50 Offering vs 300 (cheaper, fires more often). Magic."
+            },
+            {
+              "name": "Lac",
+              "why": "Same job as Xal (defence): Invoke the Barbarian's Challenging Shout Skill, taunting enemies and reducing your… Costs 600 Offering vs 300 (costlier, fires less often). Rare."
+            }
+          ]
+        }
       }
     ],
     "mercenary": {

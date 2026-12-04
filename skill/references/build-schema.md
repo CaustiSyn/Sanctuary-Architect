@@ -164,7 +164,12 @@ page read like a real guide.
   },
 
   "systems": {
-    "runes":       [ {"name": "Enigma", "recipe": "Jah + Ith + Ber", "note": "Where it goes and why"} ],
+    "runes":       [ {"name": "Igni + Vex", "recipe": "Ritual: Igni / Invocation: Vex", "note": "Where it goes and why",
+                      "alternatives": {"Igni": [ {"name": "Poc", "why": "Same trigger style ..."} ], "Vex": [ ... ]}} ],
+    // A runeword is one Ritual + one Invocation rune (skill/assets/runes.json, from the game files).
+    // alternatives: up to 3 ranked stand-ins per rune, each the same type as the rune it replaces.
+    // The renderer ranks them itself when missing (skill/scripts/runes.py) and rejects fake runes,
+    // wrong-type stand-ins and invalid pairs; every socketed runeword should have a row here.
     "mercenary":   {"hired": "Name + key skill picks", "reinforcement": "Name + trigger", "notes": "..."},
     "consumables": ["Optional: current consumables only. Elixirs, Incense and potion upgrades are gone (renderer refuses them)"],
     "other":       [ {"title": "Horadric Cube Recipes", "detail": "...", "items": ["..."]} ]
