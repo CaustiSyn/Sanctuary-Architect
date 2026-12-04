@@ -1,0 +1,4358 @@
+{
+ "patch": "3.3.0.74415",
+ "season_number": 16,
+ "generated": "2026-12-04",
+ "source": "Diablo IV game data via DiabloTools/d4data (https://github.com/DiabloTools/d4data)",
+ "copyright": "Skill, item and glyph names, numbers and descriptions are game data (c) Blizzard Entertainment, Inc. Not covered by the Sanctuary Architect licence.",
+ "values_note": "Values are at max legendary rank / top unique roll, base character (no gear bonuses). '#' marks a value the export does not carry (server-side or a payload).",
+ "class": "Affixes",
+ "note": "Regular affixes each gear slot can roll, per class (Affix files: eAffixType 0/2, rollable, current quality pool). Slots: Weapon1H, Weapon2H, Helm, Chest, Gloves, Pants, Boots, Amulet, Ring, Shield, Focus, Totem. Used for the guides' fallback affixes (skill/scripts/fallback_affixes.py).",
+ "affixes": [
+  {
+   "text": "All Damage Multiplier",
+   "attribute": "Bucketed_Multiplicative_Damage",
+   "ids": [
+    "S04_Damage_All",
+    "X2_Damage_All_Greater"
+   ],
+   "slots": [
+    "Amulet",
+    "Gloves",
+    "Ring",
+    "Weapon1H",
+    "Weapon2H"
+   ],
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Armor",
+   "attribute": "Armor_Bonus",
+   "ids": [
+    "S04_Armor",
+    "X2_Armor_Greater"
+   ],
+   "slots": [
+    "Amulet",
+    "Boots",
+    "Chest",
+    "Gloves",
+    "Helm",
+    "Pants",
+    "Ring",
+    "Shield"
+   ],
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Attack Speed",
+   "attribute": "Attack_Speed_Percent_Bonus",
+   "ids": [
+    "S04_AttackSpeed"
+   ],
+   "slots": [
+    "Amulet",
+    "Gloves",
+    "Ring"
+   ],
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Attacks Reduce Evade's Cooldown",
+   "attribute": "Evade_Reduce_Cooldown_On_Attack",
+   "ids": [
+    "X2_Evade_Attack_Reset"
+   ],
+   "slots": [
+    "Boots"
+   ],
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Barrier Generation",
+   "attribute": "Barrier_Bonus_Percent",
+   "ids": [
+    "S11_BarrierGeneration"
+   ],
+   "slots": [
+    "Boots",
+    "Chest",
+    "Gloves",
+    "Helm",
+    "Pants"
+   ],
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn"
+   ]
+  },
+  {
+   "text": "Cold Damage Multiplier",
+   "attribute": "Bucketed_Multiplicative_Damage_Type",
+   "ids": [
+    "X2_DamageType_Cold",
+    "X2_DamageType_Cold_Greater"
+   ],
+   "slots": [
+    "Amulet",
+    "Gloves",
+    "Ring",
+    "Weapon1H",
+    "Weapon2H"
+   ],
+   "classes": [
+    "Sorcerer",
+    "Rogue",
+    "Necromancer"
+   ]
+  },
+  {
+   "text": "Cold Resistance",
+   "attribute": "Resistance",
+   "ids": [
+    "S04_Resistance_Single_Cold"
+   ],
+   "slots": [
+    "Amulet",
+    "Boots",
+    "Chest",
+    "Gloves",
+    "Helm",
+    "Pants",
+    "Ring",
+    "Shield"
+   ],
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Cooldown Reduction",
+   "attribute": "Power_Cooldown_Reduction_Percent_All",
+   "ids": [
+    "S04_CooldownReductionCDR"
+   ],
+   "slots": [
+    "Amulet",
+    "Focus",
+    "Gloves",
+    "Helm",
+    "Ring",
+    "Shield",
+    "Totem"
+   ],
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Critical Strike Chance",
+   "attribute": "Crit_Percent_Bonus",
+   "ids": [
+    "S04_CritChance",
+    "S04_CritChanceJewelry"
+   ],
+   "slots": [
+    "Amulet",
+    "Gloves",
+    "Ring",
+    "Shield"
+   ],
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Critical Strike Damage Multiplier",
+   "attribute": "Bucketed_Multiplicative_Crit_Damage",
+   "ids": [
+    "S04_CritDamage",
+    "X2_CritDamage_Greater"
+   ],
+   "slots": [
+    "Amulet",
+    "Gloves",
+    "Ring",
+    "Weapon1H",
+    "Weapon2H"
+   ],
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Damage Reduction",
+   "attribute": "Damage_Reduction",
+   "ids": [
+    "S04_DamageReduction"
+   ],
+   "slots": [
+    "Shield"
+   ],
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Damage over Time Multiplier",
+   "attribute": "Bucketed_Multiplicative_DoT_Damage",
+   "ids": [
+    "S04_Damage_DoT",
+    "X2_Damage_DoT_Greater"
+   ],
+   "slots": [
+    "Amulet",
+    "Gloves",
+    "Ring",
+    "Weapon1H",
+    "Weapon2H"
+   ],
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Dexterity",
+   "attribute": "Dexterity",
+   "ids": [
+    "S04_CoreStat_Dexterity",
+    "X2_CoreStat_Dexterity_Greater"
+   ],
+   "slots": [
+    "Amulet",
+    "Boots",
+    "Chest",
+    "Gloves",
+    "Helm",
+    "Pants",
+    "Ring",
+    "Shield",
+    "Weapon1H",
+    "Weapon2H"
+   ],
+   "classes": [
+    "Rogue",
+    "Spiritborn"
+   ]
+  },
+  {
+   "text": "Dodge Chance",
+   "attribute": "Dodge_Chance_Bonus",
+   "ids": [
+    "S04_Dodge"
+   ],
+   "slots": [
+    "Boots",
+    "Pants"
+   ],
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Energy On Kill",
+   "attribute": "Resource_On_Kill",
+   "ids": [
+    "S04_Resource_On_Kill_Energy"
+   ],
+   "slots": [
+    "Amulet",
+    "Ring",
+    "Weapon2H"
+   ],
+   "classes": [
+    "Rogue"
+   ]
+  },
+  {
+   "text": "Energy Regeneration",
+   "attribute": "Resource_Regen_Per_Second",
+   "ids": [
+    "S04_Resource_Per_Second_Energy"
+   ],
+   "slots": [
+    "Boots",
+    "Chest",
+    "Helm",
+    "Pants"
+   ],
+   "classes": [
+    "Rogue"
+   ]
+  },
+  {
+   "text": "Essence On Kill",
+   "attribute": "Resource_On_Kill",
+   "ids": [
+    "S04_Resource_On_Kill_Essence"
+   ],
+   "slots": [
+    "Amulet",
+    "Focus",
+    "Ring",
+    "Shield",
+    "Totem",
+    "Weapon2H"
+   ],
+   "classes": [
+    "Necromancer"
+   ]
+  },
+  {
+   "text": "Essence Regeneration",
+   "attribute": "Resource_Regen_Per_Second",
+   "ids": [
+    "S04_Resource_Per_Second_Essence"
+   ],
+   "slots": [
+    "Boots",
+    "Chest",
+    "Helm",
+    "Pants"
+   ],
+   "classes": [
+    "Necromancer"
+   ]
+  },
+  {
+   "text": "Faith Regeneration",
+   "attribute": "Resource_Regen_Per_Second",
+   "ids": [
+    "S04_Resource_Per_Second_Faith"
+   ],
+   "slots": [
+    "Boots",
+    "Chest",
+    "Helm",
+    "Pants"
+   ],
+   "classes": [
+    "Paladin"
+   ]
+  },
+  {
+   "text": "Fire Damage Multiplier",
+   "attribute": "Bucketed_Multiplicative_Damage_Type",
+   "ids": [
+    "X2_DamageType_Fire",
+    "X2_DamageType_Fire_Greater"
+   ],
+   "slots": [
+    "Amulet",
+    "Gloves",
+    "Ring",
+    "Weapon1H",
+    "Weapon2H"
+   ],
+   "classes": [
+    "Sorcerer",
+    "Barbarian",
+    "Spiritborn",
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Fire Resistance",
+   "attribute": "Resistance",
+   "ids": [
+    "S04_Resistance_Single_Fire"
+   ],
+   "slots": [
+    "Amulet",
+    "Boots",
+    "Chest",
+    "Gloves",
+    "Helm",
+    "Pants",
+    "Ring",
+    "Shield"
+   ],
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Fortify Generation",
+   "attribute": "Fortified_Health_Application_Bonus",
+   "ids": [
+    "S11_FortifyGeneration"
+   ],
+   "slots": [
+    "Boots",
+    "Chest",
+    "Gloves",
+    "Helm",
+    "Pants",
+    "Shield"
+   ],
+   "classes": [
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Paladin",
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Fury On Kill",
+   "attribute": "Resource_On_Kill",
+   "ids": [
+    "S04_Resource_On_Kill_Fury"
+   ],
+   "slots": [
+    "Amulet",
+    "Ring",
+    "Weapon2H"
+   ],
+   "classes": [
+    "Barbarian"
+   ]
+  },
+  {
+   "text": "Fury Regeneration",
+   "attribute": "Resource_Regen_Per_Second",
+   "ids": [
+    "S04_Resource_Per_Second_Fury"
+   ],
+   "slots": [
+    "Boots",
+    "Chest",
+    "Helm",
+    "Pants"
+   ],
+   "classes": [
+    "Barbarian"
+   ]
+  },
+  {
+   "text": "Healing Received",
+   "attribute": "Bonus_Healing_Received_Percent",
+   "ids": [
+    "S04_HealingPercent"
+   ],
+   "slots": [
+    "Boots",
+    "Chest",
+    "Helm",
+    "Pants",
+    "Shield"
+   ],
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Holy Damage Multiplier",
+   "attribute": "Bucketed_Multiplicative_Damage_Type",
+   "ids": [
+    "X2_DamageType_Holy",
+    "X2_DamageType_Holy_Greater"
+   ],
+   "slots": [
+    "Amulet",
+    "Gloves",
+    "Ring",
+    "Weapon1H",
+    "Weapon2H"
+   ],
+   "classes": [
+    "Paladin"
+   ]
+  },
+  {
+   "text": "Impairment Reduction",
+   "attribute": "CC_Duration_Reduction",
+   "ids": [
+    "S04_CC_Duration_Reduction"
+   ],
+   "slots": [
+    "Boots",
+    "Chest",
+    "Helm",
+    "Pants",
+    "Shield"
+   ],
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Intelligence",
+   "attribute": "Intelligence",
+   "ids": [
+    "S04_CoreStat_Intelligence",
+    "X2_CoreStat_Intelligence_Greater"
+   ],
+   "slots": [
+    "Amulet",
+    "Boots",
+    "Chest",
+    "Gloves",
+    "Helm",
+    "Pants",
+    "Ring",
+    "Shield",
+    "Weapon1H",
+    "Weapon2H"
+   ],
+   "classes": [
+    "Sorcerer",
+    "Necromancer"
+   ]
+  },
+  {
+   "text": "Life On Hit",
+   "attribute": "Flat_Hitpoints_On_Hit_Unscaled_By_Player_Health",
+   "ids": [
+    "S04_LifePerHit",
+    "X2_LifePerHit_2H",
+    "X2_LifePerHit_Greater"
+   ],
+   "slots": [
+    "Amulet",
+    "Gloves",
+    "Ring",
+    "Weapon1H",
+    "Weapon2H"
+   ],
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Life On Kill",
+   "attribute": "Flat_Hitpoints_On_Kill_Unscaled_By_Player_Health",
+   "ids": [
+    "S11_LifeOnKill",
+    "S11_LifeOnKill_Greater",
+    "S11_LifeOnKill_Greater_Warlock",
+    "S11_LifeOnKill_Warlock"
+   ],
+   "slots": [
+    "Boots",
+    "Chest",
+    "Pants",
+    "Ring",
+    "Weapon1H",
+    "Weapon2H"
+   ],
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Life Regeneration",
+   "attribute": "No_Damage_Taken_Flat_Hitpoints_Regen_Per_Second_Unscaled_By_Player_Health",
+   "ids": [
+    "S04_LifeRegen",
+    "S04_LifeRegen_Lesser"
+   ],
+   "slots": [
+    "Amulet",
+    "Boots",
+    "Chest",
+    "Gloves",
+    "Helm",
+    "Pants",
+    "Ring",
+    "Shield"
+   ],
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Lightning Damage Multiplier",
+   "attribute": "Bucketed_Multiplicative_Damage_Type",
+   "ids": [
+    "X2_DamageType_Lightning",
+    "X2_DamageType_Lightning_Greater"
+   ],
+   "slots": [
+    "Amulet",
+    "Gloves",
+    "Ring",
+    "Weapon1H",
+    "Weapon2H"
+   ],
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Spiritborn"
+   ]
+  },
+  {
+   "text": "Lightning Resistance",
+   "attribute": "Resistance",
+   "ids": [
+    "S04_Resistance_Single_Lightning"
+   ],
+   "slots": [
+    "Amulet",
+    "Boots",
+    "Chest",
+    "Gloves",
+    "Helm",
+    "Pants",
+    "Ring",
+    "Shield"
+   ],
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Lucky Hit Chance",
+   "attribute": "Combat_Effect_Chance_Bonus",
+   "ids": [
+    "S04_Luck",
+    "S04_LuckJewelry"
+   ],
+   "slots": [
+    "Amulet",
+    "Focus",
+    "Gloves",
+    "Helm",
+    "Ring",
+    "Totem"
+   ],
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Lucky Hit: Chance to Restore Primary Resource",
+   "attribute": "Proc_Resource_On_Hit_Flat_All_Primary",
+   "ids": [
+    "S10_Lucky_Hit_Resource_Flat"
+   ],
+   "slots": [
+    "Gloves",
+    "Weapon1H",
+    "Weapon2H"
+   ],
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Mana On Kill",
+   "attribute": "Resource_On_Kill",
+   "ids": [
+    "S04_Resource_On_Kill_Mana"
+   ],
+   "slots": [
+    "Amulet",
+    "Focus",
+    "Ring",
+    "Shield",
+    "Totem",
+    "Weapon2H"
+   ],
+   "classes": [
+    "Sorcerer"
+   ]
+  },
+  {
+   "text": "Mana Regeneration",
+   "attribute": "Resource_Regen_Per_Second",
+   "ids": [
+    "S04_Resource_Per_Second_Mana"
+   ],
+   "slots": [
+    "Boots",
+    "Chest",
+    "Helm",
+    "Pants"
+   ],
+   "classes": [
+    "Sorcerer"
+   ]
+  },
+  {
+   "text": "Maximum Evade Charges",
+   "attribute": "Evade_Max_Charges",
+   "ids": [
+    "X2_Evade_Charges"
+   ],
+   "slots": [
+    "Boots"
+   ],
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Maximum Life",
+   "attribute": "Flat_Hitpoints_Max_Bonus_Unscaled_By_Player_Health",
+   "ids": [
+    "S04_Life",
+    "X2_Life_Greater"
+   ],
+   "slots": [
+    "Amulet",
+    "Boots",
+    "Chest",
+    "Gloves",
+    "Helm",
+    "Pants",
+    "Ring",
+    "Weapon1H",
+    "Weapon2H"
+   ],
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Maximum Resource",
+   "attribute": "Resource_All_Primary_Max_Bonus",
+   "ids": [
+    "S04_Resource_Max_AllClasses"
+   ],
+   "slots": [
+    "Amulet",
+    "Chest",
+    "Focus",
+    "Helm",
+    "Totem"
+   ],
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Movement Speed",
+   "attribute": "Movement_Bonus_Run_Speed",
+   "ids": [
+    "S04_Movement_Speed"
+   ],
+   "slots": [
+    "Amulet",
+    "Boots"
+   ],
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Movement Speed after Evading",
+   "attribute": "Evade_Movement_Speed",
+   "ids": [
+    "X2_Evade_MovementSpeed"
+   ],
+   "slots": [
+    "Boots"
+   ],
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Physical Damage Multiplier",
+   "attribute": "Bucketed_Multiplicative_Damage_Type",
+   "ids": [
+    "X2_DamageType_Physical",
+    "X2_DamageType_Physical_Greater"
+   ],
+   "slots": [
+    "Amulet",
+    "Gloves",
+    "Ring",
+    "Weapon1H",
+    "Weapon2H"
+   ],
+   "classes": [
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Physical Resistance",
+   "attribute": "Resistance",
+   "ids": [
+    "S04_Resistance_Single_Physical"
+   ],
+   "slots": [
+    "Amulet",
+    "Boots",
+    "Chest",
+    "Gloves",
+    "Helm",
+    "Pants",
+    "Ring",
+    "Shield"
+   ],
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Poison Damage Multiplier",
+   "attribute": "Bucketed_Multiplicative_Damage_Type",
+   "ids": [
+    "X2_DamageType_Poison",
+    "X2_DamageType_Poison_Greater"
+   ],
+   "slots": [
+    "Amulet",
+    "Gloves",
+    "Ring",
+    "Weapon1H",
+    "Weapon2H"
+   ],
+   "classes": [
+    "Druid",
+    "Rogue",
+    "Spiritborn"
+   ]
+  },
+  {
+   "text": "Poison Resistance",
+   "attribute": "Resistance",
+   "ids": [
+    "S04_Resistance_Single_Poison"
+   ],
+   "slots": [
+    "Amulet",
+    "Boots",
+    "Chest",
+    "Gloves",
+    "Helm",
+    "Pants",
+    "Ring",
+    "Shield"
+   ],
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Potion Capacity",
+   "attribute": "Potion_Max_Doses_Bonus",
+   "ids": [
+    "S04_PotionCharges"
+   ],
+   "slots": [
+    "Pants"
+   ],
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Ranks to Abyss Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Warlock_Category_Abyss"
+   ],
+   "slots": [
+    "Amulet",
+    "Helm"
+   ],
+   "classes": [
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Ranks to Advance",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Paladin_Basic_Advance"
+   ],
+   "slots": [
+    "Pants"
+   ],
+   "classes": [
+    "Paladin"
+   ]
+  },
+  {
+   "text": "Ranks to Aegis",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Paladin_Valor_Aegis"
+   ],
+   "slots": [
+    "Helm"
+   ],
+   "classes": [
+    "Paladin"
+   ]
+  },
+  {
+   "text": "Ranks to Agility Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Rogue_Category_Agility"
+   ],
+   "slots": [
+    "Amulet",
+    "Boots"
+   ],
+   "classes": [
+    "Rogue"
+   ]
+  },
+  {
+   "text": "Ranks to All Skills",
+   "attribute": "Skill_Rank_All_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_AllSkills"
+   ],
+   "slots": [
+    "Amulet"
+   ],
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Ranks to Armored Hide",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X1_SkillRankBonus_Spiritborn_Special_ArmoredHide"
+   ],
+   "slots": [
+    "Chest"
+   ],
+   "classes": [
+    "Spiritborn"
+   ]
+  },
+  {
+   "text": "Ranks to Arrow Storm",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Rogue_Special_ArrowStorm"
+   ],
+   "slots": [
+    "Amulet"
+   ],
+   "classes": [
+    "Rogue"
+   ]
+  },
+  {
+   "text": "Ranks to Aura Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Paladin_Category_Aura"
+   ],
+   "slots": [
+    "Amulet",
+    "Chest"
+   ],
+   "classes": [
+    "Paladin"
+   ]
+  },
+  {
+   "text": "Ranks to Ball Lightning",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Sorc_Special_BallLightning"
+   ],
+   "slots": [
+    "Boots"
+   ],
+   "classes": [
+    "Sorcerer"
+   ]
+  },
+  {
+   "text": "Ranks to Barrage",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Rogue_Core_Barrage"
+   ],
+   "slots": [
+    "Gloves"
+   ],
+   "classes": [
+    "Rogue"
+   ]
+  },
+  {
+   "text": "Ranks to Bash",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Barb_Basic_Bash"
+   ],
+   "slots": [
+    "Pants"
+   ],
+   "classes": [
+    "Barbarian"
+   ]
+  },
+  {
+   "text": "Ranks to Basic Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Generic_Category_Basic"
+   ],
+   "slots": [
+    "Amulet",
+    "Pants"
+   ],
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Ranks to Blade Shift",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Rogue_Basic_BladeShift"
+   ],
+   "slots": [
+    "Pants"
+   ],
+   "classes": [
+    "Rogue"
+   ]
+  },
+  {
+   "text": "Ranks to Blazing Scream",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Warlock_Core_BlazingScream"
+   ],
+   "slots": [
+    "Gloves"
+   ],
+   "classes": [
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Ranks to Blessed Hammer",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Paladin_Core_BlessedHammer"
+   ],
+   "slots": [
+    "Gloves"
+   ],
+   "classes": [
+    "Paladin"
+   ]
+  },
+  {
+   "text": "Ranks to Blessed Shield",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Paladin_Core_BlessedShield"
+   ],
+   "slots": [
+    "Gloves"
+   ],
+   "classes": [
+    "Paladin"
+   ]
+  },
+  {
+   "text": "Ranks to Blight",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Necro_Core_Blight"
+   ],
+   "slots": [
+    "Gloves"
+   ],
+   "classes": [
+    "Necromancer"
+   ]
+  },
+  {
+   "text": "Ranks to Blizzard",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Sorc_Special_Blizzard"
+   ],
+   "slots": [
+    "Boots"
+   ],
+   "classes": [
+    "Sorcerer"
+   ]
+  },
+  {
+   "text": "Ranks to Blood Howl",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Druid_Special_BloodHowl"
+   ],
+   "slots": [
+    "Chest"
+   ],
+   "classes": [
+    "Druid"
+   ]
+  },
+  {
+   "text": "Ranks to Blood Lance",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Necro_Core_BloodLance"
+   ],
+   "slots": [
+    "Gloves"
+   ],
+   "classes": [
+    "Necromancer"
+   ]
+  },
+  {
+   "text": "Ranks to Blood Mist",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Necro_Special_BloodMist"
+   ],
+   "slots": [
+    "Chest"
+   ],
+   "classes": [
+    "Necromancer"
+   ]
+  },
+  {
+   "text": "Ranks to Blood Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Necro_Category_Blood"
+   ],
+   "slots": [
+    "Amulet"
+   ],
+   "classes": [
+    "Necromancer"
+   ]
+  },
+  {
+   "text": "Ranks to Blood Surge",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Necro_Core_BloodSurge"
+   ],
+   "slots": [
+    "Gloves"
+   ],
+   "classes": [
+    "Necromancer"
+   ]
+  },
+  {
+   "text": "Ranks to Bludgeoning Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Barb_Category_Bludgeoning"
+   ],
+   "slots": [
+    "Amulet"
+   ],
+   "classes": [
+    "Barbarian"
+   ]
+  },
+  {
+   "text": "Ranks to Bombardment",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Warlock_Core_Bombardment"
+   ],
+   "slots": [
+    "Gloves"
+   ],
+   "classes": [
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Ranks to Bone Prison",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Necro_Special_BonePrison"
+   ],
+   "slots": [
+    "Chest"
+   ],
+   "classes": [
+    "Necromancer"
+   ]
+  },
+  {
+   "text": "Ranks to Bone Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Necro_Category_Bone"
+   ],
+   "slots": [
+    "Amulet"
+   ],
+   "classes": [
+    "Necromancer"
+   ]
+  },
+  {
+   "text": "Ranks to Bone Spear",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Necro_Core_BoneSpear"
+   ],
+   "slots": [
+    "Gloves"
+   ],
+   "classes": [
+    "Necromancer"
+   ]
+  },
+  {
+   "text": "Ranks to Bone Spirit",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Necro_Special_BoneSpirit"
+   ],
+   "slots": [
+    "Boots"
+   ],
+   "classes": [
+    "Necromancer"
+   ]
+  },
+  {
+   "text": "Ranks to Bone Splinters",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Necro_Basic_BoneSplinters"
+   ],
+   "slots": [
+    "Pants"
+   ],
+   "classes": [
+    "Necromancer"
+   ]
+  },
+  {
+   "text": "Ranks to Boulder",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Druid_Special_Boulder"
+   ],
+   "slots": [
+    "Boots"
+   ],
+   "classes": [
+    "Druid"
+   ]
+  },
+  {
+   "text": "Ranks to Brandish",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Paladin_Basic_Brandish"
+   ],
+   "slots": [
+    "Pants"
+   ],
+   "classes": [
+    "Paladin"
+   ]
+  },
+  {
+   "text": "Ranks to Brawling Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Barb_Category_Brawling"
+   ],
+   "slots": [
+    "Amulet",
+    "Boots"
+   ],
+   "classes": [
+    "Barbarian"
+   ]
+  },
+  {
+   "text": "Ranks to Caltrops",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Rogue_Special_Caltrops"
+   ],
+   "slots": [
+    "Boots"
+   ],
+   "classes": [
+    "Rogue"
+   ]
+  },
+  {
+   "text": "Ranks to Centipede Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Spiritborn_Category_Centipede"
+   ],
+   "slots": [
+    "Amulet"
+   ],
+   "classes": [
+    "Spiritborn"
+   ]
+  },
+  {
+   "text": "Ranks to Chain Lightning",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Sorc_Core_3_ChainLightning"
+   ],
+   "slots": [
+    "Gloves"
+   ],
+   "classes": [
+    "Sorcerer"
+   ]
+  },
+  {
+   "text": "Ranks to Challenging Shout",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Barb_Special_ChallengingShout"
+   ],
+   "slots": [
+    "Chest"
+   ],
+   "classes": [
+    "Barbarian"
+   ]
+  },
+  {
+   "text": "Ranks to Charge",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Barb_Special_Charge"
+   ],
+   "slots": [
+    "Boots"
+   ],
+   "classes": [
+    "Barbarian"
+   ]
+  },
+  {
+   "text": "Ranks to Charged Bolts",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Sorc_Core_4_ChargedBolts"
+   ],
+   "slots": [
+    "Gloves"
+   ],
+   "classes": [
+    "Sorcerer"
+   ]
+  },
+  {
+   "text": "Ranks to Clash",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Paladin_Basic_Clash"
+   ],
+   "slots": [
+    "Pants"
+   ],
+   "classes": [
+    "Paladin"
+   ]
+  },
+  {
+   "text": "Ranks to Claw",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Druid_Basic_Claw"
+   ],
+   "slots": [
+    "Pants"
+   ],
+   "classes": [
+    "Druid"
+   ]
+  },
+  {
+   "text": "Ranks to Cold Imbuement",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Rogue_Special_ColdImbue"
+   ],
+   "slots": [
+    "Helm"
+   ],
+   "classes": [
+    "Rogue"
+   ]
+  },
+  {
+   "text": "Ranks to Command Fallen",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Warlock_Basic_CommandFallen"
+   ],
+   "slots": [
+    "Pants"
+   ],
+   "classes": [
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Ranks to Companion Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Druid_Category_Companion"
+   ],
+   "slots": [
+    "Amulet",
+    "Helm"
+   ],
+   "classes": [
+    "Druid"
+   ]
+  },
+  {
+   "text": "Ranks to Concealment",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Rogue_Special_Concealment"
+   ],
+   "slots": [
+    "Chest"
+   ],
+   "classes": [
+    "Rogue"
+   ]
+  },
+  {
+   "text": "Ranks to Concussive Stormp",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X1_SkillRankBonus_Spiritborn_Special_ConcussiveStormp"
+   ],
+   "slots": [
+    "Chest"
+   ],
+   "classes": [
+    "Spiritborn"
+   ]
+  },
+  {
+   "text": "Ranks to Condemn",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Paladin_Justice_Condemn"
+   ],
+   "slots": [
+    "Boots"
+   ],
+   "classes": [
+    "Paladin"
+   ]
+  },
+  {
+   "text": "Ranks to Conjuration Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Sorc_Category_Conjuration"
+   ],
+   "slots": [
+    "Amulet",
+    "Helm"
+   ],
+   "classes": [
+    "Sorcerer"
+   ]
+  },
+  {
+   "text": "Ranks to Consecration",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Paladin_Justice_Consecration"
+   ],
+   "slots": [
+    "Boots"
+   ],
+   "classes": [
+    "Paladin"
+   ]
+  },
+  {
+   "text": "Ranks to Core Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Generic_Category_Core"
+   ],
+   "slots": [
+    "Amulet",
+    "Gloves"
+   ],
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Ranks to Corpse Explosion",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Necro_Special_CorpseExplosion"
+   ],
+   "slots": [
+    "Chest"
+   ],
+   "classes": [
+    "Necromancer"
+   ]
+  },
+  {
+   "text": "Ranks to Corpse Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Necro_Category_Corpse"
+   ],
+   "slots": [
+    "Amulet",
+    "Boots"
+   ],
+   "classes": [
+    "Necromancer"
+   ]
+  },
+  {
+   "text": "Ranks to Corpse Tendrils",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Necro_Special_CorpseTendrils"
+   ],
+   "slots": [
+    "Boots"
+   ],
+   "classes": [
+    "Necromancer"
+   ]
+  },
+  {
+   "text": "Ranks to Counterattack",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X1_SkillRankBonus_Spiritborn_Special_Counterattack"
+   ],
+   "slots": [
+    "Chest"
+   ],
+   "classes": [
+    "Spiritborn"
+   ]
+  },
+  {
+   "text": "Ranks to Crushing Hand",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X1_SkillRankBonus_Spiritborn_Core_CrushingHand"
+   ],
+   "slots": [
+    "Gloves"
+   ],
+   "classes": [
+    "Spiritborn"
+   ]
+  },
+  {
+   "text": "Ranks to Curse Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Necro_Category_Curse"
+   ],
+   "slots": [
+    "Amulet",
+    "Helm"
+   ],
+   "classes": [
+    "Necromancer"
+   ]
+  },
+  {
+   "text": "Ranks to Cutthroat Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Rogue_Category_Cutthroat"
+   ],
+   "slots": [
+    "Amulet"
+   ],
+   "classes": [
+    "Rogue"
+   ]
+  },
+  {
+   "text": "Ranks to Cyclone Armor",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Druid_Special_CycloneArmor"
+   ],
+   "slots": [
+    "Chest"
+   ],
+   "classes": [
+    "Druid"
+   ]
+  },
+  {
+   "text": "Ranks to Dance of Knives",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X1_SkillRankBonus_Rogue_Special_DanceOfKnives"
+   ],
+   "slots": [
+    "Gloves"
+   ],
+   "classes": [
+    "Rogue"
+   ]
+  },
+  {
+   "text": "Ranks to Dark Prison",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Warlock_Special_DarkPrison"
+   ],
+   "slots": [
+    "Chest"
+   ],
+   "classes": [
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Ranks to Dark Shroud",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Rogue_Special_DarkShroud"
+   ],
+   "slots": [
+    "Chest"
+   ],
+   "classes": [
+    "Rogue"
+   ]
+  },
+  {
+   "text": "Ranks to Darkness Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Necro_Category_Darkness"
+   ],
+   "slots": [
+    "Amulet"
+   ],
+   "classes": [
+    "Necromancer"
+   ]
+  },
+  {
+   "text": "Ranks to Dash",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Rogue_Special_Dash"
+   ],
+   "slots": [
+    "Boots"
+   ],
+   "classes": [
+    "Rogue"
+   ]
+  },
+  {
+   "text": "Ranks to Death Blow",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Barb_Special_DeathBlow"
+   ],
+   "slots": [
+    "Helm"
+   ],
+   "classes": [
+    "Barbarian"
+   ]
+  },
+  {
+   "text": "Ranks to Debilitating Roar",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Druid_Special_DebilitatingRoar"
+   ],
+   "slots": [
+    "Chest"
+   ],
+   "classes": [
+    "Druid"
+   ]
+  },
+  {
+   "text": "Ranks to Decompose",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Necro_Basic_Decompose"
+   ],
+   "slots": [
+    "Pants"
+   ],
+   "classes": [
+    "Necromancer"
+   ]
+  },
+  {
+   "text": "Ranks to Decrepify",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Necro_Special_Decrepify"
+   ],
+   "slots": [
+    "Helm"
+   ],
+   "classes": [
+    "Necromancer"
+   ]
+  },
+  {
+   "text": "Ranks to Defensive Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Generic_Category_Defensive"
+   ],
+   "slots": [
+    "Amulet",
+    "Chest"
+   ],
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Spiritborn",
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Ranks to Defiance Aura",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Paladin_Aura_DefianceAura"
+   ],
+   "slots": [
+    "Chest"
+   ],
+   "classes": [
+    "Paladin"
+   ]
+  },
+  {
+   "text": "Ranks to Demonology Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Warlock_Category_Demonology"
+   ],
+   "slots": [
+    "Amulet",
+    "Helm"
+   ],
+   "classes": [
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Ranks to Disciple Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Paladin_Category_Disciple"
+   ],
+   "slots": [
+    "Amulet"
+   ],
+   "classes": [
+    "Paladin"
+   ]
+  },
+  {
+   "text": "Ranks to Divine Lance",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Paladin_Core_DivineLance"
+   ],
+   "slots": [
+    "Gloves"
+   ],
+   "classes": [
+    "Paladin"
+   ]
+  },
+  {
+   "text": "Ranks to Doom",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Warlock_Basic_Doom"
+   ],
+   "slots": [
+    "Pants"
+   ],
+   "classes": [
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Ranks to Double Swing",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Barb_Core_DoubleSwing"
+   ],
+   "slots": [
+    "Gloves"
+   ],
+   "classes": [
+    "Barbarian"
+   ]
+  },
+  {
+   "text": "Ranks to Dread Claws",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Warlock_Core_DreadClaws"
+   ],
+   "slots": [
+    "Gloves"
+   ],
+   "classes": [
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Ranks to Dual Wield Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Barb_Category_DualWield"
+   ],
+   "slots": [
+    "Amulet"
+   ],
+   "classes": [
+    "Barbarian"
+   ]
+  },
+  {
+   "text": "Ranks to Dust Devils",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Barb_Special_DustDevils"
+   ],
+   "slots": [
+    "Amulet"
+   ],
+   "classes": [
+    "Barbarian"
+   ]
+  },
+  {
+   "text": "Ranks to Eagle Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Spiritborn_Category_Eagle"
+   ],
+   "slots": [
+    "Amulet"
+   ],
+   "classes": [
+    "Spiritborn"
+   ]
+  },
+  {
+   "text": "Ranks to Earth Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Druid_Category_Earth"
+   ],
+   "slots": [
+    "Amulet"
+   ],
+   "classes": [
+    "Druid"
+   ]
+  },
+  {
+   "text": "Ranks to Earth Spike",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Druid_Basic_Earthspike"
+   ],
+   "slots": [
+    "Pants"
+   ],
+   "classes": [
+    "Druid"
+   ]
+  },
+  {
+   "text": "Ranks to Earthen Bulwark",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Druid_Special_EarthenBulwark"
+   ],
+   "slots": [
+    "Chest"
+   ],
+   "classes": [
+    "Druid"
+   ]
+  },
+  {
+   "text": "Ranks to Earthquake",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Barb_Special_Earthquake"
+   ],
+   "slots": [
+    "Amulet"
+   ],
+   "classes": [
+    "Barbarian"
+   ]
+  },
+  {
+   "text": "Ranks to Falling Star",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Paladin_Valor_FallingStar"
+   ],
+   "slots": [
+    "Helm"
+   ],
+   "classes": [
+    "Paladin"
+   ]
+  },
+  {
+   "text": "Ranks to Familiar",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X1_SkillRankBonus_Sorc_Special_Familiar"
+   ],
+   "slots": [
+    "Helm"
+   ],
+   "classes": [
+    "Sorcerer"
+   ]
+  },
+  {
+   "text": "Ranks to Fanaticism Aura",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Paladin_Aura_FanaticismAura"
+   ],
+   "slots": [
+    "Chest"
+   ],
+   "classes": [
+    "Paladin"
+   ]
+  },
+  {
+   "text": "Ranks to Fireball",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Sorc_Core_1_Fireball"
+   ],
+   "slots": [
+    "Gloves"
+   ],
+   "classes": [
+    "Sorcerer"
+   ]
+  },
+  {
+   "text": "Ranks to Firewall",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Sorc_Special_Firewall"
+   ],
+   "slots": [
+    "Boots"
+   ],
+   "classes": [
+    "Sorcerer"
+   ]
+  },
+  {
+   "text": "Ranks to Flame Shield",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Sorc_Special_FlameShield"
+   ],
+   "slots": [
+    "Chest"
+   ],
+   "classes": [
+    "Sorcerer"
+   ]
+  },
+  {
+   "text": "Ranks to Flay",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Barb_Basic_Flay"
+   ],
+   "slots": [
+    "Pants"
+   ],
+   "classes": [
+    "Barbarian"
+   ]
+  },
+  {
+   "text": "Ranks to Flurry",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Rogue_Core_Flurry"
+   ],
+   "slots": [
+    "Gloves"
+   ],
+   "classes": [
+    "Rogue"
+   ]
+  },
+  {
+   "text": "Ranks to Focus Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "X1_SkillRankBonus_Spiritborn_Category_Focus"
+   ],
+   "slots": [
+    "Amulet",
+    "Boots"
+   ],
+   "classes": [
+    "Spiritborn"
+   ]
+  },
+  {
+   "text": "Ranks to Forceful Arrow",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Rogue_Basic_ForcefulArrow"
+   ],
+   "slots": [
+    "Pants"
+   ],
+   "classes": [
+    "Rogue"
+   ]
+  },
+  {
+   "text": "Ranks to Frenzy",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Barb_Basic_Frenzy"
+   ],
+   "slots": [
+    "Pants"
+   ],
+   "classes": [
+    "Barbarian"
+   ]
+  },
+  {
+   "text": "Ranks to Frost Nova",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Sorc_Special_FrostNova"
+   ],
+   "slots": [
+    "Chest"
+   ],
+   "classes": [
+    "Sorcerer"
+   ]
+  },
+  {
+   "text": "Ranks to Frost Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Sorc_Category_Frost"
+   ],
+   "slots": [
+    "Amulet"
+   ],
+   "classes": [
+    "Sorcerer"
+   ]
+  },
+  {
+   "text": "Ranks to Frozen Orb",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Sorc_Core_6_FrozenOrb"
+   ],
+   "slots": [
+    "Gloves"
+   ],
+   "classes": [
+    "Sorcerer"
+   ]
+  },
+  {
+   "text": "Ranks to Golem",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Necro_Talent_Golem"
+   ],
+   "slots": [
+    "Chest"
+   ],
+   "classes": [
+    "Necromancer"
+   ]
+  },
+  {
+   "text": "Ranks to Gorilla Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Spiritborn_Category_Gorilla"
+   ],
+   "slots": [
+    "Amulet"
+   ],
+   "classes": [
+    "Spiritborn"
+   ]
+  },
+  {
+   "text": "Ranks to Grenade",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Rogue_Special_Grenade"
+   ],
+   "slots": [
+    "Amulet"
+   ],
+   "classes": [
+    "Rogue"
+   ]
+  },
+  {
+   "text": "Ranks to Grenade Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Rogue_Category_Grenade"
+   ],
+   "slots": [
+    "Amulet"
+   ],
+   "classes": [
+    "Rogue"
+   ]
+  },
+  {
+   "text": "Ranks to Ground Stomp",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Barb_Special_GroundStomp"
+   ],
+   "slots": [
+    "Chest"
+   ],
+   "classes": [
+    "Barbarian"
+   ]
+  },
+  {
+   "text": "Ranks to Hammer of the Ancients",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Barb_Core_HammeroftheAncients",
+    "X2_SkillRankBonus_Barb_Special_Ancients"
+   ],
+   "slots": [
+    "Amulet",
+    "Gloves"
+   ],
+   "classes": [
+    "Barbarian"
+   ]
+  },
+  {
+   "text": "Ranks to Heartseeker",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Rogue_Basic_Heartseeker"
+   ],
+   "slots": [
+    "Pants"
+   ],
+   "classes": [
+    "Rogue"
+   ]
+  },
+  {
+   "text": "Ranks to Hell Fracture",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Warlock_Core_HellFracture"
+   ],
+   "slots": [
+    "Gloves"
+   ],
+   "classes": [
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Ranks to Hellfire Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Warlock_Category_Hellfire"
+   ],
+   "slots": [
+    "Amulet",
+    "Boots"
+   ],
+   "classes": [
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Ranks to Hellion Sting",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Warlock_Basic_HellionSting"
+   ],
+   "slots": [
+    "Pants"
+   ],
+   "classes": [
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Ranks to Hemorrhage",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Necro_Basic_Hemorrhage"
+   ],
+   "slots": [
+    "Pants"
+   ],
+   "classes": [
+    "Necromancer"
+   ]
+  },
+  {
+   "text": "Ranks to Holy Bolt",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Paladin_Basic_HolyBolt"
+   ],
+   "slots": [
+    "Pants"
+   ],
+   "classes": [
+    "Paladin"
+   ]
+  },
+  {
+   "text": "Ranks to Holy Light Aura",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Paladin_Aura_HolyLightAura"
+   ],
+   "slots": [
+    "Chest"
+   ],
+   "classes": [
+    "Paladin"
+   ]
+  },
+  {
+   "text": "Ranks to Human",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Druid_Special_Human"
+   ],
+   "slots": [
+    "Amulet"
+   ],
+   "classes": [
+    "Druid"
+   ]
+  },
+  {
+   "text": "Ranks to Hurricane",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Druid_Special_Hurricane"
+   ],
+   "slots": [
+    "Boots"
+   ],
+   "classes": [
+    "Druid"
+   ]
+  },
+  {
+   "text": "Ranks to Hydra",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Sorc_Special_Hydra"
+   ],
+   "slots": [
+    "Helm"
+   ],
+   "classes": [
+    "Sorcerer"
+   ]
+  },
+  {
+   "text": "Ranks to Ice Armor",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Sorc_Special_IceArmor"
+   ],
+   "slots": [
+    "Chest"
+   ],
+   "classes": [
+    "Sorcerer"
+   ]
+  },
+  {
+   "text": "Ranks to Ice Blades",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Sorc_Special_IceBlades"
+   ],
+   "slots": [
+    "Helm"
+   ],
+   "classes": [
+    "Sorcerer"
+   ]
+  },
+  {
+   "text": "Ranks to Ice Shards",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Sorc_Core_2_IceShards"
+   ],
+   "slots": [
+    "Gloves"
+   ],
+   "classes": [
+    "Sorcerer"
+   ]
+  },
+  {
+   "text": "Ranks to Imbuement Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Rogue_Category_Imbuements"
+   ],
+   "slots": [
+    "Amulet",
+    "Helm"
+   ],
+   "classes": [
+    "Rogue"
+   ]
+  },
+  {
+   "text": "Ranks to Incinerate",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Sorc_Core_5_Incinerate"
+   ],
+   "slots": [
+    "Gloves"
+   ],
+   "classes": [
+    "Sorcerer"
+   ]
+  },
+  {
+   "text": "Ranks to Infernal Breath",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Warlock_Special_InfernalBreath"
+   ],
+   "slots": [
+    "Boots"
+   ],
+   "classes": [
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Ranks to Invigorating Strike",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Rogue_Basic_InvigoratingStrike"
+   ],
+   "slots": [
+    "Pants"
+   ],
+   "classes": [
+    "Rogue"
+   ]
+  },
+  {
+   "text": "Ranks to Iron Maiden",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Necro_Special_IronMaiden"
+   ],
+   "slots": [
+    "Helm"
+   ],
+   "classes": [
+    "Necromancer"
+   ]
+  },
+  {
+   "text": "Ranks to Iron Shrapnel",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Barb_Special_IronShrapnel"
+   ],
+   "slots": [
+    "Amulet"
+   ],
+   "classes": [
+    "Barbarian"
+   ]
+  },
+  {
+   "text": "Ranks to Iron Skin",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Barb_Special_IronSkin"
+   ],
+   "slots": [
+    "Chest"
+   ],
+   "classes": [
+    "Barbarian"
+   ]
+  },
+  {
+   "text": "Ranks to Jaguar Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Spiritborn_Category_Jaguar"
+   ],
+   "slots": [
+    "Amulet"
+   ],
+   "classes": [
+    "Spiritborn"
+   ]
+  },
+  {
+   "text": "Ranks to Judicator Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Paladin_Category_Judicator"
+   ],
+   "slots": [
+    "Amulet"
+   ],
+   "classes": [
+    "Paladin"
+   ]
+  },
+  {
+   "text": "Ranks to Juggernaut Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Paladin_Category_Juggernaut"
+   ],
+   "slots": [
+    "Amulet"
+   ],
+   "classes": [
+    "Paladin"
+   ]
+  },
+  {
+   "text": "Ranks to Justice Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Paladin_Category_Justice"
+   ],
+   "slots": [
+    "Amulet",
+    "Boots"
+   ],
+   "classes": [
+    "Paladin"
+   ]
+  },
+  {
+   "text": "Ranks to Kick",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Barb_Special_Kick"
+   ],
+   "slots": [
+    "Boots"
+   ],
+   "classes": [
+    "Barbarian"
+   ]
+  },
+  {
+   "text": "Ranks to Landslide",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Druid_Core_Landslide"
+   ],
+   "slots": [
+    "Gloves"
+   ],
+   "classes": [
+    "Druid"
+   ]
+  },
+  {
+   "text": "Ranks to Leap",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Barb_Special_Leap"
+   ],
+   "slots": [
+    "Boots"
+   ],
+   "classes": [
+    "Barbarian"
+   ]
+  },
+  {
+   "text": "Ranks to Lightning Spear",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Sorc_Special_LightningSpear"
+   ],
+   "slots": [
+    "Helm"
+   ],
+   "classes": [
+    "Sorcerer"
+   ]
+  },
+  {
+   "text": "Ranks to Lightning Storm",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Druid_Core_LightningStorm"
+   ],
+   "slots": [
+    "Gloves"
+   ],
+   "classes": [
+    "Druid"
+   ]
+  },
+  {
+   "text": "Ranks to Lunging Strike",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Barb_Basic_LungingStrike"
+   ],
+   "slots": [
+    "Pants"
+   ],
+   "classes": [
+    "Barbarian"
+   ]
+  },
+  {
+   "text": "Ranks to Macabre Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Necro_Category_Macabre"
+   ],
+   "slots": [
+    "Amulet",
+    "Chest"
+   ],
+   "classes": [
+    "Necromancer"
+   ]
+  },
+  {
+   "text": "Ranks to Marksman Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Rogue_Category_Marksman"
+   ],
+   "slots": [
+    "Amulet"
+   ],
+   "classes": [
+    "Rogue"
+   ]
+  },
+  {
+   "text": "Ranks to Mastery Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Sorc_Category_Mastery"
+   ],
+   "slots": [
+    "Amulet",
+    "Boots"
+   ],
+   "classes": [
+    "Sorcerer"
+   ]
+  },
+  {
+   "text": "Ranks to Maul",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Druid_Basic_Maul"
+   ],
+   "slots": [
+    "Pants"
+   ],
+   "classes": [
+    "Druid"
+   ]
+  },
+  {
+   "text": "Ranks to Meteor",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Sorc_Special_Meteor"
+   ],
+   "slots": [
+    "Boots"
+   ],
+   "classes": [
+    "Sorcerer"
+   ]
+  },
+  {
+   "text": "Ranks to Minion Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Necro_Category_Minion"
+   ],
+   "slots": [
+    "Amulet"
+   ],
+   "classes": [
+    "Necromancer"
+   ]
+  },
+  {
+   "text": "Ranks to Molten Bomb",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Warlock_Basic_MoltenBomb"
+   ],
+   "slots": [
+    "Pants"
+   ],
+   "classes": [
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Ranks to Nature Magic Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Druid_Category_NatureMagic"
+   ],
+   "slots": [
+    "Amulet"
+   ],
+   "classes": [
+    "Druid"
+   ]
+  },
+  {
+   "text": "Ranks to Nether Step",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Warlock_Special_NetherStep"
+   ],
+   "slots": [
+    "Chest"
+   ],
+   "classes": [
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Ranks to Occult Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Warlock_Category_Occult"
+   ],
+   "slots": [
+    "Amulet",
+    "Boots"
+   ],
+   "classes": [
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Ranks to Payback",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X1_SkillRankBonus_Spiritborn_Special_Payback"
+   ],
+   "slots": [
+    "Helm"
+   ],
+   "classes": [
+    "Spiritborn"
+   ]
+  },
+  {
+   "text": "Ranks to Penetrating Shot",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Rogue_Core_PenetratingShot"
+   ],
+   "slots": [
+    "Gloves"
+   ],
+   "classes": [
+    "Rogue"
+   ]
+  },
+  {
+   "text": "Ranks to Poison Creeper",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Druid_Special_VineCreeper"
+   ],
+   "slots": [
+    "Helm"
+   ],
+   "classes": [
+    "Druid"
+   ]
+  },
+  {
+   "text": "Ranks to Poison Imbuement",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Rogue_Special_PoisonImbue"
+   ],
+   "slots": [
+    "Helm"
+   ],
+   "classes": [
+    "Rogue"
+   ]
+  },
+  {
+   "text": "Ranks to Poison Trap",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Rogue_Special_PoisonTrap"
+   ],
+   "slots": [
+    "Chest"
+   ],
+   "classes": [
+    "Rogue"
+   ]
+  },
+  {
+   "text": "Ranks to Potency Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "X1_SkillRankBonus_Spiritborn_Category_Potency"
+   ],
+   "slots": [
+    "Amulet",
+    "Helm"
+   ],
+   "classes": [
+    "Spiritborn"
+   ]
+  },
+  {
+   "text": "Ranks to Profane Sentinel",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Warlock_Special_ProfaneSentinel"
+   ],
+   "slots": [
+    "Boots"
+   ],
+   "classes": [
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Ranks to Pulverize",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Druid_Core_Pulverize"
+   ],
+   "slots": [
+    "Gloves"
+   ],
+   "classes": [
+    "Druid"
+   ]
+  },
+  {
+   "text": "Ranks to Puncture",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Rogue_Basic_Puncture"
+   ],
+   "slots": [
+    "Pants"
+   ],
+   "classes": [
+    "Rogue"
+   ]
+  },
+  {
+   "text": "Ranks to Purify",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Paladin_Justice_Purify"
+   ],
+   "slots": [
+    "Boots"
+   ],
+   "classes": [
+    "Paladin"
+   ]
+  },
+  {
+   "text": "Ranks to Pyromancy Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Sorc_Category_Pyromancy"
+   ],
+   "slots": [
+    "Amulet"
+   ],
+   "classes": [
+    "Sorcerer"
+   ]
+  },
+  {
+   "text": "Ranks to Quill Volley",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X1_SkillRankBonus_Spiritborn_Core_QuillVolley"
+   ],
+   "slots": [
+    "Gloves"
+   ],
+   "classes": [
+    "Spiritborn"
+   ]
+  },
+  {
+   "text": "Ranks to Rabies",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Druid_Special_Rabies"
+   ],
+   "slots": [
+    "Boots"
+   ],
+   "classes": [
+    "Druid"
+   ]
+  },
+  {
+   "text": "Ranks to Rake",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X1_SkillRankBonus_Spiritborn_Core_Rake"
+   ],
+   "slots": [
+    "Gloves"
+   ],
+   "classes": [
+    "Spiritborn"
+   ]
+  },
+  {
+   "text": "Ranks to Rally",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Paladin_Valor_Rally"
+   ],
+   "slots": [
+    "Helm"
+   ],
+   "classes": [
+    "Paladin"
+   ]
+  },
+  {
+   "text": "Ranks to Rallying Cry",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Barb_Special_RallyingCry"
+   ],
+   "slots": [
+    "Chest"
+   ],
+   "classes": [
+    "Barbarian"
+   ]
+  },
+  {
+   "text": "Ranks to Rampage",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Warlock_Special_Rampage"
+   ],
+   "slots": [
+    "Boots"
+   ],
+   "classes": [
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Ranks to Rapid Fire",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Rogue_Core_RapidFire"
+   ],
+   "slots": [
+    "Gloves"
+   ],
+   "classes": [
+    "Rogue"
+   ]
+  },
+  {
+   "text": "Ranks to Ravager",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X1_SkillRankBonus_Spiritborn_Special_Ravager"
+   ],
+   "slots": [
+    "Boots"
+   ],
+   "classes": [
+    "Spiritborn"
+   ]
+  },
+  {
+   "text": "Ranks to Ravens",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Druid_Special_Ravens"
+   ],
+   "slots": [
+    "Helm"
+   ],
+   "classes": [
+    "Druid"
+   ]
+  },
+  {
+   "text": "Ranks to Razor Wings",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X1_SkillRankBonus_Spiritborn_Special_RazorWings"
+   ],
+   "slots": [
+    "Helm"
+   ],
+   "classes": [
+    "Spiritborn"
+   ]
+  },
+  {
+   "text": "Ranks to Reap",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Necro_Basic_Reap"
+   ],
+   "slots": [
+    "Pants"
+   ],
+   "classes": [
+    "Necromancer"
+   ]
+  },
+  {
+   "text": "Ranks to Rend",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Barb_Core_Rend"
+   ],
+   "slots": [
+    "Gloves"
+   ],
+   "classes": [
+    "Barbarian"
+   ]
+  },
+  {
+   "text": "Ranks to Rock Splitter",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X1_SkillRankBonus_Spiritborn_Basic_RockSplitter"
+   ],
+   "slots": [
+    "Pants"
+   ],
+   "classes": [
+    "Spiritborn"
+   ]
+  },
+  {
+   "text": "Ranks to Rupture",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Barb_Special_Rupture"
+   ],
+   "slots": [
+    "Helm"
+   ],
+   "classes": [
+    "Barbarian"
+   ]
+  },
+  {
+   "text": "Ranks to Rushing Claw",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X1_SkillRankBonus_Spiritborn_Special_RushingClaw"
+   ],
+   "slots": [
+    "Helm"
+   ],
+   "classes": [
+    "Spiritborn"
+   ]
+  },
+  {
+   "text": "Ranks to Scourge",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X1_SkillRankBonus_Spiritborn_Special_Scourge"
+   ],
+   "slots": [
+    "Chest"
+   ],
+   "classes": [
+    "Spiritborn"
+   ]
+  },
+  {
+   "text": "Ranks to Sever",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Necro_Core_Sever"
+   ],
+   "slots": [
+    "Gloves"
+   ],
+   "classes": [
+    "Necromancer"
+   ]
+  },
+  {
+   "text": "Ranks to Shade",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Rogue_Special_Shade"
+   ],
+   "slots": [
+    "Amulet"
+   ],
+   "classes": [
+    "Rogue"
+   ]
+  },
+  {
+   "text": "Ranks to Shadow Imbuement",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Rogue_Special_ShadowImbue"
+   ],
+   "slots": [
+    "Helm"
+   ],
+   "classes": [
+    "Rogue"
+   ]
+  },
+  {
+   "text": "Ranks to Shadow Step",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Rogue_Special_ShadowStep"
+   ],
+   "slots": [
+    "Boots"
+   ],
+   "classes": [
+    "Rogue"
+   ]
+  },
+  {
+   "text": "Ranks to Shapeshifting Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Druid_Category_Shapeshifting"
+   ],
+   "slots": [
+    "Amulet"
+   ],
+   "classes": [
+    "Druid"
+   ]
+  },
+  {
+   "text": "Ranks to Shield Bash",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Paladin_Core_ShieldBash"
+   ],
+   "slots": [
+    "Gloves"
+   ],
+   "classes": [
+    "Paladin"
+   ]
+  },
+  {
+   "text": "Ranks to Shield Charge",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Paladin_Valor_ShieldCharge"
+   ],
+   "slots": [
+    "Helm"
+   ],
+   "classes": [
+    "Paladin"
+   ]
+  },
+  {
+   "text": "Ranks to Shock Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Sorc_Category_Shock"
+   ],
+   "slots": [
+    "Amulet"
+   ],
+   "classes": [
+    "Sorcerer"
+   ]
+  },
+  {
+   "text": "Ranks to Shred",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Druid_Core_Shred"
+   ],
+   "slots": [
+    "Gloves"
+   ],
+   "classes": [
+    "Druid"
+   ]
+  },
+  {
+   "text": "Ranks to Sigil of Chaos",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Warlock_Special_SigilofChaos"
+   ],
+   "slots": [
+    "Helm"
+   ],
+   "classes": [
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Ranks to Sigil of Subversion",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Warlock_Special_SigilofSubversion"
+   ],
+   "slots": [
+    "Helm"
+   ],
+   "classes": [
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Ranks to Sigil of Summons",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Warlock_Special_SigilofSummons"
+   ],
+   "slots": [
+    "Helm"
+   ],
+   "classes": [
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Ranks to Skeleton Mage",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Necro_Talent_SkeletonMage"
+   ],
+   "slots": [
+    "Gloves",
+    "Pants"
+   ],
+   "classes": [
+    "Necromancer"
+   ]
+  },
+  {
+   "text": "Ranks to Skeleton Warrior",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Necro_Talent_SkeletonWarrior"
+   ],
+   "slots": [
+    "Boots",
+    "Helm"
+   ],
+   "classes": [
+    "Necromancer"
+   ]
+  },
+  {
+   "text": "Ranks to Smoke Grenade",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Rogue_Special_SmokeBomb"
+   ],
+   "slots": [
+    "Chest"
+   ],
+   "classes": [
+    "Rogue"
+   ]
+  },
+  {
+   "text": "Ranks to Soar",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X1_SkillRankBonus_Spiritborn_Special_Soar"
+   ],
+   "slots": [
+    "Boots"
+   ],
+   "classes": [
+    "Spiritborn"
+   ]
+  },
+  {
+   "text": "Ranks to Spark",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Sorc_Basic_1",
+    "S04_SkillRankBonus_Sorc_Basic_2",
+    "S04_SkillRankBonus_Sorc_Basic_3",
+    "S04_SkillRankBonus_Sorc_Basic_4"
+   ],
+   "slots": [
+    "Pants"
+   ],
+   "classes": [
+    "Sorcerer"
+   ]
+  },
+  {
+   "text": "Ranks to Spear of the Heavens",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Paladin_Core_SpearOfTheHeavens",
+    "X2_SkillRankBonus_Paladin_Justice_SpearOfTheHeavens"
+   ],
+   "slots": [
+    "Boots",
+    "Shield"
+   ],
+   "classes": [
+    "Paladin"
+   ]
+  },
+  {
+   "text": "Ranks to Steel Grasp",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Barb_Special_SteelGrasp"
+   ],
+   "slots": [
+    "Helm"
+   ],
+   "classes": [
+    "Barbarian"
+   ]
+  },
+  {
+   "text": "Ranks to Stinger",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X1_SkillRankBonus_Spiritborn_Core_Stinger"
+   ],
+   "slots": [
+    "Gloves"
+   ],
+   "classes": [
+    "Spiritborn"
+   ]
+  },
+  {
+   "text": "Ranks to Stone Burst",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X1_SkillRankBonus_Druid_Core_StoneBurst"
+   ],
+   "slots": [
+    "Gloves"
+   ],
+   "classes": [
+    "Druid"
+   ]
+  },
+  {
+   "text": "Ranks to Storm Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Druid_Category_Storm"
+   ],
+   "slots": [
+    "Amulet"
+   ],
+   "classes": [
+    "Druid"
+   ]
+  },
+  {
+   "text": "Ranks to Storm Strike",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Druid_Basic_StormStrike"
+   ],
+   "slots": [
+    "Pants"
+   ],
+   "classes": [
+    "Druid"
+   ]
+  },
+  {
+   "text": "Ranks to Subterfuge Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Rogue_Category_Subterfuge"
+   ],
+   "slots": [
+    "Amulet",
+    "Chest"
+   ],
+   "classes": [
+    "Rogue"
+   ]
+  },
+  {
+   "text": "Ranks to Teleport",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Sorc_Special_Teleport"
+   ],
+   "slots": [
+    "Chest"
+   ],
+   "classes": [
+    "Sorcerer"
+   ]
+  },
+  {
+   "text": "Ranks to Thrash",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X1_SkillRankBonus_Spiritborn_Basic_Thrash"
+   ],
+   "slots": [
+    "Pants"
+   ],
+   "classes": [
+    "Spiritborn"
+   ]
+  },
+  {
+   "text": "Ranks to Thunderspike",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X1_SkillRankBonus_Spiritborn_Basic_Thunderspike"
+   ],
+   "slots": [
+    "Pants"
+   ],
+   "classes": [
+    "Spiritborn"
+   ]
+  },
+  {
+   "text": "Ranks to Tornado",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Druid_Core_Tornado"
+   ],
+   "slots": [
+    "Gloves"
+   ],
+   "classes": [
+    "Druid"
+   ]
+  },
+  {
+   "text": "Ranks to Tortured Wretch",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Warlock_Special_TorturedWretch"
+   ],
+   "slots": [
+    "Chest"
+   ],
+   "classes": [
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Ranks to Touch of Death",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X1_SkillRankBonus_Spiritborn_Special_TouchOfDeath"
+   ],
+   "slots": [
+    "Helm"
+   ],
+   "classes": [
+    "Spiritborn"
+   ]
+  },
+  {
+   "text": "Ranks to Toxic Skin",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X1_SkillRankBonus_Spiritborn_Special_ToxicSkin"
+   ],
+   "slots": [
+    "Boots"
+   ],
+   "classes": [
+    "Spiritborn"
+   ]
+  },
+  {
+   "text": "Ranks to Trample",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Druid_Special_Trample"
+   ],
+   "slots": [
+    "Boots"
+   ],
+   "classes": [
+    "Druid"
+   ]
+  },
+  {
+   "text": "Ranks to Trap Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Rogue_Category_Trap"
+   ],
+   "slots": [
+    "Amulet"
+   ],
+   "classes": [
+    "Rogue"
+   ]
+  },
+  {
+   "text": "Ranks to Twisting Blades",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Rogue_Core_TwistingBlades"
+   ],
+   "slots": [
+    "Gloves"
+   ],
+   "classes": [
+    "Rogue"
+   ]
+  },
+  {
+   "text": "Ranks to Tyrant's Grasp",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Warlock_Special_TyrantsGrasp"
+   ],
+   "slots": [
+    "Boots"
+   ],
+   "classes": [
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Ranks to Umbral Chains",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Warlock_Core_UmbralChains"
+   ],
+   "slots": [
+    "Gloves"
+   ],
+   "classes": [
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Ranks to Upheaval",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Barb_Core_Upheaval"
+   ],
+   "slots": [
+    "Gloves"
+   ],
+   "classes": [
+    "Barbarian"
+   ]
+  },
+  {
+   "text": "Ranks to Valor Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Paladin_Category_Valor"
+   ],
+   "slots": [
+    "Amulet",
+    "Helm"
+   ],
+   "classes": [
+    "Paladin"
+   ]
+  },
+  {
+   "text": "Ranks to Versatile",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Druid_Special_Versatile"
+   ],
+   "slots": [
+    "Amulet"
+   ],
+   "classes": [
+    "Druid"
+   ]
+  },
+  {
+   "text": "Ranks to Vortex",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X1_SkillRankBonus_Spiritborn_Special_Vortex"
+   ],
+   "slots": [
+    "Boots"
+   ],
+   "classes": [
+    "Spiritborn"
+   ]
+  },
+  {
+   "text": "Ranks to Wall of Agony",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Warlock_Special_WallofAgony"
+   ],
+   "slots": [
+    "Chest"
+   ],
+   "classes": [
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Ranks to War Cry",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Barb_Special_WarCry"
+   ],
+   "slots": [
+    "Boots"
+   ],
+   "classes": [
+    "Barbarian"
+   ]
+  },
+  {
+   "text": "Ranks to Weapon Mastery Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Barb_Category_WeaponMastery"
+   ],
+   "slots": [
+    "Amulet",
+    "Helm"
+   ],
+   "classes": [
+    "Barbarian"
+   ]
+  },
+  {
+   "text": "Ranks to Weapon Throw",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X1_SkillRankBonus_Barb_Special_WeaponThrow"
+   ],
+   "slots": [
+    "Helm"
+   ],
+   "classes": [
+    "Barbarian"
+   ]
+  },
+  {
+   "text": "Ranks to Werebear Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Druid_Category_Werebear"
+   ],
+   "slots": [
+    "Amulet"
+   ],
+   "classes": [
+    "Druid"
+   ]
+  },
+  {
+   "text": "Ranks to Werewolf Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Druid_Category_Werewolf"
+   ],
+   "slots": [
+    "Amulet"
+   ],
+   "classes": [
+    "Druid"
+   ]
+  },
+  {
+   "text": "Ranks to Whirlwind",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Barb_Core_Whirlwind"
+   ],
+   "slots": [
+    "Gloves"
+   ],
+   "classes": [
+    "Barbarian"
+   ]
+  },
+  {
+   "text": "Ranks to Wind Shear",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Druid_Basic_WindShear"
+   ],
+   "slots": [
+    "Pants"
+   ],
+   "classes": [
+    "Druid"
+   ]
+  },
+  {
+   "text": "Ranks to Withering Fist",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X1_SkillRankBonus_Spiritborn_Basic_WitheringFist"
+   ],
+   "slots": [
+    "Pants"
+   ],
+   "classes": [
+    "Spiritborn"
+   ]
+  },
+  {
+   "text": "Ranks to Wolves",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Druid_Special_Wolves"
+   ],
+   "slots": [
+    "Helm"
+   ],
+   "classes": [
+    "Druid"
+   ]
+  },
+  {
+   "text": "Ranks to Wrath Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "S04_SkillRankBonus_Druid_Category_Wrath"
+   ],
+   "slots": [
+    "Amulet",
+    "Boots"
+   ],
+   "classes": [
+    "Druid"
+   ]
+  },
+  {
+   "text": "Ranks to Zeal",
+   "attribute": "Skill_Rank_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Paladin_Core_Zeal"
+   ],
+   "slots": [
+    "Gloves"
+   ],
+   "classes": [
+    "Paladin"
+   ]
+  },
+  {
+   "text": "Ranks to Zealot Skills",
+   "attribute": "Skill_Rank_Skill_Tag_Bonus",
+   "ids": [
+    "X2_SkillRankBonus_Paladin_Category_Zealot"
+   ],
+   "slots": [
+    "Amulet"
+   ],
+   "classes": [
+    "Paladin"
+   ]
+  },
+  {
+   "text": "Resistance to All Elements",
+   "attribute": "Resistance_All",
+   "ids": [
+    "Resistance_All",
+    "S04_Resistance_All"
+   ],
+   "slots": [
+    "Amulet",
+    "Boots",
+    "Chest",
+    "Gloves",
+    "Helm",
+    "Pants",
+    "Ring",
+    "Shield"
+   ],
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Resource Cost Reduction",
+   "attribute": "Resource_Cost_Reduction_Percent_All",
+   "ids": [
+    "S04_Resource_Cost_Reduction_AllClasses_Lesser"
+   ],
+   "slots": [
+    "Amulet",
+    "Chest",
+    "Focus",
+    "Gloves",
+    "Helm",
+    "Ring",
+    "Totem",
+    "Weapon2H"
+   ],
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Resource Generation",
+   "attribute": "Resource_Gain_And_Regen_Bonus_Percent_All_Primary",
+   "ids": [
+    "S04_ResourceGain"
+   ],
+   "slots": [
+    "Helm",
+    "Ring"
+   ],
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Shadow Damage Multiplier",
+   "attribute": "Bucketed_Multiplicative_Damage_Type",
+   "ids": [
+    "X2_DamageType_Shadow",
+    "X2_DamageType_Shadow_Greater"
+   ],
+   "slots": [
+    "Amulet",
+    "Gloves",
+    "Ring",
+    "Weapon1H",
+    "Weapon2H"
+   ],
+   "classes": [
+    "Rogue",
+    "Necromancer",
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Shadow Resistance",
+   "attribute": "Resistance",
+   "ids": [
+    "S04_Resistance_Single_Shadow"
+   ],
+   "slots": [
+    "Amulet",
+    "Boots",
+    "Chest",
+    "Gloves",
+    "Helm",
+    "Pants",
+    "Ring",
+    "Shield"
+   ],
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Spirit On Kill",
+   "attribute": "Resource_On_Kill",
+   "ids": [
+    "S04_Resource_On_Kill_Spirit"
+   ],
+   "slots": [
+    "Amulet",
+    "Focus",
+    "Ring",
+    "Shield",
+    "Totem",
+    "Weapon2H"
+   ],
+   "classes": [
+    "Druid"
+   ]
+  },
+  {
+   "text": "Spirit Regeneration",
+   "attribute": "Resource_Regen_Per_Second",
+   "ids": [
+    "S04_Resource_Per_Second_Spirit"
+   ],
+   "slots": [
+    "Boots",
+    "Chest",
+    "Helm",
+    "Pants"
+   ],
+   "classes": [
+    "Druid"
+   ]
+  },
+  {
+   "text": "Strength",
+   "attribute": "Strength",
+   "ids": [
+    "S04_CoreStat_Strength",
+    "X2_CoreStat_Strength_Greater"
+   ],
+   "slots": [
+    "Amulet",
+    "Boots",
+    "Chest",
+    "Gloves",
+    "Helm",
+    "Pants",
+    "Ring",
+    "Shield",
+    "Weapon1H",
+    "Weapon2H"
+   ],
+   "classes": [
+    "Barbarian",
+    "Paladin"
+   ]
+  },
+  {
+   "text": "Thorns",
+   "attribute": "Thorns_Flat",
+   "ids": [
+    "S04_Thorns",
+    "S04_Thorns_Shields"
+   ],
+   "slots": [
+    "Chest",
+    "Helm",
+    "Pants",
+    "Shield"
+   ],
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Vigor On Kill",
+   "attribute": "Resource_On_Kill",
+   "ids": [
+    "S04_Resource_On_Kill_Vigor"
+   ],
+   "slots": [
+    "Amulet",
+    "Ring",
+    "Weapon2H"
+   ],
+   "classes": [
+    "Spiritborn"
+   ]
+  },
+  {
+   "text": "Vigor Regeneration",
+   "attribute": "Resource_Regen_Per_Second",
+   "ids": [
+    "S04_Resource_Per_Second_Vigor"
+   ],
+   "slots": [
+    "Boots",
+    "Chest",
+    "Helm",
+    "Pants"
+   ],
+   "classes": [
+    "Spiritborn"
+   ]
+  },
+  {
+   "text": "Vulnerable Damage Multiplier",
+   "attribute": "Bucketed_Multiplicative_Vulnerable_Health_Damage",
+   "ids": [
+    "S04_Damage_to_Vulnerable",
+    "X2_Damage_to_Vulnerable_Greater"
+   ],
+   "slots": [
+    "Amulet",
+    "Gloves",
+    "Ring"
+   ],
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Weapon Damage",
+   "attribute": "Weapon_Damage_Min",
+   "ids": [
+    "X2_Fast_Weapon_Damage_1HAxe",
+    "X2_Fast_Weapon_Damage_1HMace",
+    "X2_Fast_Weapon_Damage_1HScythe",
+    "X2_Fast_Weapon_Damage_1HSword",
+    "X2_Fast_Weapon_Damage_1HTotem",
+    "X2_Fast_Weapon_Damage_2HBow",
+    "X2_Fast_Weapon_Damage_2HQuarterstaff",
+    "X2_Slow_Weapon_Damage_2HAxe",
+    "X2_Slow_Weapon_Damage_2HCrossbow",
+    "X2_Slow_Weapon_Damage_2HMace",
+    "X2_Slow_Weapon_Damage_2HPolearm",
+    "X2_Slow_Weapon_Damage_2HScythe",
+    "X2_VeryFast_Weapon_Damage_1HDagger",
+    "X2_VeryFast_Weapon_Damage_1HFlail",
+    "X2_VeryFast_Weapon_Damage_1HFocus",
+    "X2_VeryFast_Weapon_Damage_1HWand",
+    "X2_Weapon_Damage_2HGlaive",
+    "X2_Weapon_Damage_2HStaff",
+    "X2_Weapon_Damage_2HSword"
+   ],
+   "slots": [
+    "Focus",
+    "Totem",
+    "Weapon1H",
+    "Weapon2H"
+   ],
+   "classes": [
+    "Sorcerer",
+    "Druid",
+    "Barbarian",
+    "Rogue",
+    "Necromancer",
+    "Spiritborn",
+    "Paladin",
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Willpower",
+   "attribute": "Willpower",
+   "ids": [
+    "S04_CoreStat_Willpower",
+    "X2_CoreStat_Willpower_Greater"
+   ],
+   "slots": [
+    "Amulet",
+    "Boots",
+    "Chest",
+    "Gloves",
+    "Helm",
+    "Pants",
+    "Ring",
+    "Shield",
+    "Weapon1H",
+    "Weapon2H"
+   ],
+   "classes": [
+    "Druid",
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Wrath On Kill",
+   "attribute": "Resource_On_Kill_Warlock",
+   "ids": [
+    "S04_Resource_On_Kill_Wrath"
+   ],
+   "slots": [
+    "Amulet",
+    "Focus",
+    "Ring",
+    "Shield",
+    "Totem",
+    "Weapon2H"
+   ],
+   "classes": [
+    "Warlock"
+   ]
+  },
+  {
+   "text": "Wrath Regeneration",
+   "attribute": "Resource_Regen_Per_Second",
+   "ids": [
+    "S04_Resource_Per_Second_Wrath"
+   ],
+   "slots": [
+    "Boots",
+    "Chest",
+    "Helm",
+    "Pants"
+   ],
+   "classes": [
+    "Warlock"
+   ]
+  }
+ ]
+}

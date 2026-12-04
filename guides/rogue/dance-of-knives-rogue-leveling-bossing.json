@@ -326,7 +326,11 @@
           "Dexterity",
           "Armor"
         ],
-        "temper": "Worldly Endurance: Maximum Life"
+        "temper": "Worldly Endurance: Maximum Life",
+        "fallback_affixes": [
+          "Resistance to All Elements",
+          "Ranks to Imbuement Skills"
+        ]
       },
       {
         "slot": "Chest",
@@ -340,7 +344,11 @@
           "Resistance to All Elements"
         ],
         "socket": "Runes: Bac + Que",
-        "temper": "Worldly Endurance: Maximum Life"
+        "temper": "Worldly Endurance: Maximum Life",
+        "fallback_affixes": [
+          "Energy Regeneration",
+          "Resource Cost Reduction"
+        ]
       },
       {
         "slot": "Gloves",
@@ -353,7 +361,11 @@
           "Ranks to Dance of Knives",
           "Dexterity"
         ],
-        "temper": "Worldly Finesse: Vulnerable Damage"
+        "temper": "Worldly Finesse: Vulnerable Damage",
+        "fallback_affixes": [
+          "Maximum Life",
+          "All Damage Multiplier"
+        ]
       },
       {
         "slot": "Pants",
@@ -366,7 +378,11 @@
           "Armor"
         ],
         "socket": "Runes: Igni + Vex",
-        "temper": "Worldly Endurance: Maximum Life"
+        "temper": "Worldly Endurance: Maximum Life",
+        "fallback_affixes": [
+          "Resistance to All Elements",
+          "Energy Regeneration"
+        ]
       },
       {
         "slot": "Boots",
@@ -378,7 +394,11 @@
           "Maximum Life",
           "Dexterity"
         ],
-        "temper": "Natural Motion: Movement Speed"
+        "temper": "Natural Motion: Movement Speed",
+        "fallback_affixes": [
+          "Resistance to All Elements",
+          "Armor"
+        ]
       },
       {
         "slot": "Amulet",
@@ -391,7 +411,11 @@
           "Attack Speed",
           "Dexterity"
         ],
-        "temper": "Skillful Finesse: Imbuement Potency"
+        "temper": "Skillful Finesse: Imbuement Potency",
+        "fallback_affixes": [
+          "Maximum Life",
+          "All Damage Multiplier"
+        ]
       },
       {
         "slot": "Ring 1",
@@ -403,7 +427,11 @@
           "Attack Speed",
           "Vulnerable Damage Multiplier"
         ],
-        "temper": "Worldly Finesse: Damage Over Time"
+        "temper": "Worldly Finesse: Damage Over Time",
+        "fallback_affixes": [
+          "Maximum Life",
+          "Dexterity"
+        ]
       },
       {
         "slot": "Ring 2",
@@ -415,7 +443,11 @@
           "Attack Speed",
           "Energy Regeneration"
         ],
-        "temper": "Worldly Finesse: Damage Over Time"
+        "temper": "Worldly Finesse: Damage Over Time",
+        "fallback_affixes": [
+          "Maximum Life",
+          "Dexterity"
+        ]
       },
       {
         "slot": "Weapon 1",
@@ -427,7 +459,11 @@
           "Dexterity",
           "Vulnerable Damage Multiplier"
         ],
-        "temper": "Elemental Surge — Night: Lucky Hit: Chance to Deal Poison Damage"
+        "temper": "Elemental Surge — Night: Lucky Hit: Chance to Deal Poison Damage",
+        "fallback_affixes": [
+          "Maximum Life",
+          "All Damage Multiplier"
+        ]
       },
       {
         "slot": "Weapon 2",
@@ -438,7 +474,11 @@
           "Weapon Damage",
           "Dexterity"
         ],
-        "temper": "Agile Augments: Dance of Knives Fires Additional Projectiles"
+        "temper": "Agile Augments: Dance of Knives Fires Additional Projectiles",
+        "fallback_affixes": [
+          "Maximum Life",
+          "All Damage Multiplier"
+        ]
       },
       {
         "slot": "Ranged",
@@ -449,7 +489,11 @@
           "Dexterity",
           "Critical Strike Damage Multiplier"
         ],
-        "temper": "Worldly Finesse: Damage Over Time"
+        "temper": "Worldly Finesse: Damage Over Time",
+        "fallback_affixes": [
+          "Maximum Life",
+          "All Damage Multiplier"
+        ]
       }
     ],
     "aspects": [
@@ -540,7 +584,11 @@
               "Dexterity",
               "Armor"
             ],
-            "temper": "Worldly Endurance: Maximum Life"
+            "temper": "Worldly Endurance: Maximum Life",
+            "fallback_affixes": [
+              "Resistance to All Elements",
+              "Ranks to Imbuement Skills"
+            ]
           },
           {
             "slot": "Chest",
@@ -553,7 +601,11 @@
               "Armor",
               "Resistance to All Elements"
             ],
-            "temper": "Worldly Endurance: Maximum Life"
+            "temper": "Worldly Endurance: Maximum Life",
+            "fallback_affixes": [
+              "Energy Regeneration",
+              "Resource Cost Reduction"
+            ]
           },
           {
             "slot": "Gloves",
@@ -566,7 +618,11 @@
               "Ranks to Dance of Knives",
               "Dexterity"
             ],
-            "temper": "Worldly Finesse: Vulnerable Damage"
+            "temper": "Worldly Finesse: Vulnerable Damage",
+            "fallback_affixes": [
+              "Maximum Life",
+              "All Damage Multiplier"
+            ]
           },
           {
             "slot": "Pants",
@@ -578,7 +634,11 @@
               "Dexterity",
               "Armor"
             ],
-            "temper": "Worldly Endurance: Maximum Life"
+            "temper": "Worldly Endurance: Maximum Life",
+            "fallback_affixes": [
+              "Resistance to All Elements",
+              "Energy Regeneration"
+            ]
           },
           {
             "slot": "Boots",
@@ -590,7 +650,11 @@
               "Maximum Life",
               "Dexterity"
             ],
-            "temper": "Natural Motion: Movement Speed"
+            "temper": "Natural Motion: Movement Speed",
+            "fallback_affixes": [
+              "Resistance to All Elements",
+              "Armor"
+            ]
           },
           {
             "slot": "Amulet",
@@ -603,7 +667,11 @@
               "Attack Speed",
               "Dexterity"
             ],
-            "temper": "Skillful Finesse: Imbuement Potency"
+            "temper": "Skillful Finesse: Imbuement Potency",
+            "fallback_affixes": [
+              "Maximum Life",
+              "All Damage Multiplier"
+            ]
           },
           {
             "slot": "Ring 1",
@@ -615,7 +683,11 @@
               "Attack Speed",
               "Vulnerable Damage Multiplier"
             ],
-            "temper": "Worldly Finesse: Damage Over Time"
+            "temper": "Worldly Finesse: Damage Over Time",
+            "fallback_affixes": [
+              "Maximum Life",
+              "Dexterity"
+            ]
           },
           {
             "slot": "Ring 2",
@@ -627,7 +699,11 @@
               "Attack Speed",
               "Energy Regeneration"
             ],
-            "temper": "Worldly Finesse: Damage Over Time"
+            "temper": "Worldly Finesse: Damage Over Time",
+            "fallback_affixes": [
+              "Maximum Life",
+              "Dexterity"
+            ]
           },
           {
             "slot": "Weapon 1",
@@ -639,7 +715,11 @@
               "Dexterity",
               "Vulnerable Damage Multiplier"
             ],
-            "temper": "Elemental Surge — Night: Lucky Hit: Chance to Deal Poison Damage"
+            "temper": "Elemental Surge — Night: Lucky Hit: Chance to Deal Poison Damage",
+            "fallback_affixes": [
+              "Maximum Life",
+              "All Damage Multiplier"
+            ]
           },
           {
             "slot": "Weapon 2",
@@ -650,7 +730,11 @@
               "Weapon Damage",
               "Dexterity"
             ],
-            "temper": "Agile Augments: Dance of Knives Fires Additional Projectiles"
+            "temper": "Agile Augments: Dance of Knives Fires Additional Projectiles",
+            "fallback_affixes": [
+              "Maximum Life",
+              "All Damage Multiplier"
+            ]
           },
           {
             "slot": "Ranged",
@@ -661,7 +745,11 @@
               "Dexterity",
               "Critical Strike Damage Multiplier"
             ],
-            "temper": "Worldly Finesse: Damage Over Time"
+            "temper": "Worldly Finesse: Damage Over Time",
+            "fallback_affixes": [
+              "Maximum Life",
+              "All Damage Multiplier"
+            ]
           }
         ],
         "grade": "A+"
@@ -711,7 +799,11 @@
             ],
             "temper": "Worldly Endurance: Maximum Life",
             "masterwork": "Dexterity",
-            "socket": "Zan + Que (midgame)"
+            "socket": "Zan + Que (midgame)",
+            "fallback_affixes": [
+              "Energy Regeneration",
+              "Resource Cost Reduction"
+            ]
           },
           {
             "slot": "Gloves",
@@ -744,7 +836,11 @@
             ],
             "temper": "Worldly Endurance: Maximum Life",
             "masterwork": "Maximum Life",
-            "socket": "Poc + Mot (midgame)"
+            "socket": "Poc + Mot (midgame)",
+            "fallback_affixes": [
+              "Energy Regeneration",
+              "Dodge Chance"
+            ]
           },
           {
             "slot": "Boots",
@@ -761,7 +857,11 @@
               "Dexterity"
             ],
             "temper": "Natural Motion: Movement Speed",
-            "masterwork": "Dexterity"
+            "masterwork": "Dexterity",
+            "fallback_affixes": [
+              "Armor",
+              "Maximum Evade Charges"
+            ]
           },
           {
             "slot": "Amulet",
@@ -779,7 +879,11 @@
             ],
             "temper": "Skillful Finesse: Imbuement Potency",
             "masterwork": "Vulnerable Damage Multiplier",
-            "socket": "Grand Ruby"
+            "socket": "Grand Ruby",
+            "fallback_affixes": [
+              "Maximum Life",
+              "Critical Strike Chance"
+            ]
           },
           {
             "slot": "Ring 1",
@@ -797,7 +901,11 @@
             ],
             "temper": "Worldly Finesse: Damage Over Time",
             "masterwork": "Vulnerable Damage Multiplier",
-            "socket": "Grand Emerald"
+            "socket": "Grand Emerald",
+            "fallback_affixes": [
+              "Maximum Life",
+              "Critical Strike Chance"
+            ]
           },
           {
             "slot": "Ring 2",
@@ -815,7 +923,11 @@
             ],
             "temper": "Worldly Finesse: Damage Over Time",
             "masterwork": "Vulnerable Damage Multiplier",
-            "socket": "Grand Diamond"
+            "socket": "Grand Diamond",
+            "fallback_affixes": [
+              "Maximum Life",
+              "Critical Strike Chance"
+            ]
           },
           {
             "slot": "Main Hand",
@@ -865,7 +977,11 @@
             ],
             "temper": "Worldly Finesse: Damage Over Time",
             "masterwork": "Damage over Time Multiplier",
-            "socket": "2x Grand Emerald"
+            "socket": "2x Grand Emerald",
+            "fallback_affixes": [
+              "All Damage Multiplier",
+              "Physical Damage Multiplier"
+            ]
           }
         ],
         "grade": "A+"

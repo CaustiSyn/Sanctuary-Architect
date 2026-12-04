@@ -532,7 +532,11 @@
         ],
         "temper": "Worldly Endurance: Maximum Life",
         "masterwork": "Maximum Life",
-        "socket": "Royal Diamond"
+        "socket": "Royal Diamond",
+        "fallback_affixes": [
+          "Resistance to All Elements",
+          "Resource Cost Reduction"
+        ]
       },
       {
         "slot": "Gloves",
@@ -567,7 +571,11 @@
         ],
         "temper": "Worldly Endurance: Maximum Life",
         "masterwork": "Maximum Life",
-        "socket": "Royal Diamond"
+        "socket": "Royal Diamond",
+        "fallback_affixes": [
+          "Dodge Chance",
+          "Ranks to Heartseeker"
+        ]
       },
       {
         "slot": "Boots",
@@ -584,7 +592,11 @@
           "Movement Speed"
         ],
         "temper": "Natural Motion: Movement Speed",
-        "masterwork": "Movement Speed"
+        "masterwork": "Movement Speed",
+        "fallback_affixes": [
+          "Resistance to All Elements",
+          "Armor"
+        ]
       },
       {
         "slot": "Amulet",
@@ -602,7 +614,11 @@
         ],
         "temper": "Worldly Finesse: Vulnerable Damage",
         "masterwork": "Ranks to Penetrating Shot",
-        "socket": "Royal Skull"
+        "socket": "Royal Skull",
+        "fallback_affixes": [
+          "Vulnerable Damage Multiplier",
+          "Critical Strike Damage Multiplier"
+        ]
       },
       {
         "slot": "Ring 1",
@@ -638,7 +654,11 @@
         ],
         "temper": "Worldly Finesse: Critical Strike Damage",
         "masterwork": "Critical Strike Chance",
-        "socket": "Royal Ruby"
+        "socket": "Royal Ruby",
+        "fallback_affixes": [
+          "Attack Speed",
+          "All Damage Multiplier"
+        ]
       },
       {
         "slot": "Weapon 1 (melee)",
@@ -841,7 +861,11 @@
               "Maximum Life"
             ],
             "temper": "Worldly Endurance: Maximum Life",
-            "masterwork": "Maximum Life"
+            "masterwork": "Maximum Life",
+            "fallback_affixes": [
+              "Dexterity",
+              "Lucky Hit Chance"
+            ]
           },
           {
             "slot": "Chest",
@@ -854,7 +878,11 @@
               "Maximum Life"
             ],
             "temper": "Worldly Endurance: Maximum Life",
-            "masterwork": "Maximum Life"
+            "masterwork": "Maximum Life",
+            "fallback_affixes": [
+              "Dexterity",
+              "Resistance to All Elements"
+            ]
           },
           {
             "slot": "Pants",
@@ -867,7 +895,11 @@
               "Maximum Life"
             ],
             "temper": "Worldly Endurance: Maximum Life",
-            "masterwork": "Maximum Life"
+            "masterwork": "Maximum Life",
+            "fallback_affixes": [
+              "Dexterity",
+              "Resistance to All Elements"
+            ]
           },
           {
             "slot": "Boots",
@@ -880,7 +912,11 @@
               "Maximum Life"
             ],
             "temper": "Natural Motion: Movement Speed",
-            "masterwork": "Movement Speed"
+            "masterwork": "Movement Speed",
+            "fallback_affixes": [
+              "Dexterity",
+              "Movement Speed"
+            ]
           },
           {
             "slot": "Amulet",
@@ -893,7 +929,11 @@
               "Maximum Life"
             ],
             "temper": "Worldly Finesse: Vulnerable Damage",
-            "masterwork": "Vulnerable Damage"
+            "masterwork": "Vulnerable Damage",
+            "fallback_affixes": [
+              "Attack Speed",
+              "All Damage Multiplier"
+            ]
           },
           {
             "slot": "Ring",
@@ -906,7 +946,11 @@
               "Maximum Life"
             ],
             "temper": "Worldly Finesse: Critical Strike Damage",
-            "masterwork": "Vulnerable Damage"
+            "masterwork": "Vulnerable Damage",
+            "fallback_affixes": [
+              "Attack Speed",
+              "All Damage Multiplier"
+            ]
           },
           {
             "slot": "Ring",
@@ -919,7 +963,11 @@
               "Maximum Life"
             ],
             "temper": "Worldly Finesse: Critical Strike Damage",
-            "masterwork": "Vulnerable Damage"
+            "masterwork": "Vulnerable Damage",
+            "fallback_affixes": [
+              "Attack Speed",
+              "All Damage Multiplier"
+            ]
           },
           {
             "slot": "Weapon",
@@ -932,7 +980,11 @@
               "Maximum Life"
             ],
             "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable",
-            "masterwork": "Vulnerable Damage"
+            "masterwork": "Vulnerable Damage",
+            "fallback_affixes": [
+              "All Damage Multiplier",
+              "Dexterity"
+            ]
           }
         ]
       },
@@ -1026,7 +1078,11 @@
               "Maximum Life"
             ],
             "temper": "Worldly Endurance: Maximum Life",
-            "masterwork": "Maximum Life"
+            "masterwork": "Maximum Life",
+            "fallback_affixes": [
+              "Dexterity",
+              "Lucky Hit Chance"
+            ]
           },
           {
             "slot": "Chest",
@@ -1040,7 +1096,11 @@
               "Maximum Life"
             ],
             "temper": "Worldly Endurance: Maximum Life",
-            "masterwork": "Maximum Life"
+            "masterwork": "Maximum Life",
+            "fallback_affixes": [
+              "Dexterity",
+              "Resistance to All Elements"
+            ]
           },
           {
             "slot": "Pants",
@@ -1054,7 +1114,11 @@
               "Maximum Life"
             ],
             "temper": "Worldly Endurance: Maximum Life",
-            "masterwork": "Maximum Life"
+            "masterwork": "Maximum Life",
+            "fallback_affixes": [
+              "Dexterity",
+              "Resistance to All Elements"
+            ]
           },
           {
             "slot": "Boots",
@@ -1068,7 +1132,11 @@
               "Maximum Life"
             ],
             "temper": "Natural Motion: Movement Speed",
-            "masterwork": "Movement Speed"
+            "masterwork": "Movement Speed",
+            "fallback_affixes": [
+              "Dexterity",
+              "Movement Speed"
+            ]
           },
           {
             "slot": "Amulet",
@@ -1082,7 +1150,11 @@
               "Maximum Life"
             ],
             "temper": "Worldly Finesse: Vulnerable Damage",
-            "masterwork": "Vulnerable Damage"
+            "masterwork": "Vulnerable Damage",
+            "fallback_affixes": [
+              "Attack Speed",
+              "All Damage Multiplier"
+            ]
           },
           {
             "slot": "Ring",
@@ -1096,7 +1168,11 @@
               "Maximum Life"
             ],
             "temper": "Worldly Finesse: Critical Strike Damage",
-            "masterwork": "Vulnerable Damage"
+            "masterwork": "Vulnerable Damage",
+            "fallback_affixes": [
+              "Attack Speed",
+              "All Damage Multiplier"
+            ]
           }
         ]
       },

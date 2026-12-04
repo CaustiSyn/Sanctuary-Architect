@@ -623,6 +623,118 @@ def write_tempering(d4, out, header):
     print(f"OK   : {p} ({sum(len(v) for v in doc['manuals'].values())} class manuals)")
 
 
+# ---------------------------------------------------------------------------
+# Regular item affixes (the pool a Rare/Legendary/Unique can roll, per slot and class)
+# ---------------------------------------------------------------------------
+# Item labels (ItemType arItemLabels) -> our gear slots. 0 = every weapon, 8 = one-handed,
+# 9 = two-handed; 23 = any off-hand; 15 shield, 31/59 focus, 47/76 totem.
+AFFIX_LABEL_SLOTS = {
+    0: ["Weapon1H", "Weapon2H"], 8: ["Weapon1H"], 9: ["Weapon2H"], 16: ["Helm"], 17: ["Chest"], 28: ["Gloves"],
+    30: ["Pants"], 29: ["Boots"], 26: ["Amulet"], 19: ["Ring"], 18: ["Amulet", "Ring"],
+    23: ["Shield", "Focus", "Totem"], 15: ["Shield"], 31: ["Focus"], 59: ["Focus"], 47: ["Totem"], 76: ["Totem"],
+}
+RESOURCES = {0: "Mana", 1: "Fury", 3: "Energy", 5: "Spirit", 6: "Essence", 7: "Vigor", 9: "Faith", 10: "Wrath"}
+AFFIX_NAME_FIXES = {  # attributes with no in-game description line
+    "Flat_Hitpoints_On_Hit_Unscaled_By_Player_Health": "Life On Hit",
+    "Flat_Hitpoints_On_Kill_Unscaled_By_Player_Health": "Life On Kill",
+    "Evade_Movement_Speed": "Movement Speed after Evading",
+    "Evade_Reduce_Cooldown_On_Attack": "Attacks Reduce Evade's Cooldown",
+    "Evade_Max_Charges": "Maximum Evade Charges",
+    "Proc_Resource_On_Hit_Flat_All_Primary": "Lucky Hit: Chance to Restore Primary Resource",
+    "No_Damage_Taken_Flat_Hitpoints_Regen_Per_Second_Unscaled_By_Player_Health": "Life Regeneration",
+    "Potion_Max_Doses_Bonus": "Potion Capacity",
+    "Resource_All_Primary_Max_Bonus": "Maximum Resource",
+    "Skill_Rank_All_Bonus": "Ranks to All Skills",
+}
+TAG_NAMES = {"Imbuements": "Imbuement", "Category": ""}
+
+
+def _skill_name(token, skills):
+    t = _norm(token)
+    for s in skills:
+        n = _norm(s["name"])
+        if t == n or _norm(s.get("id", "")).endswith(t):
+            return s["name"]
+    for s in skills:
+        n = _norm(s["name"])
+        if n.startswith(t) or t.startswith(n):
+            return s["name"]
+    return _humanize(token)
+
+
+def regular_affix_text(d4, stem, aff, skills_by_class):
+    if not _attr_desc:
+        _attr_desc.update(d4.stl("AttributeDescriptions"))
+    at = aff["ptItemAffixAttributes"][0]["tAttribute"]
+    name, param = at["__eAttribute_name__"], at.get("nParam", -1)
+    m = re.match(r"^\w+?_SkillRankBonus_([A-Za-z]+)_(\w+?)_(\w+)$", stem)
+    if m:
+        owner, kind, token = m.groups()
+        cls = next((c for c, (_, _, code) in CLASSES.items() if RECIPE_CLASS.get(code) == owner or c == owner), None)
+        if name == "Skill_Rank_Skill_Tag_Bonus" and kind == "Category":
+            return f"Ranks to {_humanize(TAG_NAMES.get(token, token))} Skills"
+        return "Ranks to " + _skill_name(token, skills_by_class.get(cls, []))
+    if name in AFFIX_NAME_FIXES:
+        return AFFIX_NAME_FIXES[name]
+    txt = _attr_desc.get(name, "")
+    v1 = ""
+    if "{VALUE1}" in txt:
+        v1 = (RESOURCES.get(param) if "Resource" in name else DAMAGE_TYPES.get(param)) or ""
+    txt = re.sub(r"\{/?c[^}]*\}", "", txt)
+    txt = re.sub(r"\|\d\w*:([^;]*);", lambda mm: mm.group(1).split(":")[-1], txt)
+    txt = re.sub(r"\[[^\]]*\]", "", txt)
+    txt = re.sub(r"\{v?VALUE2?\}", "", txt, flags=re.I).replace("{VALUE1}", v1)
+    txt = re.sub(r"\s+", " ", txt).strip(" +x:")
+    txt = txt.replace("Over Time", "over Time").replace("every 10 Kills", "On Kill")
+    if name == "Weapon_Damage_Min":
+        txt = "Weapon Damage"
+    return txt or _fix_text(_humanize(stem))
+
+
+def regular_affixes(d4, skills_by_class):
+    """Every affix that can roll on a Rare/Legendary item this patch (eAffixType 0 or 2, randomly rollable
+    (dwFlags bit 0), current quality pool (bit 64), weight > 0), merged by text, with the slots and
+    classes it rolls for. 'Greater' rows (e.g. X2_Life_Greater) are the bigger-range copy of an
+    affix on amulet/gloves/weapons and merge into the same text."""
+    rows = {}
+    for f in sorted((d4.meta / "Affix").glob("*.aff.json")):
+        stem = f.name[:-len(".aff.json")]
+        aff = load(f)
+        if (aff.get("eAffixType") not in (0, 2) or not (aff.get("dwFlags", 0) & 1) or not (aff.get("dwAllowedQualityLevels", 0) & 64)
+                or aff.get("bIsTemperedAffix") or not aff.get("nWeight") or not aff.get("ptItemAffixAttributes")):
+            continue
+        labels = set(aff.get("arAllowedItemLabels") or [])
+        if labels & {15, 31, 47, 59, 76}:
+            labels.discard(23)  # a specific off-hand type was named: "any off-hand" only widens the label set
+        slots = [s for lb in sorted(labels) for s in AFFIX_LABEL_SLOTS.get(lb, [])]
+        if not slots:
+            continue
+        cl = aff.get("fAllowedForPlayerClass") or []
+        classes = [c for i, c in enumerate(USABLE_ORDER) if i < len(cl) and cl[i]]
+        if not classes:
+            continue
+        text = regular_affix_text(d4, stem, aff, skills_by_class)
+        r = rows.setdefault(text, {"text": text, "attribute": aff["ptItemAffixAttributes"][0]["tAttribute"]["__eAttribute_name__"],
+                                   "ids": [], "slots": [], "classes": []})
+        r["ids"].append(stem)
+        r["slots"] = sorted(set(r["slots"]) | set(slots))
+        r["classes"] = [c for c in USABLE_ORDER if c in set(r["classes"]) | set(classes)]
+    return sorted(rows.values(), key=lambda r: r["text"])
+
+
+def write_affixes(d4, out, header, skills_by_class):
+    doc = dict(header, **{
+        "class": "Affixes",
+        "note": "Regular affixes each gear slot can roll, per class (Affix files: eAffixType 0/2, rollable, current "
+                "quality pool). Slots: Weapon1H, Weapon2H, Helm, Chest, Gloves, Pants, Boots, Amulet, Ring, Shield, "
+                "Focus, Totem. Used for the guides' fallback affixes (skill/scripts/fallback_affixes.py).",
+        "affixes": regular_affixes(d4, skills_by_class),
+    })
+    p = out / "affixes.json"
+    p.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"OK   : {p} ({len(doc['affixes'])} affixes)")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("d4data")
@@ -631,6 +743,9 @@ def main():
     ap.add_argument("--tempering-only", action="store_true",
                     help="only (re)write tempering.json (needs Recipe/Tempering_*, Affix/Tempered_*, "
                          "StringList Recipe_Tempering_*, Item_Tempering_*, AttributeDescriptions)")
+    ap.add_argument("--affixes-only", action="store_true",
+                    help="only (re)write affixes.json (needs Affix/*, AttributeDescriptions; reads skill names "
+                         "from the existing <class>.json files)")
     a = ap.parse_args()
     d4 = D4(a.d4data)
     out = Path(a.out)
@@ -648,6 +763,13 @@ def main():
         "values_note": "Values are at max legendary rank / top unique roll, base character (no gear bonuses). "
                        "'#' marks a value the export does not carry (server-side or a payload).",
     }
+    if a.affixes_only:
+        skills = {}
+        for cls in CLASSES:
+            p = out / f"{cls.lower()}.json"
+            skills[cls] = load(p).get("skills", []) if p.exists() else []
+        write_affixes(d4, out, header, skills)
+        return
     write_tempering(d4, out, header)
     if a.tempering_only:
         return

@@ -422,7 +422,11 @@
         ],
         "temper": "Worldly Endurance: Maximum Life",
         "masterwork": "Dexterity",
-        "socket": "Zan + Que (midgame)"
+        "socket": "Zan + Que (midgame)",
+        "fallback_affixes": [
+          "Resource Cost Reduction",
+          "Ranks to Concealment"
+        ]
       },
       {
         "slot": "Gloves",
@@ -455,7 +459,11 @@
         ],
         "temper": "Worldly Endurance: Maximum Life",
         "masterwork": "Maximum Life",
-        "socket": "Poc + Mot (midgame)"
+        "socket": "Poc + Mot (midgame)",
+        "fallback_affixes": [
+          "Dodge Chance",
+          "Healing Received"
+        ]
       },
       {
         "slot": "Boots",
@@ -472,7 +480,11 @@
           "Dexterity"
         ],
         "temper": "Natural Motion: Movement Speed",
-        "masterwork": "Dexterity"
+        "masterwork": "Dexterity",
+        "fallback_affixes": [
+          "Armor",
+          "Maximum Evade Charges"
+        ]
       },
       {
         "slot": "Amulet",
@@ -490,7 +502,11 @@
         ],
         "temper": "Skillful Finesse: Imbuement Potency",
         "masterwork": "Vulnerable Damage Multiplier",
-        "socket": "Grand Ruby"
+        "socket": "Grand Ruby",
+        "fallback_affixes": [
+          "Poison Damage Multiplier",
+          "All Damage Multiplier"
+        ]
       },
       {
         "slot": "Ring 1",
@@ -508,7 +524,11 @@
         ],
         "temper": "Skillful Finesse: Imbuement Potency",
         "masterwork": "Vulnerable Damage Multiplier",
-        "socket": "Grand Emerald"
+        "socket": "Grand Emerald",
+        "fallback_affixes": [
+          "Poison Damage Multiplier",
+          "All Damage Multiplier"
+        ]
       },
       {
         "slot": "Ring 2",
@@ -526,7 +546,11 @@
         ],
         "temper": "Worldly Finesse: Damage Over Time",
         "masterwork": "Vulnerable Damage Multiplier",
-        "socket": "Grand Diamond"
+        "socket": "Grand Diamond",
+        "fallback_affixes": [
+          "Poison Damage Multiplier",
+          "All Damage Multiplier"
+        ]
       },
       {
         "slot": "Main Hand",
@@ -576,7 +600,11 @@
         ],
         "temper": "Worldly Finesse: Damage Over Time",
         "masterwork": "Damage over Time Multiplier",
-        "socket": "2x Grand Emerald"
+        "socket": "2x Grand Emerald",
+        "fallback_affixes": [
+          "All Damage Multiplier",
+          "Physical Damage Multiplier"
+        ]
       }
     ],
     "aspects": [
@@ -676,7 +704,11 @@
               "Maximum Life"
             ],
             "temper": "Worldly Endurance: Maximum Life",
-            "masterwork": "Ranks to Poison Imbuement"
+            "masterwork": "Ranks to Poison Imbuement",
+            "fallback_affixes": [
+              "Dexterity",
+              "Resistance to All Elements"
+            ]
           },
           {
             "slot": "Chest",
@@ -694,7 +726,11 @@
             ],
             "temper": "Worldly Endurance: Maximum Life",
             "masterwork": "Dexterity",
-            "socket": "Zan + Que (midgame)"
+            "socket": "Zan + Que (midgame)",
+            "fallback_affixes": [
+              "Resource Cost Reduction",
+              "Ranks to Concealment"
+            ]
           },
           {
             "slot": "Gloves",
@@ -706,7 +742,11 @@
               "Damage over Time Multiplier"
             ],
             "temper": "Skillful Finesse: Imbuement Potency",
-            "masterwork": "Vulnerable Damage Multiplier"
+            "masterwork": "Vulnerable Damage Multiplier",
+            "fallback_affixes": [
+              "Poison Damage Multiplier",
+              "All Damage Multiplier"
+            ]
           },
           {
             "slot": "Pants",
@@ -720,7 +760,11 @@
               "Resistance to All Elements"
             ],
             "temper": "Worldly Endurance: Maximum Life",
-            "masterwork": "Maximum Life"
+            "masterwork": "Maximum Life",
+            "fallback_affixes": [
+              "Dodge Chance",
+              "Healing Received"
+            ]
           },
           {
             "slot": "Boots",
@@ -734,7 +778,11 @@
               "Resistance to All Elements"
             ],
             "temper": "Natural Motion: Movement Speed",
-            "masterwork": "Movement Speed"
+            "masterwork": "Movement Speed",
+            "fallback_affixes": [
+              "Armor",
+              "Maximum Evade Charges"
+            ]
           },
           {
             "slot": "Amulet",
@@ -748,7 +796,11 @@
               "Dexterity"
             ],
             "temper": "Skillful Finesse: Imbuement Potency",
-            "masterwork": "Vulnerable Damage Multiplier"
+            "masterwork": "Vulnerable Damage Multiplier",
+            "fallback_affixes": [
+              "Poison Damage Multiplier",
+              "All Damage Multiplier"
+            ]
           },
           {
             "slot": "Ring 1",
@@ -766,7 +818,11 @@
             ],
             "temper": "Skillful Finesse: Imbuement Potency",
             "masterwork": "Vulnerable Damage Multiplier",
-            "socket": "Grand Emerald"
+            "socket": "Grand Emerald",
+            "fallback_affixes": [
+              "Poison Damage Multiplier",
+              "All Damage Multiplier"
+            ]
           },
           {
             "slot": "Ring 2",
@@ -784,7 +840,11 @@
             ],
             "temper": "Worldly Finesse: Damage Over Time",
             "masterwork": "Vulnerable Damage Multiplier",
-            "socket": "Grand Diamond"
+            "socket": "Grand Diamond",
+            "fallback_affixes": [
+              "Poison Damage Multiplier",
+              "All Damage Multiplier"
+            ]
           },
           {
             "slot": "Main Hand",
@@ -812,7 +872,11 @@
               "Dexterity"
             ],
             "temper": "Elemental Surge — Night: Lucky Hit: Chance to Deal Poison Damage",
-            "masterwork": "Damage over Time Multiplier"
+            "masterwork": "Damage over Time Multiplier",
+            "fallback_affixes": [
+              "Poison Damage Multiplier",
+              "All Damage Multiplier"
+            ]
           },
           {
             "slot": "Ranged",
@@ -830,7 +894,11 @@
             ],
             "temper": "Worldly Finesse: Damage Over Time",
             "masterwork": "Damage over Time Multiplier",
-            "socket": "2x Grand Emerald"
+            "socket": "2x Grand Emerald",
+            "fallback_affixes": [
+              "All Damage Multiplier",
+              "Physical Damage Multiplier"
+            ]
           }
         ],
         "grade": "B+"
@@ -873,7 +941,11 @@
             ],
             "temper": "Worldly Endurance: Maximum Life",
             "masterwork": "Dexterity",
-            "socket": "Zan + Que (midgame)"
+            "socket": "Zan + Que (midgame)",
+            "fallback_affixes": [
+              "Resource Cost Reduction",
+              "Ranks to Concealment"
+            ]
           },
           {
             "slot": "Gloves",
@@ -906,7 +978,11 @@
             ],
             "temper": "Worldly Endurance: Maximum Life",
             "masterwork": "Maximum Life",
-            "socket": "Poc + Mot (midgame)"
+            "socket": "Poc + Mot (midgame)",
+            "fallback_affixes": [
+              "Dodge Chance",
+              "Healing Received"
+            ]
           },
           {
             "slot": "Boots",
@@ -923,7 +999,11 @@
               "Dexterity"
             ],
             "temper": "Natural Motion: Movement Speed",
-            "masterwork": "Dexterity"
+            "masterwork": "Dexterity",
+            "fallback_affixes": [
+              "Armor",
+              "Maximum Evade Charges"
+            ]
           },
           {
             "slot": "Amulet",
@@ -941,7 +1021,11 @@
             ],
             "temper": "Skillful Finesse: Imbuement Potency",
             "masterwork": "Vulnerable Damage Multiplier",
-            "socket": "Grand Ruby"
+            "socket": "Grand Ruby",
+            "fallback_affixes": [
+              "Poison Damage Multiplier",
+              "All Damage Multiplier"
+            ]
           },
           {
             "slot": "Ring 1",
@@ -959,7 +1043,11 @@
             ],
             "temper": "Skillful Finesse: Imbuement Potency",
             "masterwork": "Vulnerable Damage Multiplier",
-            "socket": "Grand Emerald"
+            "socket": "Grand Emerald",
+            "fallback_affixes": [
+              "Poison Damage Multiplier",
+              "All Damage Multiplier"
+            ]
           },
           {
             "slot": "Ring 2",
@@ -977,7 +1065,11 @@
             ],
             "temper": "Worldly Finesse: Damage Over Time",
             "masterwork": "Vulnerable Damage Multiplier",
-            "socket": "Grand Diamond"
+            "socket": "Grand Diamond",
+            "fallback_affixes": [
+              "Poison Damage Multiplier",
+              "All Damage Multiplier"
+            ]
           },
           {
             "slot": "Main Hand",
@@ -1027,7 +1119,11 @@
             ],
             "temper": "Worldly Finesse: Damage Over Time",
             "masterwork": "Damage over Time Multiplier",
-            "socket": "2x Grand Emerald"
+            "socket": "2x Grand Emerald",
+            "fallback_affixes": [
+              "All Damage Multiplier",
+              "Physical Damage Multiplier"
+            ]
           }
         ],
         "grade": "A"
