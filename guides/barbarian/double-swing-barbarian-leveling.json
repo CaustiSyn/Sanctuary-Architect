@@ -405,7 +405,11 @@
           "Armor"
         ],
         "temper": "Worldly Endurance: Maximum Life",
-        "socket": "Ruby"
+        "socket": "Ruby",
+        "fallback_affixes": [
+          "Resistance to All Elements",
+          "Resource Cost Reduction"
+        ]
       },
       {
         "slot": "Chest",
@@ -419,7 +423,11 @@
           "Resistance to All Elements"
         ],
         "temper": "Worldly Endurance: Maximum Life",
-        "socket": "Ruby / Runes: Cir + Xal"
+        "socket": "Ruby / Runes: Cir + Xal",
+        "fallback_affixes": [
+          "Resource Cost Reduction",
+          "Ranks to Challenging Shout"
+        ]
       },
       {
         "slot": "Gloves",
@@ -432,7 +440,11 @@
           "Strength",
           "Ranks to Double Swing"
         ],
-        "temper": "Worldly Finesse: Critical Strike Damage"
+        "temper": "Worldly Finesse: Critical Strike Damage",
+        "fallback_affixes": [
+          "Maximum Life",
+          "Critical Strike Damage Multiplier"
+        ]
       },
       {
         "slot": "Pants",
@@ -446,7 +458,11 @@
           "Resistance to All Elements"
         ],
         "temper": "Worldly Endurance: Resistance to All Elements",
-        "socket": "Ruby"
+        "socket": "Ruby",
+        "fallback_affixes": [
+          "Dodge Chance",
+          "Ranks to Lunging Strike"
+        ]
       },
       {
         "slot": "Boots",
@@ -459,7 +475,11 @@
           "Maximum Life",
           "Strength"
         ],
-        "temper": "Natural Motion: Movement Speed"
+        "temper": "Natural Motion: Movement Speed",
+        "fallback_affixes": [
+          "Resistance to All Elements",
+          "Armor"
+        ]
       },
       {
         "slot": "Amulet",
@@ -473,7 +493,11 @@
           "Resource Generation"
         ],
         "temper": "Worldly Stability: Cooldown Reduction",
-        "socket": "Diamond"
+        "socket": "Diamond",
+        "fallback_affixes": [
+          "Maximum Life",
+          "Critical Strike Damage Multiplier"
+        ]
       },
       {
         "slot": "Ring 1",
@@ -487,7 +511,11 @@
           "Resource Cost Reduction"
         ],
         "temper": "Worldly Stability: Resource Generation",
-        "socket": "Diamond"
+        "socket": "Diamond",
+        "fallback_affixes": [
+          "Strength",
+          "Critical Strike Damage Multiplier"
+        ]
       },
       {
         "slot": "Ring 2",
@@ -501,7 +529,11 @@
           "Resource Cost Reduction"
         ],
         "temper": "Berserking Finesse: Damage While Berserking",
-        "socket": "Diamond"
+        "socket": "Diamond",
+        "fallback_affixes": [
+          "Strength",
+          "Critical Strike Damage Multiplier"
+        ]
       },
       {
         "slot": "Dual-Wield 1",
@@ -515,7 +547,11 @@
           "Critical Strike Damage"
         ],
         "temper": "Core Augments — Barbarian: Chance for Double Swing to Hit Twice",
-        "socket": "Skull"
+        "socket": "Skull",
+        "fallback_affixes": [
+          "All Damage Multiplier",
+          "Physical Damage Multiplier"
+        ]
       },
       {
         "slot": "Dual-Wield 2",
@@ -529,7 +565,11 @@
           "Critical Strike Damage"
         ],
         "temper": "Berserking Augments: Double Swing Size",
-        "socket": "Skull"
+        "socket": "Skull",
+        "fallback_affixes": [
+          "All Damage Multiplier",
+          "Physical Damage Multiplier"
+        ]
       },
       {
         "slot": "Two-Handed Slashing",
@@ -542,7 +582,11 @@
           "Maximum Life"
         ],
         "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable",
-        "socket": "Skull"
+        "socket": "Skull",
+        "fallback_affixes": [
+          "Critical Strike Damage Multiplier",
+          "All Damage Multiplier"
+        ]
       },
       {
         "slot": "Two-Handed Bludgeoning",
@@ -555,7 +599,11 @@
           "Maximum Life"
         ],
         "temper": "Worldly Destruction: Critical Strike Chance",
-        "socket": "Skull"
+        "socket": "Skull",
+        "fallback_affixes": [
+          "Critical Strike Damage Multiplier",
+          "All Damage Multiplier"
+        ]
       }
     ],
     "aspects": [
@@ -687,7 +735,11 @@
               "Strength",
               "Armor"
             ],
-            "temper": "Worldly Endurance: Maximum Life"
+            "temper": "Worldly Endurance: Maximum Life",
+            "fallback_affixes": [
+              "Resistance to All Elements",
+              "Resource Cost Reduction"
+            ]
           },
           {
             "slot": "Chest",
@@ -700,7 +752,11 @@
               "Armor",
               "Resistance to All Elements"
             ],
-            "temper": "Worldly Endurance: Maximum Life"
+            "temper": "Worldly Endurance: Maximum Life",
+            "fallback_affixes": [
+              "Resource Cost Reduction",
+              "Ranks to Challenging Shout"
+            ]
           },
           {
             "slot": "Gloves",
@@ -713,7 +769,11 @@
               "Strength",
               "Ranks to Double Swing"
             ],
-            "temper": "Worldly Finesse: Critical Strike Damage"
+            "temper": "Worldly Finesse: Critical Strike Damage",
+            "fallback_affixes": [
+              "Maximum Life",
+              "Critical Strike Damage Multiplier"
+            ]
           },
           {
             "slot": "Pants",
@@ -726,7 +786,11 @@
               "Armor",
               "Resistance to All Elements"
             ],
-            "temper": "Worldly Endurance: Resistance to All Elements"
+            "temper": "Worldly Endurance: Resistance to All Elements",
+            "fallback_affixes": [
+              "Dodge Chance",
+              "Ranks to Lunging Strike"
+            ]
           },
           {
             "slot": "Boots",
@@ -739,7 +803,11 @@
               "Maximum Life",
               "Strength"
             ],
-            "temper": "Natural Motion: Movement Speed"
+            "temper": "Natural Motion: Movement Speed",
+            "fallback_affixes": [
+              "Resistance to All Elements",
+              "Armor"
+            ]
           },
           {
             "slot": "Amulet",
@@ -752,7 +820,11 @@
               "Cooldown Reduction",
               "Resource Generation"
             ],
-            "temper": "Worldly Stability: Cooldown Reduction"
+            "temper": "Worldly Stability: Cooldown Reduction",
+            "fallback_affixes": [
+              "Maximum Life",
+              "Critical Strike Damage Multiplier"
+            ]
           },
           {
             "slot": "Ring 1",
@@ -765,7 +837,11 @@
               "Maximum Life",
               "Resource Cost Reduction"
             ],
-            "temper": "Worldly Stability: Resource Generation"
+            "temper": "Worldly Stability: Resource Generation",
+            "fallback_affixes": [
+              "Strength",
+              "Critical Strike Damage Multiplier"
+            ]
           },
           {
             "slot": "Ring 2",
@@ -778,7 +854,11 @@
               "Maximum Life",
               "Resource Cost Reduction"
             ],
-            "temper": "Berserking Finesse: Damage While Berserking"
+            "temper": "Berserking Finesse: Damage While Berserking",
+            "fallback_affixes": [
+              "Strength",
+              "Critical Strike Damage Multiplier"
+            ]
           },
           {
             "slot": "Dual-Wield 1",
@@ -791,7 +871,11 @@
               "Maximum Life",
               "Critical Strike Damage"
             ],
-            "temper": "Core Augments — Barbarian: Chance for Double Swing to Hit Twice"
+            "temper": "Core Augments — Barbarian: Chance for Double Swing to Hit Twice",
+            "fallback_affixes": [
+              "All Damage Multiplier",
+              "Physical Damage Multiplier"
+            ]
           },
           {
             "slot": "Dual-Wield 2",
@@ -804,7 +888,11 @@
               "Maximum Life",
               "Critical Strike Damage"
             ],
-            "temper": "Berserking Augments: Double Swing Size"
+            "temper": "Berserking Augments: Double Swing Size",
+            "fallback_affixes": [
+              "All Damage Multiplier",
+              "Physical Damage Multiplier"
+            ]
           },
           {
             "slot": "Two-Handed Slashing",
@@ -816,7 +904,11 @@
               "Strength",
               "Maximum Life"
             ],
-            "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable"
+            "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable",
+            "fallback_affixes": [
+              "Critical Strike Damage Multiplier",
+              "All Damage Multiplier"
+            ]
           },
           {
             "slot": "Two-Handed Bludgeoning",
@@ -828,7 +920,11 @@
               "Strength",
               "Maximum Life"
             ],
-            "temper": "Worldly Destruction: Critical Strike Chance"
+            "temper": "Worldly Destruction: Critical Strike Chance",
+            "fallback_affixes": [
+              "Critical Strike Damage Multiplier",
+              "All Damage Multiplier"
+            ]
           }
         ],
         "grade": "B+"
@@ -874,7 +970,11 @@
             ],
             "temper": "Worldly Endurance: Maximum Life",
             "socket": "Ruby / Runes: Cir + Xal",
-            "masterwork": "Maximum Life"
+            "masterwork": "Maximum Life",
+            "fallback_affixes": [
+              "Resource Cost Reduction",
+              "Ranks to Challenging Shout"
+            ]
           },
           {
             "slot": "Gloves",
@@ -917,7 +1017,11 @@
               "Strength"
             ],
             "temper": "Natural Motion: Movement Speed",
-            "masterwork": "Movement Speed"
+            "masterwork": "Movement Speed",
+            "fallback_affixes": [
+              "Resistance to All Elements",
+              "Armor"
+            ]
           },
           {
             "slot": "Amulet",
@@ -932,7 +1036,11 @@
             ],
             "temper": "Worldly Stability: Cooldown Reduction",
             "socket": "Diamond",
-            "masterwork": "Strength"
+            "masterwork": "Strength",
+            "fallback_affixes": [
+              "Maximum Life",
+              "Critical Strike Damage Multiplier"
+            ]
           },
           {
             "slot": "Ring 1",
@@ -947,7 +1055,11 @@
             ],
             "temper": "Worldly Stability: Resource Generation",
             "socket": "Diamond",
-            "masterwork": "Critical Strike Chance"
+            "masterwork": "Critical Strike Chance",
+            "fallback_affixes": [
+              "Strength",
+              "Critical Strike Damage Multiplier"
+            ]
           },
           {
             "slot": "Ring 2",
@@ -977,7 +1089,11 @@
             ],
             "temper": "Core Augments — Barbarian: Chance for Double Swing to Hit Twice",
             "socket": "Skull",
-            "masterwork": "Weapon Damage"
+            "masterwork": "Weapon Damage",
+            "fallback_affixes": [
+              "All Damage Multiplier",
+              "Physical Damage Multiplier"
+            ]
           },
           {
             "slot": "Dual-Wield 2",
@@ -1006,7 +1122,11 @@
             ],
             "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable",
             "socket": "Skull",
-            "masterwork": "Weapon Damage"
+            "masterwork": "Weapon Damage",
+            "fallback_affixes": [
+              "Critical Strike Damage Multiplier",
+              "All Damage Multiplier"
+            ]
           },
           {
             "slot": "Two-Handed Bludgeoning",
@@ -1020,7 +1140,11 @@
             ],
             "temper": "Worldly Destruction: Critical Strike Chance",
             "socket": "Skull",
-            "masterwork": "Weapon Damage"
+            "masterwork": "Weapon Damage",
+            "fallback_affixes": [
+              "Critical Strike Damage Multiplier",
+              "All Damage Multiplier"
+            ]
           }
         ],
         "grade": "A"

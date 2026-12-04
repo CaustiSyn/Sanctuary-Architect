@@ -555,7 +555,11 @@
           "Critical Strike Damage"
         ],
         "temper": "Worldly Endurance: Maximum Life",
-        "masterwork": "Maximum Life"
+        "masterwork": "Maximum Life",
+        "fallback_affixes": [
+          "Maximum Life",
+          "Strength"
+        ]
       },
       {
         "slot": "Pants",
@@ -569,7 +573,11 @@
           "Critical Strike Damage"
         ],
         "temper": "Worldly Endurance: Maximum Life",
-        "masterwork": "Maximum Life"
+        "masterwork": "Maximum Life",
+        "fallback_affixes": [
+          "Maximum Life",
+          "Strength"
+        ]
       },
       {
         "slot": "Boots",
@@ -583,7 +591,11 @@
           "Critical Strike Damage"
         ],
         "temper": "Natural Motion: Movement Speed",
-        "masterwork": "Movement Speed"
+        "masterwork": "Movement Speed",
+        "fallback_affixes": [
+          "Maximum Life",
+          "Movement Speed"
+        ]
       },
       {
         "slot": "Weapon",
@@ -597,7 +609,11 @@
           "Critical Strike Damage"
         ],
         "temper": "Core Augments — Barbarian: Chance for Whirlwind to Deal Double Damage",
-        "masterwork": "Vulnerable Damage"
+        "masterwork": "Vulnerable Damage",
+        "fallback_affixes": [
+          "All Damage Multiplier",
+          "Maximum Life"
+        ]
       },
       {
         "slot": "Weapon",
@@ -611,7 +627,11 @@
           "Critical Strike Damage"
         ],
         "temper": "Core Augments — Barbarian: Chance for Whirlwind to Deal Double Damage",
-        "masterwork": "Vulnerable Damage"
+        "masterwork": "Vulnerable Damage",
+        "fallback_affixes": [
+          "All Damage Multiplier",
+          "Maximum Life"
+        ]
       }
     ],
     "aspects": [
@@ -732,7 +752,11 @@
               "Critical Strike Damage"
             ],
             "temper": "Worldly Endurance: Maximum Life",
-            "masterwork": "Maximum Life"
+            "masterwork": "Maximum Life",
+            "fallback_affixes": [
+              "Maximum Life",
+              "Strength"
+            ]
           },
           {
             "slot": "Pants",
@@ -746,7 +770,11 @@
               "Critical Strike Damage"
             ],
             "temper": "Worldly Endurance: Maximum Life",
-            "masterwork": "Maximum Life"
+            "masterwork": "Maximum Life",
+            "fallback_affixes": [
+              "Maximum Life",
+              "Strength"
+            ]
           },
           {
             "slot": "Boots",
@@ -759,7 +787,11 @@
               "Critical Strike Damage"
             ],
             "temper": "Natural Motion: Movement Speed",
-            "masterwork": "Movement Speed"
+            "masterwork": "Movement Speed",
+            "fallback_affixes": [
+              "Maximum Life",
+              "Movement Speed"
+            ]
           },
           {
             "slot": "Amulet",
@@ -772,7 +804,11 @@
               "Critical Strike Damage"
             ],
             "temper": "Berserking Finesse: Damage While Berserking",
-            "masterwork": "Vulnerable Damage"
+            "masterwork": "Vulnerable Damage",
+            "fallback_affixes": [
+              "All Damage Multiplier",
+              "Maximum Life"
+            ]
           },
           {
             "slot": "Ring",
@@ -785,7 +821,11 @@
               "Critical Strike Damage"
             ],
             "temper": "Worldly Finesse: Critical Strike Damage",
-            "masterwork": "Vulnerable Damage"
+            "masterwork": "Vulnerable Damage",
+            "fallback_affixes": [
+              "All Damage Multiplier",
+              "Maximum Life"
+            ]
           },
           {
             "slot": "Ring",
@@ -798,7 +838,11 @@
               "Critical Strike Damage"
             ],
             "temper": "Worldly Finesse: Critical Strike Damage",
-            "masterwork": "Vulnerable Damage"
+            "masterwork": "Vulnerable Damage",
+            "fallback_affixes": [
+              "All Damage Multiplier",
+              "Maximum Life"
+            ]
           },
           {
             "slot": "Weapon",
@@ -811,7 +855,11 @@
               "Critical Strike Damage"
             ],
             "temper": "Core Augments — Barbarian: Chance for Whirlwind to Deal Double Damage",
-            "masterwork": "Vulnerable Damage"
+            "masterwork": "Vulnerable Damage",
+            "fallback_affixes": [
+              "All Damage Multiplier",
+              "Maximum Life"
+            ]
           },
           {
             "slot": "Weapon",
@@ -824,7 +872,11 @@
               "Critical Strike Damage"
             ],
             "temper": "Core Augments — Barbarian: Chance for Whirlwind to Deal Double Damage",
-            "masterwork": "Vulnerable Damage"
+            "masterwork": "Vulnerable Damage",
+            "fallback_affixes": [
+              "All Damage Multiplier",
+              "Maximum Life"
+            ]
           },
           {
             "slot": "Weapon (2H)",
@@ -837,7 +889,11 @@
               "Critical Strike Damage"
             ],
             "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable",
-            "masterwork": "Vulnerable Damage"
+            "masterwork": "Vulnerable Damage",
+            "fallback_affixes": [
+              "All Damage Multiplier",
+              "Maximum Life"
+            ]
           },
           {
             "slot": "Weapon (2H)",
@@ -850,7 +906,11 @@
               "Critical Strike Damage"
             ],
             "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable",
-            "masterwork": "Vulnerable Damage"
+            "masterwork": "Vulnerable Damage",
+            "fallback_affixes": [
+              "All Damage Multiplier",
+              "Maximum Life"
+            ]
           }
         ]
       },
@@ -944,7 +1004,11 @@
               "Critical Strike Damage"
             ],
             "temper": "Worldly Endurance: Maximum Life",
-            "masterwork": "Maximum Life"
+            "masterwork": "Maximum Life",
+            "fallback_affixes": [
+              "Maximum Life",
+              "Strength"
+            ]
           },
           {
             "slot": "Pants",
@@ -958,7 +1022,11 @@
               "Critical Strike Damage"
             ],
             "temper": "Worldly Endurance: Maximum Life",
-            "masterwork": "Maximum Life"
+            "masterwork": "Maximum Life",
+            "fallback_affixes": [
+              "Maximum Life",
+              "Strength"
+            ]
           },
           {
             "slot": "Boots",
@@ -972,7 +1040,11 @@
               "Critical Strike Damage"
             ],
             "temper": "Natural Motion: Movement Speed",
-            "masterwork": "Movement Speed"
+            "masterwork": "Movement Speed",
+            "fallback_affixes": [
+              "Maximum Life",
+              "Movement Speed"
+            ]
           },
           {
             "slot": "Weapon",
@@ -986,7 +1058,11 @@
               "Critical Strike Damage"
             ],
             "temper": "Core Augments — Barbarian: Chance for Whirlwind to Deal Double Damage",
-            "masterwork": "Vulnerable Damage"
+            "masterwork": "Vulnerable Damage",
+            "fallback_affixes": [
+              "All Damage Multiplier",
+              "Maximum Life"
+            ]
           },
           {
             "slot": "Weapon",
@@ -1000,7 +1076,11 @@
               "Critical Strike Damage"
             ],
             "temper": "Core Augments — Barbarian: Chance for Whirlwind to Deal Double Damage",
-            "masterwork": "Vulnerable Damage"
+            "masterwork": "Vulnerable Damage",
+            "fallback_affixes": [
+              "All Damage Multiplier",
+              "Maximum Life"
+            ]
           },
           {
             "slot": "Weapon (2H)",
@@ -1014,7 +1094,11 @@
               "Critical Strike Damage"
             ],
             "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable",
-            "masterwork": "Vulnerable Damage"
+            "masterwork": "Vulnerable Damage",
+            "fallback_affixes": [
+              "All Damage Multiplier",
+              "Maximum Life"
+            ]
           },
           {
             "slot": "Weapon (2H)",
@@ -1028,7 +1112,11 @@
               "Critical Strike Damage"
             ],
             "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable",
-            "masterwork": "Vulnerable Damage"
+            "masterwork": "Vulnerable Damage",
+            "fallback_affixes": [
+              "All Damage Multiplier",
+              "Maximum Life"
+            ]
           }
         ]
       },

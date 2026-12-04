@@ -25,6 +25,7 @@ from .optimizer import build_from_guide, gear_search
 sys.path.insert(0, str(ROOT / "skill" / "scripts"))
 import gear_stages  # noqa: E402
 import tempering  # noqa: E402
+import fallback_affixes  # noqa: E402
 
 GRADES = gear_stages.GRADES
 

@@ -149,6 +149,10 @@ Guidance that makes the output feel like a real guide:
   regenerate the library (see `skill/assets/paragon/README.md`).
 - **Gear.** List each slot's `affixes` in priority order (they render as "Recommended
   stats"), and mark Greater Affix targets in `greater_affixes`.
+- **Fallback affixes.** Rare/Legendary slots also show a 5th and 6th stat to keep when a roll
+  misses (`fallback_affixes`). The renderer fills them from the game's affix pool and the Stat
+  Priority; set them by hand only to override, and only with affixes that roll on that slot
+  (`data/gamedata/affixes.json`). Uniques and Mythics get none.
 - **Tempering & Masterworking (required, every slot of every stage).** Give each slot one
   `temper` as `"Manual: Affix"` (the manual's in-game name, then the affix you pick; one per item)
   and a `masterwork` Capstone target (the affix to reroll the +50% Capstone onto: one of the slot's

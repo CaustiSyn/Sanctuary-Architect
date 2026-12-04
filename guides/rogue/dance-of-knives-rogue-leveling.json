@@ -629,7 +629,11 @@
           "Critical Strike Chance",
           "Maximum Life"
         ],
-        "temper": "Worldly Endurance: Maximum Life"
+        "temper": "Worldly Endurance: Maximum Life",
+        "fallback_affixes": [
+          "Dexterity",
+          "Resistance to All Elements"
+        ]
       },
       {
         "slot": "Chest",
@@ -642,7 +646,11 @@
           "Critical Strike Chance",
           "Maximum Life"
         ],
-        "temper": "Worldly Endurance: Maximum Life"
+        "temper": "Worldly Endurance: Maximum Life",
+        "fallback_affixes": [
+          "Dexterity",
+          "Resistance to All Elements"
+        ]
       },
       {
         "slot": "Pants",
@@ -655,7 +663,11 @@
           "Critical Strike Chance",
           "Maximum Life"
         ],
-        "temper": "Worldly Endurance: Maximum Life"
+        "temper": "Worldly Endurance: Maximum Life",
+        "fallback_affixes": [
+          "Dexterity",
+          "Resistance to All Elements"
+        ]
       },
       {
         "slot": "Amulet",
@@ -668,7 +680,11 @@
           "Critical Strike Chance",
           "Maximum Life"
         ],
-        "temper": "Worldly Finesse: Vulnerable Damage"
+        "temper": "Worldly Finesse: Vulnerable Damage",
+        "fallback_affixes": [
+          "Attack Speed",
+          "All Damage Multiplier"
+        ]
       },
       {
         "slot": "Ring",
@@ -681,7 +697,11 @@
           "Critical Strike Chance",
           "Maximum Life"
         ],
-        "temper": "Worldly Finesse: Critical Strike Damage"
+        "temper": "Worldly Finesse: Critical Strike Damage",
+        "fallback_affixes": [
+          "Attack Speed",
+          "All Damage Multiplier"
+        ]
       },
       {
         "slot": "Ring",
@@ -693,7 +713,11 @@
           "Critical Strike Chance",
           "Maximum Life"
         ],
-        "temper": "Worldly Finesse: Critical Strike Damage"
+        "temper": "Worldly Finesse: Critical Strike Damage",
+        "fallback_affixes": [
+          "Attack Speed",
+          "All Damage Multiplier"
+        ]
       },
       {
         "slot": "Weapon",
@@ -705,7 +729,11 @@
           "Critical Strike Chance",
           "Maximum Life"
         ],
-        "temper": "Agile Augments: Dance of Knives Fires Additional Projectiles"
+        "temper": "Agile Augments: Dance of Knives Fires Additional Projectiles",
+        "fallback_affixes": [
+          "All Damage Multiplier",
+          "Physical Damage Multiplier"
+        ]
       }
     ],
     "aspects": [
@@ -780,7 +808,11 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": "Worldly Endurance: Maximum Life"
+            "temper": "Worldly Endurance: Maximum Life",
+            "fallback_affixes": [
+              "Dexterity",
+              "Resistance to All Elements"
+            ]
           },
           {
             "slot": "Chest",
@@ -792,7 +824,11 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": "Worldly Endurance: Maximum Life"
+            "temper": "Worldly Endurance: Maximum Life",
+            "fallback_affixes": [
+              "Dexterity",
+              "Resistance to All Elements"
+            ]
           },
           {
             "slot": "Gloves",
@@ -804,7 +840,11 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": "Cutthroat Finesse: Cutthroat Critical Strike Chance"
+            "temper": "Cutthroat Finesse: Cutthroat Critical Strike Chance",
+            "fallback_affixes": [
+              "Attack Speed",
+              "All Damage Multiplier"
+            ]
           },
           {
             "slot": "Pants",
@@ -816,7 +856,11 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": "Worldly Endurance: Maximum Life"
+            "temper": "Worldly Endurance: Maximum Life",
+            "fallback_affixes": [
+              "Dexterity",
+              "Resistance to All Elements"
+            ]
           },
           {
             "slot": "Boots",
@@ -828,7 +872,11 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": "Natural Motion: Movement Speed"
+            "temper": "Natural Motion: Movement Speed",
+            "fallback_affixes": [
+              "Movement Speed",
+              "Dexterity"
+            ]
           },
           {
             "slot": "Amulet",
@@ -840,7 +888,11 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": "Worldly Finesse: Vulnerable Damage"
+            "temper": "Worldly Finesse: Vulnerable Damage",
+            "fallback_affixes": [
+              "Attack Speed",
+              "All Damage Multiplier"
+            ]
           },
           {
             "slot": "Ring",
@@ -852,7 +904,11 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": "Worldly Finesse: Critical Strike Damage"
+            "temper": "Worldly Finesse: Critical Strike Damage",
+            "fallback_affixes": [
+              "Attack Speed",
+              "All Damage Multiplier"
+            ]
           },
           {
             "slot": "Ring",
@@ -864,7 +920,11 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": "Worldly Finesse: Critical Strike Damage"
+            "temper": "Worldly Finesse: Critical Strike Damage",
+            "fallback_affixes": [
+              "Attack Speed",
+              "All Damage Multiplier"
+            ]
           },
           {
             "slot": "Weapon",
@@ -876,7 +936,11 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": "Agile Augments: Dance of Knives Fires Additional Projectiles"
+            "temper": "Agile Augments: Dance of Knives Fires Additional Projectiles",
+            "fallback_affixes": [
+              "All Damage Multiplier",
+              "Physical Damage Multiplier"
+            ]
           },
           {
             "slot": "Weapon",
@@ -888,7 +952,11 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": "Agile Augments: Dance of Knives Fires Additional Projectiles"
+            "temper": "Agile Augments: Dance of Knives Fires Additional Projectiles",
+            "fallback_affixes": [
+              "All Damage Multiplier",
+              "Physical Damage Multiplier"
+            ]
           },
           {
             "slot": "Weapon (2H)",
@@ -900,7 +968,11 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable"
+            "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable",
+            "fallback_affixes": [
+              "All Damage Multiplier",
+              "Physical Damage Multiplier"
+            ]
           }
         ]
       },
@@ -1002,7 +1074,11 @@
               "Maximum Life"
             ],
             "temper": "Worldly Endurance: Maximum Life",
-            "masterwork": "Maximum Life"
+            "masterwork": "Maximum Life",
+            "fallback_affixes": [
+              "Dexterity",
+              "Resistance to All Elements"
+            ]
           },
           {
             "slot": "Chest",
@@ -1016,7 +1092,11 @@
               "Maximum Life"
             ],
             "temper": "Worldly Endurance: Maximum Life",
-            "masterwork": "Maximum Life"
+            "masterwork": "Maximum Life",
+            "fallback_affixes": [
+              "Dexterity",
+              "Resistance to All Elements"
+            ]
           },
           {
             "slot": "Pants",
@@ -1030,7 +1110,11 @@
               "Maximum Life"
             ],
             "temper": "Worldly Endurance: Maximum Life",
-            "masterwork": "Maximum Life"
+            "masterwork": "Maximum Life",
+            "fallback_affixes": [
+              "Dexterity",
+              "Resistance to All Elements"
+            ]
           },
           {
             "slot": "Boots",
@@ -1044,7 +1128,11 @@
               "Maximum Life"
             ],
             "temper": "Natural Motion: Movement Speed",
-            "masterwork": "Movement Speed"
+            "masterwork": "Movement Speed",
+            "fallback_affixes": [
+              "Movement Speed",
+              "Dexterity"
+            ]
           },
           {
             "slot": "Amulet",
@@ -1058,7 +1146,11 @@
               "Maximum Life"
             ],
             "temper": "Worldly Finesse: Vulnerable Damage",
-            "masterwork": "Vulnerable Damage"
+            "masterwork": "Vulnerable Damage",
+            "fallback_affixes": [
+              "Attack Speed",
+              "All Damage Multiplier"
+            ]
           },
           {
             "slot": "Ring",
@@ -1072,7 +1164,11 @@
               "Maximum Life"
             ],
             "temper": "Worldly Finesse: Critical Strike Damage",
-            "masterwork": "Vulnerable Damage"
+            "masterwork": "Vulnerable Damage",
+            "fallback_affixes": [
+              "Attack Speed",
+              "All Damage Multiplier"
+            ]
           }
         ]
       }

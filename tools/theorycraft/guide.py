@@ -300,4 +300,6 @@ def build_guide(result, leveling=None, variants=(), objective=None, A=None):
                                                 + ", ".join(f"{st['name']} {st['grade']}" for st in guide["gear"]["stages"]) + ".")
         guide["tiers"]["overall"]["grade"] = blended
         guide["meta"]["theorycraft"]["stage_grades"] = {st["key"]: st["grade"] for st in guide["gear"]["stages"]}
+    # 5th/6th "if the roll is off" affixes per Rare/Legendary slot, from the game's affix pool.
+    gstages.fallback_affixes.fill(guide)
     return guide

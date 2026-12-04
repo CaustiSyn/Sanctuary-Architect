@@ -125,6 +125,7 @@ page read like a real guide.
        "greater_affixes": ["Maximum Life"],                               // subset of affixes to badge as GA
        "temper": "Worldly Endurance: Maximum Life",                     // REQUIRED per slot: "Manual: Affix", ONE per item
        "masterwork": "Maximum Life",                                      // Capstone target: one of affixes or the tempered affix
+       "fallback_affixes": ["Resistance to All Elements", "Armor"],       // optional: 5th + 6th stat if the roll misses (auto-filled)
        "socket": "Royal Sapphire / Splinter of Hellfire"}
     ],
     "aspects":  [ {"name": "Sadistic Aspect", "slot": "Amulet", "why": "..."} ],
@@ -408,6 +409,24 @@ shows them in a red "Temper & Masterwork" box on each item card and in the last 
   main skill (e.g. the main skill's extra-projectile / double-damage weapon temper).
 - The older `"Category: Affix"` form ("Defensive: Maximum Life") is still accepted and resolved
   to the manual that has that affix.
+
+## Fallback affixes (5th and 6th stat per gear slot)
+
+Each Rare and Legendary slot can list `fallback_affixes`: two more stats worth keeping when a drop
+misses one of the main `affixes` (what else to look for). The gear tab shows them as a dashed
+"Fallback" box numbered 5 and 6 under the main stats on each item card, and as dashed chips in
+the "Name + stats only" list.
+
+- They must roll on that slot for that class: the pool is the game's own affix list in
+  `data/gamedata/affixes.json` (built from d4data's Affix files by
+  `tools/gamedata_from_d4data.py --affixes-only`; slots Weapon1H, Weapon2H, Helm, Chest, Gloves,
+  Pants, Boots, Amulet, Ring, Shield, Focus, Totem). `render_build.py` errors on one that does not
+  roll there, on one that repeats a main affix, and on more than two.
+- Leave the field out and `skill/scripts/fallback_affixes.py` picks them when rendering: the
+  guide's Stat Priority first, then the main skill (its damage-type multiplier, ranks to it or its
+  category), then a general value table with defensive stats weighted up on armour. The engine
+  and `tools/backfill_fallback_affixes.py` write them into the JSON.
+- Uniques and Mythics roll a fixed affix set, so they get none.
 
 ## Loot filters
 

@@ -430,7 +430,11 @@
         ],
         "temper": "Worldly Endurance: Maximum Life",
         "masterwork": "Maximum Life",
-        "socket": "Example Gem"
+        "socket": "Example Gem",
+        "fallback_affixes": [
+          "Willpower",
+          "Resistance to All Elements"
+        ]
       },
       {
         "slot": "Gloves",
@@ -447,7 +451,11 @@
         ],
         "temper": "Worldly Finesse: Critical Strike Damage",
         "masterwork": "Attack Speed",
-        "socket": ""
+        "socket": "",
+        "fallback_affixes": [
+          "All Damage Multiplier",
+          "Critical Strike Damage Multiplier"
+        ]
       },
       {
         "slot": "Pants",
@@ -479,7 +487,11 @@
         ],
         "temper": "Natural Motion: Movement Speed",
         "masterwork": "Movement Speed",
-        "socket": ""
+        "socket": "",
+        "fallback_affixes": [
+          "Willpower",
+          "Resistance to All Elements"
+        ]
       },
       {
         "slot": "Amulet",
@@ -496,7 +508,11 @@
         ],
         "temper": "Worldly Stability: Cooldown Reduction",
         "masterwork": "Ranks of Core Skill",
-        "socket": ""
+        "socket": "",
+        "fallback_affixes": [
+          "All Damage Multiplier",
+          "Critical Strike Damage Multiplier"
+        ]
       },
       {
         "slot": "Ring 1",
@@ -528,7 +544,11 @@
         "greater_affixes": [],
         "temper": "Worldly Finesse: Vulnerable Damage",
         "masterwork": "Critical Strike Chance",
-        "socket": "Example Gem"
+        "socket": "Example Gem",
+        "fallback_affixes": [
+          "All Damage Multiplier",
+          "Critical Strike Damage Multiplier"
+        ]
       },
       {
         "slot": "Weapon",
@@ -545,7 +565,11 @@
         ],
         "temper": "Worldly Destruction: Critical Strike Chance",
         "masterwork": "Core Skill Damage",
-        "socket": "Example Gem"
+        "socket": "Example Gem",
+        "fallback_affixes": [
+          "All Damage Multiplier",
+          "Maximum Life"
+        ]
       }
     ],
     "stages": [
@@ -583,7 +607,11 @@
               "Total Armor"
             ],
             "temper": "Worldly Endurance: Maximum Life",
-            "masterwork": "Maximum Life"
+            "masterwork": "Maximum Life",
+            "fallback_affixes": [
+              "Willpower",
+              "Resistance to All Elements"
+            ]
           },
           {
             "slot": "Gloves",
@@ -596,7 +624,11 @@
               "Ranks of Core Skill"
             ],
             "temper": "Worldly Finesse: Critical Strike Damage",
-            "masterwork": "Attack Speed"
+            "masterwork": "Attack Speed",
+            "fallback_affixes": [
+              "All Damage Multiplier",
+              "Critical Strike Damage Multiplier"
+            ]
           },
           {
             "slot": "Pants",
@@ -609,7 +641,11 @@
               "Armor"
             ],
             "temper": "Worldly Endurance: Maximum Life",
-            "masterwork": "Maximum Life"
+            "masterwork": "Maximum Life",
+            "fallback_affixes": [
+              "Willpower",
+              "Resistance to All Elements"
+            ]
           },
           {
             "slot": "Boots",
@@ -622,7 +658,11 @@
               "Evade Charges"
             ],
             "temper": "Natural Motion: Movement Speed",
-            "masterwork": "Movement Speed"
+            "masterwork": "Movement Speed",
+            "fallback_affixes": [
+              "Willpower",
+              "Resistance to All Elements"
+            ]
           },
           {
             "slot": "Amulet",
@@ -639,7 +679,11 @@
             ],
             "temper": "Worldly Stability: Cooldown Reduction",
             "masterwork": "Ranks of Core Skill",
-            "socket": ""
+            "socket": "",
+            "fallback_affixes": [
+              "All Damage Multiplier",
+              "Critical Strike Damage Multiplier"
+            ]
           },
           {
             "slot": "Ring 1",
@@ -652,7 +696,11 @@
               "Maximum Life"
             ],
             "temper": "Worldly Finesse: Vulnerable Damage",
-            "masterwork": "Critical Strike Chance"
+            "masterwork": "Critical Strike Chance",
+            "fallback_affixes": [
+              "All Damage Multiplier",
+              "Vulnerable Damage Multiplier"
+            ]
           },
           {
             "slot": "Ring 2",
@@ -665,7 +713,11 @@
               "Maximum Life"
             ],
             "temper": "Worldly Finesse: Vulnerable Damage",
-            "masterwork": "Critical Strike Chance"
+            "masterwork": "Critical Strike Chance",
+            "fallback_affixes": [
+              "All Damage Multiplier",
+              "Critical Strike Damage Multiplier"
+            ]
           },
           {
             "slot": "Weapon",
@@ -678,7 +730,11 @@
               "Critical Strike Damage"
             ],
             "temper": "Worldly Destruction: Critical Strike Chance",
-            "masterwork": "Core Skill Damage"
+            "masterwork": "Core Skill Damage",
+            "fallback_affixes": [
+              "All Damage Multiplier",
+              "Maximum Life"
+            ]
           }
         ],
         "grade": "B"
@@ -721,7 +777,11 @@
             ],
             "temper": "Worldly Endurance: Maximum Life",
             "masterwork": "Maximum Life",
-            "socket": "Example Gem"
+            "socket": "Example Gem",
+            "fallback_affixes": [
+              "Willpower",
+              "Resistance to All Elements"
+            ]
           },
           {
             "slot": "Gloves",
@@ -738,7 +798,11 @@
             ],
             "temper": "Worldly Finesse: Critical Strike Damage",
             "masterwork": "Attack Speed",
-            "socket": ""
+            "socket": "",
+            "fallback_affixes": [
+              "All Damage Multiplier",
+              "Critical Strike Damage Multiplier"
+            ]
           },
           {
             "slot": "Pants",
@@ -753,7 +817,11 @@
             "greater_affixes": [],
             "temper": "Worldly Endurance: Maximum Life",
             "masterwork": "Maximum Life",
-            "socket": "Example Gem"
+            "socket": "Example Gem",
+            "fallback_affixes": [
+              "Willpower",
+              "Resistance to All Elements"
+            ]
           },
           {
             "slot": "Boots",
@@ -770,7 +838,11 @@
             ],
             "temper": "Natural Motion: Movement Speed",
             "masterwork": "Movement Speed",
-            "socket": ""
+            "socket": "",
+            "fallback_affixes": [
+              "Willpower",
+              "Resistance to All Elements"
+            ]
           },
           {
             "slot": "Amulet",
@@ -787,7 +859,11 @@
             ],
             "temper": "Worldly Stability: Cooldown Reduction",
             "masterwork": "Ranks of Core Skill",
-            "socket": ""
+            "socket": "",
+            "fallback_affixes": [
+              "All Damage Multiplier",
+              "Critical Strike Damage Multiplier"
+            ]
           },
           {
             "slot": "Ring 1",
@@ -819,7 +895,11 @@
             "greater_affixes": [],
             "temper": "Worldly Finesse: Vulnerable Damage",
             "masterwork": "Critical Strike Chance",
-            "socket": "Example Gem"
+            "socket": "Example Gem",
+            "fallback_affixes": [
+              "All Damage Multiplier",
+              "Critical Strike Damage Multiplier"
+            ]
           },
           {
             "slot": "Weapon",
@@ -836,7 +916,11 @@
             ],
             "temper": "Worldly Destruction: Critical Strike Chance",
             "masterwork": "Core Skill Damage",
-            "socket": "Example Gem"
+            "socket": "Example Gem",
+            "fallback_affixes": [
+              "All Damage Multiplier",
+              "Maximum Life"
+            ]
           }
         ],
         "grade": "B"

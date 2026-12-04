@@ -461,6 +461,14 @@ tr:hover td{background:var(--accent-soft)}
 .gcompact .chip{display:inline-block;font-size:13px;padding:1px 7px;margin:2px 4px 2px 0;border:1px solid var(--border);background:var(--panel2)}
 .gcompact .chip.ga{border-color:var(--gold);color:var(--gold-bright)}
 .gcompact .chip b{color:var(--accent);margin-right:4px;font-family:var(--font-head)}
+.gcompact .fbrow{display:block;margin-top:3px}
+.gcompact .fbk,.fallback .fbh{font-family:var(--font-head);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:6px}
+.gcompact .chip.fb{border-style:dashed;border-color:var(--border-strong);background:transparent;color:var(--muted)}
+.gcompact .chip.fb b{color:var(--muted)}
+.fallback{margin:6px 0 2px;padding:4px 8px 2px;border:1px dashed var(--border-strong);border-radius:3px}
+.fallback .fbh{font-size:10.5px}
+.fallback .fbh span{text-transform:none;letter-spacing:0;font-family:inherit;font-size:11px}
+.fallback ol{margin:2px 0 4px;color:var(--muted)}
 @media (max-width:760px){.doll{grid-template-columns:1fr 1fr}.dcenter{grid-column:1/-1;order:-1}.dfig{display:none}.gcompact td.n{width:auto}}
 /* Temper & Masterwork: blood-red "demonic forge" box on each item, and a matching column in the compact list */
 :root{--forge:#8e1b14;--forge-glow:rgba(142,27,20,.28);--forge-bg:linear-gradient(160deg,rgba(142,27,20,.16),rgba(60,8,6,.06) 60%,transparent)}
@@ -1026,9 +1034,17 @@ function itemCard(s){
   return '<div class="icard r-'+(rc||"none")+'"><div class="itop"><div><div class="ik">'+esc(s.slot)+(s.rarity?" · "+esc(s.rarity):"")+'</div><div class="in">'+esc(s.item||"—")+'</div></div>'+invMini(idx)+'</div>'+
     (s.power?'<div class="ip">'+fmtPlain(s.power)+'</div>':"")+
     (has(s.affixes)?'<div class="ih">Recommended stats (in priority order)</div><ol>'+arr(s.affixes).map(function(a){return '<li'+(ga.indexOf(a)>-1?' class="ga" title="Greater Affix target"':"")+'>'+fmtPlain(a)+'</li>';}).join("")+'</ol>':"")+
+    fallbackBox(s)+
     forgeBox(s)+
     (s.socket?'<div class="ih">Socket</div><div class="iv">'+fmtPlain(s.socket)+'</div>':"")+
     (ga.length?'<div class="ih" style="color:var(--muted)">★ = Greater Affix target</div>':"")+'</div>';
+}
+/* Fallback affixes: the 5th and 6th stat worth keeping when a drop misses one of the main picks. */
+function fallbackBox(s){
+  var fb = arr(s.fallback_affixes); if(!fb.length) return "";
+  var n = arr(s.affixes).length;
+  return '<div class="fallback"><div class="fbh">Fallback <span>if the roll is off, look for</span></div><ol start="'+(n+1)+'">'+
+    fb.map(function(a){ return '<li>'+fmtPlain(a)+'</li>'; }).join("")+'</ol></div>';
 }
 /* Temper & Masterwork box: which manual + affix to temper, and where the Masterwork Capstone should land. */
 function temperOf(s){ var t = s._temper; if(t) return t; var r = arr(s.temper)[0]; return r?{manual:"",category:"",affix:String(r)}:null; }
@@ -1056,10 +1072,11 @@ function gearBody(mode){
     var anyTm = slots.some(function(s){ return temperOf(s)||s.masterwork; });
     return '<div class="tbl-wrap"><table class="gcompact"><thead><tr><th>Slot</th><th>Item</th><th>Stats</th>'+(anyTm?'<th class="tmh">⚒ Temper &amp; Masterwork</th>':"")+'</tr></thead><tbody>'+slots.map(function(s){ var rc = rarityCls(s.rarity), ga = arr(s.greater_affixes), t = temperOf(s);
       return '<tr class="r-'+(rc||"none")+'"><td class="s">'+esc(s.slot)+'</td><td class="n">'+esc(s.item||"—")+'</td><td>'+
-        arr(s.affixes).map(function(a,j){return '<span class="chip'+(ga.indexOf(a)>-1?" ga":"")+'"><b>'+(j+1)+'</b>'+esc(a)+(ga.indexOf(a)>-1?" ★":"")+'</span>';}).join("")+'</td>'+
+        arr(s.affixes).map(function(a,j){return '<span class="chip'+(ga.indexOf(a)>-1?" ga":"")+'"><b>'+(j+1)+'</b>'+esc(a)+(ga.indexOf(a)>-1?" ★":"")+'</span>';}).join("")+
+        (has(s.fallback_affixes)?'<span class="fbrow"><span class="fbk">Fallback</span>'+arr(s.fallback_affixes).map(function(a,j){return '<span class="chip fb"><b>'+(arr(s.affixes).length+j+1)+'</b>'+esc(a)+'</span>';}).join("")+'</span>':"")+'</td>'+
         (anyTm?'<td class="tm">'+(t||s.masterwork?'<span class="tmb">'+(t?'<span class="k">Temper</span>'+esc(t.affix)+(t.manual?' <span class="muted">('+esc(t.manual)+')</span>':""):"")+
           (s.masterwork?(t?'<br>':"")+'<span class="k">MW</span>'+fmtPlain(s.masterwork):"")+'</span>':"")+'</td>':"")+'</tr>'; }).join("")+'</tbody></table></div>'+
-      '<p class="phelp">★ = Greater Affix target. Numbers show stat priority on that item. MW = the affix the Masterwork Capstone should land on.</p>';
+      '<p class="phelp">★ = Greater Affix target. Numbers show stat priority on that item. Fallback = the 5th and 6th stat to keep if a drop misses one of the main picks (Uniques and Mythics roll fixed stats, so they have none). MW = the affix the Masterwork Capstone should land on.</p>';
   }
   var L = [], R = [];
   slots.forEach(function(s,i){ (GEAR_LEFT.test(s.slot)?L:R).push(gearTile(s,i)); });

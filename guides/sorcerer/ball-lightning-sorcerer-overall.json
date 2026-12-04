@@ -432,7 +432,11 @@
         ],
         "temper": "Worldly Finesse: Critical Strike Damage",
         "masterwork": "Vulnerable Damage Multiplier",
-        "socket": ""
+        "socket": "",
+        "fallback_affixes": [
+          "Maximum Life",
+          "All Damage Multiplier"
+        ]
       },
       {
         "slot": "Pants",
@@ -483,7 +487,11 @@
         ],
         "temper": "Worldly Stability: Cooldown Reduction",
         "masterwork": "Vulnerable Damage Multiplier",
-        "socket": "Greater Splinter of Anguish"
+        "socket": "Greater Splinter of Anguish",
+        "fallback_affixes": [
+          "Maximum Life",
+          "All Damage Multiplier"
+        ]
       },
       {
         "slot": "Ring 1",
@@ -517,7 +525,11 @@
         ],
         "temper": "Worldly Finesse: Vulnerable Damage",
         "masterwork": "Vulnerable Damage Multiplier",
-        "socket": "Greater Splinter of Pain"
+        "socket": "Greater Splinter of Pain",
+        "fallback_affixes": [
+          "Maximum Life",
+          "All Damage Multiplier"
+        ]
       },
       {
         "slot": "Weapon",
@@ -535,7 +547,11 @@
         ],
         "temper": "Shock Augments — Surge: Ball Lightning Fires Additional Projectiles",
         "masterwork": "Critical Strike Damage Multiplier",
-        "socket": ""
+        "socket": "",
+        "fallback_affixes": [
+          "Lightning Damage Multiplier",
+          "Lucky Hit: Chance to Restore Primary Resource"
+        ]
       },
       {
         "slot": "Focus",
@@ -654,7 +670,11 @@
               "Maximum Life"
             ],
             "temper": "Worldly Endurance: Maximum Life",
-            "masterwork": "Maximum Life"
+            "masterwork": "Maximum Life",
+            "fallback_affixes": [
+              "Resistance to All Elements",
+              "Armor"
+            ]
           },
           {
             "slot": "Chest Armor",
@@ -667,7 +687,11 @@
               "Resistance to All Elements"
             ],
             "temper": "Worldly Endurance: Maximum Life",
-            "masterwork": "Maximum Life"
+            "masterwork": "Maximum Life",
+            "fallback_affixes": [
+              "Intelligence",
+              "Ranks to Ice Armor"
+            ]
           },
           {
             "slot": "Gloves",
@@ -685,7 +709,11 @@
             ],
             "temper": "Worldly Finesse: Critical Strike Damage",
             "masterwork": "Vulnerable Damage Multiplier",
-            "socket": ""
+            "socket": "",
+            "fallback_affixes": [
+              "Maximum Life",
+              "All Damage Multiplier"
+            ]
           },
           {
             "slot": "Pants",
@@ -697,7 +725,11 @@
               "Resistance to All Elements"
             ],
             "temper": "Worldly Endurance: Maximum Life",
-            "masterwork": "Maximum Life"
+            "masterwork": "Maximum Life",
+            "fallback_affixes": [
+              "Maximum Life",
+              "Intelligence"
+            ]
           },
           {
             "slot": "Boots",
@@ -710,7 +742,11 @@
               "Maximum Life"
             ],
             "temper": "Natural Motion: Movement Speed",
-            "masterwork": "Movement Speed"
+            "masterwork": "Movement Speed",
+            "fallback_affixes": [
+              "Resistance to All Elements",
+              "Armor"
+            ]
           },
           {
             "slot": "Amulet",
@@ -728,7 +764,11 @@
             ],
             "temper": "Worldly Stability: Cooldown Reduction",
             "masterwork": "Vulnerable Damage Multiplier",
-            "socket": "Greater Splinter of Anguish"
+            "socket": "Greater Splinter of Anguish",
+            "fallback_affixes": [
+              "Maximum Life",
+              "All Damage Multiplier"
+            ]
           },
           {
             "slot": "Ring 1",
@@ -740,7 +780,11 @@
               "Critical Strike Damage Multiplier"
             ],
             "temper": "Worldly Finesse: Vulnerable Damage",
-            "masterwork": "Vulnerable Damage Multiplier"
+            "masterwork": "Vulnerable Damage Multiplier",
+            "fallback_affixes": [
+              "Maximum Life",
+              "All Damage Multiplier"
+            ]
           },
           {
             "slot": "Ring 2",
@@ -758,7 +802,11 @@
             ],
             "temper": "Worldly Finesse: Vulnerable Damage",
             "masterwork": "Vulnerable Damage Multiplier",
-            "socket": "Greater Splinter of Pain"
+            "socket": "Greater Splinter of Pain",
+            "fallback_affixes": [
+              "Maximum Life",
+              "All Damage Multiplier"
+            ]
           },
           {
             "slot": "Weapon",
@@ -776,7 +824,11 @@
             ],
             "temper": "Shock Augments — Surge: Ball Lightning Fires Additional Projectiles",
             "masterwork": "Critical Strike Damage Multiplier",
-            "socket": ""
+            "socket": "",
+            "fallback_affixes": [
+              "Lightning Damage Multiplier",
+              "Lucky Hit: Chance to Restore Primary Resource"
+            ]
           },
           {
             "slot": "Focus",
@@ -852,7 +904,11 @@
             ],
             "temper": "Worldly Finesse: Critical Strike Damage",
             "masterwork": "Vulnerable Damage Multiplier",
-            "socket": ""
+            "socket": "",
+            "fallback_affixes": [
+              "Maximum Life",
+              "All Damage Multiplier"
+            ]
           },
           {
             "slot": "Pants",
@@ -903,7 +959,11 @@
             ],
             "temper": "Worldly Stability: Cooldown Reduction",
             "masterwork": "Vulnerable Damage Multiplier",
-            "socket": "Greater Splinter of Anguish"
+            "socket": "Greater Splinter of Anguish",
+            "fallback_affixes": [
+              "Maximum Life",
+              "All Damage Multiplier"
+            ]
           },
           {
             "slot": "Ring 1",
@@ -937,7 +997,11 @@
             ],
             "temper": "Worldly Finesse: Vulnerable Damage",
             "masterwork": "Vulnerable Damage Multiplier",
-            "socket": "Greater Splinter of Pain"
+            "socket": "Greater Splinter of Pain",
+            "fallback_affixes": [
+              "Maximum Life",
+              "All Damage Multiplier"
+            ]
           },
           {
             "slot": "Weapon",
@@ -955,7 +1019,11 @@
             ],
             "temper": "Shock Augments — Surge: Ball Lightning Fires Additional Projectiles",
             "masterwork": "Critical Strike Damage Multiplier",
-            "socket": ""
+            "socket": "",
+            "fallback_affixes": [
+              "Lightning Damage Multiplier",
+              "Lucky Hit: Chance to Restore Primary Resource"
+            ]
           },
           {
             "slot": "Focus",
@@ -1065,7 +1133,11 @@
             ],
             "temper": "Worldly Finesse: Critical Strike Damage",
             "masterwork": "Vulnerable Damage Multiplier",
-            "socket": ""
+            "socket": "",
+            "fallback_affixes": [
+              "Maximum Life",
+              "All Damage Multiplier"
+            ]
           },
           {
             "slot": "Pants",
@@ -1116,7 +1188,11 @@
             ],
             "temper": "Worldly Stability: Cooldown Reduction",
             "masterwork": "Vulnerable Damage Multiplier",
-            "socket": "Greater Splinter of Anguish"
+            "socket": "Greater Splinter of Anguish",
+            "fallback_affixes": [
+              "Maximum Life",
+              "All Damage Multiplier"
+            ]
           },
           {
             "slot": "Ring 1",
@@ -1168,7 +1244,11 @@
             ],
             "temper": "Shock Augments — Surge: Ball Lightning Fires Additional Projectiles",
             "masterwork": "Critical Strike Damage Multiplier",
-            "socket": ""
+            "socket": "",
+            "fallback_affixes": [
+              "Lightning Damage Multiplier",
+              "Lucky Hit: Chance to Restore Primary Resource"
+            ]
           },
           {
             "slot": "Focus",

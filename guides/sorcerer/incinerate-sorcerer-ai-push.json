@@ -489,7 +489,11 @@
           "Critical Strike Damage"
         ],
         "temper": "Worldly Endurance: Maximum Life",
-        "masterwork": "Maximum Life"
+        "masterwork": "Maximum Life",
+        "fallback_affixes": [
+          "Intelligence",
+          "Resistance to All Elements"
+        ]
       },
       {
         "slot": "Pants",
@@ -503,7 +507,11 @@
           "Critical Strike Damage"
         ],
         "temper": "Worldly Endurance: Maximum Life",
-        "masterwork": "Maximum Life"
+        "masterwork": "Maximum Life",
+        "fallback_affixes": [
+          "Intelligence",
+          "Resistance to All Elements"
+        ]
       },
       {
         "slot": "Boots",
@@ -517,7 +525,11 @@
           "Critical Strike Damage"
         ],
         "temper": "Natural Motion: Movement Speed",
-        "masterwork": "Movement Speed"
+        "masterwork": "Movement Speed",
+        "fallback_affixes": [
+          "Movement Speed",
+          "Intelligence"
+        ]
       },
       {
         "slot": "Amulet",
@@ -531,7 +543,11 @@
           "Critical Strike Damage"
         ],
         "temper": "Elemental Finesse: Pyromancy Damage",
-        "masterwork": "Vulnerable Damage"
+        "masterwork": "Vulnerable Damage",
+        "fallback_affixes": [
+          "Attack Speed",
+          "Critical Strike Chance"
+        ]
       },
       {
         "slot": "Ring",
@@ -545,7 +561,11 @@
           "Critical Strike Damage"
         ],
         "temper": "Worldly Finesse: Critical Strike Damage",
-        "masterwork": "Vulnerable Damage"
+        "masterwork": "Vulnerable Damage",
+        "fallback_affixes": [
+          "Attack Speed",
+          "Critical Strike Chance"
+        ]
       },
       {
         "slot": "Ring",
@@ -559,7 +579,11 @@
           "Critical Strike Damage"
         ],
         "temper": "Worldly Finesse: Critical Strike Damage",
-        "masterwork": "Vulnerable Damage"
+        "masterwork": "Vulnerable Damage",
+        "fallback_affixes": [
+          "Attack Speed",
+          "Critical Strike Chance"
+        ]
       },
       {
         "slot": "Offhand",
@@ -573,7 +597,11 @@
           "Critical Strike Damage"
         ],
         "temper": "Sorcerer Innovation - Fiery: Incinerate Size",
-        "masterwork": "Maximum Life"
+        "masterwork": "Maximum Life",
+        "fallback_affixes": [
+          "Cooldown Reduction",
+          "Lucky Hit Chance"
+        ]
       }
     ],
     "aspects": [
@@ -696,7 +724,11 @@
               "Critical Strike Damage"
             ],
             "temper": "Worldly Endurance: Maximum Life",
-            "masterwork": "Maximum Life"
+            "masterwork": "Maximum Life",
+            "fallback_affixes": [
+              "Intelligence",
+              "Resistance to All Elements"
+            ]
           },
           {
             "slot": "Pants",
@@ -709,7 +741,11 @@
               "Critical Strike Damage"
             ],
             "temper": "Worldly Endurance: Maximum Life",
-            "masterwork": "Maximum Life"
+            "masterwork": "Maximum Life",
+            "fallback_affixes": [
+              "Intelligence",
+              "Resistance to All Elements"
+            ]
           },
           {
             "slot": "Boots",
@@ -722,7 +758,11 @@
               "Critical Strike Damage"
             ],
             "temper": "Natural Motion: Movement Speed",
-            "masterwork": "Movement Speed"
+            "masterwork": "Movement Speed",
+            "fallback_affixes": [
+              "Movement Speed",
+              "Intelligence"
+            ]
           },
           {
             "slot": "Amulet",
@@ -735,7 +775,11 @@
               "Critical Strike Damage"
             ],
             "temper": "Elemental Finesse: Pyromancy Damage",
-            "masterwork": "Vulnerable Damage"
+            "masterwork": "Vulnerable Damage",
+            "fallback_affixes": [
+              "Attack Speed",
+              "Critical Strike Chance"
+            ]
           },
           {
             "slot": "Ring",
@@ -748,7 +792,11 @@
               "Critical Strike Damage"
             ],
             "temper": "Worldly Finesse: Critical Strike Damage",
-            "masterwork": "Vulnerable Damage"
+            "masterwork": "Vulnerable Damage",
+            "fallback_affixes": [
+              "Attack Speed",
+              "Critical Strike Chance"
+            ]
           },
           {
             "slot": "Ring",
@@ -761,7 +809,11 @@
               "Critical Strike Damage"
             ],
             "temper": "Worldly Finesse: Critical Strike Damage",
-            "masterwork": "Vulnerable Damage"
+            "masterwork": "Vulnerable Damage",
+            "fallback_affixes": [
+              "Attack Speed",
+              "Critical Strike Chance"
+            ]
           },
           {
             "slot": "Offhand",
@@ -774,7 +826,11 @@
               "Critical Strike Damage"
             ],
             "temper": "Sorcerer Innovation - Fiery: Incinerate Size",
-            "masterwork": "Maximum Life"
+            "masterwork": "Maximum Life",
+            "fallback_affixes": [
+              "Cooldown Reduction",
+              "Lucky Hit Chance"
+            ]
           }
         ]
       },
@@ -840,7 +896,11 @@
               "Critical Strike Damage"
             ],
             "temper": "Worldly Endurance: Maximum Life",
-            "masterwork": "Maximum Life"
+            "masterwork": "Maximum Life",
+            "fallback_affixes": [
+              "Intelligence",
+              "Resistance to All Elements"
+            ]
           },
           {
             "slot": "Pants",
@@ -854,7 +914,11 @@
               "Critical Strike Damage"
             ],
             "temper": "Worldly Endurance: Maximum Life",
-            "masterwork": "Maximum Life"
+            "masterwork": "Maximum Life",
+            "fallback_affixes": [
+              "Intelligence",
+              "Resistance to All Elements"
+            ]
           },
           {
             "slot": "Boots",
@@ -868,7 +932,11 @@
               "Critical Strike Damage"
             ],
             "temper": "Natural Motion: Movement Speed",
-            "masterwork": "Movement Speed"
+            "masterwork": "Movement Speed",
+            "fallback_affixes": [
+              "Movement Speed",
+              "Intelligence"
+            ]
           },
           {
             "slot": "Amulet",
@@ -882,7 +950,11 @@
               "Critical Strike Damage"
             ],
             "temper": "Elemental Finesse: Pyromancy Damage",
-            "masterwork": "Vulnerable Damage"
+            "masterwork": "Vulnerable Damage",
+            "fallback_affixes": [
+              "Attack Speed",
+              "Critical Strike Chance"
+            ]
           },
           {
             "slot": "Ring",
@@ -896,7 +968,11 @@
               "Critical Strike Damage"
             ],
             "temper": "Worldly Finesse: Critical Strike Damage",
-            "masterwork": "Vulnerable Damage"
+            "masterwork": "Vulnerable Damage",
+            "fallback_affixes": [
+              "Attack Speed",
+              "Critical Strike Chance"
+            ]
           },
           {
             "slot": "Ring",
@@ -910,7 +986,11 @@
               "Critical Strike Damage"
             ],
             "temper": "Worldly Finesse: Critical Strike Damage",
-            "masterwork": "Vulnerable Damage"
+            "masterwork": "Vulnerable Damage",
+            "fallback_affixes": [
+              "Attack Speed",
+              "Critical Strike Chance"
+            ]
           },
           {
             "slot": "Offhand",
@@ -924,7 +1004,11 @@
               "Critical Strike Damage"
             ],
             "temper": "Sorcerer Innovation - Fiery: Incinerate Size",
-            "masterwork": "Maximum Life"
+            "masterwork": "Maximum Life",
+            "fallback_affixes": [
+              "Cooldown Reduction",
+              "Lucky Hit Chance"
+            ]
           }
         ]
       },

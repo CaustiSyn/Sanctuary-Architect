@@ -216,7 +216,11 @@
           "Ranks of Core Skill",
           "Cooldown Reduction"
         ],
-        "temper": "Worldly Stability: Cooldown Reduction"
+        "temper": "Worldly Stability: Cooldown Reduction",
+        "fallback_affixes": [
+          "All Damage Multiplier",
+          "Critical Strike Damage Multiplier"
+        ]
       },
       {
         "slot": "Weapon",
@@ -226,7 +230,11 @@
           "Core Skill Damage",
           "Vulnerable Damage"
         ],
-        "temper": "Worldly Destruction: Critical Strike Chance"
+        "temper": "Worldly Destruction: Critical Strike Chance",
+        "fallback_affixes": [
+          "All Damage Multiplier",
+          "Critical Strike Damage Multiplier"
+        ]
       }
     ],
     "stages": [
@@ -243,7 +251,11 @@
             "affixes": [
               "Cooldown Reduction"
             ],
-            "temper": "Worldly Stability: Cooldown Reduction"
+            "temper": "Worldly Stability: Cooldown Reduction",
+            "fallback_affixes": [
+              "All Damage Multiplier",
+              "Critical Strike Damage Multiplier"
+            ]
           },
           {
             "slot": "Weapon",
@@ -252,7 +264,11 @@
             "affixes": [
               "Core Skill Damage"
             ],
-            "temper": "Worldly Destruction: Critical Strike Chance"
+            "temper": "Worldly Destruction: Critical Strike Chance",
+            "fallback_affixes": [
+              "All Damage Multiplier",
+              "Critical Strike Damage Multiplier"
+            ]
           }
         ],
         "grade": "B"
@@ -282,7 +298,11 @@
             "item": "Example Legendary Weapon",
             "rarity": "Legendary",
             "temper": "Worldly Destruction: Critical Strike Chance",
-            "masterwork": "Critical Strike Chance"
+            "masterwork": "Critical Strike Chance",
+            "fallback_affixes": [
+              "All Damage Multiplier",
+              "Critical Strike Damage Multiplier"
+            ]
           }
         ],
         "grade": "B"
