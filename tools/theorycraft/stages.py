@@ -27,6 +27,7 @@ import gear_stages  # noqa: E402
 import tempering  # noqa: E402
 import fallback_affixes  # noqa: E402
 import aspect_slots  # noqa: E402
+import runes  # noqa: E402
 
 GRADES = gear_stages.GRADES
 

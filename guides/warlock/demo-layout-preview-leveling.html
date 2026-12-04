@@ -503,6 +503,12 @@ tr:hover td{background:var(--accent-soft)}
 .sockbox .sh{font-family:var(--font-head);font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 5px}
 .sockbox .sr{display:flex;align-items:center;gap:8px;font-size:14px;margin:3px 0}
 .sockbox .sm2,.gcompact .skn{display:block;font-size:12px;color:var(--muted)}
+.sockbox .sk-alt,.gcompact .sk-alt{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+/* Runes page: ranked stand-ins for each rune of a runeword */
+.ralt{margin:0 0 8px}.ralt:last-child{margin-bottom:0}
+.ralt .rah{font-size:13px;margin:0 0 2px}
+.ralt ol{margin:0;padding-left:20px}.ralt li{margin:2px 0;font-size:13px}
+.ralt .rwhy{display:block;font-size:12px;color:var(--muted);line-height:1.35}
 .gcompact td.sk{width:14%;min-width:120px}
 .gcompact.has-sk td.n{width:17%}
 .gcompact td.sk .skr{display:flex;align-items:flex-start;gap:6px;font-size:13px;margin:1px 0;line-height:1.3}
@@ -1073,6 +1079,18 @@ function sockGroups(k){ var out = [];
     if(last && (last.f.name||"")===(f.name||"")) last.n++; else out.push({f:f,n:1}); });
   return out; }
 function sockName(g){ return g.f.name?(g.n>1?g.n+"× ":"")+esc(g.f.name)+(g.f.kind==="rune"?' <span class="muted">rune</span>':""):'<span class="muted">'+(g.n>1?g.n+" open sockets":"Open socket")+'</span>'; }
+/* Runes: "Igni + Vex" as two rune tokens; ranked alternatives per rune (systems.runes[].alternatives). */
+function runeWordName(n){ var parts = String(n||"").split(/\s*\+\s*/); return parts.length>1&&parts.every(function(p){ return /^[A-Z][a-z]{1,4}$/.test(p); })?parts.map(function(p){ return named('r',p); }).join(" + "):named('r',n); }
+function runeAlts(r){
+  var a = r.alternatives||{};
+  return Object.keys(a).map(function(rn){ var lst = arr(a[rn]); if(!lst.length) return "";
+    return '<div class="ralt"><div class="rah">No '+named('r',rn)+'? <span class="muted">best first</span></div><ol>'+
+      lst.map(function(x){ return '<li>'+named('r',x.name)+(x.why?'<span class="rwhy">'+esc(x.why)+'</span>':"")+'</li>'; }).join("")+'</ol></div>'; }).join("");
+}
+function sockAlts(k){ var A = D._rune_alts||{}, seen = {}, out = [];
+  k.fills.forEach(function(f){ if(f.kind==="rune" && !seen[f.name] && arr(A[f.name]).length){ seen[f.name] = 1;
+    out.push('No '+esc(f.name)+'? '+arr(A[f.name]).slice(0,2).map(esc).join(" or ")); } });
+  return out.length?'<span class="sk-alt">'+out.join(" · ")+'</span>':""; }
 function sockExtra(k){ return (k.alt.length?"or "+k.alt.map(esc).join(", or "):"")+(k.note?(k.alt.length?" · ":"")+esc(k.note):""); }
 function sockBox(s){
   var k = sockOf(s); if(!k) return "";
@@ -1080,13 +1098,13 @@ function sockBox(s){
   return '<div class="sockbox"><div class="sh">'+(k.max>1?k.max+" Sockets":"Socket")+'</div>'+sockGroups(k).map(function(g){
     var icons = ""; for(var j=0;j<g.n;j++) icons += sockIco(g.f);
     return '<div class="sr"><span>'+icons+'</span><span>'+sockName(g)+'</span></div>'; }).join("")+
-    (ex?'<span class="sm2">'+ex+'</span>':"")+'</div>';
+    (ex?'<span class="sm2">'+ex+'</span>':"")+sockAlts(k)+'</div>';
 }
 function sockCell(s){
   var k = sockOf(s); if(!k) return "";
   var ex = sockExtra(k);
   return sockGroups(k).map(function(g){ var icons = ""; for(var j=0;j<g.n;j++) icons += sockIco(g.f,1);
-    return '<span class="skr">'+icons+'<span>'+sockName(g)+'</span></span>'; }).join("")+(ex?'<span class="skn">'+ex+'</span>':""); }
+    return '<span class="skr">'+icons+'<span>'+sockName(g)+'</span></span>'; }).join("")+(ex?'<span class="skn">'+ex+'</span>':"")+sockAlts(k); }
 /* Fallback affixes: the 5th and 6th stat worth keeping when a drop misses one of the main picks. */
 function fallbackBox(s){
   var fb = arr(s.fallback_affixes); if(!fb.length) return "";
@@ -1297,7 +1315,14 @@ page.after = page.after||{}; page.after.warplans = function(){
 
 page("systems","Runes, Mercenaries & Systems",function(){return has(D.systems);},function(){
   var s = D.systems||{}, out = "";
-  if(has(s.runes)) out += card("Runes & Runewords", table(["Runeword / Rune","Recipe","Placement / Why"],arr(s.runes).map(function(r){return [''+named('r',r.name)+'',fmt(r.recipe||""),fmt(r.note||"")];})));
+  if(has(s.runes)){
+    var anyAlt = arr(s.runes).some(function(r){ return has(r.alternatives); });
+    out += card("Runes & Runewords", table(["Runeword / Rune","Recipe","Placement / Why"].concat(anyAlt?["Missing a rune? Use instead"]:[]),arr(s.runes).map(function(r){
+      var row = [runeWordName(r.name),fmt(r.recipe||""),fmt(r.note||"")];
+      if(anyAlt) row.push(runeAlts(r));
+      return row;}))+
+      (anyAlt?'<p class="phelp">A runeword is one Ritual rune (its condition gains Offering) and one Invocation rune (it fires once enough Offering is stored) in the same item. If you lack a rune, socket the first alternative you own: each one is the same type as the rune it replaces, so the pair still works. Ranked for this build from the game\'s rune data (trigger your skill bar can meet, same job, Offering cost, how easy it is to find); hover a rune for its in-game text.</p>':""));
+  }
   if(has(s.mercenary)){ var m=s.mercenary; out += card("Mercenaries", (m.hired?'<p><strong>Hired:</strong> '+fmt(m.hired)+'</p>':"")+(m.reinforcement?'<p><strong>Reinforcement:</strong> '+fmt(m.reinforcement)+'</p>':"")+para(m.notes)); }
   if(has(s.consumables)) out += card("Consumables", list(s.consumables));
   arr(s.other).forEach(function(o){ out += card(o.title, para(o.detail) + list(o.items)); });

@@ -1104,12 +1104,142 @@
       {
         "name": "Igni + Vex",
         "recipe": "Ritual: Igni / Invocation: Vex",
-        "note": "Ranks to Dance of Knives and Poison Imbuement once you have both runes."
+        "note": "Ranks to Dance of Knives and Poison Imbuement once you have both runes.",
+        "alternatives": {
+          "Igni": [
+            {
+              "name": "Yul",
+              "why": "Same trigger style as Igni (casting skills): Cast a Skill with a Cooldown. +50 Offering per trigger (Vex costs 300). Legendary."
+            },
+            {
+              "name": "Cir",
+              "why": "Same trigger style as Igni (casting skills): Cast 5 Skills then become exhausted for 3 seconds. +300 Offering per trigger (Vex costs 300). Magic."
+            },
+            {
+              "name": "Xol",
+              "why": "Same trigger style as Igni (casting skills): Invoke a Skill from another Class. +150 Offering per trigger (Vex costs 300). Legendary."
+            }
+          ],
+          "Vex": [
+            {
+              "name": "Gar",
+              "why": "Same job as Vex (damage buff): Gain 2% Critical Strike Chance for 5 seconds, up to 10%. Costs 25 Offering vs 300 (cheaper, fires more often). Magic."
+            },
+            {
+              "name": "Qax",
+              "why": "Same job as Vex (damage buff): Casting a Skill other than a Basic or Defensive Consumes all of your Primary Resource to… Costs 400 Offering vs 300 (costlier, fires less often). Rare."
+            },
+            {
+              "name": "Xan",
+              "why": "Same job as Vex (damage buff): Your next attack will cause your hits to be a guaranteed Critical Strike and Overpower… Costs 300 Offering vs 300 (about the same cost). Legendary."
+            }
+          ]
+        }
       },
       {
         "name": "Bac + Que",
         "recipe": "Ritual: Bac / Invocation: Que",
-        "note": "From Maxroll's Season 16 leveling list."
+        "note": "From Maxroll's Season 16 leveling list.",
+        "alternatives": {
+          "Bac": [
+            {
+              "name": "Moni",
+              "why": "Same trigger style as Bac (moving): Cast 2 Mobility or Macabre Skills. +100 Offering per trigger (Que costs 500). Magic."
+            },
+            {
+              "name": "Cem",
+              "why": "Same trigger style as Bac (moving): Cast Evade. +75 Offering per trigger (Que costs 500). Magic."
+            },
+            {
+              "name": "Yul",
+              "why": "Triggers on casting skills instead: Cast a Skill with a Cooldown. +50 Offering per trigger (Que costs 500). Legendary."
+            }
+          ],
+          "Que": [
+            {
+              "name": "Lac",
+              "why": "Same job as Que (defence): Invoke the Barbarian's Challenging Shout Skill, taunting enemies and reducing your… Costs 600 Offering vs 500 (about the same cost). Rare."
+            },
+            {
+              "name": "Xal",
+              "why": "Same job as Que (defence): Gain 20% Maximum Life for 6 seconds. Costs 300 Offering vs 500 (cheaper, fires more often). Rare."
+            },
+            {
+              "name": "Ner",
+              "why": "Mobility instead of defence: Invoke the Rogue's Concealment Skill for 5 seconds, gaining Movement Speed, Unstoppable… Costs 600 Offering vs 500 (about the same cost). Magic."
+            }
+          ]
+        }
+      },
+      {
+        "name": "Zan + Que",
+        "recipe": "Ritual: Zan / Invocation: Que",
+        "note": "Socketed in the Chest (see the gear tab).",
+        "alternatives": {
+          "Zan": [
+            {
+              "name": "Yul",
+              "why": "Same trigger style as Zan (casting skills): Cast a Skill with a Cooldown. +50 Offering per trigger (Que costs 500). Legendary."
+            },
+            {
+              "name": "Cir",
+              "why": "Same trigger style as Zan (casting skills): Cast 5 Skills then become exhausted for 3 seconds. +300 Offering per trigger (Que costs 500). Magic."
+            },
+            {
+              "name": "Xol",
+              "why": "Same trigger style as Zan (casting skills): Invoke a Skill from another Class. +150 Offering per trigger (Que costs 500). Legendary."
+            }
+          ],
+          "Que": [
+            {
+              "name": "Lac",
+              "why": "Same job as Que (defence): Invoke the Barbarian's Challenging Shout Skill, taunting enemies and reducing your… Costs 600 Offering vs 500 (about the same cost). Rare."
+            },
+            {
+              "name": "Xal",
+              "why": "Same job as Que (defence): Gain 20% Maximum Life for 6 seconds. Costs 300 Offering vs 500 (cheaper, fires more often). Rare."
+            },
+            {
+              "name": "Ner",
+              "why": "Mobility instead of defence: Invoke the Rogue's Concealment Skill for 5 seconds, gaining Movement Speed, Unstoppable… Costs 600 Offering vs 500 (about the same cost). Magic."
+            }
+          ]
+        }
+      },
+      {
+        "name": "Poc + Mot",
+        "recipe": "Ritual: Poc / Invocation: Mot",
+        "note": "Socketed in the Pants (see the gear tab).",
+        "alternatives": {
+          "Poc": [
+            {
+              "name": "Yul",
+              "why": "Same trigger style as Poc (casting skills): Cast a Skill with a Cooldown. +50 Offering per trigger (Mot costs 150). Legendary."
+            },
+            {
+              "name": "Cir",
+              "why": "Same trigger style as Poc (casting skills): Cast 5 Skills then become exhausted for 3 seconds. +300 Offering per trigger (Mot costs 150). Magic."
+            },
+            {
+              "name": "Xol",
+              "why": "Same trigger style as Poc (casting skills): Invoke a Skill from another Class. +150 Offering per trigger (Mot costs 150). Legendary."
+            }
+          ],
+          "Mot": [
+            {
+              "name": "Qua",
+              "why": "Mobility instead of defence: Gain 10% Movement Speed for 5 seconds, up to 50%. Costs 50 Offering vs 150 (cheaper, fires more often). Magic."
+            },
+            {
+              "name": "Xal",
+              "why": "Same job as Mot (defence): Gain 20% Maximum Life for 6 seconds. Costs 300 Offering vs 150 (costlier, fires less often). Rare."
+            },
+            {
+              "name": "Lac",
+              "why": "Same job as Mot (defence): Invoke the Barbarian's Challenging Shout Skill, taunting enemies and reducing your… Costs 600 Offering vs 150 (costlier, fires less often). Rare."
+            }
+          ]
+        }
       }
     ],
     "mercenary": {

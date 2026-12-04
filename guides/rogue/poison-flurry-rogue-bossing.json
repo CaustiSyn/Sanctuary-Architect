@@ -1301,12 +1301,72 @@
       {
         "name": "Zan + Que",
         "recipe": "Ritual: Zan / Invocation: Que",
-        "note": "Chest, midgame: Shadow Clone casts build Offering, Que turns it into a Barrier."
+        "note": "Chest, midgame: Shadow Clone casts build Offering, Que turns it into a Barrier.",
+        "alternatives": {
+          "Zan": [
+            {
+              "name": "Tam",
+              "why": "Same trigger style as Zan (casting skills): Cast a non-Channeled Core Skill. +25 Offering per trigger (Que costs 500). Legendary. Every Flurry cast feeds it."
+            },
+            {
+              "name": "Yul",
+              "why": "Same trigger style as Zan (casting skills): Cast a Skill with a Cooldown. +50 Offering per trigger (Que costs 500). Legendary."
+            },
+            {
+              "name": "Cir",
+              "why": "Same trigger style as Zan (casting skills): Cast 5 Skills then become exhausted for 3 seconds. +300 Offering per trigger (Que costs 500). Magic."
+            }
+          ],
+          "Que": [
+            {
+              "name": "Lac",
+              "why": "Same job as Que (defence): Invoke the Barbarian's Challenging Shout Skill, taunting enemies and reducing your… Costs 600 Offering vs 500 (about the same cost). Rare."
+            },
+            {
+              "name": "Xal",
+              "why": "Same job as Que (defence): Gain 20% Maximum Life for 6 seconds. Costs 300 Offering vs 500 (cheaper, fires more often). Rare."
+            },
+            {
+              "name": "Qax",
+              "why": "Damage buff instead of defence: Casting a Skill other than a Basic or Defensive Consumes all of your Primary Resource to… Costs 400 Offering vs 500 (about the same cost). Rare."
+            }
+          ]
+        }
       },
       {
         "name": "Poc + Mot",
         "recipe": "Ritual: Poc / Invocation: Mot",
-        "note": "Pants, midgame: Energy spend builds Offering, Mot turns it into absorbing Shadows."
+        "note": "Pants, midgame: Energy spend builds Offering, Mot turns it into absorbing Shadows.",
+        "alternatives": {
+          "Poc": [
+            {
+              "name": "Tam",
+              "why": "Same trigger style as Poc (casting skills): Cast a non-Channeled Core Skill. +25 Offering per trigger (Mot costs 150). Legendary. Every Flurry cast feeds it."
+            },
+            {
+              "name": "Yul",
+              "why": "Same trigger style as Poc (casting skills): Cast a Skill with a Cooldown. +50 Offering per trigger (Mot costs 150). Legendary."
+            },
+            {
+              "name": "Cir",
+              "why": "Same trigger style as Poc (casting skills): Cast 5 Skills then become exhausted for 3 seconds. +300 Offering per trigger (Mot costs 150). Magic."
+            }
+          ],
+          "Mot": [
+            {
+              "name": "Xal",
+              "why": "Same job as Mot (defence): Gain 20% Maximum Life for 6 seconds. Costs 300 Offering vs 150 (costlier, fires less often). Rare."
+            },
+            {
+              "name": "Gar",
+              "why": "Damage buff instead of defence: Gain 2% Critical Strike Chance for 5 seconds, up to 10%. Costs 25 Offering vs 150 (cheaper, fires more often). Magic."
+            },
+            {
+              "name": "Lac",
+              "why": "Same job as Mot (defence): Invoke the Barbarian's Challenging Shout Skill, taunting enemies and reducing your… Costs 600 Offering vs 150 (costlier, fires less often). Rare."
+            }
+          ]
+        }
       }
     ],
     "mercenary": {

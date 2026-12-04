@@ -160,6 +160,12 @@ Guidance that makes the output feel like a real guide:
   none (the renderer refuses a socket there or more gems than the item holds; caps in
   `scripts/sockets.py`). The gear tab draws one socket ring per socket the item can hold, so an
   empty `socket` shows as open sockets.
+- **Runes.** A runeword is exactly one Ritual and one Invocation rune in the same item (real
+  rune names only: `assets/runes.json`, from the game files). List every runeword in
+  `systems.runes`; each rune gets up to three ranked `alternatives` for players who lack it. The
+  renderer ranks them from game data when you leave them out (`scripts/runes.py`: same rune type,
+  a trigger the skill bar can meet, same job, Offering cost, ease of finding); write your own only
+  to override, and it refuses fake runes or a stand-in of the wrong type.
 - **Tempering & Masterworking (required, every slot of every stage).** Give each slot one
   `temper` as `"Manual: Affix"` (the manual's in-game name, then the affix you pick; one per item)
   and a `masterwork` Capstone target (the affix to reroll the +50% Capstone onto: one of the slot's

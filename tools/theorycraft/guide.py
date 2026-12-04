@@ -304,4 +304,6 @@ def build_guide(result, leveling=None, variants=(), objective=None, A=None):
         guide["meta"]["theorycraft"]["stage_grades"] = {st["key"]: st["grade"] for st in guide["gear"]["stages"]}
     # 5th/6th "if the roll is off" affixes per Rare/Legendary slot, from the game's affix pool.
     gstages.fallback_affixes.fill(guide)
+    # Ranked stand-ins for every recommended rune (a no-op until the guide names runewords).
+    gstages.runes.fill(guide)
     return guide

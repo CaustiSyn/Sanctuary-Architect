@@ -1627,12 +1627,72 @@
       {
         "name": "Igni + Vex",
         "recipe": "Ritual: Igni / Invocation: Vex",
-        "note": "Maxroll's Season 16 pick: grants ranks to Dance of Knives and Poison Imbuement for a large damage bonus. Chest."
+        "note": "Maxroll's Season 16 pick: grants ranks to Dance of Knives and Poison Imbuement for a large damage bonus. Chest.",
+        "alternatives": {
+          "Igni": [
+            {
+              "name": "Poc",
+              "why": "Same trigger style as Igni (casting skills): Spend 5% of your Maximum Resource. +5 Offering per trigger (Vex costs 300). Rare."
+            },
+            {
+              "name": "Zan",
+              "why": "Same trigger style as Igni (casting skills): Cast an Ultimate Skill. +200 Offering per trigger (Vex costs 300). Rare. Fires on your Ultimate."
+            },
+            {
+              "name": "Yul",
+              "why": "Same trigger style as Igni (casting skills): Cast a Skill with a Cooldown. +50 Offering per trigger (Vex costs 300). Legendary."
+            }
+          ],
+          "Vex": [
+            {
+              "name": "Gar",
+              "why": "Same job as Vex (damage buff): Gain 2% Critical Strike Chance for 5 seconds, up to 10%. Costs 25 Offering vs 300 (cheaper, fires more often). Magic."
+            },
+            {
+              "name": "Qax",
+              "why": "Same job as Vex (damage buff): Casting a Skill other than a Basic or Defensive Consumes all of your Primary Resource to… Costs 400 Offering vs 300 (costlier, fires less often). Rare."
+            },
+            {
+              "name": "Xan",
+              "why": "Same job as Vex (damage buff): Your next attack will cause your hits to be a guaranteed Critical Strike and Overpower… Costs 300 Offering vs 300 (about the same cost). Legendary."
+            }
+          ]
+        }
       },
       {
         "name": "Bac + Que",
         "recipe": "Ritual: Bac / Invocation: Que",
-        "note": "Defensive/utility pair from Maxroll's list. Pants. 3.3.0 raised Que's offering cost from 300 to 500."
+        "note": "Defensive/utility pair from Maxroll's list. Pants. 3.3.0 raised Que's offering cost from 300 to 500.",
+        "alternatives": {
+          "Bac": [
+            {
+              "name": "Moni",
+              "why": "Same trigger style as Bac (moving): Cast 2 Mobility or Macabre Skills. +100 Offering per trigger (Que costs 500). Magic."
+            },
+            {
+              "name": "Cem",
+              "why": "Same trigger style as Bac (moving): Cast Evade. +75 Offering per trigger (Que costs 500). Magic."
+            },
+            {
+              "name": "Poc",
+              "why": "Triggers on casting skills instead: Spend 5% of your Maximum Resource. +5 Offering per trigger (Que costs 500). Rare."
+            }
+          ],
+          "Que": [
+            {
+              "name": "Lac",
+              "why": "Same job as Que (defence): Invoke the Barbarian's Challenging Shout Skill, taunting enemies and reducing your… Costs 600 Offering vs 500 (about the same cost). Rare."
+            },
+            {
+              "name": "Mot",
+              "why": "Same job as Que (defence): Gain 1 shadow, from the Rogue's Dark Shroud Skill, reducing damage taken per shadow. Costs 150 Offering vs 500 (cheaper, fires more often). Rare."
+            },
+            {
+              "name": "Xal",
+              "why": "Same job as Que (defence): Gain 20% Maximum Life for 6 seconds. Costs 300 Offering vs 500 (cheaper, fires more often). Rare."
+            }
+          ]
+        }
       }
     ],
     "mercenary": {
