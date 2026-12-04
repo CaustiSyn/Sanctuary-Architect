@@ -119,7 +119,12 @@ class Follow(unittest.TestCase):
             e = eb[b["board"]]
             self.assertEqual(b.get("rotation", 0), e.get("rotation", 0), b["board"])
             self.assertEqual(b.get("glyph"), e.get("glyph"), b["board"])
-            self.assertLessEqual(ap.unmask(b["allocated"]), ap.unmask(e["allocated"]), b["board"])
+            # at every glyph radius the leveling route is the endgame route cut back
+            lb, ebr = b.get("allocated_by_radius") or {}, e.get("allocated_by_radius") or {}
+            for r in lb:
+                self.assertLessEqual(ap.unmask(lb[r]), ap.unmask(ebr[r]), f"{b['board']} radius {r}")
+            r = str(ap.radius_for(b.get("glyph_plan_level") or 15))
+            self.assertLessEqual(ap.unmask(b["allocated"]), ap.unmask(ebr.get(r) or e["allocated"]), b["board"])
 
 
 class RogueGuides(unittest.TestCase):
