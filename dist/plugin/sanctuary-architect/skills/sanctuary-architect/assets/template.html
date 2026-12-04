@@ -247,6 +247,24 @@ tr:hover td{background:var(--accent-soft)}
 .pnext{flex-basis:100%;font-size:13px;color:var(--muted)}
 .pbonus{display:inline-flex;align-items:center;gap:8px}
 .pspent{font-size:13px;color:var(--text)}
+.prad rect{fill:var(--pn-glyph);opacity:.14;stroke:none}
+.pn.inr{stroke:color-mix(in srgb,var(--pn-glyph) 55%,transparent)}
+.pn.on.cnt,.pn.ext.cnt{stroke:#7ee08a;stroke-width:1.4}
+.pn.ext{stroke:#7fd3ff;stroke-width:1.1}
+.pn.ext.fut{opacity:.3;stroke:rgba(0,0,0,.45);stroke-width:.6;stroke-dasharray:none}
+.pl.xl{stroke:#7fd3ff;opacity:.7}.pl.xl.fut{opacity:0}
+.plegend i.pradk,.plegend i.pcntk,.plegend i.pextk{background:transparent;border:2px solid}
+.plegend i.pradk{background:color-mix(in srgb,var(--pn-glyph) 30%,transparent);border-color:transparent}.plegend i.pcntk{border-color:#7ee08a}.plegend i.pextk{border-color:#7fd3ff}
+.pglyphs{margin:8px 0 2px;padding:10px 12px;background:var(--panel2);border:1px solid var(--border)}
+.pglyphs .pgh{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:13px}
+.pglyphs label{font-family:var(--font-head);font-size:12px;letter-spacing:.08em;color:var(--gold);text-transform:uppercase}
+.pglyphs ul{list-style:none;margin:8px 0 0;padding:0}
+.pglyphs li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:5px 0;border-top:1px dashed var(--border);font-size:13px}
+.pglyphs .pgn{min-width:150px}.pglyphs .pgn b{color:var(--accent);margin-right:4px}
+.pglyphs input[type=number]{width:64px;background:var(--bg);color:var(--text);border:1px solid var(--border-strong);padding:3px 6px;font:inherit}
+.pglyphs .pgall{display:inline-flex;align-items:center;gap:6px;margin-left:auto}
+.pglyphs .pgx{color:var(--muted);flex-basis:100%}
+.pglyphs .ok{color:#7ee08a}.pglyphs .no{color:#e0483d}
 .stree{display:grid;gap:14px;margin-top:12px}
 .scat h4{margin:0 0 8px;font-family:var(--font-head);font-size:13px;letter-spacing:.1em;color:var(--gold);text-transform:uppercase}
 .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
@@ -797,13 +815,37 @@ function parRotBadge(b,i){
   return '<span class="prot'+(r?"":" zero")+(sv>0?" save":"")+'" title="'+(r?"Rotate this board "+r+"° clockwise when you attach it":"Attach this board without rotating it")+(sv>0?" · saves "+sv+" point"+(sv>1?"s":"")+" over 0°":"")+'">↻ '+r+'°</span>';
 }
 function parSide(d){ return ({N:"top",E:"right",W:"left",S:"bottom"})[String(d||"N").toUpperCase().charAt(0)]||""; }
+/* Glyph levels (data/gamedata/paragon_rules.json, from the game files): the radius grows with the
+   glyph's level (3 from level 1, 4 from 25, 5 from 50), the Legendary bonus unlocks at 51, max 150.
+   The reader sets each glyph's level; the board then uses the route planned for that radius
+   (`allocated_by_radius`, tools/paragon_autopath.py). */
+var GL_RULES = D._paragon_rules||{}, GL_DATA = D._glyph_rules||{}, PAR_BONUS_MAX = 100;
+var PAR_ATTR = /^\+(\d+) (Strength|Dexterity|Intelligence|Willpower)\b/, PAR_NATTR = {S:"Strength",D:"Dexterity",I:"Intelligence",W:"Willpower"};
+function glLevels(){ return arr(GL_RULES.radius_levels).length ? GL_RULES.radius_levels : [{level:1,radius:3},{level:25,radius:4},{level:50,radius:5}]; }
+function glRadius(lv){ var r = glLevels()[0].radius; glLevels().forEach(function(x){ if(lv>=x.level) r = x.radius; }); return r; }
+function glMax(){ return +GL_RULES.max_level||150; }
+function glLegFrom(){ return +GL_RULES.legendary_from||51; }
+function parCap(){ return +GL_RULES.paragon_level_cap||300; }
+function glHas(b){ return !!b.glyph && !/^[\s\-\u2014]*$/.test(b.glyph); }
+function glKey(b,i){ return "sb-glv:"+GUIDE_KEY+":"+(b.order||i+1); }
+function glPlan(b){
+  if(b.glyph_plan_level) return +b.glyph_plan_level;
+  if(/^\d+$/.test(String(b.glyph_level||"").trim())) return Math.min(glMax(), +b.glyph_level);
+  return /^level/i.test(String(M.purpose||"")) ? 15 : 50;
+}
+function glLevel(b,i){ var v = Math.round(+STORE.get(glKey(b,i))); return v>=1 ? Math.min(glMax(), v) : glPlan(b); }
+function glRule(name){ var k = String(name||"").toLowerCase(), hit = null; Object.keys(GL_DATA).forEach(function(n){ if(n.toLowerCase()===k) hit = GL_DATA[n]; }); return hit; }
+function glScale(sc, lv, from){ if(!sc || !sc.start) return null; return (sc.start+sc.per_level*(lv-from))/sc.start; }
+function parAttrs(ch, def){ if(PAR_NATTR[ch]) return [PAR_NATTR[ch],5]; var m = PAR_ATTR.exec(String(def.x||def.n||"")); return m ? [m[2], +m[1]] : null; }
 function parModel(){
   var boards = arr((D.paragon||{}).boards), placed = {}, out = [], CELL = 10;
   boards.forEach(function(b,i){
     var L = parLayout(b), rows = L ? arr(L.cells) : [], n = rows.length || 21;
     var legend = {}; Object.keys(PN_BASE).forEach(function(k){legend[k]=PN_BASE[k];});
     if(L && L.legend) Object.keys(L.legend).forEach(function(k){ var v=L.legend[k]; legend[k] = typeof v==="string"?{t:"magic",n:v}:v; });
-    var alloc = arr(b.allocated), rot = parRot(b);
+    var gl = null;
+    if(glHas(b)){ var lv = glLevel(b,i), rule = glRule(b.glyph); gl = {level:lv, radius:glRadius(lv), plan:glPlan(b), rule:rule, need:(rule&&rule.requires)||null, boosts:(rule&&rule.boosts_nodes)||null}; }
+    var byR = b.allocated_by_radius||{}, alloc = arr(gl && byR[gl.radius] ? byR[gl.radius] : b.allocated), rot = parRot(b);
     function rc(r,c){ return rot===90?[c,n-1-r]:rot===180?[n-1-r,n-1-c]:rot===270?[n-1-c,r]:[r,c]; }
     var ord = b.order||i+1, at = b.attach||{}, parent = placed[at.to!=null?at.to:(i?(boards[i-1].order||i):null)];
     var dir = String(at.dir||at.direction||"N").toUpperCase().charAt(0), ox = 0, oy = 0;
@@ -813,12 +855,19 @@ function parModel(){
     rows.forEach(function(row,r){ String(row).split("").forEach(function(ch,c){
       if(ch==="."||ch===" "||ch==="-") return;
       var def = legend[ch] || {t:"normal",n:"Node "+ch}, on = !!(alloc[r] && " .-".indexOf(alloc[r].charAt(c))<0 && alloc[r].charAt(c)!=="");
-      var p = rc(r,c), nd = {r:p[0],c:p[1],t:def.t||"normal",n:def.n||"",x:def.x||"",on:on||def.t==="start"&&b.order===1,req:on&&alloc[r].charAt(c)==="a"};
-      if(nd.t==="glyph" && b.glyph){ nd.n = "Glyph: "+b.glyph+(b.glyph_level?" (lvl "+b.glyph_level+")":""); nd.on = nd.on || true; nd.x = nd.x || (tipFor(b.glyph)||{}).text || ""; }
+      var p = rc(r,c), nd = {r:p[0],c:p[1],t:def.t||"normal",n:def.n||"",x:def.x||"",on:on||def.t==="start"&&b.order===1,req:on&&alloc[r].charAt(c)==="a",at:parAttrs(ch,def)};
+      if(nd.t==="glyph" && b.glyph){ nd.n = "Glyph: "+b.glyph+(gl?" (level "+gl.level+", radius "+gl.radius+")":b.glyph_level?" (lvl "+b.glyph_level+")":""); nd.on = nd.on || true; nd.x = nd.x || (tipFor(b.glyph)||{}).text || ""; }
       if(nd.t==="legendary" && b.legendary_node && b.legendary_node!=="—"){ nd.n = b.legendary_node; nd.x = nd.x || (tipFor(b.legendary_node)||{}).text || ""; }
       nodes.push(nd); grid[p[0]+","+p[1]] = nd;
     }); });
-    var me = {i:i,ord:ord,b:b,n:n,x:ox,y:oy,nodes:nodes,grid:grid,hasLayout:!!L,points:nodes.filter(function(x){return x.on && x.t!=="start" && x.t!=="glyph";}).length};
+    var socks = nodes.filter(function(x){ return x.t==="glyph"; });
+    if(gl && socks.length) nodes.forEach(function(x){
+      x.inr = socks.some(function(s){ return Math.abs(s.r-x.r)+Math.abs(s.c-x.c)<=gl.radius; }) && x.t!=="glyph";
+      x.ga = x.inr && gl.need && x.at && x.at[0]===gl.need.attribute ? x.at[1] : 0;
+      x.bst = !!(x.inr && gl.boosts && x.t===gl.boosts);
+    });
+    if(gl) gl.possible = nodes.reduce(function(a,x){ return a+(x.ga||0); },0);
+    var me = {i:i,ord:ord,b:b,n:n,x:ox,y:oy,nodes:nodes,grid:grid,hasLayout:!!L,gl:gl,socks:socks,points:nodes.filter(function(x){return x.on && x.t!=="start" && x.t!=="glyph";}).length};
     placed[ord] = me; out.push(me);
   });
   parOrder(out);
@@ -881,6 +930,39 @@ function parOrder(model){
     var P = bfs(m); P.order.forEach(function(nd){ if(!m.got[K(nd)]) walkTo(m, K(nd), P); });
     m.on.forEach(function(n){ if(!m.got[K(n)]) claim(m, n); });
   });
+  model.core = count;
+  /* pass 3: points past the planned route, up to the Paragon level cap (300) plus bonus points.
+     Best value first: nodes that feed a glyph (its attribute or the node rarity it boosts) inside
+     its radius, then Rare and Legendary nodes, then Magic nodes (in radius first), then the rest
+     (in radius first). Nearest first within a tier; the path to a node is taken with it. */
+  var CAP = parCap()+PAR_BONUS_MAX;
+  function tier(m, n){
+    if(n.t==="gate" || n.t==="start" || n.t==="glyph") return 9;
+    if(n.inr && (n.ga>0 || n.bst)) return 0;
+    if(n.t==="rare" || n.t==="legendary") return 1;
+    if(n.t==="magic") return n.inr?2:3;
+    return n.inr?4:5;
+  }
+  var WHY = ["feeds the glyph in its radius","Rare node","Magic node in glyph radius","Magic node","stat node in glyph radius","stat node"];
+  while(count < CAP){
+    var best = null;
+    model.forEach(function(m){
+      if(!m.on.length) return;
+      var prev = {}, dist = {}, q = [];
+      m.nodes.forEach(function(n){ if(n.on || n.ext){ var k = K(n); prev[k] = null; dist[k] = 0; q.push(n); } });
+      for(var h=0; h<q.length; h++){ var nd = q[h];
+        D4.forEach(function(d){ var k = (nd.r+d[0])+","+(nd.c+d[1]), o = m.grid[k];
+          if(!o || o.on || o.ext || (k in prev) || tier(m,o)>=9) return;
+          prev[k] = K(nd); dist[k] = dist[K(nd)]+1; q.push(o);
+          var key = tier(m,o)*1000+dist[k];
+          if(!best || key<best.key) best = {key:key, m:m, k:k, prev:prev};
+        }); }
+    });
+    if(!best) break;
+    var path = [], k = best.k;
+    while(k!=null && !(best.m.grid[k].on || best.m.grid[k].ext)){ path.push(k); k = best.prev[k]; }
+    path.reverse().forEach(function(x){ if(count>=CAP) return; var nd = best.m.grid[x]; nd.ext = true; count++; nd.s = count; nd.why = WHY[tier(best.m,nd)]; });
+  }
   model.total = count;
 }
 function parSvg(model){
@@ -889,17 +971,26 @@ function parSvg(model){
     var W = m.n*CELL; minX=Math.min(minX,m.x-6); minY=Math.min(minY,m.y-26); maxX=Math.max(maxX,m.x+W+6); maxY=Math.max(maxY,m.y+W+6);
     g += '<g class="pboard" data-b="'+m.i+'"><rect class="pframe" data-fb="'+m.i+'" x="'+(m.x-4)+'" y="'+(m.y-4)+'" width="'+(W+8)+'" height="'+(W+8)+'" rx="3"/>'+
       '<text class="plabel" x="'+m.x+'" y="'+(m.y-15)+'">'+esc(m.ord+" · "+m.b.board)+'</text>'+
-      '<text class="plabel sub" x="'+m.x+'" y="'+(m.y-7)+'">'+esc([m.b.glyph?"Glyph: "+m.b.glyph:"", m.points+" pts"].filter(Boolean).join(" · "))+'</text>';
+      '<text class="plabel sub" x="'+m.x+'" y="'+(m.y-7)+'">'+esc([m.b.glyph?"Glyph: "+m.b.glyph+(m.gl?" lvl "+m.gl.level+" (r"+m.gl.radius+")":""):"", m.points+" pts"].filter(Boolean).join(" · "))+'</text>';
+    if(m.gl && m.socks.length){ // the glyph's radius at the chosen level
+      var rad = "";
+      for(var rr=0; rr<m.n; rr++) for(var cc=0; cc<m.n; cc++)
+        if(m.socks.some(function(s){ return Math.abs(s.r-rr)+Math.abs(s.c-cc)<=m.gl.radius; }))
+          rad += '<rect x="'+(m.x+cc*CELL)+'" y="'+(m.y+rr*CELL)+'" width="'+CELL+'" height="'+CELL+'"/>';
+      g += '<g class="prad">'+rad+'</g>';
+    }
     if(m.i){ var rr = parRot(m.b), sv = parSaved(m.b), bt = "↻ "+rr+"°"+(sv>0?" · −"+sv+" pts":""), bw = bt.length*4.4+10;
       g += '<g class="prbadge'+(rr?"":" zero")+'"><title>'+esc(rr?"Rotated "+rr+"° clockwise":"Not rotated")+(sv>0?esc(", saves "+sv+" points over 0°"):"")+'</title><rect x="'+(m.x+W-bw)+'" y="'+(m.y-22)+'" width="'+bw+'" height="12" rx="6"/><text x="'+(m.x+W-bw/2)+'" y="'+(m.y-13.5)+'">'+esc(bt)+'</text></g>'; }
     if(!m.hasLayout) g += '<text class="plabel sub" x="'+(m.x+W/2)+'" y="'+(m.y+W/2)+'" text-anchor="middle">Layout not in data yet</text>';
     var links = "";
     m.nodes.forEach(function(nd){ [[0,1],[1,0]].forEach(function(d){ var o = m.grid[(nd.r+d[0])+","+(nd.c+d[1])]; if(o){
-      links += '<line class="pl'+(nd.on&&o.on?"":" off")+'"'+(nd.on&&o.on?' data-s="'+Math.max(nd.s||0,o.s||0)+'"':"")+' x1="'+(m.x+nd.c*CELL+5)+'" y1="'+(m.y+nd.r*CELL+5)+'" x2="'+(m.x+o.c*CELL+5)+'" y2="'+(m.y+o.r*CELL+5)+'"'+(nd.on&&o.on?"":' style="stroke:var(--border-strong);stroke-width:.8"')+'/>'; } }); });
+      var a1 = nd.on||nd.ext, a2 = o.on||o.ext, both = a1&&a2, ex = both && (nd.ext||o.ext);
+      links += (ex?'<line class="pl off" x1="'+(m.x+nd.c*CELL+5)+'" y1="'+(m.y+nd.r*CELL+5)+'" x2="'+(m.x+o.c*CELL+5)+'" y2="'+(m.y+o.r*CELL+5)+'" style="stroke:var(--border-strong);stroke-width:.8"/>':"")+
+        '<line class="pl'+(both?(ex?" xl":""):" off")+'"'+(both?' data-s="'+Math.max(nd.s||0,o.s||0)+'"':"")+' x1="'+(m.x+nd.c*CELL+5)+'" y1="'+(m.y+nd.r*CELL+5)+'" x2="'+(m.x+o.c*CELL+5)+'" y2="'+(m.y+o.r*CELL+5)+'"'+(both?"":' style="stroke:var(--border-strong);stroke-width:.8"')+'/>'; } }); });
     g += links;
     m.nodes.forEach(function(nd,j){
-      var cx = m.x+nd.c*CELL+5, cy = m.y+nd.r*CELL+5, cls = 'pn tip '+(nd.on?"on":"off"), col = {normal:"--pn-normal",magic:"--pn-magic",rare:"--pn-rare",legendary:"--pn-leg",glyph:"--pn-glyph",gate:"--pn-gate",start:"--pn-gate"}[nd.t]||"--pn-normal";
-      var attrs = ' class="'+cls+'" style="fill:var('+col+')" tabindex="-1" data-tt="'+esc(nd.n||PN_LABEL[nd.t])+'" data-tk="'+esc(PN_LABEL[nd.t]+" · "+(nd.on?"Allocated":"Not taken")+" · Board "+m.ord)+'" data-tx="'+esc(nd.x)+'"'+(nd.on&&nd.s!=null?' data-s="'+nd.s+'"':"");
+      var cx = m.x+nd.c*CELL+5, cy = m.y+nd.r*CELL+5, cls = 'pn tip '+(nd.on?"on":nd.ext?"ext":"off")+(nd.inr?" inr":""), col = {normal:"--pn-normal",magic:"--pn-magic",rare:"--pn-rare",legendary:"--pn-leg",glyph:"--pn-glyph",gate:"--pn-gate",start:"--pn-gate"}[nd.t]||"--pn-normal";
+      var attrs = ' class="'+cls+'" style="fill:var('+col+')" tabindex="-1" data-tt="'+esc(nd.n||PN_LABEL[nd.t])+'" data-tk="'+esc(PN_LABEL[nd.t]+" · "+(nd.on?"Allocated":nd.ext?"Extra point "+nd.s+" ("+nd.why+")":"Not taken")+" · Board "+m.ord+(nd.inr?" · in "+m.b.glyph+"'s radius"+(nd.ga?" (+"+nd.ga+" "+m.gl.need.attribute+" toward its bonus)":nd.bst?" (boosted by it)":""):""))+'" data-tx="'+esc(nd.x)+'"'+((nd.on||nd.ext)&&nd.s!=null?' data-s="'+nd.s+'"':"")+(nd.ga||nd.bst?' data-gb="'+m.i+'"':"")+(nd.ga?' data-ga="'+nd.ga+'"':"")+(nd.bst?' data-gx="1"':"");
       if(nd.t==="normal") g += '<rect'+attrs+' x="'+(cx-2.6)+'" y="'+(cy-2.6)+'" width="5.2" height="5.2" rx=".6"/>';
       else if(nd.t==="magic") g += '<rect'+attrs+' x="'+(cx-3.4)+'" y="'+(cy-3.4)+'" width="6.8" height="6.8" rx="1"/>';
       else if(nd.t==="rare") g += '<polygon'+attrs+' points="'+cx+','+(cy-4.8)+' '+(cx+4.8)+','+cy+' '+cx+','+(cy+4.8)+' '+(cx-4.8)+','+cy+'"/>';
@@ -916,7 +1007,7 @@ function parSvg(model){
 function paragonMap(){
   var model = parModel(); if(!model.length) return "";
   var S = parSvg(model); parSvg.last = {model:model, box:S.box};
-  var total = model.reduce(function(a,m){return a+m.points;},0);
+  var total = model.reduce(function(a,m){return a+m.points;},0), cap = parCap();
   var chips = model.map(function(m){return '<button type="button" data-fb="'+m.i+'"><b>'+esc(m.ord)+'</b>'+esc(m.b.board)+parRotBadge(m.b,m.i)+'</button>';}).join("");
   var saved = model.reduce(function(a,m){return a+Math.max(0,parSaved(m.b));},0), turned = model.filter(function(m){return m.i && parRot(m.b);}).length;
   var legend = [["--pn-normal","Normal (stats)"],["--pn-magic","Magic"],["--pn-rare","Rare"],["--pn-leg","Legendary"],["--pn-glyph","Glyph socket"],["--pn-gate","Gate"]]
@@ -925,19 +1016,39 @@ function paragonMap(){
   return '<div class="pmap" id="pmap">'+
     '<div class="ptools"><button class="btn" type="button" data-pz="in" aria-label="Zoom in">＋</button><button class="btn" type="button" data-pz="out" aria-label="Zoom out">－</button>'+
     '<button class="btn" type="button" data-pz="fit">Fit</button><button class="btn" type="button" data-pz="only" aria-pressed="false">Taken only</button>'+
-    '<span class="spacer"></span><span class="pcount">'+total+' points</span><button class="btn" type="button" data-pz="full" aria-label="Full screen">⛶</button></div>'+S.svg+'</div>'+
+    '<span class="spacer"></span><span class="pcount" title="Points the planned route needs at your glyph levels; points past it go to the best-value nodes">'+total+'-point route</span><button class="btn" type="button" data-pz="full" aria-label="Full screen">⛶</button></div>'+S.svg+'</div>'+
     (total?'<div class="plevel"><label for="plv">Paragon level</label>'+
-      '<input type="range" id="plv" min="0" max="'+total+'" value="'+total+'" step="1">'+
-      '<input type="number" id="plvn" min="0" max="'+total+'" value="'+total+'" inputmode="numeric" aria-label="Paragon level">'+
+      '<input type="range" id="plv" min="0" max="'+cap+'" value="'+total+'" step="1">'+
+      '<input type="number" id="plvn" min="0" max="'+cap+'" value="'+total+'" inputmode="numeric" aria-label="Paragon level">'+
       '<span class="pbonus"><label for="pbon" title="Extra Paragon points from seasonal activities (Season Rank and the like), added on top of your Paragon level. Saved for every guide.">+ Bonus points</label>'+
-      '<input type="number" id="pbon" min="0" max="'+total+'" value="0" inputmode="numeric"></span>'+
+      '<input type="number" id="pbon" min="0" max="'+PAR_BONUS_MAX+'" value="0" inputmode="numeric"></span>'+
       '<span class="pspent" id="pspent"></span>'+
-      '<span class="pnext" id="pnext"></span></div>':"")+
+      '<span class="pnext" id="pnext"></span></div>'+glyphPanel(model):"")+
     '<div class="pboards">'+chips+'</div>'+
     (turned?'<p class="phelp"><b>'+turned+' board'+(turned>1?"s are":" is")+' rotated</b>'+(saved?', saving '+saved+' point'+(saved>1?"s":"")+' over attaching every board unrotated':"")+'. Pick the rotation in game when you attach the board, before you spend a point on it (a placed board has to be refunded to turn it).</p>':"")+
-    '<div class="plegend">'+legend+'<span>Bright = allocated · faded = not taken · dim gold = later points</span></div>'+
+    '<div class="plegend">'+legend+'<span><i class="pradk"></i>Glyph radius</span><span><i class="pcntk"></i>Counts toward a glyph bonus</span><span><i class="pextk"></i>Extra points past the route</span><span>Bright = allocated · faded = not taken · dim gold = later points</span></div>'+
     '<p class="phelp">Scroll or pinch to zoom, drag to pan, hover or tap any node to identify it. Tap a board name to jump to it.</p>'+
     (missing?'<div class="callout">'+missing+' board layout(s) are not in the data yet, so they show as empty frames. The board order below is still accurate.</div>':"");
+}
+/* One row per glyph: its level (saved per guide), the radius at that level, whether its attribute
+   threshold is met at the points spent, and how far its bonuses have scaled. */
+function glyphPanel(model){
+  var rows = model.filter(function(m){ return m.gl && m.socks.length; });
+  if(!rows.length) return "";
+  var steps = glLevels().map(function(x){ return x.radius+(x.level>1?" from level "+x.level:" at level 1"); }).join(", ");
+  return '<div class="pglyphs" id="pglyphs"><div class="pgh"><label>Glyph levels</label>'+
+    '<span class="muted">Radius '+esc(steps)+' · Legendary bonus from level '+glLegFrom()+' · max '+glMax()+' (game data'+(GL_RULES.build?", build "+esc(GL_RULES.build):"")+')</span>'+
+    '<span class="pgall"><label for="pgall">Set all</label><input type="number" id="pgall" min="1" max="'+glMax()+'" inputmode="numeric" placeholder="lvl">'+
+    '<button type="button" class="btn" id="pgreset" title="Back to the levels this guide is planned for">Guide levels</button></span></div><ul>'+
+    rows.map(function(m){
+      var g = m.gl, sc = (g.rule||{}).scaling||{}, main = glScale(sc.main, g.level, 1), leg = g.level>=glLegFrom() ? glScale(sc.legendary, g.level, glLegFrom()) : null;
+      var pr = ((m.b.pathing||{}).points_by_radius||{});
+      return '<li><span class="pgn"><b>'+esc(m.ord)+'</b> '+named('g',m.b.glyph)+'</span>'+
+        '<input type="number" class="pglv" data-gi="'+m.i+'" min="1" max="'+glMax()+'" value="'+g.level+'" inputmode="numeric" aria-label="'+esc(m.b.glyph)+' glyph level">'+
+        '<span class="pgr">radius '+g.radius+(pr[g.radius]!=null?' · '+pr[g.radius]+' pts on this board':"")+(g.level!==g.plan?' <span class="muted">(guide plans level '+g.plan+')</span>':"")+'</span>'+
+        '<span class="pgs" id="pgs-'+m.i+'"></span>'+
+        '<span class="pgx">'+[main!=null?"main bonus ×"+main.toFixed(2)+" vs level 1":"", g.level>=glLegFrom()?(leg!=null&&g.level>glLegFrom()?"Legendary bonus on, ×"+leg.toFixed(2)+" vs level "+glLegFrom():"Legendary bonus on"):"Legendary bonus at level "+glLegFrom()].filter(Boolean).join(" · ")+'</span></li>';
+    }).join("")+'</ul></div>';
 }
 function paragonNodeList(){
   var m = parSvg.last && parSvg.last.model; if(!m) return "";
@@ -982,26 +1093,54 @@ function initParagon(){
   var lv = document.getElementById("plv"), lvn = document.getElementById("plvn"), nx = document.getElementById("pnext"),
       pb = document.getElementById("pbon"), ps = document.getElementById("pspent");
   if(lv){
-    var steps = Array.prototype.slice.call(svg.querySelectorAll("[data-s]")), byStep = {}, total = +lv.max;
-    model.forEach(function(m){ m.nodes.forEach(function(n){ if(n.on && n.s && n.t!=="start" && n.t!=="glyph" && !byStep[n.s]) byStep[n.s] = {n:n,m:m}; }); });
-    /* Points spent = Paragon level + bonus points from seasonal activities (one value for every guide). */
-    var clampN = function(v){ return Math.max(0, Math.min(total, Math.round(+v||0))); };
-    var bonus = clampN(STORE.get("sb-pbonus")); pb.value = bonus; if(bonus) STORE.set("sb-pbonus", bonus);
+    var steps = Array.prototype.slice.call(svg.querySelectorAll("[data-s]")), byStep = {}, cap = +lv.max, core = model.core||0, all = model.total||0;
+    var feeders = Array.prototype.slice.call(svg.querySelectorAll("[data-gb]"));
+    model.forEach(function(m){ m.nodes.forEach(function(n){ if((n.on||n.ext) && n.s && n.t!=="start" && n.t!=="glyph" && !byStep[n.s]) byStep[n.s] = {n:n,m:m}; }); });
+    /* Points spent = Paragon level (up to the 300 cap) + bonus points from seasonal activities (one value for every guide).
+       Past the planned route, points go to the best-value nodes (parOrder pass 3). */
+    var clampN = function(v,mx){ return Math.max(0, Math.min(mx, Math.round(+v||0))); };
+    var bonus = clampN(STORE.get("sb-pbonus"), PAR_BONUS_MAX); pb.value = bonus; if(bonus) STORE.set("sb-pbonus", bonus);
+    var glyphStatus = function(spent){
+      var sum = {}, bst = {};
+      feeders.forEach(function(el){ var s = +el.getAttribute("data-s"), got = s>0 && s<=spent, b = el.getAttribute("data-gb");
+        el.classList.toggle("cnt", got);
+        if(got){ sum[b] = (sum[b]||0)+(+el.getAttribute("data-ga")||0); if(el.getAttribute("data-gx")) bst[b] = (bst[b]||0)+1; } });
+      model.forEach(function(m){ var out = document.getElementById("pgs-"+m.i); if(!out || !m.gl) return;
+        var need = m.gl.need, have = sum[m.i]||0, txt = "";
+        if(need) txt = '<span class="'+(have>=need.amount?"ok":"no")+'">'+esc(need.attribute)+' '+have+'/'+need.amount+' in radius '+(have>=need.amount?"✓ bonus on":m.gl.possible<need.amount?"✗ radius "+m.gl.radius+" only holds "+m.gl.possible+", level the glyph for a bigger radius":"✗ bonus off")+'</span>';
+        if(m.gl.boosts) txt += ' <span class="muted">· boosts '+(bst[m.i]||0)+' '+esc(m.gl.boosts)+' node'+((bst[m.i]||0)===1?"":"s")+'</span>';
+        out.innerHTML = txt; });
+    };
     var setLv = function(v, focus){
-      v = clampN(v); lv.value = v; lvn.value = v; setLv.v = v;
-      var spent = Math.min(total, v+bonus);
+      v = clampN(v, cap); lv.value = v; lvn.value = v; setLv.v = v;
+      var spent = Math.min(all, v+bonus);
       steps.forEach(function(el){ el.classList.toggle("fut", +el.getAttribute("data-s") > spent); });
-      ps.innerHTML = bonus ? '= <b>'+spent+'</b> points spent'+(v+bonus>total?' <span class="muted">(build needs '+total+')</span>':'') : "";
+      glyphStatus(spent);
+      ps.innerHTML = (bonus ? '= <b>'+spent+'</b> points spent ' : '')+
+        (v+bonus>core ? '<span class="muted">(route: '+core+' · '+Math.max(0,spent-core)+' extra in best-value nodes'+(v+bonus>all?' · boards full at '+all:'')+')</span>' : '');
       var nxt = byStep[spent+1], cur = byStep[spent];
-      nx.innerHTML = nxt ? 'Next point: <b>'+esc(nxt.n.n||PN_LABEL[nxt.n.t])+'</b> · '+esc(PN_LABEL[nxt.n.t])+' · Board '+esc(nxt.m.ord) : "All points placed";
+      nx.innerHTML = nxt ? 'Next point: <b>'+esc(nxt.n.n||PN_LABEL[nxt.n.t])+'</b> · '+esc(PN_LABEL[nxt.n.t])+' · Board '+esc(nxt.m.ord)+(nxt.n.ext?' <span class="muted">(extra: '+esc(nxt.n.why)+')</span>':'') : "All points placed";
       STORE.set("sb-plv:"+GUIDE_KEY, v);
       if(focus && cur){ var bi = cur.m.i; if(bi!==setLv.board){ setLv.board = bi; focusBoard(bi); } }
     };
     lv.addEventListener("input",function(){ setLv(lv.value, true); });
     lvn.addEventListener("change",function(){ setLv(lvn.value, true); });
-    pb.addEventListener("change",function(){ bonus = clampN(pb.value); pb.value = bonus; STORE.set("sb-pbonus", bonus); setLv(setLv.v, true); });
+    pb.addEventListener("change",function(){ bonus = clampN(pb.value, PAR_BONUS_MAX); pb.value = bonus; STORE.set("sb-pbonus", bonus); setLv(setLv.v, true); });
     var savedLv = STORE.get("sb-plv:"+GUIDE_KEY);
-    setLv(savedLv!=null ? savedLv : Math.max(0, total-bonus), false);
+    setLv(savedLv!=null && savedLv!=="" ? savedLv : Math.max(0, core-bonus), false);
+  }
+  /* glyph levels: saved per guide and board; a new level re-draws the page with that radius's route */
+  var gp = document.getElementById("pglyphs");
+  if(gp){
+    var redraw = function(){ var y = window.scrollY; go(); window.scrollTo(0, y); };
+    var boards = arr((D.paragon||{}).boards);
+    gp.addEventListener("change",function(e){
+      var t = e.target, v = Math.max(1, Math.min(glMax(), Math.round(+t.value||1)));
+      if(t.classList.contains("pglv")){ var i = +t.getAttribute("data-gi"); STORE.set(glKey(boards[i],i), v); redraw(); }
+      else if(t.id==="pgall"){ model.forEach(function(m){ if(m.gl) STORE.set(glKey(m.b,m.i), v); }); redraw(); }
+    });
+    var rs = document.getElementById("pgreset");
+    if(rs) rs.addEventListener("click",function(){ model.forEach(function(m){ if(m.gl) STORE.set(glKey(m.b,m.i), ""); }); redraw(); });
   }
   document.addEventListener("keydown",function esc_(e){ if(!document.body.contains(wrap)){ document.removeEventListener("keydown",esc_); return; } if(e.key==="Escape" && wrap.classList.contains("full")){ wrap.querySelector('[data-pz="full"]').click(); } });
   window.addEventListener("resize",function rs(){ if(!document.body.contains(svg)){ window.removeEventListener("resize",rs); return; } fit(); });
