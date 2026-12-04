@@ -842,7 +842,8 @@
               "Maximum Life"
             ],
             "temper": "Marksman Augments — Core: Chance for Penetrating Shot Projectiles to Cast Twice",
-            "masterwork": "Vulnerable Damage"
+            "masterwork": "Vulnerable Damage",
+            "socket": "Royal Emerald"
           },
           {
             "slot": "Gloves",
@@ -870,7 +871,8 @@
               "Maximum Life"
             ],
             "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable",
-            "masterwork": "Vulnerable Damage"
+            "masterwork": "Vulnerable Damage",
+            "socket": "Royal Emerald"
           },
           {
             "slot": "Helm",
@@ -887,7 +889,8 @@
             "fallback_affixes": [
               "Dexterity",
               "Lucky Hit Chance"
-            ]
+            ],
+            "socket": "Royal Diamond"
           },
           {
             "slot": "Chest",
@@ -904,7 +907,8 @@
             "fallback_affixes": [
               "Dexterity",
               "Resistance to All Elements"
-            ]
+            ],
+            "socket": "Royal Diamond"
           },
           {
             "slot": "Pants",
@@ -921,7 +925,8 @@
             "fallback_affixes": [
               "Dexterity",
               "Resistance to All Elements"
-            ]
+            ],
+            "socket": "Royal Diamond"
           },
           {
             "slot": "Boots",
@@ -956,7 +961,8 @@
               "Attack Speed",
               "All Damage Multiplier"
             ],
-            "power": "Marksman Skills deal ×55% increased damage. This bonus increases to ×80% against Healthy enemies."
+            "power": "Marksman Skills deal ×55% increased damage. This bonus increases to ×80% against Healthy enemies.",
+            "socket": "Royal Ruby / Skull"
           },
           {
             "slot": "Ring",
@@ -973,7 +979,8 @@
             "fallback_affixes": [
               "Attack Speed",
               "All Damage Multiplier"
-            ]
+            ],
+            "socket": "Royal Ruby / Skull"
           },
           {
             "slot": "Ring",
@@ -990,7 +997,8 @@
             "fallback_affixes": [
               "Attack Speed",
               "All Damage Multiplier"
-            ]
+            ],
+            "socket": "Royal Ruby / Skull"
           },
           {
             "slot": "Weapon",
@@ -1007,7 +1015,8 @@
             "fallback_affixes": [
               "All Damage Multiplier",
               "Dexterity"
-            ]
+            ],
+            "socket": "Royal Emerald"
           }
         ]
       },
@@ -1031,7 +1040,8 @@
               "Maximum Life"
             ],
             "temper": "Marksman Augments — Core: Chance for Penetrating Shot Projectiles to Cast Twice",
-            "masterwork": "Vulnerable Damage"
+            "masterwork": "Vulnerable Damage",
+            "socket": "Royal Emerald"
           },
           {
             "slot": "Gloves",
@@ -1059,7 +1069,8 @@
               "Maximum Life"
             ],
             "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable",
-            "masterwork": "Vulnerable Damage"
+            "masterwork": "Vulnerable Damage",
+            "socket": "Royal Emerald"
           },
           {
             "slot": "Weapon",
@@ -1073,7 +1084,8 @@
               "Maximum Life"
             ],
             "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable",
-            "masterwork": "Vulnerable Damage"
+            "masterwork": "Vulnerable Damage",
+            "socket": "Royal Emerald"
           },
           {
             "slot": "Ring",
@@ -1087,7 +1099,8 @@
               "Maximum Life"
             ],
             "temper": "Worldly Finesse: Critical Strike Damage",
-            "masterwork": "Vulnerable Damage"
+            "masterwork": "Vulnerable Damage",
+            "socket": "Royal Ruby / Skull"
           },
           {
             "slot": "Helm",
@@ -1105,7 +1118,8 @@
             "fallback_affixes": [
               "Dexterity",
               "Lucky Hit Chance"
-            ]
+            ],
+            "socket": "Royal Diamond"
           },
           {
             "slot": "Chest",
@@ -1123,7 +1137,8 @@
             "fallback_affixes": [
               "Dexterity",
               "Resistance to All Elements"
-            ]
+            ],
+            "socket": "Royal Diamond"
           },
           {
             "slot": "Pants",
@@ -1141,7 +1156,8 @@
             "fallback_affixes": [
               "Dexterity",
               "Resistance to All Elements"
-            ]
+            ],
+            "socket": "Royal Diamond"
           },
           {
             "slot": "Boots",
@@ -1177,7 +1193,8 @@
             "fallback_affixes": [
               "Attack Speed",
               "All Damage Multiplier"
-            ]
+            ],
+            "socket": "Royal Ruby / Skull"
           },
           {
             "slot": "Ring",
@@ -1195,7 +1212,8 @@
             "fallback_affixes": [
               "Attack Speed",
               "All Damage Multiplier"
-            ]
+            ],
+            "socket": "Royal Ruby / Skull"
           }
         ]
       },
