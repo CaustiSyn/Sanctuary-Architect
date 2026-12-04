@@ -1173,13 +1173,11 @@ page("gear","Gear, Aspects & Uniques",function(){return has(D.gear);},function()
 });
 page.after.gear = initGear;
 
-page("stats","Stats, Tempering & Gems",function(){return has(D.stats);},function(){
+page("stats","Stats & Masterworking",function(){return has(D.stats);},function(){
   var s = D.stats||{}, out = "";
   if(has(s.priority)) out += card("Stat Priority", '<ol class="prio">'+arr(s.priority).map(function(p){return "<li><div><strong>"+fmt(p.stat||p)+"</strong>"+(p.why?'<br><span class="muted">'+fmt(p.why)+"</span>":"")+"</div></li>";}).join("")+"</ol>");
   if(has(s.breakpoints)) out += card("Breakpoints & Targets", table(["Stat","Target","Note"],arr(s.breakpoints).map(function(b){return ["<strong>"+esc(b.stat)+"</strong>",esc(b.target||""),fmt(b.note||"")];})));
-  if(has(s.tempering)) out += card("Tempering", table(["Slot","Manual","Affix"],arr(s.tempering).map(function(t){return [esc(t.slot),esc(t.manual||""),fmt(t.affix||"")];})));
   if(has(s.masterworking)) out += card("Masterworking", para(s.masterworking));
-  if(has(s.gems)) out += card("Gems & Sockets", table(["Slot","Gem / Socketable","Why"],arr(s.gems).map(function(x){return [esc(x.slot),fmt(x.gem||""),fmt(x.why||"")];})));
   return out;
 });
 
