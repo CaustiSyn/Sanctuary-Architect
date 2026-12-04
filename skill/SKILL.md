@@ -163,7 +163,8 @@ Guidance that makes the output feel like a real guide:
   when this build needs a different plan (e.g. a build that cannot kill the Pit Butcher, or a
   bossing build farming Bartuc), see "War Plans" in `references/build-schema.md`. Each season,
   regenerate the trees (`python tools/warplans_from_d4data.py /path/to/d4data`), recheck the
-  plans against current guides, and recut node icons from screenshots if the trees changed.
+  plans against current guides, and recut node icons from screenshots if the trees changed
+  (`tools/warplans_icons_from_screenshots.py`, see `assets/icons/warplans/README.md`).
 
 - **Loot filters.** The renderer adds a Leveling and an Endgame in-game loot filter to every guide
   from `gear.slots[].affixes` and `stats.priority`, so write affixes the way they appear on items
