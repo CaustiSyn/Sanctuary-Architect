@@ -157,6 +157,14 @@ Guidance that makes the output feel like a real guide:
   user specified for this build ("keep Shadow Step", "no Mythics") in `meta.nuances`; that
   keeps it a separate build from another person's near-identical one.
 
+- **War Plans.** Every guide gets a War Plans page (Tactics, the seasonal tree and the seven
+  activity trees, drawn like the game, with an order / rank / stage / why table per tree). It is
+  generated from `meta.purpose` and `skill/assets/warplans-plans.json`; add `war_plans` only
+  when this build needs a different plan (e.g. a build that cannot kill the Pit Butcher, or a
+  bossing build farming Bartuc), see "War Plans" in `references/build-schema.md`. Each season,
+  regenerate the trees (`python tools/warplans_from_d4data.py /path/to/d4data`), recheck the
+  plans against current guides, and recut node icons from screenshots if the trees changed.
+
 - **Loot filters.** The renderer adds a Leveling and an Endgame in-game loot filter to every guide
   from `gear.slots[].affixes` and `stats.priority`, so write affixes the way they appear on items
   ("Maximum Life", "Vulnerable Damage Multiplier", "Ranks to Poison Imbuement"). Check what was left
@@ -230,6 +238,7 @@ already verify.
 - `scripts/render_build.py`: validates JSON, injects class banner data and the tooltip glossary, writes guides and `index.json` into the repo (`--repo`), or re-renders all guides after a template change (`--all`).
 - `assets/classes.json`, `assets/crests.json`: per-class banner colours and original crest art.
 - `assets/glossary.json`: shared tooltip text for general D4 mechanics.
+- `scripts/warplans_plan.py`, `assets/warplans.json`, `assets/warplans-plans.json`: War Plans trees (game data) and the recommended point plans per build focus.
 - `references/build-schema.md`: full JSON shape, highlight tokens, page map.
 - `references/research-protocol.md`: sources, search plan, current-season landmarks,
   per-purpose emphasis.

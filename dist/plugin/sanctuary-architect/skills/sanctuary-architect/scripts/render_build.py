@@ -38,6 +38,7 @@ ASPECT_TYPES = ROOT / "assets" / "aspect-types.json"  # from Blizzard game data 
 PARAGON_DIR = ROOT / "assets" / "paragon"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import skilltree_plan  # noqa: E402  (level-by-level skill points on the in-game tree)
+import warplans_plan  # noqa: E402  (War Plans Tactics, activity trees and seasonal tree points)
 EMPTY_CELLS = set(" .-")
 
 REQUIRED_META = ["class", "build_name", "purpose", "season", "updated"]
@@ -138,6 +139,7 @@ def validate(d):
     if not (d.get("gear") or {}).get("slots"):
         warnings.append("gear.slots is empty")
     errors += removed_consumables(d)
+    errors += [f"war_plans: {e}" for e in warplans_plan.plan(d)[1]]
     errors += equip_rules.guide_problems(d)
     errors_s, warnings_s = gear_stages.problems(d)
     errors += errors_s
@@ -317,6 +319,10 @@ def render(data, guides=None):
             payload_obj["_skill_plan"] = plan
             # Unmatched rows like "Other single points" are commentary, not tree picks.
             payload_obj["_skill_plan_notes"] = [n for n in notes if not n.startswith("skill '")]
+    wp, _ = warplans_plan.plan(data)
+    if wp:
+        payload_obj["_war_plans"] = wp
+        payload_obj["_wp_icons"] = warplans_plan.icons(wp, lambda p: "data:image/webp;base64," + base64.b64encode(p.read_bytes()).decode())
     logins = [data["meta"].get("submitted_by"), data["meta"].get("updated_by")] + [e.get("by") for e in data.get("changelog") or []]
     payload_obj["_names"] = {submitters.key(x): submitters.display(x) for x in logins if submitters.key(x)}
     payload_obj["_glossary"] = {k: v for k, v in load_json(GLOSSARY).items() if not k.startswith("_")}
