@@ -99,13 +99,12 @@ def _split(text, cls=None):
 
 
 def _affix_match(want, affs):
+    """The manual affix whose in-game line is exactly `want` (case, spacing and punctuation aside;
+    a trailing "(...)" note is ignored). No partial matches: a near-miss name such as
+    "Chance for Dance of Knives Projectiles to Cast Twice" is not a temper and must fail."""
     w = _norm(re.sub(r"\(.*?\)", "", want))
     for a in affs:
         if _norm(a["text"]) == w:
-            return a
-    for a in affs:
-        n = _norm(a["text"])
-        if w and (w in n or n in w) and min(len(w), len(n)) >= max(5, 0.6 * max(len(w), len(n))):
             return a
     return None
 
@@ -133,7 +132,8 @@ def resolve(cls, slot, text):
         a = _affix_match(want, m["affixes"])
         if a:
             return {"manual": m["manual"], "category": m["category"], "affix": a["text"], "family": a["family"],
-                    "slots": m["slots"], "legacy": m.get("legacy", False), "fits": st in m["slots"]}
+                    "slots": m["slots"], "legacy": m.get("legacy", False), "fits": st in m["slots"],
+                    "source": a.get("source", "game")}
     return {"error": f"'{text}' is not a {cls} temper (no manual has that affix)"}
 
 
@@ -182,6 +182,9 @@ def problems(d, stages):
                                   f"it fits {', '.join(r['slots'])}")
                 elif r["legacy"]:
                     warnings.append(f"{where}: {r['manual']} is a legacy manual; pick a current one")
+                elif r["source"] == "derived":
+                    warnings.append(f"{where}: '{r['affix']}' is named from the game's internal affix id, not an "
+                                    f"in-game line; check the wording in game")
             if (kind, key) in MASTERWORK_REQUIRED and not s.get("masterwork"):
                 errors.append(f"{where}: no masterwork target (the affix the Capstone should land on)")
             if not _mw_ok(s, r):
@@ -264,7 +267,7 @@ def engine_wants(cls, families):
 
 def skill_wants(cls, main_name, tags=()):
     """Tempers that name the build's main skill or its tags: (weapon wishes, offensive wishes).
-    e.g. Dance of Knives -> 'Agile Augments: Dance of Knives Fires Additional Projectiles';
+    e.g. Dance of Knives -> 'Agile Augments: Chance for Dance of Knives Projectiles to Cast Twice';
     Cutthroat -> 'Cutthroat Finesse: Cutthroat Critical Strike Chance'."""
     weapon, offense = [], []
     if not main_name:

@@ -482,7 +482,7 @@ def _family_text(family):
         (r"LuckHit_Weakened", lambda: "Lucky Hit: Chance to Weaken"),
         (r"LuckyHit_(\w+?)(_|$)", lambda: "Lucky Hit: Chance to " + CC_WORDS.get(
             re.search(r"LuckyHit_(\w+?)(_|$)", f).group(1), _humanize(re.search(r"LuckyHit_(\w+?)(_|$)", f).group(1)))),
-        (r"^Projectiles_Skill_", lambda: f"{_tail(f, 'Skill_')} Fires Additional Projectiles"),
+        (r"^Projectiles_Skill_", lambda: f"Chance for {_tail(f, 'Skill_')} Projectiles to Cast Twice"),
         (r"^Size_Skill_", lambda: f"{_tail(f, 'Skill_')} Size"),
         (r"^Duration_Skill_", lambda: f"{_tail(f, 'Skill_')} Duration"),
         (r"^Duration_Buff_", lambda: f"{_tail(f, 'Buff_')} Duration"),
@@ -519,9 +519,73 @@ def _fix_text(t):
 BAD_TEXT = re.compile(r"All Stats|Chance to for|Deal \+? ?Damage|^\W*$|\bGeneric\b|Maximum Stacks$")
 
 
+# Skill-scoped tempers whose client affix is a placeholder ("+100 All Stats"; the real effect is
+# server-side): the game shows them with these AttributeDescriptions templates, sometimes with a
+# per-skill override ("<Template>#<Class>_<Skill>", e.g. Rain of Arrows *Waves*). Naming a temper
+# from its family id alone invented lines that do not exist (e.g. "Dance of Knives Fires Additional
+# Projectiles"; in game: "Chance for Dance of Knives Projectiles to Cast Twice").
+FAMILY_TEMPLATES = [
+    (r"^Projectiles_Skill_", "Percent_Bonus_Projectiles_Per_Power"),
+    (r"^Hit_Twice_Skill_", "Chance_To_Hit_Twice_Per_Power"),
+    (r"^Double_Damage_Skill_", "Chance_For_Double_Damage_Per_Power"),
+    (r"_CleaveDamage$", "Cleave_Damage_Bonus_Percent_Per_Power"),
+    (r"^Size_Skill_", "AoE_Size_Bonus_Per_Power"),
+    (r"^Duration_Skill_", "Power_Duration_Bonus_Pct"),
+    (r"^MovementSpeed_(?:\w+_)?Skill_", "Movement_Speed_Bonus_Percent_Per_Power"),
+]
+CLASS_LONG = {"Barb": "Barbarian", "Necro": "Necromancer", "Sorc": "Sorcerer", "Pal": "Paladin"}
+
+
+def _family_skill(family):
+    """('Rogue', 'RainOfArrows', 'Rain of Arrows') for a skill-scoped family, else None."""
+    m = re.search(r"Skill_(?:X1_)?([A-Za-z]+)_([A-Za-z]+)", family)
+    if not m:
+        return None
+    cls = CLASS_LONG.get(m.group(1), m.group(1))
+    return cls, m.group(2), _humanize(m.group(2))
+
+
+def _clean_template(txt, scope):
+    txt = re.sub(r"\{/?c[^}]*\}", "", txt or "")
+    txt = re.sub(r"\|\d\w*:[^;]*;", "", txt)
+    txt = re.sub(r"\[[^\]]*\]", "", txt).replace("{VALUE1}", scope).replace("{VALUE}", "").replace("{VALUE2}", "")
+    txt = re.sub(r"\s\+\s", " ", txt)  # "Cleaves for +[value] Damage" -> "Cleaves for Damage"
+    return re.sub(r"\s+", " ", txt).strip(" +:")
+
+
+def template_text(family):
+    """In-game line for a placeholder skill temper from its AttributeDescriptions template, or None."""
+    sk = _family_skill(family)
+    if not sk:
+        return None
+    cls, tok, name = sk
+    for pat, attr in FAMILY_TEMPLATES:
+        if not re.search(pat, family):
+            continue
+        base = _attr_desc.get(attr)
+        if not base:
+            return None
+        want = _norm_key(tok)
+        for label, txt in _attr_desc.items():
+            if not label.startswith(attr + "#"):
+                continue
+            k_cls, _, k_skill = re.sub(r"^X1_", "", label.split("#", 1)[1]).partition("_")
+            ks = _norm_key(k_skill.replace("_NEW", ""))
+            if k_cls == cls and ks and (ks == want or ks.startswith(want) or want.startswith(ks)):
+                return _clean_template(txt, name)
+        return _clean_template(base, name)
+    return None
+
+
+def _norm_key(s):
+    return re.sub(r"[^a-z0-9]", "", s.lower())
+
+
 def temper_affix_text(d4, aff, family):
-    """Readable affix line without the number (e.g. 'Cutthroat Damage'): the attribute's in-game
-    description where it is self-contained, else a name built from the affix family."""
+    """(text, source) for a tempered affix line without the number (e.g. 'Cutthroat Damage').
+    source 'game': the attribute's own in-game description; 'template': the in-game template the
+    game uses for that family of skill tempers; 'derived': built from the affix's internal id
+    (unverified wording; guides get a warning when they pick one)."""
     if not _attr_desc:
         _attr_desc.update(d4.stl("AttributeDescriptions"))
     parts = []
@@ -532,16 +596,16 @@ def temper_affix_text(d4, aff, family):
         scope = " ".join(_humanize(t) for t in m.group(1).split("_") if t not in CLASS_TOKENS) if m else ""
         if "{VALUE1}" in txt and not scope:
             txt = ""
-        txt = re.sub(r"\{/?c[^}]*\}", "", txt or "")
-        txt = re.sub(r"\|\d\w*:[^;]*;", "", txt)
-        txt = re.sub(r"\[[^\]]*\]", "", txt).replace("{VALUE1}", scope).replace("{VALUE}", "").replace("{VALUE2}", "")
-        txt = re.sub(r"\s+", " ", txt).strip(" +:")
+        txt = _clean_template(txt, scope)
         parts.append(txt)
         break  # the first attribute names the affix; the rest are its duration/payload
     txt = parts[0] if parts else ""
-    if not txt or BAD_TEXT.search(txt):
-        txt = _family_text(family)
-    return _fix_text(txt)
+    if txt and not BAD_TEXT.search(txt):
+        return _fix_text(txt), "game"
+    tt = template_text(family)
+    if tt:
+        return _fix_text(tt), "template"
+    return _fix_text(_family_text(family)), "derived"
 
 
 def temper_manuals_for(d4, cls):
@@ -575,7 +639,8 @@ def temper_manuals_for(d4, cls):
             else:
                 continue
             fam = re.sub(r"^Tempered_|_Tier\d$", "", sno)
-            affs.append({"family": fam, "text": temper_affix_text(d4, aff, fam)})
+            text, source = temper_affix_text(d4, aff, fam)
+            affs.append({"family": fam, "text": text, "source": source})
         if not allowed or not affs:
             continue
         item = d4.stl(f"Item_{rid}_Tier1") or d4.stl(f"Item_{f.name[:-9]}")
