@@ -674,7 +674,8 @@
             "fallback_affixes": [
               "Resistance to All Elements",
               "Armor"
-            ]
+            ],
+            "socket": "Igni + Jah"
           },
           {
             "slot": "Chest Armor",
@@ -691,7 +692,8 @@
             "fallback_affixes": [
               "Intelligence",
               "Ranks to Ice Armor"
-            ]
+            ],
+            "socket": "Tam + Qua"
           },
           {
             "slot": "Gloves",
@@ -729,7 +731,8 @@
             "fallback_affixes": [
               "Maximum Life",
               "Intelligence"
-            ]
+            ],
+            "socket": "2x Grand Topaz"
           },
           {
             "slot": "Boots",
