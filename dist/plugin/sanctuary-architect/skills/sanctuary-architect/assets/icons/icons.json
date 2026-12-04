@@ -1,5 +1,5 @@
 {
- "_note": "Icons cut from Fernando Forero's Diablo IV UI icon sheets (ArtStation), (c) 2023 Blizzard Entertainment, Inc. All rights reserved. Not covered by this repo's licence. Skill matches were confirmed by Syl on 2026-11-30.",
+ "_note": "Icons cut from Fernando Forero's Diablo IV UI icon sheets (ArtStation), (c) 2023 Blizzard Entertainment, Inc. All rights reserved. Not covered by this repo's licence. Skill matches were confirmed by Syl on 2026-11-30. misc/socket.png (the gear socket ring) was cut from Syl's in-game screenshot on 2026-12-04, (c) Blizzard Entertainment, Inc.",
  "elements": {
   "physical": "#e0a64f",
   "fire": "#ff7a2e",
@@ -572,5 +572,6 @@
   "Thul": "rune/thul.png",
   "Ton": "rune/ton.png",
   "Tun": "rune/tun.png"
- }
+ },
+ "socket": "misc/socket.png"
 }

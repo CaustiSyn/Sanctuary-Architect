@@ -127,7 +127,10 @@ page read like a real guide.
        "temper": "Worldly Endurance: Maximum Life",                     // REQUIRED per slot: "Manual: Affix", ONE per item
        "masterwork": "Maximum Life",                                      // Capstone target: one of affixes or the tempered affix
        "fallback_affixes": ["Resistance to All Elements", "Armor"],       // optional: 5th + 6th stat if the roll misses (auto-filled)
-       "socket": "Royal Sapphire / Splinter of Hellfire"}
+       "socket": "2x Grand Emerald"}                                     // gem / rune per socket: "Grand Emerald" (fills every socket),
+                                                                          // "2x Grand Emerald", "Runes: Igni + Vex", alternatives split by " / ".
+                                                                          // Caps (scripts/sockets.py): Helm/Chest/Pants 2, 2H weapon 2,
+                                                                          // 1H weapon / off-hand / Amulet / Ring 1, Gloves + Boots 0 (render refuses).
     ],
     "aspects":  [ {"name": "Sadistic Aspect", "slot": "Amulet", "why": "..."} ],
     "uniques":  [ {"name": "Temerity", "slot": "Pants", "priority": "BiS", "why": "..."} ],  // priority: BiS | Alt | Mythic | Leveling
@@ -146,9 +149,9 @@ page read like a real guide.
   "stats": {
     "priority":     [ {"stat": "Maximum Life", "why": "..."} ],       // ordered, most important first
     "breakpoints":  [ {"stat": "Cooldown Reduction", "target": "~50%", "note": "..."} ],
-    "tempering":    [ {"slot": "Weapon", "manual": "Manual name", "affix": "..."} ],   // summary of the per-slot tempers
+    "tempering":    [ {"slot": "Weapon", "manual": "Manual name", "affix": "..."} ],   // kept as data; not rendered (tempers show per item on the Gear page)
     "masterworking":"Masterwork order and the Capstone target per slot, and why.",
-    "gems":         [ {"slot": "Weapon", "gem": "Royal Emerald", "why": "..."} ]
+    "gems":         [ {"slot": "Weapon", "gem": "Royal Emerald", "why": "..."} ]   // optional data; not rendered (sockets show per item on the Gear page)
   },
 
   "seasonal": {
@@ -202,7 +205,7 @@ page read like a real guide.
 | II | Skills & Rotation | `skills` |
 | III | Paragon Board | `paragon` |
 | IV | Gear, Aspects & Uniques | `gear` (stage tabs from `gear.stages`) |
-| V | Stats, Tempering & Gems | `stats` |
+| V | Stats & Masterworking | `stats` (priority, breakpoints, masterworking; tempers and gems show per item on the Gear page) |
 | VI | Seasonal Mechanics | `seasonal` |
 | VI½ | War Plans | generated for every guide from `meta.purpose` (see "War Plans"); `war_plans` overrides |
 | VII | Runes, Mercenaries & Systems | `systems` |

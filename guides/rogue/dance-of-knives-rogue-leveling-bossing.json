@@ -342,7 +342,8 @@
         "fallback_affixes": [
           "Resistance to All Elements",
           "Ranks to Imbuement Skills"
-        ]
+        ],
+        "socket": "Emerald"
       },
       {
         "slot": "Chest",
@@ -426,7 +427,8 @@
         "fallback_affixes": [
           "Maximum Life",
           "All Damage Multiplier"
-        ]
+        ],
+        "socket": "Diamond"
       },
       {
         "slot": "Ring 1",
@@ -442,7 +444,8 @@
         "fallback_affixes": [
           "Maximum Life",
           "Dexterity"
-        ]
+        ],
+        "socket": "Diamond"
       },
       {
         "slot": "Ring 2",
@@ -458,7 +461,8 @@
         "fallback_affixes": [
           "Maximum Life",
           "Dexterity"
-        ]
+        ],
+        "socket": "Diamond"
       },
       {
         "slot": "Weapon 1",
@@ -474,7 +478,8 @@
         "fallback_affixes": [
           "Maximum Life",
           "All Damage Multiplier"
-        ]
+        ],
+        "socket": "Emerald"
       },
       {
         "slot": "Weapon 2",
@@ -489,7 +494,8 @@
         "fallback_affixes": [
           "Maximum Life",
           "All Damage Multiplier"
-        ]
+        ],
+        "socket": "Emerald"
       },
       {
         "slot": "Ranged",
@@ -504,7 +510,8 @@
         "fallback_affixes": [
           "Maximum Life",
           "All Damage Multiplier"
-        ]
+        ],
+        "socket": "Emerald"
       }
     ],
     "aspects": [

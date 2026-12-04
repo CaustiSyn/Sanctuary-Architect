@@ -489,6 +489,24 @@ tr:hover td{background:var(--accent-soft)}
 .gcompact .tmb .k{font-family:var(--font-head);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--forge);margin-right:5px}
 .gcompact thead th{font-family:var(--font-head);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);text-align:left;padding:6px 10px;border-bottom:1px solid var(--border-strong)}
 .gcompact thead th.tmh{color:var(--forge)}
+/* Sockets: the in-game socket ring, with the planned gem's colour (or the rune glyph) inside */
+.sock{position:relative;display:inline-grid;place-items:center;width:20px;height:20px;flex:none;vertical-align:-5px}
+.sock .ico{position:absolute;inset:0;width:100%;height:100%;margin:0;--ic:var(--muted)}
+.sock.full .ico{--ic:var(--text)}
+.sock::after{content:"";width:42%;height:42%;border-radius:50%;background:var(--gc,transparent);box-shadow:0 0 6px var(--gc,transparent)}
+.sock.rune::after{display:none}
+.sock .ico.sr{inset:24%;width:52%;height:52%;--ic:var(--r-rune,var(--gold))}
+.sock.sm{width:15px;height:15px;vertical-align:-3px}
+.sockfb{font-style:normal;color:var(--muted)}
+.gtile .gsk{display:flex;gap:3px;margin-top:3px}
+.sockbox{margin:10px 0 2px;padding:7px 10px;border:1px solid var(--border-strong);background:var(--panel2)}
+.sockbox .sh{font-family:var(--font-head);font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 5px}
+.sockbox .sr{display:flex;align-items:center;gap:8px;font-size:14px;margin:3px 0}
+.sockbox .sm2,.gcompact .skn{display:block;font-size:12px;color:var(--muted)}
+.gcompact td.sk{width:14%;min-width:120px}
+.gcompact.has-sk td.n{width:17%}
+.gcompact td.sk .skr{display:flex;align-items:flex-start;gap:6px;font-size:13px;margin:1px 0;line-height:1.3}
+.gcompact td.sk .skr>span:first-child,.gcompact td.sk .skr>.sock{flex:none}
 .gsinfo .gmw{margin-top:8px;padding:6px 9px;border-left:3px solid var(--forge);background:var(--forge-bg);font-size:13.5px}
 .gsinfo .gmw .k{font-family:var(--font-head);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--forge);margin-right:6px}
 @media (max-width:760px){.gcompact td.tm{min-width:0;width:auto}.gcompact tr{display:grid;grid-template-columns:auto 1fr}.gcompact td.tm,.gcompact tr>td:nth-child(3){grid-column:1/-1}.gcompact thead{display:none}}
@@ -1036,9 +1054,39 @@ function itemCard(s){
     (has(s.affixes)?'<div class="ih">Recommended stats (in priority order)</div><ol>'+arr(s.affixes).map(function(a){return '<li'+(ga.indexOf(a)>-1?' class="ga" title="Greater Affix target"':"")+'>'+fmtPlain(a)+'</li>';}).join("")+'</ol>':"")+
     fallbackBox(s)+
     forgeBox(s)+
-    (s.socket?'<div class="ih">Socket</div><div class="iv">'+fmtPlain(s.socket)+'</div>':"")+
+    (sockOf(s)?sockBox(s):s.socket?'<div class="ih">Socket</div><div class="iv">'+fmtPlain(s.socket)+'</div>':"")+
     (ga.length?'<div class="ih" style="color:var(--muted)">★ = Greater Affix target</div>':"")+'</div>';
 }
+/* Sockets: one ring per socket the item can hold (game cap per slot, skill/scripts/sockets.py). */
+var GEMC = {emerald:"#4fc860",ruby:"#e0404a",sapphire:"#4c8cff",topaz:"#f0c040",amethyst:"#b070f0",diamond:"#dff3ff",skull:"#e6dcc4"};
+function gemColor(n){ var m = String(n||"").toLowerCase().match(/emerald|ruby|sapphire|topaz|amethyst|diamond|skull/); return m?GEMC[m[0]]:""; }
+function sockOf(s){ return s&&s._sockets&&s._sockets.max?s._sockets:null; }
+function sockIco(f,sm){ f = f||{};
+  var cls = "sock"+(f.name?" full":"")+(sm?" sm":""), t = f.name?esc(f.name)+(f.kind==="rune"?" rune":""):"Open socket";
+  if(!IC.socket) return '<i class="sockfb" title="'+t+'">'+(f.name?"◉":"○")+'</i>';
+  if(f.kind==="rune" && (IC.runes||{})[f.name]) return '<span class="'+cls+' rune" title="'+t+'">'+ico(IC.socket)+ico(IC.runes[f.name],"","sr")+'</span>';
+  var c = gemColor(f.name)||(f.name?"var(--gold)":"");
+  return '<span class="'+cls+'" title="'+t+'"'+(c?' style="--gc:'+c+'"':"")+'>'+ico(IC.socket)+'</span>'; }
+/* Fills grouped for text: [{f, n}] where n = how many sockets take that gem / rune. */
+function sockGroups(k){ var out = [];
+  k.fills.forEach(function(f){ var last = out[out.length-1];
+    if(last && (last.f.name||"")===(f.name||"")) last.n++; else out.push({f:f,n:1}); });
+  return out; }
+function sockName(g){ return g.f.name?(g.n>1?g.n+"× ":"")+esc(g.f.name)+(g.f.kind==="rune"?' <span class="muted">rune</span>':""):'<span class="muted">'+(g.n>1?g.n+" open sockets":"Open socket")+'</span>'; }
+function sockExtra(k){ return (k.alt.length?"or "+k.alt.map(esc).join(", or "):"")+(k.note?(k.alt.length?" · ":"")+esc(k.note):""); }
+function sockBox(s){
+  var k = sockOf(s); if(!k) return "";
+  var ex = sockExtra(k);
+  return '<div class="sockbox"><div class="sh">'+(k.max>1?k.max+" Sockets":"Socket")+'</div>'+sockGroups(k).map(function(g){
+    var icons = ""; for(var j=0;j<g.n;j++) icons += sockIco(g.f);
+    return '<div class="sr"><span>'+icons+'</span><span>'+sockName(g)+'</span></div>'; }).join("")+
+    (ex?'<span class="sm2">'+ex+'</span>':"")+'</div>';
+}
+function sockCell(s){
+  var k = sockOf(s); if(!k) return "";
+  var ex = sockExtra(k);
+  return sockGroups(k).map(function(g){ var icons = ""; for(var j=0;j<g.n;j++) icons += sockIco(g.f,1);
+    return '<span class="skr">'+icons+'<span>'+sockName(g)+'</span></span>'; }).join("")+(ex?'<span class="skn">'+ex+'</span>':""); }
 /* Fallback affixes: the 5th and 6th stat worth keeping when a drop misses one of the main picks. */
 function fallbackBox(s){
   var fb = arr(s.fallback_affixes); if(!fb.length) return "";
@@ -1063,20 +1111,22 @@ function gearTile(s,i){
   var rc = rarityCls(s.rarity);
   return '<button type="button" class="gtile tip r-'+(rc||"none")+'" data-gear="'+i+'" aria-label="'+esc(s.slot+": "+(s.item||""))+'">'+
     '<span class="gi">'+(IC.slots&&IC.slots[slotKey(s.slot)]?ico(IC.slots[slotKey(s.slot)]):esc(initials(s.item||s.slot)))+'</span><span><span class="gs">'+esc(s.slot)+'</span><span class="gn">'+esc(s.item||"—")+'</span>'+
-    (has(s.affixes)?'<span class="gq">'+esc(arr(s.affixes).slice(0,3).join(" · "))+'</span>':"")+'</span></button>';
+    (has(s.affixes)?'<span class="gq">'+esc(arr(s.affixes).slice(0,3).join(" · "))+'</span>':"")+
+    (sockOf(s)?'<span class="gsk">'+s._sockets.fills.map(function(f){ return sockIco(f,1); }).join("")+'</span>':"")+'</span></button>';
 }
 function gearView(){ return STORE.get("sb-gearview")==="compact"?"compact":"visual"; }
 function gearBody(mode){
   var slots = curSlots();
   if(mode==="compact"){
-    var anyTm = slots.some(function(s){ return temperOf(s)||s.masterwork; });
-    return '<div class="tbl-wrap"><table class="gcompact"><thead><tr><th>Slot</th><th>Item</th><th>Stats</th>'+(anyTm?'<th class="tmh">⚒ Temper &amp; Masterwork</th>':"")+'</tr></thead><tbody>'+slots.map(function(s){ var rc = rarityCls(s.rarity), ga = arr(s.greater_affixes), t = temperOf(s);
+    var anyTm = slots.some(function(s){ return temperOf(s)||s.masterwork; }), anySk = slots.some(sockOf);
+    return '<div class="tbl-wrap"><table class="gcompact'+(anySk?" has-sk":"")+'"><thead><tr><th>Slot</th><th>Item</th><th>Stats</th>'+(anySk?'<th>Sockets</th>':"")+(anyTm?'<th class="tmh">⚒ Temper &amp; Masterwork</th>':"")+'</tr></thead><tbody>'+slots.map(function(s){ var rc = rarityCls(s.rarity), ga = arr(s.greater_affixes), t = temperOf(s);
       return '<tr class="r-'+(rc||"none")+'"><td class="s">'+esc(s.slot)+'</td><td class="n">'+esc(s.item||"—")+'</td><td>'+
         arr(s.affixes).map(function(a,j){return '<span class="chip'+(ga.indexOf(a)>-1?" ga":"")+'"><b>'+(j+1)+'</b>'+esc(a)+(ga.indexOf(a)>-1?" ★":"")+'</span>';}).join("")+
         (has(s.fallback_affixes)?'<span class="fbrow"><span class="fbk">Fallback</span>'+arr(s.fallback_affixes).map(function(a,j){return '<span class="chip fb"><b>'+(arr(s.affixes).length+j+1)+'</b>'+esc(a)+'</span>';}).join("")+'</span>':"")+'</td>'+
+        (anySk?'<td class="sk">'+sockCell(s)+'</td>':"")+
         (anyTm?'<td class="tm">'+(t||s.masterwork?'<span class="tmb">'+(t?'<span class="k">Temper</span>'+esc(t.affix)+(t.manual?' <span class="muted">('+esc(t.manual)+')</span>':""):"")+
           (s.masterwork?(t?'<br>':"")+'<span class="k">MW</span>'+fmtPlain(s.masterwork):"")+'</span>':"")+'</td>':"")+'</tr>'; }).join("")+'</tbody></table></div>'+
-      '<p class="phelp">★ = Greater Affix target. Numbers show stat priority on that item. Fallback = the 5th and 6th stat to keep if a drop misses one of the main picks (Uniques and Mythics roll fixed stats, so they have none). MW = the affix the Masterwork Capstone should land on.</p>';
+      '<p class="phelp">★ = Greater Affix target. Numbers show stat priority on that item. Fallback = the 5th and 6th stat to keep if a drop misses one of the main picks (Uniques and Mythics roll fixed stats, so they have none). MW = the affix the Masterwork Capstone should land on.'+(anySk?' Each ring is one socket the item can hold, coloured by the gem (or showing the rune) that goes in it; an empty ring is an open socket for your best gem.':"")+'</p>';
   }
   var L = [], R = [];
   slots.forEach(function(s,i){ (GEAR_LEFT.test(s.slot)?L:R).push(gearTile(s,i)); });
@@ -1123,13 +1173,11 @@ page("gear","Gear, Aspects & Uniques",function(){return has(D.gear);},function()
 });
 page.after.gear = initGear;
 
-page("stats","Stats, Tempering & Gems",function(){return has(D.stats);},function(){
+page("stats","Stats & Masterworking",function(){return has(D.stats);},function(){
   var s = D.stats||{}, out = "";
   if(has(s.priority)) out += card("Stat Priority", '<ol class="prio">'+arr(s.priority).map(function(p){return "<li><div><strong>"+fmt(p.stat||p)+"</strong>"+(p.why?'<br><span class="muted">'+fmt(p.why)+"</span>":"")+"</div></li>";}).join("")+"</ol>");
   if(has(s.breakpoints)) out += card("Breakpoints & Targets", table(["Stat","Target","Note"],arr(s.breakpoints).map(function(b){return ["<strong>"+esc(b.stat)+"</strong>",esc(b.target||""),fmt(b.note||"")];})));
-  if(has(s.tempering)) out += card("Tempering", table(["Slot","Manual","Affix"],arr(s.tempering).map(function(t){return [esc(t.slot),esc(t.manual||""),fmt(t.affix||"")];})));
   if(has(s.masterworking)) out += card("Masterworking", para(s.masterworking));
-  if(has(s.gems)) out += card("Gems & Sockets", table(["Slot","Gem / Socketable","Why"],arr(s.gems).map(function(x){return [esc(x.slot),fmt(x.gem||""),fmt(x.why||"")];})));
   return out;
 });
 
