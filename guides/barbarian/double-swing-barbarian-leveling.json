@@ -241,7 +241,12 @@
           ".....................",
           ".....................",
           "....................."
-        ]
+        ],
+        "rotation": 0,
+        "pathing": {
+          "points": 21,
+          "points_unrotated": 21
+        }
       },
       {
         "order": 2,
@@ -252,31 +257,35 @@
           "to": 1,
           "dir": "N"
         },
-        "rotation": 0,
+        "rotation": 180,
         "note": "Bonus damage while Fortified, which Double Swing provides.",
         "allocated": [
           "..........#..........",
-          "..........##.........",
-          "...........#.........",
-          "...........#.........",
-          "...........#.........",
-          "...........#.........",
-          "...........#.........",
-          "..........##.........",
           "..........#..........",
           "..........#..........",
+          "..........#..........",
+          ".........##..........",
+          ".........#...........",
+          "......####...........",
+          "....###..##..........",
+          "....#.....#..........",
+          "...##.....#..........",
           "####......####..#####",
-          "...##.....#..####....",
-          "....#...###...#......",
-          "....#.........#......",
-          "....#........##......",
-          "..########...#.......",
-          ".....#...#.###.......",
-          ".....#...###.........",
-          ".....#....#..........",
-          "..........#..........",
+          "...#......#..####....",
+          "...#....###..........",
+          "...##................",
+          "....#................",
+          "..####...............",
+          ".....###.............",
+          ".....#.##............",
+          ".....#..##...........",
+          ".........##..........",
           "..........#.........."
-        ]
+        ],
+        "pathing": {
+          "points": 62,
+          "points_unrotated": 63
+        }
       },
       {
         "order": 3,
@@ -287,31 +296,35 @@
           "to": 2,
           "dir": "W"
         },
-        "rotation": 0,
+        "rotation": 90,
         "note": "Attack Speed while Berserking plus Physical damage.",
         "allocated": [
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "........###..........",
+          ".......##.#..........",
+          ".......#..#..........",
+          ".......#..##.........",
+          "......##...##........",
           ".....................",
           ".....................",
           ".....................",
           ".....................",
-          ".....................",
-          ".....................",
-          ".....................",
-          ".....................",
-          ".....................",
-          ".....................",
-          "......##....######.##",
-          ".......#....#....###.",
-          ".......#....#........",
-          ".......##...#........",
-          "........#####........",
           ".....................",
           ".....................",
           ".....................",
           ".....................",
           ".....................",
           "....................."
-        ]
+        ],
+        "pathing": {
+          "points": 20,
+          "points_unrotated": 24
+        }
       },
       {
         "order": 4,
@@ -347,7 +360,11 @@
           ".....................",
           ".....................",
           "....................."
-        ]
+        ],
+        "pathing": {
+          "points": 25,
+          "points_unrotated": 25
+        }
       },
       {
         "order": 5,
@@ -358,7 +375,7 @@
           "to": 2,
           "dir": "N"
         },
-        "rotation": 0,
+        "rotation": 90,
         "note": "Crit Chance and Damage for repeated attacks with the same weapon.",
         "allocated": [
           ".....................",
@@ -368,21 +385,25 @@
           ".....................",
           ".............#####...",
           "..........####...#...",
-          "...............###...",
-          "............####.....",
-          "...........##........",
-          "...........#.........",
-          "...........#.........",
+          ".................#...",
+          ".................#...",
+          ".................#...",
+          ".................####",
+          "...........#######...",
           "..........##.........",
-          "...........#.........",
-          "...........#.........",
-          "...........#.........",
-          "...........#.........",
-          "..........##.........",
-          "..........#..........",
-          "..........#..........",
-          "..........#.........."
-        ]
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          "....................."
+        ],
+        "pathing": {
+          "points": 25,
+          "points_unrotated": 31
+        }
       }
     ],
     "glyph_priority": [
@@ -1764,8 +1785,7 @@
     "Gems and tempers come from Icy Veins' Season 15 Double Swing leveling guide; d4guides names none.",
     "How Tyrael's Boons points are earned was not stated in the sources read. Boons node values are from PTR coverage.",
     "The 'Boss-focused' variant (keeping Flurry) and all four grades are this guide's judgment, anchored on d4guides' and Icy Veins' A-tier leveling ratings.",
-    "Paragon: the board order is from d4guides; the side each board attaches to and the lit routes are computed, not copied from a planner. The Barbarian board layouts in the repo are tagged Season 15 game data.",
     "The endgame hand-off follows d4guides' midgame variant (Crucible 5 + Sescheron 3). Its own page has a mercenary inconsistency (Raheir vs Aldkin reinforcement).",
-    "Paragon routes are computed (shortest connection to each legendary node, glyph socket and the rare nodes in glyph range), not copied from a creator's planner. Board layouts are Blizzard game data via d4data."
+    "Paragon routes are computed (shortest connection to each legendary node, glyph socket and the rare nodes in glyph range, with each board turned to the rotation that needs the fewest points), not copied from a creator's planner. Board layouts are Blizzard game data via d4data."
   ]
 }

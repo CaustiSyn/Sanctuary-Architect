@@ -231,7 +231,11 @@
           ".....................",
           ".....................",
           "....................."
-        ]
+        ],
+        "pathing": {
+          "points": 21,
+          "points_unrotated": 21
+        }
       },
       {
         "order": 2,
@@ -242,31 +246,35 @@
           "to": 1,
           "dir": "N"
         },
-        "rotation": 0,
+        "rotation": 180,
         "note": "Vulnerable damage; Shadow Clone: Weaken & Vulnerable keeps it active.",
         "allocated": [
-          ".....................",
-          ".....................",
-          ".....................",
-          ".....................",
-          ".....................",
-          ".....................",
-          ".....................",
-          ".....................",
-          ".....................",
-          ".....................",
-          "..........####..#####",
-          "..........#..####....",
-          "........###...#......",
-          "..............#......",
-          ".............##......",
-          "..########...#.......",
-          ".....#...#.###.......",
-          ".....#...###.........",
-          ".....#....#..........",
           "..........#..........",
-          "..........#.........."
-        ]
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          ".........##..........",
+          ".........#...........",
+          "......####...........",
+          "....###..##..........",
+          "....#.....#..........",
+          "...##.....#..........",
+          "####......#..........",
+          "...#......#..........",
+          "...#....###..........",
+          "...##................",
+          "....#................",
+          "..####...............",
+          ".....#...............",
+          ".....#...............",
+          ".....#...............",
+          ".....................",
+          "....................."
+        ],
+        "pathing": {
+          "points": 41,
+          "points_unrotated": 42
+        }
       },
       {
         "order": 3,
@@ -277,7 +285,7 @@
           "to": 2,
           "dir": "E"
         },
-        "rotation": 0,
+        "rotation": 180,
         "note": "Imbuement board; take the Legendary node and stop until endgame.",
         "allocated": [
           ".....................",
@@ -285,23 +293,27 @@
           "...............#.....",
           "...............#.....",
           "...............#.....",
-          ".......############..",
-          "......##.............",
-          ".######..............",
-          ".#...................",
-          ".#...................",
-          "##...................",
-          ".#...................",
-          ".#...................",
-          ".#...................",
-          ".#...................",
-          ".##.##...............",
-          "..###................",
+          "...............#####.",
+          "...............#...#.",
+          "...............#...#.",
+          "............####...#.",
+          "...........##......#.",
+          "...........#.......##",
+          "...........#.........",
+          ".........###.........",
+          ".........#...........",
+          ".......###...........",
+          ".....###.............",
+          ".....................",
           ".....................",
           ".....................",
           ".....................",
           "....................."
-        ]
+        ],
+        "pathing": {
+          "points": 33,
+          "points_unrotated": 37
+        }
       }
     ],
     "glyph_priority": [
@@ -1430,9 +1442,8 @@
     "Poison Imbuement upgrade levels (18, 21, 23) are placed on d4guides' Imbuement unlock levels; exact node names per level were not readable.",
     "The level at which Shadow Clone (Ultimate tier) unlocks was not confirmed; it is placed in the 21-34 band.",
     "Gear slot assignment for leveling aspects is a suggestion; d4builds' Season 16 leveling page places them differently.",
-    "Paragon routes are computed, not copied from a creator's planner.",
-    "Paragon routes are computed (shortest connection to each legendary node, glyph socket and the rare nodes in glyph range), not copied from a creator's planner. Board layouts are Blizzard game data via d4data.",
     "Mobalytics and Icy Veins leveling pages returned their older copies when fetched, so their December 1 updates were not read in full.",
-    "Restored on 2026-12-01 as its own card after #34 replaced this file path with the AI-theorycraft guide; includes Syncrosys' launch re-check (#27) and the aspect fix from #33 (aspects drop on Legendaries, not from dungeons)."
+    "Restored on 2026-12-01 as its own card after #34 replaced this file path with the AI-theorycraft guide; includes Syncrosys' launch re-check (#27) and the aspect fix from #33 (aspects drop on Legendaries, not from dungeons).",
+    "Paragon routes are computed (shortest connection to each legendary node, glyph socket and the rare nodes in glyph range, with each board turned to the rotation that needs the fewest points), not copied from a creator's planner. Board layouts are Blizzard game data via d4data."
   ]
 }

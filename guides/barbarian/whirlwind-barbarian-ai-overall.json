@@ -319,7 +319,11 @@
           ".....................",
           ".....................",
           "....................."
-        ]
+        ],
+        "pathing": {
+          "points": 21,
+          "points_unrotated": 21
+        }
       },
       {
         "order": 2,
@@ -355,7 +359,11 @@
           ".....#....#..........",
           "..........#..........",
           "..........#.........."
-        ]
+        ],
+        "pathing": {
+          "points": 47,
+          "points_unrotated": 47
+        }
       },
       {
         "order": 3,
@@ -367,13 +375,13 @@
           "to": 2,
           "dir": "N"
         },
-        "rotation": 0,
+        "rotation": 180,
         "note": "Killing an enemy affected by a Damage Over Time effect has #% chance to grant Berserking for 5 seconds. Your damage is increased by ×45% while Berserking.",
         "allocated": [
           "..........#..........",
-          "..........##.........",
-          "...........##........",
-          "............#........",
+          "..........#..........",
+          "..........#..........",
+          "..........###........",
           "............#........",
           "............#........",
           "........#####........",
@@ -386,12 +394,16 @@
           "...........#.........",
           "...........#.........",
           "...........#.........",
+          "...........#.........",
           "..........##.........",
           "..........#..........",
           "..........#..........",
-          "..........#..........",
           "..........#.........."
-        ]
+        ],
+        "pathing": {
+          "points": 34,
+          "points_unrotated": 36
+        }
       },
       {
         "order": 4,
@@ -403,31 +415,35 @@
           "to": 3,
           "dir": "N"
         },
-        "rotation": 0,
+        "rotation": 90,
         "note": "Consecutive attacking with the same weapon increases your Critical Strike chance by +5% and Critical Strike Damage by ×45% for 4 seconds.",
         "allocated": [
-          "..........#..........",
-          "..........#####......",
-          "..............#......",
-          "..............#......",
-          "..............#......",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
           ".............#####...",
           "..........####...#...",
-          "...............###...",
-          "............####.....",
-          "...........##........",
-          "...........#.........",
-          "...........#.........",
+          ".................#...",
+          ".................#...",
+          ".................#...",
+          "######...........####",
+          ".....#############...",
           "..........##.........",
-          "...........#.........",
-          "...........#.........",
-          "...........#.........",
-          "...........#.........",
-          "..........##.........",
-          "..........#..........",
-          "..........#..........",
-          "..........#.........."
-        ]
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          "....................."
+        ],
+        "pathing": {
+          "points": 37,
+          "points_unrotated": 40
+        }
       },
       {
         "order": 5,
@@ -447,23 +463,27 @@
           ".....................",
           ".....................",
           ".....................",
-          ".....#####...........",
-          ".........#...........",
-          ".........#...........",
-          ".........#...........",
-          ".........###.........",
-          "...........##........",
-          "............#........",
-          "............#........",
-          "............#........",
-          "............#........",
-          "............###......",
-          "............#.##.....",
-          "............#..###...",
-          "..........###........",
+          ".....#...............",
+          ".....#...............",
+          ".....#...............",
+          ".....#...............",
+          ".....#...............",
+          ".....#...............",
+          ".....#...............",
+          ".....####............",
+          "........#............",
+          "........#............",
+          "........#...###......",
+          "........#...#.##.....",
+          "........#...#..###...",
+          "........#####........",
           "..........#..........",
           "..........#.........."
-        ]
+        ],
+        "pathing": {
+          "points": 32,
+          "points_unrotated": 32
+        }
       }
     ],
     "glyph_priority": [
@@ -1505,6 +1525,6 @@
     "Tuskhelm needs a second Berserking source while already Berserk. Lunging Strike's Berserking upgrade and the Blood Rage node (Bursting's Burning counts as a damage-over-time effect) are the hand-picked sources; the engine assumes the uptime from assumptions.json.",
     "Defensive-skill modifiers, the Fury plan and the Seasonal page are hand-picked from tooltips; the engine only chooses Whirlwind's own modifiers.",
     "Grades: Whirlwind ranked 4th of the Barbarian skills the engine searched for Overall, behind Upheaval, Death Blow and Hammer of the Ancients. Grades are relative to the best build found (Upheaval; Death Blow for push), not in-game DPS. No Barbarian endgame meta guide is in the app yet, so there is no vs-meta ratio.",
-    "Paragon routes are computed (shortest connection to each legendary node, glyph socket and the rare nodes in glyph range), not copied from a creator's planner. Board layouts are Blizzard game data via d4data."
+    "Paragon routes are computed (shortest connection to each legendary node, glyph socket and the rare nodes in glyph range, with each board turned to the rotation that needs the fewest points), not copied from a creator's planner. Board layouts are Blizzard game data via d4data."
   ]
 }

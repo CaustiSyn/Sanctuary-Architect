@@ -246,7 +246,11 @@
           ".....................",
           ".....................",
           "....................."
-        ]
+        ],
+        "pathing": {
+          "points": 21,
+          "points_unrotated": 21
+        }
       },
       {
         "order": 2,
@@ -257,31 +261,35 @@
           "to": 1,
           "dir": "N"
         },
-        "rotation": 0,
+        "rotation": 180,
         "note": "Damage to Vulnerable enemies; Shadow Clone and the set keep enemies Vulnerable.",
         "allocated": [
           "..........#..........",
-          "..........##.........",
-          "...........#.........",
-          "...........#.........",
-          "...........#.........",
-          "...........#.........",
-          "...........#.........",
-          "..........##.........",
           "..........#..........",
           "..........#..........",
+          "..........#..........",
+          ".........##..........",
+          ".........#...........",
+          "......####...........",
+          "....###..##..........",
+          "....#.....#..........",
+          "...##.....#..........",
           "####......####..#####",
-          "...##.....#..####....",
-          "....#...###...#......",
-          "....#.........#......",
-          "....#........##......",
-          "..########...#.......",
-          ".....#...#.###.......",
-          ".....#...###.........",
-          ".....#....#..........",
-          "..........#..........",
+          "...#......#..####....",
+          "...#....###..........",
+          "...##................",
+          "....#................",
+          "..####...............",
+          ".....###.............",
+          ".....#.##............",
+          ".....#..##...........",
+          ".........##..........",
           "..........#.........."
-        ]
+        ],
+        "pathing": {
+          "points": 62,
+          "points_unrotated": 63
+        }
       },
       {
         "order": 3,
@@ -292,7 +300,7 @@
           "to": 2,
           "dir": "E"
         },
-        "rotation": 0,
+        "rotation": 180,
         "note": "Imbuement board: casting Imbuements and the Imbuer rare.",
         "allocated": [
           ".....................",
@@ -300,23 +308,27 @@
           "...............#.....",
           "...............#.....",
           "...............#.....",
-          ".......############..",
-          "......##.............",
-          ".######..............",
-          ".#...................",
-          ".#...................",
-          "##...................",
-          ".#...................",
-          ".#...................",
-          ".#...................",
-          ".#...................",
-          ".##.##...............",
-          "..###................",
+          "...............#####.",
+          "...............#...#.",
+          "...............#...#.",
+          "............####...#.",
+          "...........##......#.",
+          "...........#.......##",
+          "...........#.........",
+          ".........###.........",
+          ".........#...........",
+          ".......###...........",
+          ".....###.............",
+          ".....................",
           ".....................",
           ".....................",
           ".....................",
           "....................."
-        ]
+        ],
+        "pathing": {
+          "points": 33,
+          "points_unrotated": 37
+        }
       },
       {
         "order": 4,
@@ -327,31 +339,35 @@
           "to": 2,
           "dir": "W"
         },
-        "rotation": 0,
+        "rotation": 90,
         "note": "Damage per Crowd Control effect; Weaken, Slow and Chill from the set all count.",
         "allocated": [
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "..........#..........",
+          "........###..........",
+          ".......##.#..........",
+          ".......#..#..........",
+          ".......#..##.........",
+          "......##...##........",
           ".....................",
           ".....................",
           ".....................",
           ".....................",
-          ".....................",
-          ".....................",
-          ".....................",
-          ".....................",
-          ".....................",
-          ".....................",
-          "......##....######.##",
-          ".......#....#....###.",
-          ".......#....#........",
-          ".......##...#........",
-          "........#####........",
           ".....................",
           ".....................",
           ".....................",
           ".....................",
           ".....................",
           "....................."
-        ]
+        ],
+        "pathing": {
+          "points": 20,
+          "points_unrotated": 24
+        }
       },
       {
         "order": 5,
@@ -362,31 +378,35 @@
           "to": 2,
           "dir": "N"
         },
-        "rotation": 0,
+        "rotation": 180,
         "note": "Last board; Bane boosts Poison damage.",
         "allocated": [
-          ".....................",
-          ".....................",
-          ".....................",
-          ".....................",
-          ".....................",
-          ".....................",
+          "..........#..........",
+          "..........####.......",
+          ".............#.......",
+          ".............#.......",
+          ".............#.......",
+          ".............#.......",
+          "..........####.......",
+          "............#........",
+          "............#........",
+          "............#........",
+          "............#........",
           "..........###........",
-          "............#........",
-          "............#........",
-          "............#........",
-          "..........###........",
           "..........#..........",
           "..........#..........",
-          "..........#..........",
-          "..........#..........",
-          "..........###........",
-          "............#........",
-          "............#........",
-          "...........##........",
-          "..........##.........",
-          "..........#.........."
-        ]
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          "....................."
+        ],
+        "pathing": {
+          "points": 21,
+          "points_unrotated": 22
+        }
       }
     ],
     "glyph_priority": [
@@ -1870,9 +1890,9 @@
     "Fist of the Iron Rose and Asheara's Khanjar powers are described from how guides use them, not from their tooltips.",
     "Spellbound Steel's 3-piece is confirmed by the launch notes as 40% Maximum Life plus healing each second (the earlier PTR wording about potions is outdated).",
     "Skill modifier picks come from Odealo and d4guides; the exact point-by-point spend beyond ranks is in the planners.",
-    "Paragon routes are computed (shortest connection to each legendary node, glyph socket and the rare nodes in glyph range), not copied from a creator's planner. Board layouts are Blizzard game data via d4data.",
     "Glyph-to-board assignment follows the Season 15 layout (allthings.how); Season 16 sources agree on the five glyphs and the leveling order but not on which board each sits on.",
     "Runes remain in the game (3.3.0 changed Que and Lac costs); no runeword changes appear in the patch notes, but runeword availability in Season 16 was not confirmed.",
-    "Restored on 2026-12-01 as its own card after #34 replaced this file path with the AI-theorycraft guide; includes Syncrosys' launch re-check (#27) and the aspect fix from #33 (aspects drop on Legendaries, not from dungeons)."
+    "Restored on 2026-12-01 as its own card after #34 replaced this file path with the AI-theorycraft guide; includes Syncrosys' launch re-check (#27) and the aspect fix from #33 (aspects drop on Legendaries, not from dungeons).",
+    "Paragon routes are computed (shortest connection to each legendary node, glyph socket and the rare nodes in glyph range, with each board turned to the rotation that needs the fewest points), not copied from a creator's planner. Board layouts are Blizzard game data via d4data."
   ]
 }
