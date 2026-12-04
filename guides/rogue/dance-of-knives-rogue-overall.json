@@ -234,7 +234,11 @@
           ".....................",
           ".....................",
           "....................."
-        ]
+        ],
+        "pathing": {
+          "points": 21,
+          "points_unrotated": 21
+        }
       },
       {
         "order": 2,
@@ -250,14 +254,14 @@
         "note": "Your Core Skills deal ×60% increased damage. When Inner Sight's gauge becomes full, you gain +100% Dodge Chance for # seconds.",
         "allocated": [
           "..........#..........",
+          "..........####.......",
+          ".............#.......",
+          ".............#..##...",
+          ".............####....",
+          ".............#.......",
+          "............##.......",
+          "............#........",
           "..........###........",
-          "..........#.#........",
-          "..........#.#...##...",
-          "..........#.#####....",
-          "..........#..........",
-          "..........#..........",
-          "..........#..........",
-          "..........#..........",
           "..........#..........",
           ".........##..........",
           "........##...........",
@@ -270,7 +274,11 @@
           "..........#..........",
           "..........#..........",
           "..........#.........."
-        ]
+        ],
+        "pathing": {
+          "points": 39,
+          "points_unrotated": 39
+        }
       },
       {
         "order": 3,
@@ -306,7 +314,11 @@
           "..........#..........",
           "..........#..........",
           "..........#.........."
-        ]
+        ],
+        "pathing": {
+          "points": 31,
+          "points_unrotated": 31
+        }
       },
       {
         "order": 4,
@@ -318,13 +330,13 @@
           "to": 3,
           "dir": "N"
         },
-        "rotation": 0,
+        "rotation": 180,
         "note": "Enemies damaged by your Marksman, Cutthroat, Mobility, or Trap Skills take ×20% increased damage each while in combat.",
         "allocated": [
           "..........#..........",
-          "..........##.........",
-          "...........##........",
-          "............#........",
+          "..........#..........",
+          "..........#..........",
+          "..........###........",
           "............#........",
           "............#........",
           "........#####........",
@@ -337,12 +349,16 @@
           "...........#.........",
           "...........#.........",
           "...........#.........",
+          "...........#.........",
           "..........##.........",
           "..........#..........",
           "..........#..........",
-          "..........#..........",
           "..........#.........."
-        ]
+        ],
+        "pathing": {
+          "points": 34,
+          "points_unrotated": 36
+        }
       },
       {
         "order": 5,
@@ -354,7 +370,7 @@
           "to": 4,
           "dir": "N"
         },
-        "rotation": 0,
+        "rotation": 90,
         "note": "You gain ×25% Resistance to All Elements. You gain ×60% increased Poison, Shadow, and Cold damage.",
         "allocated": [
           ".....................",
@@ -362,23 +378,27 @@
           "...............#.....",
           "...............#.....",
           "...............#.....",
-          "...............####..",
-          "...............#.....",
-          "...............#.....",
-          "...............#.....",
-          "...............#.....",
-          "..............##.....",
-          "..............#......",
-          "..............#......",
-          "..............#......",
-          ".............##......",
-          "....##.......#.......",
-          "....#........#.......",
-          "....#.......##.......",
-          "....#####..##........",
-          "........####.........",
-          "..........#.........."
-        ]
+          "...............#####.",
+          "...............#...#.",
+          "...............#...#.",
+          "............####...#.",
+          "...........##......#.",
+          "...........#.......##",
+          "...........#.........",
+          ".........###.........",
+          ".........#...........",
+          ".......###...........",
+          ".....###.............",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          "....................."
+        ],
+        "pathing": {
+          "points": 33,
+          "points_unrotated": 37
+        }
       }
     ],
     "glyph_priority": [
@@ -1302,6 +1322,6 @@
     "The skill tree modifiers, seasonal powers and class mechanic choices beyond the main skill are not fully modelled; check them in game.",
     "Against the meta main skill optimised by the same engine, this build scores 0.70x to 0.74x across the four vectors. That is within the model's margin of error.",
     "Novelty: 67% of the main skill, aspects and uniques are not used by any meta guide for this class in the app.",
-    "Paragon routes are computed (shortest connection to each legendary node, glyph socket and the rare nodes in glyph range), not copied from a creator's planner. Board layouts are Blizzard game data via d4data."
+    "Paragon routes are computed (shortest connection to each legendary node, glyph socket and the rare nodes in glyph range, with each board turned to the rotation that needs the fewest points), not copied from a creator's planner. Board layouts are Blizzard game data via d4data."
   ]
 }

@@ -343,7 +343,11 @@
           ".....................",
           ".....................",
           "....................."
-        ]
+        ],
+        "pathing": {
+          "points": 21,
+          "points_unrotated": 21
+        }
       },
       {
         "order": 2,
@@ -359,14 +363,14 @@
         "note": "Your Core Skills deal ×60% increased damage. When Inner Sight's gauge becomes full, you gain +100% Dodge Chance for # seconds.",
         "allocated": [
           "..........#..........",
+          "..........####.......",
+          ".............#.......",
+          ".............#..##...",
+          ".............####....",
+          ".............#.......",
+          "............##.......",
+          "............#........",
           "..........###........",
-          "..........#.#........",
-          "..........#.#...##...",
-          "..........#.#####....",
-          "..........#..........",
-          "..........#..........",
-          "..........#..........",
-          "..........#..........",
           "..........#..........",
           ".........##..........",
           "........##...........",
@@ -379,7 +383,11 @@
           "..........#..........",
           "..........#..........",
           "..........#.........."
-        ]
+        ],
+        "pathing": {
+          "points": 39,
+          "points_unrotated": 39
+        }
       },
       {
         "order": 3,
@@ -415,7 +423,11 @@
           "..........#..........",
           "..........#..........",
           "..........#.........."
-        ]
+        ],
+        "pathing": {
+          "points": 31,
+          "points_unrotated": 31
+        }
       },
       {
         "order": 4,
@@ -427,13 +439,13 @@
           "to": 3,
           "dir": "N"
         },
-        "rotation": 0,
+        "rotation": 180,
         "note": "Enemies damaged by your Marksman, Cutthroat, Mobility, or Trap Skills take ×20% increased damage each while in combat.",
         "allocated": [
           "..........#..........",
-          "..........##.........",
-          "...........##........",
-          "............#........",
+          "..........#..........",
+          "..........#..........",
+          "..........###........",
           "............#........",
           "............#........",
           "........#####........",
@@ -446,12 +458,16 @@
           "...........#.........",
           "...........#.........",
           "...........#.........",
+          "...........#.........",
           "..........##.........",
           "..........#..........",
           "..........#..........",
-          "..........#..........",
           "..........#.........."
-        ]
+        ],
+        "pathing": {
+          "points": 34,
+          "points_unrotated": 36
+        }
       },
       {
         "order": 5,
@@ -463,7 +479,7 @@
           "to": 4,
           "dir": "N"
         },
-        "rotation": 0,
+        "rotation": 90,
         "note": "You gain ×25% Resistance to All Elements. You gain ×60% increased Poison, Shadow, and Cold damage.",
         "allocated": [
           ".....................",
@@ -471,23 +487,27 @@
           "...............#.....",
           "...............#.....",
           "...............#.....",
-          "...............####..",
-          "...............#.....",
-          "...............#.....",
-          "...............#.....",
-          "...............#.....",
-          "..............##.....",
-          "..............#......",
-          "..............#......",
-          "..............#......",
-          ".............##......",
-          "....##.......#.......",
-          "....#........#.......",
-          "....#.......##.......",
-          "....#####..##........",
-          "........####.........",
-          "..........#.........."
-        ]
+          "...............#####.",
+          "...............#...#.",
+          "...............#...#.",
+          "............####...#.",
+          "...........##......#.",
+          "...........#.......##",
+          "...........#.........",
+          ".........###.........",
+          ".........#...........",
+          ".......###...........",
+          ".....###.............",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          "....................."
+        ],
+        "pathing": {
+          "points": 33,
+          "points_unrotated": 37
+        }
       }
     ],
     "glyph_priority": [
@@ -1613,6 +1633,6 @@
     "Aspect slots follow the game's own per-aspect slot rules (Affix arAllowedItemLabels). Accelerating Aspect was swapped for Cheat's Aspect because no free slot could take another Offensive aspect.",
     "Stone of Jordan and Scoundrel's Leathers show '#' in their tooltips; their values are engine defaults. Fists of Fate is credited at its average roll, but its variance is large.",
     "No Maxroll or Mobalytics content was used to build this guide (AI theorycraft mode).",
-    "Paragon routes are computed (shortest connection to each legendary node, glyph socket and the rare nodes in glyph range), not copied from a creator's planner. Board layouts are Blizzard game data via d4data."
+    "Paragon routes are computed (shortest connection to each legendary node, glyph socket and the rare nodes in glyph range, with each board turned to the rotation that needs the fewest points), not copied from a creator's planner. Board layouts are Blizzard game data via d4data."
   ]
 }

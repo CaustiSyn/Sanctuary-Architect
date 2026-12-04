@@ -279,7 +279,11 @@
           ".....................",
           ".....................",
           "....................."
-        ]
+        ],
+        "pathing": {
+          "points": 21,
+          "points_unrotated": 21
+        }
       },
       {
         "order": 2,
@@ -291,13 +295,13 @@
           "to": 1,
           "dir": "N"
         },
-        "rotation": 0,
+        "rotation": 180,
         "note": "Deal ×60% increased damage to Vulnerable enemies.",
         "allocated": [
           "..........#..........",
-          "..........##.........",
-          "...........##........",
-          "............#........",
+          "..........#..........",
+          "..........#..........",
+          "..........###........",
           "............#........",
           "............#........",
           "........#####........",
@@ -310,12 +314,16 @@
           "...........#.........",
           "...........#.........",
           "...........#.........",
+          "...........#.........",
           "..........##.........",
           "..........#..........",
           "..........#..........",
-          "..........#..........",
           "..........#.........."
-        ]
+        ],
+        "pathing": {
+          "points": 34,
+          "points_unrotated": 36
+        }
       },
       {
         "order": 3,
@@ -327,31 +335,35 @@
           "to": 2,
           "dir": "N"
         },
-        "rotation": 0,
+        "rotation": 180,
         "note": "Increases your Enchantment Potency by #%. \n\nIf your equipped Enchantments are different elements, deal ×60% increased damage with their elements. If they are th",
         "allocated": [
           "..........#..........",
-          "..........##.........",
-          "...........#.........",
-          "...........#.........",
-          "...........#.........",
-          ".....#######.........",
+          "......#####..........",
+          "......#..............",
+          "......#..............",
+          "......#..............",
+          ".....###.............",
+          ".......##............",
+          "........##...........",
           ".........#...........",
           ".........#...........",
           ".........#...........",
-          ".........###.........",
-          "...........##........",
-          "............#........",
-          "............#........",
+          ".........##..........",
+          "..........###........",
           "............#........",
           "............#........",
           "............###......",
           "............#.##.....",
           "............#..###...",
+          "............#........",
           "..........###........",
-          "..........#..........",
           "..........#.........."
-        ]
+        ],
+        "pathing": {
+          "points": 40,
+          "points_unrotated": 42
+        }
       },
       {
         "order": 4,
@@ -376,18 +388,22 @@
           "............#........",
           "............#........",
           "............#........",
-          "..........###........",
-          "..........#..........",
-          "..........#..........",
-          "..........#..........",
-          "..........#..........",
+          "............#........",
+          "............#........",
+          "............#........",
+          "..........#.#........",
+          "..........#.#........",
           "..........###........",
           "............#........",
           "............#........",
           "...........##........",
           "..........##.........",
           "..........#.........."
-        ]
+        ],
+        "pathing": {
+          "points": 32,
+          "points_unrotated": 32
+        }
       },
       {
         "order": 5,
@@ -399,7 +415,7 @@
           "to": 4,
           "dir": "N"
         },
-        "rotation": 0,
+        "rotation": 90,
         "note": "Your Frost Skills deal ×60% increased damage. All Skills deal an extra ×15% increased damage if the enemy is Frozen or a Boss.",
         "allocated": [
           ".....................",
@@ -409,21 +425,25 @@
           ".....................",
           ".............#####...",
           "..........####...#...",
-          "...............###...",
-          "............####.....",
-          "...........##........",
-          "...........#.........",
-          "...........#.........",
+          ".................#...",
+          ".................#...",
+          ".................#...",
+          ".................####",
+          "...........#######...",
           "..........##.........",
-          "...........#.........",
-          "...........#.........",
-          "...........#.........",
-          "...........#.........",
-          "..........##.........",
-          "..........#..........",
-          "..........#..........",
-          "..........#.........."
-        ]
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          ".....................",
+          "....................."
+        ],
+        "pathing": {
+          "points": 25,
+          "points_unrotated": 31
+        }
       }
     ],
     "glyph_priority": [
@@ -1319,6 +1339,6 @@
     "The skill tree modifiers, seasonal powers and class mechanic choices beyond the main skill are not fully modelled; check them in game.",
     "Against the meta main skill optimised by the same engine, this build scores 2.28x to 8.18x across the four vectors. Large gaps usually mean the model over-credits stacked conditional multipliers or misses what the meta skill gets from mechanics it cannot see. Treat it as a lead to test, not a proven upgrade.",
     "Novelty: 91% of the main skill, aspects and uniques are not used by any meta guide for this class in the app.",
-    "Paragon routes are computed (shortest connection to each legendary node, glyph socket and the rare nodes in glyph range), not copied from a creator's planner. Board layouts are Blizzard game data via d4data."
+    "Paragon routes are computed (shortest connection to each legendary node, glyph socket and the rare nodes in glyph range, with each board turned to the rotation that needs the fewest points), not copied from a creator's planner. Board layouts are Blizzard game data via d4data."
   ]
 }
