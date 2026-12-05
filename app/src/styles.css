@@ -100,7 +100,10 @@ a.card{color:inherit;text-decoration:none}
 @media (max-width:760px){.vbar .hide-sm{display:none}}
 @media (max-width:520px){.vbar{padding:6px 8px}.vbar .hide-xs{display:none}.vbar .btn{padding:6px 8px;font-size:12px}.vbar .btn.icon{width:32px}}
 .vtitle{flex:1;min-width:0;font-family:var(--font-head);color:var(--gold-bright);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#frame{flex:1;width:100%;min-height:0;border:0;background:var(--bg);display:block}
+.vframes{flex:1;min-height:0;position:relative}
+.vframes iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg);display:block}
+/* background tabs stay alive (scroll, Paragon view) but out of sight; display:none would reset their scroll */
+.vframes iframe.bg{visibility:hidden;pointer-events:none}
 /* While a guide is open only the guide scrolls: stop the build list underneath showing a second scrollbar (Chromium) */
 html.viewing,html.viewing body{overflow:hidden;height:100%}
 
@@ -129,3 +132,40 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .creator b{font-family:var(--font-head);color:var(--gold-bright);letter-spacing:.04em}
 .creator a,.about a{color:var(--gold-bright)}
 @media (max-width:520px){.topbar{gap:6px;padding-left:10px;padding-right:10px}.topbar .brand{font-size:12px;letter-spacing:.05em;min-width:0;overflow:hidden;text-overflow:ellipsis}#seasonPill{display:none}.topbar .btn{padding:6px 8px;font-size:12px}.topbar .btn.icon{width:32px}}
+
+/* ---- desktop app tab strip ---- */
+.tabbar{position:fixed;top:0;left:0;right:0;height:36px;z-index:60;display:flex;align-items:flex-end;gap:2px;padding:0 6px;
+  background:var(--bg);border-bottom:1px solid var(--border-strong);user-select:none;-webkit-user-select:none}
+.tabbar[hidden]{display:none}
+html.tabs body{padding-top:36px}
+html.tabs .topbar{top:36px}
+html.tabs .viewer{top:36px}
+html.tabs #navBack,html.tabs #navFwd{display:none}
+.tnav,.tnew{flex:none;align-self:center;width:28px;height:26px;padding:0;border:0;background:none;color:var(--muted);cursor:pointer;font-size:12px;border-radius:3px}
+.tnew{font-size:20px;line-height:1}
+.tnav:hover:not(:disabled),.tnew:hover{background:var(--panel2);color:var(--gold-bright)}
+.tnav:disabled{opacity:.35;cursor:default}
+.tabs{display:flex;align-items:flex-end;gap:2px;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;flex:0 1 auto}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 1 210px;min-width:72px;height:30px;display:flex;align-items:center;gap:7px;padding:0 4px 0 10px;cursor:default;
+  background:var(--bg2);border:1px solid var(--border);border-bottom:0;border-radius:6px 6px 0 0;color:var(--muted);font-size:13px;position:relative}
+.tab:hover{color:var(--text);background:var(--panel)}
+.tab.on{background:var(--panel2);color:var(--gold-bright);border-color:var(--border-strong);height:32px;margin-bottom:-1px;border-bottom:1px solid var(--panel2)}
+.tab.on::before{content:"";position:absolute;left:8px;right:8px;top:0;height:2px;background:var(--accent)}
+.tab.drag{opacity:.55}
+.tab.new{animation:tabnew .7s ease-out}
+@keyframes tabnew{0%{background:color-mix(in srgb,var(--gold) 35%,var(--bg2))}100%{background:var(--bg2)}}
+.tab .tt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tdot{flex:none;width:8px;height:8px;transform:rotate(45deg);background:var(--c,var(--gold))}
+.thome{flex:none;font-size:13px;color:var(--gold)}
+.tx{flex:none;width:20px;height:20px;padding:0;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer;font-size:15px;line-height:1;opacity:.7}
+.tx:hover{background:var(--accent-soft);color:var(--accent);opacity:1}
+.tab:not(.on):not(:hover) .tx{visibility:hidden}
+/* right-click menu */
+.ctxmenu{position:fixed;z-index:100;min-width:210px;padding:4px;background:var(--panel);border:1px solid var(--border-strong);border-radius:4px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.ctxmenu[hidden]{display:none}
+.ctxmenu button{display:flex;width:100%;justify-content:space-between;gap:24px;padding:7px 12px;border:0;background:none;text-align:left;cursor:pointer;font-size:14px;border-radius:3px}
+.ctxmenu button:hover:not(:disabled),.ctxmenu button:focus-visible{background:var(--accent-soft);color:var(--gold-bright);outline:none}
+.ctxmenu button:disabled{opacity:.4;cursor:default}
+.ctxmenu kbd{font:inherit;font-size:12px;color:var(--muted)}
+.ctxmenu .sep{height:1px;margin:4px 6px;background:var(--border)}

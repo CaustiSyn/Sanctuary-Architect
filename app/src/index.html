@@ -7,12 +7,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=11">
+<link rel="stylesheet" href="styles.css?v=12">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0a0807">
 <link rel="icon" href="icon-192.png?v=4">
 </head>
 <body>
+<!-- Desktop app tab strip (shown only in the desktop app, or with ?tabs=1) -->
+<div id="tabbar" class="tabbar" role="tablist" aria-label="Open tabs" hidden>
+  <button class="tnav" id="tNavBack" type="button" title="Back (Alt+Left)" aria-label="Back">◀</button>
+  <button class="tnav" id="tNavFwd" type="button" title="Forward (Alt+Right)" aria-label="Forward">▶</button>
+  <div class="tabs" id="tabs"></div>
+  <button class="tnew" id="newTabBtn" type="button" title="New tab (Ctrl+T)" aria-label="New tab">+</button>
+</div>
+<div id="ctxmenu" class="ctxmenu" role="menu" hidden></div>
 <header class="topbar">
   <img class="d4logo" src="d4-logo.png" alt="Diablo IV" title="Diablo IV">
   <div class="brand">Sanctuary<span>Architect</span></div>
@@ -74,7 +82,7 @@
     <button class="btn" id="vthemeBtn" title="Light or dark theme">Theme</button>
     <a class="btn icon" id="openWeb" target="_blank" rel="noopener" title="Open on GitHub" aria-label="Open on GitHub">↗</a>
   </nav>
-  <iframe id="frame" title="Build guide" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
+  <div class="vframes" id="vframes"><iframe id="frame" title="Build guide" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe></div>
 </div>
 
 <dialog id="settings">
@@ -138,6 +146,6 @@
 </dialog>
 
 <!-- Bump ?v= with every app change so browsers never pair a new page with an old script. -->
-<script src="app.js?v=14"></script>
+<script src="app.js?v=15"></script>
 </body>
 </html>
