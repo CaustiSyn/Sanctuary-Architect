@@ -430,18 +430,26 @@ Every gear slot in every gear stage carries its own temper and Masterwork target
 shows them in a red "Temper & Masterwork" box on each item card and in the last column of the
 "Name + stats only" list, and each stage shows a Masterwork plan line.
 
-- `temper`: `"Manual: Affix"`, using the manual's in-game name and the affix you choose from it,
-  e.g. `"Cutthroat Finesse: Cutthroat Critical Strike Chance"`,
-  `"Agile Augments: Chance for Dance of Knives Projectiles to Cast Twice"`. One per item (an item holds one
-  tempered affix). Rares, Legendaries, Uniques and Mythics can all be tempered. Talismans, charms
-  and seals take none.
-- The manual must belong to the class (or be a generic one) and fit the slot. The slots come from
-  the game's manuals in `data/gamedata/tempering.json`: Weapon manuals (augments, Elemental Surge,
-  Worldly Destruction): weapons only. Offensive: weapons, gloves, amulet, rings. Defensive:
-  off-hand, helm, chest, pants, amulet. Utility: off-hand, helm, chest, gloves, pants, boots,
-  amulet. Mobility: boots, amulet. Resource: amulet, rings. A Rogue's or Barbarian's off-hand is a
-  weapon. List the manuals for a class with
-  `python -c "import sys; sys.path.insert(0,'skill/scripts'); import tempering, json; print(json.dumps(tempering.manuals('Rogue'), indent=1))"`.
+- `temper`: one per item (an item holds one tempered affix). Rares, Legendaries, Uniques and
+  Mythics can all be tempered. Talismans, charms and seals take none.
+- **Ground truth is `data/gamedata/tempering_ingame.json`**, transcribed by hand from in-game
+  screenshots of the tempering lists (Season 16). The game shows no manual names, so write the
+  line as the game names it: `"Cutthroat Damage"`, `"Critical Strike Damage"`,
+  `"Lucky Hit: Chance to Make Enemies Vulnerable"`. Two lists are verified:
+  - WEAPONS (complete, 15 lines, weapons only): Attack Speed, Critical Strike Chance, and Lucky Hit
+    chances to Daze / Freeze / Immobilize / Slow / Stun / Weaken / Make Enemies Vulnerable / Deal
+    Physical, Fire, Lightning, Cold, Poisoning or Shadow Damage.
+  - Offensive (weapons, gloves, amulet, rings; slot list assumed from the old Offensive category):
+    Damage, Critical Strike Damage, Vulnerable Damage, Damage Over Time, element damage, Damage to
+    Close / Distant / Crowd Controlled Enemies, Cutthroat / Marksman / Agility / Imbued / Trap /
+    Grenade / Shade Damage, Imbuement Potency, Damage per Combo Point Spent, and more.
+  There are **no per-skill tempers** ("Chance for <skill> Projectiles to Cast Twice", "<skill> to
+  Hit Twice", "<skill> Size"): they were derived from text templates and do not exist in game.
+- Slots with no screenshot yet (helm, chest, pants, boots, a caster's off-hand, and non-offensive
+  amulet/ring tempers) take a game-data `"Manual: Affix"` from `data/gamedata/tempering.json`
+  (`"Worldly Endurance: Maximum Life"`, `"Natural Motion: Movement Speed"`); the renderer accepts
+  those with a "not yet checked in game" warning, except template/derived lines and any
+  Weapon/Offensive manual line, which are errors. A Rogue's or Barbarian's off-hand is a weapon.
 - `masterwork`: the affix the Masterwork Capstone should land on. Masterworking raises Quality
   0-25, then the Capstone adds +50% to one random affix (regular, tempered or Greater) and can be
   rerolled without losing Quality, so name the affix to reroll it onto: one of the slot's `affixes`
@@ -451,9 +459,9 @@ shows them in a red "Temper & Masterwork" box on each item card and in the last 
 - `render_build.py` errors on a temper that is not the class's, does not fit the slot, or is
   missing, on two tempers on one item, and on a missing Masterwork target where it is required
   (`skill/scripts/tempering.py`). The theorycraft engine fills both from its temper picks and the
-  main skill (e.g. the main skill's extra-projectile / double-damage weapon temper).
-- The older `"Category: Affix"` form ("Defensive: Maximum Life") is still accepted and resolved
-  to the manual that has that affix.
+  main skill (the Offensive line for its tag or damage type, e.g. Dance of Knives -> Cutthroat Damage).
+- An in-game line written with an old manual prefix ("Worldly Finesse: Vulnerable Damage") resolves
+  with a warning to drop the prefix.
 
 ## Fallback affixes (5th and 6th stat per gear slot)
 

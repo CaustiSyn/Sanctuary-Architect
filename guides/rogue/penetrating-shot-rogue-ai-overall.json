@@ -960,7 +960,7 @@
         "greater_affixes": [
           "Critical Strike Chance"
         ],
-        "temper": "Marksman Finesse: Marksman Critical Strike Chance",
+        "temper": "Damage to Distant Enemies",
         "masterwork": "Critical Strike Chance"
       },
       {
@@ -1020,7 +1020,7 @@
         "greater_affixes": [
           "Ranks to Penetrating Shot"
         ],
-        "temper": "Worldly Finesse: Vulnerable Damage",
+        "temper": "Vulnerable Damage",
         "masterwork": "Ranks to Penetrating Shot",
         "socket": "Royal Skull",
         "fallback_affixes": [
@@ -1042,7 +1042,7 @@
         "greater_affixes": [
           "Critical Strike Damage"
         ],
-        "temper": "Worldly Finesse: Critical Strike Damage",
+        "temper": "Critical Strike Damage",
         "masterwork": "Critical Strike Damage",
         "socket": "Royal Ruby"
       },
@@ -1060,7 +1060,7 @@
         "greater_affixes": [
           "Critical Strike Chance"
         ],
-        "temper": "Worldly Finesse: Critical Strike Damage",
+        "temper": "Critical Strike Damage",
         "masterwork": "Critical Strike Chance",
         "socket": "Royal Ruby",
         "fallback_affixes": [
@@ -1082,7 +1082,7 @@
         "greater_affixes": [
           "Critical Strike Damage"
         ],
-        "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable",
+        "temper": "Lucky Hit: Chance to Make Enemies Vulnerable",
         "masterwork": "Critical Strike Damage",
         "socket": "Royal Emerald"
       },
@@ -1100,7 +1100,7 @@
         "greater_affixes": [
           "Vulnerable Damage"
         ],
-        "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable",
+        "temper": "Lucky Hit: Chance to Make Enemies Vulnerable",
         "masterwork": "Vulnerable Damage",
         "socket": "Royal Emerald"
       },
@@ -1118,7 +1118,7 @@
         "greater_affixes": [
           "Critical Strike Damage"
         ],
-        "temper": "Marksman Augments — Core: Chance for Penetrating Shot Projectiles to Cast Twice",
+        "temper": "Marksman Damage",
         "masterwork": "Critical Strike Damage",
         "socket": "Royal Emerald"
       }
@@ -1226,7 +1226,7 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": "Marksman Augments — Core: Chance for Penetrating Shot Projectiles to Cast Twice",
+            "temper": "Marksman Damage",
             "masterwork": "Vulnerable Damage",
             "socket": "Royal Emerald"
           },
@@ -1241,7 +1241,7 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": "Marksman Finesse: Marksman Critical Strike Chance",
+            "temper": "Damage to Distant Enemies",
             "masterwork": "Vulnerable Damage"
           },
           {
@@ -1255,7 +1255,7 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable",
+            "temper": "Lucky Hit: Chance to Make Enemies Vulnerable",
             "masterwork": "Vulnerable Damage",
             "socket": "Royal Emerald"
           },
@@ -1340,7 +1340,7 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": "Worldly Finesse: Vulnerable Damage",
+            "temper": "Vulnerable Damage",
             "masterwork": "Vulnerable Damage",
             "fallback_affixes": [
               "Attack Speed",
@@ -1359,7 +1359,7 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": "Worldly Finesse: Critical Strike Damage",
+            "temper": "Critical Strike Damage",
             "masterwork": "Vulnerable Damage",
             "fallback_affixes": [
               "Attack Speed",
@@ -1377,7 +1377,7 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": "Worldly Finesse: Critical Strike Damage",
+            "temper": "Critical Strike Damage",
             "masterwork": "Vulnerable Damage",
             "fallback_affixes": [
               "Attack Speed",
@@ -1395,7 +1395,7 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable",
+            "temper": "Lucky Hit: Chance to Make Enemies Vulnerable",
             "masterwork": "Vulnerable Damage",
             "fallback_affixes": [
               "All Damage Multiplier",
@@ -1424,7 +1424,7 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": "Marksman Augments — Core: Chance for Penetrating Shot Projectiles to Cast Twice",
+            "temper": "Marksman Damage",
             "masterwork": "Vulnerable Damage",
             "socket": "Royal Emerald"
           },
@@ -1439,7 +1439,7 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": "Marksman Finesse: Marksman Critical Strike Chance",
+            "temper": "Damage to Distant Enemies",
             "masterwork": "Vulnerable Damage"
           },
           {
@@ -1453,7 +1453,7 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable",
+            "temper": "Lucky Hit: Chance to Make Enemies Vulnerable",
             "masterwork": "Vulnerable Damage",
             "socket": "Royal Emerald"
           },
@@ -1468,7 +1468,7 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable",
+            "temper": "Lucky Hit: Chance to Make Enemies Vulnerable",
             "masterwork": "Vulnerable Damage",
             "socket": "Royal Emerald"
           },
@@ -1483,7 +1483,7 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": "Worldly Finesse: Critical Strike Damage",
+            "temper": "Critical Strike Damage",
             "masterwork": "Vulnerable Damage",
             "socket": "Royal Ruby / Skull"
           },
@@ -1573,7 +1573,7 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": "Worldly Finesse: Vulnerable Damage",
+            "temper": "Vulnerable Damage",
             "masterwork": "Vulnerable Damage",
             "fallback_affixes": [
               "Attack Speed",
@@ -1592,7 +1592,7 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": "Worldly Finesse: Critical Strike Damage",
+            "temper": "Critical Strike Damage",
             "masterwork": "Vulnerable Damage",
             "fallback_affixes": [
               "Attack Speed",
@@ -1669,8 +1669,8 @@
       },
       {
         "slot": "Gloves",
-        "manual": "Marksman Finesse",
-        "affix": "Marksman Critical Strike Chance"
+        "manual": "Offensive",
+        "affix": "Damage to Distant Enemies"
       },
       {
         "slot": "Boots",
@@ -1679,23 +1679,23 @@
       },
       {
         "slot": "Amulet",
-        "manual": "Worldly Finesse",
+        "manual": "Offensive",
         "affix": "Vulnerable Damage"
       },
       {
         "slot": "Ring 1 / Ring 2",
-        "manual": "Worldly Finesse",
+        "manual": "Offensive",
         "affix": "Critical Strike Damage"
       },
       {
         "slot": "Weapon 1 (melee) / Weapon 2 (melee)",
-        "manual": "Worldly Destruction",
+        "manual": "Weapons",
         "affix": "Lucky Hit: Chance to Make Enemies Vulnerable"
       },
       {
         "slot": "Ranged",
-        "manual": "Marksman Augments — Core",
-        "affix": "Chance for Penetrating Shot Projectiles to Cast Twice"
+        "manual": "Offensive",
+        "affix": "Marksman Damage"
       }
     ],
     "masterworking": "Masterwork each piece to Quality 25, then reroll its Capstone (+50% to one affix) until it lands on the target: Helm: Cooldown Reduction; Chest: Maximum Life; Gloves: Critical Strike Chance; Pants: Maximum Life; Boots: Movement Speed; Amulet: Ranks to Penetrating Shot; Ring 1: Critical Strike Damage; Ring 2: Critical Strike Chance; Weapon 1 (melee): Critical Strike Damage; Weapon 2 (melee): Vulnerable Damage; Ranged: Critical Strike Damage.",

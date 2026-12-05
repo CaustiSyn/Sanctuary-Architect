@@ -1,4 +1,13 @@
-"""Tempering and Masterworking per gear slot, checked against the game's temper manuals.
+"""Tempering and Masterworking per gear slot, checked against the in-game temper lists.
+
+Ground truth is data/gamedata/tempering_ingame.json, transcribed from Syl's in-game screenshots
+(Season 16): the WEAPONS list (complete, weapons only) and the Offensive list (weapons, gloves,
+amulet, rings; slots assumed). A temper in a slot those lists cover must be one of their lines,
+named as the game shows it ("Critical Strike Damage", "Lucky Hit: Chance to Make Enemies
+Vulnerable"), with no manual name. Slots with no screenshot yet (armour, boots, off-hand, the
+non-offensive amulet/ring/gloves tempers) still take a game-data "Manual: Affix" name from
+tempering.json, with a warning; per-skill tempers derived from text templates ("Chance for
+<skill> Projectiles to Cast Twice", "<skill> Size") are errors everywhere: they do not exist in game.
 
 Every gear slot in every gear stage says which temper to put on it and which affix the
 Masterwork Capstone should land on:
@@ -109,8 +118,70 @@ def _affix_match(want, affs):
     return None
 
 
+@lru_cache(maxsize=1)
+def ingame():
+    p = GAMEDATA / "tempering_ingame.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {"lists": []}
+
+
+def ingame_slots():
+    """Slot types the screenshot-verified lists cover."""
+    return {t for lst in ingame()["lists"] for t in lst["slots"]}
+
+
+def _ingame_entries(name):
+    """[(list, affix)] whose in-game name (or alias) is exactly `name`."""
+    w = _norm(re.sub(r"\(.*?\)", "", name))
+    out = []
+    for lst in ingame()["lists"]:
+        for a in lst["affixes"]:
+            if w in {_norm(a["name"])} | {_norm(x) for x in a.get("aliases", [])}:
+                out.append((lst, a))
+    return out
+
+
+def _ingame_resolve(cls, slot, text):
+    text = re.sub(r"\{[a-z]:([^{}]+)\}", r"\1", str(text)).strip()
+    st = slot_type(slot, cls)
+    hits, prefixed = _ingame_entries(text), False
+    if not hits:  # "Worldly Finesse: Vulnerable Damage" / "Offensive: Damage": the affix is still an in-game line
+        parts = re.split(r"\s*[:\u2014\u2013]\s+|:", text)
+        for i in range(1, len(parts)):
+            hits = _ingame_entries(": ".join(parts[i:]))
+            if hits:
+                prefixed = True
+                break
+    if not hits:
+        return None
+    fit = [h for h in hits if st in h[0]["slots"]]
+    lst, a = (fit or hits)[0]
+    return {"manual": "", "category": lst["label"], "affix": a["name"], "family": "", "range": a.get("range", ""),
+            "slots": sorted({t for h in hits for t in h[0]["slots"]}), "legacy": False, "fits": bool(fit),
+            "source": "ingame", "verified": True, "prefixed": prefixed, "class_hint": a.get("class_hint"),
+            "slots_assumed": all(h[0].get("slots_assumed") for h in (fit or hits))}
+
+
+def _suspect(m, a):
+    """A game-data temper the screenshots rule out: a per-skill line built from a text template or an
+    affix id, any weapon-only manual (the in-game WEAPONS list is complete), or an Offensive manual
+    line (the Offensive list is known)."""
+    return (a.get("source") in ("template", "derived") or m["slots"] == ["Weapon"]
+            or m["category"] in ("Weapon", "Offensive"))
+
+
 def resolve(cls, slot, text):
-    """Guide temper text -> {manual, category, affix, slots, legacy} or {'error': ...}."""
+    """Guide temper text -> {manual, category, affix, slots, legacy, fits, verified, ...} or {'error': ...}.
+    In-game (screenshot-verified) lines win; otherwise the game-data manuals, marked verified=False."""
+    r = _ingame_resolve(cls, slot, text)
+    if r:
+        return r
+    r = _gamedata_resolve(cls, slot, text)
+    if "error" not in r:
+        r["verified"] = False
+    return r
+
+
+def _gamedata_resolve(cls, slot, text):
     head, want = _split(text, cls)
     st = slot_type(slot, cls)
     ms = manuals(cls)
@@ -133,12 +204,43 @@ def resolve(cls, slot, text):
         if a:
             return {"manual": m["manual"], "category": m["category"], "affix": a["text"], "family": a["family"],
                     "slots": m["slots"], "legacy": m.get("legacy", False), "fits": st in m["slots"],
-                    "source": a.get("source", "game")}
+                    "source": a.get("source", "game"),
+                    "suspect": _suspect(m, a)}
     return {"error": f"'{text}' is not a {cls} temper (no manual has that affix)"}
 
 
 def canonical(r):
-    return f"{r['manual']}: {r['affix']}"
+    return r["affix"] if r.get("verified") or not r.get("manual") else f"{r['manual']}: {r['affix']}"
+
+
+def verdict(cls, slot, text):
+    """(errors, warnings, resolved-or-None) for one temper on one slot."""
+    st = slot_type(slot, cls)
+    r = resolve(cls, slot, text)
+    if "error" in r:
+        if st in ingame_slots():
+            return [f"'{text}' is not on the in-game temper lists for {st} (see data/gamedata/tempering_ingame.json)"], [], None
+        return [r["error"]], [], None
+    if r.get("verified"):
+        e, w = [], []
+        if not r["fits"]:
+            e.append(f"'{r['affix']}' ({r['category']}) cannot be applied to {st}; it fits {', '.join(r['slots'])}")
+        if r["prefixed"]:
+            w.append(f"'{text}': the game shows no manual names; write the in-game line '{r['affix']}'")
+        if r.get("class_hint") and cls and r["class_hint"] != cls:
+            w.append(f"'{r['affix']}' only helps a {r['class_hint']}")
+        return e, w, r
+    if r["suspect"] or st in {"Weapon"}:
+        why = (" (per-skill tempers such as 'Chance for <skill> Projectiles to Cast Twice' do not exist in game)"
+               if r.get("source") in ("template", "derived") or r["slots"] == ["Weapon"] else "")
+        return [f"'{r['affix']}' ({r['manual']}) is not on the in-game WEAPONS or Offensive temper lists "
+                f"(data/gamedata/tempering_ingame.json){why}"], [], None
+    e, w = [], []
+    if not r["fits"]:
+        e.append(f"{r['manual']} ({r['category']}) cannot be applied to {st}; it fits {', '.join(r['slots'])}")
+    elif r["legacy"]:
+        w.append(f"{r['manual']} is a legacy manual; pick a current one")
+    return e, w, r
 
 
 def _mw_ok(s, r):
@@ -157,6 +259,7 @@ def problems(d, stages):
     if not manuals(cls):
         return errors, [f"tempering: no temper data for {cls}; run tools/gamedata_from_d4data.py --tempering-only"]
     kind = "leveling" if re.match(r"level", (d.get("meta") or {}).get("purpose", ""), re.I) else "endgame"
+    unverified = {}
     for st in stages:
         key = st.get("key")
         for s in st.get("slots") or []:
@@ -173,22 +276,18 @@ def problems(d, stages):
                 errors.append(f"{where}: {len(temps)} tempers, but an item holds one tempered affix")
             r = None
             for t in temps[:1]:
-                r = resolve(cls, s.get("slot"), t)
-                if "error" in r:
-                    errors.append(f"{where}: {r['error']}")
-                    r = None
-                elif not r["fits"]:
-                    errors.append(f"{where}: {r['manual']} ({r['category']}) cannot be applied to {st_type}; "
-                                  f"it fits {', '.join(r['slots'])}")
-                elif r["legacy"]:
-                    warnings.append(f"{where}: {r['manual']} is a legacy manual; pick a current one")
-                elif r["source"] == "derived":
-                    warnings.append(f"{where}: '{r['affix']}' is named from the game's internal affix id, not an "
-                                    f"in-game line; check the wording in game")
+                e, w, r = verdict(cls, s.get("slot"), t)
+                errors += [f"{where}: {x}" for x in e]
+                warnings += [f"{where}: {x}" for x in w]
+                if r is not None and not r.get("verified") and not e:
+                    unverified.setdefault(f"{r['manual']}: {r['affix']}", []).append(st_type)
             if (kind, key) in MASTERWORK_REQUIRED and not s.get("masterwork"):
                 errors.append(f"{where}: no masterwork target (the affix the Capstone should land on)")
             if not _mw_ok(s, r):
                 warnings.append(f"{where}: masterwork '{s.get('masterwork')}' is not one of the slot's affixes or its temper")
+    if unverified:
+        warnings.append("tempering: not yet checked in game (no screenshot of these slots' lists): " + "; ".join(
+            f"{k} ({', '.join(sorted(set(v)))})" for k, v in unverified.items()))
     return errors, warnings
 
 
@@ -203,8 +302,10 @@ def annotate(d, stages):
             temps = temper_list(s)
             if temps and slot_type(s.get("slot"), cls):
                 r = resolve(cls, s.get("slot"), temps[0])
-                s["_temper"] = ({"manual": r["manual"], "category": r["category"], "affix": r["affix"]}
-                                if "error" not in r else {"manual": "", "category": "", "affix": str(temps[0])})
+                s["_temper"] = ({"manual": r["manual"], "category": r["category"], "affix": r["affix"],
+                                 "range": r.get("range", ""), "verified": bool(r.get("verified"))}
+                                if "error" not in r else {"manual": "", "category": "", "affix": str(temps[0]),
+                                                          "verified": False})
             out.append(s)
         st["slots"] = out
     return stages
@@ -216,18 +317,16 @@ def pick(cls, slot, wants):
     if not st:
         return None
     for w in wants:
-        r = resolve(cls, slot, w)
-        if "error" not in r and r["fits"] and not r["legacy"]:
+        e, warn, r = verdict(cls, slot, w)
+        if r is not None and not e and not r["legacy"] and not any("only helps" in x for x in warn):
             return canonical(r)
     return None
 
 
 LIFE = "Worldly Endurance: Maximum Life"
 MOVE = "Natural Motion: Movement Speed"
-OFFENSE_FALLBACK = ["Worldly Finesse: Vulnerable Damage", "Worldly Finesse: Critical Strike Damage",
-                    "Natural Finesse: Damage"]
-WEAPON_FALLBACK = ["Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable",
-                   "Worldly Destruction: Critical Strike Chance"]
+OFFENSE_FALLBACK = ["Vulnerable Damage", "Critical Strike Damage", "Damage"]
+WEAPON_FALLBACK = ["Lucky Hit: Chance to Make Enemies Vulnerable", "Critical Strike Chance"]
 _DEF_ONLY = re.compile(r"life|armor|resist|dexterity|strength|intelligence|willpower|movement|cooldown|ranks", re.I)
 
 
@@ -255,38 +354,44 @@ def masterwork_target(s, cls, temper_affix=None):
 
 
 def engine_wants(cls, families):
-    """Engine temper picks (affix families from data/gamedata/<class>.json `tempers`) -> 'Manual: Affix'."""
+    """Engine temper picks (affix families from data/gamedata/<class>.json `tempers`) -> temper names:
+    the in-game line when the screenshots have it, else 'Manual: Affix' for slots not yet verified.
+    Per-skill and other ruled-out lines are dropped."""
     fam = {}
     for m in manuals(cls):
         if m.get("legacy"):
             continue
-        for a in m["affixes"]:
-            fam.setdefault(a["family"], f"{m['manual']}: {a['text']}")
-    return [fam[f] for f in families if f in fam]
+        for x in m["affixes"]:
+            if x["family"] in fam:
+                continue
+            if _ingame_entries(x["text"]):
+                fam[x["family"]] = _ingame_entries(x["text"])[0][1]["name"]
+            elif not _suspect(m, x):
+                fam[x["family"]] = f"{m['manual']}: {x['text']}"
+    return list(dict.fromkeys(fam[f] for f in families if f in fam))
+
+
+ELEMENTS = ["Physical", "Fire", "Lightning", "Cold", "Poison", "Shadow", "Holy"]
 
 
 def skill_wants(cls, main_name, tags=()):
-    """Tempers that name the build's main skill or its tags: (weapon wishes, offensive wishes).
-    e.g. Dance of Knives -> 'Agile Augments: Chance for Dance of Knives Projectiles to Cast Twice';
-    Cutthroat -> 'Cutthroat Finesse: Cutthroat Critical Strike Chance'."""
-    weapon, offense = [], []
+    """In-game Offensive lines that fit the build's main skill: its tags ("Agility" -> Agility Damage,
+    "Cutthroat", "Marksman", "Imbued", "Trap", "Grenade", "Shade") and its damage type ("Fire" ->
+    Fire Damage). Returns (weapon wishes, offensive wishes); the game has no per-skill tempers, so
+    both come from the Offensive list (which weapons take too)."""
     if not main_name:
-        return weapon, offense
-    mn = _norm(main_name)
-    tg = [_norm(t) for t in tags if t]
-    for m in manuals(cls):
-        if m.get("legacy"):
-            continue
-        for a in m["affixes"]:
-            n = _norm(a["text"])
-            full = f"{m['manual']}: {a['text']}"
-            if m["category"] == "Weapon" and mn in n:
-                # extra hits / projectiles / double damage on the main skill first
-                weapon.insert(0 if re.search(r"twice|double|projectile", n) else len(weapon), full)
-            elif m["category"] == "Offensive" and any(n.startswith(t) for t in tg + [mn]):
-                order = 0 if "criticalstrikechance" in n else 1 if "damage" in n else 2
-                offense.append((order, full))
-    return weapon, [f for _, f in sorted(offense, key=lambda x: x[0])]
+        return [], []
+    names = {_norm(a["name"]): a for lst in ingame()["lists"] if lst["key"] == "offensive" for a in lst["affixes"]}
+    tag_lines, elem_lines = [], []
+    for t in [x for x in tags if x]:
+        t = "Imbued" if re.match(r"imbue", t, re.I) else t
+        a = names.get(_norm(f"{t} Damage"))
+        if a and t.title() in ELEMENTS:
+            elem_lines.append(a["name"])
+        elif a and a.get("class_hint") in (None, cls):
+            tag_lines.append(a["name"])
+    out = list(dict.fromkeys(tag_lines + elem_lines))  # skill-tag lines first, in tag order
+    return out, out
 
 
 def slot_wants(cls, slot, offensive=(), main=None):
@@ -294,7 +399,8 @@ def slot_wants(cls, slot, offensive=(), main=None):
     `main` is the engine's main-skill dict ({name, tags, category}) or None."""
     st = slot_type(slot, cls)
     weapon_main, offense_main = skill_wants(cls, (main or {}).get("name"),
-                                            list((main or {}).get("tags") or []) + [(main or {}).get("category") or ""])
+                                            list((main or {}).get("tags") or []) + [(main or {}).get("category") or "",
+                                                                                  (main or {}).get("damage_type") or ""])
     if st in ("Helm", "Chest", "Pants"):
         return [LIFE]
     if st == "Boots":
@@ -330,13 +436,13 @@ def fill_slot(s, cls, wants, masterwork=True):
 
 
 def stats_rows(slots, cls):
-    """stats.tempering rows (one per manual + affix, slots merged) from filled slots."""
+    """stats.tempering rows (one per manual or in-game list + affix, slots merged) from filled slots."""
     rows = {}
     for s in slots:
         r = resolve(cls, s.get("slot"), temper_list(s)[0]) if temper_list(s) else None
         if not r or "error" in r:
             continue
-        rows.setdefault((r["manual"], r["affix"]), []).append(s["slot"])
+        rows.setdefault((r["manual"] or r["category"], r["affix"]), []).append(s["slot"])
     return [{"slot": " / ".join(dict.fromkeys(v)), "manual": m, "affix": a} for (m, a), v in rows.items()]
 
 

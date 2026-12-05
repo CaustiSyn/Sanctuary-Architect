@@ -658,7 +658,7 @@
           "Attack Speed",
           "Critical Strike Damage"
         ],
-        "temper": "Worldly Finesse: Vulnerable Damage",
+        "temper": "Vulnerable Damage",
         "masterwork": "Vulnerable Damage"
       },
       {
@@ -672,7 +672,7 @@
           "Attack Speed",
           "Critical Strike Damage"
         ],
-        "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable",
+        "temper": "Lucky Hit: Chance to Make Enemies Vulnerable",
         "masterwork": "Vulnerable Damage"
       },
       {
@@ -700,7 +700,7 @@
           "Attack Speed",
           "Critical Strike Damage"
         ],
-        "temper": "Worldly Finesse: Critical Strike Damage",
+        "temper": "Critical Strike Damage",
         "masterwork": "Vulnerable Damage"
       },
       {
@@ -714,7 +714,7 @@
           "Attack Speed",
           "Critical Strike Damage"
         ],
-        "temper": "Berserking Finesse: Damage While Berserking",
+        "temper": "Physical Damage",
         "masterwork": "Vulnerable Damage"
       },
       {
@@ -782,7 +782,7 @@
           "Attack Speed",
           "Critical Strike Damage"
         ],
-        "temper": "Core Augments — Barbarian: Chance for Whirlwind to Deal Double Damage",
+        "temper": "Damage to Close Enemies",
         "masterwork": "Vulnerable Damage",
         "fallback_affixes": [
           "All Damage Multiplier",
@@ -800,7 +800,7 @@
           "Attack Speed",
           "Critical Strike Damage"
         ],
-        "temper": "Core Augments — Barbarian: Chance for Whirlwind to Deal Double Damage",
+        "temper": "Damage to Close Enemies",
         "masterwork": "Vulnerable Damage",
         "fallback_affixes": [
           "All Damage Multiplier",
@@ -897,7 +897,7 @@
               "Attack Speed",
               "Critical Strike Damage"
             ],
-            "temper": "Worldly Finesse: Vulnerable Damage",
+            "temper": "Vulnerable Damage",
             "masterwork": "Vulnerable Damage"
           },
           {
@@ -976,7 +976,7 @@
               "Attack Speed",
               "Critical Strike Damage"
             ],
-            "temper": "Berserking Finesse: Damage While Berserking",
+            "temper": "Physical Damage",
             "masterwork": "Vulnerable Damage",
             "fallback_affixes": [
               "All Damage Multiplier",
@@ -994,7 +994,7 @@
               "Attack Speed",
               "Critical Strike Damage"
             ],
-            "temper": "Worldly Finesse: Critical Strike Damage",
+            "temper": "Critical Strike Damage",
             "masterwork": "Vulnerable Damage",
             "fallback_affixes": [
               "All Damage Multiplier",
@@ -1011,7 +1011,7 @@
               "Attack Speed",
               "Critical Strike Damage"
             ],
-            "temper": "Worldly Finesse: Critical Strike Damage",
+            "temper": "Critical Strike Damage",
             "masterwork": "Vulnerable Damage",
             "fallback_affixes": [
               "All Damage Multiplier",
@@ -1028,7 +1028,7 @@
               "Attack Speed",
               "Critical Strike Damage"
             ],
-            "temper": "Core Augments — Barbarian: Chance for Whirlwind to Deal Double Damage",
+            "temper": "Damage to Close Enemies",
             "masterwork": "Vulnerable Damage",
             "fallback_affixes": [
               "All Damage Multiplier",
@@ -1045,7 +1045,7 @@
               "Attack Speed",
               "Critical Strike Damage"
             ],
-            "temper": "Core Augments — Barbarian: Chance for Whirlwind to Deal Double Damage",
+            "temper": "Damage to Close Enemies",
             "masterwork": "Vulnerable Damage",
             "fallback_affixes": [
               "All Damage Multiplier",
@@ -1062,7 +1062,7 @@
               "Attack Speed",
               "Critical Strike Damage"
             ],
-            "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable",
+            "temper": "Lucky Hit: Chance to Make Enemies Vulnerable",
             "masterwork": "Vulnerable Damage",
             "fallback_affixes": [
               "All Damage Multiplier",
@@ -1079,7 +1079,7 @@
               "Attack Speed",
               "Critical Strike Damage"
             ],
-            "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable",
+            "temper": "Lucky Hit: Chance to Make Enemies Vulnerable",
             "masterwork": "Vulnerable Damage",
             "fallback_affixes": [
               "All Damage Multiplier",
@@ -1107,7 +1107,7 @@
               "Attack Speed",
               "Critical Strike Damage"
             ],
-            "temper": "Worldly Finesse: Vulnerable Damage",
+            "temper": "Vulnerable Damage",
             "masterwork": "Vulnerable Damage"
           },
           {
@@ -1135,7 +1135,7 @@
               "Attack Speed",
               "Critical Strike Damage"
             ],
-            "temper": "Worldly Finesse: Critical Strike Damage",
+            "temper": "Critical Strike Damage",
             "masterwork": "Vulnerable Damage"
           },
           {
@@ -1149,7 +1149,7 @@
               "Attack Speed",
               "Critical Strike Damage"
             ],
-            "temper": "Worldly Finesse: Critical Strike Damage",
+            "temper": "Critical Strike Damage",
             "masterwork": "Vulnerable Damage"
           },
           {
@@ -1163,7 +1163,7 @@
               "Attack Speed",
               "Critical Strike Damage"
             ],
-            "temper": "Berserking Finesse: Damage While Berserking",
+            "temper": "Physical Damage",
             "masterwork": "Vulnerable Damage"
           },
           {
@@ -1231,7 +1231,7 @@
               "Attack Speed",
               "Critical Strike Damage"
             ],
-            "temper": "Core Augments — Barbarian: Chance for Whirlwind to Deal Double Damage",
+            "temper": "Damage to Close Enemies",
             "masterwork": "Vulnerable Damage",
             "fallback_affixes": [
               "All Damage Multiplier",
@@ -1249,7 +1249,7 @@
               "Attack Speed",
               "Critical Strike Damage"
             ],
-            "temper": "Core Augments — Barbarian: Chance for Whirlwind to Deal Double Damage",
+            "temper": "Damage to Close Enemies",
             "masterwork": "Vulnerable Damage",
             "fallback_affixes": [
               "All Damage Multiplier",
@@ -1267,7 +1267,7 @@
               "Attack Speed",
               "Critical Strike Damage"
             ],
-            "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable",
+            "temper": "Lucky Hit: Chance to Make Enemies Vulnerable",
             "masterwork": "Vulnerable Damage",
             "fallback_affixes": [
               "All Damage Multiplier",
@@ -1285,7 +1285,7 @@
               "Attack Speed",
               "Critical Strike Damage"
             ],
-            "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable",
+            "temper": "Lucky Hit: Chance to Make Enemies Vulnerable",
             "masterwork": "Vulnerable Damage",
             "fallback_affixes": [
               "All Damage Multiplier",
@@ -1356,12 +1356,12 @@
     "tempering": [
       {
         "slot": "Gloves",
-        "manual": "Worldly Finesse",
+        "manual": "Offensive",
         "affix": "Vulnerable Damage"
       },
       {
         "slot": "Weapon (2H)",
-        "manual": "Worldly Destruction",
+        "manual": "Weapons",
         "affix": "Lucky Hit: Chance to Make Enemies Vulnerable"
       },
       {
@@ -1371,13 +1371,13 @@
       },
       {
         "slot": "Ring",
-        "manual": "Worldly Finesse",
+        "manual": "Offensive",
         "affix": "Critical Strike Damage"
       },
       {
         "slot": "Amulet",
-        "manual": "Berserking Finesse",
-        "affix": "Damage While Berserking"
+        "manual": "Offensive",
+        "affix": "Physical Damage"
       },
       {
         "slot": "Boots",
@@ -1386,8 +1386,8 @@
       },
       {
         "slot": "Weapon",
-        "manual": "Core Augments — Barbarian",
-        "affix": "Chance for Whirlwind to Deal Double Damage"
+        "manual": "Offensive",
+        "affix": "Damage to Close Enemies"
       }
     ],
     "masterworking": "Masterwork each piece to Quality 25, then reroll its Capstone (+50% to one affix) until it lands on the target: Gloves: Vulnerable Damage; Weapon (2H): Vulnerable Damage; Helm: Maximum Life; Ring: Vulnerable Damage; Amulet: Vulnerable Damage; Chest: Maximum Life; Pants: Maximum Life; Boots: Movement Speed; Weapon: Vulnerable Damage; Weapon: Vulnerable Damage."

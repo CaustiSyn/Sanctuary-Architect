@@ -449,7 +449,7 @@
         "greater_affixes": [
           "Critical Strike Chance"
         ],
-        "temper": "Worldly Finesse: Critical Strike Damage",
+        "temper": "Critical Strike Damage",
         "masterwork": "Attack Speed",
         "socket": "",
         "fallback_affixes": [
@@ -506,7 +506,7 @@
         "greater_affixes": [
           "Ranks of Core Skill"
         ],
-        "temper": "Worldly Stability: Cooldown Reduction",
+        "temper": "Damage",
         "masterwork": "Ranks of Core Skill",
         "socket": "",
         "fallback_affixes": [
@@ -527,7 +527,7 @@
         "greater_affixes": [
           "Critical Strike Damage"
         ],
-        "temper": "Worldly Finesse: Vulnerable Damage",
+        "temper": "Vulnerable Damage",
         "masterwork": "Critical Strike Damage",
         "socket": "Example Gem"
       },
@@ -542,7 +542,7 @@
           "Maximum Life"
         ],
         "greater_affixes": [],
-        "temper": "Worldly Finesse: Vulnerable Damage",
+        "temper": "Vulnerable Damage",
         "masterwork": "Critical Strike Chance",
         "socket": "Example Gem",
         "fallback_affixes": [
@@ -563,7 +563,7 @@
         "greater_affixes": [
           "Core Skill Damage"
         ],
-        "temper": "Worldly Destruction: Critical Strike Chance",
+        "temper": "Critical Strike Chance",
         "masterwork": "Core Skill Damage",
         "socket": "Example Gem",
         "fallback_affixes": [
@@ -623,7 +623,7 @@
               "Critical Strike Chance",
               "Ranks of Core Skill"
             ],
-            "temper": "Worldly Finesse: Critical Strike Damage",
+            "temper": "Critical Strike Damage",
             "masterwork": "Attack Speed",
             "fallback_affixes": [
               "All Damage Multiplier",
@@ -677,7 +677,7 @@
             "greater_affixes": [
               "Ranks of Core Skill"
             ],
-            "temper": "Worldly Stability: Cooldown Reduction",
+            "temper": "Damage",
             "masterwork": "Ranks of Core Skill",
             "socket": "",
             "fallback_affixes": [
@@ -695,7 +695,7 @@
               "Critical Strike Damage",
               "Maximum Life"
             ],
-            "temper": "Worldly Finesse: Vulnerable Damage",
+            "temper": "Vulnerable Damage",
             "masterwork": "Critical Strike Chance",
             "fallback_affixes": [
               "All Damage Multiplier",
@@ -712,7 +712,7 @@
               "Resource Generation",
               "Maximum Life"
             ],
-            "temper": "Worldly Finesse: Vulnerable Damage",
+            "temper": "Vulnerable Damage",
             "masterwork": "Critical Strike Chance",
             "fallback_affixes": [
               "All Damage Multiplier",
@@ -729,7 +729,7 @@
               "Vulnerable Damage",
               "Critical Strike Damage"
             ],
-            "temper": "Worldly Destruction: Critical Strike Chance",
+            "temper": "Critical Strike Chance",
             "masterwork": "Core Skill Damage",
             "fallback_affixes": [
               "All Damage Multiplier",
@@ -796,7 +796,7 @@
             "greater_affixes": [
               "Critical Strike Chance"
             ],
-            "temper": "Worldly Finesse: Critical Strike Damage",
+            "temper": "Critical Strike Damage",
             "masterwork": "Attack Speed",
             "socket": "",
             "fallback_affixes": [
@@ -857,7 +857,7 @@
             "greater_affixes": [
               "Ranks of Core Skill"
             ],
-            "temper": "Worldly Stability: Cooldown Reduction",
+            "temper": "Damage",
             "masterwork": "Ranks of Core Skill",
             "socket": "",
             "fallback_affixes": [
@@ -878,7 +878,7 @@
             "greater_affixes": [
               "Critical Strike Damage"
             ],
-            "temper": "Worldly Finesse: Vulnerable Damage",
+            "temper": "Vulnerable Damage",
             "masterwork": "Critical Strike Damage",
             "socket": "Example Gem"
           },
@@ -893,7 +893,7 @@
               "Maximum Life"
             ],
             "greater_affixes": [],
-            "temper": "Worldly Finesse: Vulnerable Damage",
+            "temper": "Vulnerable Damage",
             "masterwork": "Critical Strike Chance",
             "socket": "Example Gem",
             "fallback_affixes": [
@@ -914,7 +914,7 @@
             "greater_affixes": [
               "Core Skill Damage"
             ],
-            "temper": "Worldly Destruction: Critical Strike Chance",
+            "temper": "Critical Strike Chance",
             "masterwork": "Core Skill Damage",
             "socket": "Example Gem",
             "fallback_affixes": [
@@ -965,7 +965,7 @@
       },
       {
         "slot": "Gloves",
-        "manual": "Worldly Finesse",
+        "manual": "Offensive",
         "affix": "Critical Strike Damage"
       },
       {
@@ -975,17 +975,17 @@
       },
       {
         "slot": "Amulet",
-        "manual": "Worldly Stability",
-        "affix": "Cooldown Reduction"
+        "manual": "Offensive",
+        "affix": "Damage"
       },
       {
         "slot": "Ring 1 / Ring 2",
-        "manual": "Worldly Finesse",
+        "manual": "Offensive",
         "affix": "Vulnerable Damage"
       },
       {
         "slot": "Weapon",
-        "manual": "Worldly Destruction",
+        "manual": "Weapons",
         "affix": "Critical Strike Chance"
       }
     ],

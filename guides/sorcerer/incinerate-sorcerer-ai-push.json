@@ -774,7 +774,7 @@
           "Damage Reduction",
           "Critical Strike Damage"
         ],
-        "temper": "Pyromancy Augments — Fiery: Chance for Incinerate to Deal Double Damage",
+        "temper": "Fire Damage",
         "masterwork": "Vulnerable Damage"
       },
       {
@@ -802,7 +802,7 @@
           "Damage Reduction",
           "Critical Strike Damage"
         ],
-        "temper": "Worldly Finesse: Vulnerable Damage",
+        "temper": "Vulnerable Damage",
         "masterwork": "Vulnerable Damage"
       },
       {
@@ -870,7 +870,7 @@
           "Damage Reduction",
           "Critical Strike Damage"
         ],
-        "temper": "Elemental Finesse: Pyromancy Damage",
+        "temper": "Fire Damage",
         "masterwork": "Vulnerable Damage",
         "fallback_affixes": [
           "Attack Speed",
@@ -888,7 +888,7 @@
           "Damage Reduction",
           "Critical Strike Damage"
         ],
-        "temper": "Worldly Finesse: Critical Strike Damage",
+        "temper": "Critical Strike Damage",
         "masterwork": "Vulnerable Damage",
         "fallback_affixes": [
           "Attack Speed",
@@ -906,7 +906,7 @@
           "Damage Reduction",
           "Critical Strike Damage"
         ],
-        "temper": "Worldly Finesse: Critical Strike Damage",
+        "temper": "Critical Strike Damage",
         "masterwork": "Vulnerable Damage",
         "fallback_affixes": [
           "Attack Speed",
@@ -924,7 +924,7 @@
           "Damage Reduction",
           "Critical Strike Damage"
         ],
-        "temper": "Sorcerer Innovation - Fiery: Incinerate Size",
+        "temper": "Worldly Fortune: Lucky Hit Chance",
         "masterwork": "Maximum Life",
         "fallback_affixes": [
           "Cooldown Reduction",
@@ -1009,7 +1009,7 @@
               "Damage Reduction",
               "Critical Strike Damage"
             ],
-            "temper": "Pyromancy Augments — Fiery: Chance for Incinerate to Deal Double Damage",
+            "temper": "Fire Damage",
             "masterwork": "Vulnerable Damage"
           },
           {
@@ -1037,7 +1037,7 @@
               "Damage Reduction",
               "Critical Strike Damage"
             ],
-            "temper": "Worldly Finesse: Vulnerable Damage",
+            "temper": "Vulnerable Damage",
             "masterwork": "Vulnerable Damage"
           },
           {
@@ -1101,7 +1101,7 @@
               "Damage Reduction",
               "Critical Strike Damage"
             ],
-            "temper": "Elemental Finesse: Pyromancy Damage",
+            "temper": "Fire Damage",
             "masterwork": "Vulnerable Damage",
             "fallback_affixes": [
               "Attack Speed",
@@ -1119,7 +1119,7 @@
               "Damage Reduction",
               "Critical Strike Damage"
             ],
-            "temper": "Worldly Finesse: Critical Strike Damage",
+            "temper": "Critical Strike Damage",
             "masterwork": "Vulnerable Damage",
             "fallback_affixes": [
               "Attack Speed",
@@ -1136,7 +1136,7 @@
               "Damage Reduction",
               "Critical Strike Damage"
             ],
-            "temper": "Worldly Finesse: Critical Strike Damage",
+            "temper": "Critical Strike Damage",
             "masterwork": "Vulnerable Damage",
             "fallback_affixes": [
               "Attack Speed",
@@ -1153,7 +1153,7 @@
               "Damage Reduction",
               "Critical Strike Damage"
             ],
-            "temper": "Sorcerer Innovation - Fiery: Incinerate Size",
+            "temper": "Worldly Fortune: Lucky Hit Chance",
             "masterwork": "Maximum Life",
             "fallback_affixes": [
               "Cooldown Reduction",
@@ -1181,7 +1181,7 @@
               "Damage Reduction",
               "Critical Strike Damage"
             ],
-            "temper": "Pyromancy Augments — Fiery: Chance for Incinerate to Deal Double Damage",
+            "temper": "Fire Damage",
             "masterwork": "Vulnerable Damage"
           },
           {
@@ -1209,7 +1209,7 @@
               "Damage Reduction",
               "Critical Strike Damage"
             ],
-            "temper": "Worldly Finesse: Vulnerable Damage",
+            "temper": "Vulnerable Damage",
             "masterwork": "Vulnerable Damage"
           },
           {
@@ -1277,7 +1277,7 @@
               "Damage Reduction",
               "Critical Strike Damage"
             ],
-            "temper": "Elemental Finesse: Pyromancy Damage",
+            "temper": "Fire Damage",
             "masterwork": "Vulnerable Damage",
             "fallback_affixes": [
               "Attack Speed",
@@ -1295,7 +1295,7 @@
               "Damage Reduction",
               "Critical Strike Damage"
             ],
-            "temper": "Worldly Finesse: Critical Strike Damage",
+            "temper": "Critical Strike Damage",
             "masterwork": "Vulnerable Damage",
             "fallback_affixes": [
               "Attack Speed",
@@ -1313,7 +1313,7 @@
               "Damage Reduction",
               "Critical Strike Damage"
             ],
-            "temper": "Worldly Finesse: Critical Strike Damage",
+            "temper": "Critical Strike Damage",
             "masterwork": "Vulnerable Damage",
             "fallback_affixes": [
               "Attack Speed",
@@ -1331,7 +1331,7 @@
               "Damage Reduction",
               "Critical Strike Damage"
             ],
-            "temper": "Sorcerer Innovation - Fiery: Incinerate Size",
+            "temper": "Worldly Fortune: Lucky Hit Chance",
             "masterwork": "Maximum Life",
             "fallback_affixes": [
               "Cooldown Reduction",
@@ -1393,9 +1393,9 @@
     ],
     "tempering": [
       {
-        "slot": "Weapon",
-        "manual": "Pyromancy Augments — Fiery",
-        "affix": "Chance for Incinerate to Deal Double Damage"
+        "slot": "Weapon / Amulet",
+        "manual": "Offensive",
+        "affix": "Fire Damage"
       },
       {
         "slot": "Chest / Helm / Pants",
@@ -1404,7 +1404,7 @@
       },
       {
         "slot": "Gloves",
-        "manual": "Worldly Finesse",
+        "manual": "Offensive",
         "affix": "Vulnerable Damage"
       },
       {
@@ -1413,19 +1413,14 @@
         "affix": "Movement Speed"
       },
       {
-        "slot": "Amulet",
-        "manual": "Elemental Finesse",
-        "affix": "Pyromancy Damage"
-      },
-      {
         "slot": "Ring",
-        "manual": "Worldly Finesse",
+        "manual": "Offensive",
         "affix": "Critical Strike Damage"
       },
       {
         "slot": "Offhand",
-        "manual": "Sorcerer Innovation - Fiery",
-        "affix": "Incinerate Size"
+        "manual": "Worldly Fortune",
+        "affix": "Lucky Hit Chance"
       }
     ],
     "masterworking": "Masterwork each piece to Quality 25, then reroll its Capstone (+50% to one affix) until it lands on the target: Weapon: Vulnerable Damage; Chest: Maximum Life; Gloves: Vulnerable Damage; Helm: Maximum Life; Pants: Maximum Life; Boots: Movement Speed; Amulet: Vulnerable Damage; Ring: Vulnerable Damage; Ring: Vulnerable Damage; Offhand: Maximum Life."

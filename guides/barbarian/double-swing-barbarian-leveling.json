@@ -846,7 +846,7 @@
           "Strength",
           "Ranks to Double Swing"
         ],
-        "temper": "Worldly Finesse: Critical Strike Damage",
+        "temper": "Critical Strike Damage",
         "fallback_affixes": [
           "Maximum Life",
           "Critical Strike Damage Multiplier"
@@ -898,7 +898,7 @@
           "Cooldown Reduction",
           "Resource Generation"
         ],
-        "temper": "Worldly Stability: Cooldown Reduction",
+        "temper": "Damage to Close Enemies",
         "socket": "Diamond",
         "fallback_affixes": [
           "Maximum Life",
@@ -934,7 +934,7 @@
           "Maximum Life",
           "Resource Cost Reduction"
         ],
-        "temper": "Berserking Finesse: Damage While Berserking",
+        "temper": "Physical Damage",
         "socket": "Diamond",
         "fallback_affixes": [
           "Strength",
@@ -952,7 +952,7 @@
           "Maximum Life",
           "Critical Strike Damage"
         ],
-        "temper": "Core Augments — Barbarian: Chance for Double Swing to Hit Twice",
+        "temper": "Physical Damage",
         "socket": "Skull",
         "fallback_affixes": [
           "All Damage Multiplier",
@@ -970,7 +970,7 @@
           "Maximum Life",
           "Critical Strike Damage"
         ],
-        "temper": "Berserking Augments: Double Swing Size",
+        "temper": "Damage to Close Enemies",
         "socket": "Skull",
         "fallback_affixes": [
           "All Damage Multiplier",
@@ -987,7 +987,7 @@
           "Strength",
           "Maximum Life"
         ],
-        "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable",
+        "temper": "Lucky Hit: Chance to Make Enemies Vulnerable",
         "socket": "Skull",
         "fallback_affixes": [
           "Critical Strike Damage Multiplier",
@@ -1004,7 +1004,7 @@
           "Strength",
           "Maximum Life"
         ],
-        "temper": "Worldly Destruction: Critical Strike Chance",
+        "temper": "Critical Strike Chance",
         "socket": "Skull",
         "fallback_affixes": [
           "Critical Strike Damage Multiplier",
@@ -1175,7 +1175,7 @@
               "Strength",
               "Ranks to Double Swing"
             ],
-            "temper": "Worldly Finesse: Critical Strike Damage",
+            "temper": "Critical Strike Damage",
             "fallback_affixes": [
               "Maximum Life",
               "Critical Strike Damage Multiplier"
@@ -1226,7 +1226,7 @@
               "Cooldown Reduction",
               "Resource Generation"
             ],
-            "temper": "Worldly Stability: Cooldown Reduction",
+            "temper": "Damage to Close Enemies",
             "fallback_affixes": [
               "Maximum Life",
               "Critical Strike Damage Multiplier"
@@ -1260,7 +1260,7 @@
               "Maximum Life",
               "Resource Cost Reduction"
             ],
-            "temper": "Berserking Finesse: Damage While Berserking",
+            "temper": "Physical Damage",
             "fallback_affixes": [
               "Strength",
               "Critical Strike Damage Multiplier"
@@ -1277,7 +1277,7 @@
               "Maximum Life",
               "Critical Strike Damage"
             ],
-            "temper": "Core Augments — Barbarian: Chance for Double Swing to Hit Twice",
+            "temper": "Physical Damage",
             "fallback_affixes": [
               "All Damage Multiplier",
               "Physical Damage Multiplier"
@@ -1294,7 +1294,7 @@
               "Maximum Life",
               "Critical Strike Damage"
             ],
-            "temper": "Berserking Augments: Double Swing Size",
+            "temper": "Damage to Close Enemies",
             "fallback_affixes": [
               "All Damage Multiplier",
               "Physical Damage Multiplier"
@@ -1310,7 +1310,7 @@
               "Strength",
               "Maximum Life"
             ],
-            "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable",
+            "temper": "Lucky Hit: Chance to Make Enemies Vulnerable",
             "fallback_affixes": [
               "Critical Strike Damage Multiplier",
               "All Damage Multiplier"
@@ -1326,7 +1326,7 @@
               "Strength",
               "Maximum Life"
             ],
-            "temper": "Worldly Destruction: Critical Strike Chance",
+            "temper": "Critical Strike Chance",
             "fallback_affixes": [
               "Critical Strike Damage Multiplier",
               "All Damage Multiplier"
@@ -1393,7 +1393,7 @@
               "Strength",
               "Ranks to Double Swing"
             ],
-            "temper": "Worldly Finesse: Critical Strike Damage",
+            "temper": "Critical Strike Damage",
             "masterwork": "Attack Speed"
           },
           {
@@ -1440,7 +1440,7 @@
               "Cooldown Reduction",
               "Resource Generation"
             ],
-            "temper": "Worldly Stability: Cooldown Reduction",
+            "temper": "Damage to Close Enemies",
             "socket": "Diamond",
             "masterwork": "Strength",
             "fallback_affixes": [
@@ -1478,7 +1478,7 @@
               "Maximum Life",
               "Resource Cost Reduction"
             ],
-            "temper": "Berserking Finesse: Damage While Berserking",
+            "temper": "Physical Damage",
             "socket": "Diamond",
             "masterwork": "Critical Strike Chance"
           },
@@ -1493,7 +1493,7 @@
               "Maximum Life",
               "Critical Strike Damage"
             ],
-            "temper": "Core Augments — Barbarian: Chance for Double Swing to Hit Twice",
+            "temper": "Physical Damage",
             "socket": "Skull",
             "masterwork": "Weapon Damage",
             "fallback_affixes": [
@@ -1512,7 +1512,7 @@
               "Maximum Life",
               "Critical Strike Damage"
             ],
-            "temper": "Berserking Augments: Double Swing Size",
+            "temper": "Damage to Close Enemies",
             "socket": "Skull",
             "masterwork": "Weapon Damage"
           },
@@ -1526,7 +1526,7 @@
               "Strength",
               "Maximum Life"
             ],
-            "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable",
+            "temper": "Lucky Hit: Chance to Make Enemies Vulnerable",
             "socket": "Skull",
             "masterwork": "Weapon Damage",
             "fallback_affixes": [
@@ -1544,7 +1544,7 @@
               "Strength",
               "Maximum Life"
             ],
-            "temper": "Worldly Destruction: Critical Strike Chance",
+            "temper": "Critical Strike Chance",
             "socket": "Skull",
             "masterwork": "Weapon Damage",
             "fallback_affixes": [
@@ -1607,7 +1607,7 @@
       },
       {
         "slot": "Gloves",
-        "manual": "Worldly Finesse",
+        "manual": "Offensive",
         "affix": "Critical Strike Damage"
       },
       {
@@ -1621,9 +1621,9 @@
         "affix": "Movement Speed"
       },
       {
-        "slot": "Amulet",
-        "manual": "Worldly Stability",
-        "affix": "Cooldown Reduction"
+        "slot": "Amulet / Dual-Wield 2",
+        "manual": "Offensive",
+        "affix": "Damage to Close Enemies"
       },
       {
         "slot": "Ring 1",
@@ -1631,28 +1631,18 @@
         "affix": "Resource Generation"
       },
       {
-        "slot": "Ring 2",
-        "manual": "Berserking Finesse",
-        "affix": "Damage While Berserking"
-      },
-      {
-        "slot": "Dual-Wield 1",
-        "manual": "Core Augments — Barbarian",
-        "affix": "Chance for Double Swing to Hit Twice"
-      },
-      {
-        "slot": "Dual-Wield 2",
-        "manual": "Berserking Augments",
-        "affix": "Double Swing Size"
+        "slot": "Ring 2 / Dual-Wield 1",
+        "manual": "Offensive",
+        "affix": "Physical Damage"
       },
       {
         "slot": "Two-Handed Slashing",
-        "manual": "Worldly Destruction",
+        "manual": "Weapons",
         "affix": "Lucky Hit: Chance to Make Enemies Vulnerable"
       },
       {
         "slot": "Two-Handed Bludgeoning",
-        "manual": "Worldly Destruction",
+        "manual": "Weapons",
         "affix": "Critical Strike Chance"
       }
     ],

@@ -216,7 +216,7 @@
           "Ranks of Core Skill",
           "Cooldown Reduction"
         ],
-        "temper": "Worldly Stability: Cooldown Reduction",
+        "temper": "Damage",
         "fallback_affixes": [
           "All Damage Multiplier",
           "Critical Strike Damage Multiplier"
@@ -230,7 +230,7 @@
           "Core Skill Damage",
           "Vulnerable Damage"
         ],
-        "temper": "Worldly Destruction: Critical Strike Chance",
+        "temper": "Critical Strike Chance",
         "fallback_affixes": [
           "All Damage Multiplier",
           "Critical Strike Damage Multiplier"
@@ -251,7 +251,7 @@
             "affixes": [
               "Cooldown Reduction"
             ],
-            "temper": "Worldly Stability: Cooldown Reduction",
+            "temper": "Damage",
             "fallback_affixes": [
               "All Damage Multiplier",
               "Critical Strike Damage Multiplier"
@@ -264,7 +264,7 @@
             "affixes": [
               "Core Skill Damage"
             ],
-            "temper": "Worldly Destruction: Critical Strike Chance",
+            "temper": "Critical Strike Chance",
             "fallback_affixes": [
               "All Damage Multiplier",
               "Critical Strike Damage Multiplier"
@@ -290,14 +290,14 @@
             "slot": "Amulet",
             "item": "Example Unique",
             "rarity": "Unique",
-            "temper": "Worldly Stability: Cooldown Reduction",
-            "masterwork": "Cooldown Reduction"
+            "temper": "Damage",
+            "masterwork": "Damage"
           },
           {
             "slot": "Weapon",
             "item": "Example Legendary Weapon",
             "rarity": "Legendary",
-            "temper": "Worldly Destruction: Critical Strike Chance",
+            "temper": "Critical Strike Chance",
             "masterwork": "Critical Strike Chance",
             "fallback_affixes": [
               "All Damage Multiplier",
@@ -371,15 +371,15 @@
     "tempering": [
       {
         "slot": "Amulet",
-        "manual": "Worldly Stability",
-        "affix": "Cooldown Reduction"
+        "manual": "Offensive",
+        "affix": "Damage"
       },
       {
         "slot": "Weapon",
-        "manual": "Worldly Destruction",
+        "manual": "Weapons",
         "affix": "Critical Strike Chance"
       }
     ],
-    "masterworking": "Masterwork each piece to Quality 25, then reroll its Capstone (+50% to one affix) until it lands on the target: Amulet: Cooldown Reduction; Weapon: Critical Strike Chance."
+    "masterworking": "Masterwork each piece to Quality 25, then reroll its Capstone (+50% to one affix) until it lands on the target: Amulet: Damage; Weapon: Critical Strike Chance."
   }
 }

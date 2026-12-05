@@ -61,3 +61,11 @@ Re-run it when d4data publishes a new patch (each season), then re-run the tests
 
 **Copyright.** Names, numbers and descriptions are Blizzard Entertainment's game data. They are
 credited, and they are excluded from the Sanctuary Architect licence.
+
+## tempering_ingame.json (hand-transcribed, ground truth for temper names)
+
+Transcribed from in-game screenshots of the tempering lists (Season 16, 2026-12-05): the complete
+WEAPONS list (15 lines) and the Offensive list. `skill/scripts/tempering.py` only accepts these lines
+on the slots they cover; `tempering.json` (d4data) is used only for slots with no screenshot yet, with
+a warning. The d4data per-skill tempers ("Chance for <skill> Projectiles to Cast Twice", "<skill> Size")
+do not exist in game. Add a list here when new screenshots arrive (armour, boots, off-hand, jewellery).

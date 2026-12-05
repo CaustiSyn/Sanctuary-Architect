@@ -1000,7 +1000,7 @@
           "Critical Strike Chance",
           "Maximum Life"
         ],
-        "temper": "Agile Augments: Chance for Dance of Knives Projectiles to Cast Twice"
+        "temper": "Cutthroat Damage"
       },
       {
         "slot": "Weapon (2H)",
@@ -1013,7 +1013,7 @@
           "Critical Strike Chance",
           "Maximum Life"
         ],
-        "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable"
+        "temper": "Lucky Hit: Chance to Make Enemies Vulnerable"
       },
       {
         "slot": "Gloves",
@@ -1026,7 +1026,7 @@
           "Critical Strike Chance",
           "Maximum Life"
         ],
-        "temper": "Cutthroat Finesse: Cutthroat Critical Strike Chance"
+        "temper": "Critical Strike Damage"
       },
       {
         "slot": "Helm",
@@ -1088,7 +1088,7 @@
           "Critical Strike Chance",
           "Maximum Life"
         ],
-        "temper": "Worldly Finesse: Vulnerable Damage",
+        "temper": "Vulnerable Damage",
         "fallback_affixes": [
           "Attack Speed",
           "All Damage Multiplier"
@@ -1105,7 +1105,7 @@
           "Critical Strike Chance",
           "Maximum Life"
         ],
-        "temper": "Worldly Finesse: Critical Strike Damage",
+        "temper": "Critical Strike Damage",
         "fallback_affixes": [
           "Attack Speed",
           "All Damage Multiplier"
@@ -1121,7 +1121,7 @@
           "Critical Strike Chance",
           "Maximum Life"
         ],
-        "temper": "Worldly Finesse: Critical Strike Damage",
+        "temper": "Critical Strike Damage",
         "fallback_affixes": [
           "Attack Speed",
           "All Damage Multiplier"
@@ -1138,7 +1138,7 @@
           "Critical Strike Chance",
           "Maximum Life"
         ],
-        "temper": "Agile Augments: Chance for Dance of Knives Projectiles to Cast Twice",
+        "temper": "Cutthroat Damage",
         "fallback_affixes": [
           "All Damage Multiplier",
           "Physical Damage Multiplier"
@@ -1250,7 +1250,7 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": "Cutthroat Finesse: Cutthroat Critical Strike Chance",
+            "temper": "Critical Strike Damage",
             "fallback_affixes": [
               "Attack Speed",
               "All Damage Multiplier"
@@ -1298,7 +1298,7 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": "Worldly Finesse: Vulnerable Damage",
+            "temper": "Vulnerable Damage",
             "fallback_affixes": [
               "Attack Speed",
               "All Damage Multiplier"
@@ -1314,7 +1314,7 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": "Worldly Finesse: Critical Strike Damage",
+            "temper": "Critical Strike Damage",
             "fallback_affixes": [
               "Attack Speed",
               "All Damage Multiplier"
@@ -1330,7 +1330,7 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": "Worldly Finesse: Critical Strike Damage",
+            "temper": "Critical Strike Damage",
             "fallback_affixes": [
               "Attack Speed",
               "All Damage Multiplier"
@@ -1346,7 +1346,7 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": "Agile Augments: Chance for Dance of Knives Projectiles to Cast Twice",
+            "temper": "Cutthroat Damage",
             "fallback_affixes": [
               "All Damage Multiplier",
               "Physical Damage Multiplier"
@@ -1362,7 +1362,7 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": "Agile Augments: Chance for Dance of Knives Projectiles to Cast Twice",
+            "temper": "Cutthroat Damage",
             "fallback_affixes": [
               "All Damage Multiplier",
               "Physical Damage Multiplier"
@@ -1378,7 +1378,7 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable",
+            "temper": "Lucky Hit: Chance to Make Enemies Vulnerable",
             "fallback_affixes": [
               "All Damage Multiplier",
               "Physical Damage Multiplier"
@@ -1413,7 +1413,7 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": "Cutthroat Finesse: Cutthroat Critical Strike Chance",
+            "temper": "Critical Strike Damage",
             "masterwork": "Vulnerable Damage"
           },
           {
@@ -1427,7 +1427,7 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": "Agile Augments: Chance for Dance of Knives Projectiles to Cast Twice",
+            "temper": "Cutthroat Damage",
             "masterwork": "Vulnerable Damage"
           },
           {
@@ -1441,7 +1441,7 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": "Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable",
+            "temper": "Lucky Hit: Chance to Make Enemies Vulnerable",
             "masterwork": "Vulnerable Damage"
           },
           {
@@ -1455,7 +1455,7 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": "Agile Augments: Chance for Dance of Knives Projectiles to Cast Twice",
+            "temper": "Cutthroat Damage",
             "masterwork": "Vulnerable Damage"
           },
           {
@@ -1469,7 +1469,7 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": "Worldly Finesse: Critical Strike Damage",
+            "temper": "Critical Strike Damage",
             "masterwork": "Vulnerable Damage"
           },
           {
@@ -1555,7 +1555,7 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": "Worldly Finesse: Vulnerable Damage",
+            "temper": "Vulnerable Damage",
             "masterwork": "Vulnerable Damage",
             "fallback_affixes": [
               "Attack Speed",
@@ -1573,7 +1573,7 @@
               "Critical Strike Chance",
               "Maximum Life"
             ],
-            "temper": "Worldly Finesse: Critical Strike Damage",
+            "temper": "Critical Strike Damage",
             "masterwork": "Vulnerable Damage",
             "fallback_affixes": [
               "Attack Speed",
@@ -1621,24 +1621,19 @@
     ],
     "tempering": [
       {
-        "slot": "Gloves",
-        "manual": "Cutthroat Finesse",
-        "affix": "Cutthroat Critical Strike Chance"
+        "slot": "Gloves / Ring",
+        "manual": "Offensive",
+        "affix": "Critical Strike Damage"
       },
       {
         "slot": "Weapon",
-        "manual": "Agile Augments",
-        "affix": "Chance for Dance of Knives Projectiles to Cast Twice"
+        "manual": "Offensive",
+        "affix": "Cutthroat Damage"
       },
       {
         "slot": "Weapon (2H)",
-        "manual": "Worldly Destruction",
+        "manual": "Weapons",
         "affix": "Lucky Hit: Chance to Make Enemies Vulnerable"
-      },
-      {
-        "slot": "Ring",
-        "manual": "Worldly Finesse",
-        "affix": "Critical Strike Damage"
       },
       {
         "slot": "Helm / Chest / Pants",
@@ -1652,7 +1647,7 @@
       },
       {
         "slot": "Amulet",
-        "manual": "Worldly Finesse",
+        "manual": "Offensive",
         "affix": "Vulnerable Damage"
       }
     ],
