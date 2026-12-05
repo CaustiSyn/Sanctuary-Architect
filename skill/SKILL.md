@@ -187,7 +187,8 @@ Guidance that makes the output feel like a real guide:
   keeps it a separate build from another person's near-identical one.
 
 - **War Plans.** Every guide gets a War Plans page (Tactics, the seasonal tree and the seven
-  activity trees, drawn like the game, with an order / rank / stage / why table per tree). It is
+  activity trees, drawn like the game, with a level slider that places the points that level
+  grants, and an order / rank / stage / why table per tree). It is
   generated from `meta.purpose` and `skill/assets/warplans-plans.json`; add `war_plans` only
   when this build needs a different plan (e.g. a build that cannot kill the Pit Butcher, or a
   bossing build farming Bartuc), see "War Plans" in `references/build-schema.md`. Each season,
