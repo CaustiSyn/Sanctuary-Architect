@@ -2025,7 +2025,31 @@ function go(){
   go.started = true;
   document.body.classList.remove("menu-open");
   document.title = pg.title+" · "+(M.build_name||"Build Guide");
+  tellApp(id, el ? anchor : "", pg.title);
 }
+/* Inside the app viewer: report the chapter so the app can put it in its URL and tab title. */
+function tellApp(id, sec, title){
+  if(!EMBEDDED) return;
+  try{ window.parent.postMessage({type:"sb-page", page:id, sec:sec||"", title:title, build:M.build_name||""},"*"); }catch(e){}
+}
+/* Inside the app viewer the frame has no URL of its own, so a "#/skills" link opened in a new
+   tab would land on the app's home. Links get the app's own URL for that chapter instead
+   (window.SB_APP comes from the app); the click handler still navigates in place. */
+function appHref(h){
+  var A = window.SB_APP; if(!EMBEDDED || !A || !A.base) return null;
+  var p = String(h).replace(/^#\/?/,"").split("/");
+  return A.base+"#guide="+encodeURIComponent(A.id)+(p[0]?"&page="+encodeURIComponent(p[0]):"")+(p[1]?"&sec="+encodeURIComponent(p[1]):"");
+}
+function linkify(a){
+  if(!a || a.hasAttribute("data-h")) return;
+  var g = a.getAttribute("data-guide"), A = window.SB_APP;
+  if(g){ if(EMBEDDED && A && A.base){ a.setAttribute("data-h", a.getAttribute("href")||""); a.setAttribute("href", A.base+"#guide="+encodeURIComponent(g)); } return; }
+  var h = a.getAttribute("href"); if(!h || h.charAt(0)!=="#") return;
+  var u = appHref(h); if(u){ a.setAttribute("data-h", h); a.setAttribute("href", u); }
+}
+["mouseover","mousedown","contextmenu","focusin","touchstart"].forEach(function(t){
+  document.addEventListener(t,function(e){ var a = e.target.closest && e.target.closest('a[href^="#"], a[data-guide]'); if(a) linkify(a); },{capture:true, passive:true});
+});
 window.addEventListener("hashchange",go);
 /* Mobile section dropdown: lists this page's sections, scrolls without re-rendering, and follows your scroll position. */
 function jumpInit(id, pg){
@@ -2039,6 +2063,7 @@ function jumpInit(id, pg){
     var t = sel.value && document.getElementById(sel.value);
     if(t) t.scrollIntoView({behavior:"smooth", block:"start"}); else main.scrollIntoView({behavior:"smooth", block:"start"});
     try{ history.replaceState(null, "", "#/"+id+(sel.value?"/"+sel.value:"")); }catch(_){}
+    tellApp(id, sel.value, pg.title);
     jumpInit.hold = Date.now() + 1200; sel.blur();
   };
   jumpSync();
@@ -2087,7 +2112,7 @@ if(EMBEDDED){
     if(d.cmd==="index") document.body.classList.toggle("menu-open");
     else if(d.cmd==="theme" && (d.theme==="light"||d.theme==="dark")) document.documentElement.setAttribute("data-theme",d.theme);
     else if(d.cmd==="home") location.hash = "#/"+P[0].id;
-    else if(d.cmd==="goto" && P.some(function(p){return p.id===d.page;})) location.hash = "#/"+d.page;
+    else if(d.cmd==="goto" && P.some(function(p){return p.id===d.page;})) location.hash = "#/"+d.page+(d.sec && /^[\w-]+$/.test(d.sec) ? "/"+d.sec : "");
   });
   try{ window.parent.postMessage({type:"sb-guide-ready", season:M.season||"", patch:M.patch||""},"*"); }catch(e){}
 }
@@ -2131,8 +2156,11 @@ document.addEventListener("click",function(e){
   if(tipEl) hideTip();
   /* In-page links: handled here so they also work when the app shows the guide in a srcdoc
      frame, where a bare "#/..." href resolves against the app's URL and blanks the frame. */
-  var a = e.target.closest && e.target.closest('a[href^="#"]');
-  if(a && !a.hasAttribute("data-guide")){ e.preventDefault(); var h = a.getAttribute("href"); if(location.hash === h) go(); else location.hash = h; return; }
+  /* Ctrl/Cmd/Shift-click and middle-click are left to the browser, which opens the link's
+     own URL (the app's URL for this chapter when embedded) in a new tab or window. */
+  if(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return;
+  var a = e.target.closest && e.target.closest('a[href^="#"], a[data-h]');
+  if(a && !a.hasAttribute("data-guide")){ e.preventDefault(); var h = a.getAttribute("data-h") || a.getAttribute("href"); if(location.hash === h) go(); else location.hash = h; return; }
   var g = e.target.closest && e.target.closest("[data-guide]");
   if(g && window.parent && window.parent!==window){ e.preventDefault(); window.parent.postMessage({type:"sb-open-guide", id:g.getAttribute("data-guide")},"*"); }
 });

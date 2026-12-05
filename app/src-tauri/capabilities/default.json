@@ -1,7 +1,7 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Default window permissions. The app only needs to load pages and make network requests, so no extra plugins are granted.",
+  "description": "Default window permissions. The app only needs to load pages and make network requests, plus setting the window title to the open guide and chapter.",
   "windows": ["main"],
-  "permissions": ["core:default"]
+  "permissions": ["core:default", "core:window:allow-set-title"]
 }

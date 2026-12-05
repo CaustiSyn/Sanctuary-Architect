@@ -311,27 +311,50 @@
     var emblem = '<div class="emb" aria-hidden="true">' +
       (c.portrait_url ? '<img src="' + esc(c.portrait_url) + '" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()">' :
         known ? '<i style="--ico:url(\'icons/' + esc(String(g["class"]).toLowerCase()) + '.png\')"></i>' : crestSvg(c.crest)) + "</div>";
-    return '<button class="card' + (g.superseded_by ? " archived" : "") + '" type="button" data-id="' + esc(g.id) + '" style="--c:' + esc(c.color) + ";--c2:" + esc(c.color2 || "#222") + '">' +
+    return '<a class="card' + (g.superseded_by ? " archived" : "") + '" href="' + esc(guideHash(g.id)) + '" data-id="' + esc(g.id) + '" style="--c:' + esc(c.color) + ";--c2:" + esc(c.color2 || "#222") + '">' +
       '<div class="banner">' + emblem + '<div class="bt"><div class="cls">' + esc(g["class"]) + (g.archetype ? " · " + esc(g.archetype) : "") + "</div><h3>" + esc(g.build_name) + "</h3></div>" +
       '<div class="tierbadge" style="--tc:var(--tier-' + tierLetter(gr) + ')" title="Tier for the selected content"><small>Tier</small><span>' + esc(gr) + "</span></div></div>" +
       '<div class="body"><div class="tags">' + tags + "</div>" +
       (g.tagline ? '<div class="tagline">' + esc(g.tagline.replace(/\*\*/g, "")) + "</div>" : "") +
       bylineHtml(g) +
       '<div class="meta">' + esc(g.season) + (g.patch ? " · " + esc(g.patch) : "") + " · updated " + esc(g.updated) + "</div>" +
-      '<div class="grades">' + grades + "</div></div></button>";
+      '<div class="grades">' + grades + "</div></div></a>";
   }
 
   /* ---------------- viewer ---------------- */
-  var pendingPage = null;
-  function openGuide(id, push, pageId) {
+  /* Every guide chapter has its own URL: #guide=<id>&page=<chapter>[&sec=<section>].
+     Opening that URL (new tab, bookmark, reload) lands on that chapter, and the browser tab
+     title names the chapter and the build. */
+  var APP_NAME = "Sanctuary Architect";
+  var pendingPage = null, openId = null;
+  function parseHash(h) {
+    var o = {};
+    String(h || "").replace(/^#/, "").split("&").forEach(function (kv) {
+      var i = kv.indexOf("="); if (i < 1) return;
+      try { o[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1)); } catch (e) {}
+    });
+    return o.guide ? { guide: o.guide, page: o.page || "", sec: o.sec || "" } : null;
+  }
+  function guideHash(id, page, sec) {
+    return "#guide=" + encodeURIComponent(id) + (page ? "&page=" + encodeURIComponent(page) : "") + (page && sec ? "&sec=" + encodeURIComponent(sec) : "");
+  }
+  function appBase() { return location.href.split("#")[0]; }
+  function setTitle(t) {
+    document.title = t;
+    /* desktop app: the window title follows too (no-op in a browser) */
+    try { var T = window.__TAURI_INTERNALS__; if (T && T.invoke) T.invoke("plugin:window|set_title", { label: "main", value: t }).catch(function () {}); } catch (e) {}
+  }
+  function openGuide(id, push, pageId, sec) {
     var g = byId(id);
-    pendingPage = pageId || null;
+    pendingPage = pageId ? { page: pageId, sec: sec || "" } : null;
     if (!g) { status("That guide is not in the index yet."); return; }
+    openId = id;
+    setTitle(g.build_name + " · " + APP_NAME);
     $("vtitle").textContent = g.build_name + " · " + g["class"];
     $("openWeb").href = "https://github.com/" + cfg.repo + "/blob/" + (cfg.ref === "HEAD" ? "HEAD" : cfg.ref) + "/" + g.path;
     $("frame").srcdoc = '<p style="font-family:serif;color:#9b8a74;padding:20px">Loading…</p>';
     $("viewer").hidden = false; document.documentElement.classList.add("viewing");
-    if (push !== false) history.pushState({ guide: id }, "", "#guide=" + encodeURIComponent(id));
+    if (push !== false) history.pushState({ guide: id }, "", guideHash(id, pageId, sec));
     load(g.path, "guide:" + g.id + "@" + g.updated).then(function (r) {
       var html = r.text;
       /* carry the app theme into the guide */
@@ -339,13 +362,14 @@
       html = html.replace('<html lang="en" data-theme="dark">', '<html lang="en" data-theme="' + theme + '">');
       /* The guide frame is sandboxed (no storage of its own), so the app remembers the guide's
          choices (skill tree level, Paragon points, gear tab) and hands them back on open. */
-      html = html.replace("<head>", "<head><script>window.SB_STORE=" + JSON.stringify(guideStore()).replace(/</g, "\\u003c") + ";</script>");
+      html = html.replace("<head>", "<head><script>window.SB_STORE=" + JSON.stringify(guideStore()).replace(/</g, "\\u003c") +
+        ";window.SB_APP=" + JSON.stringify({ base: appBase(), id: g.id }).replace(/</g, "\\u003c") + ";</script>");
       $("frame").srcdoc = html;
     }).catch(function (e) {
       $("frame").srcdoc = '<p style="font-family:serif;color:#c9302a;padding:20px">Could not load this guide (' + esc(e.message) + ").</p>";
     });
   }
-  function closeGuide() { $("viewer").hidden = true; document.documentElement.classList.remove("viewing"); $("frame").srcdoc = ""; }
+  function closeGuide() { openId = null; setTitle(APP_NAME); $("viewer").hidden = true; document.documentElement.classList.remove("viewing"); $("frame").srcdoc = ""; }
 
   /* Values the guide pages ask us to remember: keys start with "sb-", values are short strings.
      localStorage, with a cookie as the fallback when storage is blocked. */
@@ -373,16 +397,29 @@
     if (d.type === "sb-open-guide" && d.id) openGuide(d.id);
     if (d.type === "sb-guide-ready") {
       if ($("vseason")) $("vseason").textContent = d.season || "";
-      if (pendingPage) { toGuide({ type: "sb-cmd", cmd: "goto", page: pendingPage }); pendingPage = null; }
+      if (pendingPage) { toGuide({ type: "sb-cmd", cmd: "goto", page: pendingPage.page, sec: pendingPage.sec }); pendingPage = null; }
+    }
+    /* the guide changed chapter: keep the URL and the tab title on it */
+    if (d.type === "sb-page" && openId && $("frame") && e.source === $("frame").contentWindow && typeof d.page === "string") {
+      var g = byId(openId);
+      setTitle((d.title ? d.title + " · " : "") + (g ? g.build_name : d.build || "") + " · " + APP_NAME);
+      var h = guideHash(openId, d.page, d.sec);
+      if (location.hash !== h) try { history.replaceState({ guide: openId, page: d.page, sec: d.sec || "" }, "", h); } catch (e2) {}
     }
   });
   window.addEventListener("popstate", function (e) {
-    if (e.state && e.state.guide) openGuide(e.state.guide, false); else closeGuide();
+    var s = (e.state && e.state.guide) ? e.state : parseHash(location.hash);
+    if (!s) { closeGuide(); return; }
+    if (s.guide === openId && !$("viewer").hidden) { if (s.page) toGuide({ type: "sb-cmd", cmd: "goto", page: s.page, sec: s.sec }); return; }
+    openGuide(s.guide, false, s.page, s.sec);
   });
 
   /* ---------------- wiring ---------------- */
   function applyTheme() { document.documentElement.setAttribute("data-theme", cfg.theme === "light" ? "light" : "dark"); }
   $("grid").addEventListener("click", function (e) {
+    /* Ctrl/Cmd/Shift/middle-click on a card: the browser opens its link in a new tab */
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return;
+    if (e.target.closest(".card")) e.preventDefault();
     var t = e.target.closest("[data-open]");
     if (t) { e.stopPropagation(); openGuide(t.getAttribute("data-open"), true, t.getAttribute("data-page")); return; }
     var c = e.target.closest(".card"); if (c) openGuide(c.getAttribute("data-id"));
@@ -491,7 +528,7 @@
 
   applyTheme();
   refresh().then(function () {
-    var m = /#guide=([^&]+)/.exec(location.hash);
-    if (m && state.index) openGuide(decodeURIComponent(m[1]), false);
+    var s = parseHash(location.hash);
+    if (s && state.index) openGuide(s.guide, false, s.page, s.sec);
   });
 })();
