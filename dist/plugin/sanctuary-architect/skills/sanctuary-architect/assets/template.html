@@ -1343,8 +1343,14 @@ function fallbackBox(s){
   return '<div class="fallback"><div class="fbh">Fallback <span>if the roll is off, look for</span></div><ol start="'+(n+1)+'">'+
     fb.map(function(a){ return '<li>'+fmtPlain(a)+'</li>'; }).join("")+'</ol></div>';
 }
-/* Temper & Masterwork box: which manual + affix to temper, and where the Masterwork Capstone should land. */
+/* Temper & Masterwork box: which in-game temper line to pick, and where the Masterwork Capstone should land. */
 function temperOf(s){ var t = s._temper; if(t) return t; var r = arr(s.temper)[0]; return r?{manual:"",category:"",affix:String(r)}:null; }
+/* In-game lines (verified from screenshots) show their roll range and list; game-data names not yet seen in game say so. */
+function temperSub(t){
+  var bits = [t.range?esc(t.range):"", t.manual?esc(t.manual):""].filter(Boolean).join(" · ");
+  var chips = (t.category?'<span class="fcat">'+esc(t.category)+'</span>':"")+(t.verified===false?'<span class="fcat">not yet checked in game</span>':"");
+  return (bits||chips)?'<span class="fm">'+bits+chips+'</span>':"";
+}
 function mwText(s){
   if(s.masterwork) return '<b>'+fmtPlain(s.masterwork)+'</b><span class="fm">Quality 25, then reroll the Capstone (+50%) onto it</span>';
   var st = GSTAGES[GSTAGE]||{};
@@ -1353,7 +1359,7 @@ function mwText(s){
 function forgeBox(s){
   var t = temperOf(s); if(!t && !s.masterwork) return "";
   return '<div class="forge"><div class="fh">⚒ Temper &amp; Masterwork</div>'+
-    (t?'<div class="fr"><span class="fk">Temper</span><span class="fv"><b>'+esc(t.affix)+'</b>'+(t.manual?'<span class="fm">'+esc(t.manual)+(t.category?'<span class="fcat">'+esc(t.category)+'</span>':"")+'</span>':"")+'</span></div>':"")+
+    (t?'<div class="fr"><span class="fk">Temper</span><span class="fv"><b>'+esc(t.affix)+'</b>'+temperSub(t)+'</span></div>':"")+
     '<div class="fr"><span class="fk">Masterwork</span><span class="fv">'+mwText(s)+'</span></div></div>';
 }
 function gearTile(s,i){
@@ -1373,7 +1379,7 @@ function gearBody(mode){
         arr(s.affixes).map(function(a,j){return '<span class="chip'+(ga.indexOf(a)>-1?" ga":"")+'"><b>'+(j+1)+'</b>'+esc(a)+(ga.indexOf(a)>-1?" ★":"")+'</span>';}).join("")+
         (has(s.fallback_affixes)?'<span class="fbrow"><span class="fbk">Fallback</span>'+arr(s.fallback_affixes).map(function(a,j){return '<span class="chip fb"><b>'+(arr(s.affixes).length+j+1)+'</b>'+esc(a)+'</span>';}).join("")+'</span>':"")+'</td>'+
         (anySk?'<td class="sk">'+sockCell(s)+'</td>':"")+
-        (anyTm?'<td class="tm">'+(t||s.masterwork?'<span class="tmb">'+(t?'<span class="k">Temper</span>'+esc(t.affix)+(t.manual?' <span class="muted">('+esc(t.manual)+')</span>':""):"")+
+        (anyTm?'<td class="tm">'+(t||s.masterwork?'<span class="tmb">'+(t?'<span class="k">Temper</span>'+esc(t.affix)+(t.range?' <span class="muted">('+esc(t.range)+')</span>':t.manual?' <span class="muted">('+esc(t.manual)+')</span>':""):"")+
           (s.masterwork?(t?'<br>':"")+'<span class="k">MW</span>'+fmtPlain(s.masterwork):"")+'</span>':"")+'</td>':"")+'</tr>'; }).join("")+'</tbody></table></div>'+
       '<p class="phelp">★ = Greater Affix target. Numbers show stat priority on that item. Fallback = the 5th and 6th stat to keep if a drop misses one of the main picks (Uniques and Mythics roll fixed stats, so they have none). MW = the affix the Masterwork Capstone should land on.'+(anySk?' Each ring is one socket the item can hold, coloured by the gem (or showing the rune) that goes in it; an empty ring is an open socket for your best gem.':"")+'</p>';
   }
