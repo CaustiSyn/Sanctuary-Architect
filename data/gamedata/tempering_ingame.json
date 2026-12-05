@@ -1,0 +1,311 @@
+{
+  "source": "Transcribed by hand from Syl's in-game screenshots of the tempering lists, 2026-12-05 (Season 16). This file is the ground truth for temper names: game-data tempers (tempering.json) only pass where this file has no list for the slot yet, and then with a warning.",
+  "screenshots": {
+    "dba94705": "Offensive list (axe icons), bottom of the scroll: Damage Over Time .. Grenade Damage",
+    "b4e7cf2c": "Offensive list (axe icons), middle of the scroll: Damage .. Critical Strike Damage",
+    "454dd589": "Offensive list (axe icons), top of the scroll: Cold Damage .. Shade Damage",
+    "96a81b29": "WEAPONS (15) tab (crossed-sword icons), top: Lucky Hit Daze .. Attack Speed",
+    "670e4fa1": "WEAPONS (15) tab (crossed-sword icons), bottom: Critical Strike Chance .. Lucky Hit Shadow"
+  },
+  "notes": [
+    "The screenshots show no temper manual names (e.g. 'Worldly Finesse'), so guides name the in-game affix only.",
+    "The WEAPONS tab header reads 15 and all 15 lines are transcribed: it is complete. It has no per-skill tempers ('Chance for <skill> Projectiles to Cast Twice', '<skill> to Hit Twice', '<skill> Size'): those were derived from game text templates in PR 55 and do not exist in game.",
+    "The Offensive list's header is not visible; its name and its slots (weapons, gloves, amulet, rings) are assumed from the pre-S16 Offensive category. It may have more lines between the three screenshots.",
+    "class_hint marks lines that only help one class; the list itself is not class-filtered (it shows Paladin, Rogue and Druid lines together)."
+  ],
+  "unverified_slots": [
+    "Helm",
+    "Chest",
+    "Pants",
+    "Boots",
+    "Offhand",
+    "Gloves (non-offensive)",
+    "Amulet (non-offensive)",
+    "Ring (non-offensive)"
+  ],
+  "lists": [
+    {
+      "key": "weapons",
+      "label": "Weapons",
+      "complete": true,
+      "slots": [
+        "Weapon"
+      ],
+      "slots_assumed": false,
+      "affixes": [
+        {
+          "name": "Lucky Hit: Chance to Daze",
+          "line": "Lucky Hit: Up to a +[2.5 - 5.0]% Chance to Daze for 2 Seconds",
+          "range": "2.5-5.0%",
+          "screenshot": "96a81b29"
+        },
+        {
+          "name": "Lucky Hit: Chance to Freeze",
+          "line": "Lucky Hit: Up to a +[2.5 - 5.0]% Chance to Freeze for 2 Seconds",
+          "range": "2.5-5.0%",
+          "screenshot": "96a81b29"
+        },
+        {
+          "name": "Lucky Hit: Chance to Immobilize",
+          "line": "Lucky Hit: Up to a +[2.5 - 5.0]% Chance to Immobilize for 2 Seconds",
+          "range": "2.5-5.0%",
+          "screenshot": "96a81b29"
+        },
+        {
+          "name": "Lucky Hit: Chance to Slow",
+          "line": "Lucky Hit: Up to a +[2.5 - 5.0]% Chance to Slow for 2 Seconds",
+          "range": "2.5-5.0%",
+          "screenshot": "96a81b29"
+        },
+        {
+          "name": "Lucky Hit: Chance to Stun",
+          "line": "Lucky Hit: Up to a +[2.5 - 5.0]% Chance to Stun for 2 Seconds",
+          "range": "2.5-5.0%",
+          "screenshot": "96a81b29"
+        },
+        {
+          "name": "Lucky Hit: Chance to Deal Physical Damage",
+          "line": "Lucky Hit: Up to a 40% Chance to Deal +[1,500 - 2,400] Physical Damage",
+          "range": "1,500-2,400",
+          "screenshot": "96a81b29"
+        },
+        {
+          "name": "Lucky Hit: Chance to Deal Fire Damage",
+          "line": "Lucky Hit: Up to a 40% Chance to Deal +[1,500 - 2,400] Fire Damage",
+          "range": "1,500-2,400",
+          "screenshot": "96a81b29"
+        },
+        {
+          "name": "Lucky Hit: Chance to Deal Lightning Damage",
+          "line": "Lucky Hit: Up to a 40% Chance to Deal +[1,500 - 2,400] Lightning Damage",
+          "range": "1,500-2,400",
+          "screenshot": "96a81b29"
+        },
+        {
+          "name": "Attack Speed",
+          "line": "+[2.0 - 4.0]% Attack Speed",
+          "range": "2.0-4.0%",
+          "screenshot": "96a81b29"
+        },
+        {
+          "name": "Critical Strike Chance",
+          "line": "+[1.0 - 2.5]% Critical Strike Chance",
+          "range": "1.0-2.5%",
+          "screenshot": "670e4fa1"
+        },
+        {
+          "name": "Lucky Hit: Chance to Make Enemies Vulnerable",
+          "line": "Lucky Hit: Up to a +[2.5 - 5.0]% Chance to Make Enemies Vulnerable for [2] Seconds",
+          "range": "2.5-5.0%",
+          "screenshot": "670e4fa1"
+        },
+        {
+          "name": "Lucky Hit: Chance to Weaken",
+          "line": "Lucky Hit: Up to a +[2.5 - 5.0]% Chance to Weaken for 2 Seconds",
+          "range": "2.5-5.0%",
+          "screenshot": "670e4fa1"
+        },
+        {
+          "name": "Lucky Hit: Chance to Deal Cold Damage",
+          "line": "Lucky Hit: Up to a 40% Chance to Deal +[1,500 - 2,400] Cold Damage",
+          "range": "1,500-2,400",
+          "screenshot": "670e4fa1"
+        },
+        {
+          "name": "Lucky Hit: Chance to Deal Poisoning Damage",
+          "line": "Lucky Hit: Up to a 40% Chance to Deal [1,500 - 2,400] Poisoning Damage over 10 seconds",
+          "range": "1,500-2,400",
+          "screenshot": "670e4fa1",
+          "aliases": [
+            "Lucky Hit: Chance to Deal Poison Damage"
+          ]
+        },
+        {
+          "name": "Lucky Hit: Chance to Deal Shadow Damage",
+          "line": "Lucky Hit: Up to a 40% Chance to Deal +[1,500 - 2,400] Shadow Damage",
+          "range": "1,500-2,400",
+          "screenshot": "670e4fa1"
+        }
+      ]
+    },
+    {
+      "key": "offensive",
+      "label": "Offensive",
+      "complete": false,
+      "slots": [
+        "Weapon",
+        "Gloves",
+        "Amulet",
+        "Ring"
+      ],
+      "slots_assumed": true,
+      "affixes": [
+        {
+          "name": "Cold Damage",
+          "line": "+[20 - 40]% Cold Damage",
+          "range": "20-40%",
+          "screenshot": "454dd589"
+        },
+        {
+          "name": "Poison Damage",
+          "line": "+[20 - 40]% Poison Damage",
+          "range": "20-40%",
+          "screenshot": "454dd589"
+        },
+        {
+          "name": "Shadow Damage",
+          "line": "+[20 - 40]% Shadow Damage",
+          "range": "20-40%",
+          "screenshot": "454dd589"
+        },
+        {
+          "name": "Damage when Spending Resolve",
+          "line": "+[40.0 - 60.0]% Damage when Spending Resolve",
+          "range": "40.0-60.0%",
+          "screenshot": "454dd589",
+          "class_hint": "Paladin"
+        },
+        {
+          "name": "Damage Per Overpower Stack",
+          "line": "+[3.0 - 4.5]% Damage Per Overpower Stack",
+          "range": "3.0-4.5%",
+          "screenshot": "454dd589"
+        },
+        {
+          "name": "Imbuement Potency",
+          "line": "[7.0 - 10.0]% Imbuement Potency",
+          "range": "7.0-10.0%",
+          "screenshot": "454dd589",
+          "class_hint": "Rogue"
+        },
+        {
+          "name": "Imbued Damage",
+          "line": "+[20.0 - 40.0]% Imbued Damage",
+          "range": "20.0-40.0%",
+          "screenshot": "454dd589",
+          "class_hint": "Rogue"
+        },
+        {
+          "name": "Shade Damage",
+          "line": "+[20.0 - 40.0]% Shade Damage",
+          "range": "20.0-40.0%",
+          "screenshot": "454dd589"
+        },
+        {
+          "name": "Damage",
+          "line": "+[15 - 30]% Damage",
+          "range": "15-30%",
+          "screenshot": "b4e7cf2c"
+        },
+        {
+          "name": "Damage to Crowd Controlled Enemies",
+          "line": "+[20.0 - 40.0]% Damage to Crowd Controlled Enemies",
+          "range": "20.0-40.0%",
+          "screenshot": "b4e7cf2c"
+        },
+        {
+          "name": "Damage to Close Enemies",
+          "line": "+[20.0 - 40.0]% Damage to Close Enemies",
+          "range": "20.0-40.0%",
+          "screenshot": "b4e7cf2c"
+        },
+        {
+          "name": "Damage to Distant Enemies",
+          "line": "+[20.0 - 40.0]% Damage to Distant Enemies",
+          "range": "20.0-40.0%",
+          "screenshot": "b4e7cf2c"
+        },
+        {
+          "name": "Cutthroat Damage",
+          "line": "+[20.0 - 40.0]% Cutthroat Damage",
+          "range": "20.0-40.0%",
+          "screenshot": "b4e7cf2c",
+          "class_hint": "Rogue"
+        },
+        {
+          "name": "Marksman Damage",
+          "line": "+[20.0 - 40.0]% Marksman Damage",
+          "range": "20.0-40.0%",
+          "screenshot": "b4e7cf2c",
+          "class_hint": "Rogue"
+        },
+        {
+          "name": "Agility Damage",
+          "line": "+[20.0 - 40.0]% Agility Damage",
+          "range": "20.0-40.0%",
+          "screenshot": "b4e7cf2c",
+          "class_hint": "Rogue"
+        },
+        {
+          "name": "Damage per Combo Point Spent",
+          "line": "+[10.0 - 15.0]% Damage per Combo Point Spent",
+          "range": "10.0-15.0%",
+          "screenshot": "b4e7cf2c",
+          "class_hint": "Rogue"
+        },
+        {
+          "name": "Critical Strike Damage",
+          "line": "+[30 - 50]% Critical Strike Damage",
+          "range": "30-50%",
+          "screenshot": "b4e7cf2c"
+        },
+        {
+          "name": "Damage Over Time",
+          "line": "+[30 - 50]% Damage Over Time",
+          "range": "30-50%",
+          "screenshot": "dba94705"
+        },
+        {
+          "name": "Vulnerable Damage",
+          "line": "+[20 - 40]% Vulnerable Damage",
+          "range": "20-40%",
+          "screenshot": "dba94705"
+        },
+        {
+          "name": "Physical Damage",
+          "line": "+[20 - 40]% Physical Damage",
+          "range": "20-40%",
+          "screenshot": "dba94705"
+        },
+        {
+          "name": "Fire Damage",
+          "line": "+[20 - 40]% Fire Damage",
+          "range": "20-40%",
+          "screenshot": "dba94705"
+        },
+        {
+          "name": "Lightning Damage",
+          "line": "+[20 - 40]% Lightning Damage",
+          "range": "20-40%",
+          "screenshot": "dba94705"
+        },
+        {
+          "name": "Holy Damage",
+          "line": "+[20 - 40]% Holy Damage",
+          "range": "20-40%",
+          "screenshot": "dba94705"
+        },
+        {
+          "name": "Trap Damage",
+          "line": "+[20.0 - 40.0]% Trap Damage",
+          "range": "20.0-40.0%",
+          "screenshot": "dba94705",
+          "class_hint": "Rogue"
+        },
+        {
+          "name": "Traps Arm Faster",
+          "line": "Traps Arm [0.4 - 0.6] Seconds Faster",
+          "range": "0.4-0.6s",
+          "screenshot": "dba94705",
+          "class_hint": "Rogue"
+        },
+        {
+          "name": "Grenade Damage",
+          "line": "+[20.0 - 40.0]% Grenade Damage",
+          "range": "20.0-40.0%",
+          "screenshot": "dba94705"
+        }
+      ]
+    }
+  ]
+}

@@ -169,15 +169,18 @@ Guidance that makes the output feel like a real guide:
   a trigger the skill bar can meet, same job, Offering cost, ease of finding); write your own only
   to override, and it refuses fake runes or a stand-in of the wrong type.
 - **Tempering & Masterworking (required, every slot of every stage).** Give each slot one
-  `temper` as `"Manual: Affix"` (the manual's in-game name, then the affix you pick; one per item)
-  and a `masterwork` Capstone target (the affix to reroll the +50% Capstone onto: one of the slot's
-  affixes or its temper). Pick tempers that serve this build: the main skill's weapon augment
-  (extra projectiles / hit twice / double damage), its skill-tag Offensive tempers on gloves and
-  jewellery, then the Stat Priority multipliers; Maximum Life on armour, Movement Speed on boots
-  unless the build needs something else there. The renderer rejects a temper that is not the
-  class's or does not fit the slot (game data in `data/gamedata/tempering.json`). Masterwork
-  targets are required on Endgame Mid and Final, and left out while leveling. See "Tempering &
-  Masterworking" in `references/build-schema.md`.
+  `temper` (one per item) and a `masterwork` Capstone target (the affix to reroll the +50% Capstone
+  onto: one of the slot's affixes or its temper). Weapons, gloves, rings and amulet take an in-game
+  line from `data/gamedata/tempering_ingame.json` (transcribed from in-game screenshots), written
+  exactly as the game shows it with no manual name: e.g. `"Cutthroat Damage"`,
+  `"Critical Strike Damage"`, `"Lucky Hit: Chance to Make Enemies Vulnerable"` (WEAPONS list:
+  weapons only). **There are no per-skill tempers in game** ("Chance for <skill> Projectiles to Cast
+  Twice", "<skill> to Hit Twice", "<skill> Size"): use the Offensive line for the main skill's tag or
+  damage type (Cutthroat/Marksman/Agility/Imbued/Trap Damage, Fire/Lightning/... Damage), then the
+  Stat Priority multipliers. Armour, boots and off-hand have no screenshot yet: use the game-data
+  `"Manual: Affix"` (Maximum Life on armour, Movement Speed on boots), which renders with a warning.
+  The renderer rejects anything else. Masterwork targets are required on Endgame Mid and Final, and
+  left out while leveling. See "Tempering & Masterworking" in `references/build-schema.md`.
 - Set `meta.slug` only to avoid a collision; the default is `<build-name>-<purpose>`.
 - **Submitter.** Set `meta.submitted_by` to the GitHub login of the person who asked for
   the build (the requester's login from the session or PR attribution), or `Claude` when no

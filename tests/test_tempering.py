@@ -2,6 +2,7 @@
 slot, one temper per item, a Masterwork Capstone target on endgame gear, the engine fills both,
 and every guide in the repo passes (run: python -m unittest discover -s tests)."""
 import json
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -52,42 +53,65 @@ class GameData(unittest.TestCase):
 
 
 class InGameNames(unittest.TestCase):
-    """Temper lines must be the game's wording. Placeholder affixes ("+100 All Stats") are named
-    from the game's AttributeDescriptions templates, never invented from the affix id."""
+    """Temper names are the in-game lines from Syl's screenshots (data/gamedata/tempering_ingame.json).
+    The game has no per-skill tempers: 'Chance for Dance of Knives Projectiles to Cast Twice' (PR 55,
+    derived from text templates) does not exist and must fail."""
 
-    def affixes(self, cls):
-        return {a["text"]: a for m in tempering.manuals(cls) for a in m["affixes"]}
+    def test_screenshot_lists(self):
+        lists = {l["key"]: l for l in tempering.ingame()["lists"]}
+        self.assertEqual(len(lists["weapons"]["affixes"]), 15)  # header reads WEAPONS (15)
+        self.assertTrue(lists["weapons"]["complete"])
+        names = {a["name"] for l in lists.values() for a in l["affixes"]}
+        for n in ("Cutthroat Damage", "Agility Damage", "Critical Strike Damage", "Damage",
+                  "Lucky Hit: Chance to Make Enemies Vulnerable", "Attack Speed", "Imbuement Potency"):
+            self.assertIn(n, names)
+        self.assertFalse([n for n in names if re.search(r"Twice|Size|Double", n)])
 
-    def test_projectile_tempers_use_the_cast_twice_line(self):
-        rogue = self.affixes("Rogue")
-        self.assertIn("Chance for Dance of Knives Projectiles to Cast Twice", rogue)
-        self.assertEqual(rogue["Chance for Dance of Knives Projectiles to Cast Twice"]["source"], "template")
-        self.assertIn("Chance for Penetrating Shot Projectiles to Cast Twice", rogue)
-        self.assertIn("Chance for Rain of Arrows Waves to Cast Twice", rogue)  # per-skill override
-        self.assertIn("Shadow Step Cleaves for Damage", rogue)
-        self.assertIn("Chance for Ball Lightning Projectiles to Cast Twice", self.affixes("Sorcerer"))
+    def test_per_skill_tempers_fail_everywhere(self):
+        for cls, slot, t in [("Rogue", "Weapon", "Agile Augments: Chance for Dance of Knives Projectiles to Cast Twice"),
+                             ("Rogue", "Weapon", "Chance for Dance of Knives Projectiles to Cast Twice"),
+                             ("Rogue", "Gloves", "Agile Augments: Chance for Flurry to Hit Twice"),
+                             ("Sorcerer", "Weapon", "Chance for Ball Lightning Projectiles to Cast Twice"),
+                             ("Sorcerer", "Offhand", "Sorcerer Innovation - Fiery: Incinerate Size"),
+                             ("Barbarian", "Weapon", "Core Augments — Barbarian: Chance for Whirlwind to Deal Double Damage"),
+                             ("Rogue", "Gloves", "Cutthroat Finesse: Cutthroat Critical Strike Chance"),
+                             ("Rogue", "Amulet", "Worldly Stability: Cooldown Reduction")]:
+            e, _, _ = tempering.verdict(cls, slot, t)
+            self.assertTrue(e, (cls, slot, t))
 
-    def test_no_invented_projectile_lines(self):
-        for cls, ms in tempering.table()["manuals"].items():
-            for m in ms:
-                for a in m["affixes"]:
-                    self.assertNotIn("Fires Additional Projectiles", a["text"], (cls, m["manual"]))
-                    self.assertIn(a.get("source"), {"game", "template", "derived"}, (cls, a))
+    def test_in_game_lines_pass_without_manual(self):
+        for slot, t in [("Weapon", "Cutthroat Damage"), ("Weapon", "Lucky Hit: Chance to Make Enemies Vulnerable"),
+                        ("Gloves", "Critical Strike Damage"), ("Ring", "Vulnerable Damage"), ("Amulet", "Imbuement Potency")]:
+            e, w, r = tempering.verdict("Rogue", slot, t)
+            self.assertEqual((e, w), ([], []), (slot, t))
+            self.assertTrue(r["verified"])
+        self.assertEqual(tempering.resolve("Rogue", "Weapon", "Lucky Hit: Chance to Deal Poison Damage")["affix"],
+                         "Lucky Hit: Chance to Deal Poisoning Damage")  # alias
 
-    def test_near_miss_names_fail(self):
-        r = tempering.resolve("Rogue", "Weapon", "Agile Augments: Dance of Knives Fires Additional Projectiles")
-        self.assertIn("error", r)
-        r = tempering.resolve("Rogue", "Weapon", "Agile Augments: Dance of Knives Projectiles")  # partial
-        self.assertIn("error", r)
-        r = tempering.resolve("Rogue", "Weapon", "Agile Augments: Chance for Dance of Knives Projectiles to Cast Twice")
-        self.assertEqual((r["manual"], r["fits"]), ("Agile Augments", True))
-        bad = [{"slot": "Weapon", "item": "x", "rarity": "Legendary", "affixes": ["Attack Speed"],
-                "temper": "Agile Augments: Dance of Knives Fires Additional Projectiles", "masterwork": "Attack Speed"}]
-        self.assertTrue(any("not a Rogue temper" in e for e in errors(guide(bad))))
+    def test_weapons_list_is_weapons_only(self):
+        e, _, _ = tempering.verdict("Rogue", "Gloves", "Lucky Hit: Chance to Make Enemies Vulnerable")
+        self.assertTrue(any("cannot be applied to Gloves" in x for x in e))
 
-    def test_engine_picks_the_real_dok_temper(self):
-        weapon, _ = tempering.skill_wants("Rogue", "Dance of Knives")
-        self.assertEqual(weapon[0], "Agile Augments: Chance for Dance of Knives Projectiles to Cast Twice")
+    def test_old_manual_prefix_warns(self):
+        e, w, r = tempering.verdict("Rogue", "Gloves", "Worldly Finesse: Vulnerable Damage")
+        self.assertEqual(e, [])
+        self.assertTrue(any("no manual names" in x for x in w))
+        self.assertEqual(tempering.canonical(r), "Vulnerable Damage")
+
+    def test_unverified_slots_warn(self):
+        e, _, r = tempering.verdict("Rogue", "Helm", "Worldly Endurance: Maximum Life")
+        self.assertEqual(e, [])
+        self.assertFalse(r["verified"])
+        slots = [{"slot": "Helm", "item": "x", "rarity": "Legendary", "affixes": ["Maximum Life"],
+                  "temper": "Worldly Endurance: Maximum Life", "masterwork": "Maximum Life"}]
+        w = tempering.problems(guide(slots), gear_stages.resolved(guide(slots)))[1]
+        self.assertTrue(any("not yet checked in game" in x for x in w))
+
+    def test_engine_picks_the_skill_tag_line(self):
+        weapon, offense = tempering.skill_wants("Rogue", "Dance of Knives", ["Cutthroat", "Imbueable", "Physical"])
+        self.assertEqual(weapon[0], "Cutthroat Damage")
+        self.assertIn("Physical Damage", offense)
+        self.assertEqual(tempering.skill_wants("Barbarian", "Rally", ["Cutthroat"]), ([], []))  # Rogue-only line
 
 
 class Resolve(unittest.TestCase):
@@ -97,7 +121,7 @@ class Resolve(unittest.TestCase):
         r = tempering.resolve("Rogue", "Chest", "Defensive: Maximum Life")
         self.assertEqual(r["manual"], "Worldly Endurance")
         r = tempering.resolve("Rogue", "Weapon 1", "Elemental Surge — Night: Lucky Hit: Chance to Deal Poison Damage")
-        self.assertTrue(r["fits"])
+        self.assertTrue(r["fits"] and r["verified"])
 
     def test_off_hand_is_a_weapon_for_dual_wielders(self):
         self.assertEqual(tempering.slot_type("Off-Hand", "Rogue"), "Weapon")
@@ -109,7 +133,7 @@ class Resolve(unittest.TestCase):
 class Rules(unittest.TestCase):
     def ok_slots(self):
         return [{"slot": "Gloves", "item": "x", "rarity": "Legendary", "affixes": ["Critical Strike Chance"],
-                 "temper": "Cutthroat Finesse: Cutthroat Critical Strike Chance", "masterwork": "Critical Strike Chance"},
+                 "temper": "Cutthroat Damage", "masterwork": "Critical Strike Chance"},
                 {"slot": "Boots", "item": "y", "rarity": "Legendary", "affixes": ["Movement Speed"],
                  "temper": "Natural Motion: Movement Speed", "masterwork": "Movement Speed"}]
 
@@ -123,14 +147,14 @@ class Rules(unittest.TestCase):
 
     def test_one_temper_per_item(self):
         s = self.ok_slots()
-        s[0]["temper"] = ["Worldly Finesse: Vulnerable Damage", "Worldly Finesse: Critical Strike Damage"]
+        s[0]["temper"] = ["Vulnerable Damage", "Critical Strike Damage"]
         self.assertTrue(any("one tempered affix" in e for e in errors(guide(s))))
 
     def test_unknown_or_other_class_temper(self):
         s = self.ok_slots()
         s[0]["temper"] = "Core Augments — Barbarian: Chance for Whirlwind to Deal Double Damage"
-        self.assertTrue(any("not a Rogue temper" in e for e in errors(guide(s))))
-        s[0]["temper"] = "Worldly Finesse: Chance for Whirlwind to Deal Double Damage"
+        self.assertTrue(any("not on the in-game temper lists for Gloves" in e for e in errors(guide(s))))
+        s[1]["temper"] = "Barbarian Motion: Leap Cooldown Reduction"  # another class's manual, unverified slot
         self.assertTrue(any("not a Rogue temper" in e for e in errors(guide(s))))
 
     def test_every_slot_needs_a_temper_and_endgame_a_masterwork(self):
@@ -145,7 +169,10 @@ class Rules(unittest.TestCase):
     def test_annotate_resolves_for_the_template(self):
         d = guide(self.ok_slots())
         st = tempering.annotate(d, gear_stages.resolved(d))
-        self.assertEqual(st[0]["slots"][0]["_temper"]["manual"], "Cutthroat Finesse")
+        self.assertEqual((st[0]["slots"][0]["_temper"]["affix"], st[0]["slots"][0]["_temper"]["category"]),
+                         ("Cutthroat Damage", "Offensive"))
+        self.assertTrue(st[0]["slots"][0]["_temper"]["verified"])
+        self.assertFalse(st[0]["slots"][1]["_temper"]["verified"])
         self.assertIn("Capstone", st[-1]["masterwork_plan"])
 
 
@@ -161,7 +188,7 @@ class Engine(unittest.TestCase):
 
     def test_engine_temper_names_are_game_names(self):
         names = gstages.temper_names([{"family": "Damage_Generic_to_Vulnerable"}], "Rogue")
-        self.assertEqual(names, ["Worldly Finesse: Vulnerable Damage"])
+        self.assertEqual(names, ["Vulnerable Damage"])
 
 
 class Repo(unittest.TestCase):

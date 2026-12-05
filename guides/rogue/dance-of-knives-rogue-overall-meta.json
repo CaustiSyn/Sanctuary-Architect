@@ -859,7 +859,7 @@
         "greater_affixes": [
           "Critical Strike Chance"
         ],
-        "temper": "Worldly Finesse: Vulnerable Damage",
+        "temper": "Vulnerable Damage",
         "masterwork": "Critical Strike Chance"
       },
       {
@@ -915,7 +915,7 @@
         "greater_affixes": [
           "Ranks to Core Skills"
         ],
-        "temper": "Skillful Finesse: Imbuement Potency",
+        "temper": "Imbuement Potency",
         "masterwork": "Ranks to Core Skills",
         "socket": "Grand Diamond",
         "fallback_affixes": [
@@ -937,7 +937,7 @@
         "greater_affixes": [
           "Vulnerable Damage Multiplier"
         ],
-        "temper": "Worldly Finesse: Damage Over Time",
+        "temper": "Damage Over Time",
         "masterwork": "Vulnerable Damage Multiplier",
         "socket": "Grand Diamond",
         "fallback_affixes": [
@@ -959,7 +959,7 @@
         "greater_affixes": [
           "Vulnerable Damage Multiplier"
         ],
-        "temper": "Worldly Finesse: Damage Over Time",
+        "temper": "Damage Over Time",
         "masterwork": "Vulnerable Damage Multiplier",
         "socket": "Grand Diamond",
         "fallback_affixes": [
@@ -981,7 +981,7 @@
         "greater_affixes": [
           "Damage over Time Multiplier"
         ],
-        "temper": "Elemental Surge — Night: Lucky Hit: Chance to Deal Poison Damage",
+        "temper": "Lucky Hit: Chance to Deal Poisoning Damage",
         "masterwork": "Damage over Time Multiplier",
         "socket": "Grand Emerald"
       },
@@ -999,7 +999,7 @@
         "greater_affixes": [
           "Poison Damage Multiplier"
         ],
-        "temper": "Agile Augments: Chance for Dance of Knives Projectiles to Cast Twice",
+        "temper": "Imbued Damage",
         "masterwork": "Poison Damage Multiplier",
         "socket": "Grand Emerald"
       },
@@ -1017,7 +1017,7 @@
         "greater_affixes": [
           "Critical Strike Damage Multiplier"
         ],
-        "temper": "Worldly Finesse: Damage Over Time",
+        "temper": "Damage Over Time",
         "masterwork": "Critical Strike Damage Multiplier",
         "socket": "2x Grand Emerald",
         "fallback_affixes": [
@@ -1183,7 +1183,7 @@
               "Ranks to Dance of Knives",
               "Vulnerable Damage Multiplier"
             ],
-            "temper": "Worldly Finesse: Vulnerable Damage",
+            "temper": "Vulnerable Damage",
             "masterwork": "Critical Strike Chance",
             "fallback_affixes": [
               "All Damage Multiplier",
@@ -1238,7 +1238,7 @@
               "Damage over Time Multiplier",
               "Critical Strike Damage Multiplier"
             ],
-            "temper": "Skillful Finesse: Imbuement Potency",
+            "temper": "Imbuement Potency",
             "masterwork": "Ranks to Core Skills",
             "fallback_affixes": [
               "All Damage Multiplier",
@@ -1260,7 +1260,7 @@
             "greater_affixes": [
               "Vulnerable Damage Multiplier"
             ],
-            "temper": "Worldly Finesse: Damage Over Time",
+            "temper": "Damage Over Time",
             "masterwork": "Vulnerable Damage Multiplier",
             "socket": "Grand Diamond",
             "fallback_affixes": [
@@ -1282,7 +1282,7 @@
             "greater_affixes": [
               "Vulnerable Damage Multiplier"
             ],
-            "temper": "Worldly Finesse: Damage Over Time",
+            "temper": "Damage Over Time",
             "masterwork": "Vulnerable Damage Multiplier",
             "socket": "Grand Diamond",
             "fallback_affixes": [
@@ -1304,7 +1304,7 @@
             "greater_affixes": [
               "Damage over Time Multiplier"
             ],
-            "temper": "Elemental Surge — Night: Lucky Hit: Chance to Deal Poison Damage",
+            "temper": "Lucky Hit: Chance to Deal Poisoning Damage",
             "masterwork": "Damage over Time Multiplier",
             "socket": "Grand Emerald"
           },
@@ -1319,7 +1319,7 @@
               "Weapon Damage",
               "Maximum Life"
             ],
-            "temper": "Agile Augments: Chance for Dance of Knives Projectiles to Cast Twice",
+            "temper": "Imbued Damage",
             "masterwork": "Poison Damage Multiplier",
             "fallback_affixes": [
               "All Damage Multiplier",
@@ -1341,7 +1341,7 @@
             "greater_affixes": [
               "Critical Strike Damage Multiplier"
             ],
-            "temper": "Worldly Finesse: Damage Over Time",
+            "temper": "Damage Over Time",
             "masterwork": "Critical Strike Damage Multiplier",
             "socket": "2x Grand Emerald",
             "fallback_affixes": [
@@ -1412,7 +1412,7 @@
             "greater_affixes": [
               "Critical Strike Chance"
             ],
-            "temper": "Worldly Finesse: Vulnerable Damage",
+            "temper": "Vulnerable Damage",
             "masterwork": "Critical Strike Chance"
           },
           {
@@ -1468,7 +1468,7 @@
             "greater_affixes": [
               "Ranks to Core Skills"
             ],
-            "temper": "Skillful Finesse: Imbuement Potency",
+            "temper": "Imbuement Potency",
             "masterwork": "Ranks to Core Skills",
             "socket": "Grand Diamond",
             "fallback_affixes": [
@@ -1490,7 +1490,7 @@
             "greater_affixes": [
               "Vulnerable Damage Multiplier"
             ],
-            "temper": "Worldly Finesse: Damage Over Time",
+            "temper": "Damage Over Time",
             "masterwork": "Vulnerable Damage Multiplier",
             "socket": "Grand Diamond",
             "fallback_affixes": [
@@ -1512,7 +1512,7 @@
             "greater_affixes": [
               "Vulnerable Damage Multiplier"
             ],
-            "temper": "Worldly Finesse: Damage Over Time",
+            "temper": "Damage Over Time",
             "masterwork": "Vulnerable Damage Multiplier",
             "socket": "Grand Diamond",
             "fallback_affixes": [
@@ -1534,7 +1534,7 @@
             "greater_affixes": [
               "Damage over Time Multiplier"
             ],
-            "temper": "Elemental Surge — Night: Lucky Hit: Chance to Deal Poison Damage",
+            "temper": "Lucky Hit: Chance to Deal Poisoning Damage",
             "masterwork": "Damage over Time Multiplier",
             "socket": "Grand Emerald"
           },
@@ -1552,7 +1552,7 @@
             "greater_affixes": [
               "Poison Damage Multiplier"
             ],
-            "temper": "Agile Augments: Chance for Dance of Knives Projectiles to Cast Twice",
+            "temper": "Imbued Damage",
             "masterwork": "Poison Damage Multiplier",
             "socket": "Grand Emerald"
           },
@@ -1570,7 +1570,7 @@
             "greater_affixes": [
               "Critical Strike Damage Multiplier"
             ],
-            "temper": "Worldly Finesse: Damage Over Time",
+            "temper": "Damage Over Time",
             "masterwork": "Critical Strike Damage Multiplier",
             "socket": "2x Grand Emerald",
             "fallback_affixes": [
@@ -1671,7 +1671,7 @@
             "greater_affixes": [
               "Critical Strike Chance"
             ],
-            "temper": "Worldly Finesse: Vulnerable Damage",
+            "temper": "Vulnerable Damage",
             "masterwork": "Critical Strike Chance"
           },
           {
@@ -1727,7 +1727,7 @@
             "greater_affixes": [
               "Ranks to Core Skills"
             ],
-            "temper": "Skillful Finesse: Imbuement Potency",
+            "temper": "Imbuement Potency",
             "masterwork": "Ranks to Core Skills",
             "socket": "Grand Diamond",
             "fallback_affixes": [
@@ -1749,7 +1749,7 @@
             "greater_affixes": [
               "Vulnerable Damage Multiplier"
             ],
-            "temper": "Worldly Finesse: Damage Over Time",
+            "temper": "Damage Over Time",
             "masterwork": "Vulnerable Damage Multiplier",
             "socket": "Grand Diamond",
             "fallback_affixes": [
@@ -1771,7 +1771,7 @@
             "greater_affixes": [
               "Vulnerable Damage Multiplier"
             ],
-            "temper": "Worldly Finesse: Damage Over Time",
+            "temper": "Damage Over Time",
             "masterwork": "Vulnerable Damage Multiplier",
             "socket": "Grand Diamond"
           },
@@ -1789,7 +1789,7 @@
             "greater_affixes": [
               "Damage over Time Multiplier"
             ],
-            "temper": "Elemental Surge — Night: Lucky Hit: Chance to Deal Poison Damage",
+            "temper": "Lucky Hit: Chance to Deal Poisoning Damage",
             "masterwork": "Damage over Time Multiplier",
             "socket": "Grand Emerald"
           },
@@ -1807,7 +1807,7 @@
             "greater_affixes": [
               "Poison Damage Multiplier"
             ],
-            "temper": "Agile Augments: Chance for Dance of Knives Projectiles to Cast Twice",
+            "temper": "Imbued Damage",
             "masterwork": "Poison Damage Multiplier",
             "socket": "Grand Emerald"
           },
@@ -1825,7 +1825,7 @@
             "greater_affixes": [
               "Critical Strike Damage Multiplier"
             ],
-            "temper": "Worldly Finesse: Damage Over Time",
+            "temper": "Damage Over Time",
             "masterwork": "Critical Strike Damage Multiplier",
             "socket": "2x Grand Emerald",
             "fallback_affixes": [
@@ -1899,7 +1899,7 @@
       },
       {
         "slot": "Gloves",
-        "manual": "Worldly Finesse",
+        "manual": "Offensive",
         "affix": "Vulnerable Damage"
       },
       {
@@ -1909,23 +1909,23 @@
       },
       {
         "slot": "Amulet",
-        "manual": "Skillful Finesse",
+        "manual": "Offensive",
         "affix": "Imbuement Potency"
       },
       {
         "slot": "Ring 1 / Ring 2 / Ranged",
-        "manual": "Worldly Finesse",
+        "manual": "Offensive",
         "affix": "Damage Over Time"
       },
       {
         "slot": "Weapon 1",
-        "manual": "Elemental Surge — Night",
-        "affix": "Lucky Hit: Chance to Deal Poison Damage"
+        "manual": "Weapons",
+        "affix": "Lucky Hit: Chance to Deal Poisoning Damage"
       },
       {
         "slot": "Weapon 2",
-        "manual": "Agile Augments",
-        "affix": "Chance for Dance of Knives Projectiles to Cast Twice"
+        "manual": "Offensive",
+        "affix": "Imbued Damage"
       }
     ],
     "masterworking": "Masterwork each piece to Quality 25, then reroll its Capstone (+50% to one affix) until it lands on the target: Helm: Ranks to Imbuement Skills; Chest: Maximum Life; Gloves: Critical Strike Chance; Pants: Dexterity; Boots: Maximum Life; Amulet: Ranks to Core Skills; Ring 1: Vulnerable Damage Multiplier; Ring 2: Vulnerable Damage Multiplier; Weapon 1: Damage over Time Multiplier; Weapon 2: Poison Damage Multiplier; Ranged: Critical Strike Damage Multiplier.",

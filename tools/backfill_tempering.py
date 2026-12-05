@@ -3,6 +3,9 @@
 Capstone target, from a per-build temper plan, and rewrite stats.tempering / stats.masterworking
 to match. One-off backfill for the guides written before per-slot tempering (Season 16).
 
+Weapon/gloves/ring/amulet picks are in-game lines from data/gamedata/tempering_ingame.json
+(Syl's screenshots); armour/boots/off-hand picks stay game-data "Manual: Affix" until verified.
+
 Each plan maps a slot (exact guide slot label first, then the slot type: Weapon, Offhand, Helm,
 Chest, Pants, Gloves, Boots, Amulet, Ring) to an ordered list of wanted tempers; the first one
 that exists for the class and fits the slot wins (skill/scripts/tempering.py checks it against
@@ -25,89 +28,93 @@ LIFE = ["Worldly Endurance: Maximum Life"]
 MS = ["Natural Motion: Movement Speed"]
 ARMOUR = {"Helm": LIFE, "Chest": LIFE, "Pants": LIFE, "Boots": MS}
 
+# Weapon, gloves, ring and amulet tempers are in-game lines from Syl's screenshots
+# (data/gamedata/tempering_ingame.json). There are no per-skill tempers in game: the old
+# "Chance for <skill> Projectiles to Cast Twice" / "Hit Twice" / "Double Damage" / "Size" picks are
+# replaced by the Offensive line for the skill's tag or damage type.
 PLANS = {
-    # Poison-imbued Dance of Knives (meta): Damage over Time + Vulnerable, Etna's second element.
+    # Poison-imbued Dance of Knives (meta): Damage over Time + Vulnerable, Imbued poison.
     "dok-poison": dict(ARMOUR, **{
-        "Weapon 1": ["Elemental Surge — Night: Lucky Hit: Chance to Deal Poison Damage"],
-        "Main Hand": ["Elemental Surge — Night: Lucky Hit: Chance to Deal Poison Damage"],
-        "Weapon 2": ["Agile Augments: Chance for Dance of Knives Projectiles to Cast Twice"],
-        "Off-Hand": ["Agile Augments: Chance for Dance of Knives Projectiles to Cast Twice"],
-        "Ranged": ["Worldly Finesse: Damage Over Time"],
-        "Weapon": ["Agile Augments: Chance for Dance of Knives Projectiles to Cast Twice"],
-        "Gloves": ["Worldly Finesse: Vulnerable Damage"],
-        "Ring": ["Worldly Finesse: Damage Over Time"],
-        "Amulet": ["Skillful Finesse: Imbuement Potency"],
+        "Weapon 1": ["Lucky Hit: Chance to Deal Poisoning Damage"],
+        "Main Hand": ["Lucky Hit: Chance to Deal Poisoning Damage"],
+        "Weapon 2": ["Imbued Damage"],
+        "Off-Hand": ["Imbued Damage"],
+        "Ranged": ["Damage Over Time"],
+        "Weapon": ["Imbued Damage"],
+        "Gloves": ["Vulnerable Damage"],
+        "Ring": ["Damage Over Time"],
+        "Amulet": ["Imbuement Potency"],
     }),
-    # AI Dance of Knives (Cutthroat crit + Vulnerable).
+    # AI Dance of Knives (Cutthroat crit + Vulnerable). DoK is a Cutthroat skill.
     "dok-crit": dict(ARMOUR, **{
-        "Weapon": ["Agile Augments: Chance for Dance of Knives Projectiles to Cast Twice"],
-        "Weapon (2H)": ["Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable"],
-        "Gloves": ["Cutthroat Finesse: Cutthroat Critical Strike Chance"],
-        "Ring": ["Worldly Finesse: Critical Strike Damage"],
-        "Amulet": ["Worldly Finesse: Vulnerable Damage"],
+        "Weapon": ["Cutthroat Damage"],
+        "Weapon (2H)": ["Lucky Hit: Chance to Make Enemies Vulnerable"],
+        "Gloves": ["Critical Strike Damage"],
+        "Ring": ["Critical Strike Damage"],
+        "Amulet": ["Vulnerable Damage"],
     }),
-    # Poison Flurry (bossing): Flurry hits twice, Imbuement Potency on jewellery.
+    # Poison Flurry (bossing): Imbued poison, Imbuement Potency on jewellery.
     "flurry-poison": dict(ARMOUR, **{
-        "Main Hand": ["Agile Augments: Chance for Flurry to Hit Twice"],
-        "Off-Hand": ["Elemental Surge — Night: Lucky Hit: Chance to Deal Poison Damage"],
-        "Ranged": ["Worldly Finesse: Damage Over Time"],
-        "Weapon": ["Agile Augments: Chance for Flurry to Hit Twice"],
-        "Gloves": ["Skillful Finesse: Imbuement Potency"],
-        "Ring 1": ["Skillful Finesse: Imbuement Potency"],
-        "Ring": ["Worldly Finesse: Damage Over Time"],
-        "Amulet": ["Skillful Finesse: Imbuement Potency"],
+        "Main Hand": ["Imbued Damage"],
+        "Off-Hand": ["Lucky Hit: Chance to Deal Poisoning Damage"],
+        "Ranged": ["Damage Over Time"],
+        "Weapon": ["Imbued Damage"],
+        "Gloves": ["Imbuement Potency"],
+        "Ring 1": ["Imbuement Potency"],
+        "Ring": ["Damage Over Time"],
+        "Amulet": ["Imbuement Potency"],
     }),
     # Penetrating Shot (Marksman crit + Vulnerable).
     "penshot": dict(ARMOUR, **{
-        "Weapon (2H)": ["Marksman Augments — Core: Chance for Penetrating Shot Projectiles to Cast Twice"],
-        "Ranged": ["Marksman Augments — Core: Chance for Penetrating Shot Projectiles to Cast Twice"],
-        "Weapon": ["Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable"],
-        "Gloves": ["Marksman Finesse: Marksman Critical Strike Chance"],
-        "Ring": ["Worldly Finesse: Critical Strike Damage"],
-        "Amulet": ["Worldly Finesse: Vulnerable Damage"],
+        "Weapon (2H)": ["Marksman Damage"],
+        "Ranged": ["Marksman Damage"],
+        "Weapon": ["Lucky Hit: Chance to Make Enemies Vulnerable"],
+        "Gloves": ["Damage to Distant Enemies"],
+        "Ring": ["Critical Strike Damage"],
+        "Amulet": ["Vulnerable Damage"],
     }),
-    # Whirlwind Barbarian (Vulnerable + crit, Berserking uptime).
+    # Whirlwind Barbarian (Vulnerable + crit, physical, in melee range).
     "whirlwind": dict(ARMOUR, **{
-        "Weapon": ["Core Augments — Barbarian: Chance for Whirlwind to Deal Double Damage"],
-        "Weapon (2H)": ["Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable"],
-        "Gloves": ["Worldly Finesse: Vulnerable Damage"],
-        "Ring": ["Worldly Finesse: Critical Strike Damage"],
-        "Amulet": ["Berserking Finesse: Damage While Berserking"],
+        "Weapon": ["Damage to Close Enemies"],
+        "Weapon (2H)": ["Lucky Hit: Chance to Make Enemies Vulnerable"],
+        "Gloves": ["Vulnerable Damage"],
+        "Ring": ["Critical Strike Damage"],
+        "Amulet": ["Physical Damage"],
     }),
     # Double Swing leveling (four-weapon Barbarian, resource-hungry).
     "double-swing": dict(ARMOUR, **{
-        "Dual-Wield 1": ["Core Augments — Barbarian: Chance for Double Swing to Hit Twice"],
-        "Dual-Wield 2": ["Berserking Augments: Double Swing Size"],
-        "Two-Handed Bludgeoning": ["Worldly Destruction: Critical Strike Chance"],
-        "Two-Handed Slashing": ["Worldly Destruction: Lucky Hit: Chance to Make Enemies Vulnerable"],
+        "Dual-Wield 1": ["Physical Damage"],
+        "Dual-Wield 2": ["Damage to Close Enemies"],
+        "Two-Handed Bludgeoning": ["Critical Strike Chance"],
+        "Two-Handed Slashing": ["Lucky Hit: Chance to Make Enemies Vulnerable"],
         "Pants": ["Worldly Endurance: Resistance to All Elements"],
-        "Gloves": ["Worldly Finesse: Critical Strike Damage"],
+        "Gloves": ["Critical Strike Damage"],
         "Ring 1": ["Worldly Stability: Resource Generation"],
-        "Ring": ["Berserking Finesse: Damage While Berserking"],
-        "Amulet": ["Worldly Stability: Cooldown Reduction"],
+        "Ring": ["Physical Damage"],
+        "Amulet": ["Damage to Close Enemies"],
     }),
     # Ball Lightning Sorcerer (Vulnerable + crit damage, cooldowns).
     "ball-lightning": dict(ARMOUR, **{
-        "Weapon": ["Shock Augments — Surge: Chance for Ball Lightning Projectiles to Cast Twice"],
+        "Weapon": ["Lightning Damage"],
         "Offhand": ["Worldly Fortune: Lucky Hit Chance"],
-        "Gloves": ["Worldly Finesse: Critical Strike Damage"],
-        "Ring": ["Worldly Finesse: Vulnerable Damage"],
-        "Amulet": ["Worldly Stability: Cooldown Reduction"],
+        "Gloves": ["Critical Strike Damage"],
+        "Ring": ["Vulnerable Damage"],
+        "Amulet": ["Lightning Damage"],
     }),
-    # Incinerate Sorcerer (Pyromancy, Vulnerable).
+    # Incinerate Sorcerer (fire, Vulnerable).
     "incinerate": dict(ARMOUR, **{
-        "Weapon": ["Pyromancy Augments — Fiery: Chance for Incinerate to Deal Double Damage"],
-        "Offhand": ["Sorcerer Innovation - Fiery: Incinerate Size"],
-        "Gloves": ["Worldly Finesse: Vulnerable Damage"],
-        "Ring": ["Worldly Finesse: Critical Strike Damage"],
-        "Amulet": ["Elemental Finesse: Pyromancy Damage"],
+        "Weapon": ["Fire Damage"],
+        "Offhand": ["Worldly Fortune: Lucky Hit Chance"],
+        "Gloves": ["Vulnerable Damage"],
+        "Ring": ["Critical Strike Damage"],
+        "Amulet": ["Fire Damage"],
     }),
-    # Layout demo (Warlock, generic manuals only).
+    # Layout demo (Warlock, generic tempers only).
     "demo": dict(ARMOUR, **{
-        "Weapon": ["Worldly Destruction: Critical Strike Chance"],
-        "Gloves": ["Worldly Finesse: Critical Strike Damage"],
-        "Ring": ["Worldly Finesse: Vulnerable Damage"],
-        "Amulet": ["Worldly Stability: Cooldown Reduction"],
+        "Weapon": ["Critical Strike Chance"],
+        "Gloves": ["Critical Strike Damage"],
+        "Ring": ["Vulnerable Damage"],
+        "Amulet": ["Damage"],
     }),
 }
 
