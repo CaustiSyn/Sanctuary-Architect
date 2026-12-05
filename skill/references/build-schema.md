@@ -503,8 +503,15 @@ Regenerate the IDs each season with `tools/lootfilter_from_d4data.py` (see its d
 Every guide gets a **War Plans** page: the nine War Plans point trees drawn like the in-game
 screen (War Plan Tactics, the seasonal tree, which is Tyrael's Boons in Season 16, and the
 seven activity trees), each with a point-by-point table: order, node, rank (from → to / max),
-stage and why. A stage tab (Starter / Mid Game / Endgame Final, or Starter / Legendary /
-Transition for leveling guides) lights the picks of that stage green.
+stage and why. Each tree has a level slider (its in-game level; War Plans level for Tactics):
+level L grants the points of the tree's first L `levels` rows from game data (Tyrael's Boons:
+1 per level, 4 at levels 25 and 26, 132 at level 126; activity trees 1 per level to 7;
+Tactics 1 per War Plans level, 3 at level 10). The page spends exactly those points down the
+plan, point by point, marks the points just added (violet), the next point (gold) and the level
+it arrives at. The stage buttons (Starter / Mid Game / Endgame Final, or Starter / Legendary /
+Transition) jump to the level where that stage's steps are all placed. Points a guide's own plan
+leaves unspent (e.g. a leveling plan) continue with the tree's default plan as "past the plan"
+steps. Level and zoom are saved per guide and tree.
 
 Nothing is required in the guide JSON. The trees come from game data
 (`skill/assets/warplans.json`, made by `tools/warplans_from_d4data.py`) and the plan from
