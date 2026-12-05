@@ -596,6 +596,15 @@ tr:hover td{background:var(--accent-soft)}
 .pager a .n{font-family:var(--font-head);color:var(--gold-bright)}
 .pager a.next{text-align:right}
 
+/* Wide screens: the Index button (here or in the app's bar) pops the chapter list out as a
+   dropdown at the top left, so it is in reach however far down the page you are. */
+@media (min-width:901px){
+  .layout>main{grid-column:2}
+  body.menu-open .sidebar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:8px;z-index:50;width:300px;max-height:calc(100vh - 16px);
+    box-shadow:0 14px 44px rgba(0,0,0,.6);border-color:var(--gold)}
+  body.menu-open .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:40}
+}
+
 footer{max-width:1240px;margin:0 auto;padding:18px;color:var(--muted);font-size:13px;border-top:1px solid var(--border);text-align:center}
 
 @media (max-width:900px){
@@ -2102,6 +2111,7 @@ document.addEventListener("click",function(e){
 });
 document.getElementById("menuBtn").onclick=function(){document.body.classList.toggle("menu-open");};
 document.getElementById("scrim").onclick=function(){document.body.classList.remove("menu-open");};
+document.addEventListener("keydown",function(e){ if(e.key==="Escape" && document.body.classList.contains("menu-open")) document.body.classList.remove("menu-open"); });
 /* Inside the app viewer the app's navigation bar replaces this top bar: it sends commands here. */
 var EMBEDDED = window.parent && window.parent !== window;
 if(EMBEDDED){
@@ -2109,7 +2119,7 @@ if(EMBEDDED){
   window.addEventListener("message",function(e){
     var d = e.data || {};
     if(d.type!=="sb-cmd") return;
-    if(d.cmd==="index") document.body.classList.toggle("menu-open");
+    if(d.cmd==="index"){ if(d.open===false) document.body.classList.remove("menu-open"); else document.body.classList.toggle("menu-open"); }
     else if(d.cmd==="theme" && (d.theme==="light"||d.theme==="dark")) document.documentElement.setAttribute("data-theme",d.theme);
     else if(d.cmd==="home") location.hash = "#/"+P[0].id;
     else if(d.cmd==="goto" && P.some(function(p){return p.id===d.page;})) location.hash = "#/"+d.page+(d.sec && /^[\w-]+$/.test(d.sec) ? "/"+d.sec : "");
@@ -2158,7 +2168,9 @@ document.addEventListener("click",function(e){
      frame, where a bare "#/..." href resolves against the app's URL and blanks the frame. */
   /* Ctrl/Cmd/Shift-click and middle-click are left to the browser, which opens the link's
      own URL (the app's URL for this chapter when embedded) in a new tab or window. */
-  if(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return;
+  /* An older app shell (no window.SB_APP) leaves the links as bare "#/..." that cannot open
+     anywhere else, so there a modified click just navigates in place. */
+  if((e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) && (!EMBEDDED || (window.SB_APP && window.SB_APP.base))) return;
   var a = e.target.closest && e.target.closest('a[href^="#"], a[data-h]');
   if(a && !a.hasAttribute("data-guide")){ e.preventDefault(); var h = a.getAttribute("data-h") || a.getAttribute("href"); if(location.hash === h) go(); else location.hash = h; return; }
   var g = e.target.closest && e.target.closest("[data-guide]");

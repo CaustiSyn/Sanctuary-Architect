@@ -437,6 +437,8 @@
   $("navBack").onclick = function () { history.back(); };
   $("navFwd").onclick = function () { history.forward(); };
   $("indexBtn").onclick = function () { toGuide({ type: "sb-cmd", cmd: "index" }); };
+  /* Esc closes the guide's Index dropdown even when the focus is still on the app's Index button */
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("viewer").hidden) toGuide({ type: "sb-cmd", cmd: "index", open: false }); });
   $("vthemeBtn").onclick = function () {
     cfg.theme = cfg.theme === "light" ? "dark" : "light";
     saveCfg(); applyTheme();
