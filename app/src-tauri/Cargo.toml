@@ -1,6 +1,6 @@
 [package]
 name = "sanctuary-architect"
-version = "0.1.5"
+version = "0.1.6"
 description = "Diablo 4 build guide browser. Unofficial fan app."
 edition = "2021"
 authors = ["Kevin Webb <kevinpwebb@gmail.com>", "Sylvain Duval <syncrosys@gmail.com>"]
@@ -16,6 +16,7 @@ tauri-build = { version = "2", features = [] }
 
 [dependencies]
 tauri = { version = "2", features = [] }
+serde_json = "1"
 
 [profile.release]
 lto = true
