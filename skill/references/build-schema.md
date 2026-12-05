@@ -363,7 +363,9 @@ Each board is routed at its glyph's planned level (`glyph_level` when it is a nu
 other radius with the same rotation and gates (`allocated_by_radius`). The page has a level box
 per glyph (saved per guide); it swaps in that radius's route, shades the radius on the map,
 rings the nodes that feed the glyph's bonus and shows whether its attribute threshold is met.
-The Paragon level slider goes to 300 (the level cap, plus up to 100 bonus points): points past
+The page has one "Paragon points" box (plus a slider): the user types their total, points spent
+plus points still available, up to 400 (the 300 level cap plus up to 100 points from seasonal
+activities), saved per guide (`sb-ppts:<guide>`; older level + bonus saves are summed into it). Points past
 the planned route go to the best-value nodes, nodes that feed a glyph in its radius first, then
 Rares, then Magic nodes, then the rest, nearest first.
 The guide shows the rotation as a ↻ badge on the map, the board chips and the Board Order list.

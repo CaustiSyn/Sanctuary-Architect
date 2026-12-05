@@ -250,7 +250,6 @@ tr:hover td{background:var(--accent-soft)}
 .plevel input[type=range]{flex:1;min-width:160px;accent-color:var(--gold)}
 .plevel input[type=number]{width:72px;background:var(--bg);color:var(--text);border:1px solid var(--border-strong);padding:4px 6px;font:inherit}
 .pnext{flex-basis:100%;font-size:13px;color:var(--muted)}
-.pbonus{display:inline-flex;align-items:center;gap:8px}
 .pspent{font-size:13px;color:var(--text)}
 .prad rect{fill:var(--pn-glyph);opacity:.14;stroke:none}
 .pn.inr{stroke:color-mix(in srgb,var(--pn-glyph) 55%,transparent)}
@@ -858,6 +857,8 @@ function glRadius(lv){ var r = glLevels()[0].radius; glLevels().forEach(function
 function glMax(){ return +GL_RULES.max_level||150; }
 function glLegFrom(){ return +GL_RULES.legendary_from||51; }
 function parCap(){ return +GL_RULES.paragon_level_cap||300; }
+/* Most Paragon points a character can hold: the level cap plus up to PAR_BONUS_MAX from seasonal activities. */
+function parPointsMax(){ return parCap()+PAR_BONUS_MAX; }
 function glHas(b){ return !!b.glyph && !/^[\s\-\u2014]*$/.test(b.glyph); }
 function glKey(b,i){ return "sb-glv:"+GUIDE_KEY+":"+(b.order||i+1); }
 function glPlan(b){
@@ -964,12 +965,12 @@ function parOrder(model){
     m.on.forEach(function(n){ if(!m.got[K(n)]) claim(m, n); });
   });
   model.core = count;
-  /* pass 3: points past the planned route, up to the Paragon level cap (300) plus bonus points.
+  /* pass 3: points past the planned route, up to the most Paragon points a character can hold (parPointsMax).
      Best value first: nodes that feed a glyph inside its radius (the node rarity it boosts, or the
      attribute a "For every 5 <attribute> purchased within range" glyph keeps scaling with; past the
      threshold, extra threshold attribute adds nothing to a node-boost glyph), then Rare and
      Legendary nodes, then Magic nodes (in radius first), then the rest (in radius first). Nearest first within a tier; the path to a node is taken with it. */
-  var CAP = parCap()+PAR_BONUS_MAX;
+  var CAP = parCap()+PAR_BONUS_MAX; // = parPointsMax()
   function parGlyphMet(m){ // threshold attribute in radius on the route and extra points so far
     var gl = m.gl; if(!gl || !gl.need) return true;
     return m.nodes.reduce(function(a,x){ return a+((x.on||x.ext)?(x.ga||0):0); },0) >= gl.need.amount;
@@ -1046,7 +1047,7 @@ function parSvg(model){
 function paragonMap(){
   var model = parModel(); if(!model.length) return "";
   var S = parSvg(model); parSvg.last = {model:model, box:S.box};
-  var total = model.reduce(function(a,m){return a+m.points;},0), cap = parCap();
+  var total = model.reduce(function(a,m){return a+m.points;},0), cap = parPointsMax();
   var chips = model.map(function(m){return '<button type="button" data-fb="'+m.i+'"><b>'+esc(m.ord)+'</b>'+esc(m.b.board)+parRotBadge(m.b,m.i)+'</button>';}).join("");
   var saved = model.reduce(function(a,m){return a+Math.max(0,parSaved(m.b));},0), turned = model.filter(function(m){return m.i && parRot(m.b);}).length;
   var legend = [["--pn-normal","Normal (stats)"],["--pn-magic","Magic"],["--pn-rare","Rare"],["--pn-leg","Legendary"],["--pn-glyph","Glyph socket"],["--pn-gate","Gate"]]
@@ -1056,11 +1057,9 @@ function paragonMap(){
     '<div class="ptools"><button class="btn" type="button" data-pz="in" aria-label="Zoom in">＋</button><button class="btn" type="button" data-pz="out" aria-label="Zoom out">－</button>'+
     '<button class="btn" type="button" data-pz="fit">Fit</button><button class="btn" type="button" data-pz="only" aria-pressed="false">Taken only</button>'+
     '<span class="spacer"></span><span class="pcount" title="Points the planned route needs at your glyph levels; points past it go to the best-value nodes">'+total+'-point route</span><button class="btn" type="button" data-pz="full" aria-label="Full screen">⛶</button></div>'+S.svg+'</div>'+
-    (total?'<div class="plevel"><label for="plv">Paragon level</label>'+
-      '<input type="range" id="plv" min="0" max="'+cap+'" value="'+total+'" step="1">'+
-      '<input type="number" id="plvn" min="0" max="'+cap+'" value="'+total+'" inputmode="numeric" aria-label="Paragon level">'+
-      '<span class="pbonus"><label for="pbon" title="Extra Paragon points from seasonal activities (Season Rank and the like), added on top of your Paragon level. Saved for every guide.">+ Bonus points</label>'+
-      '<input type="number" id="pbon" min="0" max="'+PAR_BONUS_MAX+'" value="0" inputmode="numeric"></span>'+
+    (total?'<div class="plevel"><label for="plvn" title="Your total Paragon points: points already spent plus points still available. Type it in, or drag the slider. Saved per guide.">Paragon points</label>'+
+      '<input type="number" id="plvn" min="0" max="'+cap+'" value="'+total+'" inputmode="numeric" aria-label="Paragon points (spent plus available)">'+
+      '<input type="range" id="plv" min="0" max="'+cap+'" value="'+total+'" step="1" aria-label="Paragon points slider">'+
       '<span class="pspent" id="pspent"></span>'+
       '<span class="pnext" id="pnext"></span></div>'+glyphPanel(model):"")+
     '<div class="pboards">'+chips+'</div>'+
@@ -1106,7 +1105,7 @@ function initParagon(){
   function apply(){ size(); if(raf) return; raf = (window.requestAnimationFrame||setTimeout)(function(){ raf = 0;
     gz.setAttribute("transform","translate("+st.x.toFixed(1)+","+st.y.toFixed(1)+") scale("+st.k.toFixed(4)+")"); }); }
   /* The user's own zoom / pan sticks: once they zoom, pan or pick a board, nothing moves the view on
-     its own (slider, bonus points, glyph levels, re-draws, resize). Saved per guide as zoom + centre
+     its own (Paragon points, glyph levels, re-draws, resize). Saved per guide as zoom + centre
      point in board coordinates; Fit clears it and goes back to auto-fit / follow-the-slider. */
   var PV = "sb-pview:"+GUIDE_KEY, userView = false, svT = 0;
   function centre(){ return [(vw/2-st.x)/st.k, (vh/2-st.y)/st.k]; }
@@ -1144,15 +1143,14 @@ function initParagon(){
       setTimeout(function(){ if(userView) showAt(st.k, c[0], c[1]); else fit(); },30); } });
   wrap.parentNode.querySelector(".pboards").addEventListener("click",function(e){ var b = e.target.closest("[data-fb]"); if(b){ focusBoard(+b.getAttribute("data-fb")); touch(); } });
   var lv = document.getElementById("plv"), lvn = document.getElementById("plvn"), nx = document.getElementById("pnext"),
-      pb = document.getElementById("pbon"), ps = document.getElementById("pspent");
+      ps = document.getElementById("pspent");
   if(lv){
     var steps = Array.prototype.slice.call(svg.querySelectorAll("[data-s]")), byStep = {}, cap = +lv.max, core = model.core||0, all = model.total||0;
     var feeders = Array.prototype.slice.call(svg.querySelectorAll("[data-gb]"));
     model.forEach(function(m){ m.nodes.forEach(function(n){ if((n.on||n.ext) && n.s && n.t!=="start" && n.t!=="glyph" && !byStep[n.s]) byStep[n.s] = {n:n,m:m}; }); });
-    /* Points spent = Paragon level (up to the 300 cap) + bonus points from seasonal activities (one value for every guide).
-       Past the planned route, points go to the best-value nodes (parOrder pass 3). */
+    /* Paragon points = points spent + points still available, typed in by the user (one total, saved per guide as
+       sb-ppts:<guide>). Past the planned route, points go to the best-value nodes (parOrder pass 3). */
     var clampN = function(v,mx){ return Math.max(0, Math.min(mx, Math.round(+v||0))); };
-    var bonus = clampN(STORE.get("sb-pbonus"), PAR_BONUS_MAX); pb.value = bonus; if(bonus) STORE.set("sb-pbonus", bonus);
     var glyphStatus = function(spent){
       var sum = {}, bst = {}, gsum = {};
       feeders.forEach(function(el){ var s = +el.getAttribute("data-s"), got = s>0 && s<=spent, b = el.getAttribute("data-gb");
@@ -1171,28 +1169,30 @@ function initParagon(){
     var dragFrom = null;
     var setLv = function(v, focus, from){
       v = clampN(v, cap); lv.value = v; lvn.value = v; setLv.v = v;
-      var spent = Math.min(all, v+bonus), prev = setLv.spent; setLv.spent = spent;
+      var spent = Math.min(all, v), prev = setLv.spent; setLv.spent = spent;
       if(from==null) from = prev==null ? spent-1 : prev;
       if(from>=spent) from = spent-1;
       var added = [];
       steps.forEach(function(el){ var s = +el.getAttribute("data-s"), nw = s>from && s<=spent && el.classList.contains("pn");
         el.classList.toggle("fut", s > spent); el.classList.toggle("new", nw); if(nw) added.push(el); });
       glyphStatus(spent);
-      ps.innerHTML = (bonus ? '= <b>'+spent+'</b> points spent ' : '')+
-        (v+bonus>core ? '<span class="muted">(route: '+core+' · '+Math.max(0,spent-core)+' extra in best-value nodes'+(v+bonus>all?' · boards full at '+all:'')+')</span>' : '');
+      ps.innerHTML = v>core ? '<span class="muted">(route: '+core+' · '+Math.max(0,spent-core)+' extra in best-value nodes'+(v>all?' · boards full at '+all:'')+')</span>' : '';
       var nxt = byStep[spent+1], cur = byStep[spent];
       var an = added.filter(function(el){return !/^(Normal|Gate|Start)/.test(el.getAttribute("data-tk")||"");}).map(function(el){return el.getAttribute("data-tt");});
       var newTxt = added.length ? '<span class="pnew">Just added: <b>'+added.length+' node'+(added.length>1?"s":"")+'</b>'+(an.length?' ('+esc(an.slice(0,3).join(", "))+(an.length>3?", +"+(an.length-3)+" more":"")+')':"")+'</span> · ' : "";
       nx.innerHTML = newTxt + (nxt ? 'Next point: <b>'+esc(nxt.n.n||PN_LABEL[nxt.n.t])+'</b> · '+esc(PN_LABEL[nxt.n.t])+' · Board '+esc(nxt.m.ord)+(nxt.n.ext?' <span class="muted">(extra: '+esc(nxt.n.why)+')</span>':'') : "All points placed");
-      STORE.set("sb-plv:"+GUIDE_KEY, v);
+      STORE.set("sb-ppts:"+GUIDE_KEY, v);
       if(focus && cur && !userView){ var bi = cur.m.i; if(bi!==setLv.board){ setLv.board = bi; focusBoard(bi); } }
     };
     lv.addEventListener("input",function(){ if(dragFrom==null) dragFrom = setLv.spent; setLv(lv.value, true, dragFrom); });
     lv.addEventListener("change",function(){ dragFrom = null; });
     lvn.addEventListener("change",function(){ setLv(lvn.value, true); });
-    pb.addEventListener("change",function(){ bonus = clampN(pb.value, PAR_BONUS_MAX); pb.value = bonus; STORE.set("sb-pbonus", bonus); setLv(setLv.v, true); });
-    var savedLv = STORE.get("sb-plv:"+GUIDE_KEY);
-    setLv(savedLv!=null && savedLv!=="" ? savedLv : Math.max(0, core-bonus), false);
+    /* Saved total; older saves kept a Paragon level per guide (sb-plv:) plus one bonus value for every guide
+       (sb-pbonus), so their sum becomes the total the first time a guide opens. */
+    var has = function(x){ return x!=null && x!=="" && isFinite(+x); };
+    var savedPts = STORE.get("sb-ppts:"+GUIDE_KEY), oldLv = STORE.get("sb-plv:"+GUIDE_KEY);
+    if(!has(savedPts) && has(oldLv)) savedPts = clampN(oldLv, parCap()) + clampN(STORE.get("sb-pbonus"), PAR_BONUS_MAX);
+    setLv(has(savedPts) ? savedPts : core, false);
   }
   /* glyph levels: saved per guide and board; a new level re-draws the page with that radius's route */
   var gp = document.getElementById("pglyphs");
