@@ -8766,7 +8766,11 @@
     "attribute": "Strength",
     "amount": 25
    },
-   "boosts_nodes": null
+   "boosts_nodes": null,
+   "scales_with": {
+    "attribute": "Strength",
+    "per": 5
+   }
   },
   {
    "id": "Rare_016_Strength_Side",
@@ -8778,7 +8782,11 @@
     "attribute": "Strength",
     "amount": 25
    },
-   "boosts_nodes": null
+   "boosts_nodes": null,
+   "scales_with": {
+    "attribute": "Strength",
+    "per": 5
+   }
   },
   {
    "id": "Rare_020_Intelligence_Side",
@@ -8819,7 +8827,11 @@
     "attribute": "Intelligence",
     "amount": 25
    },
-   "boosts_nodes": null
+   "boosts_nodes": null,
+   "scales_with": {
+    "attribute": "Intelligence",
+    "per": 5
+   }
   },
   {
    "id": "Rare_045_Strength_Side",
@@ -8831,7 +8843,11 @@
     "attribute": "Strength",
     "amount": 25
    },
-   "boosts_nodes": null
+   "boosts_nodes": null,
+   "scales_with": {
+    "attribute": "Strength",
+    "per": 5
+   }
   },
   {
    "id": "Rare_048_Intelligence_Side",
@@ -8862,7 +8878,11 @@
     "attribute": "Intelligence",
     "amount": 25
    },
-   "boosts_nodes": null
+   "boosts_nodes": null,
+   "scales_with": {
+    "attribute": "Intelligence",
+    "per": 5
+   }
   },
   {
    "id": "Rare_052_Dexterity_Main",
@@ -8891,7 +8911,8 @@
     "attribute": "Dexterity",
     "amount": 40
    },
-   "boosts_nodes": "magic"
+   "boosts_nodes": "magic",
+   "scales_with": null
   },
   {
    "id": "Rare_053_Dexterity_Main",
@@ -8916,7 +8937,11 @@
     "attribute": "Dexterity",
     "amount": 40
    },
-   "boosts_nodes": null
+   "boosts_nodes": null,
+   "scales_with": {
+    "attribute": "Dexterity",
+    "per": 5
+   }
   },
   {
    "id": "Rare_054_Dexterity_Main",
@@ -8941,7 +8966,11 @@
     "attribute": "Dexterity",
     "amount": 40
    },
-   "boosts_nodes": null
+   "boosts_nodes": null,
+   "scales_with": {
+    "attribute": "Dexterity",
+    "per": 5
+   }
   },
   {
    "id": "Rare_055_Dexterity_Main",
@@ -8968,7 +8997,11 @@
     "attribute": "Dexterity",
     "amount": 40
    },
-   "boosts_nodes": null
+   "boosts_nodes": null,
+   "scales_with": {
+    "attribute": "Dexterity",
+    "per": 5
+   }
   },
   {
    "id": "Rare_056_Dexterity_Main",
@@ -9011,7 +9044,11 @@
     "attribute": "Dexterity",
     "amount": 40
    },
-   "boosts_nodes": null
+   "boosts_nodes": null,
+   "scales_with": {
+    "attribute": "Dexterity",
+    "per": 5
+   }
   },
   {
    "id": "Rare_057_Dexterity_Main",
@@ -9060,7 +9097,8 @@
     "attribute": "Dexterity",
     "amount": 40
    },
-   "boosts_nodes": "magic"
+   "boosts_nodes": "magic",
+   "scales_with": null
   },
   {
    "id": "Rare_058_Intelligence_Side",
@@ -9072,7 +9110,11 @@
     "attribute": "Intelligence",
     "amount": 25
    },
-   "boosts_nodes": null
+   "boosts_nodes": null,
+   "scales_with": {
+    "attribute": "Intelligence",
+    "per": 5
+   }
   },
   {
    "id": "Rare_059_Dexterity_Main",
@@ -9084,7 +9126,8 @@
     "attribute": "Dexterity",
     "amount": 40
    },
-   "boosts_nodes": "magic"
+   "boosts_nodes": "magic",
+   "scales_with": null
   },
   {
    "id": "Rare_061_Intelligence_Side",
@@ -9109,7 +9152,11 @@
     "attribute": "Intelligence",
     "amount": 25
    },
-   "boosts_nodes": null
+   "boosts_nodes": null,
+   "scales_with": {
+    "attribute": "Intelligence",
+    "per": 5
+   }
   },
   {
    "id": "Rare_063_Intelligence_Side",
@@ -9136,7 +9183,11 @@
     "attribute": "Intelligence",
     "amount": 25
    },
-   "boosts_nodes": null
+   "boosts_nodes": null,
+   "scales_with": {
+    "attribute": "Intelligence",
+    "per": 5
+   }
   },
   {
    "id": "Rare_064_Intelligence_Side",
@@ -9148,7 +9199,8 @@
     "attribute": "Intelligence",
     "amount": 25
    },
-   "boosts_nodes": "rare"
+   "boosts_nodes": "rare",
+   "scales_with": null
   },
   {
    "id": "Rare_065_Intelligence_Side",
@@ -9176,7 +9228,11 @@
     "attribute": "Intelligence",
     "amount": 25
    },
-   "boosts_nodes": null
+   "boosts_nodes": null,
+   "scales_with": {
+    "attribute": "Intelligence",
+    "per": 5
+   }
   },
   {
    "id": "Rare_067_Strength_Side",
@@ -9206,7 +9262,8 @@
     "attribute": "Strength",
     "amount": 25
    },
-   "boosts_nodes": "rare"
+   "boosts_nodes": "rare",
+   "scales_with": null
   },
   {
    "id": "Rare_068_Strength_Side",
@@ -9233,7 +9290,11 @@
     "attribute": "Strength",
     "amount": 25
    },
-   "boosts_nodes": null
+   "boosts_nodes": null,
+   "scales_with": {
+    "attribute": "Strength",
+    "per": 5
+   }
   },
   {
    "id": "Rare_076_Strength_Side",
@@ -9262,7 +9323,8 @@
     "attribute": "Strength",
     "amount": 25
    },
-   "boosts_nodes": "rare"
+   "boosts_nodes": "rare",
+   "scales_with": null
   },
   {
    "id": "Rare_082_Dexterity_Main",
@@ -9291,7 +9353,11 @@
     "attribute": "Dexterity",
     "amount": 40
    },
-   "boosts_nodes": null
+   "boosts_nodes": null,
+   "scales_with": {
+    "attribute": "Dexterity",
+    "per": 5
+   }
   },
   {
    "id": "Rare_083_Intelligence_Side",
@@ -9303,7 +9369,11 @@
     "attribute": "Intelligence",
     "amount": 25
    },
-   "boosts_nodes": null
+   "boosts_nodes": null,
+   "scales_with": {
+    "attribute": "Intelligence",
+    "per": 5
+   }
   },
   {
    "id": "Rare_130_Dexterity_Main",
@@ -9315,7 +9385,11 @@
     "attribute": "Dexterity",
     "amount": 40
    },
-   "boosts_nodes": null
+   "boosts_nodes": null,
+   "scales_with": {
+    "attribute": "Dexterity",
+    "per": 5
+   }
   },
   {
    "id": "Rare_131_Intelligence_Side",
@@ -9327,7 +9401,11 @@
     "attribute": "Intelligence",
     "amount": 25
    },
-   "boosts_nodes": null
+   "boosts_nodes": null,
+   "scales_with": {
+    "attribute": "Intelligence",
+    "per": 5
+   }
   },
   {
    "id": "Rare_132_Strength_Side",
@@ -9357,7 +9435,11 @@
     "attribute": "Strength",
     "amount": 25
    },
-   "boosts_nodes": null
+   "boosts_nodes": null,
+   "scales_with": {
+    "attribute": "Strength",
+    "per": 5
+   }
   },
   {
    "id": "Rare_Dex_Generic",
@@ -9388,7 +9470,8 @@
     "attribute": "Dexterity",
     "amount": 40
    },
-   "boosts_nodes": "normal"
+   "boosts_nodes": "normal",
+   "scales_with": null
   }
  ]
 }

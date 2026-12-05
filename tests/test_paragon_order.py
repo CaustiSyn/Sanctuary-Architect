@@ -93,10 +93,10 @@ class ParagonOrder(unittest.TestCase):
         self.assertLess(s1["N1,0"], s1["N3,3"])
 
 
-    def test_points_past_the_route_feed_the_glyph_first(self):
+    def _glyph_board(self, gl, key):
         # Route: start + glyph. Off the route: a Rare one step east, and two steps west a Dexterity
-        # node inside the glyph's radius that feeds its bonus (ga). Past the route the glyph
-        # feeder comes first even though the Rare is closer, then the Rare.
+        # node inside the glyph's radius (`key`: "gs" = the attribute a "For every 5" glyph scales
+        # with, "ga" = the glyph's threshold attribute).
         T = {"S": "start", "G": "glyph", "R": "rare", "N": "normal", "D": "normal"}
         rows = [".....", ".....", "DNSR.", "..G..", "....."]
         nodes, grid = [], {}
@@ -105,14 +105,31 @@ class ParagonOrder(unittest.TestCase):
                 if ch == ".":
                     continue
                 nd = {"r": r, "c": c, "t": T[ch], "n": f"{ch}{r},{c}", "on": ch in "SG",
-                      "inr": True, "ga": 5 if ch == "D" else 0}
+                      "inr": True, "ga": 0, "gs": 0}
+                if ch == "D":
+                    nd[key] = 5
                 nodes.append(nd); grid[f"{r},{c}"] = nd
-        m = {"i": 0, "ord": 1, "b": {"order": 1}, "n": 5, "x": 0, "y": 0, "nodes": nodes, "grid": grid}
+        return {"i": 0, "ord": 1, "b": {"order": 1}, "n": 5, "x": 0, "y": 0, "nodes": nodes, "grid": grid, "gl": gl}
+
+    def test_points_past_the_route_feed_a_scaling_glyph_first(self):
+        # "For every 5 Dexterity purchased within range": the feeder comes first even though the
+        # Rare is closer, then the Rare.
+        m = self._glyph_board({"need": {"attribute": "Dexterity", "amount": 0},
+                               "scales": {"attribute": "Dexterity", "per": 5}}, "gs")
         (s1,) = self.run_order([m], cap=10)
         self.assertEqual(self.ext[0], {"D2,0", "N2,1", "R2,3"})
         self.assertLess(s1["D2,0"], s1["R2,3"])
         self.assertEqual(sorted(s1[k] for k in self.ext[0]), [1, 2, 3])
 
+    def test_threshold_attribute_only_counts_until_met(self):
+        # Node-boost glyph (no per-5 scaling): its threshold attribute leads only while the
+        # threshold is short; once met, the closer Rare comes first.
+        short = self._glyph_board({"need": {"attribute": "Dexterity", "amount": 5}, "boosts": "rare"}, "ga")
+        (s1,) = self.run_order([short], cap=10)
+        self.assertLess(s1["D2,0"], s1["R2,3"])
+        met = self._glyph_board({"need": {"attribute": "Dexterity", "amount": 0}, "boosts": "magic"}, "ga")
+        (s2,) = self.run_order([met], cap=10)
+        self.assertLess(s2["R2,3"], s2["D2,0"])
 
 if __name__ == "__main__":
     unittest.main()

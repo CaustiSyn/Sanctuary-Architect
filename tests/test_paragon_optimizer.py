@@ -69,6 +69,18 @@ class GlyphRequirement(unittest.TestCase):
         self.assertEqual(rules["versatility"]["requires"], {"attribute": "Dexterity", "amount": 40})
         self.assertEqual(rules["tracker"]["requires"], {"attribute": "Intelligence", "amount": 25})
         self.assertEqual(rules["efficacy"]["boosts_nodes"], "rare")
+        # "For every 5 <attribute> purchased within range" glyphs keep scaling past the threshold;
+        # node-boost glyphs do not
+        self.assertEqual(rules["tracker"]["scales_with"], {"attribute": "Intelligence", "per": 5})
+        self.assertIsNone(rules["efficacy"]["scales_with"])
+
+    def test_scaling_attribute_can_differ_from_threshold(self):
+        f = ap.glyph_rules("spiritborn")["fulminate"]
+        self.assertEqual(f["requires"]["attribute"], "Dexterity")
+        self.assertEqual(f["scales_with"]["attribute"], "Intelligence")
+        legend = {"i": {"t": "magic", "x": "+10 Intelligence"}, "d": {"t": "magic", "x": "+10 Dexterity"}}
+        b = ap.Board(["...", "iGd", "..."], legend, radius=3)
+        self.assertEqual(b.boost(f), 2)  # 10 Intelligence / 5; the Dexterity node adds nothing
 
     def test_magic_and_rare_attribute_values(self):
         legend = {"a": {"t": "magic", "x": "+7 Strength"}, "b": {"t": "rare", "x": "+10 Dexterity; bonus"}}
