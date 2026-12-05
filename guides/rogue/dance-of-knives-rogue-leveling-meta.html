@@ -231,6 +231,11 @@ tr:hover td{background:var(--accent-soft)}
 .prbadge rect{fill:var(--panel2);stroke:var(--gold);stroke-width:.8}.prbadge.zero rect{stroke:var(--border-strong)}
 .prbadge text{font-family:var(--font-head);font-size:7px;fill:var(--gold-bright);text-anchor:middle}.prbadge.zero text{fill:var(--muted)}
 .plegend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-top:8px}
+/* nodes the latest slider move just added: violet (Mythic-unique purple), apart from the white allocated
+   stroke, green glyph-bonus ring, blue extra-point ring and red glyph radius; pulses unless reduced motion */
+:root{--pn-new:#7d2fd0;--pn-new-glow:#a259f0}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--pn-new:#a24dff;--pn-new-glow:#cf8dff}}
+:root[data-theme="dark"]{--pn-new:#a24dff;--pn-new-glow:#cf8dff}
 .plegend i{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.3)}
 .phelp{font-size:13px;color:var(--muted);margin:6px 0 0}
 .pn{stroke:rgba(0,0,0,.45);stroke-width:.6}
@@ -253,6 +258,11 @@ tr:hover td{background:var(--accent-soft)}
 .pn.ext{stroke:#7fd3ff;stroke-width:1.1}
 .pn.ext.fut{opacity:.3;stroke:rgba(0,0,0,.45);stroke-width:.6;stroke-dasharray:none}
 .pl.xl{stroke:#7fd3ff;opacity:.7}.pl.xl.fut{opacity:0}
+.pn.on.new,.pn.ext.new{opacity:1;stroke:var(--pn-new-glow);stroke-width:1.9;stroke-dasharray:none;filter:drop-shadow(0 0 1.6px var(--pn-new)) drop-shadow(0 0 .6px var(--pn-new))}
+@media (prefers-reduced-motion:no-preference){.pn.on.new,.pn.ext.new{animation:pnnew 1.1s ease-in-out infinite alternate}}
+@keyframes pnnew{from{stroke-width:1.3;filter:drop-shadow(0 0 .8px var(--pn-new))}to{stroke-width:2.3;filter:drop-shadow(0 0 3.2px var(--pn-new)) drop-shadow(0 0 1px var(--pn-new-glow))}}
+.pnew{color:var(--pn-new-glow)}.pnew b{color:var(--pn-new-glow)}
+.plegend i.pnewk{background:color-mix(in srgb,var(--pn-new) 35%,transparent);border:2px solid var(--pn-new-glow);box-shadow:0 0 5px var(--pn-new)}
 .plegend i.pradk,.plegend i.pcntk,.plegend i.pextk{background:transparent;border:2px solid}
 .plegend i.pradk{background:color-mix(in srgb,var(--pn-glyph) 30%,transparent);border-color:transparent}.plegend i.pcntk{border-color:#7ee08a}.plegend i.pextk{border-color:#7fd3ff}
 .pglyphs{margin:8px 0 2px;padding:10px 12px;background:var(--panel2);border:1px solid var(--border)}
@@ -1033,7 +1043,7 @@ function paragonMap(){
       '<span class="pnext" id="pnext"></span></div>'+glyphPanel(model):"")+
     '<div class="pboards">'+chips+'</div>'+
     (turned?'<p class="phelp"><b>'+turned+' board'+(turned>1?"s are":" is")+' rotated</b>'+(saved?', saving '+saved+' point'+(saved>1?"s":"")+' over attaching every board unrotated':"")+'. Pick the rotation in game when you attach the board, before you spend a point on it (a placed board has to be refunded to turn it).</p>':"")+
-    '<div class="plegend">'+legend+'<span><i class="pradk"></i>Glyph radius</span><span><i class="pcntk"></i>Counts toward a glyph bonus</span><span><i class="pextk"></i>Extra points past the route</span><span>Bright = allocated · faded = not taken · dim gold = later points</span></div>'+
+    '<div class="plegend">'+legend+'<span><i class="pradk"></i>Glyph radius</span><span><i class="pcntk"></i>Counts toward a glyph bonus</span><span><i class="pextk"></i>Extra points past the route</span><span><i class="pnewk"></i>Just added (your latest points, pulses)</span><span>Bright = allocated · faded = not taken · dim gold = later points</span></div>'+
     '<p class="phelp">Scroll or pinch to zoom, drag to pan, hover or tap any node to identify it. Tap a board name to jump to it.</p>'+
     (missing?'<div class="callout">'+missing+' board layout(s) are not in the data yet, so they show as empty frames. The board order below is still accurate.</div>':"");
 }
@@ -1069,34 +1079,48 @@ function paragonNodeList(){
 function initParagon(){
   var wrap = document.getElementById("pmap"); if(!wrap || !parSvg.last) return;
   var svg = wrap.querySelector("svg"), gz = svg.querySelector("#pz"), st = {k:1,x:0,y:0}, box = parSvg.last.box, model = parSvg.last.model;
-  var raf = 0;
-  function apply(){ if(raf) return; raf = (window.requestAnimationFrame||setTimeout)(function(){ raf = 0;
+  var raf = 0, vw = 0, vh = 0;
+  function size(){ vw = svg.clientWidth||vw||600; vh = svg.clientHeight||vh||400; }
+  function apply(){ size(); if(raf) return; raf = (window.requestAnimationFrame||setTimeout)(function(){ raf = 0;
     gz.setAttribute("transform","translate("+st.x.toFixed(1)+","+st.y.toFixed(1)+") scale("+st.k.toFixed(4)+")"); }); }
+  /* The user's own zoom / pan sticks: once they zoom, pan or pick a board, nothing moves the view on
+     its own (slider, bonus points, glyph levels, re-draws, resize). Saved per guide as zoom + centre
+     point in board coordinates; Fit clears it and goes back to auto-fit / follow-the-slider. */
+  var PV = "sb-pview:"+GUIDE_KEY, userView = false, svT = 0;
+  function centre(){ return [(vw/2-st.x)/st.k, (vh/2-st.y)/st.k]; }
+  function saveView(){ clearTimeout(svT); svT = setTimeout(function(){ if(!userView) return; var c = centre(); STORE.set(PV, [st.k.toFixed(4), c[0].toFixed(1), c[1].toFixed(1)].join(",")); }, 250); }
+  function touch(){ userView = true; saveView(); }
+  function showAt(k, cx, cy){ size(); st.k = k; st.x = vw/2-cx*k; st.y = vh/2-cy*k; apply(); }
+  function loadView(){ var v = String(STORE.get(PV)||"").split(",").map(Number);
+    if(v.length!==3 || !(v[0]>0) || v.some(function(n){return !isFinite(n);})) return false;
+    userView = true; showAt(Math.max(0.15,Math.min(12,v[0])), v[1], v[2]); return true; }
   function fitTo(b){ var w = svg.clientWidth||600, h = svg.clientHeight||400, pad = 44;
     st.k = Math.min((w-16)/b[2], (h-pad-10)/b[3]); st.x = (w-b[2]*st.k)/2 - b[0]*st.k; st.y = pad+(h-pad-b[3]*st.k)/2 - b[1]*st.k; apply(); }
   function fit(){ fitTo(box); setFocus(-1); }
+  function resetView(){ userView = false; clearTimeout(svT); STORE.set(PV, ""); fit(); }
   function zoomAt(f,px,py){ var k = Math.max(0.15,Math.min(12,st.k*f)); f = k/st.k; st.x = px-(px-st.x)*f; st.y = py-(py-st.y)*f; st.k = k; apply(); }
   function setFocus(i){ Array.prototype.forEach.call(wrap.parentNode.querySelectorAll("[data-fb]"),function(el){ el.classList.toggle(el.tagName==="rect"?"focus":"on", +el.getAttribute("data-fb")===i); }); }
   function focusBoard(i){ var m = model[i]; if(!m) return; var W = m.n*10; fitTo([m.x-8,m.y-26,W+16,W+34]); setFocus(i); }
-  fit();
+  if(!loadView()) fit();
   var pts = {}, moved = 0, last = null, pinch = null;
-  svg.addEventListener("wheel",function(e){ e.preventDefault(); var r = svg.getBoundingClientRect(); zoomAt(Math.exp(-e.deltaY*(e.deltaMode?0.05:0.0016)),e.clientX-r.left,e.clientY-r.top); hideTip(); },{passive:false});
+  svg.addEventListener("wheel",function(e){ e.preventDefault(); var r = svg.getBoundingClientRect(); zoomAt(Math.exp(-e.deltaY*(e.deltaMode?0.05:0.0016)),e.clientX-r.left,e.clientY-r.top); touch(); hideTip(); },{passive:false});
   svg.addEventListener("pointerdown",function(e){ if(e.pointerType==="mouse") e.preventDefault(); pts[e.pointerId] = {x:e.clientX,y:e.clientY}; moved = 0; last = {x:e.clientX,y:e.clientY};
     if(Object.keys(pts).length===2){ var p = Object.keys(pts).map(function(k){return pts[k];}); pinch = Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y); } });
   svg.addEventListener("pointermove",function(e){ if(!pts[e.pointerId]) return; pts[e.pointerId] = {x:e.clientX,y:e.clientY};
     var ids = Object.keys(pts);
     if(ids.length===2 && pinch){ var p = ids.map(function(k){return pts[k];}), d = Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y), r = svg.getBoundingClientRect();
-      zoomAt(d/pinch,(p[0].x+p[1].x)/2-r.left,(p[0].y+p[1].y)/2-r.top); pinch = d; moved += 10; return; }
+      zoomAt(d/pinch,(p[0].x+p[1].x)/2-r.left,(p[0].y+p[1].y)/2-r.top); touch(); pinch = d; moved += 10; return; }
     var dx = e.clientX-last.x, dy = e.clientY-last.y; last = {x:e.clientX,y:e.clientY}; moved += Math.abs(dx)+Math.abs(dy);
-    if(moved>4){ if(!wrap.classList.contains("dragging")){ wrap.classList.add("dragging"); try{svg.setPointerCapture(e.pointerId);}catch(_){} hideTip(); } st.x += dx; st.y += dy; apply(); } });
+    if(moved>4){ if(!wrap.classList.contains("dragging")){ wrap.classList.add("dragging"); try{svg.setPointerCapture(e.pointerId);}catch(_){} hideTip(); } st.x += dx; st.y += dy; apply(); touch(); } });
   function up(e){ delete pts[e.pointerId]; if(Object.keys(pts).length<2) pinch = null; if(!Object.keys(pts).length) wrap.classList.remove("dragging"); }
   svg.addEventListener("pointerup",up); svg.addEventListener("pointercancel",up);
   svg.addEventListener("click",function(e){ if(moved>4){ e.stopPropagation(); e.preventDefault(); } },true);
   wrap.querySelector(".ptools").addEventListener("click",function(e){ var b = e.target.closest("[data-pz]"); if(!b) return; var a = b.getAttribute("data-pz"), w = svg.clientWidth, h = svg.clientHeight;
-    if(a==="in") zoomAt(1.35,w/2,h/2); else if(a==="out") zoomAt(1/1.35,w/2,h/2); else if(a==="fit") fit();
+    if(a==="in"){ zoomAt(1.35,w/2,h/2); touch(); } else if(a==="out"){ zoomAt(1/1.35,w/2,h/2); touch(); } else if(a==="fit") resetView();
     else if(a==="only"){ var on = wrap.classList.toggle("only"); b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); }
-    else if(a==="full"){ var f = wrap.classList.toggle("full"); b.classList.toggle("on",f); document.body.style.overflow = f?"hidden":""; setTimeout(fit,30); } });
-  wrap.parentNode.querySelector(".pboards").addEventListener("click",function(e){ var b = e.target.closest("[data-fb]"); if(b) focusBoard(+b.getAttribute("data-fb")); });
+    else if(a==="full"){ var c = centre(), f = wrap.classList.toggle("full"); b.classList.toggle("on",f); document.body.style.overflow = f?"hidden":"";
+      setTimeout(function(){ if(userView) showAt(st.k, c[0], c[1]); else fit(); },30); } });
+  wrap.parentNode.querySelector(".pboards").addEventListener("click",function(e){ var b = e.target.closest("[data-fb]"); if(b){ focusBoard(+b.getAttribute("data-fb")); touch(); } });
   var lv = document.getElementById("plv"), lvn = document.getElementById("plvn"), nx = document.getElementById("pnext"),
       pb = document.getElementById("pbon"), ps = document.getElementById("pspent");
   if(lv){
@@ -1120,19 +1144,29 @@ function initParagon(){
         if(m.gl.boosts) txt += ' <span class="muted">· boosts '+(bst[m.i]||0)+' '+esc(m.gl.boosts)+' node'+((bst[m.i]||0)===1?"":"s")+'</span>';
         out.innerHTML = txt; });
     };
-    var setLv = function(v, focus){
+    /* "Just added": nodes gained since the value before this move (a whole slider drag counts as one move);
+       moving down, or on load, it marks the latest point. */
+    var dragFrom = null;
+    var setLv = function(v, focus, from){
       v = clampN(v, cap); lv.value = v; lvn.value = v; setLv.v = v;
-      var spent = Math.min(all, v+bonus);
-      steps.forEach(function(el){ el.classList.toggle("fut", +el.getAttribute("data-s") > spent); });
+      var spent = Math.min(all, v+bonus), prev = setLv.spent; setLv.spent = spent;
+      if(from==null) from = prev==null ? spent-1 : prev;
+      if(from>=spent) from = spent-1;
+      var added = [];
+      steps.forEach(function(el){ var s = +el.getAttribute("data-s"), nw = s>from && s<=spent && el.classList.contains("pn");
+        el.classList.toggle("fut", s > spent); el.classList.toggle("new", nw); if(nw) added.push(el); });
       glyphStatus(spent);
       ps.innerHTML = (bonus ? '= <b>'+spent+'</b> points spent ' : '')+
         (v+bonus>core ? '<span class="muted">(route: '+core+' · '+Math.max(0,spent-core)+' extra in best-value nodes'+(v+bonus>all?' · boards full at '+all:'')+')</span>' : '');
       var nxt = byStep[spent+1], cur = byStep[spent];
-      nx.innerHTML = nxt ? 'Next point: <b>'+esc(nxt.n.n||PN_LABEL[nxt.n.t])+'</b> · '+esc(PN_LABEL[nxt.n.t])+' · Board '+esc(nxt.m.ord)+(nxt.n.ext?' <span class="muted">(extra: '+esc(nxt.n.why)+')</span>':'') : "All points placed";
+      var an = added.filter(function(el){return !/^(Normal|Gate|Start)/.test(el.getAttribute("data-tk")||"");}).map(function(el){return el.getAttribute("data-tt");});
+      var newTxt = added.length ? '<span class="pnew">Just added: <b>'+added.length+' node'+(added.length>1?"s":"")+'</b>'+(an.length?' ('+esc(an.slice(0,3).join(", "))+(an.length>3?", +"+(an.length-3)+" more":"")+')':"")+'</span> · ' : "";
+      nx.innerHTML = newTxt + (nxt ? 'Next point: <b>'+esc(nxt.n.n||PN_LABEL[nxt.n.t])+'</b> · '+esc(PN_LABEL[nxt.n.t])+' · Board '+esc(nxt.m.ord)+(nxt.n.ext?' <span class="muted">(extra: '+esc(nxt.n.why)+')</span>':'') : "All points placed");
       STORE.set("sb-plv:"+GUIDE_KEY, v);
-      if(focus && cur){ var bi = cur.m.i; if(bi!==setLv.board){ setLv.board = bi; focusBoard(bi); } }
+      if(focus && cur && !userView){ var bi = cur.m.i; if(bi!==setLv.board){ setLv.board = bi; focusBoard(bi); } }
     };
-    lv.addEventListener("input",function(){ setLv(lv.value, true); });
+    lv.addEventListener("input",function(){ if(dragFrom==null) dragFrom = setLv.spent; setLv(lv.value, true, dragFrom); });
+    lv.addEventListener("change",function(){ dragFrom = null; });
     lvn.addEventListener("change",function(){ setLv(lvn.value, true); });
     pb.addEventListener("change",function(){ bonus = clampN(pb.value, PAR_BONUS_MAX); pb.value = bonus; STORE.set("sb-pbonus", bonus); setLv(setLv.v, true); });
     var savedLv = STORE.get("sb-plv:"+GUIDE_KEY);
@@ -1152,7 +1186,8 @@ function initParagon(){
     if(rs) rs.addEventListener("click",function(){ model.forEach(function(m){ if(m.gl) STORE.set(glKey(m.b,m.i), ""); }); redraw(); });
   }
   document.addEventListener("keydown",function esc_(e){ if(!document.body.contains(wrap)){ document.removeEventListener("keydown",esc_); return; } if(e.key==="Escape" && wrap.classList.contains("full")){ wrap.querySelector('[data-pz="full"]').click(); } });
-  window.addEventListener("resize",function rs(){ if(!document.body.contains(svg)){ window.removeEventListener("resize",rs); return; } fit(); });
+  window.addEventListener("resize",function rs(){ if(!document.body.contains(svg)){ window.removeEventListener("resize",rs); return; }
+    if(!userView){ fit(); return; } var c = centre(); showAt(st.k, c[0], c[1]); });
   /* repaint after the tab comes back into view (GPU tiles can be dropped while hidden) */
   document.addEventListener("visibilitychange",function vs(){ if(!document.body.contains(svg)){ document.removeEventListener("visibilitychange",vs); return; } if(!document.hidden) apply(); });
 }
