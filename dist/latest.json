@@ -18,6 +18,6 @@
     "/plugin marketplace add CaustiSyn/Sanctuary-Architect",
     "/plugin install sanctuary-architect@sanctuary-architect"
   ],
-  "app_version": "0.1.5",
+  "app_version": "0.1.6",
   "app_download": "https://github.com/CaustiSyn/Sanctuary-Architect/releases/latest"
 }
