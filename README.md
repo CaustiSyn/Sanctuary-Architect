@@ -8,9 +8,9 @@ Unofficial fan project. Diablo IV and its art are trademarks and copyright of Bl
 Entertainment. Paragon board layouts in `skill/assets/paragon/`, skill tree layouts in
 `skill/assets/skilltree/` and loot filter IDs in `skill/assets/lootfilter/` are Diablo IV game data
 © Blizzard Entertainment, read via [DiabloTools/d4data](https://github.com/DiabloTools/d4data)
-and not covered by our licence. The Diablo IV logo and the UI icons in `skill/assets/icons/`
-and `app/src/icons/` are © Blizzard Entertainment, cut from Fernando Forero's Diablo IV icon
-sheets, and are likewise not covered by our licence.
+and not covered by our licence. The Diablo IV logo and the aspect-type, socket and War Plans icons in
+`skill/assets/icons/` are © Blizzard Entertainment and are likewise not covered by our licence.
+The class, skill, gear-slot and rune icons are original Sanctuary Architect art.
 
 ## Install
 
@@ -272,6 +272,6 @@ Diablo® and Diablo IV are trademarks of Blizzard Entertainment, Inc. Sanctuary 
 not affiliated with or endorsed by Blizzard Entertainment; game names referenced in guides
 belong to Blizzard and are used for identification and commentary only. The Paragon
 board data under `skill/assets/paragon/`, the skill trees under `skill/assets/skilltree/`, the loot filter IDs under `skill/assets/lootfilter/` and the game data under `data/gamedata/` are Blizzard's (via DiabloTools/d4data)
-and is excluded from the creators' copyright claim, as are the Diablo IV logo and the UI
-icons (© Blizzard Entertainment; icon art by Fernando Forero).
+and is excluded from the creators' copyright claim, as are the Diablo IV logo and the
+aspect-type, socket and War Plans icons (© Blizzard Entertainment).
 

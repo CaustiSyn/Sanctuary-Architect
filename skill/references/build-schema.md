@@ -558,11 +558,12 @@ To change a plan for one build, add `war_plans`:
 The renderer embeds icons from `skill/assets/icons/icons.json` for whatever the guide
 names, so nothing extra goes in the JSON:
 - **Skills**: any `{s:Name}` or skill-bar entry whose name matches `icons.json` →
-  `skills.<class>` gets that icon, tinted with its element colour.
+  `skills.<class>` gets that icon (full-colour art, shown as is; spares are listed under
+  `alternates`).
 - **Aspects**: the type (Offensive, Defensive, Utility, Resource, Mobility) comes from
   `skill/assets/aspect-types.json` (game data). Matching aspects get the type icon and a
   Type column.
 - **Gear**: each slot's icon is picked from its `slot` name, and the item card shows a
   mini inventory with that slot highlighted.
-- **Runes**: `{r:Name}` gets an icon once `icons.json` → `runes` maps the name to a glyph
-  in `icons/rune/`.
+- **Runes**: `{r:Name}` gets an icon once `icons.json` → `runes` maps the name to an icon
+  in `icons/rune/` (`.webp`).
