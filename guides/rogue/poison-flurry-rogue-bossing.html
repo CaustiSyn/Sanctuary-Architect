@@ -311,6 +311,10 @@ tr:hover td{background:var(--accent-soft)}
 .stmap .sn.add{stroke:var(--st-add-glow);stroke-width:4.5;filter:drop-shadow(0 0 7px var(--st-add)) drop-shadow(0 0 3px var(--st-add))}
 .stmap .sn.add.mod{fill:var(--st-add)}
 .stmap .sn.rem{opacity:1;stroke:var(--st-rem-glow);stroke-width:4.5;stroke-dasharray:6 3;fill:color-mix(in srgb,var(--st-rem) 35%,#140b0a);filter:drop-shadow(0 0 7px var(--st-rem))}
+.stmap{--st-off-fill:color-mix(in srgb,var(--border-strong) 24%,var(--panel2));--st-off-line:color-mix(in srgb,var(--border-strong) 60%,transparent)}
+.stmap .sn.off.mod,.stmap .sn.off.skill{fill:var(--st-off-fill)}
+.stmap .sn.off.mod{stroke:var(--st-off-line);stroke-width:1.8}
+.stmap .sn.off.mod:hover,.stmap .sn.off.skill:hover{fill:color-mix(in srgb,var(--gold) 20%,var(--st-off-fill));stroke:color-mix(in srgb,var(--gold) 80%,transparent);filter:drop-shadow(0 0 3px color-mix(in srgb,var(--gold) 40%,transparent))}
 .stmap .sn.ping{animation:stping 1.1s ease-out 2}
 @keyframes stping{0%{stroke-width:10}100%{stroke-width:3}}
 @media (prefers-reduced-motion:no-preference){.stmap .sn.add{animation:stglow 1.6s ease-in-out infinite alternate}}
