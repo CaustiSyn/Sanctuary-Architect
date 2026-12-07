@@ -38,7 +38,7 @@ CLASSES = ROOT / "assets" / "classes.json"
 LOGO = ROOT / "assets" / "d4-logo.png"  # Diablo IV logo (Blizzard trademark), shown top-left
 GLOSSARY = ROOT / "assets" / "glossary.json"
 CRESTS = ROOT / "assets" / "crests.json"
-ICONS = ROOT / "assets" / "icons"  # cut from Fernando Forero's D4 UI sheets, (c) Blizzard; not ours to licence
+ICONS = ROOT / "assets" / "icons"  # project icon art (see icons.json _note); aspect/, misc/ and warplans/ are (c) Blizzard
 ASPECT_TYPES = ROOT / "assets" / "aspect-types.json"  # from Blizzard game data via d4data
 PARAGON_DIR = ROOT / "assets" / "paragon"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -317,7 +317,8 @@ def load_json(p):
 
 def _uri(rel):
     p = ICONS / rel
-    return "data:image/png;base64," + base64.b64encode(p.read_bytes()).decode() if p.exists() else None
+    mime = "image/webp" if p.suffix == ".webp" else "image/png"
+    return f"data:{mime};base64," + base64.b64encode(p.read_bytes()).decode() if p.exists() else None
 
 
 def _norm_aspect(name):

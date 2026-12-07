@@ -310,7 +310,7 @@
     var known = CLASS_ICONS.indexOf(String(g["class"]).toLowerCase()) > -1;
     var emblem = '<div class="emb" aria-hidden="true">' +
       (c.portrait_url ? '<img src="' + esc(c.portrait_url) + '" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()">' :
-        known ? '<i style="--ico:url(\'icons/' + esc(String(g["class"]).toLowerCase()) + '.png\')"></i>' : crestSvg(c.crest)) + "</div>";
+        known ? '<i style="--ico:url(\'icons/' + esc(String(g["class"]).toLowerCase()) + '.webp\')"></i>' : crestSvg(c.crest)) + "</div>";
     return '<a class="card' + (g.superseded_by ? " archived" : "") + '" href="' + esc(guideHash(g.id)) + '" data-id="' + esc(g.id) + '" style="--c:' + esc(c.color) + ";--c2:" + esc(c.color2 || "#222") + '">' +
       '<div class="banner">' + emblem + '<div class="bt"><div class="cls">' + esc(g["class"]) + (g.archetype ? " · " + esc(g.archetype) : "") + "</div><h3>" + esc(g.build_name) + "</h3></div>" +
       '<div class="tierbadge" style="--tc:var(--tier-' + tierLetter(gr) + ')" title="Tier for the selected content"><small>Tier</small><span>' + esc(gr) + "</span></div></div>" +
