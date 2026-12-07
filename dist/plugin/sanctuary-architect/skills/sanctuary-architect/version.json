@@ -1,8 +1,8 @@
 {
   "name": "sanctuary-architect",
-  "version": "1.0.53",
-  "commit": "7005d96468591ea9ec9fd73d830412ba4008e46b",
-  "built_from": "2026-12-07T20:10:25Z",
+  "version": "1.0.54",
+  "commit": "eb98ae023a57475ba3dab0f1b2a14a004aad0dc4",
+  "built_from": "2026-12-07T20:34:17Z",
   "repo": "CaustiSyn/Sanctuary-Architect",
   "package": "plugin"
 }
