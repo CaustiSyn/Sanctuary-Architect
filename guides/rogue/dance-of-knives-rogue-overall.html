@@ -501,7 +501,8 @@ tr:hover td{background:var(--accent-soft)}
 .aico{display:inline-block;width:1.3em;height:1.3em;vertical-align:-.3em;margin-right:.35em;border-radius:50%;box-shadow:0 0 6px rgba(60,90,220,.45)}
 .atype{white-space:nowrap;font-family:var(--font-head);font-size:12px;letter-spacing:.06em}
 .slot .icon .ico{width:34px;height:34px;margin:0;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--ic) 55%,transparent))}
-/* Round skill art fills the whole diamond (its circle touches all four sides). */
+/* Round skill art sits inside the diamond: the diamond grows so the 64px icon clears its inner gold line. */
+.slot .icon:has(.ico.art){width:82px;height:82px;margin:22px auto 28px}
 .slot .icon .ico.art{width:64px;height:64px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
 .slot .icon{position:relative}.slot .icon span{position:absolute;inset:0;display:grid;place-items:center;place-content:center;line-height:0}
 .gtile .gi .ico{width:30px;height:30px;margin:0;--ic:var(--rc)}
