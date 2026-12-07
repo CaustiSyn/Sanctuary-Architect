@@ -344,7 +344,7 @@ tr:hover td{background:var(--accent-soft)}
 .stchg li.rem b{color:var(--st-rem-glow)}
 .stchg .stlv{font-family:var(--font-head);font-size:12px;letter-spacing:.06em;color:var(--gold);min-width:42px}
 .stchg .stlv.dim{opacity:.35}
-.stchg .stic{width:36px;height:36px;flex:none;border-radius:50%;border:2px solid var(--border-strong);background:#1c1512;object-fit:contain;display:grid;place-items:center;font-family:var(--font-head);font-size:12px;color:var(--muted)}
+.stchg .stic{width:40px;height:40px;flex:none;border-radius:50%;border:2px solid var(--border-strong);background:#1c1512;object-fit:contain;display:grid;place-items:center;font-family:var(--font-head);font-size:12px;color:var(--muted)}
 .stchg li.add .stic{border-color:var(--st-add)}
 .stchg li.rem .stic{border-color:var(--st-rem);opacity:.75}
 .stchg .stw{display:flex;flex-direction:column;min-width:0}
@@ -494,9 +494,17 @@ tr:hover td{background:var(--accent-soft)}
 .icard .iv{font-size:14px}
 #tipbox.wide{max-width:360px}
 .ico{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.22em;margin-right:.3em;background:var(--ic,currentColor);-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat;flex:none}
+/* Full-colour icon art (skills, classes, gear slots, runes): shown as is, not tinted through a mask. */
+.ico.art,.clsico.art,.portrait .clsico.art,.dfig .clsico.art{background:var(--ico) center/contain no-repeat;-webkit-mask:none;mask:none;opacity:1}
+.portrait .clsico.art{left:22%;top:22%;width:56%;height:56%;filter:drop-shadow(0 0 12px color-mix(in srgb,var(--cls,var(--gold)) 55%,transparent))}
+.inv .ico.art{opacity:.35}.inv b.cur .ico.art{opacity:1}
 .aico{display:inline-block;width:1.3em;height:1.3em;vertical-align:-.3em;margin-right:.35em;border-radius:50%;box-shadow:0 0 6px rgba(60,90,220,.45)}
 .atype{white-space:nowrap;font-family:var(--font-head);font-size:12px;letter-spacing:.06em}
 .slot .icon .ico{width:34px;height:34px;margin:0;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--ic) 55%,transparent))}
+/* Round skill art sits inside the diamond: the diamond grows so the 64px icon clears its inner gold line. */
+.slot .icon:has(.ico.art){width:82px;height:82px;margin:22px auto 28px}
+.slot .icon .ico.art{width:64px;height:64px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+.slot .icon{position:relative}.slot .icon span{position:absolute;inset:0;display:grid;place-items:center;place-content:center;line-height:0}
 .gtile .gi .ico{width:30px;height:30px;margin:0;--ic:var(--rc)}
 .icard .itop{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
 .inv{display:grid;grid-template-columns:repeat(3,26px);grid-auto-rows:26px;gap:3px;padding:5px;background:var(--bg2);border:1px solid var(--border);flex:none}
@@ -687,7 +695,7 @@ function tipFor(name){ var t = TIPS[String(name).toLowerCase()]; return t==null?
 function tok(k,v){ /* v is already escaped */
   var raw = v.replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"');
   var t = tipFor(raw);
-  var pre = k==="s"?skillIco(raw):k==="l"?aspectIco(raw):k==="r"&&(IC.runes||{})[raw]?ico(IC.runes[raw],"var(--r-rune,var(--gold))"):"";
+  var pre = k==="s"?skillIco(raw):k==="l"?aspectIco(raw):k==="r"&&(IC.runes||{})[raw]?art(IC.runes[raw]):"";
   return '<span class="'+TOK[k]+(t?' tip':'')+'"'+(t?' data-tip="'+esc(raw)+'" data-kind="'+KIND[k]+'" tabindex="0"':'')+'>'+pre+v+'</span>';
 }
 /* Glossary terms in running text get a tooltip automatically (longest terms first). */
@@ -704,9 +712,10 @@ function glossify(h){
 }
 var IC = D._icons||{};
 function ico(u,c,cls){ return u?'<i class="ico'+(cls?" "+cls:"")+'" aria-hidden="true" style="--ico:url(\''+u+'\')'+(c?';--ic:'+c:"")+'"></i>':""; }
-function skillIco(n){ var v = (IC.skills||{})[n]; return v?ico(v.u,v.c||"var(--cls,var(--gold))"):""; }
+function art(u,cls){ return u?'<i class="ico art'+(cls?" "+cls:"")+'" aria-hidden="true" style="--ico:url(\''+u+'\')"></i>':""; }
+function skillIco(n){ var v = (IC.skills||{})[n]; return v?art(v.u):""; }
 function aspectIco(n){ var t = (IC.aspects||{})[n], u = t&&(IC.aspect_types||{})[t]; return u?'<img class="aico" src="'+u+'" alt="" title="'+esc(t)+' aspect">':""; }
-function clsIco(cls){ return IC["class"]?'<i class="clsico'+(cls?" "+cls:"")+'" aria-hidden="true" style="--ico:url(\''+IC["class"]+'\')"></i>':null; }
+function clsIco(cls){ return IC["class"]?'<i class="clsico art'+(cls?" "+cls:"")+'" aria-hidden="true" style="--ico:url(\''+IC["class"]+'\')"></i>':null; }
 function named(k,name){ if(!k) return esc(name); return tok(k,esc(name)); }
 function fmt(s){
   if(s==null) return "";
@@ -790,7 +799,7 @@ var GUIDE_KEY = M.slug||M.build_name||"";
     (has(M.nuances)?'<div class="nuances"><span class="k">'+esc(M.submitted_by?who(M.submitted_by)+"\u2019s preferences":"Build preferences")+'</span><ul>'+arr(M.nuances).map(function(n){return '<li>'+fmt(n)+'</li>';}).join("")+'</ul></div>':"")+
     '<div class="tiers">'+tiers+'</div></div>'+portrait+'</div>';
   document.getElementById("seasonPill").textContent = M.season||"";
-  document.getElementById("foot").innerHTML = "Sanctuary Architect guide"+(M.updated?" · researched "+esc(M.updated):"")+" · © 2026 Kevin Webb and Sylvain Duval. All rights reserved. Guide text, layout and original art may not be copied or republished without permission. Diablo IV is a trademark of Blizzard Entertainment; unofficial fan guide, not affiliated with Blizzard. Skill tree, Paragon board and theorycraft game data is Diablo IV game data © Blizzard Entertainment, via DiabloTools/d4data. Diablo IV logo and UI icons © Blizzard Entertainment; icon art by Fernando Forero. Verify numbers in-game.";
+  document.getElementById("foot").innerHTML = "Sanctuary Architect guide"+(M.updated?" · researched "+esc(M.updated):"")+" · © 2026 Kevin Webb and Sylvain Duval. All rights reserved. Guide text, layout and original art may not be copied or republished without permission. Diablo IV is a trademark of Blizzard Entertainment; unofficial fan guide, not affiliated with Blizzard. Skill tree, Paragon board and theorycraft game data is Diablo IV game data © Blizzard Entertainment, via DiabloTools/d4data. Diablo IV logo, aspect and War Plans icons © Blizzard Entertainment. Verify numbers in-game.";
 })();
 
 /* ---------- pages ---------- */
@@ -817,7 +826,7 @@ page("overview","Overview",function(){return true;},function(){
 
 function skillbar(bar){
   return '<div class="skillbar">'+arr(bar).map(function(b){
-    return '<div class="slot"><div class="icon"><span>'+(function(v){return v?ico(v.u,v.c||"var(--cls,var(--gold))"):esc(initials(b.name));})((IC.skills||{})[b.name])+'</span></div><div class="key">'+esc(b.slot||"")+'</div><div class="nm">'+named('s',b.name)+'</div>'+(b.note?'<div class="nm muted">'+fmt(b.note)+'</div>':"")+'</div>';
+    return '<div class="slot"><div class="icon"><span>'+(function(v){return v?art(v.u):esc(initials(b.name));})((IC.skills||{})[b.name])+'</span></div><div class="key">'+esc(b.slot||"")+'</div><div class="nm">'+named('s',b.name)+'</div>'+(b.note?'<div class="nm muted">'+fmt(b.note)+'</div>':"")+'</div>';
   }).join("")+'</div>';
 }
 
@@ -1291,7 +1300,7 @@ function invLayout(){
 }
 function invMini(idx){
   if(!IC.slots) return "";
-  return '<div class="inv" aria-hidden="true">'+invLayout().map(function(x){ return '<b'+(x.i===idx?' class="cur"':'')+' style="grid-column:'+x.c+';grid-row:'+x.r+'">'+ico(IC.slots[x.k])+'</b>'; }).join("")+'</div>';
+  return '<div class="inv" aria-hidden="true">'+invLayout().map(function(x){ return '<b'+(x.i===idx?' class="cur"':'')+' style="grid-column:'+x.c+';grid-row:'+x.r+'">'+art(IC.slots[x.k])+'</b>'; }).join("")+'</div>';
 }
 function itemCard(s){
   var rc = rarityCls(s.rarity), ga = arr(s.greater_affixes), idx = curSlots().indexOf(s);
@@ -1310,7 +1319,7 @@ function sockOf(s){ return s&&s._sockets&&s._sockets.max?s._sockets:null; }
 function sockIco(f,sm){ f = f||{};
   var cls = "sock"+(f.name?" full":"")+(sm?" sm":""), t = f.name?esc(f.name)+(f.kind==="rune"?" rune":""):"Open socket";
   if(!IC.socket) return '<i class="sockfb" title="'+t+'">'+(f.name?"◉":"○")+'</i>';
-  if(f.kind==="rune" && (IC.runes||{})[f.name]) return '<span class="'+cls+' rune" title="'+t+'">'+ico(IC.socket)+ico(IC.runes[f.name],"","sr")+'</span>';
+  if(f.kind==="rune" && (IC.runes||{})[f.name]) return '<span class="'+cls+' rune" title="'+t+'">'+ico(IC.socket)+art(IC.runes[f.name],"sr")+'</span>';
   var c = gemColor(f.name)||(f.name?"var(--gold)":"");
   return '<span class="'+cls+'" title="'+t+'"'+(c?' style="--gc:'+c+'"':"")+'>'+ico(IC.socket)+'</span>'; }
 /* Fills grouped for text: [{f, n}] where n = how many sockets take that gem / rune. */
@@ -1374,7 +1383,7 @@ function forgeBox(s){
 function gearTile(s,i){
   var rc = rarityCls(s.rarity);
   return '<button type="button" class="gtile tip r-'+(rc||"none")+'" data-gear="'+i+'" aria-label="'+esc(s.slot+": "+(s.item||""))+'">'+
-    '<span class="gi">'+(IC.slots&&IC.slots[slotKey(s.slot)]?ico(IC.slots[slotKey(s.slot)]):esc(initials(s.item||s.slot)))+'</span><span><span class="gs">'+esc(s.slot)+'</span><span class="gn">'+esc(s.item||"—")+'</span>'+
+    '<span class="gi">'+(IC.slots&&IC.slots[slotKey(s.slot)]?art(IC.slots[slotKey(s.slot)]):esc(initials(s.item||s.slot)))+'</span><span><span class="gs">'+esc(s.slot)+'</span><span class="gn">'+esc(s.item||"—")+'</span>'+
     (has(s.affixes)?'<span class="gq">'+esc(arr(s.affixes).slice(0,3).join(" · "))+'</span>':"")+
     (sockOf(s)?'<span class="gsk">'+s._sockets.fills.map(function(f){ return sockIco(f,1); }).join("")+'</span>':"")+'</span></button>';
 }
@@ -1746,7 +1755,7 @@ function stOn(S,i,v){ return !!stSpan(S,i,v); }
 function stLater(S,i,v){ return arr(S.iv[i]).some(function(r){ return r.from>v; }); }
 function stHub(S,i){ var n = S.N[i], g = 0; while(n && n.t!=="hub" && n.p!=null && g++<20) n = S.N[n.p]; return n && n.t==="hub" ? n.n : ""; }
 function stNodeLabel(S,i){ var n = S.N[i]; return n.t==="skill" ? n.n : n.n+" ("+(n.var?"variant":"modifier")+" of "+(n.skill||"")+")"; }
-var ST_SIZE = {skill:26, icon:40, hub:40, mod:10.5, vari:13, gate:7};
+var ST_SIZE = {skill:26, icon:50, hub:40, mod:10.5, vari:13, gate:7};
 function stSvg(S){
   var N = S.N, g = "", e = "", lbl = "", Z = ST_SIZE;
   arr(S.t.edges).concat(arr(S.t.hub_edges)).forEach(function(ab){ var a = N[ab[0]], b = N[ab[1]];

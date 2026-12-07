@@ -239,10 +239,11 @@ one card with a Change Log page instead of two near-identical builds. Nothing is
 
 **Art.** Banner colours and the crest per class come from `assets/classes.json` and
 `assets/crests.json` (original art). Icons (class emblem, skills, gear slots, aspect types,
-runes) come from `assets/icons/icons.json` and are embedded automatically; they are
-Blizzard art from Fernando Forero's sheets, credited in LICENSE. Name skills exactly as
+runes) come from `assets/icons/icons.json` and are embedded automatically; class,
+skill, gear-slot and rune icons are original project art (full colour, shown as is);
+aspect-type and socket icons are Blizzard's, credited in LICENSE. Name skills exactly as
 the game does so their icons match, and add new skill or rune icons to `icons.json`
-rather than other Blizzard images. To show
+rather than Blizzard images. To show
 an official class portrait, put an officially hosted image URL in that class's
 `portrait_url`; the app loads it by link and falls back to the crest if it fails.
 

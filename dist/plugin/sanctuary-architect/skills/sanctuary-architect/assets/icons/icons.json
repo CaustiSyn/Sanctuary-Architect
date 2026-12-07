@@ -1,577 +1,888 @@
 {
- "_note": "Icons cut from Fernando Forero's Diablo IV UI icon sheets (ArtStation), (c) 2023 Blizzard Entertainment, Inc. All rights reserved. Not covered by this repo's licence. Skill matches were confirmed by Syl on 2026-11-30. misc/socket.png (the gear socket ring) was cut from Syl's in-game screenshot on 2026-12-04, (c) Blizzard Entertainment, Inc.",
- "elements": {
-  "physical": "#e0a64f",
-  "fire": "#ff7a2e",
-  "cold": "#62c6ff",
-  "lightning": "#b98aff",
-  "arcane": "#e06cff",
-  "poison": "#7cc844",
-  "shadow": "#a27ae6",
-  "blood": "#e0404a",
-  "bone": "#eae0c8",
-  "storm": "#72a8ff",
-  "earth": "#c99a5c",
-  "nature": "#d8a050",
-  "holy": "#ffd76a"
- },
- "classes": {
-  "barbarian": "class/barbarian.png",
-  "druid": "class/druid.png",
-  "necromancer": "class/necromancer.png",
-  "paladin": "class/paladin.png",
-  "rogue": "class/rogue.png",
-  "sorcerer": "class/sorcerer.png",
-  "spiritborn": "class/spiritborn.png",
-  "warlock": "class/warlock.png"
- },
- "skills": {
-  "barbarian": {
-   "Whirlwind": {
-    "icon": "skill/barbarian-04.png",
-    "element": "physical",
-    "confidence": "confirmed"
-   },
-   "Double Swing": {
-    "icon": "skill/barbarian-07.png",
-    "element": "physical",
-    "confidence": "confirmed"
-   },
-   "Ground Stomp": {
-    "icon": "skill/barbarian-09.png",
-    "element": "physical",
-    "confidence": "confirmed"
-   },
-   "War Cry": {
-    "icon": "skill/barbarian-10.png",
-    "element": "physical",
-    "confidence": "confirmed"
-   },
-   "Leap": {
-    "icon": "skill/barbarian-13.png",
-    "element": "physical",
-    "confidence": "confirmed"
-   },
-   "Upheaval": {
-    "icon": "skill/barbarian-06.png",
-    "element": "physical",
-    "confidence": "confirmed"
-   },
-   "Charge": {
-    "icon": "skill/barbarian-19.png",
-    "element": "physical",
-    "confidence": "confirmed"
-   },
-   "Steel Grasp": {
-    "icon": "skill/barbarian-16.png",
-    "element": "physical",
-    "confidence": "confirmed"
-   },
-   "Rallying Cry": {
-    "icon": "skill/barbarian-12.png",
-    "element": "physical",
-    "confidence": "confirmed"
-   },
-   "Challenging Shout": {
-    "icon": "skill/barbarian-17.png",
-    "element": "physical",
-    "confidence": "confirmed"
-   },
-   "Iron Skin": {
-    "icon": "skill/barbarian-23.png",
-    "element": "physical",
-    "confidence": "confirmed"
-   },
-   "Lunging Strike": {
-    "icon": "skill/barbarian-11.png",
-    "element": "physical",
-    "confidence": "confirmed"
-   },
-   "Wrath of the Berserker": {
-    "icon": "skill/barbarian-15.png",
-    "element": "physical",
-    "confidence": "confirmed"
-   },
-   "Call of the Ancients": {
-    "icon": "skill/barbarian-22.png",
-    "element": "physical",
-    "confidence": "confirmed"
-   },
-   "Rend": {
-    "icon": "skill/barbarian-08.png",
-    "element": "physical",
-    "confidence": "confirmed"
-   },
-   "Bash": {
-    "icon": "skill/barbarian-01.png",
-    "element": "physical",
-    "confidence": "confirmed"
-   },
-   "Frenzy": {
-    "icon": "skill/barbarian-02.png",
-    "element": "physical",
-    "confidence": "confirmed"
-   },
-   "Death Blow": {
-    "icon": "skill/barbarian-14.png",
-    "element": "physical",
-    "confidence": "confirmed"
-   }
+  "_note": "Skill, class, gear-slot and rune icons were made for Sanctuary Architect by Syl (syncrosys) in December 2026, replacing the earlier cuts. alt/ holds spare versions listed under `alternates`. aspect/ (aspect types) and misc/socket.png (gear socket ring, cut from Syl's in-game screenshot) are (c) Blizzard Entertainment, Inc. and not covered by this repo's licence; so are the War Plans icons in warplans/.",
+  "elements": {
+    "physical": "#e0a64f",
+    "fire": "#ff7a2e",
+    "cold": "#62c6ff",
+    "lightning": "#b98aff",
+    "arcane": "#e06cff",
+    "poison": "#7cc844",
+    "shadow": "#a27ae6",
+    "blood": "#e0404a",
+    "bone": "#eae0c8",
+    "storm": "#72a8ff",
+    "earth": "#c99a5c",
+    "nature": "#d8a050",
+    "holy": "#ffd76a"
   },
-  "druid": {
-   "Tornado": {
-    "icon": "skill/druid-07.png",
-    "element": "storm",
-    "confidence": "confirmed"
-   },
-   "Boulder": {
-    "icon": "skill/druid-10.png",
-    "element": "earth",
-    "confidence": "confirmed"
-   },
-   "Wolves": {
-    "icon": "skill/druid-15.png",
-    "element": "nature",
-    "confidence": "confirmed"
-   },
-   "Ravens": {
-    "icon": "skill/druid-16.png",
-    "element": "nature",
-    "confidence": "confirmed"
-   },
-   "Cyclone Armor": {
-    "icon": "skill/druid-18.png",
-    "element": "storm",
-    "confidence": "confirmed"
-   },
-   "Lightning Storm": {
-    "icon": "skill/druid-22.png",
-    "element": "storm",
-    "confidence": "confirmed"
-   },
-   "Grizzly Rage": {
-    "icon": "skill/druid-23.png",
-    "element": "nature",
-    "confidence": "confirmed"
-   },
-   "Debilitating Roar": {
-    "icon": "skill/druid-13.png",
-    "element": "nature",
-    "confidence": "confirmed"
-   },
-   "Wind Shear": {
-    "icon": "skill/druid-08.png",
-    "element": "storm",
-    "confidence": "confirmed"
-   },
-   "Hurricane": {
-    "icon": "skill/druid-09.png",
-    "element": "storm",
-    "confidence": "confirmed"
-   },
-   "Landslide": {
-    "icon": "skill/druid-05.png",
-    "element": "earth",
-    "confidence": "confirmed"
-   },
-   "Rabies": {
-    "icon": "skill/druid-12.png",
-    "element": "poison",
-    "confidence": "confirmed"
-   },
-   "Poison Creeper": {
-    "icon": "skill/druid-14.png",
-    "element": "poison",
-    "confidence": "confirmed"
-   },
-   "Earthen Bulwark": {
-    "icon": "skill/druid-21.png",
-    "element": "earth",
-    "confidence": "confirmed"
-   },
-   "Claw": {
-    "icon": "skill/druid-04.png",
-    "element": "nature",
-    "confidence": "confirmed"
-   },
-   "Shred": {
-    "icon": "skill/druid-20.png",
-    "element": "nature",
-    "confidence": "confirmed"
-   },
-   "Storm Strike": {
-    "icon": "skill/druid-25.png",
-    "element": "storm",
-    "confidence": "confirmed"
-   },
-   "Cataclysm": {
-    "icon": "skill/druid-24.png",
-    "element": "storm",
-    "confidence": "confirmed"
-   },
-   "Trample": {
-    "icon": "skill/druid-26.png",
-    "element": "nature",
-    "confidence": "confirmed"
-   },
-   "Earth Spike": {
-    "icon": "skill/druid-11.png",
-    "element": "earth",
-    "confidence": "confirmed"
-   },
-   "Maul": {
-    "icon": "skill/druid-03.png",
-    "element": "nature",
-    "confidence": "confirmed"
-   },
-   "Blood Howl": {
-    "icon": "skill/druid-28.png",
-    "element": "nature",
-    "confidence": "confirmed"
-   }
+  "classes": {
+    "barbarian": "class/barbarian.webp",
+    "druid": "class/druid.webp",
+    "necromancer": "class/necromancer.webp",
+    "paladin": "class/paladin.webp",
+    "rogue": "class/rogue.webp",
+    "sorcerer": "class/sorcerer.webp",
+    "spiritborn": "class/spiritborn.webp",
+    "warlock": "class/warlock.webp"
   },
-  "necromancer": {
-   "Reap": {
-    "icon": "skill/necromancer-02.png",
-    "element": "shadow",
-    "confidence": "confirmed"
-   },
-   "Bone Spirit": {
-    "icon": "skill/necromancer-03.png",
-    "element": "bone",
-    "confidence": "confirmed"
-   },
-   "Bone Spear": {
-    "icon": "skill/necromancer-04.png",
-    "element": "bone",
-    "confidence": "confirmed"
-   },
-   "Bone Splinters": {
-    "icon": "skill/necromancer-05.png",
-    "element": "bone",
-    "confidence": "confirmed"
-   },
-   "Blood Lance": {
-    "icon": "skill/necromancer-09.png",
-    "element": "blood",
-    "confidence": "confirmed"
-   },
-   "Corpse Tendrils": {
-    "icon": "skill/necromancer-12.png",
-    "element": "shadow",
-    "confidence": "confirmed"
-   },
-   "Raise Skeleton": {
-    "icon": "skill/necromancer-15.png",
-    "element": "bone",
-    "confidence": "confirmed"
-   },
-   "Bone Prison": {
-    "icon": "skill/necromancer-16.png",
-    "element": "bone",
-    "confidence": "confirmed"
-   },
-   "Corpse Explosion": {
-    "icon": "skill/necromancer-17.png",
-    "element": "shadow",
-    "confidence": "confirmed"
-   },
-   "Blight": {
-    "icon": "skill/necromancer-18.png",
-    "element": "shadow",
-    "confidence": "confirmed"
-   },
-   "Army of the Dead": {
-    "icon": "skill/necromancer-21.png",
-    "element": "shadow",
-    "confidence": "confirmed"
-   },
-   "Hemorrhage": {
-    "icon": "skill/necromancer-06.png",
-    "element": "blood",
-    "confidence": "confirmed"
-   },
-   "Blood Surge": {
-    "icon": "skill/necromancer-14.png",
-    "element": "blood",
-    "confidence": "confirmed"
-   },
-   "Decrepify": {
-    "icon": "skill/necromancer-13.png",
-    "element": "shadow",
-    "confidence": "confirmed"
-   },
-   "Golem": {
-    "icon": "skill/necromancer-11.png",
-    "element": "bone",
-    "confidence": "confirmed"
-   }
+  "skills": {
+    "barbarian": {
+      "Bash": {
+        "icon": "skill/barbarian/bash.webp",
+        "element": "physical"
+      },
+      "Call of the Ancients": {
+        "icon": "skill/barbarian/call-of-the-ancients.webp",
+        "element": "physical"
+      },
+      "Challenging Shout": {
+        "icon": "skill/barbarian/challenging-shout.webp",
+        "element": "physical"
+      },
+      "Charge": {
+        "icon": "skill/barbarian/charge.webp",
+        "element": "physical"
+      },
+      "Death Blow": {
+        "icon": "skill/barbarian/death-blow.webp",
+        "element": "physical"
+      },
+      "Double Swing": {
+        "icon": "skill/barbarian/double-swing.webp",
+        "element": "physical"
+      },
+      "Flay": {
+        "icon": "skill/barbarian/flay.webp"
+      },
+      "Frenzy": {
+        "icon": "skill/barbarian/frenzy.webp",
+        "element": "physical"
+      },
+      "Ground Stomp": {
+        "icon": "skill/barbarian/ground-stomp.webp",
+        "element": "physical"
+      },
+      "Hammer of the Ancients": {
+        "icon": "skill/barbarian/hammer-of-the-ancients.webp"
+      },
+      "Iron Maelstrom": {
+        "icon": "skill/barbarian/iron-maelstrom.webp"
+      },
+      "Iron Skin": {
+        "icon": "skill/barbarian/iron-skin.webp",
+        "element": "physical"
+      },
+      "Kick": {
+        "icon": "skill/barbarian/kick.webp"
+      },
+      "Leap": {
+        "icon": "skill/barbarian/leap.webp",
+        "element": "physical"
+      },
+      "Lunging Strike": {
+        "icon": "skill/barbarian/lunging-strike.webp",
+        "element": "physical"
+      },
+      "Mighty Throw": {
+        "icon": "skill/barbarian/mighty-throw.webp"
+      },
+      "Rallying Cry": {
+        "icon": "skill/barbarian/rallying-cry.webp",
+        "element": "physical"
+      },
+      "Rend": {
+        "icon": "skill/barbarian/rend.webp",
+        "element": "physical"
+      },
+      "Rupture": {
+        "icon": "skill/barbarian/rupture.webp"
+      },
+      "Steel Grasp": {
+        "icon": "skill/barbarian/steel-grasp.webp",
+        "element": "physical"
+      },
+      "Upheaval": {
+        "icon": "skill/barbarian/upheaval.webp",
+        "element": "physical"
+      },
+      "War Cry": {
+        "icon": "skill/barbarian/war-cry.webp",
+        "element": "physical"
+      },
+      "Whirlwind": {
+        "icon": "skill/barbarian/whirlwind.webp",
+        "element": "physical"
+      },
+      "Wrath of the Berserker": {
+        "icon": "skill/barbarian/wrath-of-the-berserker.webp",
+        "element": "physical"
+      }
+    },
+    "druid": {
+      "Blood Howl": {
+        "icon": "skill/druid/blood-howl.webp",
+        "element": "nature"
+      },
+      "Boulder": {
+        "icon": "skill/druid/boulder.webp",
+        "element": "earth"
+      },
+      "Cataclysm": {
+        "icon": "skill/druid/cataclysm.webp",
+        "element": "storm"
+      },
+      "Claw": {
+        "icon": "skill/druid/claw.webp",
+        "element": "nature"
+      },
+      "Cyclone Armor": {
+        "icon": "skill/druid/cyclone-armor.webp",
+        "element": "storm"
+      },
+      "Debilitating Roar": {
+        "icon": "skill/druid/debilitating-roar.webp",
+        "element": "nature"
+      },
+      "Earth Spike": {
+        "icon": "skill/druid/earth-spike.webp",
+        "element": "earth"
+      },
+      "Earthen Bulwark": {
+        "icon": "skill/druid/earthen-bulwark.webp",
+        "element": "earth"
+      },
+      "Grizzly Rage": {
+        "icon": "skill/druid/grizzly-rage.webp",
+        "element": "nature"
+      },
+      "Hurricane": {
+        "icon": "skill/druid/hurricane.webp",
+        "element": "storm"
+      },
+      "Lacerate": {
+        "icon": "skill/druid/lacerate.webp"
+      },
+      "Landslide": {
+        "icon": "skill/druid/landslide.webp",
+        "element": "earth"
+      },
+      "Lightning Storm": {
+        "icon": "skill/druid/lightning-storm.webp",
+        "element": "storm"
+      },
+      "Maul": {
+        "icon": "skill/druid/maul.webp",
+        "element": "nature"
+      },
+      "Petrify": {
+        "icon": "skill/druid/petrify.webp"
+      },
+      "Poison Creeper": {
+        "icon": "skill/druid/poison-creeper.webp",
+        "element": "poison"
+      },
+      "Pulverize": {
+        "icon": "skill/druid/pulverize.webp"
+      },
+      "Rabies": {
+        "icon": "skill/druid/rabies.webp",
+        "element": "poison"
+      },
+      "Ravens": {
+        "icon": "skill/druid/ravens.webp",
+        "element": "nature"
+      },
+      "Shred": {
+        "icon": "skill/druid/shred.webp",
+        "element": "nature"
+      },
+      "Stone Burst": {
+        "icon": "skill/druid/stone-burst.webp"
+      },
+      "Storm Strike": {
+        "icon": "skill/druid/storm-strike.webp",
+        "element": "storm"
+      },
+      "Tornado": {
+        "icon": "skill/druid/tornado.webp",
+        "element": "storm"
+      },
+      "Trample": {
+        "icon": "skill/druid/trample.webp",
+        "element": "nature"
+      },
+      "Wind Shear": {
+        "icon": "skill/druid/wind-shear.webp",
+        "element": "storm"
+      },
+      "Wolves": {
+        "icon": "skill/druid/wolves.webp",
+        "element": "nature"
+      }
+    },
+    "necromancer": {
+      "Army of the Dead": {
+        "icon": "skill/necromancer/army-of-the-dead.webp",
+        "element": "shadow"
+      },
+      "Blight": {
+        "icon": "skill/necromancer/blight.webp",
+        "element": "shadow"
+      },
+      "Blood Lance": {
+        "icon": "skill/necromancer/blood-lance.webp",
+        "element": "blood"
+      },
+      "Blood Mist": {
+        "icon": "skill/necromancer/blood-mist.webp"
+      },
+      "Blood Surge": {
+        "icon": "skill/necromancer/blood-surge.webp",
+        "element": "blood"
+      },
+      "Blood Wave": {
+        "icon": "skill/necromancer/blood-wave.webp"
+      },
+      "Bone Prison": {
+        "icon": "skill/necromancer/bone-prison.webp",
+        "element": "bone"
+      },
+      "Bone Spear": {
+        "icon": "skill/necromancer/bone-spear.webp",
+        "element": "bone"
+      },
+      "Bone Spirit": {
+        "icon": "skill/necromancer/bone-spirit.webp",
+        "element": "bone"
+      },
+      "Bone Splinters": {
+        "icon": "skill/necromancer/bone-splinters.webp",
+        "element": "bone"
+      },
+      "Bone Storm": {
+        "icon": "skill/necromancer/bone-storm.webp"
+      },
+      "Corpse Explosion": {
+        "icon": "skill/necromancer/corpse-explosion.webp",
+        "element": "shadow"
+      },
+      "Corpse Tendrils": {
+        "icon": "skill/necromancer/corpse-tendrils.webp",
+        "element": "shadow"
+      },
+      "Decompose": {
+        "icon": "skill/necromancer/decompose.webp"
+      },
+      "Decrepify": {
+        "icon": "skill/necromancer/decrepify.webp",
+        "element": "shadow"
+      },
+      "Golem": {
+        "icon": "skill/necromancer/golem.webp",
+        "element": "bone"
+      },
+      "Hemorrhage": {
+        "icon": "skill/necromancer/hemorrhage.webp",
+        "element": "blood"
+      },
+      "Iron Maiden": {
+        "icon": "skill/necromancer/iron-maiden.webp"
+      },
+      "Reap": {
+        "icon": "skill/necromancer/reap.webp",
+        "element": "shadow"
+      },
+      "Sever": {
+        "icon": "skill/necromancer/sever.webp"
+      },
+      "Skeleton Mage": {
+        "icon": "skill/necromancer/skeleton-mage.webp"
+      },
+      "Skeleton Warrior": {
+        "icon": "skill/necromancer/skeleton-warrior.webp"
+      },
+      "Soulrift": {
+        "icon": "skill/necromancer/soulrift.webp"
+      },
+      "Raise Skeleton": {
+        "icon": "skill/necromancer/skeleton-warrior.webp",
+        "alias_of": "Skeleton Warrior"
+      }
+    },
+    "rogue": {
+      "Barrage": {
+        "icon": "skill/rogue/barrage.webp",
+        "element": "physical"
+      },
+      "Blade Shift": {
+        "icon": "skill/rogue/blade-shift.webp",
+        "element": "physical"
+      },
+      "Caltrops": {
+        "icon": "skill/rogue/caltrops.webp",
+        "element": "physical"
+      },
+      "Cold Imbuement": {
+        "icon": "skill/rogue/cold-imbuement.webp",
+        "element": "cold"
+      },
+      "Concealment": {
+        "icon": "skill/rogue/concealment.webp",
+        "element": "physical"
+      },
+      "Dance of Knives": {
+        "icon": "skill/rogue/dance-of-knives.webp",
+        "element": "physical"
+      },
+      "Dark Shroud": {
+        "icon": "skill/rogue/dark-shroud.webp",
+        "element": "shadow"
+      },
+      "Dash": {
+        "icon": "skill/rogue/dash.webp",
+        "element": "physical"
+      },
+      "Death Trap": {
+        "icon": "skill/rogue/death-trap.webp",
+        "element": "shadow"
+      },
+      "Flurry": {
+        "icon": "skill/rogue/flurry.webp",
+        "element": "physical"
+      },
+      "Forceful Arrow": {
+        "icon": "skill/rogue/forceful-arrow.webp"
+      },
+      "Heartseeker": {
+        "icon": "skill/rogue/heartseeker.webp",
+        "element": "physical"
+      },
+      "Invigorating Strike": {
+        "icon": "skill/rogue/invigorating-strike.webp"
+      },
+      "Penetrating Shot": {
+        "icon": "skill/rogue/penetrating-shot.webp",
+        "element": "physical"
+      },
+      "Poison Imbuement": {
+        "icon": "skill/rogue/poison-imbuement.webp",
+        "element": "poison"
+      },
+      "Poison Trap": {
+        "icon": "skill/rogue/poison-trap.webp"
+      },
+      "Puncture": {
+        "icon": "skill/rogue/puncture.webp",
+        "element": "physical"
+      },
+      "Rain of Arrows": {
+        "icon": "skill/rogue/rain-of-arrows.webp",
+        "element": "physical"
+      },
+      "Rapid Fire": {
+        "icon": "skill/rogue/rapid-fire.webp",
+        "element": "physical"
+      },
+      "Shadow Clone": {
+        "icon": "skill/rogue/shadow-clone.webp",
+        "element": "shadow"
+      },
+      "Shadow Imbuement": {
+        "icon": "skill/rogue/shadow-imbuement.webp",
+        "element": "shadow"
+      },
+      "Shadow Step": {
+        "icon": "skill/rogue/shadow-step.webp",
+        "element": "shadow"
+      },
+      "Smoke Grenade": {
+        "icon": "skill/rogue/smoke-grenade.webp",
+        "element": "physical"
+      },
+      "Twisting Blades": {
+        "icon": "skill/rogue/twisting-blades.webp",
+        "element": "physical"
+      }
+    },
+    "sorcerer": {
+      "Arc Lash": {
+        "icon": "skill/sorcerer/arc-lash.webp"
+      },
+      "Ball Lightning": {
+        "icon": "skill/sorcerer/ball-lightning.webp",
+        "element": "lightning"
+      },
+      "Blizzard": {
+        "icon": "skill/sorcerer/blizzard.webp",
+        "element": "cold"
+      },
+      "Chain Lightning": {
+        "icon": "skill/sorcerer/chain-lightning.webp",
+        "element": "lightning"
+      },
+      "Charged Bolts": {
+        "icon": "skill/sorcerer/charged-bolts.webp",
+        "element": "lightning"
+      },
+      "Deep Freeze": {
+        "icon": "skill/sorcerer/deep-freeze.webp"
+      },
+      "Familiar": {
+        "icon": "skill/sorcerer/familiar.webp",
+        "element": "arcane"
+      },
+      "Fire Bolt": {
+        "icon": "skill/sorcerer/fire-bolt.webp",
+        "element": "fire"
+      },
+      "Fireball": {
+        "icon": "skill/sorcerer/fireball.webp",
+        "element": "fire"
+      },
+      "Firewall": {
+        "icon": "skill/sorcerer/firewall.webp",
+        "element": "fire"
+      },
+      "Flame Shield": {
+        "icon": "skill/sorcerer/flame-shield.webp",
+        "element": "fire"
+      },
+      "Frost Bolt": {
+        "icon": "skill/sorcerer/frost-bolt.webp"
+      },
+      "Frost Nova": {
+        "icon": "skill/sorcerer/frost-nova.webp",
+        "element": "cold"
+      },
+      "Frozen Orb": {
+        "icon": "skill/sorcerer/frozen-orb.webp"
+      },
+      "Hydra": {
+        "icon": "skill/sorcerer/hydra.webp",
+        "element": "fire"
+      },
+      "Ice Armor": {
+        "icon": "skill/sorcerer/ice-armor.webp",
+        "element": "cold"
+      },
+      "Ice Blades": {
+        "icon": "skill/sorcerer/ice-blades.webp"
+      },
+      "Ice Shards": {
+        "icon": "skill/sorcerer/ice-shards.webp"
+      },
+      "Incinerate": {
+        "icon": "skill/sorcerer/incinerate.webp",
+        "element": "fire"
+      },
+      "Inferno": {
+        "icon": "skill/sorcerer/inferno.webp",
+        "element": "fire"
+      },
+      "Lightning Spear": {
+        "icon": "skill/sorcerer/lightning-spear.webp",
+        "element": "lightning"
+      },
+      "Meteor": {
+        "icon": "skill/sorcerer/meteor.webp",
+        "element": "fire"
+      },
+      "Spark": {
+        "icon": "skill/sorcerer/spark.webp",
+        "element": "lightning"
+      },
+      "Teleport": {
+        "icon": "skill/sorcerer/teleport.webp",
+        "element": "lightning"
+      },
+      "Unstable Currents": {
+        "icon": "skill/sorcerer/unstable-currents.webp",
+        "element": "lightning"
+      }
+    },
+    "paladin": {
+      "Advance": {
+        "icon": "skill/paladin/advance.webp"
+      },
+      "Aegis": {
+        "icon": "skill/paladin/aegis.webp"
+      },
+      "Arbiter of Justice": {
+        "icon": "skill/paladin/arbiter-of-justice.webp"
+      },
+      "Blessed Hammer": {
+        "icon": "skill/paladin/blessed-hammer.webp"
+      },
+      "Blessed Shield": {
+        "icon": "skill/paladin/blessed-shield.webp"
+      },
+      "Brandish": {
+        "icon": "skill/paladin/brandish.webp"
+      },
+      "Clash": {
+        "icon": "skill/paladin/clash.webp"
+      },
+      "Condemn": {
+        "icon": "skill/paladin/condemn.webp"
+      },
+      "Consecration": {
+        "icon": "skill/paladin/consecration.webp"
+      },
+      "Defiance Aura": {
+        "icon": "skill/paladin/defiance-aura.webp"
+      },
+      "Divine Lance": {
+        "icon": "skill/paladin/divine-lance.webp"
+      },
+      "Falling Star": {
+        "icon": "skill/paladin/falling-star.webp"
+      },
+      "Fanaticism Aura": {
+        "icon": "skill/paladin/fanaticism-aura.webp"
+      },
+      "Fortress": {
+        "icon": "skill/paladin/fortress.webp"
+      },
+      "Heaven's Fury": {
+        "icon": "skill/paladin/heavens-fury.webp"
+      },
+      "Holy Bolt": {
+        "icon": "skill/paladin/holy-bolt.webp"
+      },
+      "Holy Light Aura": {
+        "icon": "skill/paladin/holy-light-aura.webp"
+      },
+      "Purify": {
+        "icon": "skill/paladin/purify.webp"
+      },
+      "Rally": {
+        "icon": "skill/paladin/rally.webp"
+      },
+      "Shield Bash": {
+        "icon": "skill/paladin/shield-bash.webp"
+      },
+      "Shield Charge": {
+        "icon": "skill/paladin/shield-charge.webp"
+      },
+      "Spear of the Heavens": {
+        "icon": "skill/paladin/spear-of-the-heavens.webp"
+      },
+      "Zeal": {
+        "icon": "skill/paladin/zeal.webp"
+      },
+      "Zenith": {
+        "icon": "skill/paladin/zenith.webp"
+      }
+    },
+    "spiritborn": {
+      "Armored Hide": {
+        "icon": "skill/spiritborn/armored-hide.webp"
+      },
+      "Concussive Stomp": {
+        "icon": "skill/spiritborn/concussive-stomp.webp"
+      },
+      "Counterattack": {
+        "icon": "skill/spiritborn/counterattack.webp"
+      },
+      "Crushing Hand": {
+        "icon": "skill/spiritborn/crushing-hand.webp"
+      },
+      "Payback": {
+        "icon": "skill/spiritborn/payback.webp"
+      },
+      "Quill Volley": {
+        "icon": "skill/spiritborn/quill-volley.webp"
+      },
+      "Rake": {
+        "icon": "skill/spiritborn/rake.webp"
+      },
+      "Ravager": {
+        "icon": "skill/spiritborn/ravager.webp"
+      },
+      "Razor Wings": {
+        "icon": "skill/spiritborn/razor-wings.webp"
+      },
+      "Rock Splitter": {
+        "icon": "skill/spiritborn/rock-splitter.webp"
+      },
+      "Rushing Claw": {
+        "icon": "skill/spiritborn/rushing-claw.webp"
+      },
+      "Scourge": {
+        "icon": "skill/spiritborn/scourge.webp"
+      },
+      "Soar": {
+        "icon": "skill/spiritborn/soar.webp"
+      },
+      "Stinger": {
+        "icon": "skill/spiritborn/stinger.webp"
+      },
+      "The Devourer": {
+        "icon": "skill/spiritborn/the-devourer.webp"
+      },
+      "The Hunter": {
+        "icon": "skill/spiritborn/the-hunter.webp"
+      },
+      "The Protector": {
+        "icon": "skill/spiritborn/the-protector.webp"
+      },
+      "The Seeker": {
+        "icon": "skill/spiritborn/the-seeker.webp"
+      },
+      "Thrash": {
+        "icon": "skill/spiritborn/thrash.webp"
+      },
+      "Thunderspike": {
+        "icon": "skill/spiritborn/thunderspike.webp"
+      },
+      "Touch of Death": {
+        "icon": "skill/spiritborn/touch-of-death.webp"
+      },
+      "Toxic Skin": {
+        "icon": "skill/spiritborn/toxic-skin.webp"
+      },
+      "Vortex": {
+        "icon": "skill/spiritborn/vortex.webp"
+      },
+      "Withering Fist": {
+        "icon": "skill/spiritborn/withering-fist.webp"
+      }
+    },
+    "warlock": {
+      "Apocalypse": {
+        "icon": "skill/warlock/apocalypse.webp"
+      },
+      "Blazing Scream": {
+        "icon": "skill/warlock/blazing-scream.webp"
+      },
+      "Bombardment": {
+        "icon": "skill/warlock/bombardment.webp"
+      },
+      "Command Fallen": {
+        "icon": "skill/warlock/command-fallen.webp"
+      },
+      "Dark Prison": {
+        "icon": "skill/warlock/dark-prison.webp"
+      },
+      "Doom": {
+        "icon": "skill/warlock/doom.webp"
+      },
+      "Dread Claws": {
+        "icon": "skill/warlock/dread-claws.webp"
+      },
+      "Fiend of Abaddon": {
+        "icon": "skill/warlock/fiend-of-abaddon.webp"
+      },
+      "Hell Fracture": {
+        "icon": "skill/warlock/hell-fracture.webp"
+      },
+      "Hellion Sting": {
+        "icon": "skill/warlock/hellion-sting.webp"
+      },
+      "Infernal Breath": {
+        "icon": "skill/warlock/infernal-breath.webp"
+      },
+      "Metamorphosis": {
+        "icon": "skill/warlock/metamorphosis.webp"
+      },
+      "Molten Bomb": {
+        "icon": "skill/warlock/molten-bomb.webp"
+      },
+      "Nether Step": {
+        "icon": "skill/warlock/nether-step.webp"
+      },
+      "Profane Sentinel": {
+        "icon": "skill/warlock/profane-sentinel.webp"
+      },
+      "Rampage": {
+        "icon": "skill/warlock/rampage.webp"
+      },
+      "Sigil of Chaos": {
+        "icon": "skill/warlock/sigil-of-chaos.webp"
+      },
+      "Sigil of Subversion": {
+        "icon": "skill/warlock/sigil-of-subversion.webp"
+      },
+      "Sigil of Summons": {
+        "icon": "skill/warlock/sigil-of-summons.webp"
+      },
+      "Terror Swarm": {
+        "icon": "skill/warlock/terror-swarm.webp"
+      },
+      "Tortured Wretch": {
+        "icon": "skill/warlock/tortured-wretch.webp"
+      },
+      "Tyrant's Grasp": {
+        "icon": "skill/warlock/tyrants-grasp.webp"
+      },
+      "Umbral Chains": {
+        "icon": "skill/warlock/umbral-chains.webp"
+      },
+      "Wall of Agony": {
+        "icon": "skill/warlock/wall-of-agony.webp"
+      }
+    }
   },
-  "rogue": {
-   "Heartseeker": {
-    "icon": "skill/rogue-01.png",
-    "element": "physical",
-    "confidence": "confirmed"
-   },
-   "Rain of Arrows": {
-    "icon": "skill/rogue-03.png",
-    "element": "physical",
-    "confidence": "confirmed"
-   },
-   "Penetrating Shot": {
-    "icon": "skill/rogue-07.png",
-    "element": "physical",
-    "confidence": "confirmed"
-   },
-   "Barrage": {
-    "icon": "skill/rogue-09.png",
-    "element": "physical",
-    "confidence": "confirmed"
-   },
-   "Cold Imbuement": {
-    "icon": "skill/rogue-10.png",
-    "element": "cold",
-    "confidence": "confirmed"
-   },
-   "Poison Imbuement": {
-    "icon": "skill/rogue-15.png",
-    "element": "poison",
-    "confidence": "confirmed"
-   },
-   "Shadow Imbuement": {
-    "icon": "skill/rogue-24.png",
-    "element": "shadow",
-    "confidence": "confirmed"
-   },
-   "Smoke Grenade": {
-    "icon": "skill/rogue-06.png",
-    "element": "physical",
-    "confidence": "confirmed"
-   },
-   "Caltrops": {
-    "icon": "skill/rogue-16.png",
-    "element": "physical",
-    "confidence": "confirmed"
-   },
-   "Dash": {
-    "icon": "skill/rogue-18.png",
-    "element": "physical",
-    "confidence": "confirmed"
-   },
-   "Shadow Step": {
-    "icon": "skill/rogue-19.png",
-    "element": "shadow",
-    "confidence": "confirmed"
-   },
-   "Rapid Fire": {
-    "icon": "skill/rogue-21.png",
-    "element": "physical",
-    "confidence": "confirmed"
-   },
-   "Death Trap": {
-    "icon": "skill/rogue-22.png",
-    "element": "shadow",
-    "confidence": "confirmed"
-   },
-   "Twisting Blades": {
-    "icon": "skill/rogue-04.png",
-    "element": "physical",
-    "confidence": "confirmed"
-   },
-   "Flurry": {
-    "icon": "skill/rogue-05.png",
-    "element": "physical",
-    "confidence": "confirmed"
-   },
-   "Puncture": {
-    "icon": "skill/rogue-12.png",
-    "element": "physical",
-    "confidence": "confirmed"
-   },
-   "Blade Shift": {
-    "icon": "skill/rogue-11.png",
-    "element": "physical",
-    "confidence": "confirmed"
-   },
-   "Dance of Knives": {
-    "icon": "skill/rogue-14.png",
-    "element": "physical",
-    "confidence": "likely"
-   },
-   "Concealment": {
-    "icon": "skill/rogue-t21.png",
-    "element": "physical",
-    "confidence": "likely"
-   },
-   "Dark Shroud": {
-    "icon": "skill/rogue-20.png",
-    "element": "shadow",
-    "confidence": "likely"
-   },
-   "Shadow Clone": {
-    "icon": "skill/rogue-17.png",
-    "element": "shadow",
-    "confidence": "likely"
-   }
+  "aspect_types": {
+    "Offensive": "aspect/offensive.png",
+    "Defensive": "aspect/defensive.png",
+    "Utility": "aspect/utility.png",
+    "Resource": "aspect/resource.png",
+    "Mobility": "aspect/mobility.png"
   },
-  "sorcerer": {
-   "Chain Lightning": {
-    "icon": "skill/sorcerer-01.png",
-    "element": "lightning",
-    "confidence": "confirmed"
-   },
-   "Lightning Spear": {
-    "icon": "skill/sorcerer-02.png",
-    "element": "lightning",
-    "confidence": "confirmed"
-   },
-   "Ball Lightning": {
-    "icon": "skill/sorcerer-03.png",
-    "element": "lightning",
-    "confidence": "confirmed"
-   },
-   "Charged Bolts": {
-    "icon": "skill/sorcerer-04.png",
-    "element": "lightning",
-    "confidence": "confirmed"
-   },
-   "Spark": {
-    "icon": "skill/sorcerer-05.png",
-    "element": "lightning",
-    "confidence": "confirmed"
-   },
-   "Flame Shield": {
-    "icon": "skill/sorcerer-06.png",
-    "element": "fire",
-    "confidence": "confirmed"
-   },
-   "Unstable Currents": {
-    "icon": "skill/sorcerer-07.png",
-    "element": "lightning",
-    "confidence": "confirmed"
-   },
-   "Firewall": {
-    "icon": "skill/sorcerer-25.png",
-    "element": "fire",
-    "confidence": "confirmed"
-   },
-   "Hydra": {
-    "icon": "skill/sorcerer-11.png",
-    "element": "fire",
-    "confidence": "confirmed"
-   },
-   "Fire Bolt": {
-    "icon": "skill/sorcerer-13.png",
-    "element": "fire",
-    "confidence": "confirmed"
-   },
-   "Fireball": {
-    "icon": "skill/sorcerer-09.png",
-    "element": "fire",
-    "confidence": "confirmed"
-   },
-   "Meteor": {
-    "icon": "skill/sorcerer-10.png",
-    "element": "fire",
-    "confidence": "confirmed"
-   },
-   "Ice Armor": {
-    "icon": "skill/sorcerer-12.png",
-    "element": "cold",
-    "confidence": "confirmed"
-   },
-   "Teleport": {
-    "icon": "skill/sorcerer-17.png",
-    "element": "lightning",
-    "confidence": "confirmed"
-   },
-   "Familiar": {
-    "icon": "skill/sorcerer-18.png",
-    "element": "arcane",
-    "confidence": "confirmed"
-   },
-   "Incinerate": {
-    "icon": "skill/sorcerer-14.png",
-    "element": "fire",
-    "confidence": "likely"
-   },
-   "Inferno": {
-    "icon": "skill/sorcerer-t21.png",
-    "element": "fire",
-    "confidence": "likely"
-   },
-   "Frost Nova": {
-    "icon": "skill/sorcerer-t06.png",
-    "element": "cold",
-    "confidence": "likely"
-   },
-   "Blizzard": {
-    "icon": "skill/sorcerer-t17.png",
-    "element": "cold",
-    "confidence": "likely"
-   }
+  "slots": {
+    "helm": "slot/helm.webp",
+    "chest": "slot/chest.webp",
+    "gloves": "slot/gloves.webp",
+    "pants": "slot/pants.webp",
+    "boots": "slot/boots.webp",
+    "amulet": "slot/amulet.webp",
+    "ring": "slot/ring.webp",
+    "weapon": "slot/weapon.webp",
+    "weapon2h": "slot/weapon2h.webp",
+    "dualwield": "slot/dualwield.webp",
+    "dualaxe": "slot/dualaxe.webp",
+    "focus": "slot/focus.webp",
+    "totem": "slot/totem.webp",
+    "shield": "slot/shield.webp",
+    "quiver": "slot/quiver.webp",
+    "talisman": "slot/talisman.webp",
+    "gems": "slot/gems.webp"
+  },
+  "runes": {
+    "Ahu": "rune/ahu.webp",
+    "Bac": "rune/bac.webp",
+    "Ceh": "rune/ceh.webp",
+    "Cem": "rune/cem.webp",
+    "Cir": "rune/cir.webp",
+    "Eom": "rune/eom.webp",
+    "Feo": "rune/feo.webp",
+    "Gar": "rune/gar.webp",
+    "Jah": "rune/jah.webp",
+    "Kaa": "rune/kaa.webp",
+    "Kry": "rune/kry.webp",
+    "Lac": "rune/lac.webp",
+    "Lith": "rune/lith.webp",
+    "Lum": "rune/lum.webp",
+    "Met": "rune/met.webp",
+    "Moni": "rune/moni.webp",
+    "Mot": "rune/mot.webp",
+    "Neo": "rune/neo.webp",
+    "Ner": "rune/ner.webp",
+    "Noc": "rune/noc.webp",
+    "Ohm": "rune/ohm.webp",
+    "Ono": "rune/ono.webp",
+    "Poc": "rune/poc.webp",
+    "Qax": "rune/qax.webp",
+    "Qua": "rune/qua.webp",
+    "Que": "rune/que.webp",
+    "Tal": "rune/tal.webp",
+    "Tam": "rune/tam.webp",
+    "Teb": "rune/teb.webp",
+    "Tec": "rune/tec.webp",
+    "Thul": "rune/thul.webp",
+    "Ton": "rune/ton.webp",
+    "Tun": "rune/tun.webp"
+  },
+  "socket": "misc/socket.png",
+  "alternates": {
+    "class": {
+      "_": {
+        "spiritborn": [
+          "alt/class/spiritborn-2.webp"
+        ]
+      }
+    },
+    "rune": {
+      "_": {
+        "Lith": [
+          "alt/rune/lith-2.webp"
+        ],
+        "Neo": [
+          "alt/rune/neo-2.webp"
+        ],
+        "Ono": [
+          "alt/rune/ono-2.webp"
+        ],
+        "Tec": [
+          "alt/rune/tec-2.webp"
+        ]
+      }
+    },
+    "skill": {
+      "druid": {
+        "Lacerate": [
+          "alt/skill/druid/lacerate-2.webp"
+        ],
+        "Petrify": [
+          "alt/skill/druid/petrify-2.webp"
+        ]
+      },
+      "necromancer": {
+        "Skeleton Warrior": [
+          "alt/skill/necromancer/skeleton-warrior-2.webp"
+        ]
+      },
+      "paladin": {
+        "Aegis": [
+          "alt/skill/paladin/aegis-2.webp"
+        ],
+        "Brandish": [
+          "alt/skill/paladin/brandish-2.webp"
+        ],
+        "Divine Lance": [
+          "alt/skill/paladin/divine-lance-2.webp"
+        ],
+        "Spear of the Heavens": [
+          "alt/skill/paladin/spear-of-the-heavens-2.webp"
+        ]
+      },
+      "spiritborn": {
+        "Crushing Hand": [
+          "alt/skill/spiritborn/crushing-hand-2.webp"
+        ],
+        "Payback": [
+          "alt/skill/spiritborn/payback-2.webp"
+        ],
+        "Rock Splitter": [
+          "alt/skill/spiritborn/rock-splitter-2.webp"
+        ],
+        "Scourge": [
+          "alt/skill/spiritborn/scourge-2.webp"
+        ],
+        "Thrash": [
+          "alt/skill/spiritborn/thrash-2.webp"
+        ],
+        "Thunderspike": [
+          "alt/skill/spiritborn/thunderspike-2.webp"
+        ],
+        "Vortex": [
+          "alt/skill/spiritborn/vortex-2.webp"
+        ],
+        "Withering Fist": [
+          "alt/skill/spiritborn/withering-fist-2.webp"
+        ]
+      },
+      "warlock": {
+        "Dark Prison": [
+          "alt/skill/warlock/dark-prison-2.webp"
+        ],
+        "Infernal Breath": [
+          "alt/skill/warlock/infernal-breath-2.webp"
+        ],
+        "Nether Step": [
+          "alt/skill/warlock/nether-step-2.webp"
+        ],
+        "Sigil of Summons": [
+          "alt/skill/warlock/sigil-of-summons-2.webp"
+        ],
+        "Umbral Chains": [
+          "alt/skill/warlock/umbral-chains-2.webp"
+        ],
+        "Wall of Agony": [
+          "alt/skill/warlock/wall-of-agony-2.webp"
+        ]
+      }
+    }
   }
- },
- "aspect_types": {
-  "Offensive": "aspect/offensive.png",
-  "Defensive": "aspect/defensive.png",
-  "Utility": "aspect/utility.png",
-  "Resource": "aspect/resource.png",
-  "Mobility": "aspect/mobility.png"
- },
- "slots": {
-  "helm": "slot/helm.png",
-  "chest": "slot/chest.png",
-  "gloves": "slot/gloves.png",
-  "pants": "slot/pants.png",
-  "boots": "slot/boots.png",
-  "amulet": "slot/amulet.png",
-  "ring": "slot/ring.png",
-  "weapon": "slot/weapon.png",
-  "weapon2h": "slot/weapon2h.png",
-  "dualwield": "slot/dualwield.png",
-  "dualaxe": "slot/dualaxe.png",
-  "focus": "slot/focus.png",
-  "totem": "slot/totem.png",
-  "shield": "slot/shield.png",
-  "quiver": "slot/quiver.png",
-  "talisman": "slot/talisman.png",
-  "gems": "slot/gems.png"
- },
- "runes": {
-  "Ahu": "rune/ahu.png",
-  "Bac": "rune/bac.png",
-  "Ceh": "rune/ceh.png",
-  "Cem": "rune/cem.png",
-  "Cir": "rune/cir.png",
-  "Eom": "rune/eom.png",
-  "Feo": "rune/feo.png",
-  "Gar": "rune/gar.png",
-  "Jah": "rune/jah.png",
-  "Kaa": "rune/kaa.png",
-  "Kry": "rune/kry.png",
-  "Lac": "rune/lac.png",
-  "Lith": "rune/lith.png",
-  "Lum": "rune/lum.png",
-  "Met": "rune/met.png",
-  "Moni": "rune/moni.png",
-  "Mot": "rune/mot.png",
-  "Neo": "rune/neo.png",
-  "Ner": "rune/ner.png",
-  "Noc": "rune/noc.png",
-  "Ohm": "rune/ohm.png",
-  "Ono": "rune/ono.png",
-  "Poc": "rune/poc.png",
-  "Qax": "rune/qax.png",
-  "Qua": "rune/qua.png",
-  "Que": "rune/que.png",
-  "Tal": "rune/tal.png",
-  "Tam": "rune/tam.png",
-  "Teb": "rune/teb.png",
-  "Tec": "rune/tec.png",
-  "Thul": "rune/thul.png",
-  "Ton": "rune/ton.png",
-  "Tun": "rune/tun.png"
- },
- "socket": "misc/socket.png"
 }
